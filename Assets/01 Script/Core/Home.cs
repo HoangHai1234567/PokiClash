@@ -187,7 +187,8 @@ namespace PokiClash.Core
         {
             var f = s.farm;
             if (f == null) return;
-            Farm.Harvest(s, d, now); // bi đang tích của trang trại về túi
+            Farm.Harvest(s, d, now); // bi đang tích của trang trại về túi, tới đầy (BallBag)
+            int left = f.spots.Sum(sp => (int)Math.Floor(sp.stock + 1e-9)); // phần túi không chứa nổi: nằm lại ở công trình ra bi
             var h = s.home;
             for (int i = 0; i < f.spots.Count && i < d.Cfg.farm.spots.Count; i++)
             {
@@ -207,7 +208,31 @@ namespace PokiClash.Core
             }
             foreach (var kv in f.rest) h.rest[kv.Key] = kv.Value;
             h.boostUntil = f.boostUntil;
+            if (left > 0)
+            {
+                // quét Nhà 2026-11-28: trước đây phần này mất khi farm = null (túi bi có trần từ 2026-11-27)
+                var keep = h.buildings.FirstOrDefault(x => Def(d.Cfg, x.def)?.output == "balls" && x.slots.Count > 0);
+                if (keep != null) keep.slots[0].stock += left;
+                else s.balls += left;
+            }
             s.farm = null;
+        }
+
+        // tướng trong ô công trình hoặc đang nghỉ mà không còn trong dữ liệu (đã bỏ / gộp, bản lưu cũ): bỏ khỏi ô, đồ đang tích giữ lại.
+        // Gọi sau FillMissingHeroes lúc đọc bản lưu (quét Nhà 2026-11-28: Rate, Hours, hộp chọn tướng văng lỗi với id lạ)
+        public static void DropUnknownHeroes(SaveData s, GameData d)
+        {
+            var h = s.home;
+            if (h == null) return;
+            bool Known(string id) => d.Hero(id) != null && s.Hero(id) != null;
+            foreach (var b in h.buildings)
+            foreach (var sl in b.slots)
+                if (sl.hero != null && !Known(sl.hero))
+                {
+                    sl.hero = null;
+                    sl.energy = 0;
+                }
+            foreach (var k in h.rest.Keys.Where(k => !Known(k)).ToList()) h.rest.Remove(k);
         }
 
         // bản lưu của lưới khác (đảo 48 x 48 trước 2026-11-19): ô rừng giữ chỉ số (vẫn 6 x 6), công trình dời theo tâm nhân tỉ lệ, ô lát

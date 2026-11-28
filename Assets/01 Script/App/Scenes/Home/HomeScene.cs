@@ -132,7 +132,8 @@ namespace PokiClash
         Coroutine chromeFade;
 
         [Header("Giao diện")]
-        [SerializeField] TextMeshProUGUI res, hint;
+        [SerializeField] TextMeshProUGUI res, hint; // res: dải chữ tài nguyên cũ (prefab trước 2026-11-28), thay bằng ô tài nguyên
+        [SerializeField] HomeResChip chipWood, chipOre, chipBread;
         [SerializeField] SketchButton btnBuild, btnPaint, btnHarvest, btnSail;
         [SerializeField] RectTransform tray;
         [SerializeField] SketchButton trayPrefab;
@@ -220,6 +221,15 @@ namespace PokiClash
             hudSail = sail;
             sheet = sheetRt;
             tabs = tabButtons;
+        }
+
+        // Dùng khi nướng prefab (Editor): ô tài nguyên gỗ, quặng, bánh (HomeResChipMenu)
+        public void SetupRes(HomeResChip wood, HomeResChip ore, HomeResChip bread)
+        {
+            chipWood = wood;
+            chipOre = ore;
+            chipBread = bread;
+            res = null;
         }
 
         // Dùng khi nướng prefab (Editor).
@@ -670,6 +680,9 @@ namespace PokiClash
             btnPaint.SetOnClick(() => SetMode(mode == Mode.Paint ? Mode.Normal : Mode.Paint));
             btnHarvest.SetOnClick(HarvestAll);
             btnSail.SetOnClick(() => App.Router.Go(SceneIds.Hub));
+            if (chipWood) chipWood.Tapped = () => ResTapped("wood");
+            if (chipOre) chipOre.Tapped = () => ResTapped("ore");
+            if (chipBread) chipBread.Tapped = () => ResTapped("bread");
             Guide.Mark("home.build", hudBuild ? (Component)hudBuild : btnBuild);
             var island = LobbyDock.I ? LobbyDock.I.IslandButton : null;
             Guide.Mark("home.sail", island ? (Component)island : hudSail ? (Component)hudSail : btnSail);
@@ -745,6 +758,22 @@ namespace PokiClash
             flyPool.Clear();
         }
 
+        // nút quay lại / phím Back: đang xây, dời, lát thì về chế độ thường trước (như nút Xong), không rời Nhà bỏ dở bóng ma
+        public override void OnBack()
+        {
+            if (mode != Mode.Normal)
+            {
+                SetMode(Mode.Normal);
+                return;
+            }
+            base.OnBack();
+        }
+
+        void OnDestroy()
+        {
+            if (gridMat) Destroy(gridMat); // bản riêng tạo ở InitGrid mỗi lần vào Nhà
+        }
+
         public override void Refresh() => Render();
 
         void FocusOn(HomeBuilding b, float dur = 0)
@@ -810,8 +839,13 @@ namespace PokiClash
             }
             if ((timer += dt) < 1f) return;
             timer = 0;
+            int jobs = JobSig(S.home);
             Home.Tick(S, D, Now);
             if (S.home.cleared.Count > 0) ReportCleared();
+            // xây / lên cấp xong lúc đang xem (quét Nhà 2026-11-28): trước đây công trình còn mờ 0,6, dòng tài nguyên (cấp Nhà, chỗ tướng,
+            // sức chứa) cũ tới lần lưu kế
+            else if (JobSig(S.home) != jobs) Render();
+            else ResText(S.home); // quặng lò rèn ăn dần
             Labels();
             SyncPets(S.home); // hết ca, hết nghỉ
         }
@@ -850,8 +884,7 @@ namespace PokiClash
             var s = S;
             var d = D;
             var h = Home.Of(s, d, Now);
-            res.text = Loc.F("Gỗ {0}/{1:0}   Quặng {2}/{3:0}   ", Mathf.FloorToInt((float)h.wood), Home.WoodCap(h, d.Cfg), Mathf.FloorToInt((float)h.ore), Home.OreCap(h, d.Cfg)) +
-                       Loc.F("Bánh {0}   Nhà cấp {1}   Tướng {2}/{3}", h.bread, Home.Level(h), Home.UsedSlots(h), Home.TotalSlots(h, C));
+            ResText(h);
             RenderTiles(h);
             RenderForests(h);
             RenderBuildings(h);
@@ -859,6 +892,45 @@ namespace PokiClash
             SyncPets(h);
             Sort();
             Labels();
+        }
+
+        void ResText(HomeState h)
+        {
+            var cfg = D.Cfg;
+            int wood = Mathf.FloorToInt((float)h.wood), ore = Mathf.FloorToInt((float)h.ore);
+            int woodCap = Mathf.FloorToInt((float)Home.WoodCap(h, cfg)), oreCap = Mathf.FloorToInt((float)Home.OreCap(h, cfg));
+            if (chipWood) chipWood.Set(wood, woodCap);
+            if (chipOre) chipOre.Set(ore, oreCap);
+            if (chipBread) chipBread.Set(h.bread, C.breadCap);
+            if (res) // prefab cũ chưa dựng lại ô tài nguyên
+                res.text = Loc.F("Gỗ {0}/{1:0}   Quặng {2}/{3:0}   ", wood, Home.WoodCap(h, cfg), ore, Home.OreCap(h, cfg)) +
+                           Loc.F("Bánh {0}   Nhà cấp {1}   Tướng {2}/{3}", h.bread, Home.Level(h), Home.UsedSlots(h), Home.TotalSlots(h, C));
+        }
+
+        // chạm ô tài nguyên: số có / trần, công trình làm ra, cách chứa thêm (ô chỉ có icon + số, chữ để ở đây)
+        void ResTapped(string what)
+        {
+            var h = S.home;
+            if (h == null) return;
+            var cfg = D.Cfg;
+            int wood = Mathf.FloorToInt((float)h.wood), ore = Mathf.FloorToInt((float)h.ore);
+            string msg = what switch
+            {
+                "wood" => Loc.F("Gỗ {0}/{1}: Xưởng gỗ làm ra, nâng Kho để chứa thêm", wood, Mathf.FloorToInt((float)Home.WoodCap(h, cfg))),
+                "ore" => Loc.F("Quặng {0}/{1}: Mỏ làm ra, nâng Kho để chứa thêm", ore, Mathf.FloorToInt((float)Home.OreCap(h, cfg))),
+                _ => Loc.F("Bánh {0}/{1}: Bếp làm ra, tướng ăn thì hết nghỉ", h.bread, C.breadCap),
+            };
+            var chip = what == "wood" ? chipWood : what == "ore" ? chipOre : chipBread;
+            App.Audio.Play("click");
+            App.Toasts.Show(msg, chip ? chip.Icon : null);
+        }
+
+        // dấu việc của các công trình (đang xây / lên cấp, cấp): đổi là có việc vừa xong trong Tick, phải dựng lại
+        static int JobSig(HomeState h)
+        {
+            int k = h.buildings.Count;
+            foreach (var b in h.buildings) k = unchecked(k * 31 + b.id * 7 + b.job * 3 + b.level);
+            return k;
         }
 
         // ô lát nối liền theo hàng xóm (học Clash of Critters): nền ô, rồi mép giữa hai loại do loại thấp vẽ môi của loại cao chờm vào mình
@@ -1298,16 +1370,29 @@ namespace PokiClash
         {
             if (!glowPrefab || !emitMat || S.home == null) return;
             var h = S.home;
-            // khớp đèn với công trình có mặt nạ (đang xây thì chưa sáng)
-            var want = h.buildings.Where(b => b.job != 1 && objs.ContainsKey(b.id) && Meta("home_e_" + b.def).sprite).ToList();
-            if (want.Count != lights.Count || want.Where((b, i) => lights[i].id != b.id).Any())
+            // khớp đèn với công trình có mặt nạ (đang xây thì chưa sáng). Chạy mỗi khung: so khớp không cấp phát (quét Nhà 2026-11-28:
+            // bản cũ dựng danh sách LINQ + ghép chuỗi tên ảnh cho từng công trình mỗi khung), chỉ dựng lại khi lệch
+            int k = 0;
+            bool same = true;
+            foreach (var b in h.buildings)
+            {
+                if (!Lit(b)) continue;
+                if (k >= lights.Count || lights[k].id != b.id)
+                {
+                    same = false;
+                    break;
+                }
+                k++;
+            }
+            if (!same || k != lights.Count)
             {
                 foreach (var l in lights) Destroy(l.img.gameObject);
                 lights.Clear();
-                foreach (var b in want)
+                foreach (var b in h.buildings)
                 {
+                    if (!Lit(b)) continue;
                     var img = Ui.Spawn(glowPrefab, lightLayer);
-                    Theme.SetSprite(img, Meta("home_e_" + b.def).sprite);
+                    Theme.SetSprite(img, EmitArt(b.def));
                     img.material = emitMat;
                     img.preserveAspect = false;
                     img.raycastTarget = false;
@@ -1330,6 +1415,16 @@ namespace PokiClash
                 img.enabled = o.gameObject.activeSelf; // đang dời: công trình ẩn, đèn ẩn theo
             }
         }
+
+        readonly Dictionary<string, Sprite> emitArt = new Dictionary<string, Sprite>(); // loại công trình → mặt nạ đèn (null: không có)
+
+        Sprite EmitArt(string def)
+        {
+            if (!emitArt.TryGetValue(def, out var sp)) emitArt[def] = sp = Meta("home_e_" + def).sprite;
+            return sp;
+        }
+
+        bool Lit(HomeBuilding b) => b.job != 1 && objs.ContainsKey(b.id) && EmitArt(b.def);
 
         // ---------- hướng dẫn đặt Cây bi (GD_Claude/25_FTUE.md chặng G, G3a–G3d) ----------
 
@@ -1882,6 +1977,7 @@ namespace PokiClash
             var b = HitAt(p, cell);
             if (b == null && !Home.InMap(C, cell.x, cell.y))
             {
+                selBuilding = selLot = -1; // không thì Labels (mỗi giây) gọi RefreshPanel, vòng nút hiện lại
                 HideSel();
                 return;
             }
@@ -2344,6 +2440,9 @@ namespace PokiClash
 
         public void PetTapped(FarmPet pet)
         {
+            // chế độ xây / lát: chạm tướng không mở vòng nút (quét Nhà 2026-11-28: vòng của công trình tướng đang làm kẹt lại, đặt / thôi
+            // bóng ma xong thì hiện lại)
+            if (mode != Mode.Normal) return;
             if (pet.State == FarmPet.Mode.Sleep)
             {
                 var h = S.home;
@@ -2358,6 +2457,8 @@ namespace PokiClash
                     {
                         var e = Home.Feed(S, D, Now, id);
                         HideSel();
+                        // Slot: đã hết nghỉ trong lúc vòng còn mở (vòng không tự làm mới), không phải lỗi; trước đây báo chữ "Slot"
+                        if (e == HomeErr.Slot) e = HomeErr.Ok;
                         if (e == HomeErr.Ok) App.Toasts.Show(Loc.F("{0} hết nghỉ", hd.name), Icon("flame"));
                         Done(e);
                     }, null, h.bread > 0, () => App.Toasts.Show(Loc.T("Chưa có bánh: Bếp làm ra bánh"), Icon("bun"))));

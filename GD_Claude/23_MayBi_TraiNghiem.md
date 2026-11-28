@@ -118,3 +118,60 @@ duyệt kế hoạch ("làm đi") với các lựa chọn Claude đề xuất. N
   - ô EXP: cột sáng tím trắng dâng lên + lấp lánh bay lên (`MachineFx.ExpSlotLight`) thay chùm kẹo phụt rồi rơi; chùm kẹo thật ra
     sau 0,1 giây (trước 0,3).
   - đinh: lấp lánh mềm + chấm sáng văng; nấm (phỉnh): thêm lấp lánh, kim tuyến vàng (`BumperSpark`).
+- 2026-11-28: **máy bi bản 4 "hải trình"** (người dùng: "phần máy pinball và nền chưa match nhau, chưa có texture vẽ tay, lên concept mới
+  học hỏi kĩ clash of critters", hiệu ứng giữ; chọn concept C rồi xin ba nền sáng / chiều tà / tối, "làm đi"):
+  - học từ máy Critters (soi `txsc_pinball_desk`, `bg_new`, `bg_dark_2`, `bg_ground`): máy là vật đứng trong thế giới game (trời mây sau
+    bảng số, cây hai bên, đất dưới chân), nền gam lạnh nhạt hơn máy, tủ lặp một màu của nền, cùng nét; mặt chơi tối trầm. Không gửi hình
+    của họ cho Magnific. Concept ở `ArtGen/Pachinko/v4/` (A ngày, B đêm, C tủ hải trình; `concept_v4.txt`).
+  - tờ Magnific GPT 2.6 ở `ArtGen/Pachinko/tai_ve/hai_trinh/`: thân máy 2k (khung `v4/make_hai_trinh_refs.py`, cùng cửa sổ và vùng vẽ
+    với casino: ván xanh ngọc đai đồng, 75 bóng vòm + 17 bóng gờ đế, dây thừng võng, bánh lái sau nút thả, mỏ neo), bảng số 1k (đồng,
+    26 bóng, màn đỏ sẫm), nền mặt chơi 2k (xanh biển đêm, la bàn, sóng bọt trên hàng ô), 3 nền cầu tàu 2k (chiều tà gen trước, sáng / tối
+    vẽ lại từ nó cho cùng bố cục), tờ món 1k (đèn lồng tắt / sáng, phao, phao sáng). Tổng 1.065 credit (2k 175 / tờ, người dùng cho).
+  - cắt: `v2/cat_v2.py` tự dùng bản hải trình (`--casino` cắt lại bản casino): nền `pk_nen_sang|chieu|dem` (+ `pk_nen_phong` = chiều),
+    `pk_den_long`, `pk_den_long_sang`, tay đòn `pk_moc_den` (vẽ bằng code); ô cửa sổ lộ ra tô xanh ngọc. Ghép mặt bàn `v2/ghep_ban_v2.py`:
+    viền vòm là dây thừng xoắn (thay ống vàng), rãnh ống phóng xanh than, vân chì phủ 6 %, nấm đỉnh là phao (`pk_nam_dinh`,
+    `pk_u_loi_sang`), núm đáy V sáng bằng `pk_num_sang` (MachineBoard). Đinh, phỉnh, thẻ ô, nút PUSH, 6 món, chữ số, hình sáng dùng lại
+    bản casino. Ghép thử ba giờ: `v4/xem_man.py` → `v4/xem_man_v4*.jpg`.
+  - Unity: `MachineScoreBoard` ScreenUvV2 / BulbsV2 đo lại (1024 x 324); `MachineDayBg` (mới, trên hộp `den_long` của khối máy): sáng
+    5h–16h, chiều tà 16h–19h, tối 19h–5h theo `DayCycle.Hour` (ép giờ bằng menu Thử/Giờ trong game), qua mốc thì nền mới hiện dần 1,5 giây;
+    đèn lồng sáng từ chiều tà, quầng `fx2_quang` cộng sáng lập loè nhẹ (dựng sau khi bàn Bind). Menu `bố cục bản 2` dựng thêm hộp đèn lồng
+    (tay đòn khuất sau bảng số, số đo ở đầu `MachineV2Menu`, trùng `xem_man.py`). `ArtImporter`: `pk_nen_*` 4096 ASTC 5x5, đèn lồng /
+    tay đòn / `pk_num_sang` ASTC 4x4 (ảnh mới phải ép nhập lại sau khi luật nhập biên dịch xong). Ba nền thêm khoảng 5 MB vào APK so với
+    một nền phòng.
+- 2026-11-28 (sau): **phần động + easter egg cầu tàu** (người dùng: "thêm các animation easter eggs đằng sau hoặc thêm 1 vài yếu tố
+  động để vui hơn"): `Game/Machine/MachinePier.cs` trên lớp `ban_go/dong_nen` (căng theo ảnh nền, toạ độ tỉ lệ tranh), hải âu đậu bảng
+  số ở `khoi_may/dong_truoc` (chạm chuyển về bằng `MachinePierTap`). Cảnh sống: mây trôi, hải âu bay ngang trời (dưới thanh kinh nghiệm,
+  hai bên bảng số), thuyền buồm trôi theo chân trời, cá nhảy, lấp lánh mặt biển; đêm: sao lấp lánh, sao băng, tia hải đăng quay 6 giây,
+  quầng trăng, thuyền thắp đèn; đèn lồng đung đưa (`MachineDayBg`). Khe biển lộ ra hai bên vòm rất hẹp: vùng cá / chai / cá voi đặt sát
+  chân trời u 0,13–0,17 và 0,83–0,87 (đo trên ảnh ghép màn 9:16 và 18:9, `v4/xem_man.py`).
+  5 bí mật (lần đầu +5 bi, cá vàng và sao băng +10, bay về chip bi, báo "Bí mật cầu tàu n/5", `SaveData.extra["pierEgg"]`): hải âu
+  đậu bảng số (đêm ngủ; chạm thì kêu, rụng lông, bay mất), cá vàng, cá voi (chạm lúc nổi: phun cao, vẫy đuôi), thư trong chai (4 lá thư
+  gợi ý), điều ước sao băng (đêm). Hình mới `v4/cat_dong.py` cắt tờ `tai_ve/hai_trinh/hai_au.png` (95 credit): hải âu 8 khung (khung bay
+  canh chóp mỏ, khung đứng canh chân), lông vũ, thuyền, 2 mây; sinh vật biển dùng chung `Islands/Anim/anim_*` của bản đồ sảnh. Thử nhanh:
+  menu `PokiClash/Thử/Máy bi/Cầu tàu: …` (đang Play), giờ ép bằng `Thử/Đảo và sảnh/Giờ trong game`.
+- 2026-11-28 (lượt 2 cầu tàu): **nền 3 lớp, shader nước, mặt trời / trăng theo giờ** (người dùng: "gen lại back 3 phần, làm shader nước
+  cho đẹp, làm chim bay chứ có con tĩnh con bay thì không ổn, làm mặt trời lên xuống các thứ nữa theo giờ"):
+  - 7 tờ Magnific 2k + 1 tờ 1k (1.145 credit) ở `tai_ve/hai_trinh/lop/`: trời sáng / chiều / đêm (trời trống: không mặt trời, mây, chim),
+    biển + đảo xa + hải đăng ngày / đêm (trên chân trời trong suốt), cầu tàu ngày / đêm, tờ mặt trời trưa, mặt trời lặn, trăng, 3 mây. Bản
+    đêm, chiều vẽ lại từ chính lớp ngày (trùng khít 0,998). Cắt `v4/cat_lop.py` thành dải ngang (trời [0; 0,37] nén dọc cho dải cam sát
+    chân trời, biển [0,229; 0,61], cầu [0,454; 1]), 1600 rộng, ASTC 5x5 (tổng ~7 MB như bộ nền liền cũ, đã xoá `pk_nen_sang|chieu|dem`).
+    Số đo `v4/refs/lop_do.json` (chân trời 0,3158, mép cầu 0,5596, đèn hải đăng 0,924 / 0,2536).
+  - `MachineDayBg` viết lại: 7 lớp pha liền theo giờ (trời chiều theo độ hoàng hôn, các bản đêm theo độ đêm; biển, cầu nhuộm ấm lúc chiều).
+    Cảnh này đêm buông muộn hơn `DayCycle` chung: đêm 18h30 → 20h, sáng 4h40 → 6h, hoàng hôn đậm 5h55 và 18h10.
+  - `MachinePier`: lớp động trời `dong_troi` (sao, mặt trời, trăng, 5 mây đổi màu liền theo giờ, hải âu bay, sao băng) và lớp động biển
+    `dong_bien` (thuyền, cá, cá voi, chai, tia hải đăng) kẹp giữa các lớp nền. Mặt trời đi cung mọc u 0,14 (6h) → lặn u 0,86 (18h25), to
+    và đỏ cam sát chân trời, lặn khuất sau lớp biển; trăng 18h50 → 5h35. Bỏ lấp lánh rời (shader làm).
+  - Shader `03 Art/Shaders/UIPierSea.shader` (vật liệu `pk_nuoc_bien.mat`, `_Band` do menu ghi): nét chì mặt biển gợn theo sóng (sát
+    chân trời gần như yên), vệt phản chiếu vạch ngang đứt quãng dưới mặt trời / trăng đổi chỗ 5 lần / giây, lấp lánh rải rác; biến toàn cục
+    `_PierSun`, `_PierSunCol`, `_PierGlint`, `_PierTime` do MachinePier ghi.
+  - Ghép thử theo giờ (không có shader, vật ngẫu nhiên): `v4/xem_lop.py [giờ ...]` → `v4/xem_lop.jpg`.
+- 2026-11-28 (lượt 3 cầu tàu): **khu dưới tủ, vệt bóng ma** (người dùng: "phần dưới này chưa match với cả máy, nút ấn thì lệch, 2 thanh
+  bóng và quà thì lệch ra ngoài ... nút x1 x2... chưa match với máy, gen lại đi; làm trail bóng thành kiểu bóng ma của bóng đấy mờ mờ"):
+  - nút thả canh tâm bánh lái đo trên ảnh tủ (540, 1480 px khối máy; vòng đèn đế nút ở 73,5 % chiều cao ảnh nút trùng tâm); hai cột trong
+    tấm ván: trái viên cược + thanh túi bi, phải khay rương + thanh mốc quà (khung đồng phía sau thanh chung, nền kem của thanh ẩn) và ô quà
+    (đĩa cửa sổ đồng); số đo ở đầu `MachineV2Menu` (WheelHub, BetC, TrayC, Counter*, Gift*).
+  - tờ món mới `tai_ve/hai_trinh/mon_duoi.png` (95 credit), cắt `v4/cat_duoi.py`: `pk_v2_cuoc` (men xanh than), `pk_v2_cuoc_max` (men đỏ,
+    mức cược cao nhất, MachineScene), `pk_v2_khay`, `pk_v2_dem` (ô cửa sổ tròn có bi), `pk_khung_qua`, `pk_dia_qua`; lòng xanh than đo ở
+    `v4/refs/duoi_do.json` (chữ đếm, phần đầy túi bi `tui_bi`, thanh mốc quà đặt vào lòng).
+  - vệt bi: `MachineBoard.GhostTrail` thay dải `TrailGraphic` bằng 5 bản sao mờ của chính viên bi (mẫu cách 0,06 giây trong 0,3 giây, mờ
+    0,42 → 0 theo bình phương tuổi, nhỏ dần 30 %), sinh từ prefab bi, nằm đầu lớp bi.

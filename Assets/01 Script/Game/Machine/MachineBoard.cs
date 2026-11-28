@@ -104,11 +104,17 @@ namespace PokiClash
         // vệt bi như vệt của máy tham khảo: dài 0,3 giây, rộng 0,18 u (hơn bi một chút), đậm dần về 0 theo tuổi; lấy mẫu mỗi 0,03
         // giây. Máy đó alpha đầu 0,52 trên nền bàn sẫm; nền giấy sáng ở đây cần 0,6 mới rõ
         public const float TrailTime = 0.3f, TrailStep = 0.03f, TrailWidth = 0.18f, TrailAlpha = 0.6f;
+        // bóng ma (người dùng 2026-11-28: "làm trail bóng thành kiểu bóng ma của bóng đấy mờ mờ"): thay dải vệt bằng các bản sao mờ của
+        // chính viên bi (cùng hình, cùng màu) ở các chỗ bi vừa qua, cách nhau 2 mẫu (0,06 giây), mờ và nhỏ dần theo tuổi; nằm sau mọi bi
+        public const bool GhostTrail = true;
+        public const int GhostMax = 5, GhostEvery = 2;
+        public const float GhostAlpha = 0.42f, GhostShrink = 0.3f;
 
         sealed class Trail
         {
             public readonly List<(Vector2 at, float t)> pts = new List<(Vector2, float)>(); // cũ trước, mới sau
             public TrailGraphic g;
+            public readonly List<Image> ghosts = new List<Image>();
             public Vector2 head;
             public Color color;
             public bool alive, seen;
@@ -119,6 +125,7 @@ namespace PokiClash
         readonly List<Vector2> trailPts = new List<Vector2>();
         readonly List<float> trailAlpha = new List<float>();
         readonly Stack<TrailGraphic> freeTrails = new Stack<TrailGraphic>();
+        readonly Stack<Image> freeGhosts = new Stack<Image>();
         float simTime;
         readonly Stack<TextMeshProUGUI> freeFloats = new Stack<TextMeshProUGUI>();
         readonly Stack<Image> freeBursts = new Stack<Image>();
@@ -613,7 +620,8 @@ namespace PokiClash
                 // hình sáng vẽ tay đè khít đinh vẽ trong ảnh tĩnh (đinh 2r + 2; núm đáy V vẽ bằng núm cam 2r + 1,5, sáng bằng
                 // pk_u_loi_sang); chưa có ảnh thì loé tròn tô vàng như cũ
                 bool knob = pg.kind == PegKind.Post;
-                var lit = fx.Sprite(knob ? "pk_u_loi_sang" : "pk_dinh_sang");
+                // bản hải trình (2026-11-28): nấm đỉnh là phao nên pk_u_loi_sang là phao sáng; núm V vẫn là ngọc, sáng bằng pk_num_sang
+                var lit = knob ? fx.Sprite("pk_num_sang") ?? fx.Sprite("pk_u_loi_sang") : fx.Sprite("pk_dinh_sang");
                 float d = (float)(pg.r + 2) * 2;
                 if (lit)
                 {
@@ -1311,7 +1319,13 @@ namespace PokiClash
                         tr.g.gameObject.SetActive(false);
                         freeTrails.Push(tr.g);
                     }
+                    ReleaseGhosts(tr, 0);
                     trailGone.Add(kv.Key);
+                    continue;
+                }
+                if (GhostTrail && p.ball)
+                {
+                    SyncGhosts(tr);
                     continue;
                 }
                 if (!p.trail) continue;
@@ -1333,6 +1347,65 @@ namespace PokiClash
                 tr.g.Set(trailPts, trailAlpha, w, col);
             }
             foreach (var id in trailGone) trails.Remove(id);
+        }
+
+        // bản sao mờ của bi ở các mẫu vị trí cũ (mới trước): mẫu thứ GhostEvery, 2, ... tới GhostMax bản
+        void SyncGhosts(Trail tr)
+        {
+            if (tr.g)
+            {
+                tr.g.gameObject.SetActive(false);
+                freeTrails.Push(tr.g);
+                tr.g = null;
+            }
+            int used = 0;
+            for (int k = tr.pts.Count - 1 - (tr.alive ? GhostEvery - 1 : 0); k >= 0 && used < GhostMax; k -= GhostEvery)
+            {
+                float f = Mathf.Clamp01(1 - (simTime - tr.pts[k].t) / TrailTime);
+                if (f <= 0.02f) break;
+                if (used >= tr.ghosts.Count) tr.ghosts.Add(TakeGhost());
+                var gi = tr.ghosts[used++];
+                var c = tr.color;
+                c.a = GhostAlpha * f * f;
+                gi.color = c;
+                var rt = gi.rectTransform;
+                rt.anchoredPosition = tr.pts[k].at;
+                rt.localScale = Vector3.one * (1 - GhostShrink * (1 - f));
+            }
+            ReleaseGhosts(tr, used);
+        }
+
+        void ReleaseGhosts(Trail tr, int keep)
+        {
+            for (int k = tr.ghosts.Count - 1; k >= keep; k--)
+            {
+                var gi = tr.ghosts[k];
+                if (gi)
+                {
+                    gi.gameObject.SetActive(false);
+                    freeGhosts.Push(gi);
+                }
+                tr.ghosts.RemoveAt(k);
+            }
+        }
+
+        // bóng ma sinh từ prefab bi, nằm đầu lớp bi (sau mọi bi), không quầng
+        Image TakeGhost()
+        {
+            Image g;
+            if (freeGhosts.Count > 0)
+            {
+                g = freeGhosts.Pop();
+                g.gameObject.SetActive(true);
+            }
+            else
+            {
+                g = Ui.Spawn(p.ball, p.ballLayer);
+                g.name = "bong_ma";
+                g.raycastTarget = false;
+            }
+            g.rectTransform.SetAsFirstSibling();
+            return g;
         }
 
         TrailGraphic TakeTrail()

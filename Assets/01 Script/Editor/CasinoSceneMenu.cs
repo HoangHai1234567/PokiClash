@@ -200,6 +200,25 @@ namespace PokiClash.EditorTools
             return kept.ToArray();
         }
 
+        // dựng lại vành mây (con của layer) như Build, không dựng lại cả màn: menu "Mây mềm" (2026-11-28). Chỉ đọc khung công trình
+        // trong casino_art.json, không nhập lại ảnh.
+        internal static Image[] RebuildClouds(RectTransform layer)
+        {
+            if (!File.Exists(ArtJson))
+            {
+                Debug.LogError("[Đảo Casino] Thiếu " + ArtJson + ": không dựng lại được vành mây.");
+                return null;
+            }
+            var meta = J.Obj(MiniJson.Parse(File.ReadAllText(ArtJson)));
+            var art = new Art { w = (float)J.Num(meta, "w"), h = (float)J.Num(meta, "h") };
+            foreach (var kv in J.Obj(meta, "items"))
+            {
+                var o = J.Obj(kv.Value);
+                art.rects[kv.Key] = new Vector4((float)J.Num(o, "x0"), (float)J.Num(o, "y0"), (float)J.Num(o, "x1"), (float)J.Num(o, "y1"));
+            }
+            return KeepClear(HomeSceneMenu.BuildClouds(layer, new Vector2(art.w, art.h), DockPx.x), art);
+        }
+
         static void Anchor(RectTransform rt, Art art, Vector4 r)
         {
             rt.anchorMin = new Vector2(r.x / art.w, 1 - r.w / art.h);

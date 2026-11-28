@@ -47,5 +47,9 @@ MonoBehaviour:
   forms:
   - {fileID: 11400000, guid: d999c3053cc9cb944959cdb9e1b5e179, type: 2}
   - {fileID: 11400000, guid: fecdd3893825d2544b294fc890c9b731, type: 2}
+  formKeys:
+  - tien_la_1
+  - tien_la_2
+  pack: 
   SplitFx: 0
   Manual: 0

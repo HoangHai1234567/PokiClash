@@ -169,6 +169,9 @@ namespace PokiClash
             Apply();
         }
 
+        // ngón vừa chạm xuống: dừng trôi sau cú vuốt (màn Nhà, HomeTap; không đụng lướt đang chạy bằng Show)
+        public void Halt() => vel = Vector2.zero;
+
         // tour thử: trạng thái để ghi log
         public string Describe() =>
             Loc.F("zoom {0:0.###} (min {1:0.###}, max {2:0.###}) pos {3} view {4} tween {5} kéo {6} ngón {7}", zoom, MinZoom, maxZoom, pos, ViewSize, tween, dragging, fingers.Count);

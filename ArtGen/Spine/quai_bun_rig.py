@@ -590,6 +590,13 @@ def dung():
         ti = dict(TI_NON)
         ti["nam_ngam"] = K_NAM
         ti["bone10"] = ti["bone22"] = 0.78                 # hai bàn tay (cổ tay → ngón đá): nắm sỏi nhỏ như concept dạng 1
+        # tay xa (2026-11-28, người dùng soi màn tướng: "tay lỗi rồi"): đầu × 1,45 làm hàm dưới (khối bụng be) trùm khuỷu và cẳng tay xa
+        # (vẽ sau hàm) nên nắm sỏi lơ lửng giữa bụng, không thấy tay. Đoạn tay trên dài ra (bone19 1,2 thay 0,85) cho khuỷu ra ngoài mép phải
+        # bụng, nắm đấm bám mép dưới bụng như dạng 2; cẳng tay (bone21) và dải bùn rủ ở cánh tay (bone53) thu lại 0,85 / 1,2 nên cẳng tay, nắm
+        # sỏi, dải rủ giữ đúng cỡ cũ (tay giơ lên đầu ở cast / attack chỉ to thêm đoạn trên). Đã thử: phóng cả tay (tay giơ thành cục bùn to,
+        # dải rủ lòi ra), chỉ xoay khuỷu (vẫn không thấy cẳng tay), đưa cẳng tay lên trước hàm (cẳng tay mọc ra từ trong miệng).
+        ti["bone19"] = 1.2
+        ti["bone21"] = ti["bone53"] = 0.85 / 1.2
         for nm, k in ti.items():
             b = sk.bones[sk.bi[nm]]
             b["sx"] *= k

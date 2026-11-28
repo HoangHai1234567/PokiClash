@@ -78,12 +78,46 @@ namespace PokiClash.EditorTools
         static IEnumerable<string> MipSourceFiles() => MipFiles.Concat(Directory.GetFiles("Assets/03 Art/Pachinko", "pk_*.png")
             .Select(f => f.Replace('\\', '/')).Where(MipPachinko));
 
+        // Atlas mây mềm (người dùng 2026-11-28: ít mây, to, viền nhạt; ArtGen/UI/may_mem/ve_may.py): 4 hình may_mem_1..4 xen kẽ ở vành mây
+        // sảnh, Nhà, Casino, dải mây chuyến tàu, vành mây và mây phủ vùng đảo vùng đất; để riêng 4 texture thì đám nào cũng vỡ lệnh vẽ.
+        // Lề 8, tô lấn màu mép (mây phóng to, lọc song tuyến không ám màu lề).
+        public const string MayMemAtlasPath = IslandDir + "/may_mem.spriteatlasv2";
+
+        public static bool InMayMemAtlas(string path)
+        {
+            path = path.Replace('\\', '/');
+            return path.StartsWith(IslandDir + "/may_mem_") && path.EndsWith(".png") && path.IndexOf('/', IslandDir.Length + 1) < 0;
+        }
+
+        static List<Object> MayMemSources()
+        {
+            var files = Directory.GetFiles(IslandDir, "may_mem_*.png").Select(f => f.Replace('\\', '/')).Where(InMayMemAtlas).ToList();
+            // nguồn chưa nhập theo luật atlas (còn nén) thì nhập lại trước khi gói
+            foreach (var f in files)
+                if (AssetImporter.GetAtPath(f) is TextureImporter t && t.textureCompression != TextureImporterCompression.Uncompressed)
+                    AssetDatabase.ImportAsset(f, ImportAssetOptions.ForceUpdate);
+            return files.Select(f => (Object)AssetDatabase.LoadAssetAtPath<Texture2D>(f)).Where(o => o).ToList();
+        }
+
+        // dựng riêng atlas mây mềm (menu "Mây mềm" gọi), không đụng các atlas khác
+        public static string BuildMayMem()
+        {
+            if (EditorSettings.spritePackerMode != SpritePackerMode.SpriteAtlasV2) EditorSettings.spritePackerMode = SpritePackerMode.SpriteAtlasV2;
+            var objs = MayMemSources();
+            if (objs.Count == 0) return null;
+            var path = Pack(MayMemAtlasPath, objs, 8, true);
+            var atlas = path != null ? AssetDatabase.LoadAssetAtPath<SpriteAtlas>(path) : null;
+            if (atlas) SpriteAtlasUtility.PackAtlases(new[] { atlas }, EditorUserBuildSettings.activeBuildTarget);
+            Debug.Log($"[Atlas] Đã dựng {MayMemAtlasPath}: {(atlas ? atlas.spriteCount : 0)} hình mây mềm");
+            return path;
+        }
+
         // hình thuộc atlas đảo: trong thư mục Co, Anim; danh sách Files; mây, chim, thuyền cắt từ ảnh nền đảo vùng đất; ảnh hạt hiệu ứng;
-        // ảnh có mipmap (cửa hàng, icon)
+        // ảnh có mipmap (cửa hàng, icon); mây mềm
         public static bool InAtlas(string path)
         {
             path = path.Replace('\\', '/');
-            if (InHatAtlas(path) || InMipAtlas(path)) return true;
+            if (InHatAtlas(path) || InMipAtlas(path) || InMayMemAtlas(path)) return true;
             if (Folders.Any(f => path.StartsWith(f + "/")) || Files.Contains(path)) return true;
             if (!path.StartsWith(IslandDir + "/land_") || !path.EndsWith(".png") || path.IndexOf('/', IslandDir.Length + 1) >= 0) return false;
             var n = Path.GetFileNameWithoutExtension(path);
@@ -143,6 +177,8 @@ namespace PokiClash.EditorTools
                 }
                 if (list.Count > 0) made.Add(Pack($"{IslandDir}/dao_hinh_roi_{isl}.spriteatlasv2", list));
             }
+            var mayMem = MayMemSources();
+            if (mayMem.Count > 0) made.Add(Pack(MayMemAtlasPath, mayMem, 8, true));
             SpriteAtlasUtility.PackAllAtlases(EditorUserBuildSettings.activeBuildTarget);
             foreach (var path in made.Where(x => x != null))
             {

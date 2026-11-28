@@ -115,6 +115,59 @@ namespace PokiClash.EditorTools
                     Object.DestroyImmediate(t.gameObject);
         }
 
+        // ---------- mây (vành rời + mây che đảo) ----------
+        // Mỗi đám trong hub_map.json: [u, v, w, lật] (bản cũ, một hình "cloud") hoặc [u, v, w, lật, hình, tông] (mây mềm 2026-11-28,
+        // ArtGen/Islands/sanh_moi/may_mem_sanh.py: hình theo "cloudArt", tông đậm nhạt ghi vào màu Image, DayNight nhân màu giờ lên).
+
+        internal static Sprite[] CloudArts(Dictionary<string, object> root)
+        {
+            var names = J.Arr(root, "cloudArt").Select(o => o as string).Where(s => !string.IsNullOrEmpty(s)).ToList();
+            if (names.Count == 0) names.Add(J.Str(root, "cloud"));
+            var arts = names.Select(n => AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + n + ".png")).ToArray();
+            for (int i = 0; i < arts.Length; i++)
+                if (!arts[i]) Debug.LogWarning("[Sảnh] Thiếu hình mây " + ArtDir + names[i] + ".png");
+            return arts;
+        }
+
+        // một đám mây: con của parent (neo giữa), toạ độ (u, v) của ảnh bản đồ so với gốc origin (u, v của điểm neo parent)
+        static Image Cloud(RectTransform parent, List<object> c, Sprite[] arts, float vw, float vh, Vector2 origin, bool click)
+        {
+            float u = System.Convert.ToSingle(c[0]), v = System.Convert.ToSingle(c[1]), w = System.Convert.ToSingle(c[2]);
+            bool flip = System.Convert.ToInt32(c[3]) == 1;
+            int a = c.Count > 4 ? Mathf.Clamp(System.Convert.ToInt32(c[4]), 0, arts.Length - 1) : 0;
+            float tone = c.Count > 5 ? System.Convert.ToSingle(c[5]) : 1;
+            var sp = arts.Length > 0 ? arts[a] : null;
+            var go = click
+                ? new GameObject("may", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(ClickCatcher))
+                : new GameObject("may", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            go.layer = LayerMask.NameToLayer("UI");
+            var crt = (RectTransform)go.transform;
+            crt.SetParent(parent, false);
+            crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0.5f);
+            float cw = w * vw;
+            crt.sizeDelta = new Vector2(cw, sp ? cw * sp.rect.height / sp.rect.width : cw * 0.53f);
+            crt.anchoredPosition = new Vector2((u - origin.x) * vw, (origin.y - v) * vh);
+            crt.localScale = new Vector3(flip ? -1 : 1, 1, 1);
+            var img = go.GetComponent<Image>();
+            img.sprite = sp;
+            img.color = new Color(tone, tone, tone, 1);
+            img.raycastTarget = click;
+            return img;
+        }
+
+        // mây vành rời (khoá "ring"), con của lớp ringRt (phủ cả ảnh bản đồ)
+        internal static Image[] RingClouds(RectTransform ringRt, Dictionary<string, object> root, Sprite[] arts, float vw, float vh) =>
+            J.Arr(root, "ring").Select(q => Cloud(ringRt, J.Arr(q), arts, vw, vh, new Vector2(0.5f, 0.5f), false)).ToArray();
+
+        // mây che một đảo (realms[].clouds), con của nhóm g neo ở điểm bấm c0 (u, v) của đảo; mỗi đám nhận chạm
+        internal static Image[] FogClouds(RectTransform g, Dictionary<string, object> realm, Sprite[] arts, float vw, float vh, Vector2 c0,
+            out ClickCatcher[] hits)
+        {
+            var imgs = J.Arr(realm, "clouds").Select(q => Cloud(g, J.Arr(q), arts, vw, vh, c0, true)).ToArray();
+            hits = imgs.Select(i => i.GetComponent<ClickCatcher>()).ToArray();
+            return imgs;
+        }
+
         static Image NewImg(Transform parent, string name, Sprite s, Color c, bool raycast)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -154,7 +207,7 @@ namespace PokiClash.EditorTools
             var root = J.Obj(MiniJson.Parse(json.text));
             var view = J.Arr(root, "view");
             float vw = System.Convert.ToSingle(view[0]), vh = System.Convert.ToSingle(view[1]);
-            var cloud = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + J.Str(root, "cloud") + ".png");
+            var cloudArts = CloudArts(root);
             var contents = PrefabUtility.LoadPrefabContents(HubPath);
             try
             {
@@ -345,29 +398,9 @@ namespace PokiClash.EditorTools
                     g.SetParent(fogRt, false);
                     g.anchorMin = g.anchorMax = new Vector2(c0.x, 1 - c0.y);
                     g.sizeDelta = Vector2.zero;
-                    var imgs = new List<Image>();
-                    var hits = new List<ClickCatcher>();
-                    foreach (var q in J.Arr(r, "clouds"))
-                    {
-                        var c = J.Arr(q);
-                        float u = System.Convert.ToSingle(c[0]), v = System.Convert.ToSingle(c[1]), w = System.Convert.ToSingle(c[2]);
-                        bool flip = System.Convert.ToInt32(c[3]) == 1;
-                        var go = new GameObject("may", typeof(RectTransform), typeof(Image), typeof(ClickCatcher));
-                        var crt = (RectTransform)go.transform;
-                        crt.SetParent(g, false);
-                        crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0.5f);
-                        float cw = w * vw;
-                        crt.sizeDelta = new Vector2(cw, cloud ? cw * cloud.rect.height / cloud.rect.width : cw * 0.53f);
-                        crt.anchoredPosition = new Vector2((u - c0.x) * vw, -(v - c0.y) * vh);
-                        crt.localScale = new Vector3(flip ? -1 : 1, 1, 1);
-                        var img = go.GetComponent<Image>();
-                        img.sprite = cloud;
-                        img.raycastTarget = true;
-                        imgs.Add(img);
-                        hits.Add(go.GetComponent<ClickCatcher>());
-                        total++;
-                    }
-                    groups.Add(new HubFog.Group { zone = e, root = g, clouds = imgs.ToArray(), hits = hits.ToArray() });
+                    var imgs = FogClouds(g, r, cloudArts, vw, vh, c0, out var hits);
+                    total += imgs.Length;
+                    groups.Add(new HubFog.Group { zone = e, root = g, clouds = imgs, hits = hits });
                 }
                 var fog = fogRt.gameObject.AddComponent<HubFog>();
                 fog.Setup(groups.ToArray());
@@ -384,26 +417,8 @@ namespace PokiClash.EditorTools
                 var ringCg = ringRt.GetComponent<CanvasGroup>();
                 ringCg.blocksRaycasts = false;
                 ringCg.interactable = false;
-                var ringImgs = new List<Image>();
-                foreach (var q in J.Arr(root, "ring"))
-                {
-                    var c = J.Arr(q);
-                    float u = System.Convert.ToSingle(c[0]), v = System.Convert.ToSingle(c[1]), w = System.Convert.ToSingle(c[2]);
-                    bool flip = System.Convert.ToInt32(c[3]) == 1;
-                    var go = new GameObject("may", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-                    var crt = (RectTransform)go.transform;
-                    crt.SetParent(ringRt, false);
-                    crt.anchorMin = crt.anchorMax = new Vector2(0.5f, 0.5f);
-                    float cw = w * vw;
-                    crt.sizeDelta = new Vector2(cw, cloud ? cw * cloud.rect.height / cloud.rect.width : cw * 0.53f);
-                    crt.anchoredPosition = new Vector2((u - 0.5f) * vw, (0.5f - v) * vh);
-                    crt.localScale = new Vector3(flip ? -1 : 1, 1, 1);
-                    var img = go.GetComponent<Image>();
-                    img.sprite = cloud;
-                    img.raycastTarget = false;
-                    ringImgs.Add(img);
-                }
-                ringRt.gameObject.AddComponent<CloudRing>().Setup(ringImgs.ToArray(), 290);
+                var ringImgs = RingClouds(ringRt, root, cloudArts, vw, vh);
+                ringRt.gameObject.AddComponent<CloudRing>().Setup(ringImgs, 290);
                 // theo giờ: mây vành rời và mây che đảo nhân DayCycle.CloudTint (dưới lớp nhuộm của sảnh) như mây đảo vùng đất
                 var dnc = contents.GetComponentInChildren<DayNight>(true);
                 if (dnc)
@@ -446,7 +461,7 @@ namespace PokiClash.EditorTools
                 // đèn đêm các đảo (đuốc, chỗ phát sáng) trên lớp nhuộm: gắn lại vào ảnh đảo vừa dựng
                 HubNightMenu.Apply(contents);
                 PrefabUtility.SaveAsPrefabAsset(contents, HubPath);
-                Debug.Log($"[Sảnh] Đã dựng bản đồ thế giới {vw}x{vh}, {groups.Count} đảo, {total} đám mây che, {ringImgs.Count} mây vành rời, {(bs != null ? bs.arraySize : 0)} công trình ra cột thẻ bên phải.");
+                Debug.Log($"[Sảnh] Đã dựng bản đồ thế giới {vw}x{vh}, {groups.Count} đảo, {total} đám mây che, {ringImgs.Length} mây vành rời, {(bs != null ? bs.arraySize : 0)} công trình ra cột thẻ bên phải.");
             }
             finally
             {

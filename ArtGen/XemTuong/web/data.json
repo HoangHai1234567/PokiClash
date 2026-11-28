@@ -1,0 +1,7027 @@
+{
+ "heroes": [
+  {
+   "id": "doc_giac",
+   "name": "Thiết Vệ",
+   "title": "Chiến binh sắt khiên giáo",
+   "line": "Dòng Thiết Vệ",
+   "elem": "Kim",
+   "rarity": "Common",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thiết Vệ Nhi",
+     "star": 1,
+     "v": "v/doc_giac_0.mp4",
+     "p": "p/doc_giac_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.967
+      ],
+      "dung": [
+       1.967,
+       4.967
+      ],
+      "danh": [
+       4.967,
+       6.933
+      ],
+      "chieu": [
+       6.933,
+       9.7
+      ],
+      "tuyet": [
+       9.7,
+       14.233
+      ],
+      "trung": [
+       14.233,
+       15.833
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_chem2",
+       "fx_kim",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_chem",
+       "fx_no_nho",
+       "fx_kim",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_phep",
+       "fx_bua",
+       "fx_kim",
+       "hitCrit",
+       "stamp",
+       "fx_kim"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thiết Vệ",
+     "star": 6,
+     "v": "v/doc_giac_1.mp4",
+     "p": "p/doc_giac_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.967
+      ],
+      "dung": [
+       1.967,
+       4.967
+      ],
+      "danh": [
+       4.967,
+       6.933
+      ],
+      "chieu": [
+       6.933,
+       9.7
+      ],
+      "tuyet": [
+       9.7,
+       14.267
+      ],
+      "trung": [
+       14.267,
+       15.867
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_chem2",
+       "fx_kim",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_chem",
+       "fx_no_nho",
+       "fx_kim",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_phep",
+       "fx_bua",
+       "fx_kim",
+       "hitCrit",
+       "stamp",
+       "fx_kim",
+       "fx_kim"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "phi_thuong",
+   "name": "Thiết Cưa",
+   "title": "Tinh linh đuôi máy cưa",
+   "line": "Dòng Thiết Cưa",
+   "elem": "Kim",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thiết Cưa",
+     "star": 1,
+     "v": "v/phi_thuong_0.mp4",
+     "p": "p/phi_thuong_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.5
+      ],
+      "dung": [
+       2.5,
+       5.5
+      ],
+      "danh": [
+       5.5,
+       7.767
+      ],
+      "chieu": [
+       7.767,
+       10.333
+      ],
+      "tuyet": [
+       10.333,
+       16.0
+      ],
+      "trung": [
+       16.0,
+       17.6
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_cua",
+       "fx_kim",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_cua",
+       "fx_kim",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_may_no",
+       "fx_cua",
+       "hitCrit",
+       "stamp",
+       "fx_kim",
+       "fx_kim",
+       "fx_kim",
+       "fx_kim",
+       "fx_cua",
+       "fx_kim",
+       "fx_kim",
+       "fx_kim"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thiết Cưa",
+     "star": 6,
+     "v": "v/phi_thuong_1.mp4",
+     "p": "p/phi_thuong_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.5
+      ],
+      "dung": [
+       2.5,
+       5.5
+      ],
+      "danh": [
+       5.5,
+       7.767
+      ],
+      "chieu": [
+       7.767,
+       10.333
+      ],
+      "tuyet": [
+       10.333,
+       16.0
+      ],
+      "trung": [
+       16.0,
+       17.6
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_cua",
+       "fx_kim",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_cua",
+       "fx_kim",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_may_no",
+       "fx_cua",
+       "hitCrit",
+       "stamp",
+       "fx_kim",
+       "fx_kim",
+       "fx_kim",
+       "fx_kim",
+       "fx_cua",
+       "fx_kim",
+       "fx_kim",
+       "fx_kim"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "bo_ngua",
+   "name": "Thiết Khoáng",
+   "title": "Tinh linh quặng sắt chui đất",
+   "line": "Dòng Thiết Khoáng",
+   "elem": "Kim",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thiết Khoáng Nhi",
+     "star": 1,
+     "v": "v/bo_ngua_0.mp4",
+     "p": "p/bo_ngua_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.767
+      ],
+      "dung": [
+       2.767,
+       5.767
+      ],
+      "danh": [
+       5.767,
+       7.767
+      ],
+      "chieu": [
+       7.767,
+       10.567
+      ],
+      "tuyet": [
+       10.567,
+       15.6
+      ],
+      "trung": [
+       15.6,
+       17.2
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_da_vo",
+       "fx_huc",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_da_vo",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_huc",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thiết Khoáng",
+     "star": 6,
+     "v": "v/bo_ngua_1.mp4",
+     "p": "p/bo_ngua_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.767
+      ],
+      "dung": [
+       2.767,
+       5.767
+      ],
+      "danh": [
+       5.767,
+       8.233
+      ],
+      "chieu": [
+       8.233,
+       11.3
+      ],
+      "tuyet": [
+       11.3,
+       16.967
+      ],
+      "trung": [
+       16.967,
+       18.567
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_da_vo",
+       "fx_huc",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_da_vo",
+       "hit",
+       "fx_da_vo",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_huc",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "bo_cap",
+   "name": "Thiết Tinh",
+   "title": "Tinh linh tinh thể sắt",
+   "line": "Dòng Thiết Tinh",
+   "elem": "Kim",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thiết Tinh Nhi",
+     "star": 1,
+     "v": "v/bo_cap_0.mp4",
+     "p": "p/bo_cap_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.2
+      ],
+      "dung": [
+       1.2,
+       4.2
+      ],
+      "danh": [
+       4.2,
+       6.2
+      ],
+      "chieu": [
+       6.2,
+       9.767
+      ],
+      "tuyet": [
+       9.767,
+       14.6
+      ],
+      "trung": [
+       14.6,
+       16.2
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_huc",
+       "fx_pha_le",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_phep",
+       "fx_pha_le",
+       "hit",
+       "fx_pha_le",
+       "fx_pha_le",
+       "fx_pha_le"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_da_lon",
+       "fx_pha_le",
+       "hitCrit",
+       "stamp",
+       "fx_pha_le"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thiết Tinh",
+     "star": 6,
+     "v": "v/bo_cap_1.mp4",
+     "p": "p/bo_cap_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.2
+      ],
+      "dung": [
+       1.2,
+       4.2
+      ],
+      "danh": [
+       4.2,
+       6.2
+      ],
+      "chieu": [
+       6.2,
+       9.767
+      ],
+      "tuyet": [
+       9.767,
+       14.667
+      ],
+      "trung": [
+       14.667,
+       16.267
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_huc",
+       "fx_pha_le",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_phep",
+       "fx_pha_le",
+       "hit",
+       "fx_pha_le",
+       "fx_pha_le",
+       "fx_pha_le",
+       "fx_pha_le"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_da_lon",
+       "fx_pha_le",
+       "hitCrit",
+       "stamp",
+       "fx_pha_le"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "khien_bac",
+   "name": "Quỷ Xích",
+   "title": "Quỷ béo móc xích lửa",
+   "line": "Dòng Quỷ Xích",
+   "elem": "Kim",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Quỷ Xích Nhi",
+     "star": 1,
+     "v": "v/khien_bac_0.mp4",
+     "p": "p/khien_bac_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.6
+      ],
+      "chieu": [
+       7.6,
+       10.3
+      ],
+      "tuyet": [
+       10.3,
+       15.367
+      ],
+      "trung": [
+       15.367,
+       16.967
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_xich",
+       "hit",
+       "fx_bua"
+      ],
+      "chieu": [
+       "card",
+       "fx_xich",
+       "fx_xich",
+       "fx_kim",
+       "hit",
+       "fx_xich"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_xich",
+       "fx_lua_bay",
+       "fx_xich",
+       "fx_no",
+       "fx_phun_lua",
+       "hitCrit",
+       "stamp",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Quỷ Xích",
+     "star": 6,
+     "v": "v/khien_bac_1.mp4",
+     "p": "p/khien_bac_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.6
+      ],
+      "chieu": [
+       7.6,
+       10.3
+      ],
+      "tuyet": [
+       10.3,
+       15.367
+      ],
+      "trung": [
+       15.367,
+       16.967
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_xich",
+       "hit",
+       "fx_bua"
+      ],
+      "chieu": [
+       "card",
+       "fx_xich",
+       "fx_xich",
+       "fx_kim",
+       "hit",
+       "fx_xich"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_xich",
+       "fx_lua_bay",
+       "fx_xich",
+       "fx_no",
+       "fx_phun_lua",
+       "hitCrit",
+       "stamp",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "chien_than",
+   "name": "Sói Giáp",
+   "title": "Sói chiến binh khiên búa",
+   "line": "Dòng Sói Giáp",
+   "elem": "Kim",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Sói Giáp Con",
+     "star": 1,
+     "v": "v/chien_than_0.mp4",
+     "p": "p/chien_than_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.567
+      ],
+      "dung": [
+       2.567,
+       5.567
+      ],
+      "danh": [
+       5.567,
+       7.7
+      ],
+      "chieu": [
+       7.7,
+       10.567
+      ],
+      "tuyet": [
+       10.567,
+       15.067
+      ],
+      "trung": [
+       15.067,
+       16.667
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_da_vo",
+       "fx_bua",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_bua",
+       "hit",
+       "whoosh"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_het",
+       "fx_gio",
+       "hitCrit",
+       "stamp",
+       "fx_bua",
+       "fx_huc"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Sói Giáp",
+     "star": 6,
+     "v": "v/chien_than_1.mp4",
+     "p": "p/chien_than_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.567
+      ],
+      "dung": [
+       2.567,
+       5.567
+      ],
+      "danh": [
+       5.567,
+       7.733
+      ],
+      "chieu": [
+       7.733,
+       10.6
+      ],
+      "tuyet": [
+       10.6,
+       15.133
+      ],
+      "trung": [
+       15.133,
+       16.733
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_da_vo",
+       "fx_bua",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_bua",
+       "hit",
+       "whoosh"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_het",
+       "fx_gio",
+       "hitCrit",
+       "stamp",
+       "fx_bua",
+       "fx_huc"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "ung_thep",
+   "name": "Pháo Giáp",
+   "title": "Thú giáp pháo công thành",
+   "line": "Dòng Pháo Giáp",
+   "elem": "Kim",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Pháo Giáp Nhi",
+     "star": 1,
+     "v": "v/ung_thep_0.mp4",
+     "p": "p/ung_thep_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.3
+      ],
+      "chieu": [
+       7.3,
+       10.733
+      ],
+      "tuyet": [
+       10.733,
+       16.133
+      ],
+      "trung": [
+       16.133,
+       17.733
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_phao",
+       "fx_no",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_phao",
+       "fx_phao",
+       "fx_phao",
+       "fx_phao",
+       "fx_ten_lua",
+       "fx_phao",
+       "fx_no_nho",
+       "hit",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_phao",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp",
+       "fx_dien"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Pháo Giáp",
+     "star": 6,
+     "v": "v/ung_thep_1.mp4",
+     "p": "p/ung_thep_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.3
+      ],
+      "chieu": [
+       7.3,
+       10.733
+      ],
+      "tuyet": [
+       10.733,
+       16.133
+      ],
+      "trung": [
+       16.133,
+       17.733
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_phao",
+       "fx_no",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_phao",
+       "fx_phao",
+       "fx_phao",
+       "fx_phao",
+       "fx_ten_lua",
+       "fx_phao",
+       "fx_no_nho",
+       "hit",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_phao",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp",
+       "fx_dien"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "thiet_phu",
+   "name": "Thần Cơ",
+   "title": "Cỗ máy hủy diệt cổ đại",
+   "line": "Dòng Thần Cơ",
+   "elem": "Kim",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thần Cơ Nhi",
+     "star": 1,
+     "v": "v/thiet_phu_0.mp4",
+     "p": "p/thiet_phu_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.7
+      ],
+      "chieu": [
+       7.7,
+       11.433
+      ],
+      "tuyet": [
+       11.433,
+       15.833
+      ],
+      "trung": [
+       15.833,
+       17.433
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_tu",
+       "fx_nha_tia",
+       "fx_no_nho",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_dien",
+       "fx_no_nam",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_ten_lua",
+       "fx_ten_lua",
+       "hitCrit",
+       "stamp",
+       "fx_no",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thần Cơ",
+     "star": 6,
+     "v": "v/thiet_phu_1.mp4",
+     "p": "p/thiet_phu_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.7
+      ],
+      "chieu": [
+       7.7,
+       11.433
+      ],
+      "tuyet": [
+       11.433,
+       15.833
+      ],
+      "trung": [
+       15.833,
+       17.433
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_tu",
+       "fx_nha_tia",
+       "fx_no_nho",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_dien",
+       "fx_no_nam",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_ten_lua",
+       "fx_ten_lua",
+       "hitCrit",
+       "stamp",
+       "fx_no",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "tam_kiem",
+   "name": "Vong Kỵ",
+   "title": "Kỵ sĩ cổ đại bị nguyền",
+   "line": "Dòng Vong Kỵ",
+   "elem": "Kim",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Vong Kỵ Nhi",
+     "star": 1,
+     "v": "v/tam_kiem_0.mp4",
+     "p": "p/tam_kiem_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.067
+      ],
+      "dung": [
+       3.067,
+       6.067
+      ],
+      "danh": [
+       6.067,
+       8.167
+      ],
+      "chieu": [
+       8.167,
+       11.2
+      ],
+      "tuyet": [
+       11.2,
+       16.8
+      ],
+      "trung": [
+       16.8,
+       18.4
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_hon",
+       "fx_chem2",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_hon",
+       "fx_hon",
+       "fx_chem2",
+       "hit",
+       "fx_chem2"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_hon",
+       "fx_tu",
+       "fx_chem",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Vong Kỵ",
+     "star": 6,
+     "v": "v/tam_kiem_1.mp4",
+     "p": "p/tam_kiem_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.067
+      ],
+      "dung": [
+       3.067,
+       6.067
+      ],
+      "danh": [
+       6.067,
+       8.167
+      ],
+      "chieu": [
+       8.167,
+       11.2
+      ],
+      "tuyet": [
+       11.2,
+       16.8
+      ],
+      "trung": [
+       16.8,
+       18.4
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_hon",
+       "fx_chem2",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_hon",
+       "fx_hon",
+       "fx_chem2",
+       "hit",
+       "fx_chem2",
+       "fx_chem2"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_hon",
+       "fx_tu",
+       "fx_chem",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "kim_nghe",
+   "name": "Nhật Vương",
+   "title": "Vua robot quyền trượng Mặt Trời",
+   "line": "Dòng Nhật Vương",
+   "elem": "Kim",
+   "rarity": "Legend",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Nhật Hoàng Tử",
+     "star": 1,
+     "v": "v/kim_nghe_0.mp4",
+     "p": "p/kim_nghe_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.667
+      ],
+      "dung": [
+       2.667,
+       5.667
+      ],
+      "danh": [
+       5.667,
+       7.933
+      ],
+      "chieu": [
+       7.933,
+       11.2
+      ],
+      "tuyet": [
+       11.2,
+       16.633
+      ],
+      "trung": [
+       16.633,
+       18.233
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_lua_bay",
+       "fx_da_lon",
+       "hit",
+       "fx_no"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_tia_troi",
+       "fx_phep",
+       "hit",
+       "fx_no"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_tu",
+       "fx_phep",
+       "fx_thien_thach_roi",
+       "fx_thien_thach",
+       "fx_thien_thach",
+       "fx_no_nam",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Nhật Vương",
+     "star": 6,
+     "v": "v/kim_nghe_1.mp4",
+     "p": "p/kim_nghe_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.667
+      ],
+      "dung": [
+       2.667,
+       5.667
+      ],
+      "danh": [
+       5.667,
+       7.933
+      ],
+      "chieu": [
+       7.933,
+       11.2
+      ],
+      "tuyet": [
+       11.2,
+       16.633
+      ],
+      "trung": [
+       16.633,
+       18.233
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_lua_bay",
+       "fx_da_lon",
+       "hit",
+       "fx_no"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_tia_troi",
+       "fx_phep",
+       "hit",
+       "fx_no"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_tu",
+       "fx_phep",
+       "fx_thien_thach_roi",
+       "fx_thien_thach",
+       "fx_thien_thach",
+       "fx_no_nam",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "mam_u",
+   "name": "Mầm Ú",
+   "title": "Tinh linh hạt mầm bụng bự",
+   "line": "Dòng Mầm Ú",
+   "elem": "Moc",
+   "rarity": "Common",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Hạt Ú",
+     "star": 1,
+     "v": "v/mam_u_0.mp4",
+     "p": "p/mam_u_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.233
+      ],
+      "dung": [
+       2.233,
+       5.233
+      ],
+      "danh": [
+       5.233,
+       7.567
+      ],
+      "chieu": [
+       7.567,
+       10.733
+      ],
+      "tuyet": [
+       10.733,
+       15.2
+      ],
+      "trung": [
+       15.2,
+       16.8
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_la",
+       "hit",
+       "fx_chem2",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_huc",
+       "fx_la",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Mầm Ú",
+     "star": 6,
+     "v": "v/mam_u_1.mp4",
+     "p": "p/mam_u_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.233
+      ],
+      "dung": [
+       2.233,
+       5.233
+      ],
+      "danh": [
+       5.233,
+       7.567
+      ],
+      "chieu": [
+       7.567,
+       10.733
+      ],
+      "tuyet": [
+       10.733,
+       15.233
+      ],
+      "trung": [
+       15.233,
+       16.833
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_la",
+       "fx_chem2",
+       "hit",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_huc",
+       "fx_la",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 2,
+     "name": "Hoa Ú",
+     "star": 11,
+     "v": "v/mam_u_2.mp4",
+     "p": "p/mam_u_2.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.233
+      ],
+      "dung": [
+       2.233,
+       5.233
+      ],
+      "danh": [
+       5.233,
+       7.567
+      ],
+      "chieu": [
+       7.567,
+       10.733
+      ],
+      "tuyet": [
+       10.733,
+       15.267
+      ],
+      "trung": [
+       15.267,
+       16.867
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_la",
+       "fx_chem2",
+       "hit",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_huc",
+       "fx_la",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "tien_la",
+   "name": "Cầu Gai",
+   "title": "Xương rồng tròn háu đớp",
+   "line": "Dòng Cầu Gai",
+   "elem": "Moc",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Cầu Gai Nhí",
+     "star": 1,
+     "v": "v/tien_la_0.mp4",
+     "p": "p/tien_la_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.633
+      ],
+      "dung": [
+       2.633,
+       5.633
+      ],
+      "danh": [
+       5.633,
+       8.0
+      ],
+      "chieu": [
+       8.0,
+       11.1
+      ],
+      "tuyet": [
+       11.1,
+       16.5
+      ],
+      "trung": [
+       16.5,
+       18.1
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_dong_dat",
+       "fx_da_vo",
+       "hit",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "whoosh",
+       "fx_huc",
+       "fx_da_vo",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Cầu Gai",
+     "star": 6,
+     "v": "v/tien_la_1.mp4",
+     "p": "p/tien_la_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.633
+      ],
+      "dung": [
+       2.633,
+       5.633
+      ],
+      "danh": [
+       5.633,
+       8.0
+      ],
+      "chieu": [
+       8.0,
+       11.1
+      ],
+      "tuyet": [
+       11.1,
+       16.533
+      ],
+      "trung": [
+       16.533,
+       18.133
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_dong_dat",
+       "fx_da_vo",
+       "hit",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "whoosh",
+       "fx_huc",
+       "fx_da_vo",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "gac_da",
+   "name": "Gạc Đá",
+   "title": "Tượng cổ giữ rừng",
+   "line": "Dòng Gạc Đá",
+   "elem": "Moc",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Mầm Đá",
+     "star": 1,
+     "v": "v/gac_da_0.mp4",
+     "p": "p/gac_da_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.733
+      ],
+      "dung": [
+       2.733,
+       5.733
+      ],
+      "danh": [
+       5.733,
+       8.1
+      ],
+      "chieu": [
+       8.1,
+       11.2
+      ],
+      "tuyet": [
+       11.2,
+       15.733
+      ],
+      "trung": [
+       15.733,
+       17.333
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_da_lon",
+       "hit",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_gio",
+       "fx_la",
+       "fx_no_nho",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Gạc Đá",
+     "star": 6,
+     "v": "v/gac_da_1.mp4",
+     "p": "p/gac_da_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.733
+      ],
+      "dung": [
+       2.733,
+       5.733
+      ],
+      "danh": [
+       5.733,
+       8.1
+      ],
+      "chieu": [
+       8.1,
+       11.2
+      ],
+      "tuyet": [
+       11.2,
+       15.8
+      ],
+      "trung": [
+       15.8,
+       17.4
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_da_lon",
+       "hit",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_gio",
+       "fx_la",
+       "fx_no_nho",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "bom_la",
+   "name": "Lộc Phong",
+   "title": "Hươu gỗ rừng phong",
+   "line": "Dòng Lộc Phong",
+   "elem": "Moc",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Gốc Ngơ",
+     "star": 1,
+     "v": "v/bom_la_0.mp4",
+     "p": "p/bom_la_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.567
+      ],
+      "dung": [
+       2.567,
+       5.567
+      ],
+      "danh": [
+       5.567,
+       7.7
+      ],
+      "chieu": [
+       7.7,
+       11.067
+      ],
+      "tuyet": [
+       11.067,
+       15.633
+      ],
+      "trung": [
+       15.633,
+       17.233
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_nha_tia",
+       "fx_la",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_huc",
+       "fx_no",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Lộc Phong",
+     "star": 6,
+     "v": "v/bom_la_1.mp4",
+     "p": "p/bom_la_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.833
+      ],
+      "dung": [
+       2.833,
+       5.833
+      ],
+      "danh": [
+       5.833,
+       8.2
+      ],
+      "chieu": [
+       8.2,
+       11.733
+      ],
+      "tuyet": [
+       11.733,
+       16.7
+      ],
+      "trung": [
+       16.7,
+       18.3
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_nha_tia",
+       "hit",
+       "fx_la"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_huc",
+       "fx_no",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "gio_loc",
+   "name": "Linh Điểu",
+   "title": "Chim thần giữ rừng",
+   "line": "Dòng Linh Điểu",
+   "elem": "Moc",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Điểu Nhi",
+     "star": 1,
+     "v": "v/gio_loc_0.mp4",
+     "p": "p/gio_loc_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.467
+      ],
+      "chieu": [
+       7.467,
+       10.833
+      ],
+      "tuyet": [
+       10.833,
+       15.267
+      ],
+      "trung": [
+       15.267,
+       16.867
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_la",
+       "hit",
+       "fx_chem2",
+       "fx_chem2"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_thien_thach_roi",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Linh Điểu",
+     "star": 6,
+     "v": "v/gio_loc_1.mp4",
+     "p": "p/gio_loc_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.467
+      ],
+      "chieu": [
+       7.467,
+       10.833
+      ],
+      "tuyet": [
+       10.833,
+       15.267
+      ],
+      "trung": [
+       15.267,
+       16.867
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_la",
+       "hit",
+       "fx_chem2",
+       "fx_chem2"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_thien_thach_roi",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "phong_linh",
+   "name": "Lâm Tượng",
+   "title": "Ma mút cõng rừng",
+   "line": "Dòng Lâm Tượng",
+   "elem": "Moc",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Tượng Mầm",
+     "star": 1,
+     "v": "v/phong_linh_0.mp4",
+     "p": "p/phong_linh_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.9
+      ],
+      "dung": [
+       2.9,
+       5.9
+      ],
+      "danh": [
+       5.9,
+       8.067
+      ],
+      "chieu": [
+       8.067,
+       11.233
+      ],
+      "tuyet": [
+       11.233,
+       15.567
+      ],
+      "trung": [
+       15.567,
+       17.167
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_la",
+       "fx_huc",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_la",
+       "fx_chem2",
+       "hit",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "fx_la",
+       "fx_da_vo",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Lâm Tượng",
+     "star": 6,
+     "v": "v/phong_linh_1.mp4",
+     "p": "p/phong_linh_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.9
+      ],
+      "dung": [
+       2.9,
+       5.9
+      ],
+      "danh": [
+       5.9,
+       8.067
+      ],
+      "chieu": [
+       8.067,
+       11.233
+      ],
+      "tuyet": [
+       11.233,
+       15.633
+      ],
+      "trung": [
+       15.633,
+       17.233
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_la",
+       "fx_huc",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_la",
+       "hit",
+       "fx_chem2",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la",
+       "fx_la"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "fx_la",
+       "fx_da_vo",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "moc_tinh",
+   "name": "Giác Mộc",
+   "title": "Thú cổ thụ một sừng",
+   "line": "Dòng Giác Mộc",
+   "elem": "Moc",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Giác Mộc Non",
+     "star": 1,
+     "v": "v/moc_tinh_0.mp4",
+     "p": "p/moc_tinh_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.567
+      ],
+      "chieu": [
+       7.567,
+       11.467
+      ],
+      "tuyet": [
+       11.467,
+       17.067
+      ],
+      "trung": [
+       17.067,
+       18.667
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dong_dat",
+       "fx_da_vo",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_nha_tia",
+       "fx_no_nho",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_nha_tia",
+       "hitCrit",
+       "stamp",
+       "fx_no_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Giác Mộc",
+     "star": 6,
+     "v": "v/moc_tinh_1.mp4",
+     "p": "p/moc_tinh_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.567
+      ],
+      "chieu": [
+       7.567,
+       11.467
+      ],
+      "tuyet": [
+       11.467,
+       17.067
+      ],
+      "trung": [
+       17.067,
+       18.667
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dong_dat",
+       "fx_da_vo",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_nha_tia",
+       "fx_no_nho",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_nha_tia",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "long_vuot",
+   "name": "Long Vuốt",
+   "title": "Rồng lá vuốt sắc",
+   "line": "Dòng Long Vuốt",
+   "elem": "Moc",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Long Vuốt Con",
+     "star": 1,
+     "v": "v/long_vuot_0.mp4",
+     "p": "p/long_vuot_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.5
+      ],
+      "dung": [
+       2.5,
+       5.5
+      ],
+      "danh": [
+       5.5,
+       7.633
+      ],
+      "chieu": [
+       7.633,
+       11.467
+      ],
+      "tuyet": [
+       11.467,
+       16.4
+      ],
+      "trung": [
+       16.4,
+       18.0
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_la",
+       "fx_roi",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_huc",
+       "fx_la",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Long Vuốt",
+     "star": 6,
+     "v": "v/long_vuot_1.mp4",
+     "p": "p/long_vuot_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.5
+      ],
+      "dung": [
+       2.5,
+       5.5
+      ],
+      "danh": [
+       5.5,
+       7.633
+      ],
+      "chieu": [
+       7.633,
+       11.8
+      ],
+      "tuyet": [
+       11.8,
+       16.8
+      ],
+      "trung": [
+       16.8,
+       18.4
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_la",
+       "fx_roi",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_huc",
+       "fx_la",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "tho_hoang",
+   "name": "Voọc Tướng",
+   "title": "Kiếm khách giáp lá",
+   "line": "Dòng Voọc Tướng",
+   "elem": "Moc",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Voọc Non",
+     "star": 1,
+     "v": "v/tho_hoang_0.mp4",
+     "p": "p/tho_hoang_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.333
+      ],
+      "chieu": [
+       7.333,
+       10.767
+      ],
+      "tuyet": [
+       10.767,
+       15.767
+      ],
+      "trung": [
+       15.767,
+       17.367
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_chem",
+       "fx_chem2",
+       "hit",
+       "fx_chem2"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_bien_mat",
+       "fx_chem",
+       "hitCrit",
+       "stamp",
+       "fx_chem",
+       "fx_chem"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Voọc Tướng",
+     "star": 6,
+     "v": "v/tho_hoang_1.mp4",
+     "p": "p/tho_hoang_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.333
+      ],
+      "chieu": [
+       7.333,
+       10.767
+      ],
+      "tuyet": [
+       10.767,
+       15.833
+      ],
+      "trung": [
+       15.833,
+       17.433
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_chem",
+       "fx_chem2",
+       "hit",
+       "fx_chem2"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_bien_mat",
+       "fx_chem",
+       "hitCrit",
+       "stamp",
+       "fx_chem",
+       "fx_chem"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "thanh_long",
+   "name": "Thanh Long",
+   "title": "Thần thú phương Đông",
+   "line": "Dòng Thanh Long",
+   "elem": "Moc",
+   "rarity": "Legend",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thanh Long Con",
+     "star": 1,
+     "v": "v/thanh_long_0.mp4",
+     "p": "p/thanh_long_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.067
+      ],
+      "dung": [
+       2.067,
+       5.067
+      ],
+      "danh": [
+       5.067,
+       8.367
+      ],
+      "chieu": [
+       8.367,
+       11.4
+      ],
+      "tuyet": [
+       11.4,
+       16.467
+      ],
+      "trung": [
+       16.467,
+       18.067
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dong_dat",
+       "hit",
+       "fx_set"
+      ],
+      "chieu": [
+       "card",
+       "fx_gam",
+       "fx_song_am",
+       "fx_huc",
+       "hit",
+       "fx_huc",
+       "fx_huc"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_la",
+       "fx_chem2",
+       "hitCrit",
+       "stamp",
+       "fx_set",
+       "fx_chem2",
+       "fx_chem2",
+       "fx_chem2"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thanh Long",
+     "star": 6,
+     "v": "v/thanh_long_1.mp4",
+     "p": "p/thanh_long_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.067
+      ],
+      "dung": [
+       2.067,
+       5.067
+      ],
+      "danh": [
+       5.067,
+       8.367
+      ],
+      "chieu": [
+       8.367,
+       11.4
+      ],
+      "tuyet": [
+       11.4,
+       16.467
+      ],
+      "trung": [
+       16.467,
+       18.067
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dong_dat",
+       "hit",
+       "fx_set"
+      ],
+      "chieu": [
+       "card",
+       "fx_gam",
+       "fx_song_am",
+       "fx_huc",
+       "hit",
+       "fx_huc",
+       "fx_huc"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_la",
+       "fx_chem2",
+       "hitCrit",
+       "stamp",
+       "fx_set",
+       "fx_chem2",
+       "fx_chem2",
+       "fx_chem2"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 2,
+     "name": "Lôi Thanh Long",
+     "star": 11,
+     "v": "v/thanh_long_2.mp4",
+     "p": "p/thanh_long_2.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.067
+      ],
+      "dung": [
+       2.067,
+       5.067
+      ],
+      "danh": [
+       5.067,
+       8.367
+      ],
+      "chieu": [
+       8.367,
+       11.4
+      ],
+      "tuyet": [
+       11.4,
+       16.467
+      ],
+      "trung": [
+       16.467,
+       18.067
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dong_dat",
+       "hit",
+       "fx_set"
+      ],
+      "chieu": [
+       "card",
+       "fx_gam",
+       "fx_song_am",
+       "fx_huc",
+       "hit",
+       "fx_huc",
+       "fx_huc"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_la",
+       "fx_chem2",
+       "hitCrit",
+       "stamp",
+       "fx_set",
+       "fx_chem2",
+       "fx_chem2",
+       "fx_chem2"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "thach_giai",
+   "name": "Thạch Giải",
+   "title": "Cua ẩn sĩ nhà đá",
+   "line": "Dòng Thạch Giải",
+   "elem": "Thuy",
+   "rarity": "Common",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thạch Giải",
+     "star": 1,
+     "v": "v/thach_giai_0.mp4",
+     "p": "p/thach_giai_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.2
+      ],
+      "dung": [
+       1.2,
+       4.2
+      ],
+      "danh": [
+       4.2,
+       6.467
+      ],
+      "chieu": [
+       6.467,
+       9.433
+      ],
+      "tuyet": [
+       9.433,
+       13.6
+      ],
+      "trung": [
+       13.6,
+       15.2
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "hit",
+       "fx_nuoc",
+       "fx_bong",
+       "fx_bong"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_bong",
+       "hitCrit",
+       "stamp",
+       "fx_nuoc_lon",
+       "fx_nuoc_lon",
+       "fx_nuoc_lon",
+       "fx_nuoc_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thạch Thành Giải",
+     "star": 6,
+     "v": "v/thach_giai_1.mp4",
+     "p": "p/thach_giai_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.3
+      ],
+      "dung": [
+       1.3,
+       4.3
+      ],
+      "danh": [
+       4.3,
+       6.667
+      ],
+      "chieu": [
+       6.667,
+       9.833
+      ],
+      "tuyet": [
+       9.833,
+       14.333
+      ],
+      "trung": [
+       14.333,
+       15.933
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "fx_nuoc",
+       "hit",
+       "fx_bong",
+       "fx_bong"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_bong",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp",
+       "fx_nuoc_lon",
+       "fx_nuoc_lon",
+       "fx_nuoc_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "ca_den",
+   "name": "Hải Đăng",
+   "title": "Cá đèn lồng vực sâu",
+   "line": "Dòng Hải Đăng",
+   "elem": "Thuy",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Lồng Đèn",
+     "star": 1,
+     "v": "v/ca_den_0.mp4",
+     "p": "p/ca_den_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.4
+      ],
+      "dung": [
+       1.4,
+       4.4
+      ],
+      "danh": [
+       4.4,
+       6.367
+      ],
+      "chieu": [
+       6.367,
+       9.333
+      ],
+      "tuyet": [
+       9.333,
+       13.167
+      ],
+      "trung": [
+       13.167,
+       14.767
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "fx_nuoc_lon",
+       "fx_no_nho",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_tia_nuoc",
+       "hitCrit",
+       "stamp",
+       "fx_nuoc_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Hải Đăng",
+     "star": 6,
+     "v": "v/ca_den_1.mp4",
+     "p": "p/ca_den_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.533
+      ],
+      "dung": [
+       1.533,
+       4.533
+      ],
+      "danh": [
+       4.533,
+       6.633
+      ],
+      "chieu": [
+       6.633,
+       9.7
+      ],
+      "tuyet": [
+       9.7,
+       13.667
+      ],
+      "trung": [
+       13.667,
+       15.267
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "hit",
+       "fx_nuoc_lon",
+       "fx_no_nho"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_tia_nuoc",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "ha_ba",
+   "name": "Sò Ngoạm",
+   "title": "Sò đột biến lưỡi dài",
+   "line": "Dòng Sò Ngoạm",
+   "elem": "Thuy",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Sò Háu",
+     "star": 1,
+     "v": "v/ha_ba_0.mp4",
+     "p": "p/ha_ba_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.2
+      ],
+      "dung": [
+       1.2,
+       4.2
+      ],
+      "danh": [
+       4.2,
+       6.267
+      ],
+      "chieu": [
+       6.267,
+       8.867
+      ],
+      "tuyet": [
+       8.867,
+       12.1
+      ],
+      "trung": [
+       12.1,
+       13.7
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "fx_nuoc_lon",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_nuoc_lon",
+       "fx_huc",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Sò Ngoạm",
+     "star": 6,
+     "v": "v/ha_ba_1.mp4",
+     "p": "p/ha_ba_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.3
+      ],
+      "dung": [
+       1.3,
+       4.3
+      ],
+      "danh": [
+       4.3,
+       6.433
+      ],
+      "chieu": [
+       6.433,
+       9.167
+      ],
+      "tuyet": [
+       9.167,
+       12.567
+      ],
+      "trung": [
+       12.567,
+       14.167
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "fx_nuoc_lon",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_nuoc_lon",
+       "fx_huc",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "ti_tach",
+   "name": "Tí Tách",
+   "title": "Võ sĩ giọt mưa",
+   "line": "Dòng Tí Tách",
+   "elem": "Thuy",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Tí Tách",
+     "star": 1,
+     "v": "v/ti_tach_0.mp4",
+     "p": "p/ti_tach_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.2
+      ],
+      "dung": [
+       1.2,
+       4.2
+      ],
+      "danh": [
+       4.2,
+       6.267
+      ],
+      "chieu": [
+       6.267,
+       9.233
+      ],
+      "tuyet": [
+       9.233,
+       13.067
+      ],
+      "trung": [
+       13.067,
+       14.667
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "fx_nuoc",
+       "hit",
+       "fx_nuoc",
+       "fx_nuoc",
+       "fx_nuoc"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_nuoc_lon",
+       "fx_huc",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Sóng Thần",
+     "star": 6,
+     "v": "v/ti_tach_1.mp4",
+     "p": "p/ti_tach_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.3
+      ],
+      "dung": [
+       1.3,
+       4.3
+      ],
+      "danh": [
+       4.3,
+       6.467
+      ],
+      "chieu": [
+       6.467,
+       9.533
+      ],
+      "tuyet": [
+       9.533,
+       13.667
+      ],
+      "trung": [
+       13.667,
+       15.267
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "fx_nuoc",
+       "hit",
+       "fx_nuoc",
+       "fx_nuoc",
+       "fx_nuoc"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_nuoc_lon",
+       "fx_huc",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "so_ngoc",
+   "name": "Bát Trảo",
+   "title": "Bạch tuộc quái vật gọi bầy",
+   "line": "Dòng Bát Trảo",
+   "elem": "Thuy",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Trảo Nhi",
+     "star": 1,
+     "v": "v/so_ngoc_0.mp4",
+     "p": "p/so_ngoc_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.667
+      ],
+      "dung": [
+       1.667,
+       4.667
+      ],
+      "danh": [
+       4.667,
+       6.8
+      ],
+      "chieu": [
+       6.8,
+       9.6
+      ],
+      "tuyet": [
+       9.6,
+       14.333
+      ],
+      "trung": [
+       14.333,
+       15.933
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "fx_nuoc",
+       "fx_bun",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_nuoc_lon",
+       "fx_huc",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Bát Trảo",
+     "star": 6,
+     "v": "v/so_ngoc_1.mp4",
+     "p": "p/so_ngoc_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.167
+      ],
+      "dung": [
+       3.167,
+       6.167
+      ],
+      "danh": [
+       6.167,
+       8.3
+      ],
+      "chieu": [
+       8.3,
+       11.1
+      ],
+      "tuyet": [
+       11.1,
+       16.1
+      ],
+      "trung": [
+       16.1,
+       17.7
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bong",
+       "fx_nuoc",
+       "fx_bun",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_nuoc_lon",
+       "fx_huc",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "giong_bao",
+   "name": "Giông Bão",
+   "title": "Kỳ giông gọi mưa",
+   "line": "Dòng Giông Bão",
+   "elem": "Thuy",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Giông Mưa",
+     "star": 1,
+     "v": "v/giong_bao_0.mp4",
+     "p": "p/giong_bao_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.867
+      ],
+      "chieu": [
+       6.867,
+       10.0
+      ],
+      "tuyet": [
+       10.0,
+       14.033
+      ],
+      "trung": [
+       14.033,
+       15.633
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_bong",
+       "fx_nuoc",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_loc",
+       "fx_nuoc_lon",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_loc",
+       "fx_mua",
+       "fx_nuoc_lon",
+       "fx_set",
+       "hitCrit",
+       "stamp",
+       "fx_nuoc",
+       "fx_nuoc",
+       "fx_nuoc"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Giông Bão",
+     "star": 6,
+     "v": "v/giong_bao_1.mp4",
+     "p": "p/giong_bao_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.8
+      ],
+      "dung": [
+       1.8,
+       4.8
+      ],
+      "danh": [
+       4.8,
+       7.133
+      ],
+      "chieu": [
+       7.133,
+       10.4
+      ],
+      "tuyet": [
+       10.4,
+       14.7
+      ],
+      "trung": [
+       14.7,
+       16.3
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_bong",
+       "hit",
+       "fx_nuoc"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_loc",
+       "fx_nuoc_lon",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_loc",
+       "fx_mua",
+       "hitCrit",
+       "stamp",
+       "fx_nuoc_lon",
+       "fx_set",
+       "fx_nuoc",
+       "fx_nuoc",
+       "fx_nuoc"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "han_ngac",
+   "name": "Hàn Ngạc",
+   "title": "Cá sấu băng vực sâu",
+   "line": "Dòng Hàn Ngạc",
+   "elem": "Thuy",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Ngạc Nhi",
+     "star": 1,
+     "v": "v/han_ngac_0.mp4",
+     "p": "p/han_ngac_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.867
+      ],
+      "dung": [
+       2.867,
+       5.867
+      ],
+      "danh": [
+       5.867,
+       7.9
+      ],
+      "chieu": [
+       7.9,
+       10.667
+      ],
+      "tuyet": [
+       10.667,
+       14.733
+      ],
+      "trung": [
+       14.733,
+       16.333
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_loc",
+       "fx_nuoc",
+       "hit",
+       "fx_nuoc"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_loc",
+       "fx_gio",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp",
+       "fx_pha_le"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Hàn Ngạc Vương",
+     "star": 6,
+     "v": "v/han_ngac_1.mp4",
+     "p": "p/han_ngac_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.867
+      ],
+      "dung": [
+       2.867,
+       5.867
+      ],
+      "danh": [
+       5.867,
+       7.9
+      ],
+      "chieu": [
+       7.9,
+       10.667
+      ],
+      "tuyet": [
+       10.667,
+       14.8
+      ],
+      "trung": [
+       14.8,
+       16.4
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_loc",
+       "fx_nuoc",
+       "hit",
+       "fx_nuoc"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_loc",
+       "fx_gio",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp",
+       "fx_pha_le"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "lien_kinh",
+   "name": "Thôn Kình",
+   "title": "Cá voi vô diện đuôi đá",
+   "line": "Dòng Thôn Kình",
+   "elem": "Thuy",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Kình Nhi",
+     "star": 1,
+     "v": "v/lien_kinh_0.mp4",
+     "p": "p/lien_kinh_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.033
+      ],
+      "dung": [
+       2.033,
+       5.033
+      ],
+      "danh": [
+       5.033,
+       7.2
+      ],
+      "chieu": [
+       7.2,
+       9.9
+      ],
+      "tuyet": [
+       9.9,
+       13.733
+      ],
+      "trung": [
+       13.733,
+       15.333
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_nuoc_lon",
+       "fx_huc",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_phep",
+       "fx_no",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thôn Kình",
+     "star": 6,
+     "v": "v/lien_kinh_1.mp4",
+     "p": "p/lien_kinh_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.467
+      ],
+      "chieu": [
+       7.467,
+       10.333
+      ],
+      "tuyet": [
+       10.333,
+       14.267
+      ],
+      "trung": [
+       14.267,
+       15.867
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_nuoc_lon",
+       "fx_huc",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_phep",
+       "fx_no",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "uyen_xa",
+   "name": "Uyên Xà",
+   "title": "Rắn đèn vực sâu",
+   "line": "Dòng Uyên Xà",
+   "elem": "Thuy",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Uyên Nhi",
+     "star": 1,
+     "v": "v/uyen_xa_0.mp4",
+     "p": "p/uyen_xa_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.3
+      ],
+      "dung": [
+       1.3,
+       4.3
+      ],
+      "danh": [
+       4.3,
+       6.2
+      ],
+      "chieu": [
+       6.2,
+       9.067
+      ],
+      "tuyet": [
+       9.067,
+       12.2
+      ],
+      "trung": [
+       12.2,
+       13.8
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tia_nuoc",
+       "fx_nuoc_lon",
+       "fx_dop",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_chem",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp",
+       "fx_chem2"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Uyên Xà",
+     "star": 6,
+     "v": "v/uyen_xa_1.mp4",
+     "p": "p/uyen_xa_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.367
+      ],
+      "dung": [
+       1.367,
+       4.367
+      ],
+      "danh": [
+       4.367,
+       6.4
+      ],
+      "chieu": [
+       6.4,
+       9.433
+      ],
+      "tuyet": [
+       9.433,
+       13.067
+      ],
+      "trung": [
+       13.067,
+       14.667
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tia_nuoc",
+       "fx_nuoc_lon",
+       "fx_dop",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_chem",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp",
+       "fx_chem2"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "hai_long",
+   "name": "Hải Long",
+   "title": "Rồng biển nhiều đầu",
+   "line": "Dòng Hải Long",
+   "elem": "Thuy",
+   "rarity": "Legend",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Hải Long Nhi",
+     "star": 1,
+     "v": "v/hai_long_0.mp4",
+     "p": "p/hai_long_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       5.233
+      ],
+      "dung": [
+       5.233,
+       8.233
+      ],
+      "danh": [
+       8.233,
+       10.833
+      ],
+      "chieu": [
+       10.833,
+       15.2
+      ],
+      "tuyet": [
+       15.2,
+       20.233
+      ],
+      "trung": [
+       20.233,
+       21.833
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_tia_nuoc",
+       "fx_nuoc_lon",
+       "hit",
+       "fx_nha_tia"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gam",
+       "fx_song",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Hải Long Tam Thủ",
+     "star": 6,
+     "v": "v/hai_long_1.mp4",
+     "p": "p/hai_long_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       5.233
+      ],
+      "dung": [
+       5.233,
+       8.233
+      ],
+      "danh": [
+       8.233,
+       10.833
+      ],
+      "chieu": [
+       10.833,
+       15.2
+      ],
+      "tuyet": [
+       15.2,
+       20.233
+      ],
+      "trung": [
+       20.233,
+       21.833
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_tia_nuoc",
+       "fx_nuoc_lon",
+       "hit",
+       "fx_nha_tia"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gam",
+       "fx_loc",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 2,
+     "name": "Hải Long Ngũ Đầu",
+     "star": 11,
+     "v": "v/hai_long_2.mp4",
+     "p": "p/hai_long_2.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       5.233
+      ],
+      "dung": [
+       5.233,
+       8.233
+      ],
+      "danh": [
+       8.233,
+       10.833
+      ],
+      "chieu": [
+       10.833,
+       15.2
+      ],
+      "tuyet": [
+       15.2,
+       20.233
+      ],
+      "trung": [
+       20.233,
+       21.833
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_tia_nuoc",
+       "fx_nuoc_lon",
+       "hit",
+       "fx_nha_tia",
+       "fx_nha_tia"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gam",
+       "fx_loc",
+       "fx_nuoc_lon",
+       "hitCrit",
+       "stamp",
+       "fx_nuoc"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "hoa_nhan",
+   "name": "Hỏa Nhãn",
+   "title": "Mắt lửa giáp nham",
+   "line": "Dòng Hỏa Nhãn",
+   "elem": "Hoa",
+   "rarity": "Common",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Nhãn Than",
+     "star": 1,
+     "v": "v/hoa_nhan_0.mp4",
+     "p": "p/hoa_nhan_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.633
+      ],
+      "dung": [
+       2.633,
+       5.633
+      ],
+      "danh": [
+       5.633,
+       7.9
+      ],
+      "chieu": [
+       7.9,
+       11.167
+      ],
+      "tuyet": [
+       11.167,
+       15.8
+      ],
+      "trung": [
+       15.8,
+       17.4
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_nha_tia",
+       "fx_phun_lua",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_loc",
+       "fx_lua_bay",
+       "fx_no_nho",
+       "hitCrit",
+       "stamp",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Hỏa Nhãn",
+     "star": 6,
+     "v": "v/hoa_nhan_1.mp4",
+     "p": "p/hoa_nhan_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.633
+      ],
+      "dung": [
+       2.633,
+       5.633
+      ],
+      "danh": [
+       5.633,
+       7.9
+      ],
+      "chieu": [
+       7.9,
+       11.167
+      ],
+      "tuyet": [
+       11.167,
+       16.267
+      ],
+      "trung": [
+       16.267,
+       17.867
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_nha_tia",
+       "fx_phun_lua",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_loc",
+       "fx_lua_bay",
+       "fx_no_nho",
+       "hitCrit",
+       "stamp",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "kim_su",
+   "name": "Hỏa Cung",
+   "title": "Quỷ lửa bắn cung",
+   "line": "Dòng Hỏa Cung",
+   "elem": "Hoa",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Hỏa Cung Nhi",
+     "star": 1,
+     "v": "v/kim_su_0.mp4",
+     "p": "p/kim_su_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.767
+      ],
+      "dung": [
+       1.767,
+       4.767
+      ],
+      "danh": [
+       4.767,
+       6.733
+      ],
+      "chieu": [
+       6.733,
+       9.867
+      ],
+      "tuyet": [
+       9.867,
+       14.867
+      ],
+      "trung": [
+       14.867,
+       16.467
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_no_nho",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "whoosh",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Hỏa Cung",
+     "star": 6,
+     "v": "v/kim_su_1.mp4",
+     "p": "p/kim_su_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.767
+      ],
+      "dung": [
+       1.767,
+       4.767
+      ],
+      "danh": [
+       4.767,
+       6.733
+      ],
+      "chieu": [
+       6.733,
+       9.867
+      ],
+      "tuyet": [
+       9.867,
+       14.867
+      ],
+      "trung": [
+       14.867,
+       16.467
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_no_nho",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "whoosh",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "nham_than",
+   "name": "Nham Thần",
+   "title": "Chúa tể dung nham",
+   "line": "Dòng Nham Thần",
+   "elem": "Hoa",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Nham Con",
+     "star": 1,
+     "v": "v/nham_than_0.mp4",
+     "p": "p/nham_than_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.733
+      ],
+      "dung": [
+       2.733,
+       5.733
+      ],
+      "danh": [
+       5.733,
+       8.0
+      ],
+      "chieu": [
+       8.0,
+       11.233
+      ],
+      "tuyet": [
+       11.233,
+       16.0
+      ],
+      "trung": [
+       16.0,
+       17.6
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_no_nho",
+       "fx_da_vo"
+      ],
+      "chieu": [
+       "card",
+       "fx_phun_lua",
+       "fx_no_nho",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_lua_bay",
+       "fx_dong_dat",
+       "fx_huc",
+       "fx_no",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Nham Thần",
+     "star": 6,
+     "v": "v/nham_than_1.mp4",
+     "p": "p/nham_than_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.733
+      ],
+      "dung": [
+       2.733,
+       5.733
+      ],
+      "danh": [
+       5.733,
+       8.0
+      ],
+      "chieu": [
+       8.0,
+       11.233
+      ],
+      "tuyet": [
+       11.233,
+       16.0
+      ],
+      "trung": [
+       16.0,
+       17.6
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_no_nho",
+       "fx_da_vo"
+      ],
+      "chieu": [
+       "card",
+       "fx_phun_lua",
+       "fx_no_nho",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_lua_bay",
+       "fx_dong_dat",
+       "fx_huc",
+       "fx_no",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "su_tu_lua",
+   "name": "Tiểu Quỷ Lava",
+   "title": "Quỷ lửa cầm khiên",
+   "line": "Dòng Quỷ Lava",
+   "elem": "Hoa",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Tiểu Quỷ Lava",
+     "star": 1,
+     "v": "v/su_tu_lua_0.mp4",
+     "p": "p/su_tu_lua_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.667
+      ],
+      "chieu": [
+       6.667,
+       9.7
+      ],
+      "tuyet": [
+       9.7,
+       13.9
+      ],
+      "trung": [
+       13.9,
+       15.5
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_nha_tia",
+       "fx_phun_lua",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_no",
+       "fx_nham",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Hiệp Sĩ Dung Nham",
+     "star": 6,
+     "v": "v/su_tu_lua_1.mp4",
+     "p": "p/su_tu_lua_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.967
+      ],
+      "chieu": [
+       6.967,
+       10.4
+      ],
+      "tuyet": [
+       10.4,
+       14.6
+      ],
+      "trung": [
+       14.6,
+       16.2
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_nha_tia",
+       "fx_phun_lua",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_no",
+       "fx_nham",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 2,
+     "name": "Hiệp Sĩ Dung Nham",
+     "star": 11,
+     "v": "v/su_tu_lua_2.mp4",
+     "p": "p/su_tu_lua_2.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.967
+      ],
+      "chieu": [
+       6.967,
+       10.4
+      ],
+      "tuyet": [
+       10.4,
+       14.6
+      ],
+      "trung": [
+       14.6,
+       16.2
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_nha_tia",
+       "fx_phun_lua",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_no",
+       "fx_nham",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "nguu_quyen",
+   "name": "Hỏa Quy",
+   "title": "Rùa đá cõng lửa",
+   "line": "Dòng Hỏa Quy",
+   "elem": "Hoa",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Hỏa Quy Con",
+     "star": 1,
+     "v": "v/nguu_quyen_0.mp4",
+     "p": "p/nguu_quyen_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.133
+      ],
+      "dung": [
+       3.133,
+       6.133
+      ],
+      "danh": [
+       6.133,
+       8.667
+      ],
+      "chieu": [
+       8.667,
+       11.433
+      ],
+      "tuyet": [
+       11.433,
+       15.9
+      ],
+      "trung": [
+       15.9,
+       17.5
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Hỏa Quy",
+     "star": 6,
+     "v": "v/nguu_quyen_1.mp4",
+     "p": "p/nguu_quyen_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.133
+      ],
+      "dung": [
+       3.133,
+       6.133
+      ],
+      "danh": [
+       6.133,
+       8.667
+      ],
+      "chieu": [
+       8.667,
+       11.433
+      ],
+      "tuyet": [
+       11.433,
+       15.9
+      ],
+      "trung": [
+       15.9,
+       17.5
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "hong_lien",
+   "name": "Viêm Sư",
+   "title": "Pháp sư gọi cầu lửa",
+   "line": "Dòng Viêm Sư",
+   "elem": "Hoa",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Viêm Đồng",
+     "star": 1,
+     "v": "v/hong_lien_0.mp4",
+     "p": "p/hong_lien_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.867
+      ],
+      "chieu": [
+       6.867,
+       9.8
+      ],
+      "tuyet": [
+       9.8,
+       15.033
+      ],
+      "trung": [
+       15.033,
+       16.633
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_lua_bay",
+       "whoosh",
+       "fx_no_nho",
+       "hit",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Viêm Sư",
+     "star": 6,
+     "v": "v/hong_lien_1.mp4",
+     "p": "p/hong_lien_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.867
+      ],
+      "chieu": [
+       6.867,
+       9.8
+      ],
+      "tuyet": [
+       9.8,
+       15.033
+      ],
+      "trung": [
+       15.033,
+       16.633
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_lua_bay",
+       "whoosh",
+       "fx_no_nho",
+       "hit",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "hoa_tinh",
+   "name": "Bạch Viêm Hổ",
+   "title": "Bạch hổ cưỡi mây lửa",
+   "line": "Dòng Bạch Viêm Hổ",
+   "elem": "Hoa",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Viêm Hổ Nhi",
+     "star": 1,
+     "v": "v/hoa_tinh_0.mp4",
+     "p": "p/hoa_tinh_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.333
+      ],
+      "dung": [
+       1.333,
+       4.333
+      ],
+      "danh": [
+       4.333,
+       6.533
+      ],
+      "chieu": [
+       6.533,
+       9.867
+      ],
+      "tuyet": [
+       9.867,
+       14.0
+      ],
+      "trung": [
+       14.0,
+       15.6
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_no_nho",
+       "fx_chem2",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gam_thu",
+       "fx_song_am",
+       "fx_phun_lua",
+       "fx_no_nho",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_bien_mat",
+       "fx_chem",
+       "hitCrit",
+       "stamp",
+       "fx_chem",
+       "fx_chem"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Bạch Viêm Hổ",
+     "star": 6,
+     "v": "v/hoa_tinh_1.mp4",
+     "p": "p/hoa_tinh_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.333
+      ],
+      "dung": [
+       1.333,
+       4.333
+      ],
+      "danh": [
+       4.333,
+       6.533
+      ],
+      "chieu": [
+       6.533,
+       9.9
+      ],
+      "tuyet": [
+       9.9,
+       14.667
+      ],
+      "trung": [
+       14.667,
+       16.267
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_no_nho",
+       "fx_chem2",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gam_thu",
+       "fx_song_am",
+       "fx_phun_lua",
+       "hit",
+       "fx_no_nho"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_bien_mat",
+       "fx_chem",
+       "hitCrit",
+       "stamp",
+       "fx_chem",
+       "fx_no_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "huyen_viem",
+   "name": "Viêm Dũng",
+   "title": "Tượng binh đất nung lõi dung nham",
+   "line": "Dòng Viêm Dũng",
+   "elem": "Hoa",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Viêm Dũng Nhi",
+     "star": 1,
+     "v": "v/huyen_viem_0.mp4",
+     "p": "p/huyen_viem_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.9
+      ],
+      "dung": [
+       2.9,
+       5.9
+      ],
+      "danh": [
+       5.9,
+       8.2
+      ],
+      "chieu": [
+       8.2,
+       12.2
+      ],
+      "tuyet": [
+       12.2,
+       17.367
+      ],
+      "trung": [
+       17.367,
+       18.967
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_het",
+       "fx_chem2",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "whoosh",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Viêm Dũng",
+     "star": 6,
+     "v": "v/huyen_viem_1.mp4",
+     "p": "p/huyen_viem_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.9
+      ],
+      "dung": [
+       2.9,
+       5.9
+      ],
+      "danh": [
+       5.9,
+       8.2
+      ],
+      "chieu": [
+       8.2,
+       12.2
+      ],
+      "tuyet": [
+       12.2,
+       17.367
+      ],
+      "trung": [
+       17.367,
+       18.967
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_het",
+       "fx_chem2",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_tu",
+       "whoosh",
+       "fx_no_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "giap_long",
+   "name": "Viêm Đao",
+   "title": "Quỷ lửa vác đại đao",
+   "line": "Dòng Viêm Đao",
+   "elem": "Hoa",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Viêm Đao Nhi",
+     "star": 1,
+     "v": "v/giap_long_0.mp4",
+     "p": "p/giap_long_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.733
+      ],
+      "dung": [
+       2.733,
+       5.733
+      ],
+      "danh": [
+       5.733,
+       8.667
+      ],
+      "chieu": [
+       8.667,
+       12.3
+      ],
+      "tuyet": [
+       12.3,
+       17.1
+      ],
+      "trung": [
+       17.1,
+       18.7
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_huc",
+       "fx_dong_dat",
+       "fx_no_nho",
+       "fx_nham",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_het",
+       "fx_chem",
+       "fx_chem2",
+       "hitCrit",
+       "stamp",
+       "fx_no_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Viêm Đao",
+     "star": 6,
+     "v": "v/giap_long_1.mp4",
+     "p": "p/giap_long_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.733
+      ],
+      "dung": [
+       2.733,
+       5.733
+      ],
+      "danh": [
+       5.733,
+       8.667
+      ],
+      "chieu": [
+       8.667,
+       12.3
+      ],
+      "tuyet": [
+       12.3,
+       17.133
+      ],
+      "trung": [
+       17.133,
+       18.733
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_huc",
+       "fx_dong_dat",
+       "fx_no_nho",
+       "fx_nham",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_het",
+       "fx_chem",
+       "fx_chem2",
+       "hitCrit",
+       "stamp",
+       "fx_no_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "lan_hoa",
+   "name": "Hỏa Sơn Long",
+   "title": "Khủng long núi lửa hai sừng",
+   "line": "Dòng Hỏa Sơn Long",
+   "elem": "Hoa",
+   "rarity": "Legend",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Hỏa Sơn Nhi",
+     "star": 1,
+     "v": "v/lan_hoa_0.mp4",
+     "p": "p/lan_hoa_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.867
+      ],
+      "chieu": [
+       6.867,
+       9.933
+      ],
+      "tuyet": [
+       9.933,
+       14.6
+      ],
+      "trung": [
+       14.6,
+       16.2
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_nham",
+       "fx_da_vo",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_ten_lua",
+       "fx_ten_lua",
+       "fx_no_nho",
+       "hitCrit",
+       "stamp",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Hỏa Sơn Thú",
+     "star": 6,
+     "v": "v/lan_hoa_1.mp4",
+     "p": "p/lan_hoa_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.867
+      ],
+      "chieu": [
+       6.867,
+       9.933
+      ],
+      "tuyet": [
+       9.933,
+       14.933
+      ],
+      "trung": [
+       14.933,
+       16.533
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_nham",
+       "fx_da_vo",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_ten_lua",
+       "fx_ten_lua",
+       "hitCrit",
+       "stamp",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 2,
+     "name": "Hỏa Sơn Long",
+     "star": 11,
+     "v": "v/lan_hoa_2.mp4",
+     "p": "p/lan_hoa_2.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       1.7
+      ],
+      "dung": [
+       1.7,
+       4.7
+      ],
+      "danh": [
+       4.7,
+       6.867
+      ],
+      "chieu": [
+       6.867,
+       9.967
+      ],
+      "tuyet": [
+       9.967,
+       15.233
+      ],
+      "trung": [
+       15.233,
+       16.833
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_nham",
+       "fx_da_vo",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_tu",
+       "fx_lua_bay",
+       "fx_no",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_ten_lua",
+       "fx_ten_lua",
+       "hitCrit",
+       "stamp",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho",
+       "fx_no_nho"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "lung_vuong",
+   "name": "Sa Tích",
+   "title": "Thằn lằn áo choàng đất nung",
+   "line": "Dòng Sa Tích",
+   "elem": "Tho",
+   "rarity": "Common",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Sa Tích Nhi",
+     "star": 1,
+     "v": "v/lung_vuong_0.mp4",
+     "p": "p/lung_vuong_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.033
+      ],
+      "dung": [
+       2.033,
+       5.033
+      ],
+      "danh": [
+       5.033,
+       7.0
+      ],
+      "chieu": [
+       7.0,
+       9.767
+      ],
+      "tuyet": [
+       9.767,
+       13.733
+      ],
+      "trung": [
+       13.733,
+       15.333
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_dop"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_da_vo",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_loc",
+       "fx_da_lon",
+       "fx_da_vo",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Sa Tích",
+     "star": 6,
+     "v": "v/lung_vuong_1.mp4",
+     "p": "p/lung_vuong_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.033
+      ],
+      "dung": [
+       2.033,
+       5.033
+      ],
+      "danh": [
+       5.033,
+       7.0
+      ],
+      "chieu": [
+       7.0,
+       9.833
+      ],
+      "tuyet": [
+       9.833,
+       13.8
+      ],
+      "trung": [
+       13.8,
+       15.4
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_huc",
+       "fx_dop",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_da_vo",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_loc",
+       "fx_da_lon",
+       "fx_da_vo",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "ho_khoan",
+   "name": "Sa Long",
+   "title": "Rồng giáp sa thạch",
+   "line": "Dòng Sa Long",
+   "elem": "Tho",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Sa Long Nhi",
+     "star": 1,
+     "v": "v/ho_khoan_0.mp4",
+     "p": "p/ho_khoan_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.033
+      ],
+      "dung": [
+       2.033,
+       5.033
+      ],
+      "danh": [
+       5.033,
+       7.0
+      ],
+      "chieu": [
+       7.0,
+       9.333
+      ],
+      "tuyet": [
+       9.333,
+       13.4
+      ],
+      "trung": [
+       13.4,
+       15.0
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_chem2"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_chem",
+       "fx_chem2",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp",
+       "fx_da_vo"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Sa Long",
+     "star": 6,
+     "v": "v/ho_khoan_1.mp4",
+     "p": "p/ho_khoan_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.5
+      ],
+      "dung": [
+       2.5,
+       5.5
+      ],
+      "danh": [
+       5.5,
+       7.667
+      ],
+      "chieu": [
+       7.667,
+       10.433
+      ],
+      "tuyet": [
+       10.433,
+       14.467
+      ],
+      "trung": [
+       14.467,
+       16.067
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_chem2"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_chem",
+       "fx_chem2",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "fx_da_lon",
+       "fx_da_lon",
+       "fx_da_vo",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "thach_nhan",
+   "name": "Thạch Giáp",
+   "title": "Tatu mai đá hổ phách",
+   "line": "Dòng Thạch Giáp",
+   "elem": "Tho",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thạch Giáp Nhi",
+     "star": 1,
+     "v": "v/thach_nhan_0.mp4",
+     "p": "p/thach_nhan_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.033
+      ],
+      "dung": [
+       2.033,
+       5.033
+      ],
+      "danh": [
+       5.033,
+       6.933
+      ],
+      "chieu": [
+       6.933,
+       9.633
+      ],
+      "tuyet": [
+       9.633,
+       13.5
+      ],
+      "trung": [
+       13.5,
+       15.1
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_da_vo",
+       "fx_huc"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_da_vo",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_phep",
+       "fx_pha_le",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thạch Giáp",
+     "star": 6,
+     "v": "v/thach_nhan_1.mp4",
+     "p": "p/thach_nhan_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.1
+      ],
+      "dung": [
+       2.1,
+       5.1
+      ],
+      "danh": [
+       5.1,
+       7.1
+      ],
+      "chieu": [
+       7.1,
+       9.833
+      ],
+      "tuyet": [
+       9.833,
+       13.8
+      ],
+      "trung": [
+       13.8,
+       15.4
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_da_lon",
+       "fx_huc",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "whoosh",
+       "fx_pha_le",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_phep",
+       "hitCrit",
+       "stamp",
+       "fx_pha_le"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "cao_da",
+   "name": "Tê Thiềm",
+   "title": "Cóc tê giác đất nung",
+   "line": "Dòng Tê Thiềm",
+   "elem": "Tho",
+   "rarity": "Uncommon",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Tê Thiềm Nhi",
+     "star": 1,
+     "v": "v/cao_da_0.mp4",
+     "p": "p/cao_da_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.167
+      ],
+      "dung": [
+       2.167,
+       5.167
+      ],
+      "danh": [
+       5.167,
+       7.333
+      ],
+      "chieu": [
+       7.333,
+       10.067
+      ],
+      "tuyet": [
+       10.067,
+       14.367
+      ],
+      "trung": [
+       14.367,
+       15.967
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_da_vo",
+       "fx_huc",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "whoosh",
+       "fx_da_lon",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dong_dat",
+       "hitCrit",
+       "stamp",
+       "fx_huc",
+       "fx_da_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Tê Thiềm",
+     "star": 6,
+     "v": "v/cao_da_1.mp4",
+     "p": "p/cao_da_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.467
+      ],
+      "dung": [
+       2.467,
+       5.467
+      ],
+      "danh": [
+       5.467,
+       7.6
+      ],
+      "chieu": [
+       7.6,
+       10.367
+      ],
+      "tuyet": [
+       10.367,
+       14.667
+      ],
+      "trung": [
+       14.667,
+       16.267
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_huc",
+       "fx_pha_le"
+      ],
+      "chieu": [
+       "card",
+       "fx_gam_thu",
+       "whoosh",
+       "fx_da_lon",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_het",
+       "whoosh",
+       "fx_pha_le",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp",
+       "fx_pha_le",
+       "fx_pha_le"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "hat_de",
+   "name": "Cổ Vương",
+   "title": "Tượng vua cổ cầm trụ",
+   "line": "Dòng Cổ Vương",
+   "elem": "Tho",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Cổ Vương Nhi",
+     "star": 1,
+     "v": "v/hat_de_0.mp4",
+     "p": "p/hat_de_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.433
+      ],
+      "dung": [
+       2.433,
+       5.433
+      ],
+      "danh": [
+       5.433,
+       7.4
+      ],
+      "chieu": [
+       7.4,
+       10.1
+      ],
+      "tuyet": [
+       10.1,
+       14.033
+      ],
+      "trung": [
+       14.033,
+       15.633
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_da_vo",
+       "fx_huc",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "fx_da_lon",
+       "hit",
+       "fx_da_vo",
+       "fx_roi"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_la",
+       "fx_gio",
+       "hitCrit",
+       "stamp",
+       "fx_dong_dat",
+       "fx_da_lon"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Cổ Vương",
+     "star": 6,
+     "v": "v/hat_de_1.mp4",
+     "p": "p/hat_de_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.267
+      ],
+      "dung": [
+       3.267,
+       6.267
+      ],
+      "danh": [
+       6.267,
+       8.433
+      ],
+      "chieu": [
+       8.433,
+       11.567
+      ],
+      "tuyet": [
+       11.567,
+       16.333
+      ],
+      "trung": [
+       16.333,
+       17.933
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_da_lon",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "fx_da_lon",
+       "fx_da_vo",
+       "hit",
+       "fx_roi"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_la",
+       "fx_gio",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp",
+       "fx_da_vo",
+       "fx_da_vo"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "phu_van",
+   "name": "Sơn Viên",
+   "title": "Vượn núi đá bốn tay",
+   "line": "Dòng Sơn Viên",
+   "elem": "Tho",
+   "rarity": "Rare",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Sơn Viên",
+     "star": 1,
+     "v": "v/phu_van_0.mp4",
+     "p": "p/phu_van_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.133
+      ],
+      "dung": [
+       3.133,
+       6.133
+      ],
+      "danh": [
+       6.133,
+       8.567
+      ],
+      "chieu": [
+       8.567,
+       11.4
+      ],
+      "tuyet": [
+       11.4,
+       16.033
+      ],
+      "trung": [
+       16.033,
+       17.633
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_huc"
+      ],
+      "chieu": [
+       "card",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "fx_da_vo",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_het",
+       "fx_dong_dat",
+       "whoosh",
+       "fx_no",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Sơn Viên",
+     "star": 6,
+     "v": "v/phu_van_1.mp4",
+     "p": "p/phu_van_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.133
+      ],
+      "dung": [
+       3.133,
+       6.133
+      ],
+      "danh": [
+       6.133,
+       8.567
+      ],
+      "chieu": [
+       8.567,
+       11.4
+      ],
+      "tuyet": [
+       11.4,
+       16.033
+      ],
+      "trung": [
+       16.033,
+       17.633
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "hit",
+       "fx_huc"
+      ],
+      "chieu": [
+       "card",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "fx_da_vo",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_het",
+       "fx_dong_dat",
+       "whoosh",
+       "fx_no",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "ho_kim_cuong",
+   "name": "Bùn Ngoạm",
+   "title": "Quái bùn nuốt chửng",
+   "line": "Dòng Bùn Ngoạm",
+   "elem": "Tho",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Bùn Ngoạm Nhi",
+     "star": 1,
+     "v": "v/ho_kim_cuong_0.mp4",
+     "p": "p/ho_kim_cuong_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.033
+      ],
+      "dung": [
+       3.033,
+       6.033
+      ],
+      "danh": [
+       6.033,
+       8.333
+      ],
+      "chieu": [
+       8.333,
+       11.233
+      ],
+      "tuyet": [
+       11.233,
+       17.333
+      ],
+      "trung": [
+       17.333,
+       18.933
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_huc",
+       "fx_bun",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bun",
+       "fx_dong_dat",
+       "fx_huc",
+       "fx_bun",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dop",
+       "hitCrit",
+       "stamp",
+       "fx_da_vo",
+       "fx_nuot",
+       "fx_da_vo",
+       "fx_da_vo",
+       "fx_da_vo"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Bùn Ngoạm",
+     "star": 6,
+     "v": "v/ho_kim_cuong_1.mp4",
+     "p": "p/ho_kim_cuong_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.033
+      ],
+      "dung": [
+       3.033,
+       6.033
+      ],
+      "danh": [
+       6.033,
+       8.333
+      ],
+      "chieu": [
+       8.333,
+       11.233
+      ],
+      "tuyet": [
+       11.233,
+       17.333
+      ],
+      "trung": [
+       17.333,
+       18.933
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_huc",
+       "fx_bun",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_bun",
+       "fx_dong_dat",
+       "fx_huc",
+       "fx_bun",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_dop",
+       "hitCrit",
+       "stamp",
+       "fx_da_vo",
+       "fx_nuot",
+       "fx_da_vo",
+       "fx_da_vo",
+       "fx_da_vo"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "rua_nui",
+   "name": "Sa Trùng",
+   "title": "Sâu cát khổng lồ",
+   "line": "Dòng Sa Trùng",
+   "elem": "Tho",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Sa Trùng Nhi",
+     "star": 1,
+     "v": "v/rua_nui_0.mp4",
+     "p": "p/rua_nui_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.5
+      ],
+      "dung": [
+       2.5,
+       5.5
+      ],
+      "danh": [
+       5.5,
+       8.067
+      ],
+      "chieu": [
+       8.067,
+       11.167
+      ],
+      "tuyet": [
+       11.167,
+       16.433
+      ],
+      "trung": [
+       16.433,
+       18.033
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dop",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_da_lon",
+       "fx_da_vo",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_da_vo",
+       "fx_dong_dat",
+       "fx_dop",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Sa Trùng",
+     "star": 6,
+     "v": "v/rua_nui_1.mp4",
+     "p": "p/rua_nui_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.5
+      ],
+      "dung": [
+       2.5,
+       5.5
+      ],
+      "danh": [
+       5.5,
+       8.067
+      ],
+      "chieu": [
+       8.067,
+       11.167
+      ],
+      "tuyet": [
+       11.167,
+       16.433
+      ],
+      "trung": [
+       16.433,
+       18.033
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dop",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_da_lon",
+       "fx_da_vo",
+       "hit"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_da_vo",
+       "fx_dong_dat",
+       "fx_dop",
+       "fx_da_lon",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "cu_phu",
+   "name": "Thiên Thạch Thú",
+   "title": "Quái thú lưng rừng tinh thể",
+   "line": "Dòng Thiên Thạch Thú",
+   "elem": "Tho",
+   "rarity": "Epic",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Thiên Thạch Thú Non",
+     "star": 1,
+     "v": "v/cu_phu_0.mp4",
+     "p": "p/cu_phu_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.9
+      ],
+      "dung": [
+       2.9,
+       5.9
+      ],
+      "danh": [
+       5.9,
+       8.133
+      ],
+      "chieu": [
+       8.133,
+       11.8
+      ],
+      "tuyet": [
+       11.8,
+       16.9
+      ],
+      "trung": [
+       16.9,
+       18.5
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_huc",
+       "fx_da_vo",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_lua_bay",
+       "fx_thien_thach",
+       "hit",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_thien_thach_roi",
+       "fx_no_nam",
+       "fx_thien_thach",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thiên Thạch Thú",
+     "star": 6,
+     "v": "v/cu_phu_1.mp4",
+     "p": "p/cu_phu_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       2.9
+      ],
+      "dung": [
+       2.9,
+       5.9
+      ],
+      "danh": [
+       5.9,
+       8.133
+      ],
+      "chieu": [
+       8.133,
+       11.8
+      ],
+      "tuyet": [
+       11.8,
+       16.9
+      ],
+      "trung": [
+       16.9,
+       18.5
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_huc",
+       "fx_da_vo",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gio",
+       "fx_lua_bay",
+       "fx_thien_thach",
+       "hit",
+       "fx_da_vo",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_thien_thach_roi",
+       "fx_no_nam",
+       "fx_thien_thach",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  },
+  {
+   "id": "giap_nham",
+   "name": "Thổ Tinh",
+   "title": "Hành tinh đá gọi mặt trời",
+   "line": "Dòng Thổ Tinh",
+   "elem": "Tho",
+   "rarity": "Legend",
+   "forms": [
+    {
+     "i": 0,
+     "name": "Tiểu Thổ Tinh",
+     "star": 1,
+     "v": "v/giap_nham_0.mp4",
+     "p": "p/giap_nham_0.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.533
+      ],
+      "dung": [
+       3.533,
+       6.533
+      ],
+      "danh": [
+       6.533,
+       8.9
+      ],
+      "chieu": [
+       8.9,
+       12.167
+      ],
+      "tuyet": [
+       12.167,
+       18.6
+      ],
+      "trung": [
+       18.6,
+       20.2
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gam",
+       "whoosh",
+       "fx_da_vo",
+       "hit",
+       "fx_da_vo",
+       "fx_da_vo",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_da_lon",
+       "fx_dong_dat",
+       "fx_tia_troi",
+       "fx_no_nam",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    },
+    {
+     "i": 1,
+     "name": "Thổ Tinh",
+     "star": 6,
+     "v": "v/giap_nham_1.mp4",
+     "p": "p/giap_nham_1.jpg",
+     "segs": {
+      "ra_san": [
+       0.0,
+       3.533
+      ],
+      "dung": [
+       3.533,
+       6.533
+      ],
+      "danh": [
+       6.533,
+       8.9
+      ],
+      "chieu": [
+       8.9,
+       12.167
+      ],
+      "tuyet": [
+       12.167,
+       18.6
+      ],
+      "trung": [
+       18.6,
+       20.2
+      ]
+     },
+     "sfx": {
+      "danh": [
+       "whoosh",
+       "fx_dong_dat",
+       "fx_da_lon",
+       "hit"
+      ],
+      "chieu": [
+       "card",
+       "fx_gam",
+       "whoosh",
+       "fx_da_vo",
+       "hit",
+       "fx_da_vo",
+       "fx_da_vo",
+       "fx_da_vo",
+       "fx_da_vo"
+      ],
+      "tuyet": [
+       "ult",
+       "fx_gio",
+       "fx_da_lon",
+       "fx_dong_dat",
+       "fx_tia_troi",
+       "fx_no_nam",
+       "hitCrit",
+       "stamp"
+      ],
+      "trung": [
+       "hitCrit",
+       "stamp"
+      ]
+     },
+     "beam": true
+    }
+   ]
+  }
+ ]
+}

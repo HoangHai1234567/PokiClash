@@ -245,17 +245,8 @@ namespace PokiClash
                     DaBazan(casterFeet + new Vector2(U(-0.45f, 0.45f) * casterH, -4), new Vector2(U(-220, 220), -U(200, 380)), U(0.45f, 0.7f), U(3.4f, 5.4f));
             });
 
-            // viên kéo vệt khói (2026-11-19 khuya): giữ vệt dày liền thì ngân sách hạt chỉ đủ cho vài viên, nên chọn các viên từ ống chĩa NGƯỢC về sau
-            // (góc ≥ 100 độ: bay vòng dài lên rồi cắm xuống, vệt đẹp nhất), rải đều trong loạt; dạng 3 (16 phát) và dạng 2 (12) 4 viên, dạng 1 (8) 3
-            int soKhoi = n >= 12 ? 4 : 3;
-            var keoKhoi = new bool[n];
-            var ungVien = new System.Collections.Generic.List<int>();
-            for (int i = 0; i < n; i++)
-                if (NuiOngG[i] >= 100) ungVien.Add(i);
-            if (ungVien.Count < soKhoi)
-                for (int i = 0; i < soKhoi; i++) keoKhoi[Mathf.RoundToInt(i * (n - 1f) / Mathf.Max(1, soKhoi - 1))] = true; // không đủ ống ngược: rải đều
-            else
-                for (int i = 0; i < soKhoi; i++) keoKhoi[ungVien[Mathf.RoundToInt(i * (ungVien.Count - 1f) / Mathf.Max(1, soKhoi - 1))]] = true;
+            // vệt đuôi: MỌI viên kéo vệt "duoi_lua" (người dùng 2026-11-28: "có cầu lửa có trail có cái không có, thêm trail vào hết"). Trước đó
+            // (2026-11-19 khuya) chỉ 3–4 viên từ ống chĩa ngược được kéo vệt để giữ ngân sách hạt.
 
             // loạt bắn
             float tDau = 0, tCuoi = 0;
@@ -275,8 +266,7 @@ namespace PokiClash
                     Shake?.Invoke(0.07f);
                     bool duoi = HasFb("khoi") && HasFb("cau_lua");
                     OngPhut(m, ax, 1f, !duoi);
-                    // vệt khói bông theo thân đối thủ (2026-11-19 khuya): chỉ các viên đã chọn (keoKhoi) kéo khói
-                    TenNhiet(m + ax * r, ax, tgt, D, r, keoKhoi[k] ? tH * manh : 0);
+                    TenNhiet(m + ax * r, ax, tgt, D, r, tH * manh); // mọi viên kéo vệt đuôi (2026-11-28)
                 });
                 float tNo = ts + D;
                 if (k == 0) tDau = tNo;

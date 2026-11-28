@@ -15016,10 +15016,10 @@
       5
      ],
      "boss": true,
-     "evo": false,
+     "evo": true,
      "trait": "ho_kim_cuong_boss",
      "mods": {
-      "hpPct": -0.15188405797101445,
+      "hpPct": -0.37507246376811587,
       "atkPct": -0.15188405797101445,
       "defPct": -0.043478260869565188,
       "spd": 0

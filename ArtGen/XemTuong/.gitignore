@@ -1,0 +1,7 @@
+# khung chụp (vài GB) và video / ảnh ghép ra: dựng lại bằng tour Unity + ghep_xem_tuong.py; hình, chuyển động có phần của rig ngoài, không đẩy lên git
+khung/
+web/v/
+web/p/
+web/data.js
+nhat_ky*.txt
+tieng.json

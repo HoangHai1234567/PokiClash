@@ -63,7 +63,7 @@ namespace PokiClash.EditorTools
             // thân máy bi (ArtGen/Pachinko/build.py --duyet) cao 1394 px: nhập ở 2048 để giữ nét
             bool big = assetPath.Contains("/Fallback/") && !assetPath.Contains("/Icons/") || assetPath.Contains("/Islands/") || assetPath.Contains("/BattleBG/")
                 || assetPath.Contains("/Pachinko/pk_than_may")
-                || assetPath.Contains("/Pachinko/pk_nen_phong") // nền phòng màn máy bi bản 2 (1024 x 1536, phủ cả màn)
+                || assetPath.Contains("/Pachinko/pk_nen_") // nền màn máy bi (bản 2 pk_nen_phong; bản 4 pk_nen_sang / _chieu / _dem): phủ cả màn
                 || assetPath.Contains("/Boot/boot_ban_do") // tấm bản đồ màn mở game 1080 x 1500, gần như phủ ngang màn
                 || assetPath.Contains("/Home/home_base") // nền đảo Nhà (GD_Claude/21)
                 || assetPath.Contains("/Casino/casino_dao") // nền đảo Casino trống (GD_Claude/29, C8): 2048 x 1360, hiện 1:1
@@ -96,9 +96,11 @@ namespace PokiClash.EditorTools
             string file = System.IO.Path.GetFileName(assetPath);
             if (assetPath.Contains("/Pachinko/") && (file.StartsWith("pk_than_may_v2") || file.StartsWith("pk_bang_so_v2") || file.StartsWith("pk_so_")
                     || file.StartsWith("pk_push_") || file.StartsWith("pk_v2_") || file.StartsWith("fx2_") || file.StartsWith("pk_sao_bang")
-                    || file.StartsWith("pk_bumper") || file.StartsWith("pk_nam_dinh") || file.StartsWith("pk_u_loi_sang") || file.StartsWith("pk_dinh_sang")))
+                    || file.StartsWith("pk_bumper") || file.StartsWith("pk_nam_dinh") || file.StartsWith("pk_u_loi_sang") || file.StartsWith("pk_dinh_sang")
+                    || file.StartsWith("pk_num_sang") || file.StartsWith("pk_den_long") || file.StartsWith("pk_moc_den"))) // bản 4 hải trình (2026-11-28)
                 astc = TextureImporterFormat.ASTC_4x4;
-            if (assetPath.Contains("/Pachinko/pk_nen_phong"))
+            // nền màn máy bi phủ cả màn (bản 4: ba nền theo giờ, MachineDayBg)
+            if (assetPath.Contains("/Pachinko/pk_nen_"))
             {
                 astc = TextureImporterFormat.ASTC_5x5;
                 ti.maxTextureSize = 4096; // 1600 x 2400: phủ màn 1080 x 1920–2340, máy 1440 gần 1:1 (người dùng: nét, nặng cũng được)

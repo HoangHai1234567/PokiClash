@@ -42,22 +42,22 @@ namespace PokiClash
         public const float BulbCycle = 2.7f, CollectFlash = 0.65f;
 
         // bản 2 (GD_Claude/23, concept 2, 2026-11-20): khung pk_bang_so_v2 (ArtGen/Pachinko/v2/cat_v2.py, refs/v2_do.json) đặt đúng tỉ lệ
-        // 1024 x 316 (bản casino 2026-11-20), màn tối theo ScreenUvV2, 26 bóng vẽ sẵn (tắt) phủ lớp sáng fx2_den_* theo BulbsV2 (u, v tâm theo tỉ lệ ảnh, r theo
+        // 1024 x 324 (bản hải trình 2026-11-28; casino 1024 x 316), màn tối theo ScreenUvV2, 26 bóng vẽ sẵn (tắt) phủ lớp sáng fx2_den_* theo BulbsV2 (u, v tâm theo tỉ lệ ảnh, r theo
         // chiều cao), số vẽ bằng hình pk_so_0..9. Nhịp đèn theo bảng số máy tham khảo (bản đục 2026-11-20): rảnh chu kỳ 2,22 giây (cả
         // bảng sáng 0,36 → nhóm A 0,75 → tắt hết 0,36 → nhóm B 0,75), đang cộng 0,83 giây (mỗi nhóm 0,415).
-        public static readonly Vector4 ScreenUvV2 = new Vector4(0.0566f, 0.1835f, 0.9434f, 0.8133f);
+        public static readonly Vector4 ScreenUvV2 = new Vector4(0.0615f, 0.1914f, 0.9385f, 0.8025f);
         public const float BulbCoreV2 = 0.597f; // lõi bóng trong ảnh fx2_den_vang (phần còn lại là quầng)
         static readonly Vector3[] BulbsV2 =
         {
-            new Vector3(0.0274f, 0.3519f, 0.0333f), new Vector3(0.1152f, 0.0885f, 0.0331f), new Vector3(0.1918f, 0.0885f, 0.0334f),
-            new Vector3(0.2689f, 0.0884f, 0.0334f), new Vector3(0.3458f, 0.0885f, 0.0334f), new Vector3(0.4224f, 0.0885f, 0.0333f),
-            new Vector3(0.4995f, 0.0884f, 0.0332f), new Vector3(0.5763f, 0.0884f, 0.0332f), new Vector3(0.6528f, 0.0884f, 0.0332f),
-            new Vector3(0.7302f, 0.0883f, 0.0333f), new Vector3(0.8068f, 0.0884f, 0.0334f), new Vector3(0.8836f, 0.0886f, 0.0333f),
-            new Vector3(0.9716f, 0.3518f, 0.033f), new Vector3(0.9717f, 0.6392f, 0.0329f), new Vector3(0.8836f, 0.9049f, 0.0334f),
-            new Vector3(0.8068f, 0.9051f, 0.0334f), new Vector3(0.7303f, 0.9049f, 0.0333f), new Vector3(0.6528f, 0.905f, 0.0334f),
-            new Vector3(0.5764f, 0.905f, 0.0334f), new Vector3(0.4995f, 0.9051f, 0.0333f), new Vector3(0.4225f, 0.905f, 0.0334f),
-            new Vector3(0.3458f, 0.905f, 0.0334f), new Vector3(0.2689f, 0.905f, 0.0335f), new Vector3(0.1919f, 0.9051f, 0.0334f),
-            new Vector3(0.1152f, 0.905f, 0.0332f), new Vector3(0.0274f, 0.6391f, 0.033f),
+            new Vector3(0.0325f, 0.3563f, 0.0337f), new Vector3(0.119f, 0.1019f, 0.0339f), new Vector3(0.1949f, 0.102f, 0.0338f),
+            new Vector3(0.2715f, 0.1019f, 0.034f), new Vector3(0.3473f, 0.102f, 0.0337f), new Vector3(0.4232f, 0.1022f, 0.0338f),
+            new Vector3(0.4995f, 0.1024f, 0.0337f), new Vector3(0.5755f, 0.1021f, 0.0337f), new Vector3(0.6519f, 0.1022f, 0.0338f),
+            new Vector3(0.728f, 0.102f, 0.0338f), new Vector3(0.8041f, 0.1021f, 0.034f), new Vector3(0.8802f, 0.1022f, 0.0336f),
+            new Vector3(0.9669f, 0.3566f, 0.0331f), new Vector3(0.9671f, 0.6303f, 0.0331f), new Vector3(0.8805f, 0.8894f, 0.034f),
+            new Vector3(0.8043f, 0.8895f, 0.034f), new Vector3(0.7282f, 0.8892f, 0.0341f), new Vector3(0.6521f, 0.8893f, 0.0339f),
+            new Vector3(0.5758f, 0.8894f, 0.0342f), new Vector3(0.4995f, 0.8891f, 0.0341f), new Vector3(0.4232f, 0.8893f, 0.0341f),
+            new Vector3(0.3473f, 0.8894f, 0.0343f), new Vector3(0.2713f, 0.8893f, 0.0342f), new Vector3(0.1949f, 0.8893f, 0.0343f),
+            new Vector3(0.1188f, 0.8891f, 0.0339f), new Vector3(0.0324f, 0.6302f, 0.0334f),
         };
         public const float IdleCycleV2 = 2.22f, BusyCycleV2 = 0.83f;
         bool v2;

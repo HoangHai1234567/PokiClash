@@ -5905,6 +5905,42 @@ MonoBehaviour:
   - name: nut_so_tay
     sprite: {fileID: 21300000, guid: 2eecbd8d19e2a604b95d3cb91f6562a2, type: 3}
     pack: 
+  - name: icon_cd_banh_rang
+    sprite: {fileID: 21300000, guid: 5e405fcfc2b6a3146bf21ea2277ff489, type: 3}
+    pack: 
+  - name: icon_cd_chuong
+    sprite: {fileID: 21300000, guid: 56375d6cd92af874b99fe95554aa5155, type: 3}
+    pack: 
+  - name: icon_cd_cuon
+    sprite: {fileID: 21300000, guid: f52624087ca19b645b8ade05fccc345d, type: 3}
+    pack: 
+  - name: icon_cd_den
+    sprite: {fileID: 21300000, guid: e3fbb8013e88eee4d9957cb3e15b5dba, type: 3}
+    pack: 
+  - name: icon_cd_loa
+    sprite: {fileID: 21300000, guid: 4fb37c353ede6114993922bb8e2e64f2, type: 3}
+    pack: 
+  - name: icon_cd_mat
+    sprite: {fileID: 21300000, guid: e8987bfee0ed1424a84aefbdf71a336b, type: 3}
+    pack: 
+  - name: icon_cd_ngon_ngu
+    sprite: {fileID: 21300000, guid: c19ff82b4ef23144c904984d5ac3a130, type: 3}
+    pack: 
+  - name: icon_cd_nhac
+    sprite: {fileID: 21300000, guid: c5199e57c9ad1fa42aaf085595efbd6b, type: 3}
+    pack: 
+  - name: icon_cd_qua
+    sprite: {fileID: 21300000, guid: a7e156e5a942f504d91a7482ff3533de, type: 3}
+    pack: 
+  - name: icon_cd_rung
+    sprite: {fileID: 21300000, guid: fb5d77b8e9e4b0a499aa93b796b97708, type: 3}
+    pack: 
+  - name: icon_cd_sach
+    sprite: {fileID: 21300000, guid: 92576b1488202e2458a903cc927dca55, type: 3}
+    pack: 
+  - name: icon_cd_thung_rac
+    sprite: {fileID: 21300000, guid: b9416b5627042874eb144b62007a564f, type: 3}
+    pack: 
   - name: icon_ball
     sprite: {fileID: 21300000, guid: 74c60c955b3969a4a9afe7d4e5f2a0a8, type: 3}
     pack: 
@@ -6493,6 +6529,18 @@ MonoBehaviour:
   - name: land_thuy_thuyen
     sprite: {fileID: 21300000, guid: ad4670617dfe9934694f8b8bd28c35eb, type: 3}
     pack: 
+  - name: may_mem_1
+    sprite: {fileID: 21300000, guid: 5871cf3c2bef59e42872601affa89e79, type: 3}
+    pack: 
+  - name: may_mem_2
+    sprite: {fileID: 21300000, guid: a0756a2b03fc5d64aa995631670e3f60, type: 3}
+    pack: 
+  - name: may_mem_3
+    sprite: {fileID: 21300000, guid: bc4666280e31f834da928acec0b7d726, type: 3}
+    pack: 
+  - name: may_mem_4
+    sprite: {fileID: 21300000, guid: 2e9ffc695183678479a679cf12ce1368, type: 3}
+    pack: 
   - name: sanh_bien
     sprite: {fileID: 21300000, guid: 2533e0748e0cbcc4182023c6c817feca, type: 3}
     pack: 
@@ -6688,6 +6736,12 @@ MonoBehaviour:
   - name: pk_cuoc_max
     sprite: {fileID: 21300000, guid: 5bb920022d1a1cf4cb32cbac85c0af1d, type: 3}
     pack: 
+  - name: pk_den_long
+    sprite: {fileID: 21300000, guid: 1e1a4503ef57de94289aa522be34705c, type: 3}
+    pack: 
+  - name: pk_den_long_sang
+    sprite: {fileID: 21300000, guid: ea1a1451c5596604cb6b11f432a684ce, type: 3}
+    pack: 
   - name: pk_den_sang
     sprite: {fileID: 21300000, guid: e9050451d5e273c468faf2a945c0ecb8, type: 3}
     pack: 
@@ -6699,6 +6753,9 @@ MonoBehaviour:
     pack: 
   - name: pk_dia_nam
     sprite: {fileID: 21300000, guid: 73439762dfe0ada418b17a585d5a338b, type: 3}
+    pack: 
+  - name: pk_dia_qua
+    sprite: {fileID: 21300000, guid: 9dbb00721d044d447a9be9cfe0754aed, type: 3}
     pack: 
   - name: pk_dinh_sang
     sprite: {fileID: 21300000, guid: 424b14bbbed6ed347b511d685f489a6d, type: 3}
@@ -6805,6 +6862,30 @@ MonoBehaviour:
   - name: pk_g_vong
     sprite: {fileID: 21300000, guid: c90dc8f4b50d9df4792fe1fcd5055601, type: 3}
     pack: 
+  - name: pk_hai_au_bay_1
+    sprite: {fileID: 21300000, guid: a2e82217b2bdb334b9f0c86902e542f4, type: 3}
+    pack: 
+  - name: pk_hai_au_bay_2
+    sprite: {fileID: 21300000, guid: 2b0723120d7f3e341a8c7bff891d4061, type: 3}
+    pack: 
+  - name: pk_hai_au_bay_3
+    sprite: {fileID: 21300000, guid: 59902a98a8308bb4b9da9e168fbf73ce, type: 3}
+    pack: 
+  - name: pk_hai_au_dung
+    sprite: {fileID: 21300000, guid: 4a76e45fa61ee2546844c3baa432a3d8, type: 3}
+    pack: 
+  - name: pk_hai_au_keu
+    sprite: {fileID: 21300000, guid: 73917f3b7a857c244a99c21df97a1a57, type: 3}
+    pack: 
+  - name: pk_hai_au_luot
+    sprite: {fileID: 21300000, guid: 1ad4fb88f3a3be74caf73bc90f655a4c, type: 3}
+    pack: 
+  - name: pk_hai_au_mo
+    sprite: {fileID: 21300000, guid: 9d4ee313e689cb6479cf71e8f5853dc2, type: 3}
+    pack: 
+  - name: pk_hai_au_ngu
+    sprite: {fileID: 21300000, guid: f96f7d5c635a01e4a8f380ff80a4a4b1, type: 3}
+    pack: 
   - name: pk_keo_exp
     sprite: {fileID: 21300000, guid: 4b79bd59e70bb484f8c7536c559794d6, type: 3}
     pack: 
@@ -6813,6 +6894,36 @@ MonoBehaviour:
     pack: 
   - name: pk_ket_sang
     sprite: {fileID: 21300000, guid: 7f15cfce4798fb24b912f871a24a99a0, type: 3}
+    pack: 
+  - name: pk_khung_qua
+    sprite: {fileID: 21300000, guid: e8cb58b5cdc0a1645852246f0bbf9e21, type: 3}
+    pack: 
+  - name: pk_long_vu
+    sprite: {fileID: 21300000, guid: 829621b748b3a504a83d1379b3245a2a, type: 3}
+    pack: 
+  - name: pk_mat_trang
+    sprite: {fileID: 21300000, guid: 07f04c8613f878742a1e7238ae6161e0, type: 3}
+    pack: 
+  - name: pk_mat_troi
+    sprite: {fileID: 21300000, guid: d2350554bcdde5044b2d5158cdf047b2, type: 3}
+    pack: 
+  - name: pk_mat_troi_lan
+    sprite: {fileID: 21300000, guid: 49e7adedb5f7b2e4fbb94a414921178e, type: 3}
+    pack: 
+  - name: pk_may_1
+    sprite: {fileID: 21300000, guid: fc38e01c30b6d2242b4ef289acdf35b3, type: 3}
+    pack: 
+  - name: pk_may_2
+    sprite: {fileID: 21300000, guid: b2e7a5ad7bee26b458265ffa1924464d, type: 3}
+    pack: 
+  - name: pk_may_3
+    sprite: {fileID: 21300000, guid: 5d29b5583e5931646b5e281bad47b23d, type: 3}
+    pack: 
+  - name: pk_may_4
+    sprite: {fileID: 21300000, guid: dde06cec08e316e46800a3fc880827e4, type: 3}
+    pack: 
+  - name: pk_may_5
+    sprite: {fileID: 21300000, guid: 495bbd6caebd9da4983d8960081e736a, type: 3}
     pack: 
   - name: pk_may_do
     sprite: {fileID: 21300000, guid: aea88413e6aa447478b0a50b25aed868, type: 3}
@@ -6826,14 +6937,38 @@ MonoBehaviour:
   - name: pk_may_tha_wow
     sprite: {fileID: 21300000, guid: 43ad8314e5233a547bb492b9b0ecb997, type: 3}
     pack: 
+  - name: pk_moc_den
+    sprite: {fileID: 21300000, guid: 8c232dcf2ab8bf64bb04cf4a58e0e56d, type: 3}
+    pack: 
   - name: pk_nam_dinh
     sprite: {fileID: 21300000, guid: 1d9ebb61f2d185845af76b6a357d5ab6, type: 3}
     pack: 
-  - name: pk_nen_phong
-    sprite: {fileID: 21300000, guid: dd64cabd32ab9ff4ca95a33b63692a4d, type: 3}
+  - name: pk_nen_bien_dem
+    sprite: {fileID: 21300000, guid: 8f466f42d9ec50241bded1e7bae55d4e, type: 3}
+    pack: 
+  - name: pk_nen_bien_ngay
+    sprite: {fileID: 21300000, guid: a00c72b39319a1a478de7fbe9bf5ae7e, type: 3}
+    pack: 
+  - name: pk_nen_cau_dem
+    sprite: {fileID: 21300000, guid: c52026ede39fb1b458ba7787d15a95b8, type: 3}
+    pack: 
+  - name: pk_nen_cau_ngay
+    sprite: {fileID: 21300000, guid: 5755c511069eba5498f04c6a97429766, type: 3}
+    pack: 
+  - name: pk_nen_troi_chieu
+    sprite: {fileID: 21300000, guid: 7e96f6636576193408f8fe9e12d6d813, type: 3}
+    pack: 
+  - name: pk_nen_troi_dem
+    sprite: {fileID: 21300000, guid: 0bf3c64361f1c814a92cf019f9e32e08, type: 3}
+    pack: 
+  - name: pk_nen_troi_sang
+    sprite: {fileID: 21300000, guid: df0adc42662a79343b22a38b18e87e36, type: 3}
     pack: 
   - name: pk_ngoc_tim
     sprite: {fileID: 21300000, guid: 40db522e968f9fe45bc944b9bbb14795, type: 3}
+    pack: 
+  - name: pk_num_sang
+    sprite: {fileID: 21300000, guid: b5544fc22a418ed469f05cbc95852a63, type: 3}
     pack: 
   - name: pk_nut_lien
     sprite: {fileID: 21300000, guid: ef89c4d6ac5ecfe4fb7e7d7ef23d31a4, type: 3}
@@ -6976,6 +7111,9 @@ MonoBehaviour:
   - name: pk_the_up
     sprite: {fileID: 21300000, guid: 9aa62a6042e402b4b8fda7dbd58816dd, type: 3}
     pack: 
+  - name: pk_thuyen
+    sprite: {fileID: 21300000, guid: 6738a4f81376642468600f540c36e58b, type: 3}
+    pack: 
   - name: pk_u_loi_sang
     sprite: {fileID: 21300000, guid: 8aac5f8153533a94a80b177fc5ee302d, type: 3}
     pack: 
@@ -6984,6 +7122,9 @@ MonoBehaviour:
     pack: 
   - name: pk_v2_cuoc_khoa
     sprite: {fileID: 21300000, guid: b8b61d8350e5d98499c9f904ccf36629, type: 3}
+    pack: 
+  - name: pk_v2_cuoc_max
+    sprite: {fileID: 21300000, guid: c86123a2c64ca6344b58b91c9354c1ea, type: 3}
     pack: 
   - name: pk_v2_dem
     sprite: {fileID: 21300000, guid: 5d8ce29008000934a9d9bcf0402423bf, type: 3}

@@ -26,6 +26,7 @@ namespace PokiClash
         // một PointerEventData cho ba nút chuột; khung ngón rung, xử lý xong nút giữa thì trạng thái nhấn là của nút giữa), Update đổi
         // chỗ giữ ra ô sai, nhấc nhầm công trình
         Camera downCam;
+        LandView view; // của pass, lấy lúc cần
         float downT;
         bool grab, grabDrag, held, noClick, panned;
 
@@ -41,7 +42,19 @@ namespace PokiClash
 
         public void OnPointerDown(PointerEventData e)
         {
-            if (down != null) return; // ngón thứ hai: để LandView chụm
+            if (down != null)
+            {
+                // ngón thứ hai: để LandView chụm; huỷ giữ-nhấc của ngón đầu (quét Nhà 2026-11-28: một ngón đặt trên công trình, ngón kia
+                // kéo bản đồ thì sau 0,45 giây công trình bị nhấc, bản đồ khựng)
+                if (!grab) held = true;
+                return;
+            }
+            // bản đồ đang trôi sau cú vuốt: chạm là dừng, không thì đất trượt dưới ngón và giữ nhấc nhầm công trình trôi tới
+            if (pass)
+            {
+                if (!view) view = pass.GetComponent<LandView>();
+                if (view) view.Halt();
+            }
             down = e;
             downCam = e.pressEventCamera;
             downT = Time.unscaledTime;
@@ -76,7 +89,10 @@ namespace PokiClash
 
         public void OnPointerClick(PointerEventData e)
         {
-            if (noClick)
+            // kéo bản đồ / chụm xong nhấc tay không phải chạm (quét Nhà 2026-11-28): InputSystemUIInputModule vẫn gửi click sau kéo khi vật
+            // nhận nhấn cũng là vật nhận kéo (ở đây là mặt đất), click đến trước OnEndDrag nên e.dragging, panned còn đúng. Trước đây nhấc
+            // tay trên công trình là mở vòng nút, ở chế độ lát là lát ô mất gỗ, ở chế độ xây là bóng ma nhảy theo
+            if (noClick || e.dragging || panned)
             {
                 noClick = false;
                 return;

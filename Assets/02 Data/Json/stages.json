@@ -8973,6 +8973,7 @@
      "hero": "ho_kim_cuong",
      "level": 147,
      "boss": true,
+     "evo": true,
      "buff": 0.4,
      "trait": "ho_kim_cuong_boss"
     }

@@ -1627,7 +1627,7 @@
    "id": "ho_kim_cuong",
    "name": "Bùn Ngoạm",
    "title": "Quái bùn nuốt chửng",
-   "aola": "quai_bun_1",
+   "aola": "quai_bun_non",
    "elem": "tho",
    "rarity": "epic",
    "stats": [
@@ -1643,8 +1643,13 @@
    "passive": "ho_kim_cuong_pas",
    "shards": 30,
    "line": "Dòng Bùn Ngoạm",
-   "size": 1.08,
+   "size": 0.78,
    "forms": [
+    {
+     "name": "Bùn Ngoạm Nhi",
+     "aola": "quai_bun_non",
+     "size": 0.78
+    },
     {
      "name": "Bùn Ngoạm",
      "aola": "quai_bun_1",

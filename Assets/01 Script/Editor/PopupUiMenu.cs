@@ -240,6 +240,8 @@ namespace PokiClash.EditorTools
                     frame = frame, band = band, icon = icon, corner = corner, tagBg = tagBg, hero = hero, owner = owner,
                     bandText = bandText, count = count, tag = tag, caption = caption,
                 });
+                // bản 2 (2026-11-28): viền độ hiếm, giấy lót, vạch số, huy hiệu tướng chủ, tên chữ sáng (RewardTileMenu)
+                RewardTileMenu.Layout(root);
                 return PrefabUtility.SaveAsPrefabAsset(root, TilePath).GetComponent<RewardTile>();
             }
             finally

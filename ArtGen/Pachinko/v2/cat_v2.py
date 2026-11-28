@@ -28,10 +28,21 @@ SURROUND = [(252, 116, 84), (236, 92, 64)]  # cam ngoài vòm + gạch chéo (gh
 # bản casino (người dùng 2026-11-20 chọn casino_B.png, "thêm 1 chút nhẹ kiểu tô chì"): tờ ở tai_ve/casino/, thân máy vẽ trên vùng
 # rộng hơn (cột hai bên, bệ sau hàng nút, refs/bo_cuc_casino.json). --v3: cắt lại bản 3 (vòm đỏ gỗ) như cũ.
 CASINO = os.path.exists(os.path.join(IN, "casino", "than_may_casino.png")) and "--v3" not in sys.argv
+# bản 4 "hải trình" (người dùng 2026-11-28 chọn ArtGen/Pachinko/v4/concept_C.png: tủ gỗ xanh ngọc đai đồng trên cầu tàu, ba nền
+# sáng / chiều tà / tối): tờ ở tai_ve/hai_trinh/, khung v4/refs/bo_cuc_hai_trinh.json (cùng vùng vẽ với casino); nút PUSH, 6 món,
+# chữ số, hình sáng dùng lại bản casino. --casino: cắt lại bản casino.
+HAI_TRINH = CASINO and os.path.exists(os.path.join(IN, "hai_trinh", "than_may_hai_trinh.png")) and "--casino" not in sys.argv
 CASINO_LAY = json.load(open(os.path.join(HERE, "refs", "bo_cuc_casino.json"), encoding="utf-8")) if CASINO else None
+if HAI_TRINH:
+    CASINO_LAY = json.load(open(os.path.join(PK, "v4", "refs", "bo_cuc_hai_trinh.json"), encoding="utf-8"))
 SRC = {"than_may_v2.png": "casino/than_may_casino.png", "bang_so_v2.png": "casino/bang_so_casino.png",
        "nut_push_v2.png": "casino/nut_push_casino.png", "mon_v2.png": "casino/mon_casino.png",
        "nen_phong_v2.png": "casino/nen_phong_casino.png"} if CASINO else {}
+if HAI_TRINH:
+    SRC.update({"than_may_v2.png": "hai_trinh/than_may_hai_trinh.png", "bang_so_v2.png": "hai_trinh/bang_so_hai_trinh.png",
+                "nen_phong_v2.png": "hai_trinh/nen_chieu.png"})
+# ba nền theo giờ (MachineDayBg): sáng 5h–16h, chiều tà 16h–19h, tối 19h–5h
+DAY_BG = {"pk_nen_sang": "hai_trinh/nen_sang.png", "pk_nen_chieu": "hai_trinh/nen_chieu.png", "pk_nen_dem": "hai_trinh/nen_dem.png"}
 
 
 def cab_region():
@@ -115,7 +126,12 @@ def cabinet(do):
     win = (lab == c0).astype(np.uint8) if c0 > 0 else np.zeros_like(frameish)
     win = cv2.dilate(win, np.ones((int(5 * k) | 1, int(5 * k) | 1), np.uint8)) > 0
     red = np.array([240, 74, 52])
-    if CASINO:
+    if HAI_TRINH:
+        # ván xanh ngọc của dải vòm (trung vị các điểm xanh đục quanh cửa sổ)
+        ring = cv2.dilate(win.astype(np.uint8), np.ones((int(60 * k) | 1, int(60 * k) | 1), np.uint8)) > 0
+        tt = ring & ~win & (a[:, :, 1] > a[:, :, 0] + 30) & (a[:, :, 2] > a[:, :, 0] + 20) & (a[:, :, 3] > 250)
+        red = np.median(a[:, :, :3][tt], axis=0).astype(int)
+    elif CASINO:
         # đỏ ruby của dải vòm (trung vị các điểm đỏ đục)
         rr = (a[:, :, 0] > 140) & (a[:, :, 1] < 60) & (a[:, :, 2] < 80) & (a[:, :, 3] > 250)
         red = np.median(a[:, :, :3][rr], axis=0).astype(int)
@@ -345,9 +361,59 @@ def chevron_glow():
 
 
 def room():
+    if HAI_TRINH:
+        # nền cầu tàu 3 lớp theo giờ do ArtGen/Pachinko/v4/cat_lop.py cắt (2026-11-28 lượt 2); bỏ nền phòng và ba nền liền lượt 1 nếu
+        # còn (danh mục ảnh gom mọi ảnh Pachinko vào bản build: ảnh thừa vẫn tốn APK)
+        for n in ["pk_nen_phong"] + list(DAY_BG):
+            for ext in (".png", ".png.meta"):
+                p = os.path.join(ART, n + ext)
+                if os.path.exists(p):
+                    os.remove(p)
+        print("nền: 3 lớp theo giờ ở v4/cat_lop.py")
+        return
     im = Image.open(os.path.join(IN, SRC.get("nen_phong_v2.png", "nen_phong_v2.png"))).convert("RGB")
     fit_max(im, 2400).save(os.path.join(ART, "pk_nen_phong.png"))  # phủ 1080 x 1920–2340, máy 1440 gần 1:1
     print("nền phòng", im.size)
+
+
+def lanterns(do):
+    """Tờ món hải trình 2x2 (tai_ve/hai_trinh/mon_hai_trinh.png): đèn lồng tắt, đèn lồng sáng (cùng khung), phao cứu sinh, phao sáng.
+    Đèn lồng treo hai bên bảng số trên tay đòn đồng (pk_moc_den, vẽ bằng code); phao làm nấm đỉnh vòm (ghep_ban_v2.py đọc
+    tai_ve/hai_trinh/phao*.png)."""
+    if not HAI_TRINH:
+        return
+    im = Image.open(os.path.join(IN, "hai_trinh", "mon_hai_trinh.png")).convert("RGBA")
+    a = np.array(im)
+    a[:, :, 3][a[:, :, 3] >= 250] = 255
+    core = (a[:, :, 3] > 128).astype(np.uint8)
+    a[:, :, 3][~(cv2.dilate(core, np.ones((9, 9), np.uint8)) > 0)] = 0
+    im = Image.fromarray(a, "RGBA")
+    cs = cells(im, 2, 2)
+    # đèn tắt / sáng chung một khung (hộp gộp của hai hình trong ô), để đổi ảnh không nhảy
+    boxes = [trim(c, 6)[1] for c in cs[:2]]
+    box = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+    for c, n in zip(cs[:2], ["pk_den_long", "pk_den_long_sang"]):
+        save(fit_max(c.crop(box), 256), n)
+    for c, n in zip(cs[2:], ["phao", "phao_sang"]):
+        trim(c, 4)[0].save(os.path.join(IN, "hai_trinh", n + ".png"))
+    W, H = box[2] - box[0], box[3] - box[1]
+    # tay đòn đồng: thanh ngang có móc cong xuống ở đầu ngoài (đầu trong khuất sau bảng số), viền mực, vân chì nhẹ
+    s = 4
+    w, h = 120 * s, 46 * s
+    arm = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(arm)
+    ink, brass, hi = (60, 40, 28, 255), (222, 172, 70, 255), (250, 214, 120, 255)
+    d.line([(10 * s, 12 * s), (98 * s, 12 * s)], fill=ink, width=12 * s)
+    d.line([(10 * s, 12 * s), (98 * s, 12 * s)], fill=brass, width=7 * s)
+    d.line([(14 * s, 10 * s), (94 * s, 10 * s)], fill=hi, width=2 * s)
+    d.arc([88 * s, 6 * s, 112 * s, 34 * s], -90, 120, fill=ink, width=8 * s)
+    d.arc([88 * s, 6 * s, 112 * s, 34 * s], -90, 120, fill=brass, width=4 * s)
+    for x in (30, 60):
+        d.ellipse([(x - 3) * s, 9 * s, (x + 3) * s, 15 * s], fill=ink)
+    arm = arm.resize((w // s, h // s), Image.LANCZOS)
+    save(arm, "pk_moc_den")
+    do["den_long"] = {"size": [int(W), int(H)]}
+    print("đèn lồng", W, H, "+ phao, tay đòn")
 
 
 def preview(path):
@@ -355,7 +421,8 @@ def preview(path):
     W, H = 1080, 1920
     top = 150 + (1770 - 1530) / 2  # đỉnh khối máy trên màn
     scr = Image.new("RGBA", (W, H))
-    bg = Image.open(os.path.join(ART, "pk_nen_phong.png")).convert("RGBA")
+    bgp = os.path.join(ART, "pk_nen_phong.png")
+    bg = Image.open(bgp).convert("RGBA") if os.path.exists(bgp) else Image.new("RGBA", (1024, 1536), (120, 170, 210, 255))  # hải trình: xem v4/xem_lop.py
     s = max(W / bg.width, H / bg.height)
     bg = bg.resize((round(bg.width * s), round(bg.height * s)), Image.LANCZOS)
     scr.alpha_composite(bg, ((W - bg.width) // 2, (H - bg.height) // 2))
@@ -442,6 +509,7 @@ def main():
     shooting_star(do)
     chevron_glow()
     room()
+    lanterns(do)
     # cho Unity (JsonUtility không đọc mảng lồng): bóng thân máy thành một vòng liền (khung từ chân cột trái qua vòm xuống chân cột
     # phải, rồi gờ đế từ phải sang trái), phẳng x, y, r; lõi bóng của ảnh sáng vàng
     loop = do["cabinet"]["bulbs"] + do["cabinet"]["rail"][::-1]

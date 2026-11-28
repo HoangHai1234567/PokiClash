@@ -47,5 +47,9 @@ MonoBehaviour:
   forms:
   - {fileID: 11400000, guid: 481041727998b374299f9d528e42e250, type: 2}
   - {fileID: 11400000, guid: 47871839118418349a493fb41a9a3401, type: 2}
+  formKeys:
+  - tinh_sat_1
+  - tinh_sat_2
+  pack: 
   SplitFx: 0
   Manual: 0

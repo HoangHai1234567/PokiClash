@@ -1,0 +1,4 @@
+# khung PNG và video xuất ra nặng, không đưa vào git
+*/khung/
+video/
+__pycache__/

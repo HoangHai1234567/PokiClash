@@ -769,11 +769,16 @@ namespace PokiClash.EditorTools
             for (int i = 0; i < sorted.Count; i++) sorted[i].SetSiblingIndex(i);
         }
 
-        // vành mây theo bốn mép bản đồ: mỗi đám một ảnh neo giữa lớp mây (CloudRing đặt anchoredPosition mỗi khung). Hình mây vẽ tay của
-        // đảo vùng đất (land_thuy_may_1 / 2 xen kẽ, như sảnh và dải mây chuyến tàu; người dùng 2026-11-19: mây Nhà và mây đảo cùng loại),
-        // không trong (alpha 1), không material. Cỡ cho đều mây sảnh trên màn (sảnh 340–440 đơn vị; Nhà zoom 0,56–1,25 nên rộng 380–540
-        // px bản đồ), hai hàng so le cho kín rìa; hàng trong ở mép dưới chừa chỗ cuối bến tàu (mũi dưới) cho khỏi che cầu.
-        static readonly string[] CloudArt = { "Assets/03 Art/Islands/land_thuy_may_1.png", "Assets/03 Art/Islands/land_thuy_may_2.png" };
+        // vành mây theo bốn mép bản đồ: mỗi đám một ảnh neo giữa lớp mây (CloudRing đặt anchoredPosition mỗi khung), không material.
+        // Mây mềm (người dùng 2026-11-28, ảnh mẫu ArtGen/UI/may_mem/ref_may_mem.png: "to hơn, ít mây đi, bỏ outline đậm"): hình
+        // may_mem_1..4 (ArtGen/UI/may_mem/ve_may.py, cùng hình với sảnh và dải mây chuyến tàu), một hàng đám to ngang 640–820 px bản đồ
+        // (Nhà zoom 0,56–1,25: 360–1000 đơn vị trên màn) tâm lùi ra ngoài mép 50 px, phủ vào trong ~240 px như hai hàng nhỏ bản cũ; mép dưới
+        // quanh bến tàu (mũi dưới) lùi thêm 100 px cho khỏi che cầu. Tông đậm nhạt ghi vào màu Image (trắng / 0,955 / 0,91), đám xám vẽ sau.
+        static readonly string[] CloudArt =
+        {
+            "Assets/03 Art/Islands/may_mem_1.png", "Assets/03 Art/Islands/may_mem_2.png", "Assets/03 Art/Islands/may_mem_3.png",
+            "Assets/03 Art/Islands/may_mem_4.png"
+        };
 
         internal static Image[] BuildClouds(RectTransform layer, Vector2 size, float pierX) // đảo Casino dùng lại (CasinoSceneMenu)
         {
@@ -781,38 +786,36 @@ namespace PokiClash.EditorTools
             var list = new List<Image>();
             if (look.Length == 0)
             {
-                Debug.LogWarning("[Nhà] Thiếu hình mây land_thuy_may_1/2: chưa có mây rìa.");
+                Debug.LogWarning("[Nhà] Thiếu hình mây may_mem_1..4 (ArtGen/UI/may_mem/ve_may.py --xuat): chưa có mây rìa.");
                 return list.ToArray();
             }
             var rnd = new System.Random(7);
             float R(float lo, float hi) => lo + (float)rnd.NextDouble() * (hi - lo);
             var spots = new List<Vector2>();
-            const float Step = 300;
+            const float Step = 520, Out = 50;
             int nx = Mathf.CeilToInt(size.x / Step), ny = Mathf.CeilToInt(size.y / Step);
-            float hx = size.x / nx / 2, hy = size.y / ny / 2;
             for (int i = 0; i <= nx; i++)
             {
                 float x = i * size.x / nx;
-                spots.Add(new Vector2(x, -20));
-                spots.Add(new Vector2(x + hx, 120));
-                spots.Add(new Vector2(x, size.y + 10));
-                if (Mathf.Abs(x + hx - pierX) > 300) spots.Add(new Vector2(x + hx, size.y - 110));
+                spots.Add(new Vector2(x, -Out));
+                spots.Add(new Vector2(x, size.y + Out + (Mathf.Abs(x - pierX) < 420 ? 100 : 0)));
             }
             for (int i = 1; i < ny; i++)
             {
                 float y = i * size.y / ny;
-                spots.Add(new Vector2(-30, y));
-                spots.Add(new Vector2(110, y + hy));
-                spots.Add(new Vector2(size.x + 30, y));
-                spots.Add(new Vector2(size.x - 110, y + hy));
+                spots.Add(new Vector2(-Out, y));
+                spots.Add(new Vector2(size.x + Out, y));
             }
+            var tones = new List<float>();
             foreach (var p0 in spots)
             {
-                var p = p0 + new Vector2(R(-40, 40), R(-30, 30));
-                var sp = look[list.Count % look.Length];
-                var img = Img(layer, "may_" + list.Count, sp, Color.white);
+                var p = p0 + new Vector2(R(-50, 50), R(-30, 30));
+                var sp = look[rnd.Next(look.Length)];
+                double tr = rnd.NextDouble();
+                float tone = tr < 0.45 ? 1f : tr < 0.8 ? 0.955f : 0.91f;
+                var img = Img(layer, "may_" + list.Count, sp, new Color(tone, tone, tone, 1));
                 img.material = null;
-                float w = R(380, 540);
+                float w = R(640, 820);
                 var rt = img.rectTransform;
                 rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
                 rt.pivot = new Vector2(0.5f, 0.5f);
@@ -820,8 +823,27 @@ namespace PokiClash.EditorTools
                 rt.localScale = new Vector3(rnd.Next(2) == 0 ? 1 : -1, 1, 1);
                 rt.anchoredPosition = new Vector2(p.x - size.x / 2, size.y / 2 - p.y);
                 list.Add(img);
+                tones.Add(tone);
             }
-            return list.ToArray();
+            // thứ tự vẽ: đám trắng (lớp sau) trước, đám xám (lớp trước) sau
+            var order = Enumerable.Range(0, list.Count).OrderByDescending(i => tones[i]).ThenBy(i => i).ToList();
+            foreach (var i in order) list[i].transform.SetAsLastSibling();
+            return order.Select(i => list[i]).ToArray();
+        }
+
+        // khung mây vành của Nhà (cỡ bản đồ, hoành độ bến) tính như Build: menu "Mây mềm" dựng lại vành mây không cần dựng lại cả màn
+        internal static bool CloudFrame(out Vector2 worldSize, out float pierX)
+        {
+            worldSize = Vector2.zero;
+            pierX = 0;
+            var metaPath = ArtDir + "home_art.json";
+            if (!File.Exists(metaPath)) return false;
+            var baseMeta = J.Obj(J.Obj(MiniJson.Parse(File.ReadAllText(metaPath))), "home_base");
+            if (baseMeta == null) return false;
+            float s = (float)(J.Int(baseMeta, "grid", 48) * CW / J.Num(baseMeta, "diamondW", 1460));
+            worldSize = new Vector2((float)J.Num(baseMeta, "w") * s, (float)J.Num(baseMeta, "h") * s);
+            pierX = (float)(double)J.Arr(baseMeta, "top")[0] * s;
+            return true;
         }
 
         // lớp giao diện nha_ui: kiểu Clash of Critters (vòng nút, hàng nút icon, tấm xây có tab), dựng ở HomeCrittersMenu (2026-11-22)

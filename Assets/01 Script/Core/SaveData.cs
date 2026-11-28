@@ -36,6 +36,7 @@ namespace PokiClash.Core
         public bool hints = true; // bong bóng gợi ý trong trận
         public bool haptics = true; // rung (máy bi, mở rương, lên cấp)
         public bool lowFlash; // giảm nhấp nháy (máy bi: jackpot không chớp mạnh, không phóng to, đèn dịu; GD_Claude/23)
+        public float music = 1, sfx = 1; // âm lượng nhạc nền / tiếng (0..1), thanh trượt sakuga ở Sổ tay (2026-11-28); "Âm thanh" tắt thì im hết
     }
 
     public sealed class SaveStats
@@ -370,6 +371,40 @@ namespace PokiClash.Core
             }
             o["team"] = team;
 
+            // Nhà (2026-11-18, bản lưu v12): tướng trong ô công trình, giờ nghỉ đổi id theo; trùng tướng thì giữ ô đầu (quét Nhà
+            // 2026-11-28: bước v12 -> v13 bỏ 7 tướng Thổ mà ô Nhà vẫn giữ id cũ, rút tướng văng lỗi vì không còn dữ liệu tướng)
+            var ho = J.Obj(o, "home");
+            if (ho != null)
+            {
+                var seenH = new HashSet<string>();
+                foreach (var x in J.Arr(ho, "buildings"))
+                foreach (var y in J.Arr(J.Obj(x), "slots"))
+                {
+                    var sl = J.Obj(y);
+                    var h = J.Str(sl, "hero");
+                    if (h == null) continue;
+                    h = MapV4(h);
+                    if (seenH.Add(h)) sl["hero"] = h;
+                    else
+                    {
+                        sl["hero"] = null;
+                        sl["energy"] = 0.0;
+                    }
+                }
+                var hr = J.Obj(ho, "rest");
+                if (hr != null)
+                {
+                    var nr = new Dictionary<string, object>();
+                    foreach (var kv in hr)
+                    {
+                        if (!(kv.Value is double v)) continue;
+                        var id = MapV4(kv.Key);
+                        nr[id] = nr.TryGetValue(id, out var p) ? Math.Max((double)p, v) : v;
+                    }
+                    ho["rest"] = nr;
+                }
+            }
+
             var fm = J.Obj(o, "farm");
             if (fm == null) return;
             var seen = new HashSet<string>();
@@ -484,6 +519,7 @@ namespace PokiClash.Core
                 return LoadStatus.Corrupt;
             }
             save.FillMissingHeroes(data);
+            Home.DropUnknownHeroes(save, data);
             return migrated ? LoadStatus.Migrated : LoadStatus.Ok;
         }
 
@@ -543,6 +579,8 @@ namespace PokiClash.Core
                 s.settings.hints = J.Bool(st, "hints", true);
                 s.settings.haptics = J.Bool(st, "haptics", true);
                 s.settings.lowFlash = J.Bool(st, "lowFlash", false);
+                s.settings.music = (float)Math.Max(0, Math.Min(1, J.Num(st, "music", 1)));
+                s.settings.sfx = (float)Math.Max(0, Math.Min(1, J.Num(st, "sfx", 1)));
             }
             var stats = J.Obj(o, "stats");
             s.stats.battles = J.Int(stats, "battles");
@@ -766,6 +804,7 @@ namespace PokiClash.Core
                 {
                     ["boil"] = s.settings.boil, ["sound"] = s.settings.sound, ["hints"] = s.settings.hints,
                     ["haptics"] = s.settings.haptics, ["lowFlash"] = s.settings.lowFlash,
+                    ["music"] = (double)s.settings.music, ["sfx"] = (double)s.settings.sfx,
                 },
                 ["stats"] = new Dictionary<string, object>
                 {

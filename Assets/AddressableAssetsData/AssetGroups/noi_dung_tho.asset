@@ -129,6 +129,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6fdbfa7b8481af842806f23c4b92ac63
+    m_Address: quai_bun_non
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 79b3f8a0421071445b45c4354fc91a6b
     m_Address: zone_tho
     m_ReadOnly: 0

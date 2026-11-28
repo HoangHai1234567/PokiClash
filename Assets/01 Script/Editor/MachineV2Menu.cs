@@ -1,7 +1,9 @@
 // Bố cục màn máy bi bản 2 (GD_Claude/23; concept 2 + cờ đuôi nheo của concept 1, người dùng chốt 2026-11-20; bố cục, số đèn đo
 // theo bản đục máy bi Clash of Critters, hình là của mình: ArtGen/Pachinko/v2). Đọc ArtGen/Pachinko/v2/refs/bo_cuc_v2.json (khối,
 // px khối máy: gốc trên trái, y xuống) và v2_do.json (bóng đèn vẽ sẵn trên thân máy), sửa Screens/Machine:
-// - nền phòng pk_nen_phong phủ màn, giữ tỉ lệ;
+// - nền phòng pk_nen_phong phủ màn, giữ tỉ lệ; bản 4 "hải trình" (2026-11-28, ArtGen/Pachinko/v4): ba nền cầu tàu pk_nen_sang /
+//   _chieu / _dem đổi theo giờ (MachineDayBg trên hộp den_long) và hai đèn lồng treo hai bên bảng số; phần động + 5 bí mật cầu tàu
+//   (MachinePier trên ban_go/dong_nen, hải âu đậu bảng số ở khoi_may/dong_truoc);
 // - than_may_ve: thân máy vòm đỏ pk_than_may_v2 theo vùng vẽ của nó; 90 lớp sáng fx2_den_vang phủ đúng bóng vẽ sẵn (vòm, hai cột,
 //   gờ đế; một vòng liền) thành p.bulbs (MachineScene.UpdateBulbs bật/tắt);
 // - bàn "May" thu BOARD_SCALE, mặt tĩnh may_tinh_v2 (cam ngoài vòm trong suốt: thân máy hiện ra quanh vòm trời);
@@ -33,10 +35,93 @@ namespace PokiClash.EditorTools
 
         static readonly string[] Need =
         {
-            "pk_nen_phong", "pk_than_may_v2", "pk_bang_so_v2", "pk_push_thuong", "pk_push_lun", "pk_push_het", "pk_push_lon", "pk_v2_cuoc",
+            "pk_than_may_v2", "pk_bang_so_v2", "pk_push_thuong", "pk_push_lun", "pk_push_het", "pk_push_lon", "pk_v2_cuoc",
             "pk_v2_cuoc_khoa", "pk_v2_khay", "pk_v2_dem", "pk_v2_lien", "pk_v2_lien_bat", "fx2_den_vang", "fx2_den_hong", "fx2_quang",
             "pk_so_0", "pk_so_9", "pk_sao_bang", "fx2_mui_ten",
         };
+
+        // bản 4 "hải trình" (người dùng 2026-11-28, ArtGen/Pachinko/v4): ba nền cầu tàu theo giờ (MachineDayBg) + hai đèn lồng treo trên
+        // tay đòn đồng hai bên bảng số. Thiếu ảnh thì dựng như bản casino (một nền phòng, không đèn lồng).
+        // lượt 2 (2026-11-28 "gen lại back 3 phần, làm shader nước"): nền 3 lớp dải (ArtGen/Pachinko/v4/cat_lop.py, số đo refs/lop_do.json)
+        static readonly string[] DayBgNames =
+            { "pk_nen_troi_sang", "pk_nen_troi_chieu", "pk_nen_troi_dem", "pk_nen_bien_ngay", "pk_nen_bien_dem", "pk_nen_cau_ngay", "pk_nen_cau_dem" };
+        static string LopPath => Path.GetFullPath(Path.Combine(Application.dataPath, "../ArtGen/Pachinko/v4/refs/lop_do.json"));
+        const string SeaMatPath = "Assets/03 Art/Shaders/pk_nuoc_bien.mat"; // vật liệu biển cầu tàu (PokiClash/UIPierSea)
+
+        // phía dưới tủ hải trình (người dùng 2026-11-28: "nút ấn thì lệch, 2 thanh bóng và quà thì lệch ra ngoài, căn chỉnh thì lệch"):
+        // nút thả canh tâm bánh lái vẽ trên tủ (đo trên pk_than_may_v2: (540, 1480) px khối máy), đế nút (vòng bóng đèn, 73,5 % chiều cao
+        // ảnh nút) trùng tâm; cột trái viên cược + thanh túi bi, cột phải khay rương + thanh mốc quà và ô quà, cả hai cột trong tấm ván
+        // (y 1382–1566, giữa dây thừng và dải đỏ đáy). Món vẽ ArtGen/Pachinko/v4/cat_duoi.py (lòng xanh than đo ở refs/duoi_do.json).
+        static string DuoiPath => Path.GetFullPath(Path.Combine(Application.dataPath, "../ArtGen/Pachinko/v4/refs/duoi_do.json"));
+        static readonly Vector2 WheelHub = new Vector2(540, 1480), BetC = new Vector2(220, 1434), TrayC = new Vector2(862, 1434);
+        const float PushW = 250, PushBase = 0.735f, BetW = 186, TrayW = 186;
+        const float CounterX0 = 92, CounterW = 256, RowY = 1527; // thanh túi bi (trái), hàng thanh dưới
+        const float GiftX0 = 700, GiftW = 236, GiftH = 56, GiftDiscX = 962, GiftD = 84; // khung thanh mốc quà, ô quà (phải)
+
+        [System.Serializable]
+        sealed class DuoiItem
+        {
+            public float[] size, inner; // cỡ ảnh; lòng (trái, trên, phải, dưới) theo tỉ lệ ảnh
+        }
+
+        [System.Serializable]
+        sealed class DuoiDo
+        {
+            public DuoiItem pk_v2_cuoc, pk_v2_khay, pk_v2_dem, pk_khung_qua, pk_dia_qua;
+        }
+
+        static float[] RectC(Vector2 c, float w, DuoiItem it)
+        {
+            float h = w * it.size[1] / it.size[0];
+            return new[] { c.x - w / 2, c.y - h / 2, c.x + w / 2, c.y + h / 2 };
+        }
+
+        [System.Serializable]
+        sealed class LopDo
+        {
+            public float horizon, deck;
+            public float[] lamp, troi, bien, cau; // dải v (trên, dưới) trong ảnh nền 2:3
+        }
+
+        // lớp dải ngang con của khung nền: căng hết bề ngang, cao theo dải v (gốc trên)
+        static Image Band(Transform parent, string name, Sprite s, float[] band, Material mat = null)
+        {
+            var img = Img(parent, name, s, false);
+            img.material = mat;
+            var rt = img.rectTransform;
+            rt.anchorMin = new Vector2(0, 1 - band[1]);
+            rt.anchorMax = new Vector2(1, 1 - band[0]);
+            rt.offsetMin = rt.offsetMax = Vector2.zero;
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.localScale = Vector3.one;
+            rt.localRotation = Quaternion.identity;
+            return img;
+        }
+
+        static Material SeaMaterial(LopDo lop)
+        {
+            var sh = Shader.Find("PokiClash/UIPierSea");
+            if (!sh)
+            {
+                Debug.LogError("[Máy bi v2] Không thấy shader PokiClash/UIPierSea (03 Art/Shaders/UIPierSea.shader)");
+                return null;
+            }
+            var mat = AssetDatabase.LoadAssetAtPath<Material>(SeaMatPath);
+            if (!mat)
+            {
+                mat = new Material(sh);
+                AssetDatabase.CreateAsset(mat, SeaMatPath);
+            }
+            mat.shader = sh;
+            mat.SetVector("_Band", new Vector4(lop.bien[0], lop.bien[1], lop.horizon, lop.deck));
+            EditorUtility.SetDirty(mat);
+            AssetDatabase.SaveAssets();
+            return mat;
+        }
+        // đèn lồng (px khối máy), trùng ArtGen/Pachinko/v4/xem_man.py: tay đòn rộng ArmW, thanh ngang ở ArmRodY, lấn ArmIn vào sau bảng
+        // số; móc ở 100/120 bề ngang tay đòn, đèn cao LanternH treo dưới móc
+        const float ArmW = 92, ArmRodY = 150, ArmIn = 16, LanternH = 150;
+        const string ItemPrefabPath = "Assets/04 Prefabs/Items/HinhDong.prefab"; // Image trơn cho phần động cầu tàu (MachinePier)
 
         [System.Serializable]
         sealed class Layout
@@ -158,6 +243,8 @@ namespace PokiClash.EditorTools
             var missing = new List<string>();
             foreach (var n in Need)
                 if (!S(n)) missing.Add(n);
+            // nền: bản hải trình cần đủ ba nền theo giờ, bản casino cần pk_nen_phong (cat_v2.py bản hải trình xoá pk_nen_phong)
+            if (!System.Array.TrueForAll(DayBgNames, n => S(n)) && !S("pk_nen_phong")) missing.Add("pk_nen_phong");
             var face = AssetDatabase.LoadAssetAtPath<Sprite>(FacePath);
             if (!face) missing.Add("may_tinh_v2");
             if (missing.Count > 0)
@@ -179,21 +266,37 @@ namespace PokiClash.EditorTools
                 }
                 var so = new SerializedObject(scene);
 
-                // 1. nền phòng phủ màn, giữ tỉ lệ
+                // 1. khung nền ban_go phủ màn, giữ tỉ lệ 2:3 của ảnh nền. Bản hải trình: ảnh khung tắt, nền là 3 lớp dải con (dựng ở 5b);
+                // bản casino: ảnh nền phòng pk_nen_phong
                 var bg = root.Find("Canvas/Nen/ban_go") as RectTransform;
+                bool dayBg = System.Array.TrueForAll(DayBgNames, n => S(n)) && File.Exists(LopPath);
+                var lop = dayBg ? JsonUtility.FromJson<LopDo>(File.ReadAllText(LopPath)) : null;
+                var duoi = dayBg && File.Exists(DuoiPath) && S("pk_khung_qua") && S("pk_dia_qua") ? JsonUtility.FromJson<DuoiDo>(File.ReadAllText(DuoiPath)) : null;
+                if (duoi != null)
+                {
+                    var pushS = S("pk_push_thuong");
+                    float ph = PushW * pushS.rect.height / pushS.rect.width, pTop = WheelHub.y - PushBase * ph;
+                    lay.push = new[] { WheelHub.x - PushW / 2, pTop, WheelHub.x + PushW / 2, pTop + ph };
+                    lay.bet = RectC(BetC, BetW, duoi.pk_v2_cuoc);
+                    lay.tray = RectC(TrayC, TrayW, duoi.pk_v2_khay);
+                    lay.counter = RectC(new Vector2(CounterX0 + CounterW / 2, RowY), CounterW, duoi.pk_v2_dem);
+                }
                 if (bg)
                 {
                     var bi = bg.GetComponent<Image>();
-                    var room = S("pk_nen_phong");
+                    var room = dayBg ? null : S("pk_nen_phong");
                     bi.sprite = room;
                     bi.color = Color.white;
                     bi.type = Image.Type.Simple;
                     bi.preserveAspect = false;
+                    bi.enabled = !dayBg;
                     bg.anchorMin = bg.anchorMax = bg.pivot = new Vector2(0.5f, 0.5f);
                     bg.anchoredPosition = Vector2.zero;
                     var fit = bg.GetComponent<AspectRatioFitter>() ?? bg.gameObject.AddComponent<AspectRatioFitter>();
                     fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
-                    fit.aspectRatio = room.rect.width / room.rect.height;
+                    fit.aspectRatio = room ? room.rect.width / room.rect.height : 2f / 3f;
+                    var oldLayer = bg.Find("dong_nen"); // lớp động một tầng của lượt 1
+                    if (oldLayer) Object.DestroyImmediate(oldLayer.gameObject);
                 }
 
                 // 2. thân máy + lớp sáng trên bóng vẽ sẵn
@@ -278,6 +381,115 @@ namespace PokiClash.EditorTools
                 PutBefore(may, slot); // ngay sau bàn
                 SetRef(so, "p.scoreSlot", slot);
 
+                // 5b. bản hải trình: hộp "den_long" (ngay trước bảng số) giữ MachineDayBg (nền theo giờ) và hai đèn lồng trên tay đòn đồng;
+                // đầu trong tay đòn khuất sau bảng số. Bản casino (thiếu ảnh) thì bỏ hộp.
+                var lanternBox = block.Find("den_long") as RectTransform;
+                if (!dayBg)
+                {
+                    if (lanternBox) Object.DestroyImmediate(lanternBox.gameObject);
+                }
+                else
+                {
+                    lanternBox = Rect(block, "den_long");
+                    lanternBox.gameObject.SetActive(true);
+                    lanternBox.Stretch();
+                    for (int i = lanternBox.childCount - 1; i >= 0; i--) Object.DestroyImmediate(lanternBox.GetChild(i).gameObject);
+                    PutBefore(lanternBox, slot);
+                    var day = lanternBox.GetComponent<MachineDayBg>();
+                    if (!day) day = lanternBox.gameObject.AddComponent<MachineDayBg>();
+                    // nền 3 lớp con của khung (thứ tự vẽ): trời ngày / chiều / đêm → lớp động trời → biển ngày / đêm (shader nước) → lớp động
+                    // biển → cầu tàu ngày / đêm; bản chiều / đêm để trong suốt, MachineDayBg cho hiện dần theo giờ
+                    if (bg)
+                    {
+                        var mat = SeaMaterial(lop);
+                        var skyD = Band(bg, "troi_ngay", S("pk_nen_troi_sang"), lop.troi);
+                        var skyC = Band(bg, "troi_chieu", S("pk_nen_troi_chieu"), lop.troi);
+                        var skyN = Band(bg, "troi_dem", S("pk_nen_troi_dem"), lop.troi);
+                        var skyFx = Rect(bg, "dong_troi");
+                        var seaD = Band(bg, "bien_ngay", S("pk_nen_bien_ngay"), lop.bien, mat);
+                        var seaN = Band(bg, "bien_dem", S("pk_nen_bien_dem"), lop.bien, mat);
+                        var seaFx = Rect(bg, "dong_bien");
+                        var pierD = Band(bg, "cau_ngay", S("pk_nen_cau_ngay"), lop.cau);
+                        var pierN = Band(bg, "cau_dem", S("pk_nen_cau_dem"), lop.cau);
+                        var order = new Transform[] { skyD.transform, skyC.transform, skyN.transform, skyFx, seaD.transform, seaN.transform, seaFx, pierD.transform, pierN.transform };
+                        for (int i = 0; i < order.Length; i++) order[i].SetSiblingIndex(i);
+                        foreach (var fx in new[] { skyFx, seaFx })
+                        {
+                            fx.Stretch();
+                            for (int i = fx.childCount - 1; i >= 0; i--) Object.DestroyImmediate(fx.GetChild(i).gameObject);
+                        }
+                        foreach (var img in new[] { skyC, skyN, seaN, pierN }) img.color = new Color(1, 1, 1, 0);
+                        day.skyDay = skyD;
+                        day.skyDusk = skyC;
+                        day.skyNight = skyN;
+                        day.seaDay = seaD;
+                        day.seaNight = seaN;
+                        day.pierDay = pierD;
+                        day.pierNight = pierN;
+                    }
+                    Sprite lanOff = S("pk_den_long"), lanOn = S("pk_den_long_sang"), arm = S("pk_moc_den");
+                    var lamps = new List<Image>();
+                    if (lanOff && lanOn && arm)
+                    {
+                        float armH = ArmW * arm.rect.height / arm.rect.width;
+                        float armTop = ArmRodY - armH * 12f / 46f; // thanh ngang ở 12/46 chiều cao ảnh tay đòn
+                        float lw = LanternH * lanOff.rect.width / lanOff.rect.height;
+                        foreach (int side in new[] { -1, 1 })
+                        {
+                            float xin = side < 0 ? lay.score[0] + ArmIn : lay.score[2] - ArmIn;
+                            float xout = xin + side * ArmW;
+                            var a = Img(lanternBox, side < 0 ? "tay_trai" : "tay_phai", arm, false);
+                            a.rectTransform.Place(new Vector2(0, 1), new Vector2((xin + xout) / 2, -(armTop + armH / 2)), new Vector2(ArmW, armH), new Vector2(0.5f, 0.5f));
+                            a.rectTransform.localScale = new Vector3(side, 1, 1); // ảnh gốc: móc ở đầu phải
+                            float hookX = xin + side * ArmW * 100f / 120f, hookY = armTop + armH * 30f / 46f;
+                            var l = Img(lanternBox, side < 0 ? "den_trai" : "den_phai", lanOff, true);
+                            l.rectTransform.Place(new Vector2(0, 1), new Vector2(hookX, -(hookY - 4)), new Vector2(lw, LanternH), new Vector2(0.5f, 1));
+                            l.rectTransform.localScale = Vector3.one;
+                            lamps.Add(l);
+                        }
+                    }
+                    day.lanterns = lamps.ToArray();
+                    day.lanternOff = lanOff;
+                    day.lanternOn = lanOn;
+                }
+
+                // 5c. phần động + easter egg cảnh cầu tàu (MachinePier, người dùng 2026-11-28): MachinePier trên lớp động trời "dong_troi"
+                // (căng theo khung nền, toạ độ tỉ lệ tranh), lớp động biển "dong_bien" và lớp "dong_truoc" ngay trên bảng số (hải âu đậu)
+                // chuyển cú chạm về MachinePier
+                var itemPrefab = AssetDatabase.LoadAssetAtPath<Image>(ItemPrefabPath);
+                var pierLayer = bg ? bg.Find("dong_troi") as RectTransform : null;
+                var pierSea = bg ? bg.Find("dong_bien") as RectTransform : null;
+                var pierFront = block.Find("dong_truoc") as RectTransform;
+                if (!dayBg || !bg || !itemPrefab || !pierLayer || !pierSea)
+                {
+                    if (pierLayer) Object.DestroyImmediate(pierLayer.gameObject);
+                    if (pierSea) Object.DestroyImmediate(pierSea.gameObject);
+                    if (pierFront) Object.DestroyImmediate(pierFront.gameObject);
+                    if (dayBg && !itemPrefab) Debug.LogError("[Máy bi v2] Thiếu prefab " + ItemPrefabPath + ": bỏ phần động cầu tàu");
+                }
+                else
+                {
+                    var pier = pierLayer.GetComponent<MachinePier>();
+                    if (!pier) pier = pierLayer.gameObject.AddComponent<MachinePier>();
+                    pierFront = Rect(block, "dong_truoc");
+                    pierFront.Stretch();
+                    for (int i = pierFront.childCount - 1; i >= 0; i--) Object.DestroyImmediate(pierFront.GetChild(i).gameObject);
+                    int si = slot.GetSiblingIndex();
+                    pierFront.SetSiblingIndex(pierFront.GetSiblingIndex() < si ? si : si + 1); // ngay sau bảng số
+                    var fwd = pierFront.GetComponent<MachinePierTap>();
+                    if (!fwd) fwd = pierFront.gameObject.AddComponent<MachinePierTap>();
+                    fwd.owner = pier;
+                    var seaTap = pierSea.GetComponent<MachinePierTap>();
+                    if (!seaTap) seaTap = pierSea.gameObject.AddComponent<MachinePierTap>();
+                    seaTap.owner = pier;
+                    var pso = new SerializedObject(pier);
+                    SetRef(pso, "itemPrefab", itemPrefab);
+                    SetRef(pso, "seaFx", pierSea);
+                    SetRef(pso, "front", pierFront);
+                    SetRef(pso, "score", slot);
+                    pso.ApplyModifiedPropertiesWithoutUndo();
+                }
+
                 // 6. nút PUSH: vòm sao, không chữ; gốc co giãn ở chân vòm (nhảy, lún từ đế)
                 var drop = block.Find("nut_tha_bi") as RectTransform;
                 Box(drop, lay.push);
@@ -347,7 +559,7 @@ namespace PokiClash.EditorTools
                     {
                         nl.rectTransform.Stretch(30, 12, 30, 18);
                         nl.enableAutoSizing = false;
-                        nl.fontSize = 54;
+                        nl.fontSize = duoi != null ? 44 : 54;
                         nl.alignment = TextAlignmentOptions.Center;
                         nl.color = Theme.Hex("#fff3c4"); // bản casino: viên cược tím, chữ kem
                     }
@@ -374,7 +586,7 @@ namespace PokiClash.EditorTools
                             var cr = (RectTransform)c;
                             cr.anchorMin = cr.anchorMax = cr.pivot = new Vector2(0.5f, 0.5f);
                             cr.anchoredPosition = new Vector2(0, 6);
-                            cr.localScale = Vector3.one * 1.05f;
+                            cr.localScale = Vector3.one * (duoi != null ? Mathf.Min(1.05f, (lay.tray[3] - lay.tray[1]) * 0.6f / Mathf.Max(1, cr.rect.height)) : 1.05f);
                         }
                     }
                     if (empty)
@@ -401,6 +613,23 @@ namespace PokiClash.EditorTools
                     dem.fontSize = 40;
                     dem.alignment = TextAlignmentOptions.Center;
                     dem.color = Theme.Hex("#fff3c4"); // bản casino: thanh đếm tím sẫm, chữ kem
+                    if (duoi != null)
+                    {
+                        var c2 = lay.counter;
+                        float w2 = c2[2] - c2[0], h2 = c2[3] - c2[1];
+                        var inn = duoi.pk_v2_dem.inner;
+                        var ipos = new Vector2(c2[0] + inn[0] * w2, -(c2[1] + inn[1] * h2));
+                        var isize = new Vector2((inn[2] - inn[0]) * w2, (inn[3] - inn[1]) * h2);
+                        dem.rectTransform.Place(new Vector2(0, 1), ipos, isize, new Vector2(0, 1));
+                        dem.fontSize = isize.y * 0.78f;
+                        var holder = block.Find("tui_bi") as RectTransform;
+                        if (holder)
+                        {
+                            holder.Place(new Vector2(0, 1), ipos, isize, new Vector2(0, 1));
+                            PutBefore(holder, dem.rectTransform);
+                            PutBefore(pill.rectTransform, holder);
+                        }
+                    }
                 }
                 // chữ gợi ý "chạm hoặc giữ để thả bi" nằm trên nền tím của mặt chơi casino: chữ kem
                 foreach (var t in root.GetComponentsInChildren<TextMeshProUGUI>(true))
@@ -417,10 +646,49 @@ namespace PokiClash.EditorTools
                     gift.Place(new Vector2(0, 1), new Vector2(g[2] - 42, -gy), new Vector2(124, 124), new Vector2(0.5f, 0.5f));
                     gift.localScale = Vector3.one * 0.72f;
                 }
+                var giftFrame = block.Find("khung_qua");
+                if (duoi == null)
+                {
+                    if (giftFrame) Object.DestroyImmediate(giftFrame.gameObject);
+                }
+                else
+                {
+                    var fr = Img(block, "khung_qua", S("pk_khung_qua"), false);
+                    float fTop = RowY - GiftH / 2;
+                    fr.rectTransform.Place(new Vector2(0, 1), new Vector2(GiftX0, -fTop), new Vector2(GiftW, GiftH), new Vector2(0, 1));
+                    var inn = duoi.pk_khung_qua.inner;
+                    var cream = Theme.Hex("#fff3c4");
+                    if (rage)
+                    {
+                        PutBefore(fr.rectTransform, rage);
+                        rage.Place(new Vector2(0, 1), new Vector2(GiftX0 + inn[0] * GiftW, -(fTop + (inn[1] + inn[3]) / 2 * GiftH)),
+                            new Vector2((inn[2] - inn[0]) * GiftW, (inn[3] - inn[1]) * GiftH), new Vector2(0, 0.5f));
+                        var rbg = rage.GetComponent<Image>();
+                        if (rbg) rbg.color = new Color(1, 1, 1, 0); // nền kem của thanh chung: ẩn, khung đồng thay
+                        foreach (var lab in rage.GetComponentsInChildren<TextMeshProUGUI>(true)) lab.color = cream;
+                    }
+                    if (gift)
+                    {
+                        gift.Place(new Vector2(0, 1), new Vector2(GiftDiscX, -RowY), new Vector2(124, 124), new Vector2(0.5f, 0.5f));
+                        gift.localScale = Vector3.one * (GiftD / 124f);
+                        var dia = gift.Find("dia")?.GetComponent<Image>();
+                        if (dia)
+                        {
+                            dia.sprite = S("pk_dia_qua");
+                            dia.color = Color.white;
+                            dia.type = Image.Type.Simple;
+                            dia.preserveAspect = true;
+                            dia.rectTransform.Stretch();
+                        }
+                        foreach (var lab in gift.GetComponentsInChildren<TextMeshProUGUI>(true)) lab.color = cream;
+                        if (rage && gift.GetSiblingIndex() < rage.GetSiblingIndex()) gift.SetSiblingIndex(rage.GetSiblingIndex());
+                    }
+                }
 
                 so.ApplyModifiedPropertiesWithoutUndo();
                 PrefabUtility.SaveAsPrefabAsset(contents, MachinePath);
-                Debug.Log($"[Máy bi v2] Đã dựng bố cục bản 2: {bulbs.Count} bóng thân máy, bàn ×{lay.board_scale}");
+                Debug.Log($"[Máy bi v2] Đã dựng bố cục bản 2: {bulbs.Count} bóng thân máy, bàn ×{lay.board_scale}"
+                    + (dayBg ? ", bản hải trình: nền theo giờ + đèn lồng" : ""));
             }
             finally
             {

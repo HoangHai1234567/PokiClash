@@ -430,6 +430,17 @@ Mình làm:
 - Chân thoi công trình đang đặt / dời: phủ xanh (đặt được) hoặc đỏ (không), viền sáng phập phồng.
 - Vào chế độ xây thì hiện dần trong 0,2 giây, ra thì tắt dần (`HomeScene.InitGrid`, `GridLots`, `GridGhost`, `FadeGrid`). Đã thử dáng bằng mô phỏng ngoài Unity.
 
+**Quét Nhà, sửa lỗi (người dùng dặn "quét phần home", 2026-11-28)**:
+- Chạm sau khi kéo: InputSystemUIInputModule vẫn gửi click sau kéo khi vật nhận nhấn cũng nhận kéo (mặt đất `HomeTap`). Kéo bản đồ xong nhấc tay là mở vòng nút công trình, lát nhầm ô (mất gỗ), bóng ma nhảy. `HomeTap.OnPointerClick` bỏ qua khi `e.dragging` / `panned`.
+- `HomeTap`: ngón thứ hai chạm xuống thì huỷ giữ-nhấc; chạm xuống thì dừng bản đồ đang trôi sau cú vuốt (`LandView.Halt`).
+- Xây / lên cấp xong lúc đang xem: dựng lại (hết mờ 0,6, thêm ô tướng), số trên ô tài nguyên cập nhật mỗi giây (`JobSig`).
+- Chạm ra biển bỏ chọn hẳn (trước: vòng nút tắt rồi tự hiện lại); chạm tướng chỉ mở vòng ở chế độ thường; "Cho ăn" lúc tướng vừa hết nghỉ không báo chữ "Slot".
+- Phím Back / nút quay lại khi đang xây, dời, lát: về chế độ thường trước. Đèn đêm khớp không cấp phát mỗi khung. Huỷ vật liệu lưới khi rời màn.
+- Bản lưu: bước gộp tướng (`SaveData.GopTuong`, như v12 → v13 bỏ 7 tướng Thổ) đổi cả id tướng trong ô Nhà và giờ nghỉ; đọc bản lưu xong bỏ tướng không còn dữ liệu khỏi ô (`Home.DropUnknownHeroes`; trước đây rút tướng đó văng lỗi). Gộp Trang trại cũ lúc túi bi đầy: phần bi thừa nằm ở ô công trình ra bi, không mất. Test `BanLuuV12_TuongCuTrongNha_DoiId`, `GopTrangTraiCu_TuiDay_GiuBiThua`.
+- Còn để ngỏ (chưa sửa): hoàn giá ô lát không chặn ở trần kho (lát nước rồi xoá là "gửi" gỗ vượt trần; chặn thì trái lời dặn "đổi ô không mất tài nguyên"); Ao cá ra bi không qua trần túi bi; quà mốc điểm đẹp (`Home.ClaimBeauty`) chưa có nút nhận; `farm_boost` (`Home.Boost`) chưa có nút; sắp lớp 1.500 cây mỗi 0,12 giây khi có quái (`SortAll`) và lá gió chạy cả bản đồ: nên tối ưu nếu máy yếu giật; ô chạm của tướng cố định 130 x 165 không theo cỡ hình.
+
+**Ô tài nguyên (người dùng 2026-11-28: "không thấy chỗ thể hiện tài nguyên đang có", "làm ô icon tài nguyên đi")**: thay dải chữ "Gỗ …/… Quặng …" bằng 3 ô gỗ, quặng, bánh dưới thanh trên, giữa cột ưu đãi và cột công trình của giao diện sảnh chung. Icon vẽ tay gen GPT 2.6 qua Magnific theo nét icon bi / búa (`ArtGen/Icons/tai_nguyen_nha/`, `cat_icon.py` → `Assets/03 Art/Icons/icon_wood|ore|bread.png`). Mỗi ô: vạch tối, lớp lấp theo có / trần (đầy thì đỏ), số chữ kem viền mực; chạm là toast nguồn ra và cách chứa thêm. Code `App/Scenes/Home/HomeResChip.cs`, menu `PokiClash/Prefab/Nhà và side meta/Nhà: ô tài nguyên (gỗ, quặng, bánh)` (cờ `Temp/home_res.flag`, `Editor/HomeResChipMenu.cs`; `HomeCrittersMenu` dựng lại cả lớp cũng ra ô). Dải cũ có "Nhà cấp", "Tướng x/y": nay không hiện.
+
 ## Ô lát: đất, cát, đường đá, nước (học Clash of Critters, 2026-11-18)
 
 Người dùng dặn soi kỹ việc Critters cho đổi từng ô sang cát, đất, nước.

@@ -1,0 +1,87 @@
+Concept màn máy bi bản 4 (2026-11-28)
+Người dùng dặn: "phần máy pinball và nền chưa match nhau, chưa có texture vẽ tay, lên concept mới học hỏi kĩ clash of critters
+(các fx hiệu ứng như hiện tại là đẹp rồi, giữ nguyên hoặc cải tiến/đổi màu cho hợp concept mới)".
+
+Học từ máy bi Clash of Critters (đã soi tờ ảnh txsc_pinball_desk / bg_new / bg_dark_2 / bg_ground ở D:\Ripper\ClashOfCritters;
+không gửi hình của họ cho Magnific, prompt không nhắc tên game):
+1. Máy là một vật đứng TRONG thế giới game: nền là cảnh ngoài trời (trời mây sau bảng điểm, rừng thông hai bên, bãi cỏ dưới chân);
+   tủ có chân chạm đất, phía trước là gờ đá xanh ngọc đỡ nút thả.
+2. Nền nhạt, ít chi tiết, gam lạnh (trời xanh, cây xanh); máy gam nóng (đỏ) nổi lên. Tủ lặp lại một màu lạnh của nền (nắp góc xanh
+   ngọc) nên hai thứ thuộc về nhau.
+3. Nét như nhau ở máy và nền: cùng viền sẫm, cùng cách tô.
+4. Mặt chơi tối, trầm (tím than, hoa văn quả trám mờ, kính màu mờ) để đinh, bi, hiệu ứng nổi.
+5. Bảng số là biển đèn rời trên đỉnh vòm; ống phóng lồng trong cột phải; sao băng che chỗ ống vào vòm.
+
+Áp vào PokiClash: máy bi nằm giữa đảo Casino (Bến Lữ Khách, hội chợ bến cảng) → màn máy là mặt trước của Tháp Máy Bi đứng trên
+quảng trường đảo; nét bút mực + chì màu như đảo Casino và world_style.
+
+Ảnh mẫu (tải lên Magnific, identifier dùng lại):
+image 1 = scratchpad/concept/ref1_man_hien_tai.png: màn máy hiện tại (bố cục, nội dung mặt chơi phải giữ)         -> If2jl4RtvE
+image 2 = scratchpad/concept/ref2_thap_may_bi.png: Tháp Máy Bi cắt từ ArtGen/Casino/lop/ghep_thu_2k.png             -> xSIZGpwjfW
+image 3 = ArtGen/Casino/lop/ghep_thu_2k.png: đảo Casino (thế giới, độ vân chì)                                         -> rg8RAD8xtc
+image 4 = ArtGen/Islands/refs/world_style.png: nét vẽ tay của game                                                       -> yiHMef3PW9
+
+Magnific GPT 2.6, 1:2, 1k, quality high (95 credit / tấm). Lưu: ArtGen/Pachinko/v4/concept_A.png, _B.png, _C.png
+
+===== PHẦN CHUNG (dán vào cả ba) =====
+Redesign of the pinball machine screen of a cute hand-drawn mobile game, portrait phone screen.
+LAYOUT (most important): keep the screen layout of image 1 exactly: the same positions and sizes for the top bar (round back button,
+title ribbon "Máy bi", ball counter chip), the level badge "3" with the XP bar "105/135", the score board above the arch, the tall arched
+playfield with the launch lane inside the right edge, the row of five slots at the bottom of the playfield, the bet button "x1" bottom
+left, the big round push button centred, the chest tray bottom right, and the two counter bars at the very bottom.
+PLAYFIELD CONTENT: keep the playfield of image 1 and redraw it in place: golden round pegs in the same pattern, two big round bumpers
+(casino chips with a small chest and a ball icon inside), the two short golden ramps and the small cup in the middle, the V-shaped
+bottom bar with a red gem, the launch lane with cream chevron arrows, a big shooting star at the top right where the lane enters the
+arch and a small star at the top left; five slots: "5" candy, "10" candies, a golden chest slot in the middle, "10", "5".
+THE MACHINE BELONGS TO THE WORLD: the machine is a real object standing in the place behind it, not a frame floating on a flat
+backdrop. Its base and feet stand on the ground of the scene (stone and grass around the feet), and the scene continues behind and
+around it with depth: sky with clouds behind the score board, scenery on both sides, ground in front. The background is calmer, simpler
+and less saturated than the machine, in cool colours, so the warm machine stands out; the machine repeats one cool accent colour of the
+background so both belong together. The machine is the close-up front of the Pinball Tower of image 2 (the tower in the middle of the
+island of image 3).
+PLAYFIELD BACKGROUND: a dark, muted panel with a quiet hand-drawn pattern (harlequin diamonds and a faint ornament), low contrast,
+so the golden pegs, the balls and the light effects pop.
+STYLE (very important): exactly the hand-drawn style of images 3 and 4, on the machine as much as on the background: wobbly dark-brown
+ink outlines, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, slightly rough paper feel, bright
+colours, one flat colour per area, chunky cute shapes. Same pen and same paper for machine, UI and background. Not vector, not glossy,
+not 3D. No drop shadows, no cast shadows. Light is allowed only on lamps: a soft warm glow around lit bulbs and the push button rim.
+No other text than: "Máy bi", "41", "3", "105/135", "0", "5", "10", "x1", "41/400", "33/300".
+
+===== A: Hội chợ ban ngày =====
+DIRECTION A, festive harbour fair in daytime:
+- background: the open plaza of the island at midday: bright blue sky with big puffy hand-drawn clouds behind the score board, palm
+  trees and striped fair tents on both sides, strings of triangle bunting flags and paper lanterns crossing above, a glimpse of the
+  turquoise sea and far green hills, a light sandy stone plaza floor in front with small flower bushes.
+- machine: the tower front: a red ribbed dome crown with a ring of round golden bulbs on top of the score board, golden finial and a
+  small red flag; cream and golden cabinet with red panels; golden pipes running up both sides (the right pipe is the launch lane);
+  red arches at the base sitting on a round grey stone plinth; teal-turquoise accent caps on the pillar tops and the button deck.
+- playfield: deep plum purple with faint harlequin diamonds.
+
+===== B: Hội chợ đêm đèn lồng =====
+DIRECTION B, the same harbour fair at night:
+- background: deep blue night sky with small stars and a big round moon over the sea, dark palm silhouettes and fair tents lit warmly
+  from inside, strings of glowing paper lanterns and little light bulbs crossing above, the moon reflected on dark teal water, a stone
+  plaza floor in front lit by the lanterns.
+- machine: the same tower front (red ribbed dome crown with golden bulbs, golden finial and red flag, golden side pipes, red arches on
+  a stone plinth), its marquee bulbs the brightest light of the scene; teal accents.
+- playfield: deep indigo-plum with faint harlequin diamonds and a faint star ornament.
+
+===== C: Tủ hải trình trên cầu tàu =====
+DIRECTION C, explorer's harbour machine on the wooden pier, late golden afternoon:
+- background: the wooden pier of the harbour, warm golden-afternoon sky with soft clouds, calm sea with small sailboats, seagulls,
+  rope posts, barrels and crates, a lighthouse far away; wooden planks in front where the machine stands.
+- machine: built like a ship: painted teal-green planks with brass bands and rivets, rope trims along the arch, a red-and-cream life
+  ring motif, brass pipes on both sides (the right pipe is the launch lane), the score board framed in brass with ship lanterns at its
+  ends and a little flag on top, a ship's wheel shape behind the push button, warm red accents.
+- playfield: deep navy sea blue with a faint compass rose and wave pattern.
+
+===== 2026-11-28 lượt 2: người dùng chọn tủ C, xin ba nền sáng / chiều tà / tối =====
+Người dùng: "tôi thích cái máy bản C nhất, bạn có thể gen 3 back để thể hiện sáng/chiều tà/tối, như ảnh C là đang hoàng hôn rồi khá đẹp đấy".
+Chiều tà = concept_C.png. Gen thêm từ chính ảnh C (image 1 = concept C, image 2 = đảo Casino), GPT 2.6 9:16 1k high, 95 credit / tấm:
+- concept_C_sang.png: "Redraw image 1 exactly ... change only the time of day ... early MORNING" (trời xanh nhạt, mặt trời mới mọc bên trái,
+  biển ngọc sáng, ván gỗ sáng, đèn lồng trên máy tắt).
+- concept_C_dem.png: "... NIGHT" (trời xanh đêm, sao, trăng; biển xanh đen có vệt trăng; hải đăng sáng; ván gỗ tông lạnh, vũng sáng ấm
+  trước máy; hai đèn lồng trên máy sáng, máy là chỗ sáng nhất cảnh).
+Đo lệch máy giữa ba tấm: trung bình ~10/255 ở mặt chơi, ô đáy, nút (cùng thiết kế, vẽ lại hơi xê dịch); trời lệch 44 (sáng) và 107 (tối).
+Khi làm thật: một tủ máy dùng chung, nền tách lớp ba bản theo giờ.
+Trang xem: xem_C_ngay_dem.html, tờ so: so_sanh_C_ngay_dem.jpg.

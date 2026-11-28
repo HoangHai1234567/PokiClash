@@ -261,6 +261,9 @@ def main():
             "islands": islands, "sea": "sanh_bien",
             "ring": [[round(x / W, 4), round(y / H, 4), round(w / W, 4), f] for x, y, w, f in ring]}
     json.dump(data, open(os.path.join(ART, "hub_map.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    # mây mềm (người dùng 2026-11-28: ít mây, to, viền nhạt): vành mây + mây che đảo sinh lại bằng may_mem_sanh.py (đè khoá ring, realms[].clouds)
+    import subprocess
+    subprocess.run([sys.executable, "-I", os.path.join(HERE, "may_mem_sanh.py"), "--ghi"], check=True)
 
     def P(x, y):
         return round(x / W, 4), round(y / H, 4)

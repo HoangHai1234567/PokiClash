@@ -39,6 +39,18 @@ if CASINO:
     PARTS = CASINO_DIR / "bo_phan_casino.png"
     BG = CASINO_DIR / "nen_mat_choi_casino_phang.png"
 GRAIN = 0.02  # độ đậm vân chì phủ thêm (tỉ lệ sáng tối; người dùng: "1 chút thôi")
+# bản 4 "hải trình" (người dùng 2026-11-28 chọn v4/concept_C.png; chê bản casino "chưa có texture vẽ tay"): nền mặt chơi xanh biển
+# đêm có la bàn, sóng bọt trên hàng ô (tai_ve/hai_trinh/nen_mat_choi_hai_trinh.png, vân chì rõ); viền vòm là dây thừng thay ống vàng;
+# nấm đỉnh là phao cứu sinh (phao*.png do cat_v2.py cắt); vân chì phủ đậm hơn. Bộ phận (đinh, phỉnh, thẻ ô) dùng lại tờ casino.
+# --casino: ghép lại bản casino.
+HT_DIR = PK / "tai_ve" / "hai_trinh"
+HAI_TRINH = CASINO and (HT_DIR / "nen_mat_choi_hai_trinh.png").exists() and "--casino" not in sys.argv
+if HAI_TRINH:
+    BG = HT_DIR / "nen_mat_choi_hai_trinh.png"
+    GRAIN = 0.06
+ROPE = (214, 170, 108)
+ROPE_D = (150, 102, 56)
+ROPE_HI = (244, 212, 156)
 OUT = PK.parent.parent / "Assets" / "03 Art" / "Baked" / "Machine" / "may_tinh_v2.png"
 INFO = HERE / "refs" / "mat_v2.json"
 RAISE = 48
@@ -49,7 +61,7 @@ INK = (43, 33, 24, 255)
 GOLD = (246, 180, 62)
 GOLD_HI = (255, 218, 120)
 WOOD = (214, 140, 82)
-LANE_DARK = (58, 40, 84)
+LANE_DARK = (58, 40, 84)  # bản hải trình: xanh than (đổi trong main)
 CHEVRON = (255, 241, 201)
 SLOT_COLOR = dict(pk.SLOT_COLOR)
 SLOT_DARK = (42, 17, 60)  # lòng thẻ ô số (casino): tím than, sẫm hơn hẳn nền mặt chơi (108, 20, 101) để số sáng nổi lên
@@ -235,7 +247,7 @@ def main():
     K = SS * OUTK
     if CASINO:
         src_bg = CASINO_DIR / "nen_mat_choi_casino.png"
-        if not BG.exists() or BG.stat().st_mtime < src_bg.stat().st_mtime:
+        if not HAI_TRINH and (not BG.exists() or BG.stat().st_mtime < src_bg.stat().st_mtime):
             flat_lattice(src_bg, BG)
         cells = cut_any(PARTS, 4, 3)
         peg, chip, chip_lit, post, cup, roof, ruby, ruby_lit, peg_lit, card, card_gold, _stud = cells
@@ -346,8 +358,36 @@ def main():
         ImageDraw.Draw(m).line([P(x, y) for x, y in poly], fill=255, width=round(width * K), joint="curve")
         return Image.fromarray(np.minimum(np.array(m), o))
     paste_masked(flat(INK[:3]), band(2 * T + 3))
-    paste_masked(flat(GOLD), band(2 * T))
-    paste_masked(flat(GOLD_HI), band(T * 0.9))
+    if HAI_TRINH:
+        # dây thừng xoắn: nền vàng rơm, nét xoắn chéo sẫm + vệt sáng, đều theo chiều dài đường vòm (chỉ nửa ngoài vòm hiện ra)
+        rope_m = band(2 * T)
+        paste_masked(flat(ROPE), rope_m)
+        tw = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        td = ImageDraw.Draw(tw)
+        step, w = 2.6, T + 1.5
+        carry = 0.0  # quãng còn lại tới nét kế (nối liền qua các đoạn ngắn của đường vòm đã làm tròn)
+        for i in range(1, len(poly)):
+            (ax, ay), (bx2, by2) = poly[i - 1], poly[i]
+            seg = math.hypot(bx2 - ax, by2 - ay)
+            if seg < 1e-6:
+                continue
+            tx, ty = (bx2 - ax) / seg, (by2 - ay) / seg
+            nx, ny = -ty, tx
+            s0 = carry
+            while s0 < seg:
+                cx, cy = ax + tx * s0, ay + ty * s0
+                p0 = (cx - nx * w + tx * w * 0.55, cy - ny * w + ty * w * 0.55)
+                p1 = (cx + nx * w - tx * w * 0.55, cy + ny * w - ty * w * 0.55)
+                td.line([P(*p0), P(*p1)], fill=ROPE_D + (255,), width=round(0.85 * K))
+                q0 = (p0[0] + tx * 0.9, p0[1] + ty * 0.9)
+                q1 = (p1[0] + tx * 0.9, p1[1] + ty * 0.9)
+                td.line([P(*q0), P(*q1)], fill=ROPE_HI + (255,), width=max(1, round(0.4 * K)))
+                s0 += step
+            carry = s0 - seg
+        paste_masked(tw, rope_m)
+    else:
+        paste_masked(flat(GOLD), band(2 * T))
+        paste_masked(flat(GOLD_HI), band(T * 0.9))
     ImageDraw.Draw(img).line([P(x, y) for x, y in poly], fill=INK, width=round(INKW * K), joint="curve")
 
     # 4. ống phóng: rãnh tối, ống vàng hai bên, mực các mép; mũi tên kem chỉ lên trên đoạn dọc
@@ -363,7 +403,7 @@ def main():
     dist = cv2.distanceTransform((np.array(center) == 0).astype(np.uint8), cv2.DIST_L2, 5) / K
     lay = np.zeros((img.height, img.width, 4), np.uint8)
     r1, r2, r3, r4 = lw, lw + INKW, lw + INKW + TUBE, lw + 2 * INKW + TUBE
-    for lo, hi, col in ((0, r1, LANE_DARK), (r1, r2, INK[:3]), (r2, r3, GOLD), (r3, r4, INK[:3])):
+    for lo, hi, col in ((0, r1, (30, 44, 82) if HAI_TRINH else LANE_DARK), (r1, r2, INK[:3]), (r2, r3, GOLD), (r3, r4, INK[:3])):
         m = (dist >= lo) & (dist < hi)
         lay[m, :3] = col
         lay[m, 3] = 255
@@ -469,6 +509,11 @@ def main():
         pk.save_game(fit(square_pad(ruby, 27.3 / 28.3), 192), "pk_nam_dinh")
         pk.save_game(fit(square_pad(ruby_lit, 1.0), 192), "pk_u_loi_sang")
         pk.save_game(fit(square_pad(peg_lit, 1.0), 64), "pk_dinh_sang")
+        if HAI_TRINH and (HT_DIR / "phao.png").exists():
+            # nấm đỉnh vòm là phao cứu sinh (như concept_C); núm đáy V vẫn là ngọc nên có ảnh sáng riêng pk_num_sang
+            pk.save_game(fit(square_pad(Image.open(HT_DIR / "phao.png").convert("RGBA"), 27.3 / 28.3), 192), "pk_nam_dinh")
+            pk.save_game(fit(square_pad(Image.open(HT_DIR / "phao_sang.png").convert("RGBA"), 27.3 / 28.3), 192), "pk_u_loi_sang")
+            pk.save_game(fit(square_pad(ruby_lit, 1.0), 192), "pk_num_sang")
     print(f"mặt bàn v3: {OUT.name} {out.width}x{out.height}, {len(chev)} mũi tên, chỗ ống vào vòm {info['entry']}")
 
     if "--soi" in sys.argv:

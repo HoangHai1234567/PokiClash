@@ -1018,7 +1018,7 @@ MonoBehaviour:
   - id: ho_kim_cuong
     name: "B\xF9n Ngo\u1EA1m"
     title: "Qu\xE1i b\xF9n nu\u1ED1t ch\u1EEDng"
-    aola: quai_bun_1
+    aola: quai_bun_non
     elem: 4
     rarity: 3
     stats: 760000003f0000003f0000008a0000008000000058000000
@@ -1027,8 +1027,11 @@ MonoBehaviour:
     passive: ho_kim_cuong_pas
     shards: 30
     line: "D\xF2ng B\xF9n Ngo\u1EA1m"
-    size: 1.08
+    size: 0.78
     forms:
+    - name: "B\xF9n Ngo\u1EA1m Nhi"
+      aola: quai_bun_non
+      size: 0.78
     - name: "B\xF9n Ngo\u1EA1m"
       aola: quai_bun_1
       size: 1.08

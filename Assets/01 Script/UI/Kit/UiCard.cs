@@ -17,6 +17,7 @@ namespace PokiClash.UI
     {
         public static readonly Vector2 NormalSize = new Vector2(320, 464);
         public static readonly Vector2 MiniSize = new Vector2(200, 292);
+        const float LockDark = 0.3f; // hệ số nhân màu của thẻ khoá: giấy kem còn ~0,3, chữ mực gần như chìm
 
         [Serializable]
         public struct Parts
@@ -62,7 +63,7 @@ namespace PokiClash.UI
             var rc = Theme.Of(c.rarity);
 
             p.frame.raycastTarget = click != null;
-            p.frame.color = string.IsNullOrEmpty(locked) ? Theme.CardFill : Color.Lerp(Theme.CardFill, Theme.Paper3, 0.6f);
+            p.frame.color = Theme.CardFill;
             p.band.color = rc;
             p.tape.color = c.kind == CardKind.Ult ? Theme.TapePink : c.kind == CardKind.Skill ? Theme.TapeBlue : c.kind == CardKind.Passive ? Theme.TapeGreen : Theme.TapeYellow;
             p.name.text = c.name;
@@ -103,10 +104,15 @@ namespace PokiClash.UI
             p.shine.color = new Color(1, 1, 1, 0.45f);
             p.mask.enabled = legend;
 
+            // thẻ khoá tối hẳn (người dùng dặn 2026-11-28): mọi lớp kể cả giấy nhân cùng một hệ số tối, giữ độ đục; tắt vệt sáng.
+            // Nhãn khoá (giấy kem, chữ mực) không tối, nổi trên thẻ.
             bool isLocked = !string.IsNullOrEmpty(locked);
             if (isLocked)
-                foreach (var g in new Graphic[] { p.band, p.tape, p.name, p.art, p.icon, p.tranh, p.desc, p.rarity, p.cost, p.costText, p.shine })
-                    if (g) g.color = new Color(g.color.r * 0.6f + 0.25f, g.color.g * 0.6f + 0.25f, g.color.b * 0.6f + 0.25f, g.color.a * 0.65f);
+            {
+                p.shine.gameObject.SetActive(false);
+                foreach (var g in new Graphic[] { p.frame, p.band, p.tape, p.name, p.art, p.icon, p.tranh, p.desc, p.rarity, p.cost, p.costText })
+                    if (g) g.color = new Color(g.color.r * LockDark, g.color.g * LockDark, g.color.b * LockDark, g.color.a);
+            }
             p.lockPanel.gameObject.SetActive(isLocked);
             if (isLocked) p.lockText.text = locked;
         }

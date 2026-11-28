@@ -1,6 +1,8 @@
 // Sổ tay: cài đặt (âm thanh, rung máy, gợi ý trong trận) có hiệu lực ngay, mục "Gói hỗ trợ"
 // (Thẻ Phiêu Lưu, Bỏ quảng cáo: trạng thái, hạn còn lại) và xoá dữ liệu có xác nhận.
 // Bản dev (Editor, Development Build) có thêm Bảng thử, Chỉnh số, Máy tự chơi (App/Dev/NotebookDev.cs). Tờ giấy cuộn dọc.
+// Control sakuga (2026-11-28, học repo sakuga-vfx; UI/Kit/Sakuga): công tắc thay nút Bật/Tắt, thanh trượt âm lượng nhạc / tiếng,
+// chọn ngôn ngữ một trong hai; hiệu ứng vẽ trên lớp Kit/SakugaLop của màn. Prefab chưa có control sakuga thì dùng nút cũ.
 // Prefab màn hình Assets/04 Prefabs/Screens/Notebook; thẻ gói là prefab Items/GoiHoTro (PackCard), sinh theo cấu hình.
 using System;
 using System.Collections.Generic;
@@ -34,6 +36,10 @@ namespace PokiClash
             public Transform packNote; // dòng "Không bán bi..." trong mục gói: thẻ gói chèn ngay trước
             public GameObject packDevNote; // "Bản thử: cửa hàng giả lập..." (chỉ bản dev)
             public SketchButton reset;
+            // control sakuga (menu "PokiClash/Prefab/Giao diện chung/Sakuga: ... + Sổ tay"): có thì thay nút Bật/Tắt cũ (nút cũ ẩn)
+            public SakugaToggle soundT, hintsT, hapticsT, flashT;
+            public SakugaSlider music, sfx; // âm lượng nhạc nền / tiếng (settings.music, settings.sfx)
+            public SakugaRadio languageR; // Ngôn ngữ: Tiếng Việt | English
             public TextMeshProUGUI version;
             public NotebookDevPanel dev; // phần dev (chỉ bản dev)
         }
@@ -69,12 +75,16 @@ namespace PokiClash
             shown = true;
 
             var st = App.Save.Data.settings;
-            Toggle(p.sound, st.sound, x => st.sound = x);
-            Toggle(p.hints, st.hints, x => st.hints = x);
+            Switch(p.soundT, p.sound, st.sound, x => st.sound = x);
+            Switch(p.hintsT, p.hints, st.hints, x => st.hints = x);
             // bật rung thì rung thử một cú để người chơi biết máy có rung
-            if (p.haptics) Toggle(p.haptics, st.haptics, x => st.haptics = x, x => { if (x) Haptics.Play(Haptic.OpenSilver); });
-            if (p.lowFlash) Toggle(p.lowFlash, st.lowFlash, x => st.lowFlash = x);
-            if (p.language) Language(p.language);
+            Switch(p.hapticsT, p.haptics, st.haptics, x => st.haptics = x, x => { if (x) Haptics.Play(Haptic.OpenSilver); });
+            Switch(p.flashT, p.lowFlash, st.lowFlash, x => st.lowFlash = x);
+            // kéo thì nghe ngay (đổi thẳng AudioService), thả mới lưu; thanh tiếng kêu tách mỗi nấc 10 % để thử độ to
+            Volume(p.music, st.music, v => App.Audio.MusicLevel = v, v => st.music = v, false);
+            Volume(p.sfx, st.sfx, v => App.Audio.SfxLevel = v, v => st.sfx = v, true);
+            if (p.languageR) LanguageRadio(p.languageR);
+            else if (p.language) Language(p.language);
             if (p.howTo)
                 p.howTo.SetOnClick(() =>
                 {
@@ -145,6 +155,50 @@ namespace PokiClash
                 after?.Invoke(!value);
                 Render();
             });
+        }
+
+        // công tắc sakuga nếu prefab có, không thì nút Bật/Tắt cũ. Đổi ngay lúc bấm, lưu, rồi núm mới diễn (rung máy lúc núm đập đầu rãnh).
+        void Switch(SakugaToggle t, SketchButton old, bool value, Action<bool> set, Action<bool> after = null)
+        {
+            if (!t)
+            {
+                if (old) Toggle(old, value, set, after);
+                return;
+            }
+            if (old && old.gameObject.activeSelf) old.gameObject.SetActive(false);
+            t.name = "cong_tac_" + (value ? "Bật" : "Tắt"); // tên vật giữ tiếng Việt (tour thử tìm theo tên)
+            t.Set(value);
+            t.OnSlam = () => Haptics.Play(Haptic.UiToggle);
+            t.OnChange = x =>
+            {
+                set(x);
+                App.Save.Save(); // App áp cài đặt ngay khi bản lưu đổi
+                after?.Invoke(x);
+                if (t) t.name = "cong_tac_" + (x ? "Bật" : "Tắt");
+            };
+        }
+
+        void Volume(SakugaSlider s, float value, Action<float> live, Action<float> set, bool tick)
+        {
+            if (!s) return;
+            s.Set(value);
+            s.OnInput = live;
+            s.OnChange = v =>
+            {
+                live(v);
+                set(v);
+                App.Save.Save();
+            };
+            s.OnStep = tick ? () => App.Audio.PlayGap("click", 0.05f, 0.8f) : (Action)null;
+        }
+
+        // Ngôn ngữ một trong hai (sakuga): mỗi nút ghi tên ngôn ngữ bằng chính ngôn ngữ đó; chọn thì POP! rồi App.SetLanguage nạp lại màn
+        void LanguageRadio(SakugaRadio r)
+        {
+            var labels = new string[LocService.Langs.Length];
+            for (int i = 0; i < labels.Length; i++) labels[i] = LangName(LocService.Langs[i]);
+            r.Bind(labels, Array.IndexOf(LocService.Langs, Loc.Lang));
+            r.OnChange = i => App.SetLanguage(LocService.Langs[i]);
         }
 
         // Ngôn ngữ (2026-11-21): nút ghi tên ngôn ngữ đang dùng bằng chính ngôn ngữ đó, bấm thì đổi sang ngôn ngữ kế tiếp

@@ -20,6 +20,12 @@ Trả lời bằng tiếng Việt. Quy tắc chung (auto mode, manual mode, git)
   - `ArtGen/Heroes/build.py`, sinh gói `ArtGen/Heroes/gui_gpt/<mã>/`;
   - `ArtGen/Islands/build_zone70.py`, sinh gói `ArtGen/Islands/gui_gpt/zone_thuy_70/`.
 
+## Gen ảnh qua Magnific (người dùng dặn 2026-11-28)
+
+- **Mọi thứ gen trên Magnific để trong project `PokiWar`** (reference `af6c38a2-fa5f-461b-ae8b-02eafe77f416`): ảnh, video, âm thanh, 3D, kể cả ảnh mẫu tải lên.
+- Gọi thẳng công cụ thì truyền `folderReference` là reference trên ở **mọi** lệnh tạo / sửa / `creations_finalize_upload`. Mặc định tài khoản cũng đã đặt về PokiWar (`account_defaults_get` để kiểm); `ArtGen/Spine/gen_magnific.py` ghi cứng reference này (`DU_AN`).
+- Không gen vào Personal hay project khác. Không thấy project PokiWar thì hỏi người dùng, đừng tự tạo project mới.
+
 ## Hình tướng (người dùng chốt 2026-11-02, bắt buộc)
 
 Đọc `ArtGen/Heroes/QUY_TRINH.md` trước khi làm bất cứ gì với hình tướng (có lịch sử các hướng đã bị bỏ trong ngày).

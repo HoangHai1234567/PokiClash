@@ -69,7 +69,7 @@ namespace PokiClash
         void NhunTrung(Actor a, float bienDo, float coToe)
         {
             if (a == null || a.dead > 0) return;
-            float now = Time.unscaledTime;
+            float now = Now;
             float conLai = a.nhunA * Mathf.Exp(-(now - a.nhunLuc) / 0.085f);
             a.nhunA = Mathf.Max(conLai, bienDo);
             a.nhunLuc = now;
@@ -243,7 +243,7 @@ namespace PokiClash
             { "phu_van", (new[] { "n_vien_chan" }, new[] { "n_vien_tang" }) }, // Sơn Viên (rig quy_nui_1, cả hai dạng): nện đất, sóng chấn gai đá; chiêu cuối tụ tảng đá khổng lồ trên tay phụ, bốn tay ném
             { "hat_de", (new[] { "n_re_troi" }, new[] { "n_tru_giang1", "n_tru_giang" }) }, // suất này nay là Cổ Vương, tượng vua cổ rễ quấn cầm cột (2026-11-17, tướng 6 đảo Thổ; ghép nhầm vào gio_loc đảo Mộc, chuyển về đây 2026-11-19; HatCoVuong.cs, màu WThemes "hat_de"): cắm cột / nện tay, rễ trồi dọc đất tới đối thủ rồi quấn; chiêu cuối cột (mảnh của rig, xương fly_cot) giáng xuống đối thủ: dạng 1 cột nhỏ, dạng 2 cột khổng lồ rồi bay về tay
             { "rua_nui", (new[] { "n_trung_gai" }, new[] { "n_trung_mieng" }) }, // Sa Trùng (rig sau_dat_1, ải 40; dạng 1 tạm cùng rig): giáng đầu, ba gai đá đầu ngạnh; chiêu cuối lặn, gò đất chạy ngầm, trồi ngoạm
-            { "ho_kim_cuong", (new[] { "n_bun_troi" }, new[] { "n_bun_ngoam" }) }, // suất này nay là Bùn Ngoạm, quái bùn (2026-11-17, rig quai_bun_1, ải 50, HatBun.cs): cắm tay xuống bùn, nắm đấm bùn khổng lồ của rig trồi dưới đối thủ; chiêu cuối lao ngoạm NUỐT đối thủ (StageViewNuot.cs giấu nó), thành quả bóng, 22 gai đâm xuyên, NHỔ nó bay về chỗ. Một dạng (thêm dạng 1 thì thêm mã vào mảng)
+            { "ho_kim_cuong", (new[] { "n_bun_troi1", "n_bun_troi" }, new[] { "n_bun_ngoam1", "n_bun_ngoam" }) }, // suất này nay là Bùn Ngoạm, quái bùn (2026-11-17, rig quai_bun_1, ải 50, HatBun.cs): cắm tay xuống bùn, nắm đấm bùn khổng lồ của rig trồi dưới đối thủ; chiêu cuối lao ngoạm NUỐT đối thủ (StageViewNuot.cs giấu nó), thành quả bóng, 22 gai đâm xuyên, NHỔ nó bay về chỗ. Dạng 1 Bùn Ngoạm Nhi (rig quai_bun_non, 2026-11-28): cùng chiêu, mã *1 dùng bộ số HatBun.BunD1
             { "cu_phu", (new[] { "n_thach_xoay1", "n_thach_xoay" }, new[] { "n_thach_cau1", "n_thach_cau" }) }, // suất này nay là Thiên Thạch Thú (HatThach.cs): Thiên Thạch Thú Non (rig tinh_hach_non, ba thiên thạch, quả cầu nhỏ) / Thiên Thạch Thú (tinh_hach_1, năm thiên thạch)
             { "giap_nham", (new[] { "n_tinh_gai1", "n_tinh_gai" }, new[] { "n_tinh_hang1", "n_tinh_hang" }) }, // suất này nay là Thổ Tinh, final boss ải 70 (HatThoTinh.cs): Tiểu Thổ Tinh (rig thach_de_non, sáu mảnh vỏ) / Thổ Tinh (thach_de_1, mười lưỡi trăng): gầm, mảnh lưng lần lượt phóng; chiêu cuối thiên thạch bọc đối thủ, ép co (StageViewThoTinh.cs), mặt trời, tia nhiệt, nổ nấm
         };
@@ -258,7 +258,7 @@ namespace PokiClash
             { "phu_van", new[] { "n_vien_dam" } }, // Sơn Viên: lao tới liên hoàn ba đấm, cú cuối có vòng bụi
             { "hat_de", new[] { "n_vuong_huc", "n_tru_dap" } }, // Cổ Vương Nhi / Cổ Vương (HatCoVuong.cs): lao húc chóp vương miện / lao tới đập cột xuống đầu đối thủ
             { "rua_nui", new[] { "n_trung_dop" } }, // Sa Trùng: đớp nghiền: vết cắn lớn, dăm đá, hai nhịp nghiến
-            { "ho_kim_cuong", new[] { "n_bun_danh" } }, // Bùn Ngoạm (rig khai stay + far): tay bùn co giãn tới đấm đối thủ: giọt bùn rơi theo tay, toé bùn
+            { "ho_kim_cuong", new[] { "n_bun_danh1", "n_bun_danh" } }, // Bùn Ngoạm (rig khai stay + far): tay bùn co giãn tới đấm đối thủ: giọt bùn rơi theo tay, toé bùn (dạng 1: bộ số BunD1)
             { "cu_phu", new[] { "n_thach_vo" } }, // Thiên Thạch Thú (HatThach.cs; phiên assets-3c)
             { "giap_nham", new[] { "n_tinh_nen1", "n_tinh_nen" } }, // Tiểu Thổ Tinh / Thổ Tinh (HatThoTinh.cs, rig khai lunge): nhảy lao tới nện hai nắm đấm: sao kem, dăm, nứt đất, đối thủ bẹp (StageViewThoTinh.cs)
         };
@@ -461,6 +461,22 @@ namespace PokiClash
         // BattleController đặt theo ải (ải sau trên đảo, đảo sau, bậc huy hiệu, tầng hang). Ải đầu gọn nhẹ, ải cuối khựng lâu hơn,
         // đẩy màn xa hơn, có rung, hạt nhiều và nhanh hơn, số to hơn, rung tay mạnh hơn.
         public float Epic;
+
+        // Công cụ quay video (Editor/UltVideoTour, 2026-11-28) đặt FixedDt > 0: mỗi khung sân chạy đúng FixedDt giây thay giờ thật, video
+        // đều nhịp (Time.captureFramerate khoá deltaTime nhưng không khoá unscaledDeltaTime mà sân dùng). Game thường để 0, chạy như cũ.
+        public static float FixedDt;
+        static float fixedNow;
+        static float Dt => FixedDt > 0 ? FixedDt : Time.unscaledDeltaTime;
+        static float Now => FixedDt > 0 ? fixedNow : Time.unscaledTime;
+
+        public static void KhoaGio(float dt)
+        {
+            fixedNow = Time.unscaledTime;
+            FixedDt = dt;
+        }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void BoKhoaGio() => FixedDt = 0; // Play tắt nạp lại domain: tour quay hỏng giữa chừng không để sân kẹt giờ cố định
 
         // độ mạnh cảm giác của một cú do tướng phe attacker gây ra: độ epic của trận + boss + dạng tiến hóa đang hiện, chặn 0..1
         public float Power(int attacker)
@@ -785,8 +801,8 @@ namespace PokiClash
                 // rung chỉ cho cú lớn; đòn thường chỉ rung khi trận đã khó (ải đầu chỉ đẩy màn)
                 AddTrauma(big ? Mathf.Lerp(0.28f, 0.55f, pw) : 0.26f * pw * pw);
                 float stop = big ? Mathf.Lerp(0.07f, 0.13f, pw) : Mathf.Lerp(0.035f, 0.07f, pw);
-                if (Time.unscaledTime - lastHurt < 0.2f) stop *= 0.5f;
-                lastHurt = Time.unscaledTime;
+                if (Now - lastHurt < 0.2f) stop *= 0.5f;
+                lastHurt = Now;
                 Freeze(stop);
                 // bật lùi tối thiểu khi rig không khai (đang bật lùi theo impact của rig thì giữ)
                 if (a.recoil < 0)
@@ -1373,7 +1389,7 @@ namespace PokiClash
 
         void UpdateStatusIcons(Actor a)
         {
-            float t = Time.unscaledTime;
+            float t = Now;
             a.statusRt.gameObject.SetActive(a.dead <= 0 && !Entering(a) && a.statuses.Count > 0); // đang ra sân: dấu hiện khi clip xong
             for (int k = 0; k < a.statusIcons.Count && k < a.statuses.Count; k++)
             {
@@ -1421,7 +1437,8 @@ namespace PokiClash
         void Update()
         {
             FitBg(); // xoay màn, đổi khung Game view
-            float raw = Mathf.Min(0.05f, Time.unscaledDeltaTime);
+            if (FixedDt > 0) fixedNow += FixedDt;
+            float raw = Mathf.Min(0.05f, Dt);
             // đang ra đòn: sân về nhịp của clip chậm nhất đang chạy (không nhanh hơn nhịp thường)
             float pace = skillHold > 0 ? SkillPace : float.MaxValue;
             foreach (var a in actors)
@@ -1518,7 +1535,7 @@ namespace PokiClash
             if (trauma > 0) // rung trauma (Eiserloh): lệch = tối đa × trauma², sóng sin lệch tần số (mượt), giảm theo giờ thật
             {
                 trauma = Mathf.Max(0, trauma - raw * TraumaDecay);
-                float q = trauma * trauma, n = Time.unscaledTime * 30;
+                float q = trauma * trauma, n = Now * 30;
                 jolt += new Vector2((Mathf.Sin(n * 1.7f) + Mathf.Sin(n * 2.3f + 1.3f)) * 0.5f * TraumaX * q,
                     (Mathf.Sin(n * 1.1f + 0.7f) + Mathf.Sin(n * 2.9f)) * 0.5f * TraumaY * q);
             }
@@ -1707,13 +1724,13 @@ namespace PokiClash
                 ox += away.x;
                 oy += away.y;
                 rot += (a.side == 0 ? 1 : -1) * 0.09f * f;
-                if (freeze > 0) ox += Mathf.Sin(Time.unscaledTime * 95) * 0.015f * a.H;
+                if (freeze > 0) ox += Mathf.Sin(Now * 95) * 0.015f * a.H;
             }
             if (nuot == 2) NhoDat(a, nk, ntf, x, y, ref ox, ref oy, ref rot); // bị nhổ: bay theo cung từ miệng kẻ đánh về chỗ, nảy
             TinhDat(a, ref ox, ref oy, ref alpha); // bị Thổ Tinh đánh: co vào vỏ đá, bẹp, giật theo lưỡi trăng (StageViewThoTinh.cs)
             a.rt.anchoredPosition = P(x + ox, y + oy);
             // nhún bằng code lúc trúng đòn (NhunTrung): dao động tắt dần, gốc ở chân; animation của rig chạy bình thường bên trong
-            float tn = Time.unscaledTime - a.nhunLuc, nh = tn < 0.4f ? a.nhunA * Mathf.Exp(-tn / 0.085f) * Mathf.Cos(tn * 37f) : 0;
+            float tn = Now - a.nhunLuc, nh = tn < 0.4f ? a.nhunA * Mathf.Exp(-tn / 0.085f) * Mathf.Cos(tn * 37f) : 0;
             a.rt.localScale = new Vector3(1 + nh, 1 - 0.9f * nh, 1);
             a.rt.localEulerAngles = new Vector3(0, 0, -rot * Mathf.Rad2Deg);
 

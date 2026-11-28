@@ -1,0 +1,63 @@
+# Sakuga: control UI phản ứng kiểu hoạt hình (2026-11-28)
+
+Học từ repo [finktheartist/sakuga-vfx](https://github.com/finktheartist/sakuga-vfx) (Justin Finkelman, **MIT**, bản sao giấy phép ở
+`LICENSE_sakuga-vfx.txt`). Người dùng dặn: **hiệu ứng phải giống với repo**; chữ Nhật đổi sang chữ tiếng Anh được.
+
+Lõi hiệu ứng (`core.js`: lò xo, bụi mây, sao va chạm, mảnh pha lê, lưỡi chém, vương miện nước, vạch tốc độ, nêm nhấn, cung rung, lấp lánh,
+chữ tượng thanh) được chuyển sang C# cho uGUI ở `Assets/01 Script/UI/Kit/Sakuga/`, giữ nguyên số, nhịp, lò xo, bảng màu. Khung công
+tắc là 43 khung vẽ của repo. Vì có chép mã và tranh của repo, **khi phát hành phải ghi thông báo bản quyền MIT** ở trang giấy phép /
+credits của game.
+
+## Theme game (2026-11-28, sau khi duyệt bản giống repo)
+
+Người dùng: "làm các hiệu ứng này sang theme của mình, làm lại setting cho đẹp". Giữ nguyên chuyển động, nhịp, số đo của repo; đổi lớp áo:
+- lớp hiệu ứng + thanh trượt + radio: material Kit + bảng texel `Baked/Sketch/sk_Sakuga.png` (nét mực nâu `_PokiInk`, tô có vân sáp
+  sáng chéo như nút của game); kem, vàng sáp (sao va chạm), giấy sẫm (bụi), lam (nước, phần đầy), đỏ cam (nhấn);
+- chữ tượng thanh: `bake_theme.py` tô dáng chữ cọ của repo bằng màu sáp (BAM! vàng, CLICK! cam, POP! hồng, WHOOSH! lam, RUMBLE tím,
+  SKID! chấm nâu), vân sáp, viền mực nâu + viền giấy kem;
+- công tắc: 43 khung repo đổi màu (mực tím than → mực nâu, rãnh xám → giấy sẫm, nước lavender → lam, hồng → đỏ cam) theo mô hình
+  "nét mực + một màu tô" (điểm gần một màu tô coi là tô thuần, không thì vân giấy loang lổ), thêm vân sáp, CLICK! cam;
+- Sổ tay: 4 thẻ giấy màu có băng keo (Âm thanh xanh trời / Chơi xanh lá / Ngôn ngữ vàng / Hướng dẫn hồng), icon vẽ tay đầu dòng
+  (`gen/icon_sheet_v1.png` → `Assets/03 Art/Icons/CaiDat/icon_cd_*.png`, 128 px), gạch chì ngăn dòng.
+- Bản giống repo cất ở `repo_style/` (`bake_chu.py` dựng lại).
+
+## Giữ đúng repo (phần chuyển động)
+
+- Bảng màu hiệu ứng P: trắng `#fff`, tím lavender `#b8b3ff`, nét `#5a4fd8`, nhấn hồng `#ff5fa8`. Control: card `#fff`, ink `#1d1a4a`,
+  pri `#8f8df7`, viền 3,2 px.
+- Tỉ lệ: 1 px CSS của repo = `SakugaFx.K` = 1,6 đơn vị UI (công tắc 108 × 54 → 173 × 86).
+- Control lúc nghỉ là control trơn; hai tông + nét, không gradient, không quầng; hiệu ứng rời đi bằng co nhỏ / mảnh dần, không mờ dần;
+  lò xo thay easing; hiệu ứng theo tốc độ; tối đa một chữ mỗi phản ứng, đúng lúc va chạm; trạng thái đổi ngay.
+- Bỏ duy nhất bóng lệch cứng `--sk-sh` (CLAUDE.md: UI không vẽ bóng).
+
+## Chữ tượng thanh tiếng Anh
+
+| Repo | Game | Kiểu (như repo) | Dùng ở repo |
+|---|---|---|---|
+| ドン! | BAM! | đặc tím than, viền trắng | nút, thanh tải xong |
+| カチッ | CLICK! | rỗng (trắng, viền tím than); trong khung công tắc: hồng viền tím than | tooltip, công tắc |
+| ポン | POP! | rỗng | radio, sao |
+| シュッ | WHOOSH! | tím `#5a4fd8`, viền trắng | thanh trượt kéo nhanh |
+| ズザッ | SKID! | chấm lưới | ô đánh dấu, thông báo |
+| ゴゴゴゴ | RUMBLE | đặc | thanh tải |
+
+- Bóng chữ đen gen một tờ 3 × 2 trên Magnific (project PokiWar, GPT 2.6, 1k high, nền trong, 95 credit) với ảnh mẫu là tờ chữ Nhật
+  của repo (`gen/ref_sakuga_words_nhat.png`): `gen/chu_den_v2.png`.
+- `bake_chu.py <repo>` tô theo đúng `bake()` của repo (viền 3,5 % bề ngang chữ; chấm bán kính 5,2 trên lưới 22 × 44) →
+  `Assets/03 Art/Kit/Resources/Sakuga/chu_*.png` (rộng 448); và dựng lại khung công tắc: xoá chữ カチッ! (mảng có màu hồng ở nửa
+  trên, khung 19–30), dán CLICK! hồng viền tím than cùng tâm, cùng chiều cao → `Assets/03 Art/Baked/Sakuga/cong_tac_khung.png`.
+- Bản chì sáp đầu tiên (`gen/chu_sheet_v1.png`, `gen/cut/`) đã bỏ vì không giống repo.
+
+## Trong game
+
+- `SakugaFx` (prefab `Kit/SakugaLop`): lớp hiệu ứng phủ màn, mỗi khung một lưới, 3 ô chữ dựng sẵn.
+- `SakugaToggle` (`Kit/SakugaCongTac`): 43 khung, bật 0 → 42, tắt 11 → 0, 30 khung / giây; rung máy ở khung 13 (đập đầu rãnh).
+- `SakugaSlider` (`Kit/SakugaThanhTruot`): núm giãn theo tốc độ, bong bóng % nghiêng, mây + vạch + mảnh khi nhanh, WHOOSH!, thả nhanh
+  thì lưỡi chém + sao + mảnh + nêm, rồi bụi + cung rung.
+- `SakugaRadio`: chấm nảy vào, quạt nêm, vạch, hai cụm bụi, POP!.
+- Sổ tay (Cài đặt): công tắc thay nút Bật/Tắt; dòng mới "Nhạc", "Tiếng động" (âm lượng, `settings.music` / `settings.sfx`); Ngôn
+  ngữ là radio hai lựa chọn.
+- Dựng / dựng lại: menu "PokiClash/Prefab/Giao diện chung/Sakuga: lớp hiệu ứng, công tắc, thanh trượt + Sổ tay" (hoặc cờ
+  `Temp/sakuga_build.flag`); menu chụp luôn tờ xem trước trong cảnh preview (không Play) ra `xem/sakuga_xem.png`.
+- Chỗ nên đem dùng tiếp (repo có sẵn mẫu): thông báo (trượt vào, bụi + SKID!), thanh tải (mây giông + RUMBLE, xong thì BAM!), nút xác
+  nhận lớn (lõm, sao sau nút, BAM!), tooltip (CLICK!), sao đánh giá (POP!).

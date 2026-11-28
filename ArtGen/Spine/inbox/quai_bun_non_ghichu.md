@@ -59,8 +59,41 @@ Dạng 2 = quái bùn (`quai_bun`, ghi chú `quai_bun_ghichu.md`). Rig, lưới,
   nhẹ: vượt trần 0,5 MB như Giác Mộc Non 944 KB), tờ `rig/khung_evolve.png`: dạng 1 gồng, mờ 1,05–1,35 s, dạng 2 hiện, lớn dần, dừng ở khung 0
   idle dạng 2.
 
-## 6. Việc tiếp
+## 6. Vào game (2026-11-28, phiên assets-85)
 
-1. Chờ agent đưa dạng 2 vào game xong (cỡ dạng 2 nó chọn) → gộp lại `evolve` với cỡ thật → `Resources/quai_bun_non/` (bản `_th`), forms 2 dạng
-   ("Bùn Ngoạm Nhi" / "Bùn Ngoạm") trong `heroes.json`, hiệu ứng theo dạng (HatTho / bảng ThoFx, ThoAtk theo dạng), Unity: Nhập dữ liệu, Gắn
-   dạng, golden (số dạng 1 → 2), test, tour.
+Người dùng hỏi "dạng 1 của con này đâu" (màn tướng chỉ hiện một dạng): rig xong từ 17/11 nhưng bước này chưa ai làm, Bùn Ngoạm là tướng duy
+nhất trong game còn một dạng.
+- Cỡ: dạng 2 giữ 1,08 (chỉnh tay `ArtGen/CoTuong/chinh_tay.json`, nay `[0.78, 1.08]`); dạng 1 0,78 = độ to M (cách đo `co_tuong.py`) bằng 0,78
+  lần dạng 2 như mọi dòng 2 dạng (M dạng 1 / dạng 2 cùng size = 1,077 vì đầu to, bè).
+- `quai/doi_quai_bun.py` (DANG hai dạng, lệnh `th` mới): gộp lại `evolve` với cỡ thật (dạng 2 × 0,942), `rig/quai_bun_non_th.atomik` 748 KB,
+  tờ `rig/khung_evolve.png` (đã xem: gồng, mờ 1,05–1,35 s, dạng 2 lớn tới cỡ thật). Chép vào `Resources/quai_bun_non/`, khối game giữ như
+  rig xuất (span 3,6: camera sticker tự nới khung theo clip từ 2026-11-19; chiêu cuối dạng 1 vươn tới 2,97 chiều cao). Dạng 2 không đổi (so
+  nội dung đã giải nén, gzip khác giờ thì không ghi lại). `heroes.json` forms 2 dạng, aola / size chung theo dạng 1.
+- `stages.json` ải 330 (ải 50 đảo Thổ, mini boss): thêm `"evo": true` (đúng như IslandGen sinh khi tướng có > 1 dạng). Golden: `roster.json`
+  (forms n 2, idx như cu_phu; tướng trên nút ải 330 sao 1), `islands.json` ải 330 (`evo`, `hpPct` −0,375 do boss tiến hóa).
+- Hiệu ứng (`HatBun.cs`): bộ số theo dạng `BunDang` (BunD2 = số cũ, BunD1 đo bằng `ArtGen/Spine/quai_bun_do_hat.py`: cùng cách đo ra lại
+  đúng bảng dạng 2). Dạng 1: lao 1,80 chiều cao (dạng 2 1,23), bóng tâm (0,195; 0,529) bán kính 0,553, gai × 1,189, miệng to (0,299; 0,776),
+  vai (0,28; 0,63), chỗ cắm tay 0,656, đáy nắm đấm 0,833 dưới far, cục đất ra sân (0,195; 0,326). Mã `n_bun_danh1`, `n_bun_troi1`,
+  `n_bun_ngoam1` (HatNuoc.PlayNuoc, StageView.ThoAtk / ThoFx theo dạng), ra sân `BunRaSan(..., non)` theo `a.form`. Tiếng: SkillSfx bỏ số đuôi.
+- Test: `RosterTests` (forms ho_kim_cuong; Tiers 2; mẫu dòng 1 bậc còn Thiết Cưa), `EvolutionStripMenu` (mẫu 1 bậc → Sơn Viên). Ngoài Unity:
+  Roster, Island, Progression, Potential, Badge, Starter, BattleGolden, Zone, Afk, Farm, CoreGolden, SoPhep, Home, Trees, Shop đạt hết. Unity:
+  biên dịch sạch, Nhập dữ liệu (50 tướng, 350 ải), Gắn dạng (`ho_kim_cuong: prefab giữ 2 dạng (quai_bun_non, quai_bun_1)`). Chưa soi trong trận
+  (người dùng tự test).
+
+### Sửa tay xa (2026-11-28, người dùng soi màn tướng: "tay lỗi rồi")
+
+- Lỗi: nắm sỏi của tay xa lơ lửng giữa bụng, không thấy cánh tay. Đầu × 1,45 làm hàm dưới (khối bụng be) trùm khuỷu và cẳng tay xa (slot
+  `tay_xa_duoi` vẽ sau `ham`); dạng 2 bụng nhỏ hơn nên cẳng tay vòng ra ngoài mép phải bụng, nắm đấm bám mép dưới.
+- Đã thử (tờ trong scratchpad phiên): phóng cả tay xa × 1,41 (tay giơ lên đầu ở cast / attack thành cục bùn to, dải bùn rủ lòi ra), chỉ xoay
+  khuỷu (nắm đấm ra mép nhưng vẫn không thấy cẳng tay), đưa `tay_xa_duoi` lên trước `ham` (cẳng tay mọc ra từ trong miệng).
+- Chốt trong `quai_bun_rig.py` (nhánh NON): bone19 1,2 (thay 0,85 của `mau/ti_le.json`), bone21 và bone53 (dải rủ ở cánh tay, xương con
+  khác của bone20) × 0,85 / 1,2: cánh tay trên dài ra cho khuỷu ra ngoài mép bụng, cẳng tay / nắm sỏi / dải rủ giữ cỡ cũ. Xuất lại = bản cũ
+  vá ba xương (lệch đỉnh ≤ 0,12 đv, atlas, khối game y nguyên). Soi đủ 8 clip cũ / mới: nắm đấm bám mép dưới-phải bụng ở idle / walk / hit,
+  tay giơ ở cast, attack chỉ to thêm đoạn trên; dải rủ `P_shouL1_1` lộ một mẩu ở attack 1,04–1,14 như bản cũ (dài hơn chút). Số đo HatBun
+  không đổi (không điểm nào thuộc chuỗi bone19). `doi_quai_bun.py th` + `chep` (Forms/quai_bun_non), chân dung mới, Unity Gắn dạng lại.
+  Bản rig cũ giữ ở scratchpad phiên (`rig_non_cu`).
+
+## 7. Việc tiếp
+
+1. Người dùng thử trong trận: dạng 1 ra sân, đòn thường, chiêu mana, chiêu cuối (nuốt / nhổ), boss ải 330 tiến hóa giữa trận.
+2. Tên "Bùn Ngoạm Nhi" (tiếng Anh "Gulplet") do Claude đặt, người dùng đổi được.

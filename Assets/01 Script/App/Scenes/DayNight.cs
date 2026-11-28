@@ -41,6 +41,7 @@ namespace PokiClash
                  "dưới lớp nhuộm; giữ alpha (HubFog chỉ đổi alpha). Menu Sảnh: đèn đêm các đảo")]
         [SerializeField] Graphic[] cloudsAbove;
         Color[] seaBase, outsideBase;
+        Color[] cloudBase, aboveBase; // tông gốc từng đám (mây mềm 2026-11-28: lớp trước xám hơn, ghi ở màu Image lúc dựng)
 
         struct Lamp
         {
@@ -119,6 +120,22 @@ namespace PokiClash
                 if (gs[i]) gs[i].color = bases[i] * k;
         }
 
+        // tông gốc (rgb) của các đám mây, lấy lần đầu
+        static void Bases(Graphic[] gs, ref Color[] bases)
+        {
+            if (gs == null || (bases != null && bases.Length == gs.Length)) return;
+            bases = new Color[gs.Length];
+            for (int i = 0; i < gs.Length; i++) bases[i] = gs[i] ? gs[i].color : Color.white;
+        }
+
+        // màu mây = tông gốc x màu giờ; giữ alpha hiện tại (HubFog chỉ đổi alpha)
+        static void Tone(Graphic[] gs, Color[] bases, Color ct)
+        {
+            if (gs == null) return;
+            for (int i = 0; i < gs.Length; i++)
+                if (gs[i]) gs[i].color = new Color(bases[i].r * ct.r, bases[i].g * ct.g, bases[i].b * ct.b, gs[i].color.a);
+        }
+
         void Update()
         {
             clock += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
@@ -133,18 +150,11 @@ namespace PokiClash
             var tintC = DayCycle.Tint(h);
             Darken(seaDark, ref seaBase, seaK);
             Darken(seaOutside, ref outsideBase, seaK * tintC);
-            if (clouds != null && clouds.Length > 0)
-            {
-                var ct = DayCycle.CloudTint(h);
-                foreach (var g in clouds)
-                    if (g) g.color = new Color(ct.r, ct.g, ct.b, g.color.a);
-            }
-            if (cloudsAbove != null && cloudsAbove.Length > 0)
-            {
-                var ct = DayCycle.CloudTint(h) * tintC;
-                foreach (var g in cloudsAbove)
-                    if (g) g.color = new Color(ct.r, ct.g, ct.b, g.color.a);
-            }
+            // lấy tông gốc của cả hai nhóm trước khi nhuộm (mây che đảo của sảnh nằm trong cả hai mảng)
+            Bases(clouds, ref cloudBase);
+            Bases(cloudsAbove, ref aboveBase);
+            Tone(clouds, cloudBase, DayCycle.CloudTint(h));
+            Tone(cloudsAbove, aboveBase, DayCycle.CloudTint(h) * tintC);
             if (tint)
             {
                 bool on = tintC.r < 0.995f || tintC.g < 0.995f || tintC.b < 0.995f;

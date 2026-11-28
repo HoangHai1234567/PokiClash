@@ -909,6 +909,7 @@
  "Đạt cấp {0} để mở Hang Tiềm Năng": "Reach Lv {0} to unlock the Potential Cave",
  "ĐẢO THỦY": "WATER ISLAND",
  "Đảo": "Island",
+ "Đảo chính": "Main Island",
  "Đảo Thủy 1: Bãi Vỏ Sò": "Water Island 1: Seashell Beach",
  "Đảo Thủy · Ải 1": "Water Island · Stage 1",
  "Đảo Thủy · Ải 1 · Bãi Vỏ Sò": "Water Island · Stage 1 · Seashell Beach",
@@ -2036,5 +2037,19 @@
  "QUÀ ĐÃ NHẬN": "GIFT RECEIVED",
  "LỌ ĐANG CÓ {0}/{1}": "JAR HOLDS {0}/{1}",
  "Bạn chỉ được mua 1 gói!": "You can buy only 1 pack!",
- "Quà trở lại đã vào túi!": "Welcome-back gift is in your bag!"
+ "Quà trở lại đã vào túi!": "Welcome-back gift is in your bag!",
+ "Nhạc": "Music",
+ "Tiếng động": "Sound FX",
+ "Hải âu trên bảng số": "Seagull on the scoreboard",
+ "Cá vàng nhảy sóng": "Leaping goldfish",
+ "Cá voi ngoài khơi": "Whale offshore",
+ "Điều ước sao băng": "Shooting star wish",
+ "Bí mật cầu tàu {0}/{1}: {2} +{3} bi": "Pier secret {0}/{1}: {2} +{3} balls",
+ "Hải âu hay đậu trên bảng số máy bi. Nó nhát lắm, đừng làm nó giật mình nhé!": "A seagull likes to perch on the marble machine's scoreboard. It's very shy, so don't startle it!",
+ "Ven vòm máy có con cá vàng hay nhảy. Nhanh tay mới chạm kịp!": "A goldfish sometimes leaps beside the machine. Be quick to tap it!",
+ "Cá voi ngoài khơi thích được chào. Chạm lúc nó nổi lên xem sao.": "The whale offshore loves a hello. Tap it when it surfaces.",
+ "Đêm trời quang có sao băng. Chạm kịp thì được một điều ước.": "On clear nights a shooting star flies by. Tap it in time to make a wish.",
+ "Gỗ {0}/{1}: Xưởng gỗ làm ra, nâng Kho để chứa thêm": "Wood {0}/{1}: made by the Sawmill; upgrade the Storehouse to hold more",
+ "Quặng {0}/{1}: Mỏ làm ra, nâng Kho để chứa thêm": "Ore {0}/{1}: made by the Mine; upgrade the Storehouse to hold more",
+ "Bánh {0}/{1}: Bếp làm ra, tướng ăn thì hết nghỉ": "Bread {0}/{1}: made by the Kitchen; a resting hero who eats is ready at once"
 }

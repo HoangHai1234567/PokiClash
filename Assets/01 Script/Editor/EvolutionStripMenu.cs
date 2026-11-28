@@ -303,13 +303,13 @@ namespace PokiClash.EditorTools
                 yield return new WaitForSecondsRealtime(0.5f);
                 yield return Shot("luoi");
                 // (tướng, có chưa, sao tổng, đủ đá + cấp): bậc theo dạng 2026-11-19. Dòng 3 dạng (Mầm Ú) ở Đồng 1★, Bạc 1★, Vàng 1★, Vàng 5★;
-                // dòng 2 dạng (Voọc Tướng) ở Đồng 3★, Đồng 5★ chờ tiến hóa (thiếu đá, rồi đủ), Bạc 3★; dòng 1 dạng (Bùn Ngoạm, Thiết Cưa hai
-                // dạng cùng hình); tướng chưa có
+                // dòng 2 dạng (Voọc Tướng) ở Đồng 3★, Đồng 5★ chờ tiến hóa (thiếu đá, rồi đủ), Bạc 3★; dòng 1 bậc (Sơn Viên, Thiết Cưa hai
+                // dạng cùng hình; Bùn Ngoạm hai dạng từ 2026-11-28); tướng chưa có
                 var cases = new (string id, bool owned, int star, bool rich)[]
                 {
                     ("mam_u", true, 1, false), ("mam_u", true, 6, false), ("mam_u", true, 11, false), ("mam_u", true, 20, false),
                     ("tho_hoang", true, 3, false), ("tho_hoang", true, 5, false), ("tho_hoang", true, 5, true), ("tho_hoang", true, 13, false),
-                    ("ho_kim_cuong", true, 11, false), ("phi_thuong", true, 6, false), ("han_ngac", false, 1, false),
+                    ("phu_van", true, 11, false), ("phi_thuong", true, 6, false), ("han_ngac", false, 1, false),
                 };
                 foreach (var (id, owned, star, rich) in cases)
                 {

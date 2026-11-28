@@ -1,0 +1,9 @@
+Bắt đầu 2026-11-28 17:04:27, Game view cũ #15
+Màn 3840x2160
+  giữ 6 lớp, ẩn 10 nhánh, tắt 4 thành phần, 0 renderer; dời San dau xuống 450; camera: Camera(độ sâu -10, xoá SolidColor) cam(độ sâu 0, xoá SolidColor) cam(độ sâu 0, xoá SolidColor) 
+  sân (1080.00, 928.00) → điểm ảnh x 1313..2528, y 484..1528 (gốc dưới trái) trên màn 3840x2160
+1_hoa_son_long: Hỏa Sơn Long dạng "Hỏa Sơn Long" (nui_lua_1), sao 20; 321 khung (5.35 s), khung trúng 127, chạm thân 169 (bay 0.70 s), clip xong 249; deltaTime 0.0167..0.0167 (tb 0.0167, chuẩn 0.0167), giờ sân cố định 0.0167
+  giữ 6 lớp, ẩn 10 nhánh, tắt 4 thành phần, 0 renderer; dời San dau xuống 450; camera: Camera(độ sâu -10, xoá SolidColor) cam(độ sâu 0, xoá SolidColor) cam(độ sâu 0, xoá SolidColor) 
+  sân (1080.00, 928.00) → điểm ảnh x 1313..2528, y 484..1528 (gốc dưới trái) trên màn 3840x2160
+6_than_co: Thần Cơ dạng "Thần Cơ" (robot_co_2), sao 20; 269 khung (4.48 s), khung trúng 100, chạm thân 100 (bay 0.00 s), clip xong 197; deltaTime 0.0167..0.0167 (tb 0.0167, chuẩn 0.0167), giờ sân cố định 0.0167
+Đã trả bản lưu

@@ -494,14 +494,19 @@ namespace PokiClash
                 if (h.node) h.node.DetachPlate(p.nodeLayer);
             UnstackPlates();
             secClouds = secs ? new List<Image>[land.secs.Count] : null;
-            var cloudArt = secs && App.Art ? App.Art.Get(string.IsNullOrEmpty(land.cloud) ? "land_thuy_may_2" : land.cloud) : null;
-            if (secs && secPrefab && cloudArt)
+            secTone.Clear();
+            var cloudArts = secs ? SectionCloudArts() : null;
+            if (secs && secPrefab && cloudArts != null)
                 for (int k = landOpened; k < land.secs.Count; k++)
                 {
                     var list = secClouds[k] = new List<Image>();
                     var c = land.secs[k].clouds;
                     for (int q = 0; q + 3 < c.Count; q += 4)
                     {
+                        // số thứ tư: lật (bit 0), hình (bit 1–2), tông (từ bit 3); dữ liệu cũ 0/1 = lật, hình 0, trắng (ArtGen/Islands/may_mem_dao.py)
+                        int code = (int)System.Math.Round(c[q + 3]);
+                        var cloudArt = cloudArts[Mathf.Min((code >> 1) & 3, cloudArts.Length - 1)];
+                        float tone = CloudTones[Mathf.Min(code >> 3, CloudTones.Length - 1)];
                         var img = Ui.Spawn(eggPrefab ? eggPrefab : secPrefab, CloudParent);
                         img.name = "may_vung_" + k;
                         Theme.SetSprite(img, cloudArt);
@@ -512,7 +517,8 @@ namespace PokiClash
                         float w = (float)c[q + 2] * mapW;
                         rt.sizeDelta = new Vector2(w, w * cloudArt.rect.height / cloudArt.rect.width);
                         rt.anchoredPosition = new Vector2((float)c[q] * mapW, -(float)c[q + 1] * mapH);
-                        rt.localScale = new Vector3(c[q + 3] > 0.5 ? -1 : 1, 1, 1);
+                        rt.localScale = new Vector3((code & 1) == 1 ? -1 : 1, 1, 1);
+                        secTone[img] = tone;
                         rt.localEulerAngles = Vector3.zero;
                         rt.SetAsLastSibling();
                         list.Add(img);
@@ -721,7 +727,34 @@ namespace PokiClash
             foreach (var list in secClouds)
                 if (list != null)
                     foreach (var img in list)
-                        if (img) img.color = new Color(ct.r, ct.g, ct.b, img.color.a);
+                        if (img)
+                        {
+                            float t = secTone.TryGetValue(img, out var v) ? v : 1;
+                            img.color = new Color(ct.r * t, ct.g * t, ct.b * t, img.color.a);
+                        }
+        }
+
+        // mây mềm (người dùng 2026-11-28, ArtGen/Islands/may_mem_dao.py): tông từng đám mây vùng (lớp sau trắng, lớp trước xám hơn)
+        static readonly float[] CloudTones = { 1f, 0.955f, 0.91f };
+        readonly Dictionary<Image, float> secTone = new Dictionary<Image, float>();
+
+        // hình mây phủ vùng: "may_mem_1" thì cả bộ may_mem_1..4 (chung atlas Islands/may_mem, gộp lệnh vẽ); hình khác thì một hình như cũ
+        Sprite[] SectionCloudArts()
+        {
+            if (!App.Art) return null;
+            string name = string.IsNullOrEmpty(land.cloud) ? "land_thuy_may_2" : land.cloud;
+            if (name.StartsWith("may_mem"))
+            {
+                var set = new List<Sprite>();
+                for (int i = 1; i <= 4; i++)
+                {
+                    var sp = App.Art.Get("may_mem_" + i);
+                    if (sp) set.Add(sp);
+                }
+                if (set.Count > 0) return set.ToArray();
+            }
+            var one = App.Art.Get(name);
+            return one ? new[] { one } : null;
         }
 
         // mở vùng k: mây tản ra rồi tan, bút chì bay vào ngoáy dọc đường của vùng, màu loang theo nét bút, tô nốt, rồi cờ có màu, tướng

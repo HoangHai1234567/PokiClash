@@ -246,15 +246,8 @@ namespace PokiClash.EditorTools
             var paper = new Color(1f, 0.98f, 0.92f, 0.95f);
             var center = new Vector2(0.5f, 0.5f);
 
-            // dòng tài nguyên dưới thanh trên
-            var resBg = M.Img(ui, "tai_nguyen", Sketch.Pill, paper, false, true);
-            M.At(resBg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -SceneRoot.BarHeight - 4), new Vector2(1020, 60), new Vector2(0.5f, 1));
-            var res = M.Text(resBg.transform, "chu", 26, Theme.Ink);
-            M.Fill(res.rectTransform).offsetMin = new Vector2(16, 0);
-            res.rectTransform.offsetMax = new Vector2(-16, 0);
-            res.enableAutoSizing = true;
-            res.fontSizeMin = 18;
-            res.fontSizeMax = 26;
+            // ô tài nguyên dưới thanh trên (gỗ, quặng, bánh: icon + số; 2026-11-28 thay dải chữ, HomeResChipMenu)
+            var resChips = HomeResChipMenu.Build(ui);
 
             // vòng nút quanh vật đang chọn: 6 nút tròn + nhãn tên (dưới tấm xây, hàng nút)
             var ringRt = M.Fill(M.Node(ui, "vong", typeof(HomeRing)));
@@ -373,8 +366,9 @@ namespace PokiClash.EditorTools
             var hHarvest = hud[2];
             var hSail = hud[3];
 
-            scene.SetupUi(res, hint, hBuild.Button, hPaint.Button, hHarvest.Button, hSail.Button, tray, assets.prefabs.buttonSmall, panel.rectTransform,
+            scene.SetupUi(null, hint, hBuild.Button, hPaint.Button, hHarvest.Button, hSail.Button, tray, assets.prefabs.buttonSmall, panel.rectTransform,
                 title, body, a, b, c, d);
+            if (resChips != null) scene.SetupRes(resChips[0], resChips[1], resChips[2]);
             scene.SetupTrayIcon(card);
             scene.SetupChrome(ui.GetComponent<CanvasGroup>());
             scene.SetupCritters(ringRt.GetComponent<HomeRing>(), hBuild, hPaint, hHarvest, hSail, sheet.rectTransform, tabs);

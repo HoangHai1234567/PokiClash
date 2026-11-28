@@ -33,6 +33,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using PokiClash.Core;
+using PokiClash.UI;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -89,6 +90,8 @@ namespace PokiClash
         [SerializeField] Image barFill;
         [SerializeField] RectTransform barPencil;
         [SerializeField] TextMeshProUGUI pct, tip;
+        [Tooltip("Thanh tải sakuga (mây giông cưỡi mép, BAM! khi đầy); trống thì thanh + bút chì cũ")]
+        [SerializeField] SakugaProgress sakugaBar;
 
         public static ShipVoyage I { get; private set; }
         public static bool Booting => I && I.booting;
@@ -119,14 +122,18 @@ namespace PokiClash
         float bootT0, tipT;
         int tipIdx;
         Vector2 lastSize, logoPos;
+        Vector2 builtAx; // |hướng đi| lúc dựng dải mây (lề cuộn vòng tính theo hướng đi)
         Vector2[] cBase, cOff;
         float[] cW;
         float period;
         float[] cJit;
+        float[] cTone; // tông từng đám (lớp sau trắng, lớp trước xám hơn; mây mềm 2026-11-28)
+        int cUsed; // số đám dùng cho cỡ dải hiện tại (prefab dựng dư cho dải đi ngang / chéo)
         bool seaOn;
-        // mây mang: vị trí gốc (x, q), độ toả, chỉ số trong CloudRing của màn mới (-1: mây màn cũ)
+        // mây mang: vị trí gốc (x, q), độ toả, chỉ số trong CloudRing của màn mới (-1: mây màn cũ), tông
         Vector2[] kBase, kOff;
         int[] kRing;
+        Color[] kTone;
         int kCount, kArr;
         CloudRing ringNew, ringOld;
         // màn cũ (huỷ chuyến khi màn mới không nạp được: SceneRouter mở lại màn cũ)
@@ -545,6 +552,7 @@ namespace PokiClash
             tipIdx = Random.Range(0, Tips.Length);
             ShowTip();
             if (bootUi) bootUi.alpha = 1;
+            if (sakugaBar) sakugaBar.ResetBar();
             SetBar(0);
             Closed = true;
             Daylight(); // nhuộm theo giờ ngay khung đầu
@@ -556,7 +564,10 @@ namespace PokiClash
             loaded = true;
             while (Time.unscaledTime - bootT0 < BootMin) yield return null;
             SetBar(1);
-            yield return new WaitForSecondsRealtime(0.2f);
+            // thanh sakuga chạy mịn tới đầy rồi mới nổ BAM!: chờ nó (tối đa 0,7 s) cho cú nổ diễn trước khi tàu đi
+            for (float w = 0; sakugaBar && !sakugaBar.Done && w < 0.7f; w += Time.unscaledDeltaTime) yield return null;
+            yield return new WaitForSecondsRealtime(sakugaBar ? 0.3f : 0.2f);
+            if (sakugaBar) sakugaBar.Dismiss();
             // dải mây hiện ra ngay trước mặt, tàu tăng tốc đi vào
             bandA = qc + H / 2 + 40;
             kA = 1;
@@ -571,8 +582,18 @@ namespace PokiClash
             if (view && view.Canvas) view.Canvas.sortingOrder = OrderVoyage; // thanh trên của sảnh hiện trên mây
         }
 
+        // Dùng khi nướng prefab (Editor): gắn thanh sakuga (SakugaKitMenu.PatchVoyage)
+        public void SetSakugaBar(SakugaProgress b) => sakugaBar = b;
+
         void SetBar(float v)
         {
+            if (sakugaBar)
+            {
+                // thanh sakuga tự lo phần đầy (mịn), chữ %, hiệu ứng; bút chì cũ ẩn (mây giông cưỡi mép thay nó)
+                sakugaBar.Set(v);
+                if (barPencil && barPencil.gameObject.activeSelf) barPencil.gameObject.SetActive(false);
+                return;
+            }
             if (!barFill) return;
             v = Mathf.Clamp01(v);
             barFill.fillAmount = v;
@@ -827,9 +848,18 @@ namespace PokiClash
                 }
             }
             var ct = DayCycle.CloudTint(hr) * tintC;
-            foreach (var c in clouds)
-                if (c && c.gameObject.activeSelf) c.color = new Color(ct.r, ct.g, ct.b, 1);
-            for (int k = 0; k < kCount; k++) carry[k].color = new Color(ct.r, ct.g, ct.b, 1);
+            for (int i = 0; i < clouds.Length; i++)
+            {
+                var c = clouds[i];
+                if (!c || !c.gameObject.activeSelf) continue;
+                float t = cTone != null && i < cTone.Length ? cTone[i] : 1;
+                c.color = new Color(ct.r * t, ct.g * t, ct.b * t, 1);
+            }
+            for (int k = 0; k < kCount; k++)
+            {
+                var t = kTone != null && k < kTone.Length ? kTone[k] : Color.white;
+                carry[k].color = new Color(ct.r * t.r, ct.g * t.g, ct.b * t.b, 1);
+            }
             if (look)
             {
                 look.SetTint(tintC);
@@ -935,30 +965,60 @@ namespace PokiClash
         {
             lastSize = size;
             int n = clouds.Length;
-            const int cols = 6;
-            int rows = Mathf.Max(1, Mathf.CeilToInt(n / (float)cols));
+            // mây mềm (người dùng 2026-11-28, ảnh mẫu ArtGen/UI/may_mem/ref_may_mem.png: "to hơn, ít mây đi"): lưới thưa ~540 x 350 đơn vị
+            // (màn dọc 3 cột x 7 hàng = 21 đám), mỗi đám ngang 0,55–1 màn; prefab dựng dư cho dải đi ngang / chéo, đám thừa tắt
             float margin = 260;
-            float dx = (size.x + margin * 2) / cols, dy = (size.y + margin * 2) / rows;
-            float cdx = (Mathf.Min(size.x, Size.x) + margin * 2) / cols; // cỡ mây theo bề ngang màn thật (đi ngang, chéo: dải rộng hơn màn)
+            int cols = Mathf.Max(2, Mathf.RoundToInt((size.x + margin * 2) / 540f));
+            float unit = (Mathf.Min(size.x, Size.x) + margin * 2) / 3; // cỡ mây theo bề ngang màn thật (đi ngang, chéo: dải rộng hơn màn)
+            // lề dọc hướng đi = chỗ đám mây cuộn vòng (Near, chu kỳ period): phải lớn hơn nửa bề dài lớn nhất của một đám theo hướng đi,
+            // không thì đám vừa cuộn còn thò vào màn, bật / tắt ngay mép trên, mép dưới (người dùng 2026-11-28: "nháy nháy trắng" dưới kệ nút
+            // đáy lúc đi tàu Nhà ↔ đảo; lề 260 cũ chỉ đủ cho mây nhỏ, mây mềm cao tới ~770, ngang tới ~1010)
+            float aspectMax = 0.5f;
+            for (int i = 0; i < n; i++)
+                if (clouds[i] && clouds[i].sprite)
+                    aspectMax = Mathf.Max(aspectMax, clouds[i].sprite.rect.height / clouds[i].sprite.rect.width);
+            float wMax = unit * (1.55f + 0.35f); // đám to nhất (lớp trước, xem cW bên dưới)
+            float marginQ = Mathf.Max(margin, 0.5f * wMax * (Mathf.Abs(ax.x) + Mathf.Abs(ax.y) * aspectMax) + 60);
+            int rows = Mathf.Clamp(Mathf.RoundToInt((size.y + marginQ * 2) / 350f), 2, Mathf.Max(2, n / cols));
+            cUsed = Mathf.Min(n, cols * rows);
+            float dx = (size.x + margin * 2) / cols, dy = (size.y + marginQ * 2) / rows;
             period = rows * dy;
+            builtAx = new Vector2(Mathf.Abs(ax.x), Mathf.Abs(ax.y));
             cBase = new Vector2[n];
             cOff = new Vector2[n];
             cW = new float[n];
             cJit = new float[n];
+            cTone = new float[n];
+            var layer = new int[n];
             var rng = new System.Random(19);
-            for (int i = 0; i < n; i++)
+            for (int i = 0; i < cUsed; i++)
             {
                 int r = i / cols, c = i % cols;
                 float x = -size.x / 2 - margin + (c + 0.5f + (r % 2 == 0 ? -0.25f : 0.25f)) * dx + (float)(rng.NextDouble() - 0.5) * dx * 0.35f;
                 float q = (r + 0.5f) * dy + (float)(rng.NextDouble() - 0.5) * dy * 0.4f;
                 cBase[i] = new Vector2(x, q);
-                cW[i] = cdx * (1.9f + (float)rng.NextDouble() * 0.5f);
+                // ba lớp như ảnh mẫu: sau trắng, nhỏ hơn; trước xám nhạt, to hơn, vẽ đè lên
+                double lr = rng.NextDouble();
+                layer[i] = lr < 0.4 ? 0 : lr < 0.75 ? 1 : 2;
+                float lo = layer[i] == 0 ? 1.15f : layer[i] == 1 ? 1.35f : 1.55f;
+                cW[i] = unit * (lo + (float)rng.NextDouble() * 0.35f);
+                cTone[i] = layer[i] == 0 ? 1f : layer[i] == 1 ? 0.955f : 0.91f;
                 cJit[i] = ((float)rng.NextDouble() - 0.5f) * 0.32f * size.y; // mép dải so le, không thẳng như bức tường
                 var crt = clouds[i].rectTransform;
                 float aspect = clouds[i].sprite ? clouds[i].sprite.rect.height / clouds[i].sprite.rect.width : 0.5f;
                 crt.sizeDelta = new Vector2(cW[i], cW[i] * aspect);
                 crt.localScale = new Vector3(rng.NextDouble() < 0.5 ? -1 : 1, 1, 1);
             }
+            for (int i = cUsed; i < n; i++)
+            {
+                cTone[i] = 1;
+                if (clouds[i].gameObject.activeSelf) clouds[i].gameObject.SetActive(false);
+            }
+            // thứ tự vẽ: lớp sau trước, lớp trước sau (viền đám xám nằm đè lên đám trắng)
+            for (int l = 0; l < 3; l++)
+                for (int i = 0; i < cUsed; i++)
+                    if (layer[i] == l)
+                        clouds[i].transform.SetAsLastSibling();
             var real = Size; // size là cỡ dải (ngang, dọc theo hướng đi); biển và ảnh chụp theo màn thật
             if (sea)
             {
@@ -978,7 +1038,7 @@ namespace PokiClash
         {
             var size = Size;
             var band = new Vector2(Wd, L);
-            if (cBase == null || band != lastSize) Build(band);
+            if (cBase == null || band != lastSize || builtAx != new Vector2(Mathf.Abs(ax.x), Mathf.Abs(ax.y))) Build(band);
             if (sea && sea.gameObject.activeSelf != seaOn) sea.gameObject.SetActive(seaOn);
             ApplySea();
             Place(oldShot, rtOld, 0);
@@ -1012,7 +1072,7 @@ namespace PokiClash
                 var img = clouds[i];
                 float q = Near(cBase[i].y, period);
                 float a0 = bandA + cJit[i], b0 = bandB - cJit[i];
-                bool on = q >= a0 && q <= b0;
+                bool on = i < cUsed && q >= a0 && q <= b0;
                 float kk = 1;
                 if (on && q < Mathf.Max(a0 + edge, seenA)) kk = Mathf.Min(kk, kA);
                 if (on && q > Mathf.Min(b0 - edge, seenB)) kk = Mathf.Min(kk, kB);
@@ -1027,7 +1087,7 @@ namespace PokiClash
                 float g = (1 - kk) * Wh;
                 float xd = Mathf.Sign(x == 0 ? 1 : x) * (g + absX * (1 - g / Wh) + Mathf.Pow(1 - kk, 2) * cW[i] * 0.62f);
                 var p = Lat * xd + ax * (q - qc);
-                cOff[i] = Part(p, center, head, R, R2, cOff[i], dt, i);
+                cOff[i] = Part(p, center, head, R, R2, cOff[i], dt, i, cW[i] * 0.5f);
                 img.rectTransform.anchoredPosition = p + cOff[i];
             }
             // mây vành mang theo: cố định trong thế giới; toả quanh tàu khi tàu chạy (lúc tàu còn chờ ở bến giữ nguyên như trên màn)
@@ -1037,34 +1097,42 @@ namespace PokiClash
                 var p = Screen_(kBase[k]);
                 bool on = Mathf.Abs(p.x) < size.x * 0.5f + 400 && Mathf.Abs(p.y) < size.y * 0.5f + 400;
                 if (img.gameObject.activeSelf != on) img.gameObject.SetActive(on);
-                if (trip && dt > 0) kOff[k] = Part(p, center, head, R, R2, kOff[k], dt, k);
+                if (trip && dt > 0) kOff[k] = Part(p, center, head, R, R2, kOff[k], dt, k, img.rectTransform.sizeDelta.x * 0.5f);
                 if (on) img.rectTransform.anchoredPosition = p + kOff[k];
             }
         }
 
         // độ toả một đám mây quanh tàu: nhanh lúc toả, chậm lúc khép
-        static Vector2 Part(Vector2 p, Vector2 center, Vector2 head, float R, float R2, Vector2 cur, float dt, int i)
+        static Vector2 Part(Vector2 p, Vector2 center, Vector2 head, float R, float R2, Vector2 cur, float dt, int i, float half)
         {
-            var target = Side(p, center, head, R, R2, i);
+            var target = Side(p, center, head, R, R2, i, half);
             float rate = target.sqrMagnitude > cur.sqrMagnitude ? 24f : 3.2f;
             return dt > 0 ? Vector2.Lerp(cur, target, 1 - Mathf.Exp(-rate * dt)) : target;
         }
 
         // đích dạt của một đám mây khi tàu chạy qua: chỉ dạt NGANG (vuông góc hướng đi), mạnh khi gần đường tàu; cửa sổ dọc đường đi mở
-        // trước mũi tới 2,4R và khép sau đuôi từ -0,6R tới -1,8R, nên mây dạt ra rồi về đúng chỗ, không bị đẩy lùi theo tàu
-        public static Vector2 Side(Vector2 p, Vector2 center, Vector2 head, float R, float R2, int i)
+        // trước mũi tới 2,4R và khép sau đuôi từ -0,6R tới -1,8R, nên mây dạt ra rồi về đúng chỗ, không bị đẩy lùi theo tàu.
+        // half > 0 (nửa bề ngang đám, mây mềm 2026-11-28: đám to 600–1000): dạt tới khi mép đám (0,92 nửa bề ngang, mép tròn) cách tâm lối
+        // tàu 0,55R; cửa sổ dọc đường 0,9R–1,8R trước mũi, 0,5R–1,4R sau đuôi, cộng nửa bề cao đám (0,62 nửa ngang): đám to dạt kịp trước
+        // mũi, về sau khi đuôi qua; khoảng trống là một ô quanh tàu như ảnh mẫu, không thành con kênh dài cả màn.
+        public static Vector2 Side(Vector2 p, Vector2 center, Vector2 head, float R, float R2, int i, float half = 0)
         {
             var d = p - center;
             var h = head.sqrMagnitude > 1e-4f ? head.normalized : Vector2.up;
             var n = new Vector2(-h.y, h.x);
             float along = Vector2.Dot(d, h), lat = Vector2.Dot(d, n), al = Mathf.Abs(lat);
-            if (al >= R2) return Vector2.zero;
-            float g = along > 1.2f * R ? 1 - Mathf.InverseLerp(1.2f * R, 2.4f * R, along)
-                : along < -0.6f * R ? 1 - Mathf.InverseLerp(-0.6f * R, -1.8f * R, along) : 1;
+            float reach = half > 0 ? half * 0.92f + R * 0.55f : R2;
+            if (al >= reach) return Vector2.zero;
+            float hh = half * 0.62f;
+            float f0 = half > 0 ? 0.9f * R + hh : 1.2f * R, f1 = half > 0 ? 1.8f * R + hh : 2.4f * R;
+            float b0 = half > 0 ? -0.5f * R - hh : -0.6f * R, b1 = half > 0 ? -1.4f * R - hh : -1.8f * R;
+            float g = along > f0 ? 1 - Mathf.InverseLerp(f0, f1, along)
+                : along < b0 ? 1 - Mathf.InverseLerp(b0, b1, along) : 1;
             g = Smooth(g);
             if (g <= 0) return Vector2.zero;
-            float k = 1 - al / R2;
             float s = al > 1 ? Mathf.Sign(lat) : (i % 2 == 0 ? 1 : -1);
+            if (half > 0) return n * (s * (reach - al) * g);
+            float k = 1 - al / R2;
             return n * (s * R * k * k * g);
         }
 
@@ -1077,8 +1145,10 @@ namespace PokiClash
                 kBase = new Vector2[carry.Length];
                 kOff = new Vector2[carry.Length];
                 kRing = new int[carry.Length];
+                kTone = new Color[carry.Length];
             }
             if (!arrival) kCount = 0;
+            var sib = new List<(int sib, int k)>();
             float al = Mathf.Max(1e-5f, area.lossyScale.x);
             float layer = ring.Layer.lossyScale.x / al;
             var half = Size / 2;
@@ -1110,8 +1180,13 @@ namespace PokiClash
                 kBase[kCount] = ToBand(s0, q0);
                 kOff[kCount] = ring.Offset(i) * layer;
                 kRing[kCount] = arrival ? i : -1;
+                kTone[kCount] = ring.Tone(i);
+                sib.Add((src.transform.GetSiblingIndex(), kCount));
                 kCount++;
             }
+            // thứ tự vẽ như trên màn (đám xám lớp trước đè đám trắng): không đổi chỗ chồng lúc chuyển từ mây màn sang mây mang
+            sib.Sort((x, y) => x.sib.CompareTo(y.sib));
+            foreach (var (_, k) in sib) carry[k].transform.SetAsLastSibling();
         }
 
         // trả độ toả mây mang về mây vành của màn mới, ẩn mây mang

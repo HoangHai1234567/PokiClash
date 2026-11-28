@@ -383,6 +383,59 @@ namespace PokiClash.Tests
                 Assert.AreEqual(HomeErr.Ok, Home.CanPlace(s, d, b.def, b.gx, b.gy, b.id), b.def + " nằm chỗ hợp lệ");
         }
 
+        // quét Nhà 2026-11-28: túi bi đầy lúc gộp trang trại thì phần thừa nằm lại ở công trình ra bi, không mất
+        [Test]
+        public void GopTrangTraiCu_TuiDay_GiuBiThua()
+        {
+            var d = TestData.Load();
+            var s = NewSave(d, 9);
+            Farm.Place(s, d, 0, 0, "thach_giai");
+            Farm.Place(s, d, 0, 1, "cao_da");
+            double now = 5 * H;
+            int farmStock = Farm.Stock(s, d, now);
+            Assert.Greater(farmStock, 0);
+            s.balls = BallBag.Cap(s, d.Cfg, now) - 1; // túi chỉ còn chỗ cho 1 bi
+            int balls = s.balls;
+            var h = Home.Of(s, d, now);
+            Assert.IsNull(s.farm);
+            Assert.AreEqual(balls + 1, s.balls, "hái tới đầy túi");
+            int kept = h.buildings.Where(b => d.Cfg.home.Def(b.def).output == "balls").Sum(b => Home.Stock(b));
+            Assert.AreEqual(farmStock - 1, kept, "phần túi không chứa nổi nằm ở công trình ra bi");
+        }
+
+        // quét Nhà 2026-11-28: bản lưu v12 có tướng Thổ cũ trong ô Nhà; bước v12 -> v13 đổi id theo bảng gộp, id lạ bị bỏ khỏi ô
+        [Test]
+        public void BanLuuV12_TuongCuTrongNha_DoiId()
+        {
+            var d = TestData.Load();
+            var s = NewSave(d, 9);
+            Home.Of(s, d, 0);
+            var field = B(s, "field");
+            var orchard = B(s, "orchard");
+            Assert.AreEqual(HomeErr.Ok, Home.Place(s, d, 0, field.id, 0, "cao_da"));
+            Assert.AreEqual(HomeErr.Ok, Home.Place(s, d, 0, orchard.id, 0, "tien_la"));
+            var o = J.Obj(MiniJson.Parse(SaveCodec.Write(s)));
+            o["v"] = 12.0;
+            var ho = J.Obj(o, "home");
+            foreach (var x in J.Arr(ho, "buildings"))
+            {
+                var bo = J.Obj(x);
+                var sl = J.Obj(J.Arr(bo, "slots").FirstOrDefault());
+                if (J.Int(bo, "id") == field.id) sl["hero"] = "vo_su"; // gộp vào cao_da ở v13
+                if (J.Int(bo, "id") == orchard.id) sl["hero"] = "khong_co_tuong_nay";
+            }
+            var rest = J.Obj(ho, "rest");
+            rest["gau_mo"] = 5 * H; // gộp vào lung_vuong
+            rest["khong_co_tuong_nay"] = 5 * H;
+            Assert.AreEqual(LoadStatus.Migrated, SaveCodec.Read(MiniJson.Write(o), d, out var r));
+            Assert.AreEqual("cao_da", Home.Find(r.home, field.id).slots[0].hero);
+            Assert.IsNull(Home.Find(r.home, orchard.id).slots[0].hero, "id không còn trong dữ liệu: bỏ khỏi ô");
+            Assert.IsTrue(r.home.rest.ContainsKey("lung_vuong"));
+            Assert.IsFalse(r.home.rest.ContainsKey("gau_mo"));
+            Assert.IsFalse(r.home.rest.ContainsKey("khong_co_tuong_nay"));
+            Assert.IsTrue(Home.Remove(r, d, H, field.id, 0), "rút được tướng đã đổi id");
+        }
+
         [Test]
         public void LatO_DatCatNuoc_MepTheoHangXom()
         {

@@ -2310,6 +2310,9 @@ namespace PokiClash
                 case "n_bun_danh": return NBunDanh(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Bùn Ngoạm (HatBun.cs, rig quai_bun_1), đòn thường: tay bùn co giãn đấm
                 case "n_bun_troi": return NBunTroi(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Bùn Ngoạm: cắm tay xuống bùn, nắm đấm bùn khổng lồ trồi
                 case "n_bun_ngoam": return NBunNgoam(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Bùn Ngoạm: chiêu cuối lao ngoạm, nuốt, gai đâm, nhổ
+                case "n_bun_danh1": return NBunDanh(casterFeet, casterH, foeFeet, foeBody, tH, lead, true); // Bùn Ngoạm Nhi (dạng 1, rig quai_bun_non, bộ số BunD1)
+                case "n_bun_troi1": return NBunTroi(casterFeet, casterH, foeFeet, foeBody, tH, lead, true);
+                case "n_bun_ngoam1": return NBunNgoam(casterFeet, casterH, foeFeet, foeBody, tH, lead, true);
                 case "n_tinh_nen": return NTinhNen(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Thổ Tinh (HatThoTinh.cs, suất giap_nham), đòn thường: nhảy nện hai nắm đấm
                 case "n_tinh_gai": return NTinhGai(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Thổ Tinh: gầm, mười lưỡi trăng lưng phóng
                 case "n_tinh_hang": return NTinhHang(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Thổ Tinh: chiêu cuối thiên thạch bọc, ép, mặt trời, tia nhiệt, nổ nấm

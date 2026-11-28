@@ -37,6 +37,11 @@ namespace PokiClash
 
         public bool Enabled { get; set; } = true;
 
+        // âm lượng nhạc nền / tiếng (0..1) theo thanh trượt Sổ tay (settings.music, settings.sfx; App.ApplySettings). Nhạc về 0 thì
+        // dừng hẳn như tắt, kéo lên lại thì phát lại bài của scene.
+        public float MusicLevel { get; set; } = 1;
+        public float SfxLevel { get; set; } = 1;
+
         // khoá bài của scene đang mở (MusicFor); null = im
         public string SceneMusic { get; set; }
 
@@ -81,7 +86,7 @@ namespace PokiClash
             var s = sources[next];
             next = (next + 1) % sources.Length;
             s.pitch = pitch;
-            s.volume = volume;
+            s.volume = volume * SfxLevel;
             s.PlayOneShot(clip);
         }
 
@@ -164,7 +169,7 @@ namespace PokiClash
         void UpdateLoop(float dt)
         {
             if (!loopSource || !loopSource.isPlaying) return;
-            float target = Enabled ? loopTarget : 0;
+            float target = Enabled ? loopTarget * SfxLevel : 0;
             loopSource.volume = Mathf.MoveTowards(loopSource.volume, target, dt * LoopVolumeSpeed);
             if (target <= 0 && loopSource.volume <= 0) loopSource.Stop();
         }
@@ -173,7 +178,7 @@ namespace PokiClash
         {
             if (musicSources == null || musicSources.Length < 2) return;
             // màn tải: nhạc chủ đề, trong mùa là bài sảnh của mùa (Season.LoadMusic); cốt truyện: nhạc chủ đề
-            string want = Enabled ? (ShipVoyage.Booting ? Season.LoadMusic : StoryIntro.Current ? "chude" : SceneMusic) : null;
+            string want = Enabled && MusicLevel > 0.001f ? (ShipVoyage.Booting ? Season.LoadMusic : StoryIntro.Current ? "chude" : SceneMusic) : null;
             // bài chưa nạp: bài theo mùa lùi về bài gốc ("sanh_noel" → "sanh"), không thì giữ bài cũ
             if (want != null && !music.ContainsKey(want)) want = music.ContainsKey(Season.BaseMusic(want)) ? Season.BaseMusic(want) : curKey;
             if (want != curKey)
@@ -188,11 +193,12 @@ namespace PokiClash
                 if (a.clip && played > 1f && (!a.isPlaying || a.clip.length - a.time < LoopFade)) StartTrack(a.clip);
             }
             float step = dt / MusicFade * MusicVolume;
+            float level = MusicVolume * Mathf.Clamp01(MusicLevel);
             for (int i = 0; i < musicSources.Length; i++)
             {
                 var s = musicSources[i];
                 if (!s || !s.isPlaying) continue;
-                float target = i == cur && curKey != null ? MusicVolume : 0;
+                float target = i == cur && curKey != null ? level : 0;
                 s.volume = Mathf.MoveTowards(s.volume, target, step);
                 if (target <= 0 && s.volume <= 0)
                 {

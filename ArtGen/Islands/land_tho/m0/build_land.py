@@ -371,3 +371,6 @@ if "--xuat" in sys.argv:
         anim["land_tho"] = anim_items(cuts, W0, H0, PAD_T, PAD_L)
         open(anim_path, "w", encoding="utf-8", newline=nl).write(json.dumps(anim, ensure_ascii=False, indent=1))
     print("đã ghi land_tho.png", up.size, ", land_tho_dist.png, khối land trong zones.json,", len(cuts), "hình rời, khoá land_tho")
+    # mây mềm (người dùng 2026-11-28: ít mây, to, viền nhạt): mây phủ vùng, vành mây, mây trôi sang hình may_mem (ghi đè khối land, khoá land_tho vừa ghi)
+    import subprocess
+    subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "may_mem_dao.py"), "--ghi", "--zone", "tho"], check=True)

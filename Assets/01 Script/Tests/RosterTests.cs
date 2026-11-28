@@ -49,6 +49,8 @@ namespace PokiClash.Tests
             Assert.AreEqual(new[] { "thach_de_non", "thach_de_1" }, System.Array.ConvertAll(d.Hero("giap_nham").forms, f => f.aola));
             // suất 9 đảo Thổ (cu_phu, ải 60): Thiên Thạch Thú Non (rig tinh_hach_non, 2026-11-18) → Thiên Thạch Thú (tinh_hach_1, 2026-11-17)
             Assert.AreEqual(new[] { "tinh_hach_non", "tinh_hach_1" }, System.Array.ConvertAll(d.Hero("cu_phu").forms, f => f.aola));
+            // suất 8 đảo Thổ (ho_kim_cuong, ải 50): Bùn Ngoạm Nhi (rig quai_bun_non) → Bùn Ngoạm (quai_bun_1); trước 2026-11-28 chỉ một dạng
+            Assert.AreEqual(new[] { "quai_bun_non", "quai_bun_1" }, System.Array.ConvertAll(d.Hero("ho_kim_cuong").forms, f => f.aola));
             // lô 10 tướng mới đảo Thủy (2026-11-11): .atomik dựng từ quái tham khảo, mã hình <id>_<k>; dòng 1–9 hai dạng, Hải Long ba dạng
             Assert.AreEqual(new[] { "ti_tach_1", "ti_tach_2" }, System.Array.ConvertAll(d.Hero("ti_tach").forms, f => f.aola));
             Assert.AreEqual(new[] { "hai_long_1", "hai_long_2", "hai_long_3" }, System.Array.ConvertAll(d.Hero("hai_long").forms, f => f.aola));
@@ -151,8 +153,9 @@ namespace PokiClash.Tests
             // dòng 3 dạng: Đồng, Bạc trùng thang cũ, Vàng trải 11..20; dòng 1 dạng: một bậc, không tiến hóa
             Assert.AreEqual(3, StarTier.Tiers(d.Hero("hai_long")));
             Assert.AreEqual(new[] { 11, 13, 16, 18, 20 }, StarTier.Stops(cfg, d.Hero("hai_long")).Skip(10).ToArray());
-            Assert.AreEqual(1, StarTier.Tiers(d.Hero("ho_kim_cuong"))); // Bùn Ngoạm: dòng 1 dạng (Võ Sư bỏ 2026-11-19)
+            Assert.AreEqual(2, StarTier.Tiers(d.Hero("ho_kim_cuong")), "Bùn Ngoạm: hai dạng từ 2026-11-28 (trước đó mẫu dòng 1 dạng)");
             Assert.AreEqual(1, StarTier.Tiers(d.Hero("phi_thuong")), "Thiết Cưa: hai dạng cùng hình, chờ vẽ dạng 2");
+            Assert.AreEqual(new[] { 1, 6, 11, 15, 20 }, StarTier.Stops(cfg, d.Hero("phi_thuong")), "dòng 1 bậc: Đồng 1–5 trải sao tổng 1..20");
         }
 
         // tướng đứng trên nút ải ở màn đảo: boss, không thì địch cấp cao nhất, bằng cấp thì độ hiếm; boss tiến hóa hiện dạng 1

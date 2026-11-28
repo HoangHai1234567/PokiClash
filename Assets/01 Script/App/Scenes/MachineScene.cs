@@ -558,7 +558,8 @@ namespace PokiClash
                 p.betCycle.SetColor(Clear);
                 p.betCycle.SetText("×" + x);
                 p.betCycle.Interactable = true;
-                if (p.betCycleArt) SetSprite(p.betCycleArt, "pk_v2_cuoc");
+                // bản hải trình: mức cược cao nhất là viên men đỏ (pk_v2_cuoc_max, ArtGen/Pachinko/v4/cat_duoi.py); thiếu ảnh thì giữ viên thường
+                if (p.betCycleArt) SetSprite(p.betCycleArt, x == topX && Art("pk_v2_cuoc_max") ? "pk_v2_cuoc_max" : "pk_v2_cuoc");
             }
             RefreshBetNote(allowed, idle);
             // thanh đếm bản 2 có icon bi ở đầu: chỉ số; bản cũ: câu đủ

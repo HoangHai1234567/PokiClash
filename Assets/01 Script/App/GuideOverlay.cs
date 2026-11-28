@@ -6,7 +6,7 @@
 // - Ghi chú (Note): một tờ ghi chú cạnh chỗ đó (hoặc giữa màn), tự tắt.
 // - Lời tướng (Say): nền tối kín, chân dung tướng đồng hành cạnh ghi chú, "Chạm để tiếp tục".
 // Vòng khoanh là nét mực vẽ dần (InkPath), bút chì nhún chỉ vào. Chỗ cần khoanh nằm dưới hộp thoại đang mở thì chờ hộp đóng; đang
-// chuyển scene, màn tải, mây chặn chạm thì chờ. Không tìm thấy chỗ cần khoanh quá lâu thì bỏ bước (không kẹt người chơi).
+// chuyển scene, màn tải, mây chặn chạm, màn quà hôm nay / nở trứng / mở khoá tướng thì chờ. Không tìm thấy chỗ cần khoanh quá lâu thì bỏ bước (không kẹt người chơi).
 // Lời Lão Mực (Guide.SayMuc / Quip, đảo Casino 2026-11-27): màn có ông đứng sẵn (Guide.MucActor) thì cho chính ông nói và không tối màn;
 // không thì ông trồi lên góc dưới màn (khung cắt ngang ngực, rig DealerRig dựng sẵn trong prefab, menu GuideLaoMucMenu), ghi chú cạnh đầu.
 using System;
@@ -238,7 +238,11 @@ namespace PokiClash
             else if (say) a.Loop("talk");
         }
 
-        static bool Busy => App.Booting || App.Covered || (App.Router != null && App.Router.Busy);
+        // màn trình diễn phủ kín (quà hôm nay, nở trứng, mở khoá tướng) không nằm trong ngăn hộp thoại nên Visible() tưởng chỗ trên sảnh vẫn
+        // thấy: gợi ý "Lúc bạn vắng…" khoanh nút Afk dưới nền đen của màn quà (2026-11-28). Chờ màn tắt, không đếm giờ bỏ bước.
+        static bool ShowPlaying => DailyGiftView.Playing || EggHatchView.Playing || HeroUnlockView.Playing;
+
+        static bool Busy => App.Booting || App.Covered || ShowPlaying || (App.Router != null && App.Router.Busy);
 
         RectTransform TargetOf(Req r) => string.IsNullOrEmpty(r.key) ? null : Guide.Target(r.key);
 

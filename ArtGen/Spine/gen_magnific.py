@@ -34,6 +34,8 @@ GIA = {("gpt-2-6", "1k", "low"): 15, ("gpt-2-6", "1k", "medium"): 40, ("gpt-2-6"
        ("gpt-2-6", "2k", "low"): 30, ("gpt-2-6", "2k", "medium"): 65, ("gpt-2-6", "2k", "high"): 175}
 CONG_CU = ["creations_request_upload", "creations_finalize_upload", "images_generate", "creations_wait", "creations_get", "creation_status"]
 TIEN_TO = "mcp__claude_ai_Magnific__"
+# project "PokiWar" trên Magnific (người dùng dặn 2026-11-28: mọi ảnh gen và ảnh mẫu tải lên để hết trong đó)
+DU_AN = "af6c38a2-fa5f-461b-ae8b-02eafe77f416"
 
 
 def doc_prompt(p):
@@ -115,12 +117,14 @@ Load the tools first with ToolSearch: query "select:{','.join(TIEN_TO + c for c 
 {ds}
    For each: call {TIEN_TO}creations_request_upload, then PUT the raw bytes with Bash:
    curl -s -f -X PUT --upload-file "<local path>" -H "Content-Type: <mimeType>" "<presigned url>"
-   then {TIEN_TO}creations_finalize_upload (fileName = the file's base name, path = the returned path) to get a creation identifier.
+   then {TIEN_TO}creations_finalize_upload (fileName = the file's base name, path = the returned path, folderReference = "{DU_AN}")
+   to get a creation identifier.
    Keep the identifiers in the same order (image 1 first).
 2. Read the prompt text with the Read tool from: {pt}
    Call {TIEN_TO}images_generate with: prompt = that text VERBATIM (do not shorten, translate or rewrite it), mode = "{mode}",
    references = [{{"type": "image", "identifier": <id of image 1>}}, {{"type": "image", "identifier": <id of image 2>}}, ...] in order,
-   count = 1, aspectRatio = "{ty_le(canvas)}", resolution = "{res}", extraSettings = {{"quality": "{qual}"}} (exactly the priced settings;
+   count = 1, aspectRatio = "{ty_le(canvas)}", resolution = "{res}", extraSettings = {{"quality": "{qual}"}},
+   folderReference = "{DU_AN}" (exactly the priced settings;
    if the tool rejects them, STOP and print ERROR <reason>; never retry with other settings). If the prompt is rejected as too long, print
    ERROR with the limit; do not cut it.
 3. Wait with {TIEN_TO}creations_wait (repeat until finished, up to 20 minutes), then {TIEN_TO}creations_get to get the full-size image url.

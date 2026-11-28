@@ -47,5 +47,9 @@ MonoBehaviour:
   forms:
   - {fileID: 11400000, guid: 51bb479151e2b5d48b4440dcac21fbab, type: 2}
   - {fileID: 11400000, guid: f758bd0e51463724b8e94844b686ddca, type: 2}
+  formKeys:
+  - ti_tach_1
+  - ti_tach_2
+  pack: 
   SplitFx: 0
   Manual: 0

@@ -46,7 +46,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   forms:
   - {fileID: 0}
+  - {fileID: 0}
   formKeys:
+  - quai_bun_non
   - quai_bun_1
   pack: tho
   SplitFx: 0

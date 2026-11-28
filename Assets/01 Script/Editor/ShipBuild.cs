@@ -1,8 +1,8 @@
 // Bến tàu, chuyến tàu qua mây, màn tải (người dùng 2026-11-19). Menu "PokiClash/Prefab/Sảnh và đảo/Bến tàu: tàu sảnh, chuyến tàu qua mây, màn tải"
 // (chạy lại thì dựng lại):
 // 1. Assets/04 Prefabs/Screens/ChuyenTau.prefab: ShipVoyage trên canvas riêng (thứ tự 9 khi đi tàu, 15 lúc màn tải; ShipVoyage đặt):
-//    lớp chặn chạm, biển lát (tau_bien), 18 nét sóng, ảnh chụp màn cũ / mới (RawImage), tàu + vệt chữ V + 18 cụm bọt, 96 đám mây
-//    (land_thuy_may_2), nhóm màn tải (logo, giấy ghi có thanh tải, mẹo; ảnh màn sa bàn cũ ở Assets/03 Art/Boot). Gán App.voyagePrefab.
+//    lớp chặn chạm, biển lát (tau_bien), 18 nét sóng, ảnh chụp màn cũ / mới (RawImage), tàu + vệt chữ V + 18 cụm bọt, 32 đám mây
+//    (may_mem_1..4, mây mềm 2026-11-28), nhóm màn tải (logo, giấy ghi có thanh tải, mẹo; ảnh màn sa bàn cũ ở Assets/03 Art/Boot). Gán App.voyagePrefab.
 // 2. Screens/Hub: tàu ở bến cạnh đảo Thủy (con của ảnh bản đồ "dao", trên lớp mây che để luôn thấy tàu), chỗ đậu và đường ra khơi
 //    bắc (sang Nhà, qua kênh phía đông) / nam (màn tải: tàu từ mây phía nam vào bến); HubPan kéo dư trên / dưới để bến ra khỏi
 //    hàng nút đáy; giao diện cố định (hang_nut, cot_cong_trinh) có CanvasGroup để chuyến tàu ẩn khi chụp màn (HubScene.Chrome). Toạ độ đo trên ảnh 1024 x 1536 (ArtGen/Islands/sanh_moi/concept_I_ben_tau.png, bến ghép bằng ben_tau/ghep_ben.py).
@@ -27,7 +27,11 @@ namespace PokiClash.EditorTools
         const string AppPath = "Assets/04 Prefabs/App/App.prefab";
         const string HubPath = "Assets/04 Prefabs/Screens/Hub.prefab";
         const string MapJson = "Assets/03 Art/Islands/hub_map.json";
-        const string CloudPath = "Assets/03 Art/Islands/land_thuy_may_2.png";
+        // mây mềm (người dùng 2026-11-28: ít mây, to, viền nhạt): 4 hình may_mem_1..4 (ArtGen/UI/may_mem/ve_may.py); ShipVoyage dùng ~21 đám
+        // cho màn dọc (lưới 3 x 7), prefab dựng dư 32 cho dải đi ngang / chéo
+        internal const int VoyageClouds = 32;
+        internal static Sprite[] CloudArts() => Enumerable.Range(1, 4)
+            .Select(i => AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/03 Art/Islands/may_mem_{i}.png")).Where(s => s).ToArray();
         const string BootDir = "Assets/03 Art/Boot/";
 
         // bến sảnh, toạ độ ảnh 1024 x 1536: chỗ đậu (mớn nước, mặt nam cầu tàu), mũi quay ra khơi (sang phải)
@@ -123,11 +127,12 @@ namespace PokiClash.EditorTools
 
                 var cloudRt = Node(area, "may");
                 cloudRt.Stretch();
-                var cloud = AssetDatabase.LoadAssetAtPath<Sprite>(CloudPath);
+                var arts = CloudArts();
+                var cloud = arts.Length > 0 ? arts[0] : null;
                 var clouds = new List<Image>();
-                for (int i = 0; i < 96; i++)
+                for (int i = 0; i < VoyageClouds; i++)
                 {
-                    var c = Img(cloudRt, "may", cloud, Color.white);
+                    var c = Img(cloudRt, "may", arts.Length > 0 ? arts[i % arts.Length] : null, Color.white);
                     c.rectTransform.anchorMin = c.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
                     c.rectTransform.sizeDelta = new Vector2(400, 200);
                     clouds.Add(c);
@@ -184,6 +189,7 @@ namespace PokiClash.EditorTools
             {
                 Object.DestroyImmediate(root);
             }
+            SakugaKitMenu.PatchVoyage(); // thanh tải sakuga (lớp hiệu ứng + SakugaProgress) mất khi dựng lại từ đầu: gắn lại
             var prefab = AssetDatabase.LoadAssetAtPath<ShipVoyage>(VoyagePath);
             var appRoot = PrefabUtility.LoadPrefabContents(AppPath);
             try
@@ -195,7 +201,7 @@ namespace PokiClash.EditorTools
             {
                 PrefabUtility.UnloadPrefabContents(appRoot);
             }
-            Debug.Log($"[Bến tàu] Đã dựng {VoyagePath} (96 mây, 18 sóng, 18 bọt) và gán App.voyagePrefab.");
+            Debug.Log($"[Bến tàu] Đã dựng {VoyagePath} ({VoyageClouds} mây, 18 sóng, 18 bọt) và gán App.voyagePrefab.");
         }
 
         // ---------- bến sảnh ----------

@@ -176,6 +176,16 @@ namespace PokiClash
             foreach (var a in J.Arr(o, "a")) arts.Add(a as string);
             if (arts.Count == 0) arts.Add("land_thuy_may_1");
             var f = new Frame { host = this, size = (float)J.Num(o, "s", 0.15), fill = Theme.Hex(J.Str(o, "fill", "#fdf5e7")) };
+            // số hàng (trên dưới, hai bên), số đám mỗi hàng, khoảng hàng (lần bề ngang mây), tông từng hàng; thiếu khoá thì như bản cũ
+            // (5 / 2 hàng, 16 đám, 0,36). Mây mềm (2026-11-28, ArtGen/Islands/may_mem_dao.py): 3 / 2 hàng, 13 / 9 đám to, khoảng 0,5;
+            // hàng sát bản đồ trắng, ra ngoài xám dần (1 / 0,955 / 0,91), khối phủ cùng màu hàng ngoài
+            var rows = J.Arr(o, "rows");
+            var per = J.Arr(o, "n");
+            f.rowsTB = rows.Count > 0 ? Convert.ToInt32(rows[0]) : 5;
+            f.rowsSide = rows.Count > 1 ? Convert.ToInt32(rows[1]) : 2;
+            int nTB = per.Count > 0 ? Convert.ToInt32(per[0]) : 16, nSide = per.Count > 1 ? Convert.ToInt32(per[1]) : 16;
+            f.gap = (float)J.Num(o, "gap", 0.36);
+            foreach (var t in J.Arr(o, "t")) f.tones.Add(Convert.ToSingle(t));
             for (int i = 0; i < 4; i++)
             {
                 var img = Ui.Spawn(itemPrefab, transform); // khối phủ ngoài vẽ trước, mây đè lên
@@ -184,20 +194,25 @@ namespace PokiClash
                 img.raycastTarget = false;
                 f.fills[i] = img;
             }
-            // cạnh trên, dưới 5 hàng (biển mây dày, zoom ra hết vẫn ít khoảng trống), cạnh trái, phải 2 hàng; hàng trong chạm mép ảnh;
-            // mỗi hàng đủ dài để phủ cả góc. Một hình mây cho cả vành để gộp lệnh vẽ
-            for (int side = 0; side < 4; side++)
-                for (int row = 0; row < (side < 2 ? Frame.RowsTB : 2); row++)
-                    for (int k = 0; k < 16; k++)
+            // hàng trong chạm mép ảnh; mỗi hàng đủ dài để phủ cả góc. Dựng theo hàng (hàng trong của cả bốn cạnh trước, hàng ngoài sau):
+            // hàng ngoài xám vẽ đè hàng trong trắng như ảnh mẫu. Các hình mây chung một atlas (gộp lệnh vẽ)
+            int maxRows = Mathf.Max(f.rowsTB, f.rowsSide);
+            for (int row = 0; row < maxRows; row++)
+                for (int side = 0; side < 4; side++)
+                {
+                    if (row >= (side < 2 ? f.rowsTB : f.rowsSide)) continue;
+                    int count = side < 2 ? nTB : nSide;
+                    for (int k = 0; k < count; k++)
                     {
                         int n = f.clouds.Count;
                         f.clouds.Add(new Frame.Cloud
                         {
-                            img = NewArt(arts[n % arts.Count]), side = side, row = row, k = k,
+                            img = NewArt(arts[n % arts.Count]), side = side, row = row, k = k, count = count,
                             jitter = new Vector2(Hash(n, 1) - 0.5f, Hash(n, 2) - 0.5f), scale = 0.85f + Hash(n, 3) * 0.3f, flip = Hash(n, 4) > 0.5f,
                             phase = Hash(n, 5) * 6.28f,
                         });
                     }
+                }
             return f;
         }
 
@@ -304,13 +319,14 @@ namespace PokiClash
             public override void Tick(float t) => Place(img, host.P(at), host.S(size), alpha, t * speed);
         }
 
-        // vành mây: mây phóng to xếp dọc bốn mép (2 hàng), khối màu ruột mây phủ kín bên ngoài; dập dềnh chậm; màu theo giờ (DayCycle.CloudTint)
+        // vành mây: mây phóng to xếp dọc bốn mép (nhiều hàng), khối màu ruột mây phủ kín bên ngoài; dập dềnh chậm; màu theo giờ (DayCycle.CloudTint)
+        // nhân tông của hàng
         sealed class Frame : Fx
         {
             public sealed class Cloud
             {
                 public Image img;
-                public int side, row, k; // side: 0 trên, 1 dưới, 2 trái, 3 phải
+                public int side, row, k, count; // side: 0 trên, 1 dưới, 2 trái, 3 phải; count: số đám của hàng
                 public Vector2 jitter;
                 public float scale, phase;
                 public bool flip;
@@ -318,11 +334,16 @@ namespace PokiClash
 
             public float size;
             public Color fill;
+            public int rowsTB = 5, rowsSide = 2;
+            public float gap = 0.36f; // khoảng hàng (lần bề ngang mây)
+            public readonly List<float> tones = new List<float>(); // tông từng hàng (rỗng: trắng)
             public readonly Image[] fills = new Image[4];
             public readonly List<Cloud> clouds = new List<Cloud>();
             const float Far = 30000; // khối phủ ngoài trải xa (zoom ra hết vẫn kín)
-            public const int RowsTB = 5;
-            static readonly float[] RowOff = { 0.04f, 0.38f, 0.74f, 1.1f, 1.46f }; // hàng mây lùi ra ngoài mép (lần bề ngang mây)
+
+            // hàng mây lùi ra ngoài mép (lần bề ngang mây)
+            float RowOff(int row) => 0.04f + row * gap;
+            float Tone(int row) => tones.Count == 0 ? 1 : tones[Mathf.Min(row, tones.Count - 1)];
 
             public override void Tick(float t)
             {
@@ -331,7 +352,8 @@ namespace PokiClash
                 var tint = DayCycle.CloudTint(DayCycle.Hour);
                 var fc = fill * tint;
                 fc.a = 1;
-                float insetTB = cw * (RowOff[RowsTB - 1] + 0.05f), inset = cw * 0.42f; // khối phủ bắt đầu sau hàng mây ngoài cùng
+                // khối phủ bắt đầu sau hàng mây ngoài cùng
+                float insetTB = cw * (RowOff(rowsTB - 1) + 0.05f), inset = cw * (RowOff(rowsSide - 1) + 0.04f);
                 Rect(fills[0], new Vector2(L * 0.5f, H + insetTB + Far * 0.5f), new Vector2(L + 2 * Far, Far), fc);
                 Rect(fills[1], new Vector2(L * 0.5f, -insetTB - Far * 0.5f), new Vector2(L + 2 * Far, Far), fc);
                 Rect(fills[2], new Vector2(-inset - Far * 0.5f, H * 0.5f), new Vector2(Far, H + 2 * insetTB), fc);
@@ -339,9 +361,9 @@ namespace PokiClash
                 foreach (var c in clouds)
                 {
                     bool horiz = c.side < 2;
-                    float span = horiz ? L + 2 * cw : H + 2 * cw, step = span / 15f;
+                    float span = horiz ? L + 2 * cw : H + 2 * cw, step = span / Mathf.Max(1, c.count - 1);
                     float along = -cw + c.k * step + c.jitter.x * step * 0.5f;
-                    float off = RowOff[c.row] * cw + c.jitter.y * cw * 0.12f; // ra ngoài mép
+                    float off = RowOff(c.row) * cw + c.jitter.y * cw * 0.12f; // ra ngoài mép
                     Vector2 p = c.side switch
                     {
                         0 => new Vector2(along, H + off),
@@ -352,9 +374,8 @@ namespace PokiClash
                     p += new Vector2(Mathf.Sin(t * 0.3f + c.phase) * cw * 0.03f, Mathf.Sin(t * 0.45f + c.phase) * cw * 0.02f);
                     float w = cw * c.scale * (1f + c.row * 0.12f); // hàng ngoài mây to dần
                     Place(c.img, p, w, 1, 0, new Vector3(c.flip ? -1 : 1, 1, 1));
-                    var col = tint;
-                    col.a = 1;
-                    c.img.color = col;
+                    float tone = Tone(c.row);
+                    c.img.color = new Color(tint.r * tone, tint.g * tone, tint.b * tone, 1);
                 }
             }
 

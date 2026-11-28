@@ -59,15 +59,49 @@ namespace PokiClash
             2.34f, -14, 0.62f, 2.37f, 165, 0.55f, 2.37f, 69, 0.58f, 2.40f, -154, 0.45f, 2.44f, 132, 0.66f,
         };
 
+        // ---- bộ số theo dạng (2026-11-28) ----
+        // Dạng 2 = các số trên (rig quai_bun_1). Dạng 1 Bùn Ngoạm Nhi (rig quai_bun_non: cùng rig, đầu × 1,45, thân 0,8, bóng 0,8, nắm đấm khổng
+        // lồ 0,7, cục đất 0,82; dáng đứng cao 694 so với 1020 nên quãng của xương không co như move, far tính theo chiều cao thì dài × 1,47) đo
+        // bằng ArtGen/Spine/quai_bun_do_hat.py: cùng cách đo chạy trên dạng 2 ra lại bảng trên, số dạng 1 = số dạng 2 + chênh hai rig.
+        // Mã n_bun_danh1 / n_bun_troi1 / n_bun_ngoam1 (StageView.ThoAtk / ThoFx theo dạng), ra sân BunRaSan(non: true).
+        sealed class BunDang
+        {
+            public Vector2 vai, camP, bong, miengTo, ham, mieng, cuc;
+            public float dayNam, r, moveMax, gaiK, cucX, cucR, cucToe;
+            public float[] moveB;
+        }
+
+        static readonly BunDang BunD2 = new BunDang
+        {
+            vai = BunVai, camP = BunCamP, dayNam = BunDayNam, bong = BunBong, r = BunR, miengTo = BunMiengTo, ham = BunHam, mieng = BunMieng,
+            moveB = BunMoveB, moveMax = BunMoveMax, gaiK = 1f,
+            cuc = new Vector2(0.133f, 0.27f), cucX = 0.13f, cucR = 0.3f, cucToe = 0.7f,                        // ra sân: tâm cục đất, chỗ chạm, cỡ bung
+        };
+
+        static readonly BunDang BunD1 = new BunDang
+        {
+            vai = new Vector2(0.28f, 0.63f), camP = new Vector2(0.656f, 0f), dayNam = 0.833f, bong = new Vector2(0.195f, 0.529f), r = 0.553f,
+            miengTo = new Vector2(0.299f, 0.776f), ham = new Vector2(0.344f, 0.806f), mieng = new Vector2(0.208f, 0.242f),
+            moveB = new[]
+            {
+                0f, 0f, 0f, 0.20f, -0.033f, 0f, 0.42f, -0.069f, 0.017f, 0.50f, 0.091f, 0.166f, 0.56f, 0.378f, 0.269f, 0.66f, 0.992f, 0.350f,
+                0.74f, 1.457f, 0.311f, 0.80f, 1.707f, 0.229f, 0.86f, 1.798f, 0.126f, 0.92f, 1.802f, 0.089f, 0.99f, 1.802f, 0.011f, 1.10f, 1.802f, 0f,
+                3.44f, 1.795f, 0.009f, 3.47f, 1.766f, 0.050f, 3.50f, 1.741f, 0.085f, 3.54f, 1.681f, 0.108f, 3.65f, 0.838f, 0.222f,
+                3.75f, 0.304f, 0.221f, 3.90f, 0f, 0f,
+            },
+            moveMax = 1.802f, gaiK = 1.189f,                                                                  // gai dài × 1,14–1,23 (góc lệch < 3°)
+            cuc = new Vector2(0.195f, 0.326f), cucX = 0.19f, cucR = 0.36f, cucToe = 0.84f,
+        };
+
         // ---- màu bùn (theo chân dung: sô-cô-la, bụng nâu sáng); nâng sáng một nấc (người dùng 2026-11-18: "màu tươi hơn") ----
         static readonly Color BunSam = C(116, 64, 34), BunC = C(162, 96, 56), BunSang = C(210, 148, 90), BunKem = C(238, 200, 144);
         static readonly Color[] BunW = { Ink, BunSam, BunC, BunSang, BunKem };
 
         // ================= vật liệu bùn =================
 
-        static Vector2 BunMoveAt(float t)
+        static Vector2 BunMoveAt(BunDang d, float t)
         {
-            var b = BunMoveB;
+            var b = d.moveB;
             int n = b.Length / 3;
             if (t <= b[0]) return new Vector2(b[1], b[2]);
             for (int i = 1; i < n; i++)
@@ -80,11 +114,11 @@ namespace PokiClash
         }
 
         // chỗ xương move của chiêu cuối trên sân ở giây clip t (chép AolaSticker.Lunge: quãng lao của rig xoay + co cho đỉnh rơi vào 72 % quãng)
-        static Vector2 BunThan(Vector2 feet, Vector2 foeFeet, float H, float dir, float t)
+        static Vector2 BunThan(BunDang d, Vector2 feet, Vector2 foeFeet, float H, float dir, float t)
         {
-            var m = BunMoveAt(t);
+            var m = BunMoveAt(d, t);
             var T = (foeFeet - feet) * 0.72f;
-            float M = BunMoveMax * H;
+            float M = d.moveMax * H;
             if (M < 1 || T.sqrMagnitude < 1) return feet;
             float k = T.magnitude / M, ang = Mathf.Atan2(T.y, T.x) - Mathf.Atan2(0, dir * M);
             float cs = Mathf.Cos(ang) * k, sn = Mathf.Sin(ang) * k, mx = dir * m.x * H, my = -m.y * H;
@@ -328,10 +362,12 @@ namespace PokiClash
 
         // ================= ĐÒN THƯỜNG "Đấm bùn" =================
         // tay bùn co giãn phóng 0,42 → 0,50 (game lái nắm đấm tới thân đối thủ = foeBody), giữ tới 0,78, rút về 0,92
-        public float NBunDanh(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead)
+        // non: dạng 1 (Bùn Ngoạm Nhi, bộ số BunD1)
+        public float NBunDanh(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, bool non = false)
         {
+            var bd = non ? BunD1 : BunD2;
             float L = Mathf.Max(0.05f, lead), k = L / BunDanhT, dir = foeFeet.x >= casterFeet.x ? 1 : -1, sc = tH / 150f, sH = casterH / 150f;
-            var vai = ToSan(casterFeet, casterH, dir, BunVai);
+            var vai = ToSan(casterFeet, casterH, dir, bd.vai);
             // phần cánh tay đã vươn (0..1 của quãng vai → nắm đấm) theo giờ rig
             Func<float, float> du = t => t < BunVuon ? 0 : t < BunDanhT ? Mathf.Lerp(0.45f, 1f, (t - BunVuon) / (BunDanhT - BunVuon)) :
                 t < BunRut ? 1 : Mathf.Max(0, 1 - (t - BunRut) / (BunRutXong - BunRut));
@@ -359,11 +395,12 @@ namespace PokiClash
         // ================= CHIÊU MANA "Đấm Bùn Trồi" =================
         // cắm tay 0,60; gò bùn chạy ngầm 0,60 → 0,74; nắm đấm khổng lồ (xương nam_ngam, con của far = thân đối thủ) trồi 0,74; trúng 0,84;
         // lún 1,04. Đáy nắm đấm = foeBody + 0,583 chiều cao tướng (dưới xương far).
-        public float NBunTroi(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead)
+        public float NBunTroi(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, bool non = false)
         {
+            var bd = non ? BunD1 : BunD2;
             float L = Mathf.Max(0.3f, lead), k = L / BunTroiT, dir = foeFeet.x >= casterFeet.x ? 1 : -1, sc = tH / 150f, sH = casterH / 150f;
-            var cam = ToSan(casterFeet, casterH, dir, BunCamP);
-            var day = foeBody + new Vector2(0, BunDayNam * casterH);
+            var cam = ToSan(casterFeet, casterH, dir, bd.camP);
+            var day = foeBody + new Vector2(0, bd.dayNam * casterH);
             At(BunCam * k, () =>
             {
                 BunToe(cam + new Vector2(0, -0.08f * casterH), 0.42f * casterH, Front, 0.14f);
@@ -410,13 +447,14 @@ namespace PokiClash
         }
 
         // ================= CHIÊU CUỐI "Nuốt Chửng" =================
-        public float NBunNgoam(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead)
+        public float NBunNgoam(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, bool non = false)
         {
+            var bd = non ? BunD1 : BunD2;
             float L = Mathf.Max(0.3f, lead), k = L / BunNgoamT, dir = foeFeet.x >= casterFeet.x ? 1 : -1, sc = tH / 150f, sH = casterH / 150f;
-            Func<float, Vector2> than = t => BunThan(casterFeet, foeFeet, casterH, dir, t);        // chân (xương move) trên sân
+            Func<float, Vector2> than = t => BunThan(bd, casterFeet, foeFeet, casterH, dir, t);    // chân (xương move) trên sân
             var dich = than(1.5f);                                                                // chỗ bóng đứng
-            var bong = ToSan(dich, casterH, dir, BunBong);
-            float R = BunR * casterH, dat = dich.y;
+            var bong = ToSan(dich, casterH, dir, bd.bong);
+            float R = bd.r * casterH, dat = dich.y;
             // bật nhảy: bụi + bùn hất ra sau
             At(BunLao * k, () =>
             {
@@ -428,8 +466,8 @@ namespace PokiClash
             {
                 float t = BunHa + x * (BunCap - 0.02f - BunHa);
                 var m = than(t);
-                float f = Mathf.Clamp01(BunMoveAt(t).x / BunMoveMax);
-                var p = ToSan(m, casterH, dir, BunHam) + U2(-0.13f, 0.13f) * casterH;
+                float f = Mathf.Clamp01(BunMoveAt(bd, t).x / bd.moveMax);
+                var p = ToSan(m, casterH, dir, bd.ham) + U2(-0.13f, 0.13f) * casterH;
                 BunGiot(p, new Vector2(U(-50, 50), U(-40, 60)) * sH, U(2.6f, 4.2f) * sH, Mathf.Lerp(casterFeet.y, dat, f) + U(-3, 8) * sH);
             });
             // NGOẠM: hàm sập lên đối thủ (StageView giấu nó từ đây): toé bùn lớn che chỗ nó biến mất, chớp cắn
@@ -459,7 +497,7 @@ namespace PokiClash
             // 22 gai đâm xuyên: bụi đá + sỏi bắn ở mũi mỗi gai, dăm bùn ở chân gai (mặt bóng)
             for (int g = 0; g < BunGaiB.Length / 3; g++)
             {
-                float tg = BunGaiB[3 * g], deg = BunGaiB[3 * g + 1], rg = BunGaiB[3 * g + 2];
+                float tg = BunGaiB[3 * g], deg = BunGaiB[3 * g + 1], rg = BunGaiB[3 * g + 2] * bd.gaiK;
                 At(tg * k, () =>
                 {
                     float a = deg * Mathf.Deg2Rad;
@@ -501,14 +539,14 @@ namespace PokiClash
             for (int j = 0; j < 2; j++)
                 At((BunOe + 0.13f * j) * k, () =>
                 {
-                    var mi = ToSan(than(BunOe), casterH, dir, BunMieng);
+                    var mi = ToSan(than(BunOe), casterH, dir, bd.mieng);
                     for (int i = 0; i < 4; i++)
                         BunGiot(mi, new Vector2(dir * U(40, 140), -U(40, 140)) * sH, U(2.4f, 3.4f) * sH, dat + U(-3, 8) * sH);
                 });
             // NHỔ: bùn phun khỏi hàm khổng lồ về phía đối thủ bị nhổ (vệt bùn theo nó: BunNhoBay)
             At(BunNho * k, () =>
             {
-                var mi = ToSan(than(BunNho), casterH, dir, BunMiengTo);
+                var mi = ToSan(than(BunNho), casterH, dir, bd.miengTo);
                 BunToe(mi, 0.5f * casterH, Front, 0.16f);
                 for (int i = 0; i < 12; i++)
                 {
@@ -525,7 +563,7 @@ namespace PokiClash
             {
                 float t = BunVe + x * (BunDap - 0.04f - BunVe);
                 var m = than(t);
-                float f = Mathf.Clamp01(BunMoveAt(t).x / BunMoveMax);
+                float f = Mathf.Clamp01(BunMoveAt(bd, t).x / bd.moveMax);
                 BunGiot(m + new Vector2(U(-0.3f, 0.3f), -U(0.15f, 0.5f)) * casterH, new Vector2(-dir * U(20, 80), U(-60, 20)) * sH, U(2.4f, 3.6f) * sH,
                     Mathf.Lerp(casterFeet.y, dat, f) + U(-3, 8) * sH);
             });
@@ -563,34 +601,35 @@ namespace PokiClash
         }
 
         // RA SÂN (clip appear của rig quai_bun_1; StageViewNuot.RaSanFx gọi đúng lúc sự kiện qua): "nay" cục đất chạm đất (toé đất, bụi), "bung"
-        // cục đất bung thành tướng (phụt bùn quanh thân). feet: chân tướng; H: chiều cao tướng trên sân; dir: hướng mặt (+1 phải)
-        public void BunRaSan(string ev, Vector2 feet, float H, float dir)
+        // cục đất bung thành tướng (phụt bùn quanh thân). feet: chân tướng; H: chiều cao tướng trên sân; dir: hướng mặt (+1 phải); non: dạng 1
+        public void BunRaSan(string ev, Vector2 feet, float H, float dir, bool non = false)
         {
             if (!Ready) return;
-            float sH = H / 150f;
-            var cuc = ToSan(feet, H, dir, new Vector2(0.133f, 0.27f));                          // tâm cục đất lúc chạm đất (xương cuc)
+            var bd = non ? BunD1 : BunD2;
+            float sH = H / 150f, cx = bd.cucX;
+            var cuc = ToSan(feet, H, dir, bd.cuc);                                              // tâm cục đất lúc chạm đất (xương cuc)
             if (ev == "nay")
             {
-                BunVet(feet + new Vector2(dir * 0.13f * H, 0), 30 * sH, BunSam);
-                ToVong(feet + new Vector2(dir * 0.13f * H, 0), 85 * sH, 0.45f);
+                BunVet(feet + new Vector2(dir * cx * H, 0), 30 * sH, BunSam);
+                ToVong(feet + new Vector2(dir * cx * H, 0), 85 * sH, 0.45f);
                 for (int i = 0; i < 5; i++)
                 {
                     float s = (i & 1) == 0 ? -1 : 1;
-                    ToSoi(feet + new Vector2(dir * 0.13f * H + s * U(0.05f, 0.25f) * H, -4 * sH), new Vector2(s * U(80, 200), -U(140, 300)) * sH,
+                    ToSoi(feet + new Vector2(dir * cx * H + s * U(0.05f, 0.25f) * H, -4 * sH), new Vector2(s * U(80, 200), -U(140, 300)) * sH,
                         U(2.6f, 4.2f) * sH, i % 3 == 0 ? ToCatSam : BunC, feet.y + U(-2, 8) * sH, 0, (i & 1) == 0 ? Front : Back);
                 }
                 for (int i = 0; i < 3; i++)
                 {
                     float s = (i & 1) == 0 ? -1 : 1;
                     if (i == 2 && HasFb("khoi")) continue;                       // khung vẽ sẵn (2026-11-19): hai cụm bụi vẽ sẵn to hơn thay ba cụm hạt
-                    ToBuiFb(feet + new Vector2(dir * 0.13f * H + s * U(0.1f, 0.3f) * H, -4 * sH), new Vector2(s * U(50, 120), -U(15, 50)) * sH, 0, 6 * sH,
+                    ToBuiFb(feet + new Vector2(dir * cx * H + s * U(0.1f, 0.3f) * H, -4 * sH), new Vector2(s * U(50, 120), -U(15, 50)) * sH, 0, 6 * sH,
                         15 * sH, (i & 1) == 0 ? Back : Front, null, FbBuiC, 1, 1.25f, true, true);
                 }
             }
             else if (ev == "bung")
             {
-                BunToe(cuc, 0.7f * H, Front, 0.14f);
-                BunPhut(cuc, 0.3f * H, feet.y, sH, 1.1f);
+                BunToe(cuc, bd.cucToe * H, Front, 0.14f);
+                BunPhut(cuc, bd.cucR * H, feet.y, sH, 1.1f);
             }
         }
     }

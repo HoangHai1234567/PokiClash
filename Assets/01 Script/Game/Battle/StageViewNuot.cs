@@ -119,7 +119,7 @@ namespace PokiClash
                     float tl = a.aola.EventTime(Game.AolaActor.Appear, n, i);
                     if (tl < 0) break;
                     if (e0 >= tl || a.enter < tl) continue;
-                    if (a.hero.id == "ho_kim_cuong") h.BunRaSan(n, Pos[a.side], a.H, dir);
+                    if (a.hero.id == "ho_kim_cuong") h.BunRaSan(n, Pos[a.side], a.H, dir, a.form == 0 && a.forms > 1); // dạng 1 Bùn Ngoạm Nhi
                     AddTrauma(n == "bung" ? 0.2f : 0.16f);
                 }
         }
