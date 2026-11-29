@@ -1,0 +1,178 @@
+[
+ {
+  "file": "ti_tach_A_p1_1.mp3",
+  "tuong": "ti_tach",
+  "kieu": "A",
+  "tinh": "p1",
+  "id": "1lopBF2r4r",
+  "dai": 2.0,
+  "tre": 0.05,
+  "rms": -16.6,
+  "dinh": -0.2
+ },
+ {
+  "file": "ti_tach_A_p1_2.mp3",
+  "tuong": "ti_tach",
+  "kieu": "A",
+  "tinh": "p1",
+  "id": "WDwsUZ1cXe",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -14.0,
+  "dinh": -0.4
+ },
+ {
+  "file": "ti_tach_A_p1_3.mp3",
+  "tuong": "ti_tach",
+  "kieu": "A",
+  "tinh": "p1",
+  "id": "xSId8qFjfW",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -13.0,
+  "dinh": -0.1
+ },
+ {
+  "file": "ti_tach_A_p1_4.mp3",
+  "tuong": "ti_tach",
+  "kieu": "A",
+  "tinh": "p1",
+  "id": "jUtXI5ULD0",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -10.9,
+  "dinh": -0.1
+ },
+ {
+  "file": "ti_tach_A_p2_1.mp3",
+  "tuong": "ti_tach",
+  "kieu": "A",
+  "tinh": "p2",
+  "id": "LwmBm44swO",
+  "dai": 2.0,
+  "tre": 0.01,
+  "rms": -17.2,
+  "dinh": -0.2
+ },
+ {
+  "file": "ti_tach_A_p2_2.mp3",
+  "tuong": "ti_tach",
+  "kieu": "A",
+  "tinh": "p2",
+  "id": "ovR9RQL829",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -15.0,
+  "dinh": -0.3
+ },
+ {
+  "file": "ti_tach_A_p2_3.mp3",
+  "tuong": "ti_tach",
+  "kieu": "A",
+  "tinh": "p2",
+  "id": "s7hoh9el8e",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -13.4,
+  "dinh": -0.3
+ },
+ {
+  "file": "ti_tach_A_p2_4.mp3",
+  "tuong": "ti_tach",
+  "kieu": "A",
+  "tinh": "p2",
+  "id": "tCAiAqYmZJ",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -12.1,
+  "dinh": -0.1
+ },
+ {
+  "file": "quy_lava_A_p1_1.mp3",
+  "tuong": "quy_lava",
+  "kieu": "A",
+  "tinh": "p1",
+  "id": "jUtXtcoLD0",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -16.4,
+  "dinh": -0.2
+ },
+ {
+  "file": "quy_lava_A_p1_2.mp3",
+  "tuong": "quy_lava",
+  "kieu": "A",
+  "tinh": "p1",
+  "id": "vQnZnypa47",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -14.9,
+  "dinh": -0.4
+ },
+ {
+  "file": "quy_lava_A_p1_3.mp3",
+  "tuong": "quy_lava",
+  "kieu": "A",
+  "tinh": "p1",
+  "id": "gOaIaDwSXO",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -14.6,
+  "dinh": -0.3
+ },
+ {
+  "file": "quy_lava_A_p1_4.mp3",
+  "tuong": "quy_lava",
+  "kieu": "A",
+  "tinh": "p1",
+  "id": "0eJgJk8TfW",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -16.8,
+  "dinh": -0.5
+ },
+ {
+  "file": "quy_lava_A_p2_1.mp3",
+  "tuong": "quy_lava",
+  "kieu": "A",
+  "tinh": "p2",
+  "id": "Do474Z9pcl",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -19.4,
+  "dinh": -0.4
+ },
+ {
+  "file": "quy_lava_A_p2_2.mp3",
+  "tuong": "quy_lava",
+  "kieu": "A",
+  "tinh": "p2",
+  "id": "ovR9RYB829",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -16.1,
+  "dinh": -1.2
+ },
+ {
+  "file": "quy_lava_A_p2_3.mp3",
+  "tuong": "quy_lava",
+  "kieu": "A",
+  "tinh": "p2",
+  "id": "8aZNZcaIrU",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -11.1,
+  "dinh": -0.2
+ },
+ {
+  "file": "quy_lava_A_p2_4.mp3",
+  "tuong": "quy_lava",
+  "kieu": "A",
+  "tinh": "p2",
+  "id": "aFY2YprfSh",
+  "dai": 2.0,
+  "tre": 0.0,
+  "rms": -12.8,
+  "dinh": 0.1
+ }
+]

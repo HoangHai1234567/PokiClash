@@ -494,6 +494,10 @@ namespace PokiClash
         {
             var h = App.Data.Hero(Hero);
             string form = h != null ? HeroArt.FormOf(h).aola : null;
+            // gói nội dung của hệ chưa nạp: giữ chân dung, khung sau hỏi lại (Ready tự xin nạp gói, đẩy lên đầu hàng). Màn Nhà đã chờ gói
+            // của mọi tướng đang có (ContentGate); đây là lưới cho tướng mới có khi đang ở Nhà. Trước đây TryCreate trả null lúc gói chưa
+            // nạp là đặt rigFailed luôn, con đó đứng chân dung tĩnh, đi lò cò cả lượt (người dùng 2026-11-29: "một số tướng không walk")
+            if (!string.IsNullOrEmpty(form) && !PokiClash.Game.AolaActor.Ready(form)) return;
             sticker = string.IsNullOrEmpty(form) ? null : AolaSticker.TryCreate(p.flip, h, form, H * StandK, false);
             if (sticker == null)
             {

@@ -257,10 +257,15 @@ namespace PokiClash.Tests
             Tutorial.MarkAll(s, Tutorial.HomeMain, Tutorial.HomeFarm, Tutorial.HomeWood);
             Assert.IsFalse(Tutorial.HomeToured(s), "còn hái Cây bi");
             Tutorial.MarkAll(s, Tutorial.TreePlaced, Tutorial.TreeTap);
+            Assert.IsFalse(Tutorial.HomeToured(s), "còn giao tướng đầu, thanh tài nguyên Nhà (G4, 2026-11-29)");
+            Tutorial.MarkAll(s, Tutorial.HomeHire, Tutorial.HomeRes);
             Assert.IsTrue(Tutorial.HomeToured(s));
             Assert.IsTrue(Tutorial.Shows(s, D, Tutorial.HubPart.Shop, 0));
             Assert.IsFalse(Tutorial.CoreDone(s), "còn báo Cửa hàng, lời chào cuối");
             Assert.IsTrue(Tutorial.IsCore(Tutorial.TreeBuild) && Tutorial.IsCore(Tutorial.TreeTap), "đặt Cây bi không tắt theo công tắc Gợi ý");
+            Assert.IsTrue(Tutorial.IsCore(Tutorial.HireTap) && Tutorial.IsCore(Tutorial.HomeRes), "giao tướng đầu thuộc chuỗi bắt buộc");
+            Assert.IsFalse(Tutorial.IsCore(Tutorial.Collect) || Tutorial.IsCore(Tutorial.UnlockDone(2)) || Tutorial.IsCore(Tutorial.MainTap),
+                "lời Nhà theo lúc theo công tắc Gợi ý");
             Assert.IsFalse(Tutorial.IsCore(Tutorial.AfkBtn));
         }
 

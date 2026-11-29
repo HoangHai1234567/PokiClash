@@ -73,10 +73,12 @@ namespace PokiClash
             }
             // hộp chưa cuộn được: chỉ tướng rảnh, năng suất cao nhất trước, tối đa MaxHomeRows dòng cho vừa màn
             var heroes = d.Heroes.Where(x => Home.Free(s, h, x.id, now)).OrderByDescending(x => Home.Rate(s, d, x.id, b)).Take(MaxHomeRows).ToList();
+            Guide.Mark("home.picker.row", null);
             foreach (var hd in heroes)
             {
                 string hid = hd.id;
                 var row = Ui.Spawn(rowPrefab, body);
+                if (hd == heroes[0]) Guide.Mark("home.picker.row", row); // hướng dẫn giao tướng đầu (FTUE Nhà G4c): dòng làm nhanh nhất
                 row.BindHome(d, s, hd, b, now, () =>
                 {
                     double t = SaveService.Now();

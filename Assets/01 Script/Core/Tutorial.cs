@@ -56,6 +56,22 @@ namespace PokiClash.Core
         // G: Nhà. Cây bi đến cùng Nhà, người chơi tự đặt (người dùng 2026-11-23): Xây → chọn Cây bi → kéo, Đặt (ba bước lặp tới khi đặt
         // xong, cờ TreePlaced), rồi chạm cây hái bi (TreeTap)
         public const string TreePlaced = "g3t", TreeBuild = "g3t1", TreeTray = "g3t2", TreeSpot = "g3t3", TreeTap = "g3h";
+        // FTUE Nhà kỹ (người dùng 2026-11-29: "người chơi hiểu từng thứ một và tác dụng"; rải theo lúc mở, ép bước làm, lời giải thích
+        // nhẹ). G4 thuộc chuỗi bắt buộc, ngay sau G3: chạm Ruộng rau → Giao tướng → chọn tướng (ba bước lặp tới khi có tướng làm, cờ
+        // HomeHire), rồi lời giới thiệu thanh tài nguyên Nhà (HomeRes)
+        public const string HomeHire = "g4", HireTap = "g4a", HireRing = "g4b", HirePick = "g4c", HomeRes = "g4r";
+        // G5–G9 theo lúc (công tắc Gợi ý): thu bong bóng lần đầu; mỗi tài nguyên lần đầu có (gỗ, quặng, bánh, đá tiến hóa, đá tiềm năng,
+        // câu cá); tướng nghỉ lần đầu; kho đầy lần đầu
+        public const string Collect = "g5", ResWood = "g5g", ResOre = "g5q", ResBread = "g5b", GotEvo = "g5e", GotStones = "g5s",
+            GotFish = "g5c", Rest = "g5r", StoreFull = "g5k";
+        // G6: Nhà chính lên cấp mở công trình mới: Xây → thẻ công trình mới → kéo, Đặt (lặp tới khi đặt, cờ UnlockDone(cấp)); đặt lần đầu
+        // mỗi loại thì lời giải thích tác dụng khoanh công trình đó (Placed(loại))
+        public const string UnlockBuild = "g6a", UnlockTray = "g6b", UnlockSpot = "g6c";
+        public static string UnlockDone(int homeLevel) => "g6_" + homeLevel;
+        public static string Placed(string def) => "g6p_" + def;
+        // G7: lần đầu đủ điều kiện nâng Nhà chính: chạm Nhà chính → Lên cấp (lặp tới khi bắt đầu nâng, cờ MainUp). G8: ô rừng dọn được.
+        // G9: lần đầu vào chế độ xây, tab Trang trí, chế độ lát ô
+        public const string MainUp = "g7", MainTap = "g7a", MainRing = "g7b", Lot = "g8", BuildMode = "g9", DecoTab = "g9d", PaintMode = "g9l";
         // trạng thái: "d2_<id>" mỗi loại một lần (StatusTip)
 
         // ---------- cờ ----------
@@ -109,14 +125,15 @@ namespace PokiClash.Core
         // đoạn cốt truyện mở đầu: chỉ bản lưu mới chưa chọn tướng đồng hành, chưa xem lần nào (bản lưu cũ "*" coi như đã xem)
         public static bool StoryNeeded(SaveData s) => s != null && string.IsNullOrEmpty(s.starter) && !Done(s, Story);
 
-        // bước thuộc chuỗi bắt buộc: không tắt bằng công tắc "Gợi ý" của Sổ tay. Đặt Cây bi đầu (G3) nằm trong chuỗi từ 2026-11-24
-        public static bool IsCore(string id) => id.Length > 0 && (id[0] == 'a' || id[0] == 'b' || id[0] == 'c' || id.StartsWith("g3"));
+        // bước thuộc chuỗi bắt buộc: không tắt bằng công tắc "Gợi ý" của Sổ tay. Đặt Cây bi đầu (G3) nằm trong chuỗi từ 2026-11-24, giao
+        // tướng đầu và thanh tài nguyên Nhà (G4) từ 2026-11-29
+        public static bool IsCore(string id) => id.Length > 0 && (id[0] == 'a' || id[0] == 'b' || id[0] == 'c' || id.StartsWith("g3") || id.StartsWith("g4"));
 
         // trận 2 (ải đầu của đảo mình khắc) đã thắng: mở Sổ thẻ, rồi Nhà, rồi Cửa hàng
         public static bool Battle2Won(SaveData s, GameData d) => s.zones[(int)CounterIsland(s, d)] > 0;
 
-        // đã đi hết phần giới thiệu Nhà (công trình và hái Cây bi đầu)
-        public static bool HomeToured(SaveData s) => Done(s, HomeWood) && Done(s, TreeTap);
+        // đã đi hết phần giới thiệu Nhà (công trình, hái Cây bi đầu, giao tướng đầu, thanh tài nguyên)
+        public static bool HomeToured(SaveData s) => Done(s, HomeWood) && Done(s, TreeTap) && Done(s, HomeHire) && Done(s, HomeRes);
 
         // ---------- tướng đồng hành, đảo ----------
 
@@ -306,12 +323,67 @@ namespace PokiClash.Core
             P(AfkBtn, Loc.T("AFK"), Loc.T("Ải đã qua tự đánh lúc bạn vắng, tối đa 12 giờ: ra mảnh và rương. Chọn ải AFK ở hộp Chuẩn bị.")),
             P(TreePlaced, Loc.T("Cây bi"), Loc.F("Cây bi ở Nhà: mỗi cây {0} bi mỗi giờ, chứa {1}, chạm cây để hái. Thêm cây ở cấp {2}: đặt bằng nút Xây.",
                 cfg.trees.perHour.ToString("0.#"), cfg.trees.cap.ToString("0"), string.Join(", ", cfg.trees.unlockLevels))),
-            P("g1", Loc.T("Nhà"), Loc.T("Tướng làm việc ra bi, gỗ, quặng. Gỗ và quặng dùng để xây, nâng cấp. Lên cấp thì mở thêm ô rừng, miễn phí.")),
+            P(HomeWood, Loc.T("Nhà"), Loc.T("Tướng làm ở công trình: Ruộng, Vườn, Ao cá ra bi; Xưởng gỗ ra gỗ; Mỏ ra quặng; Lò rèn ra đá tiềm năng; Bếp ra bánh. Giếng, Cối nước tưới ruộng vườn; Suối nước nóng cho tướng nghỉ nhanh. Nâng Nhà chính để mở thêm công trình và đất. Chạm công trình, bấm Chi tiết để xem tác dụng.")),
+            P(HomeRes, Loc.T("Tài nguyên Nhà"), Loc.T("Gỗ: xây, nâng cấp, trang trí. Quặng: Nhà chính từ cấp 4, công trình cấp cao, Lò rèn. Bánh: tướng đang nghỉ ăn là hết nghỉ. Đá tiến hóa (Mỏ): tiến hóa tướng. Đá tiềm năng (Lò rèn): nâng tiềm năng tướng. Lát ô miễn phí.")),
+            P(DecoTab, Loc.T("Trang trí"), BeautyText(cfg)),
             P("h_stone", Loc.T("Tiềm năng"), Loc.T("Đá tiềm năng mở thêm dòng chỉ số. Hang Tiềm Năng ra đá.")),
             P("h_temple", Loc.T("Đền Huy Hiệu"), Loc.T("Thắng chuỗi trận boss theo hệ: tướng cùng hệ mạnh thêm.")),
         };
 
         static Page P(string step, string title, string text) => new Page { step = step, title = title, text = text };
+
+        // ---------- tác dụng công trình Nhà (lời G6 khi đặt lần đầu, dòng đầu nút Chi tiết; người dùng 2026-11-29) ----------
+
+        public static string Purpose(BalanceConfig cfg, HomeBuildingDef df)
+        {
+            if (df == null) return "";
+            var c = cfg.home;
+            var l0 = df.levels.Count > 0 ? df.levels[0] : null;
+            var lN = df.levels.Count > 0 ? df.levels[df.levels.Count - 1] : null;
+            string elem = df.hasElem ? Loc.F(" Tướng hệ {0} làm nhanh hơn.", Elements.Name(df.elem)) : "";
+            string irr = df.irrigable ? Loc.T(" Đặt gần Giếng, Cối nước hoặc trên đất màu thì ra thêm.") : "";
+            switch (df.id)
+            {
+                case "main":
+                    return Loc.T("Nâng Nhà chính để mở công trình mới, thêm chỗ tướng, thêm đội thợ và dọn được rừng xa hơn.");
+                case "storage":
+                    return Loc.F("Chứa gỗ và quặng (cấp 1: {0} gỗ, {1} quặng). Thanh gỗ, quặng đầy thì nâng Kho.", l0?.cap ?? 0, l0?.capOre ?? 0);
+                case "tree":
+                    return Loc.F("Tự ra {0} bi mỗi giờ, chứa được {1}. Chạm cây để hái.", cfg.trees.perHour.ToString("0.#"), cfg.trees.cap.ToString("0"));
+            }
+            if (df.kind == "prod")
+                switch (df.output)
+                {
+                    case "balls": return Loc.T("Giao tướng làm để ra bi (bi để thả Máy Bi).") + elem + irr;
+                    case "wood": return Loc.T("Giao tướng làm để ra gỗ. Gỗ dùng để xây, nâng cấp, nâng Nhà chính và mua trang trí.") + elem;
+                    case "fish": return Loc.T("Giao tướng câu cá: mỗi lần câu ra bi, đôi khi ra thẻ chiêu, hiếm khi ra Cúp câu cá để trang trí.") + elem;
+                    case "ore":
+                        return Loc.F("Chỉ đặt trên mạch quặng. Giao tướng đào quặng: dùng nâng Nhà chính, công trình cấp cao, trang trí. Thỉnh thoảng ra đá tiến hóa (khoảng 1 đá mỗi {0} quặng).",
+                            (1 / Math.Max(1e-9, c.evoPerOre)).ToString("0")) + elem;
+                    case "stones":
+                        return Loc.F("Lấy quặng trong kho, cứ {0} quặng rèn ra 1 đá tiềm năng. Đá tiềm năng nâng tiềm năng tướng ở Hang Tiềm Năng.", c.orePerStone.ToString("0")) + elem;
+                    case "bread": return Loc.F("Giao tướng làm bánh (giữ tối đa {0}). Chạm tướng đang nghỉ, cho ăn bánh là hết nghỉ ngay.", c.breadCap) + elem;
+                }
+            if (df.kind == "support")
+            {
+                if (df.id == "hotspring")
+                    return Loc.F("Tướng nghỉ nhanh hơn {0}% (cấp tối đa {1}%). Không cần tướng làm.", ((l0?.bonus ?? 0) * 100).ToString("0"), ((lN?.bonus ?? 0) * 100).ToString("0"));
+                if ((l0?.radius ?? 0) > 0)
+                    return Loc.F("Ruộng, vườn trong vòng xanh (bán kính {0} ô) ra thêm {1}%. Không cần tướng làm.", (l0?.radius ?? 0).ToString("0"), ((l0?.bonus ?? 0) * 100).ToString("0")) +
+                           (df.need == "stream" ? Loc.T(" Phải đặt sát suối.") : "");
+            }
+            if (df.kind == "deco" || df.kind == "road")
+                return Loc.F("Trang trí: +{0} điểm đẹp. Qua mốc điểm đẹp thì nhận quà và tướng nghỉ nhanh hơn.", df.beauty);
+            return "";
+        }
+
+        // lời tab Trang trí (G9) và trang "Trang trí" của Cách chơi
+        public static string BeautyText(BalanceConfig cfg)
+        {
+            var c = cfg.home;
+            return Loc.F("Mỗi món trang trí cộng điểm đẹp. Qua mốc {0} điểm thì nhận quà một lần (gỗ, quặng, bi, đá) và tướng nghỉ nhanh hơn {1}% mỗi mốc. Tượng boss có khi thắng ải 70 mỗi đảo, Cúp câu cá từ Ao cá.",
+                string.Join(", ", c.beautyTiers), (c.restPerTier * 100).ToString("0"));
+        }
 
         // trang đã mở: bước của trang đã chạy (trang "Hiệu ứng" mở khi đã gặp một hiệu ứng bất kỳ)
         public static bool PageOpen(SaveData s, Page p) =>

@@ -424,6 +424,7 @@ namespace PokiClash
                     if (st.Retreat(e.side) > 0) yield return st.WaitRetreat(e.side);
                     var f = b.sides[e.side].fighters[e.to];
                     st.SetActor(e.side, f.hero, f.boss, true, Teams.LookStar(b.Data.Cfg, f));
+                    if (e.side == 0) HeroVoice.Play(f.hero, Teams.LookStar(b.Data.Cfg, f), 0.3f); // thoại tướng mình vừa ra thay
                     view.FillPlate(e.side);
                     st.Text(e.side, e.side == 0 ? Loc.F("{0}, ra sân!", f.hero.name) : Loc.F("{0} ra sân", f.hero.name), "#fff6c8", 22);
                     yield return W(300);

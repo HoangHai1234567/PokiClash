@@ -1,0 +1,378 @@
+{
+ "ho_khoan": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "ung_thep": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "phong_linh": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "long_vuot": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "moc_tinh": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "hai_long": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "han_ngac": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "so_ngoc": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "uyen_xa": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "lien_kinh": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "hoa_tinh": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "lan_hoa": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "phu_van": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "rua_nui": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "ho_kim_cuong": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "cu_phu": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "bo_cap": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "bo_ngua": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "phi_thuong": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "tien_la": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "mam_u": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "bom_la": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "thach_giai": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "ca_den": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "ha_ba": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "giong_bao": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "hoa_nhan": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "nham_than": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "nguu_quyen": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "thach_nhan": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "lung_vuong": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "cao_da": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "gio_loc": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "doc_giac": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "khien_bac": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "chien_than": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "thiet_phu": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "kim_nghe": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "tho_hoang": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "hong_lien": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "giap_long": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "huyen_viem": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "hat_de": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "kim_su": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "thanh_long": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "gac_da": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ },
+ "giap_nham": {
+  "S": [
+   {
+    "ma": "doan",
+    "loai": "doan"
+   }
+  ]
+ }
+}

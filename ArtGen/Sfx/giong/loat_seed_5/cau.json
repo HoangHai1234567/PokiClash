@@ -1,0 +1,41 @@
+{
+ "tieu_de": "Linh Điểu (diều hâu): khử tiếng nền",
+ "gioi_thieu_html": "<p>Bản 1 diều hâu, khử tiếng nền ba cách: <b>Magnific tách tiếng</b> (44 credit), <b>lọc nhiễu tại máy mức vừa</b>, <b>mức mạnh</b> (không tốn credit). Mức mạnh sạch hơn nhưng dễ làm tiếng rít mỏng hoặc lóc bóc.</p>",
+ "tinh": {
+  "seed": "Vào sân / xem tướng"
+ },
+ "kieu": {
+  "S": "Diều hâu đã khử nền"
+ },
+ "bien_the": {
+  "d1": "đoạn 1",
+  "d2": "đoạn 2",
+  "d3": "đoạn 3",
+  "d4": "đoạn 4",
+  "d5": "đoạn 5",
+  "d6": "đoạn 6",
+  "d7": "đoạn 7",
+  "d8": "đoạn 8"
+ },
+ "tuong": {
+  "gio_loc": {
+   "ten": "Linh Điểu",
+   "he": "Mộc",
+   "mo_ta": "diều hâu rít, bỏ tiếng nền",
+   "giong": "bản 1 diều hâu (loat_seed_4)",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "Magnific tách tiếng",
+     "lọc nhiễu máy · vừa",
+     "lọc nhiễu máy · mạnh"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "diều hâu rít, không tiếng nền"
+    }
+   }
+  }
+ }
+}

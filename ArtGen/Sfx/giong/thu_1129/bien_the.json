@@ -1,0 +1,14 @@
+{
+ "ti_tach": {
+  "B": [{"ma": "non", "loai": "cung", "cung": 4}],
+  "C": [{"ma": "non", "loai": "cung", "cung": 4}]
+ },
+ "quy_lava": {
+  "B": [{"ma": "non", "loai": "cung", "cung": 4}],
+  "C": [{"ma": "non", "loai": "cung", "cung": 4}]
+ },
+ "vong_ky": {
+  "B": [{"ma": "giap", "loai": "mu_giap"}],
+  "C": [{"ma": "giap", "loai": "mu_giap"}]
+ }
+}

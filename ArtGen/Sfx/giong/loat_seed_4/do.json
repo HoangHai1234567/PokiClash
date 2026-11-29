@@ -1,0 +1,46 @@
+[
+ {
+  "file": "hai_long_S_seed_1.mp3",
+  "tuong": "hai_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "LwmojLrswO",
+  "dai": 10.03,
+  "tre": 0.22,
+  "rms": -17.6,
+  "dinh": -1.7
+ },
+ {
+  "file": "hai_long_S_seed_2.mp3",
+  "tuong": "hai_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "LwmoLlxswO",
+  "dai": 10.03,
+  "tre": 0.12,
+  "rms": -18.0,
+  "dinh": -2.4
+ },
+ {
+  "file": "gio_loc_S_seed_1.mp3",
+  "tuong": "gio_loc",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "KLXDKrbkqp",
+  "dai": 10.03,
+  "tre": 0.27,
+  "rms": -33.0,
+  "dinh": -14.4
+ },
+ {
+  "file": "gio_loc_S_seed_2.mp3",
+  "tuong": "gio_loc",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "8aZ68vhIrU",
+  "dai": 10.03,
+  "tre": 0.17,
+  "rms": -25.5,
+  "dinh": -11.1
+ }
+]

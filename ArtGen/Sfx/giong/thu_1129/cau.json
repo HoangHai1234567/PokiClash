@@ -1,0 +1,110 @@
+{
+ "tinh": {
+  "chon": "Chọn tướng / vào trận",
+  "ult": "Tung tuyệt kỹ",
+  "guc": "Gục"
+ },
+ "kieu": {
+  "A": "Tiếng thú (gầm, kêu, không lời)",
+  "B": "Ngôn ngữ riêng (tiếng bịa, có cảm xúc)",
+  "C": "Tiếng Anh theo cốt truyện"
+ },
+ "bien_the": {
+  "non": "giọng non +4 cung (dạng 1)",
+  "giap": "vang trong mũ giáp"
+ },
+ "tuong": {
+  "ti_tach": {
+   "ten": "Tí Tách",
+   "he": "Thủy",
+   "mo_ta": "Võ sĩ giọt mưa, tướng khởi đầu; dạng 2 Sóng Thần",
+   "giong": "Lila Kim (giọng trẻ kiểu anime, hăng)",
+   "am_B": "Thủy: âm l, m, p, t bập bùng như giọt nước; hay gọi tên mình \"Tii-tak\"",
+   "cau": {
+    "B": {
+     "chon": "[determined] Tii-TAK! [excited] Pla-mulu, tak-tak... PLOO!",
+     "ult": "[deep breath] Mulu... mulu... [shouting] PLAA-TAK-TAAAK!",
+     "guc": "[pained] Tii... plu... [weak sigh] tak..."
+    },
+    "C": {
+     "chon": "[determined] Drip, drop... fists up! [excited] Let's GO!",
+     "ult": "[shouting] Rain... come DOWN!",
+     "guc": "[pained] I'll... splash back... [weak sigh]"
+    },
+    "A": {
+     "chon": "small cute water sprite creature, short determined battle shout like a tiny martial artist kiai, bubbly watery gurgle",
+     "ult": "small cute water sprite creature charging up with a rising bubbly yell, bursting into a big splashy battle cry",
+     "guc": "small cute water sprite creature defeated, sad descending whimper fading into a soft bubble gurgle"
+    }
+   },
+   "nghia_C": {
+    "chon": "Tí tách... giơ nắm đấm lên! Xông lên!",
+    "ult": "Mưa... trút xuống!",
+    "guc": "Ta sẽ... té nước lại..."
+   }
+  },
+  "quy_lava": {
+   "id_game": "su_tu_lua",
+   "ten": "Tiểu Quỷ Lava",
+   "he": "Hỏa",
+   "mo_ta": "Quỷ lửa cầm khiên, tướng khởi đầu; dạng 2 Hiệp Sĩ Dung Nham",
+   "giong": "Old Pip Quickroot (cao, khàn, kiểu yêu tinh)",
+   "am_B": "Hỏa: âm r, k, gr gắt như lửa nổ lách tách; \"krak\", \"lava\", \"va-room\"",
+   "cau": {
+    "B": {
+     "chon": "[mischievous chuckle] Hehe... KRAK-va! [growls] Grumba lava-lava!",
+     "ult": "[furious growl] Hrrr... KRAKKA... [shouting] VA-ROOOM!",
+     "guc": "[groans] Hngh... kra... [hissing] fsssss..."
+    },
+    "C": {
+     "chon": "[mischievous] Hehe! Who wants to get toasty?",
+     "ult": "[furious] Melt! Melt! MELT!",
+     "guc": "[groans] Aw... my flame... [hissing] fsss..."
+    },
+    "A": {
+     "chon": "tiny mischievous fire imp creature, raspy giggle then a short growl, crackling ember sizzle",
+     "ult": "tiny fire imp creature, furious raspy roar rising into a fierce war cry, crackling lava and fire whoosh",
+     "guc": "tiny fire imp creature defeated groan, fading sizzle like a flame going out with a hiss of steam"
+    }
+   },
+   "nghia_C": {
+    "chon": "Hehe! Đứa nào muốn bị nướng giòn?",
+    "ult": "Chảy đi! Chảy đi! CHẢY RA!",
+    "guc": "Ôi... ngọn lửa của ta..."
+   }
+  },
+  "vong_ky": {
+   "id_game": "tam_kiem",
+   "ten": "Vong Kỵ",
+   "he": "Kim",
+   "mo_ta": "Kỵ sĩ cổ đại bị nguyền (thay Tiểu Y, đã bỏ khỏi game 11-16)",
+   "giong": "Jace Bryan Hammond (trầm, sỏi, kiểu lãnh chúa)",
+   "am_B": "Kim: âm t, sh, k sắc, chậm, nặng như thép; tự xưng \"Vong\"",
+   "cot_truyen": "Kỵ sĩ của một vương quốc đã mất, bị nguyền lang thang; mực trong sổ phép của cậu bé thuần thú sư trói hắn lại thành đồng đội, hắn tìm sự yên nghỉ qua từng trận.",
+   "cau": {
+    "B": {
+     "chon": "[low, grave voice] Vong... tal'keth... dur-ASH.",
+     "ult": "[roaring] SHAKKAR... VOR-TAL... VONG!",
+     "guc": "[weak, fading voice] Ash... thal... [exhales] vong..."
+    },
+    "C": {
+     "chon": "[low, grave voice] Bound by ink... I ride again.",
+     "ult": "[roaring] Rise, forgotten steel!",
+     "guc": "[weak, fading voice] At last... [exhales] rest."
+    },
+    "A": {
+     "chon": "ancient cursed knight spirit, deep hollow growl echoing inside a metal helmet, heavy armor clank",
+     "ult": "cursed ghost knight battle roar, deep metallic echo inside a helmet, ghostly reverb, sword and armor clang",
+     "guc": "cursed ghost knight dying sigh, hollow fading groan with a ghostly whisper, armor collapsing with metal clank"
+    }
+   },
+   "nghia_C": {
+    "chon": "Bị mực trói buộc... ta lại lên ngựa.",
+    "ult": "Trỗi dậy, thép bị lãng quên!",
+    "guc": "Cuối cùng... được yên nghỉ."
+   }
+  }
+ },
+ "tieu_de": "Giọng tướng thử lượt 1: 3 tướng × 3 kiểu",
+ "gioi_thieu_html": "<p>Mỗi tướng 3 tình huống (chọn tướng, tung tuyệt kỹ, gục), mỗi tình huống 3 kiểu: <b>A</b> tiếng thú, <b>B</b> ngôn ngữ riêng, <b>C</b> tiếng Anh. File đã cắt lặng, rút khoảng nghỉ, chuẩn âm lượng. B, C có thêm biến thể xử lý: <b>non</b> = nâng 4 cung, <b>giáp</b> = vang trong mũ giáp.</p>"
+}

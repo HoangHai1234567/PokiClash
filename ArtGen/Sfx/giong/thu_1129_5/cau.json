@@ -1,0 +1,69 @@
+{
+ "tieu_de": "Giọng tướng thử lượt 5: Tí Tách \"Hello\", Quỷ Lava \"Fire!\"",
+ "gioi_thieu_html": "<p>Tí Tách nói <b>\"Hello\"</b> kiểu dễ thương; Quỷ Lava hô <b>\"Fire!\"</b> giọng nhỏ dễ thương nhưng cố tỏ ra nghiêm túc. Mỗi bản có thêm 2 mức nâng tông cho ra chất quái vật nhỏ (xử lý, không tốn credit): <b>+4 cung</b> và <b>+7 cung</b> (nâng tông kiểu tua nhanh nên câu ngắn lại một chút). Bản <b>+5 cung, giữ nhịp</b> nâng tông mà không nói nhanh hơn.</p>",
+ "tinh": {
+  "h1": "Câu 1",
+  "h2": "Câu 2",
+  "f1": "Câu 1",
+  "f2": "Câu 2"
+ },
+ "kieu": {
+  "C": "Tiếng Anh, giọng quái vật nhỏ"
+ },
+ "bien_the": {
+  "c4": "+4 cung",
+  "c7": "+7 cung",
+  "g5": "+5 cung, giữ nhịp"
+ },
+ "tuong": {
+  "ti_tach": {
+   "ten": "Tí Tách",
+   "he": "Thủy",
+   "mo_ta": "Võ sĩ giọt mưa, tướng khởi đầu",
+   "giong": "Isla Kensington (trẻ con dễ thương) / Tessa Morgan / Lumi Pipetwirl (tiên nhỏ)",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Isla Kensington",
+     "Tessa Morgan",
+     "Lumi Pipetwirl"
+    ]
+   },
+   "cau": {
+    "C": {
+     "h1": "[cute, cheerful] Hellooo!",
+     "h2": "[sweet, bubbly] Hello! [giggles]"
+    }
+   },
+   "nghia_C": {
+    "h1": "Xin chàooo!",
+    "h2": "Xin chào! (cười khúc khích)"
+   }
+  },
+  "quy_lava": {
+   "id_game": "su_tu_lua",
+   "ten": "Tiểu Quỷ Lava",
+   "he": "Hỏa",
+   "mo_ta": "Quỷ lửa cầm khiên, tướng khởi đầu",
+   "giong": "Mike Rodent / Isla Kensington / Lila Kim",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Isla Kensington",
+     "Lila Kim"
+    ]
+   },
+   "cau": {
+    "C": {
+     "f1": "[tiny voice, trying to sound tough and serious] Fire!",
+     "f2": "[puffed up, serious tiny voice] Fire... FIRE!"
+    }
+   },
+   "nghia_C": {
+    "f1": "Lửa!",
+    "f2": "Lửa... LỬA!"
+   }
+  }
+ }
+}

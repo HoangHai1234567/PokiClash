@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giọng tướng thử</title>
+<style>
+:root{--nen:#f6f1e7;--giay:#fffdf8;--chu:#2b2420;--mo:#7a6d62;--vien:#d9cdbd;--nhan:#9a4f2a;--tag:#8a7f75}
+@media (prefers-color-scheme:dark){:root{--nen:#1d1a17;--giay:#26221e;--chu:#eee6dc;--mo:#a89b8e;--vien:#3d362f;--nhan:#e09a6f;--tag:#8f8478}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.5 system-ui,"Segoe UI",sans-serif;padding:20px 16px 120px}
+main{max-width:1180px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+.dau p{margin:4px 0;color:var(--mo)}
+.tuong{background:var(--giay);border:1px solid var(--vien);border-radius:10px;padding:14px 16px;margin:18px 0}
+h2{margin:0 0 4px;font-size:19px} h2 small{font-weight:400;color:var(--mo);font-size:14px}
+.meta,.ct{margin:2px 0 8px;color:var(--mo);font-size:13.5px}
+.dau_tuong{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.anh{display:flex;gap:6px}
+.anh figure{margin:0;text-align:center;width:88px}
+.anh img{width:88px;height:110px;object-fit:contain;background:var(--nen);border:1px solid var(--vien);border-radius:8px}
+.anh figcaption{font-size:11px;color:var(--mo);line-height:1.2;margin-top:2px}
+.bang{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{border-top:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}
+thead th{font-size:13px;color:var(--mo);font-weight:600}
+tbody th{width:110px;font-size:13.5px}
+td{width:30%}
+.cau{font-weight:600;margin-bottom:2px} .cau.prompt{font-weight:400;font-size:12.5px;color:var(--mo);font-style:italic}
+.tag{font-weight:400;color:var(--tag);font-size:12px}
+.nghia{font-size:12.5px;color:var(--mo);margin-bottom:4px}
+.ban{display:flex;align-items:center;gap:6px;margin:4px 0;flex-wrap:wrap}
+.nhan{font-size:12px;color:var(--nhan);min-width:120px}
+audio{height:30px;width:210px;max-width:100%}
+.raw{font-size:11px;color:var(--mo)}
+.chot{position:fixed;left:0;right:0;bottom:0;background:var(--giay);border-top:1px solid var(--vien);padding:10px 16px}
+.chot .trong{max-width:1180px;margin:0 auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.chot select,.chot input[type=text]{font:inherit;padding:4px 6px;background:var(--nen);color:var(--chu);border:1px solid var(--vien);border-radius:6px}
+.chot input[type=text]{flex:1;min-width:200px}
+button{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--nhan);background:var(--nhan);color:#fff;cursor:pointer}
+#ra{width:100%;margin-top:6px;display:none;font:12px monospace;background:var(--nen);color:var(--chu);border:1px solid var(--vien)}
+</style></head><body><main>
+<div class="dau">
+ <h1>Thử Seed Audio: giọng tạo từ mô tả nhân vật</h1>
+ <p>Seed Audio không dùng kho giọng: mô tả nhân vật bằng chữ (ở đây: rồng sa thạch con, giọng sỏi chút chít, tự hào, tinh nghịch) và nó tự tạo giọng. Một lần gen 10 giây, 90 credit, nói 3 lần; đã cắt ra từng đoạn.</p>
+ <p>Tick những bản ưng, chọn kiểu chốt ở thanh dưới, rồi bấm <b>Chép lựa chọn</b> và dán vào chat.</p>
+</div>
+
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/rong_cat_non/rong_cat_non_portrait.png" alt="Sa Long Nhi" loading="lazy"><figcaption>Sa Long Nhi</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/rong_cat_1/rong_cat_1_portrait.png" alt="Sa Long" loading="lazy"><figcaption>Sa Long</figcaption></figure></div><div>
+ <h2>Sa Long <small>Thổ · rồng giáp sa thạch, nhóm nhóc</small></h2>
+ <p class="meta"><b>Giọng:</b> Seed Audio, tạo từ mô tả</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>B · Tiếng riêng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Thử</th><td><div class="cau">Rok (tiny baby sandstone dragon creature, gravelly squeaky little voice, proud and playful): &quot;Grrah-rok!&quot; ... &quot;Rok rok, rawr!&quot; ... &quot;Grrrah!&quot;</div><label class="ban"><input type="checkbox" value="ho_khoan_B_seed_1"><span class="nhan">cả bản 10 giây · 9.5s</span><audio controls preload="none" src="chuan/ho_khoan_B_seed_1.ogg"></audio><a class="raw" href="raw/ho_khoan_B_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="ho_khoan_B_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 1.1s</span><audio controls preload="none" src="chuan/ho_khoan_B_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="ho_khoan_B_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 0.8s</span><audio controls preload="none" src="chuan/ho_khoan_B_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="ho_khoan_B_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 0.9s</span><audio controls preload="none" src="chuan/ho_khoan_B_seed_1__d3.ogg"></audio></label><label class="ban"><input type="checkbox" value="ho_khoan_B_seed_1__d4"><span class="nhan">cả bản 10 giây · đoạn 4 · 1.0s</span><audio controls preload="none" src="chuan/ho_khoan_B_seed_1__d4.ogg"></audio></label><label class="ban"><input type="checkbox" value="ho_khoan_B_seed_1__d5"><span class="nhan">cả bản 10 giây · đoạn 5 · 1.0s</span><audio controls preload="none" src="chuan/ho_khoan_B_seed_1__d5.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+</main>
+<div class="chot"><div class="trong">
+ <label>Tướng thú dùng kiểu <select id="thu"><option value="">?</option><option>A</option><option>B</option><option>C</option><option value="B+A">B chen gầm A</option></select></label>
+ <label>Tướng dạng người <select id="nguoi"><option value="">?</option><option>A</option><option>B</option><option>C</option></select></label>
+ <input type="text" id="ghi" placeholder="Ghi chú (giọng nào chưa hợp, câu nào dài...)">
+ <button id="chep">Chép lựa chọn</button>
+ <textarea id="ra" rows="3" readonly></textarea>
+</div></div>
+<script>
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause()})));
+document.getElementById('chep').onclick=async()=>{
+ const chon=[...document.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);
+ const s='thu_seed | thu='+document.getElementById('thu').value+' | nguoi='+document.getElementById('nguoi').value+
+   ' | chon='+chon.join(',')+' | ghi='+document.getElementById('ghi').value;
+ const ra=document.getElementById('ra'); ra.style.display='block'; ra.value=s; ra.select();
+ try{await navigator.clipboard.writeText(s);document.getElementById('chep').textContent='Đã chép';}catch(e){document.execCommand('copy');}
+};
+</script></body></html>

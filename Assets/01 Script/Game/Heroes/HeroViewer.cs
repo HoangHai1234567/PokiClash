@@ -34,6 +34,23 @@ namespace PokiClash
         // nhân màu hình tướng (1: nguyên màu; vòng chọn tướng tô tối con ở xa trên nền đen, AolaSticker.Tint)
         public float Tint = 1;
 
+        // dời ngang (px ô) các dáng đứng giữa (Đứng, Đi, Trúng...): hộp chi tiết dời tướng sang trái khi tờ chỉ số mở ở nửa phải
+        // (2026-11-29). Đánh, chiêu đã neo lệch trái và bắn sang phải nên không dời, hạt chiêu vẫn khớp chỗ đứng.
+        public float ShiftX;
+        public float ShiftScale = 1; // nhân cỡ các dáng đứng giữa cùng lúc dời (tướng rộng vẫn vừa phần trái còn lại)
+
+        // chỗ neo ngang (0..1 bề ngang ô) của dáng đánh, chiêu, mana: lệch trái chừa chỗ cho đạn bay sang phải. Hộp chi tiết nửa hộp
+        // đặt 0,36 (2026-11-29, HeroDetailDialog.AttackX). Hạt chiêu tính chỗ đứng theo cùng số này.
+        public float AttackX = 0.32f;
+
+        // khung cắt cao thêm phía trên cạnh ô (px): hình cao như đại đao của Viêm Đao không bị cắt ngang ở mép trên ô; thân vẫn neo đáy ô
+        // nên chỗ đứng, cỡ, hạt không đổi. Hộp chi tiết đặt tới mép trên sân khấu (2026-11-29).
+        public float MaskTop;
+
+        // clip đang chạy; Resting: đang Đứng (không tiến hóa), hộp chi tiết dựa vào đó để tự diễn đòn kế
+        public string Clip => clip;
+        public bool Resting => clip == Idle && !evolving;
+
         [SerializeField] RectTransform box;
         [SerializeField] HeroPortrait portrait;
         [SerializeField] Image flash;
@@ -80,7 +97,7 @@ namespace PokiClash
         {
             float u = StageView.K * FxScale; // px ô cho 1 đơn vị sân
             foreach (var g in new[] { hatFloor, hatBack, hatFront }) g.localScale = new Vector3(FxScale, FxScale, 1);
-            feet = (Centred ? new Vector2(0, -0.06f * size) : new Vector2(-0.18f * size, -0.2f * size)) / u;
+            feet = (Centred ? new Vector2(0, -0.06f * size) : new Vector2((AttackX - 0.5f) * size, -0.2f * size)) / u;
             float half = box.rect.width * 0.5f / u;
             foe = new Vector2(Mathf.Min(feet.x + 210, half - 90), feet.y - 12); // đủ chỗ cho lốc, thiên thạch trong khung cắt
             foeBody = foe + new Vector2(0, -0.45f * FxH);
@@ -176,7 +193,7 @@ namespace PokiClash
             box.anchorMin = new Vector2(0, box.anchorMin.y);
             box.anchorMax = new Vector2(1, box.anchorMax.y);
             box.anchoredPosition = new Vector2(0, box.anchoredPosition.y);
-            box.sizeDelta = new Vector2(0, size);
+            box.sizeDelta = new Vector2(0, size + Mathf.Max(0, MaskTop));
             var form = HeroArt.FormOf(hero).aola;
             if (!silhouette && aola != null && aolaKey == hero.id + "|" + form)
             {
@@ -291,9 +308,9 @@ namespace PokiClash
             bool idle = clip == Idle, loops = idle || clip == Walk;
             // vị trí neo như bản web: đứng giữa, chân ở 94%; đánh và chiêu neo 32% chiều ngang, chân ở 80%; tiến hóa, đi đứng giữa
             bool centre = Centred || loops || clip == Hit || clip == Evolve || clip == Appear || clip == Die;
-            float ax = centre ? 0.5f : 0.32f, ay = centre ? 0.06f : 0.2f;
-            float sc = centre ? 1f : 0.6f / 0.7f;
-            Vector2 pos = new Vector2((ax - 0.5f) * size, ay * size);
+            float ax = centre ? 0.5f : AttackX, ay = centre ? 0.06f : 0.2f;
+            float sc = centre ? ShiftScale : 0.6f / 0.7f;
+            Vector2 pos = new Vector2((ax - 0.5f) * size + (centre ? ShiftX : 0), ay * size);
             if (aola != null)
             {
                 // chiêu cuối nhảy đè (AolaSticker.Jump): nhảy tới trước mặt trong khung rồi bật về

@@ -1,0 +1,48 @@
+{
+ "tieu_de": "Hải Long lần 4: theo số đo tiếng Ghidorah 2019",
+ "gioi_thieu_html": "<p>Mẫu tham khảo (Ghidorah 2019, myinstants) đo được: gầm trầm 100–200 Hz, rung lạch cạch ~22 lần/giây, rít chói 1–2,4 kHz phía trên, 2 tiếng gầm dài. Gen mới theo đúng các đặc điểm đó (không dùng file mẫu trong game). Bản <b>rung nhanh + trầm</b>: thêm rung biên độ 22 lần/giây và tăng dải trầm cho gần mẫu hơn (xử lý, không tốn credit).</p>",
+ "tinh": {
+  "seed": "Vào sân / xem tướng"
+ },
+ "kieu": {
+  "S": "Seed Audio"
+ },
+ "bien_the": {
+  "d1": "đoạn 1",
+  "d2": "đoạn 2",
+  "d3": "đoạn 3",
+  "d4": "đoạn 4",
+  "d5": "đoạn 5",
+  "d6": "đoạn 6",
+  "d7": "đoạn 7",
+  "d8": "đoạn 8",
+  "r1": "rung nhanh + trầm · đoạn 1",
+  "r2": "rung nhanh + trầm · đoạn 2",
+  "r3": "rung nhanh + trầm · đoạn 3",
+  "r4": "rung nhanh + trầm · đoạn 4",
+  "r5": "rung nhanh + trầm · đoạn 5",
+  "r6": "rung nhanh + trầm · đoạn 6",
+  "r7": "rung nhanh + trầm · đoạn 7",
+  "r8": "rung nhanh + trầm · đoạn 8"
+ },
+ "tuong": {
+  "hai_long": {
+   "ten": "Hải Long",
+   "he": "Thủy",
+   "mo_ta": "gầm trầm rung lạch cạch + rít chói (kiểu Ghidorah 2019)",
+   "giong": "bản 1: gầm dài ~3 s rồi ~2 s; bản 2: gầm rất trầm, rung như lục lạc trong cổ, rít kim loại phía trên",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "bản 1",
+     "bản 2"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "gầm trầm + rung nhanh + rít chói"
+    }
+   }
+  }
+ }
+}

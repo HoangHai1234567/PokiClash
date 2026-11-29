@@ -57,6 +57,7 @@ namespace PokiClash
             ["thuy:loc"] = "fx_loc@0 fx_nuoc@1 rep:fx_nuoc",                         // lốc xoáy nước lướt tới
             ["thuy:voi"] = "fx_gam@0 fx_loc@.35 fx_nuoc_lon@1 rep:fx_nuoc",          // Hải Long gầm: vòi rồng
             ["thuy:song"] = "fx_gam@0 fx_song@.5 fx_nuoc_lon@1",                     // Hải Long gầm: sóng thần
+            ["thuy:hl_bao"] = "fx_gam@0 fx_loc@.35 fx_set@1 fx_nuoc_lon@1 rep:fx_set win:1.2", // Hải Long dạng 1 gầm: lốc + sét, không sóng (2026-11-29)
             ["thuy:mua"] = "fx_mua@.3 fx_nuoc@1 rep:fx_nuoc",
             ["thuy:xoay"] = "fx_gam@0 fx_loc@.4 fx_nuoc_lon@1 rep:fx_nuoc",          // Hải Long gầm: xoáy nước rồi mạch phun
             ["ngoc"] = "fx_bong@0 fx_nuoc_lon@1",                                    // sò phụt ngọc trai
@@ -68,6 +69,8 @@ namespace PokiClash
             ["cau_xoay"] = "fx_tu@0 fx_loc@.6 fx_nuoc_lon@1",                        // cầu xoáy từ đầu trượng
             ["mua_giong"] = "fx_loc@0 fx_mua@.35 fx_set@1 fx_nuoc_lon@1 rep:fx_nuoc big:fx_set win:3", // mây giông, mưa trút, thác dội, sét
             ["song_than"] = "fx_song@0 fx_nuoc_lon@1",
+            ["tach_mua"] = "fx_mua@0 fx_nuoc_lon@1 rep:fx_nuoc_lon win:1.2",     // Tí Tách dạng 1: mây mưa tụ, rơi đè thành cột nước, thác dội
+            ["tach_song"] = "fx_mua@0 fx_nuoc_lon@1 rep:fx_nuoc_lon big:fx_nuoc_lon win:1.6", // Tí Tách dạng 2 "Bão Tách": mưa bão, cột nước, bốn mạch phun, lốc trùm (bỏ sóng 2026-11-29)
             ["cau_ma"] = "fx_tu@0 fx_phep@.5 fx_nuoc_lon@1 fx_no@1",                 // cầu ma thủy hiện ở thân đối thủ rồi nổ
             ["thuy_xa"] = "fx_tia_nuoc@0 fx_dop@1 fx_nuoc_lon@1",                    // rắn nước trườn tới ngoạm
             ["xa_chem"] = "fx_chem@0 fx_nuoc_lon@1 rep:fx_chem2",                    // ba nhát chém nước
@@ -85,6 +88,9 @@ namespace PokiClash
             ["no_lon"] = "fx_tu@0 whoosh@.5 fx_no_lon@1 rep:fx_no",                  // kiếm bay tới / nổ lớn, nổ phụ
             ["phun_nham"] = "fx_dong_dat@0 fx_nham@1 fx_no@1 rep:fx_nham",          // dung nham phun dưới chân đối thủ
             ["kim_phap"] = "fx_lua_bay@0 whoosh@.7 fx_no_nho@1 rep:fx_no_nho",       // kim lửa quanh trượng rồi phóng
+            ["lava_cau"] = "fx_tu@0 fx_lua_bay@.8 fx_no_lon@1",                      // Tiểu Quỷ Lava: tụ cầu lửa to ở mũi giáo, đâm giáo nhả, nổ lớn
+            ["lava_giang"] = "fx_da_lon@0 fx_no_lon@0 fx_nham+.05 rep:fx_nham big:fx_no_nam", // Tiểu Quỷ Lava: cắm giáo, cột dung nham, hai cột phụ, nổ kết
+            ["lava_nui"] = "fx_da_lon@.14 fx_tu@.3 fx_lua_bay@.8 fx_no_lon@.88 fx_nham@.92 fx_nham@.96 fx_no_lon@1 rep:fx_nham big:fx_no_nam", // Tiểu Quỷ Lava "Giáo Núi Lửa": tụ giáo dung nham, chém, nứt đất, núi lửa trào
             ["cau_phap"] = "fx_tu@0 fx_lua_bay@.7 fx_no_lon@1",                      // cầu lửa phình to lao tới, nổ lớn
             ["dat_trao"] = "fx_huc@0 fx_dong_dat@0 fx_nham@1 fx_no_nho@1",           // bổ đao cắm đất, dung nham trào
             ["dao_lien"] = "fx_het@0 fx_chem@.6 fx_chem2@1 rep:fx_chem big:fx_no_lon", // lao tới chém liên hoàn, nổ lớn ở nhát bổ
@@ -127,6 +133,7 @@ namespace PokiClash
             // ---------------------------------------------------------------- KIM (KimFx, KimAtk, AtkDang)
             ["sat_ban"] = "fx_phep@0 fx_pha_le@1 rep:fx_pha_le big:fx_kim",          // tinh thể sắt lần lượt găm
             ["sat_dap"] = "fx_da_lon@1 fx_pha_le@1 rep:fx_pha_le",                   // nhảy dập, vòng cột tinh thể trồi rồi vỡ
+            ["sat_vuong"] = "fx_phep@.2 cast:fx_pha_le fx_da_lon@1 fx_pha_le@1 rep:fx_pha_le big:fx_kim", // Thiết Tinh "Vương Miện Kiếm Tinh": bánh xe tinh thể, mưa kiếm, tinh thể khổng lồ cắm
             ["khoang_ban"] = "whoosh@.5 fx_da_vo@1 rep:fx_da_vo",                    // tay quặng bay găm, nổ dăm quặng
             ["khoang_dao"] = "fx_dong_dat@0 fx_da_lon@1 fx_huc@1 rep:fx_pha_le",     // ĐÀO đất chạy ngầm, trồi húc (không phải "đao")
             ["giao_nem"] = "fx_chem@.5 fx_kim@1 fx_no_nho@1",                        // ném giáo, giáo găm nổ
@@ -183,6 +190,12 @@ namespace PokiClash
             ["thach_xoay"] = "fx_gio@.2 fx_lua_bay@.8 fx_thien_thach@1 rep:fx_da_vo", // thiên thạch quay nhanh rồi lao vào đối thủ
             ["thach_cau"] = "fx_gio@.2 fx_thien_thach_roi-0.72 fx_thien_thach@1 fx_no_nam@1", // cuộn thành thiên thạch lao xuống, nổ rất lớn
             ["giap_huc"] = "fx_huc@1 fx_da_vo@1",                                    // đòn thường: húc đầu
+            ["quy_dam"] = "whoosh@.5 fx_huc@1 fx_da_vo@1",                          // Quỷ Đá: nắm đấm tên lửa
+            ["quy_nen"] = "cast:fx_da_lon fx_dong_dat@.69 fx_da_vo@1 rep:fx_da_vo",  // Quỷ Đá: nện đất, sóng chấn gai đá
+            ["quy_bua"] = "fx_dong_dat@.45 fx_da_lon@.72 fx_no@1 rep:fx_da_lon",   // Quỷ Đá: búa đôi nện đất, cột sa thạch
+            ["so_huc"] = "whoosh@.5 fx_huc@1 fx_da_vo@1",                           // Sọ Thạch: húc mai
+            ["so_ban"] = "fx_phep@.2 whoosh@1 rep:fx_pha_le",                       // Sọ Thạch: tụ ở mũi sừng, tinh thể bay găm
+            ["so_dia"] = "cast:fx_da_lon fx_dong_dat@1 fx_no@1 rep:fx_pha_le big:fx_da_lon", // Sọ Thạch "Địa Chấn Tinh Thể": dập đất, cụm tinh thể đâm lên, vỡ
             ["giap_huc2"] = "fx_huc@1 fx_da_lon@1",
             ["tich_dop"] = "fx_dop@1",                                               // đòn thường: chồm đớp
             ["tich_dop2"] = "fx_dop@1 fx_huc@1",

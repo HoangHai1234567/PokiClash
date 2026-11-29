@@ -1,0 +1,122 @@
+{
+ "tieu_de": "Giọng tướng thử lượt 2: một câu vào sân, giọng dễ thương",
+ "gioi_thieu_html": "<p>Mỗi tướng chỉ <b>một câu</b>, phát khi tướng vào sân hoặc khi người chơi xem tướng ở màn Tướng. Lượt này đổi sang giọng đáng yêu, câu vui và quả quyết, bỏ gầm, rít, tiếng vang mũ giáp. Mỗi kiểu thử <b>2 giọng</b>; B, C có thêm bản <b>cao +3 cung</b> (xử lý, không tốn credit) cho ra chất thú nhỏ. Câu tiếng Anh không dùng tên tiếng Việt của tướng.</p>",
+ "tinh": {
+  "vao": "Vào sân / xem tướng"
+ },
+ "kieu": {
+  "A": "Tiếng thú dễ thương (không lời)",
+  "B": "Ngôn ngữ riêng",
+  "C": "Tiếng Anh"
+ },
+ "bien_the": {
+  "cao": "cao +3 cung"
+ },
+ "tuong": {
+  "ti_tach": {
+   "ten": "Tí Tách",
+   "he": "Thủy",
+   "mo_ta": "Võ sĩ giọt mưa, tướng khởi đầu",
+   "giong": "Tessa Morgan (hoạt hình, đáng yêu) / Lila Kim (anime, hăng)",
+   "am_B": "gọi tên mình \"Tii-tak\", âm p, l bập bùng như giọt nước",
+   "giong_ban": {
+    "B": [
+     "Tessa Morgan",
+     "Lila Kim"
+    ],
+    "C": [
+     "Tessa Morgan",
+     "Lila Kim"
+    ]
+   },
+   "cau": {
+    "B": {
+     "vao": "[cheerful] Tii-tak! [giggles] Pla-pla, PLOO!"
+    },
+    "C": {
+     "vao": "[cheerful] Drip, drop! Ready to splash!"
+    },
+    "A": {
+     "vao": "cute small water pet creature, happy chirpy squeak and a tiny determined hup, bubbly little splash"
+    }
+   },
+   "nghia_C": {
+    "vao": "Tí tách! Sẵn sàng té nước nào!"
+   }
+  },
+  "quy_lava": {
+   "id_game": "su_tu_lua",
+   "ten": "Tiểu Quỷ Lava",
+   "he": "Hỏa",
+   "mo_ta": "Quỷ lửa cầm khiên, tướng khởi đầu",
+   "giong": "Mike Rodent (hoạt hình tinh nghịch) / William Anderson (trẻ, vui, hay cười)",
+   "am_B": "âm k, r lách tách như than hồng; \"krak-krak\", \"la-va-VA\"",
+   "giong_ban": {
+    "B": [
+     "Mike Rodent",
+     "William Anderson"
+    ],
+    "C": [
+     "Mike Rodent",
+     "William Anderson"
+    ]
+   },
+   "cau": {
+    "B": {
+     "vao": "[playful] Hehe! Krak-krak, la-va-VA!"
+    },
+    "C": {
+     "vao": "[playful] Hehe! Let's turn up the heat!"
+    },
+    "A": {
+     "vao": "cute tiny fire imp pet, cheeky little giggle and a playful puppy-like mini growl, soft crackling ember"
+    }
+   },
+   "nghia_C": {
+    "vao": "Hehe! Tăng nhiệt lên nào!"
+   }
+  },
+  "vong_ky": {
+   "id_game": "tam_kiem",
+   "ten": "Vong Kỵ",
+   "he": "Kim",
+   "mo_ta": "Kỵ sĩ cổ đại, lượt này là hiệp sĩ nhỏ tự hào thay vì kỵ sĩ ma",
+   "giong": "Henry Arthur (trẻ, ấm, giọng Anh) / Noel Wagner (nam cao, sáng)",
+   "am_B": "âm t, d chắc như thép, không dùng tên tiếng Việt",
+   "giong_ban": {
+    "B": [
+     "Henry Arthur (cũ)",
+     "Noel Wagner (cũ)",
+     "Henry Arthur",
+     "Noel Wagner"
+    ],
+    "C": [
+     "Henry Arthur (cũ)",
+     "Noel Wagner (cũ)",
+     "Henry Arthur",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "B": {
+     "vao": "[proud, cheerful] Tal-ka! Dur-dur... HA!"
+    },
+    "C": {
+     "vao": "[proud, cheerful] At your service, little tamer!"
+    },
+    "A": {
+     "vao": "cute chibi little knight pet, short brave hup sound with a tiny proud hum and a light armor jingle"
+    }
+   },
+   "nghia_C": {
+    "vao": "Sẵn sàng phục vụ, cậu thuần thú sư nhỏ!"
+   }
+  }
+ },
+ "bo": [
+  "vong_ky_B_vao_1",
+  "vong_ky_B_vao_2",
+  "vong_ky_C_vao_1",
+  "vong_ky_C_vao_2"
+ ]
+}

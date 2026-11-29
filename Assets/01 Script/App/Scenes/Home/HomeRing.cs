@@ -20,6 +20,7 @@ namespace PokiClash
         public BtnColor color;
         public bool on;
         public Action act, denied;
+        public string guide; // khoá chỗ khoanh của hướng dẫn (Guide.Mark) cho nút này, vd. "home.ring.team" (FTUE Nhà 2026-11-29)
 
         public RingItem(Sprite icon, string label, BtnColor color, Action act, string cost = null, bool on = true, Action denied = null)
         {
@@ -30,6 +31,13 @@ namespace PokiClash
             this.cost = cost;
             this.on = on;
             this.denied = denied;
+            guide = null;
+        }
+
+        public RingItem Key(string k)
+        {
+            guide = k;
+            return this;
         }
     }
 
@@ -45,6 +53,7 @@ namespace PokiClash
         [SerializeField] TextMeshProUGUI tagTitle, tagSub;
 
         RectTransform target;
+        readonly List<string> marked = new List<string>(); // khoá hướng dẫn đang gắn vào nút của vòng
         Canvas targetCanvas, ownCanvas;
         int count;
         float popT = -1;
@@ -79,6 +88,11 @@ namespace PokiClash
             if (!ownCanvas) ownCanvas = GetComponentInParent<Canvas>();
             gameObject.SetActive(true);
             count = Mathf.Min(items?.Count ?? 0, slots.Length);
+            foreach (var k in marked) Guide.Mark(k, null); // khoá của lần hiện trước: nút đó giờ có thể là việc khác
+            marked.Clear();
+            for (int i = 0; i < count; i++)
+                if (!string.IsNullOrEmpty(items[i].guide))
+                    marked.Add(items[i].guide);
             for (int i = 0; i < slots.Length; i++)
             {
                 var s = slots[i];
@@ -89,6 +103,7 @@ namespace PokiClash
                 var it = items[i];
                 s.Set(it.icon, it.label, it.cost, it.color, it.on, it.act, it.denied);
                 s.Dot(false);
+                if (!string.IsNullOrEmpty(it.guide)) Guide.Mark(it.guide, s);
             }
             if (tag)
             {

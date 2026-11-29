@@ -2272,10 +2272,10 @@ MonoBehaviour:
     owner: su_tu_lua
     effectsJson: '[{"k":"status","id":"burn","turns":2,"v":0.05,"on":"foe"}]'
   - id: thach_nhan_skill
-    name: "V\u0103ng S\u1ECFi"
+    name: "Tinh Th\u1EC3 Ph\xF3ng"
     rarity: 0
     kind: 1
-    icon: rock
+    icon: star
     costMana: 30
     costRage: 0
     trigger: 0
@@ -2288,10 +2288,10 @@ MonoBehaviour:
     owner: thach_nhan
     effectsJson: '[{"k":"dmg","mult":1},{"k":"shield","pct":0.1}]'
   - id: thach_nhan_ult
-    name: "M\u01B0a H\u1ED5 Ph\xE1ch"
+    name: "\u0110\u1ECBa Ch\u1EA5n Tinh Th\u1EC3"
     rarity: 1
     kind: 2
-    icon: star
+    icon: crack
     costMana: 40
     costRage: 100
     trigger: 0
@@ -2304,7 +2304,7 @@ MonoBehaviour:
     owner: thach_nhan
     effectsJson: '[{"k":"dmg","mult":2.2},{"k":"buff","stat":"atk","v":-0.2,"turns":2,"until":"end","on":"foe"}]'
   - id: thach_nhan_pas
-    name: "Mai \u0110\xE1"
+    name: "Mai S\u1ECD Sa Th\u1EA1ch"
     rarity: 0
     kind: 3
     icon: shield

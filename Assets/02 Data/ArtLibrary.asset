@@ -5764,6 +5764,21 @@ MonoBehaviour:
   - name: icon_home_swing
     sprite: {fileID: 21300000, guid: 972d16d781779484fac5b5a9610dcec7, type: 3}
     pack: 
+  - name: icon_home_tile_dirt
+    sprite: {fileID: 21300000, guid: a040cde574f07784f8336c2f48311b32, type: 3}
+    pack: 
+  - name: icon_home_tile_grass
+    sprite: {fileID: 21300000, guid: 1726727f08ce8be41a0471fdb5f923d3, type: 3}
+    pack: 
+  - name: icon_home_tile_sand
+    sprite: {fileID: 21300000, guid: 0e73f99a4f897ab4cabc27eb2ec2e501, type: 3}
+    pack: 
+  - name: icon_home_tile_stone
+    sprite: {fileID: 21300000, guid: a9455a70690e4e5448ec71e74cf2b185, type: 3}
+    pack: 
+  - name: icon_home_tile_water
+    sprite: {fileID: 21300000, guid: fdf49a5692a5cb54d89b38029d85630d, type: 3}
+    pack: 
   - name: icon_home_tree
     sprite: {fileID: 21300000, guid: b1d0e6215bfd20f41b7c2a4616e3cdca, type: 3}
     pack: 
@@ -5938,17 +5953,29 @@ MonoBehaviour:
   - name: icon_cd_sach
     sprite: {fileID: 21300000, guid: 92576b1488202e2458a903cc927dca55, type: 3}
     pack: 
+  - name: icon_cd_tau
+    sprite: {fileID: 21300000, guid: 8d3a40ffd20e02e4388e8f0a65e3fe9c, type: 3}
+    pack: 
   - name: icon_cd_thung_rac
     sprite: {fileID: 21300000, guid: b9416b5627042874eb144b62007a564f, type: 3}
     pack: 
   - name: icon_ball
     sprite: {fileID: 21300000, guid: 74c60c955b3969a4a9afe7d4e5f2a0a8, type: 3}
     pack: 
+  - name: icon_bread
+    sprite: {fileID: 21300000, guid: d635136a45684604c89ffc96cc1493af, type: 3}
+    pack: 
   - name: icon_exp
     sprite: {fileID: 21300000, guid: bfd25dbaf47b46a458b9a6b26aaa8f94, type: 3}
     pack: 
   - name: icon_hammer
     sprite: {fileID: 21300000, guid: 5c150d1aeb965f54b8ef420e23911fcc, type: 3}
+    pack: 
+  - name: icon_ore
+    sprite: {fileID: 21300000, guid: bafedf5e2684ccf45aa4ec735ed5c4e9, type: 3}
+    pack: 
+  - name: icon_wood
+    sprite: {fileID: 21300000, guid: db67e6f3475974d49a75f506738b74e8, type: 3}
     pack: 
   - name: san_den
     sprite: {fileID: 21300000, guid: 431310c54682b0140b82928160ce9f35, type: 3}
@@ -6564,6 +6591,9 @@ MonoBehaviour:
     pack: 
   - name: sanh_nuoc_hoa
     sprite: {fileID: 21300000, guid: 0ef3a5c3375519c4c9f9bee62a70d924, type: 3}
+    pack: 
+  - name: sanh_nuoc_kim
+    sprite: {fileID: 21300000, guid: 07244f192b5f51b44bca9944b11abdda, type: 3}
     pack: 
   - name: sanh_nuoc_moc
     sprite: {fileID: 21300000, guid: 63c89c954dd2cbb499abc70af0b79946, type: 3}

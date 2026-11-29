@@ -105,13 +105,15 @@ namespace PokiClash
             const float Gap = 0.11f;
             float dir = foeFeet.x < casterFeet.x ? -1 : 1;
             float fly = Mathf.Clamp((foeBody - mouth).magnitude / 1600f, 0.12f, 0.22f);
-            float r0 = Mathf.Clamp(0.06f * casterH, 6, 11);
+            // 2026-11-29 (đợt 5 tướng khởi đầu, GD_Claude/38): đạn to gấp đôi (trước 0,06 casterH kẹp 6–11, luôn ra 6: viên đạn mảnh, nhỏ),
+            // viên cuối 1,8 lần, toé lớn
+            float r0 = Mathf.Clamp(0.14f * casterH, 11, 18);
             Gather(t => mouth, 0, T0 - 0.03f, 46, 40);                 // nước tụ nhỏ ở miệng lúc lấy đà
             for (int i = 0; i < N; i++)
             {
                 int ii = i;
                 bool cuoi = i == N - 1;
-                float r = cuoi ? 1.7f * r0 : r0 * U(0.9f, 1.1f);
+                float r = cuoi ? 1.8f * r0 : r0 * U(0.9f, 1.1f);
                 var aim = foeBody + new Vector2(-dir * 0.1f * tH + U(-0.1f, 0.1f) * tH, U(-0.16f, 0.1f) * tH);
                 AtW(T0 + Gap * i, () =>
                 {
@@ -123,13 +125,14 @@ namespace PokiClash
                     {
                         if (cuoi)
                         {
-                            GSplash(aim, 0.8f, foeFeet.y, tH, Front, u);
+                            GSplash(aim, 1.05f, foeFeet.y, tH, Front, u);
+                            GToe(foeFeet + new Vector2(0, 2), 0.9f * tH, Front);
                             Puddle(foeFeet + new Vector2(0, 3), 22, 1.3f);
                             Shake?.Invoke(0.32f);
                         }
                         else
                         {
-                            GTrung(aim, 0.48f * tH, u, Front);
+                            GTrung(aim, 0.62f * tH, u, Front);
                             Shake?.Invoke(0.1f);
                         }
                         if (ii > 0) NuocPulse?.Invoke(cuoi ? 0.7f : 0.35f);

@@ -1,0 +1,36 @@
+# rig quỷ đá dạng 1 — sinh bởi ArtGen/Spine/quy_da/quy_da_rig.py
+bone.add move parent=root x=0.0 y=0.0 rot=0.00 len=1.0 world=true
+bone.add than parent=move x=0.9 y=279.5 rot=90.00 len=120.0 world=true
+bone.add dau parent=than x=69.0 y=431.3 rot=90.00 len=260.0 world=true
+bone.add mieng parent=dau x=167.9 y=497.6 rot=0.00 len=30.0 world=true
+bone.add nam_xa parent=move x=-314.6 y=425.2 rot=0.00 len=70.0 world=true
+bone.add chan_xa parent=move x=-196.9 y=78.4 rot=0.00 len=60.0 world=true
+bone.add chan_gan parent=move x=197.1 y=71.5 rot=0.00 len=60.0 world=true
+bone.add da1 parent=move x=-287.3 y=729.7 rot=0.00 len=25.0 world=true
+bone.add da2 parent=move x=340.1 y=142.5 rot=0.00 len=25.0 world=true
+bone.add da3 parent=move x=434.5 y=626.1 rot=0.00 len=25.0 world=true
+bone.add dat parent=move x=222.0 y=0.0 rot=0.00 len=40.0 world=true
+bone.add fly_nam parent=root x=422.5 y=362.0 rot=0.00 len=90.0 world=true
+bone.add vo parent=fly_nam x=572.0 y=362.0 rot=0.00 len=40.0 world=true
+bone.add far parent=root x=945.7 y=0.0 rot=0.00 len=40.0 world=true
+part.add nam_xa path=images/nam_xa.png at=241,386 canvas=1536,1024 origin=680,985 bone=nam_xa mesh=false
+part.add da1 path=images/da1.png at=354,213 canvas=1536,1024 origin=680,985 bone=da1 mesh=false
+part.add chan_xa path=images/chan_xa.png at=362,816 canvas=1536,1024 origin=680,985 bone=chan_xa mesh=false
+part.add chan_gan path=images/chan_gan.png at=761,823 canvas=1536,1024 origin=680,985 bone=chan_gan mesh=false
+part.add than path=images/than.png at=508,581 canvas=1536,1024 origin=680,985 bone=than mesh=false
+part.add dau path=images/dau.png at=426,14 canvas=1536,1024 origin=680,985 bone=dau mesh=false
+part.add da3 path=images/da3.png at=1080,326 canvas=1536,1024 origin=680,985 bone=da3 mesh=false
+part.add da2 path=images/da2.png at=986,812 canvas=1536,1024 origin=680,985 bone=da2 mesh=false
+part.add nam_gan path=images/nam_gan.png at=912,402 canvas=1536,1024 origin=680,985 bone=fly_nam mesh=false
+part.add nut_dau path=images/nut_dau.png at=426,14 canvas=1536,1024 origin=680,985 bone=dau mesh=false
+slot.order nut_dau to=after:dau
+slot.set nut_dau att=-
+part.add nut_than path=images/nut_than.png at=508,581 canvas=1536,1024 origin=680,985 bone=than mesh=false
+slot.order nut_than to=after:than
+slot.set nut_than att=-
+part.add nut_nam_gan path=images/nut_nam_gan.png at=912,402 canvas=1536,1024 origin=680,985 bone=fly_nam mesh=false
+slot.order nut_nam_gan to=after:nam_gan
+slot.set nut_nam_gan att=-
+part.add nut_nam_xa path=images/nut_nam_xa.png at=241,386 canvas=1536,1024 origin=680,985 bone=nam_xa mesh=false
+slot.order nut_nam_xa to=after:nam_xa
+slot.set nut_nam_xa att=-

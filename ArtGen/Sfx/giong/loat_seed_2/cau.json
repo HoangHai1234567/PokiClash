@@ -1,0 +1,265 @@
+{
+ "tieu_de": "Giọng tướng: 11 con còn lại cần chọn",
+ "gioi_thieu_html": "<p>Gen lại theo góp ý 30/11. Tiếng quái thú chỉ là tiếng thú, không nói thành chữ (không còn \"grah\", \"blub\"). Mỗi bản 10 giây, 3 lần kêu, đã cắt thành đoạn.</p>",
+ "tinh": {
+  "seed": "Vào sân / xem tướng"
+ },
+ "kieu": {
+  "S": "Tiếng (Seed Audio)"
+ },
+ "bien_the": {
+  "d1": "đoạn 1",
+  "d2": "đoạn 2",
+  "d3": "đoạn 3",
+  "d4": "đoạn 4",
+  "d5": "đoạn 5",
+  "d6": "đoạn 6",
+  "d7": "đoạn 7",
+  "d8": "đoạn 8"
+ },
+ "tuong": {
+  "phong_linh": {
+   "ten": "Lâm Tượng",
+   "he": "Mộc",
+   "mo_ta": "voi kêu",
+   "giong": "A real adult elephant trumpets loudly: three separate trumpet calls with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "voi kêu"
+    }
+   }
+  },
+  "moc_tinh": {
+   "ten": "Giác Mộc",
+   "he": "Mộc",
+   "mo_ta": "gầm ồm kiểu hổ, không khàn",
+   "giong": "A large tiger-like forest beast gives a deep, rounded, booming roar: three separate roars with a long pause between each. Low and full, not raspy, not hoarse.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "gầm ồm kiểu hổ, không khàn"
+    }
+   }
+  },
+  "hai_long": {
+   "ten": "Hải Long",
+   "he": "Thủy",
+   "mo_ta": "nhiều đầu rít ríu rít kim loại (kiểu Ghidorah)",
+   "giong": "A colossal three-headed dragon calls out: high-pitched metallic chittering shrieks and cackling electric trills from several heads overlapping: three separate bursts with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "nhiều đầu rít ríu rít kim loại (kiểu Ghidorah)"
+    }
+   }
+  },
+  "han_ngac": {
+   "ten": "Hàn Ngạc",
+   "he": "Thủy",
+   "mo_ta": "chim hét kiểu phượng hoàng, lạnh",
+   "giong": "A mythical icy phoenix-like bird gives a piercing, majestic screech with a cold ringing tail: three separate screeches with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "chim hét kiểu phượng hoàng, lạnh"
+    }
+   }
+  },
+  "so_ngoc": {
+   "ten": "Bát Trảo",
+   "he": "Thủy",
+   "mo_ta": "ọc ọc sủi bọt, bớt dữ",
+   "giong": "A small grumpy octopus creature makes soft wet bubbly gurgles and a low playful burble: three short calls with a long pause between each. Cute and mild, not aggressive.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "ọc ọc sủi bọt, bớt dữ"
+    }
+   }
+  },
+  "hoa_tinh": {
+   "ten": "Bạch Viêm Hổ",
+   "he": "Hỏa",
+   "mo_ta": "hổ gầm thật",
+   "giong": "A real tiger roars powerfully: three separate roars with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "hổ gầm thật"
+    }
+   }
+  },
+  "cu_phu": {
+   "ten": "Thiên Thạch Thú",
+   "he": "Thổ",
+   "mo_ta": "gầm thật, chất đá",
+   "giong": "A huge heavy beast gives a deep, realistic, chest-rumbling roar with a gravelly rocky texture: three separate roars with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "gầm thật, chất đá"
+    }
+   }
+  },
+  "thach_giai": {
+   "ten": "Thạch Giải",
+   "he": "Thủy",
+   "mo_ta": "ếch kêu ộp",
+   "giong": "A big frog croaks: deep round ribbit croaks: three short croak calls with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "ếch kêu ộp"
+    }
+   }
+  },
+  "ca_den": {
+   "ten": "Hải Đăng",
+   "he": "Thủy",
+   "mo_ta": "gừ nhẹ kiểu cướp biển",
+   "giong": "A small gruff deep-sea fish creature gives a light, playful, throaty pirate-like growl, a rolling rumble in the throat: three short growls with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "gừ nhẹ kiểu cướp biển"
+    }
+   }
+  },
+  "hoa_nhan": {
+   "ten": "Hỏa Nhãn",
+   "he": "Hỏa",
+   "mo_ta": "gừ nhẹ",
+   "giong": "A small lava-rock creature gives a light, low, crackling growl: three short growls with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "gừ nhẹ"
+    }
+   }
+  },
+  "nham_than": {
+   "ten": "Nham Thần",
+   "he": "Hỏa",
+   "mo_ta": "gừ đá nặng hợp golem",
+   "giong": "A small rock golem made of stone and flames gives a heavy, gravelly, rumbling stone grunt with a faint fire crackle: three short calls with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "gừ đá nặng hợp golem"
+    }
+   }
+  },
+  "lung_vuong": {
+   "ten": "Sa Tích",
+   "he": "Thổ",
+   "mo_ta": "rắn rít",
+   "giong": "A snake hisses: a sharp, sly hiss: three separate hisses with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "rắn rít"
+    }
+   }
+  },
+  "gio_loc": {
+   "ten": "Linh Điểu",
+   "he": "Mộc",
+   "mo_ta": "phượng hoàng hét, ấm",
+   "giong": "A mythical phoenix screams: a soaring, warm, fiery, ringing bird cry: three separate cries with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "phượng hoàng hét, ấm"
+    }
+   }
+  },
+  "thanh_long": {
+   "ten": "Thanh Long",
+   "he": "Mộc",
+   "mo_ta": "rồng gầm",
+   "giong": "A great eastern dragon roars: a deep, majestic, thunderous roar with a rolling growl: three separate roars with a long pause between each.",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "rồng gầm"
+    }
+   }
+  }
+ },
+ "an_tuong": [
+  "hai_long",
+  "han_ngac",
+  "gio_loc"
+ ]
+}

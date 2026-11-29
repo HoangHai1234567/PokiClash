@@ -283,15 +283,29 @@ Mỗi dòng chạy đúng một lần, khi điều kiện xảy ra lần đầu.
 | G3b | đang xây, chưa chọn gì | thẻ Cây bi đầu khay ("Miễn phí") | "Chọn Cây bi. Đặt cây không tốn gì." | Ép, lặp |
 | G3c | bóng ma Cây bi | bóng ma (nút Đặt cạnh nó) | "Kéo cây tới chỗ bạn thích, rồi bấm Đặt." | Gợi ý 30 giây, lặp |
 | G3d | đặt xong (tự về chế độ thường), cây có bi | Cây bi | "Chạm cây để hái bi. Mỗi cây ra {n} bi mỗi giờ, chứa được {cap}." (số lấy từ balance.json) | Ép |
-| G4 | sau G3 | Ruộng rau, ô thẻ tướng | "Giao một tướng làm Ruộng rau: ra bi." | Ép |
-| G5 | sau G4 | Xưởng gỗ | "Xưởng gỗ ra gỗ để xây và nâng cấp." | Gợi ý |
-| G6 | lần đầu có đồ chờ thu | bong bóng trên công trình | "Chạm bong bóng để thu." | Gợi ý |
-| G7 | lần đầu đủ điều kiện nâng Nhà chính (cấp 10, 60 gỗ) | Nhà chính | "Nâng Nhà chính: mở thêm công trình và đất." | Gợi ý |
-| G8 | lần đầu có ô rừng dọn được | biển "Dọn được" | "Dọn rừng để có thêm đất." | Gợi ý |
-| G9 | lần đầu vào chế độ xây | khay công trình | "Giữ để nhấc, kéo để dời." | Chú thích |
-| G10 | lần đầu tàu về sảnh | con tàu | "Chạm tàu để ra đảo đánh tiếp." | Gợi ý |
+**FTUE Nhà kỹ (người dùng 2026-11-29: "làm thật kĩ cho người chơi hiểu từng thứ một và tác dụng")**. Chốt qua câu hỏi: rải theo lúc mở (không dồn một lượt), ép các bước làm lần đầu, lời giải thích là lời có khoanh chạm đâu cũng qua. G4 thuộc chuỗi bắt buộc (`Tutorial.IsCore`: mã `g4…`), G5–G9 theo công tắc "Gợi ý" và chỉ chạy sau chuỗi bắt buộc. Code: `HomeScene.Tutor / TutorHire / TutorLater / TutorUnlock / TutorMain`, mã bước ở `Core/Tutorial.cs`, lời tác dụng từng công trình `Tutorial.Purpose` (cũng là dòng đầu nút Chi tiết).
 
-Trang trí, điểm đẹp, ô lát: không gợi ý, để người chơi tự khám; có ghi trong trang "Nhà" của Cách chơi.
+| # | Khi | Chỗ | Lời (rút gọn) | Kiểu |
+|---|---|---|---|---|
+| G4a | sau G3d, chưa ai làm công trình ra đồ | Ruộng rau (không thì Vườn cây) | "Ruộng rau chưa có ai làm. Chạm vào để giao tướng: tướng làm thì ra bi, cả khi bạn vắng." | Ép, lặp |
+| G4b | vòng nút của công trình đó đang mở | nút Giao tướng | "Bấm Giao tướng để chọn tướng làm Ruộng rau." | Ép, lặp |
+| G4c | hộp chọn tướng mở | dòng tướng làm nhanh nhất | "Chọn một tướng. Số mỗi giờ là sức làm; tướng hợp hệ làm nhanh hơn." | Ép, lặp (xong khi có tướng làm, cờ `g4`) |
+| G4r | sau G4 | cả hàng ô gỗ, quặng, bánh | "Kho của Nhà: gỗ, quặng, bánh… Chạm từng ô để xem lại." | Lời có khoanh |
+| G5 | lần đầu có đồ chờ thu | bong bóng trên công trình | "Có đồ làm xong! Chạm bong bóng để thu." | Ép |
+| G5g / G5q / G5b | lần đầu có gỗ / quặng / bánh | ô tài nguyên đó | làm ra ở đâu, dùng làm gì, kho đầy thì sao | Lời có khoanh |
+| G5e / G5s / G5c | lần đầu thu đá tiến hóa (Mỏ) / đá tiềm năng (Lò rèn) / đồ câu (Ao cá) | — | dùng ở đâu (màn Tướng, Hang Tiềm Năng, bộ thẻ, trang trí) | Lời tướng |
+| G5r | lần đầu có tướng nghỉ | tướng đang ngủ | vì sao nghỉ; Suối nước nóng, bánh của Bếp | Lời có khoanh |
+| G5k | lần đầu kho đầy gỗ hoặc quặng | Kho | đồ nằm chờ ở công trình; nâng Kho | Lời có khoanh |
+| G6a–c | Nhà chính lên cấp 2–5 mở công trình mới, đủ gỗ quặng, còn chỗ đặt | nút Xây → thẻ công trình mới → bóng ma | "Nhà chính cấp N mở thêm: …! Bấm Xây." → "Chọn …" → chỗ đặt (Mỏ: mạch quặng, Cối nước: sát suối, Giếng: giữa ruộng vườn) | Ép, lặp tới khi đặt (cờ `g6_<cấp>`) |
+| G6p | mỗi loại công trình đặt lần đầu (trang trí chung một lời) | công trình vừa đặt | "Tên: tác dụng" (`Tutorial.Purpose`) | Lời có khoanh |
+| G7a–b | lần đầu đủ điều kiện nâng Nhà chính cấp 1 → 2 | Nhà chính → nút Lên cấp | "Đủ gỗ để nâng Nhà chính!" → "Bấm Lên cấp: mở thêm công trình, chỗ tướng, đất." | Ép, lặp tới khi bắt đầu nâng |
+| G8 | lần đầu có ô rừng dọn được | mốc ô rừng | "Dọn rừng để có thêm đất xây: miễn phí, còn rơi gỗ và bi." | Gợi ý |
+| G9 / G9d / G9l | lần đầu vào chế độ xây / tab Trang trí / chế độ lát ô | tấm xây | thẻ sáng mờ, dời công trình / điểm đẹp và quà mốc / lát ô miễn phí | Chú thích / Lời có khoanh / Chú thích |
+
+- Bước ép không bao giờ kẹt người chơi: G6 chỉ dẫn khi xây được ngay và còn chỗ đặt (`HomeScene.CanStart`: Mỏ cần mạch quặng trên đất đã mở); G4 bỏ qua nếu không còn tướng rảnh hay chỗ trống.
+- Tra lại được: chạm ô tài nguyên ghi chỗ làm ra và chỗ dùng; nút Chi tiết của mọi công trình có dòng tác dụng; Cách chơi có trang "Nhà", "Tài nguyên Nhà", "Trang trí".
+- Lát ô miễn phí từ 2026-11-29 (giá bốn loại ô về 0 trong `balance.json`).
+- Tour "Hướng dẫn: người chơi mới…" (Editor/GuideMenu.cs) chạm Ruộng rau ở G4a qua `TapKey`, các bước khác chạm giả như cũ.
 
 Cây bi trong Nhà (người dùng 2026-11-23: gộp thẻ Cây bi của sảnh với cây bi ở Nhà làm một, thêm hướng dẫn đặt cây):
 - Cây bi mở cùng Nhà (`Trees.Open` cần `Home.Open`); thẻ Cây bi ở cột sảnh bỏ.
@@ -367,7 +381,9 @@ Thêm mục "Cách chơi" vào Sổ tay.
 | Đội hình | F8 | Đội 1 ô; cấp 60 thêm ô 2, cấp 200 thêm ô 3. Chọn tướng khắc hệ địch. Có từ 2 ô thì đổi tướng được ở đầu lượt. |
 | AFK | F1 | Ải đã qua tự đánh lúc bạn vắng, tối đa 12 giờ: ra mảnh và rương. Chọn ải AFK ở hộp Chuẩn bị. |
 | Cây bi | G3a–G3c (đặt xong cây đầu) | Cây bi ở Nhà: mỗi cây 5 bi mỗi giờ, chứa 50, chạm cây để hái. Thêm cây ở cấp 30, 50, 80, 110: đặt bằng nút Xây. |
-| Nhà | G4 | Tướng làm việc ra bi, gỗ, quặng. Gỗ và quặng dùng để xây, nâng cấp, dọn rừng. |
+| Nhà | C24 | Công trình nào làm ra gì, công trình hỗ trợ, nâng Nhà chính, nút Chi tiết (2026-11-29) |
+| Tài nguyên Nhà | G4r | Gỗ, quặng, bánh, đá tiến hóa, đá tiềm năng dùng làm gì; lát ô miễn phí |
+| Trang trí | G9d | Điểm đẹp, quà mốc, tượng boss, cúp câu cá |
 | Tiềm năng | H | Đá tiềm năng mở thêm dòng chỉ số. Hang Tiềm Năng ra đá. |
 | Đền Huy Hiệu | H | Thắng chuỗi trận boss theo hệ: tướng cùng hệ mạnh thêm. |
 

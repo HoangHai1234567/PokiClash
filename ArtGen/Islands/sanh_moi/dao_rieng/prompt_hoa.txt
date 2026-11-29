@@ -1,0 +1,14 @@
+image 1 = D:\PokiClash\ArtGen\Islands\sanh_moi\dao_rieng\mau\mau_hoa.png: the current Fire island, cut out of a bigger world map and pasted on flat sea (its straight left / bottom edges, the wooden pier tower and the icy white rocks at the right edge are leftovers of the cut, not part of the island)
+SAVE: D:\PokiClash\ArtGen\Islands\sanh_moi\dao_rieng\gen\hoa_1.png (Magnific GPT 2.6, 2k high, 3:2)
+
+Redraw image 1 as ONE complete standalone island floating alone in the open sea, for a game world map seen from a high three-quarter top-down view. Keep the same concept, the same hand-drawn storybook style (dark brown ink outlines, coloured pencil and crayon texture, bright saturated colours), the same viewing angle and light from the top-left, but make it MUCH SIMPLER and calmer to read at a glance:
+
+KEEP (big and clear): a cone volcano in the middle with a round crater full of bright orange lava and a rim of large rounded stones; small flames on the crater rim; a flat stone terrace on the front slope with a short straight stone staircase in the middle and two white stone guardian lion statues, one on each side of the stairs, facing the viewer; a band of green grass ledges around the foot of the volcano; grey rock cliffs dropping into the sea all around the island.
+
+SIMPLIFY: only three wide lava streams flowing down the slope (instead of many thin ones); dark volcanic rock drawn as a few big smooth areas with very light texture, no cracks everywhere; cliffs as a few large simple blocks; only a handful of small bushes or pines; remove most small rocks, pebbles, spikes and tiny props; leave clear empty areas of flat colour so the eye rests.
+
+SHAPE: a natural, rounded, slightly irregular coastline all the way around (no straight cut edges); the island is centred and fills about 75% of the frame width, with open sea on every side.
+
+DO NOT DRAW: the wooden pier, lamp post, barrels or crates; any ice or snow; waterfalls or rivers; bridges; boats; text, letters or signs; characters or creatures other than the two statues.
+
+SEA: plain flat turquoise sea of one even colour (#06DEFC) everywhere around the island, with only a thin white foam line hugging the shoreline; no wave marks, no rocks or objects in the water, no drop shadow under the island.

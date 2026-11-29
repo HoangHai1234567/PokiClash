@@ -1,0 +1,36 @@
+QUỶ ĐÁ (quy_da), DẠNG 2, lượt 1 concept: 2 hướng A / B (GPT 2.6 qua Magnific, 1k high, 3:2, 95 credit / ảnh, project PokiWar).
+Dạng 1 đã chốt: concept A sa thạch (inbox/quy_da_1/tai_ve/L2_A.png, người dùng chọn 2026-11-29). Dạng 2 dữ, chiến, ngầu hơn (memory
+evolve-fiercer), vẫn tay chân bay rời, cùng cách xếp mảnh như dạng 1 để rig cùng khuôn (đầu, thân, 2 nắm đấm, 2 bàn chân, đá vụn).
+Ảnh mẫu tải lên Magnific theo thứ tự:
+image 1 = D:\PokiClash\ArtGen\Spine\inbox\quy_da_1\tai_ve\L2_A.png : dạng 1 đã duyệt (quỷ đá sa thạch, tay chân bay rời, nền xanh)
+image 2 = D:\PokiClash\ArtGen\Islands\refs\world_style.png : nét vẽ tay của game (bút mực + chì màu + sáp)
+SAVE: D:\PokiClash\ArtGen\Spine\inbox\quy_da_2\tai_ve\L1_<A|B>.png (trùng tên thì _2, _3...). Không sửa, dời, xoá file khác.
+
+===== PHẦN CHUNG =====
+Image 1 is the FIRST form of a rock-imp creature from our creature-battling game: a sandstone rock spirit with NO arms and NO legs, its
+big fists and feet floating freely next to the body. Draw its EVOLVED, SECOND form: the same creature grown up, clearly the same
+species and the same colours (layered canyon sandstone in flat strata bands of warm ochre, sand yellow and terracotta, red-brown horns,
+orange-amber crystals), but bigger, tougher, fiercer and cooler: a battle-hardened brawler, still appealing, never a horror monster.
+LAYOUT: keep the same pose and the same arrangement of parts as image 1, at about the same position and size on the canvas: head
+upper middle, smaller torso below it, near fist on the viewer's right, far fist on the viewer's left, two feet at the bottom, a few rock
+chips floating around. SPIRIT BODY: still NO arms and NO legs; every fist and foot floats with a clear empty gap of background (at
+least 40 px) from the body and from each other; nothing connects or overlaps them.
+Every part is a chunky, craggy rock with flat facets and chipped corners, never a smooth sphere.
+STYLE: hand-drawn like image 2 (coloured pencil and wax crayon on paper), the same finish as image 1. Flat colours: one even colour per
+area, pencil and crayon strokes only as texture. NO shading, no cast shadow, no light and dark sides, no highlights, no glow, no aura,
+no gradients; keep only one small light dot in each eye.
+NO OUTLINES: no ink contour line around the character or its parts; separate areas only by flat colour with pencil and crayon texture.
+BACKGROUND: plain flat green #3AE03A edge to edge exactly like image 1. Not black, not dark, no vignette, no glow or halo, no ground,
+no shadow, no text.
+
+===== HƯỚNG A · chiến binh sa thạch =====
+DESIGN A: longer horns sweeping back, a taller crown of amber crystals, a heavier brow and a wide jaw with four small fangs, narrowed
+fierce eyes with a confident grin. The fists are much bigger stone gauntlets with a row of sharp amber crystal spikes along the
+knuckles and a band of darker red-brown stone around each wrist end. An amber crystal shard is set into the middle of the torso like a
+core (flat orange, facets only as pencil lines). The feet are heavier wedge stones with a small crystal spike each.
+
+===== HƯỚNG B · thủ lĩnh sa thạch giáp vai bay =====
+DESIGN B: like design A (longer swept-back horns, taller amber crystal crown, fierce narrowed eyes, four small fangs, big crystal-spiked
+stone gauntlets), plus two separate floating shoulder plates of red-brown stone hovering above the torso on both sides, each with a
+small amber crystal, clearly separated from the head, the torso and the fists by background gaps. Two or three extra floating rock
+chips orbit around it.

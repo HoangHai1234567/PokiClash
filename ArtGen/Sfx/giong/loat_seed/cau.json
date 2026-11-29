@@ -1,0 +1,867 @@
+{
+ "tieu_de": "Giọng tướng loạt Seed Audio: mỗi tướng một giọng tạo từ mô tả",
+ "gioi_thieu_html": "<p>Mỗi tướng một giọng riêng tạo từ mô tả nhân vật (Seed Audio), không dùng chung kho giọng. Kiểu theo bản chất: <b>A</b> thú lớn gầm rống, <b>B</b> tinh linh và thú nhỏ nói tiếng riêng, <b>C</b> tướng có trí khôn nói tiếng Anh. Mỗi lần gen 10 giây nói 3 lần, đã cắt thành từng đoạn: chọn đoạn ưng nhất.</p>",
+ "tinh": {
+  "seed": "Vào sân / xem tướng"
+ },
+ "kieu": {
+  "S": "Giọng (Seed Audio)"
+ },
+ "bien_the": {
+  "d1": "đoạn 1",
+  "d2": "đoạn 2",
+  "d3": "đoạn 3",
+  "d4": "đoạn 4",
+  "d5": "đoạn 5",
+  "d6": "đoạn 6",
+  "d7": "đoạn 7",
+  "d8": "đoạn 8"
+ },
+ "tuong": {
+  "ho_khoan": {
+   "ten": "Sa Long",
+   "he": "Thổ",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Rok: tiny baby sandstone dragon creature, gravelly squeaky little voice, proud and playful",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Grrah-rok!\" ... \"Rok rok, rawr!\" ... \"Grrrah!\""
+    }
+   }
+  },
+  "ung_thep": {
+   "ten": "Pháo Giáp",
+   "he": "Kim",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Bastion: huge armored siege beast, deep metallic rumbling growl, heavy and slow",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Hrrrooomm!\" ... \"Grrr-BOOM!\" ... \"Hrrraaagh!\""
+    }
+   }
+  },
+  "phong_linh": {
+   "ten": "Lâm Tượng",
+   "he": "Mộc",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Mossback: giant mossy mammoth, deep warm trumpeting bellow, mighty but kind",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Hrooooo!\" ... \"Brrrooo-ah!\" ... \"Hoooom!\""
+    }
+   }
+  },
+  "long_vuot": {
+   "ten": "Long Vuốt",
+   "he": "Mộc",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Thornclaw: young leaf dragon, sharp hissing roar, fierce and proud",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Skreeeah!\" ... \"Hsss-RAAH!\" ... \"Grrraaah!\""
+    }
+   }
+  },
+  "moc_tinh": {
+   "ten": "Giác Mộc",
+   "he": "Mộc",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Oakhorn: ancient one-horned tree beast, creaking wooden groan rising into a deep roar",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Hrrrooo...\" ... \"Grrrooaam!\" ... \"Hoooorrr!\""
+    }
+   }
+  },
+  "hai_long": {
+   "ten": "Hải Long",
+   "he": "Thủy",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Hydra: many-headed sea dragon, layered watery roars from several throats at once",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Grrraaaah!\" ... \"Hssss-ROAR!\" ... \"Rrraaagh!\""
+    }
+   }
+  },
+  "han_ngac": {
+   "ten": "Hàn Ngạc",
+   "he": "Thủy",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Frostjaw: ice crocodile from the deep, cold rattling hiss ending in a jaw snap",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Hsssss... SNAP!\" ... \"Grrrrr-hah!\" ... \"Krrrssh!\""
+    }
+   }
+  },
+  "so_ngoc": {
+   "ten": "Bát Trảo",
+   "he": "Thủy",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Inkmaw: monster octopus, wet gurgling bellow with bubbly clicks",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Glorrrb!\" ... \"Blub-blub, GRAAH!\" ... \"Gloooorg!\""
+    }
+   }
+  },
+  "uyen_xa": {
+   "ten": "Uyên Xà",
+   "he": "Thủy",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Lumen: deep-sea lantern serpent, long eerie hiss with a soft rattle",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Hsssssss...\" ... \"Sssss-hah!\" ... \"Hhssss!\""
+    }
+   }
+  },
+  "lien_kinh": {
+   "ten": "Thôn Kình",
+   "he": "Thủy",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Abyss: colossal faceless whale, deep echoing whale-song moan",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Hoooooom...\" ... \"Mmmwoooo!\" ... \"Hrrooooom!\""
+    }
+   }
+  },
+  "hoa_tinh": {
+   "ten": "Bạch Viêm Hổ",
+   "he": "Hỏa",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Blaze: white fire tiger, powerful snarl into a roar",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Rrrraaawr!\" ... \"Grrr-RAAH!\" ... \"Hrrraaagh!\""
+    }
+   }
+  },
+  "lan_hoa": {
+   "ten": "Hỏa Sơn Long",
+   "he": "Hỏa",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Magmaw: huge two-horned volcano dinosaur, rumbling earth-shaking roar",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"GRRROOOAAR!\" ... \"Hrrrm... RAAAH!\" ... \"Groooaaagh!\""
+    }
+   }
+  },
+  "phu_van": {
+   "ten": "Sơn Viên",
+   "he": "Thổ",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Crag: four-armed stone ape, chest-thumping grunts and a big roar",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Hoo-hoo-HAAH!\" ... \"Grrah! Hoo!\" ... \"Hraaaagh!\""
+    }
+   }
+  },
+  "rua_nui": {
+   "ten": "Sa Trùng",
+   "he": "Thổ",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Dunemaw: giant sandworm, gritty grinding rumble and a hungry screech",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Grrrrrkkk...\" ... \"Skreeeeh!\" ... \"Hrrrrksss!\""
+    }
+   }
+  },
+  "ho_kim_cuong": {
+   "ten": "Bùn Ngoạm",
+   "he": "Thổ",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Sludge: mud monster, thick bubbling gulp and a sloppy growl",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Glrrrrk... GULP!\" ... \"Bluurrgh!\" ... \"Gloop-grrah!\""
+    }
+   }
+  },
+  "cu_phu": {
+   "ten": "Thiên Thạch Thú",
+   "he": "Thổ",
+   "mo_ta": "kiểu A · tiếng quái thú",
+   "giong": "Starfall: meteor beast with a crystal back, deep roar with a ringing crystal edge",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Grrrooom!\" ... \"Hrrraaagh!\" ... \"Rrrrmmm-RAH!\""
+    }
+   }
+  },
+  "bo_cap": {
+   "ten": "Thiết Tinh",
+   "he": "Kim",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Tink: tiny iron crystal spirit, bright tinkly little voice, gender-neutral, cheerful",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Tink-tink! Shiri-shiri!\" ... \"Tinka!\" ... \"Shiri-tink!\""
+    }
+   }
+  },
+  "bo_ngua": {
+   "ten": "Thiết Khoáng",
+   "he": "Kim",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Dugg: small iron-ore mole spirit, chunky grumbly little voice, busy and eager",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Dugga-dug!\" ... \"Mrrp, dug-dug!\" ... \"Dugga!\""
+    }
+   }
+  },
+  "phi_thuong": {
+   "ten": "Thiết Cưa",
+   "he": "Kim",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Zik: small chainsaw-tailed critter, buzzy energetic little voice, cheeky boy",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Zzzik-zik!\" ... \"Bzzra!\" ... \"Zik-zik-zaa!\""
+    }
+   }
+  },
+  "tien_la": {
+   "ten": "Cầu Gai",
+   "he": "Mộc",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Pokey: round little cactus creature, hungry squishy cheerful voice, gender-neutral",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Nyom-nyom!\" ... \"Pika-nom!\" ... \"Nyomnyom!\""
+    }
+   }
+  },
+  "mam_u": {
+   "ten": "Mầm Ú",
+   "he": "Mộc",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Mupu: chubby seed sprout spirit, soft round sleepy-happy voice, gender-neutral",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Mupu!\" ... \"Mupu-pu!\" ... \"Puuu-mi!\""
+    }
+   }
+  },
+  "bom_la": {
+   "ten": "Lộc Phong",
+   "he": "Mộc",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Fawnlet: young wooden maple deer, light springy boyish voice, gentle and brave",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Hippa!\" ... \"Hip-hop, leef!\" ... \"Hippa-hoo!\""
+    }
+   }
+  },
+  "thach_giai": {
+   "ten": "Thạch Giải",
+   "he": "Thủy",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Klak: small hermit crab, clicky crisp little voice, shy then bold",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Kliki-klak!\" ... \"Klak!\" ... \"Kliki!\""
+    }
+   }
+  },
+  "ca_den": {
+   "ten": "Hải Đăng",
+   "he": "Thủy",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Bloo: little deep-sea lantern fish, bubbly glowing voice, curious, gender-neutral",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Blip-bloo!\" ... \"Bloo-blip!\" ... \"Plim-bloo!\""
+    }
+   }
+  },
+  "ha_ba": {
+   "ten": "Sò Ngoạm",
+   "he": "Thủy",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Shlup: mutant clam with a long tongue, wet snappy little voice, greedy",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Shlup-chomp!\" ... \"Chompa!\" ... \"Shlurp!\""
+    }
+   }
+  },
+  "giong_bao": {
+   "ten": "Giông Bão",
+   "he": "Thủy",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Plitt: rain salamander, drizzly breezy voice, playful boy",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Plitta-pla!\" ... \"Wa-plish!\" ... \"Plitta!\""
+    }
+   }
+  },
+  "hoa_nhan": {
+   "ten": "Hỏa Nhãn",
+   "he": "Hỏa",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Pik: fiery one-eyed critter, crackly bright little voice, nosy",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Pikka-pik!\" ... \"Ooh, pikka!\" ... \"Pik-pik!\""
+    }
+   }
+  },
+  "nham_than": {
+   "ten": "Nham Thần",
+   "he": "Hỏa",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Magu: little magma lord, tiny voice trying to sound grand and serious",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Magu-magu!\" ... \"Maguuuu!\" ... \"Ma-GOO!\""
+    }
+   }
+  },
+  "nguu_quyen": {
+   "ten": "Hỏa Quy",
+   "he": "Hỏa",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Torum: slow stone turtle with a fire on its back, deep sleepy little voice, steady",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Tooo-rum...\" ... \"Rumm-tok.\" ... \"Tooorum!\""
+    }
+   }
+  },
+  "thach_nhan": {
+   "ten": "Sọ Thạch",
+   "he": "Thổ",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Kromp: stubby baby horned dinosaur with a sandstone skull frill, chunky gruff little voice, stubborn and brave (bản cũ theo Quỷ Đá đã ẩn)",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "Quỷ Đá (cũ)",
+     "Sọ Thạch"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Kromp-kromp!\" ... \"Hrrm, BONK!\" ... \"Krommpa!\""
+    }
+   }
+  },
+  "lung_vuong": {
+   "ten": "Sa Tích",
+   "he": "Thổ",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Sik: sneaky little lizard in a clay cloak, whispery sly voice",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Tsst-tsik!\" ... \"Sikka-sik!\" ... \"Tsssik!\""
+    }
+   }
+  },
+  "cao_da": {
+   "ten": "Tê Thiềm",
+   "he": "Thổ",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Brrup: chunky rhino toad, croaky bouncy voice, eager to charge",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Brrup-brrup!\" ... \"Grroak!\" ... \"Brrup-HA!\""
+    }
+   }
+  },
+  "gio_loc": {
+   "ten": "Linh Điểu",
+   "he": "Mộc",
+   "mo_ta": "kiểu B · tiếng riêng",
+   "giong": "Kyri: sacred forest bird, clear ringing trill, noble",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Kyii-ri!\" ... \"Kirrri-yo!\" ... \"Kyiiii!\""
+    }
+   }
+  },
+  "doc_giac": {
+   "ten": "Thiết Vệ",
+   "he": "Kim",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Guardlet: small iron soldier with shield and spear, young boyish voice trying to sound tough",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"On guard!\" ... \"On guard!\" ... \"On guard!\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Thủ thế!"
+   }
+  },
+  "khien_bac": {
+   "ten": "Quỷ Xích",
+   "he": "Kim",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Chainbelly: fat chain demon, gravelly jolly-menacing voice with a rumbling laugh",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Chains for everyone!\" ... \"Chains for everyone!\" ... \"Chains for everyone!\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Xích cho tất cả!"
+   }
+  },
+  "chien_than": {
+   "ten": "Sói Giáp",
+   "he": "Kim",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Ironfang: armored wolf warrior, rough proud baritone with a growl in it",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"The pack never falls.\" ... \"The pack never falls.\" ... \"The pack never falls.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Bầy sói không bao giờ gục."
+   }
+  },
+  "thiet_phu": {
+   "ten": "Thần Cơ",
+   "he": "Kim",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Colossus: ancient destruction machine, cold metallic robotic voice, flat and precise",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Target found. Erase.\" ... \"Target found. Erase.\" ... \"Target found. Erase.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Đã thấy mục tiêu. Xóa sổ."
+   }
+  },
+  "kim_nghe": {
+   "ten": "Nhật Vương",
+   "he": "Kim",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Sunking: robot sun king, regal booming voice with a radiant metallic hum",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Bow to the sun.\" ... \"Bow to the sun.\" ... \"Bow to the sun.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Cúi đầu trước Mặt Trời."
+   }
+  },
+  "tho_hoang": {
+   "ten": "Voọc Tướng",
+   "he": "Mộc",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Leafblade: leaf-armored monkey swordsman, calm sharp young male voice, quiet confidence",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"One leaf. One cut.\" ... \"One leaf. One cut.\" ... \"One leaf. One cut.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Một chiếc lá. Một nhát chém."
+   }
+  },
+  "hong_lien": {
+   "ten": "Viêm Sư",
+   "he": "Hỏa",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Pyro: young male fire mage, energetic theatrical voice, fiery and confident",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Feel the flame!\" ... \"Feel the flame!\" ... \"Feel the flame!\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Hãy cảm nhận ngọn lửa!"
+   }
+  },
+  "giap_long": {
+   "ten": "Viêm Đao",
+   "he": "Hỏa",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Cinderblade: fire demon carrying a giant blade, hungry gravelly snarl, menacing",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"My blade is hungry.\" ... \"My blade is hungry.\" ... \"My blade is hungry.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Lưỡi đao của ta đang đói."
+   }
+  },
+  "huyen_viem": {
+   "ten": "Viêm Dũng",
+   "he": "Hỏa",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Kilnguard: terracotta soldier with a lava core, deep stony male voice, steady and grave",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Clay cracks. Fire endures.\" ... \"Clay cracks. Fire endures.\" ... \"Clay cracks. Fire endures.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Đất sét nứt. Lửa còn mãi."
+   }
+  },
+  "hat_de": {
+   "ten": "Cổ Vương",
+   "he": "Thổ",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Old King: ancient stone king statue, slow ancient grand male voice, echoing",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Stone kings never fall.\" ... \"Stone kings never fall.\" ... \"Stone kings never fall.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Vua đá không bao giờ ngã."
+   }
+  },
+  "kim_su": {
+   "ten": "Hỏa Cung",
+   "he": "Hỏa",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Flick: small fire imp archer, cocky young boyish voice, quick",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Bullseye!\" ... \"Bullseye!\" ... \"Bullseye!\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Trúng hồng tâm!"
+   }
+  },
+  "thanh_long": {
+   "ten": "Thanh Long",
+   "he": "Mộc",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Azure: eastern dragon god, majestic resonant male voice, wise and powerful",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Thunder answers my call.\" ... \"Thunder answers my call.\" ... \"Thunder answers my call.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Sấm sét đáp lời ta."
+   }
+  },
+  "gac_da": {
+   "ten": "Gạc Đá",
+   "he": "Mộc",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Antler: ancient antlered stone guardian, slow deep gentle male voice, mossy and wise",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"The forest... remembers.\" ... \"The forest... remembers.\" ... \"The forest... remembers.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Khu rừng... vẫn nhớ."
+   }
+  },
+  "giap_nham": {
+   "ten": "Thổ Tinh",
+   "he": "Thổ",
+   "mo_ta": "kiểu C · tiếng Anh",
+   "giong": "Terra: living rock planet, vast deep cosmic male voice, calm and immense",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "\"Worlds orbit me.\" ... \"Worlds orbit me.\" ... \"Worlds orbit me.\""
+    }
+   },
+   "nghia_C": {
+    "seed": "Các thế giới xoay quanh ta."
+   }
+  }
+ },
+ "bo": [
+  "thach_nhan_S_seed_1"
+ ]
+}

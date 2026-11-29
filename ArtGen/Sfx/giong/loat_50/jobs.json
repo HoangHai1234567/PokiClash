@@ -1,0 +1,848 @@
+[
+ {
+  "tuong": "bo_cap",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Shiny!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "bo_cap",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Shiny!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "bo_ngua",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Dig dig!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "bo_ngua",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Dig dig!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "doc_giac",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[tiny voice, trying to sound tough and serious] On guard!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "doc_giac",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[tiny voice, trying to sound tough and serious] On guard!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "phi_thuong",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Buzz buzz!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "phi_thuong",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Buzz buzz!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "tien_la",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Nom nom!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "tien_la",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Nom nom!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "mam_u",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Sprout!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "mam_u",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Sprout!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "bom_la",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Hop hop!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "bom_la",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Hop hop!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "thach_giai",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Snip snip!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "thach_giai",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Snip snip!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "ca_den",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Lights on!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "ca_den",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Lights on!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "ha_ba",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Chomp!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "ha_ba",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Chomp!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "giong_bao",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Rain, rain!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "giong_bao",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Rain, rain!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "hoa_nhan",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] I see you!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "hoa_nhan",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] I see you!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "kim_su",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Bullseye!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "kim_su",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Bullseye!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "nham_than",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[tiny voice, trying to sound tough and serious] Magma!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "nham_than",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[tiny voice, trying to sound tough and serious] Magma!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "nguu_quyen",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[tiny voice, trying to sound tough and serious] Slow... and steady!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "nguu_quyen",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[tiny voice, trying to sound tough and serious] Slow... and steady!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "thach_nhan",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Rock on!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "thach_nhan",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Rock on!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "lung_vuong",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Sneaky!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "lung_vuong",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Sneaky!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "cao_da",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Ribbit... charge!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "cao_da",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cute, cheerful] Ribbit... charge!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "ho_khoan",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[tiny voice, trying to sound tough and serious] Rawr!",
+  "voiceId": 521,
+  "giong": "Mike Rodent",
+  "stability": 0.4
+ },
+ {
+  "tuong": "ho_khoan",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[tiny voice, trying to sound tough and serious] Rawr!",
+  "voiceId": 1275,
+  "giong": "Noel Wagner",
+  "stability": 0.4
+ },
+ {
+  "tuong": "khien_bac",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[gravelly, menacing laugh] Chains for everyone!",
+  "voiceId": 1270,
+  "giong": "Jace Bryan Hammond",
+  "stability": 0.5
+ },
+ {
+  "tuong": "khien_bac",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[gravelly, menacing laugh] Chains for everyone!",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "chien_than",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The pack never falls.",
+  "voiceId": 1270,
+  "giong": "Jace Bryan Hammond",
+  "stability": 0.5
+ },
+ {
+  "tuong": "chien_than",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The pack never falls.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "thiet_phu",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cold, robotic voice] Target found. Erase.",
+  "voiceId": 543,
+  "giong": "Axel Virex",
+  "stability": 0.5
+ },
+ {
+  "tuong": "thiet_phu",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cold, robotic voice] Target found. Erase.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "ung_thep",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Walls fall. I do not.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "ung_thep",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Walls fall. I do not.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "kim_nghe",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cold, robotic voice] Bow to the sun.",
+  "voiceId": 543,
+  "giong": "Axel Virex",
+  "stability": 0.5
+ },
+ {
+  "tuong": "kim_nghe",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[cold, robotic voice] Bow to the sun.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "gac_da",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, calm, ancient voice] The forest... remembers.",
+  "voiceId": 902,
+  "giong": "Keaton Chandler Palmer",
+  "stability": 0.5
+ },
+ {
+  "tuong": "gac_da",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, calm, ancient voice] The forest... remembers.",
+  "voiceId": 526,
+  "giong": "Eldros the Wise",
+  "stability": 0.5
+ },
+ {
+  "tuong": "phong_linh",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, calm, ancient voice] The forest marches with me.",
+  "voiceId": 902,
+  "giong": "Keaton Chandler Palmer",
+  "stability": 0.5
+ },
+ {
+  "tuong": "phong_linh",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, calm, ancient voice] The forest marches with me.",
+  "voiceId": 526,
+  "giong": "Eldros the Wise",
+  "stability": 0.5
+ },
+ {
+  "tuong": "gio_loc",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[proud, soaring voice] Wings of the wild!",
+  "voiceId": 902,
+  "giong": "Keaton Chandler Palmer",
+  "stability": 0.5
+ },
+ {
+  "tuong": "gio_loc",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[proud, soaring voice] Wings of the wild!",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "long_vuot",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] My claws never dull.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "long_vuot",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] My claws never dull.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "tho_hoang",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[calm, sharp voice] One leaf. One cut.",
+  "voiceId": 1270,
+  "giong": "Jace Bryan Hammond",
+  "stability": 0.5
+ },
+ {
+  "tuong": "tho_hoang",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[calm, sharp voice] One leaf. One cut.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "moc_tinh",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, calm, ancient voice] Roots run deeper than fear.",
+  "voiceId": 902,
+  "giong": "Keaton Chandler Palmer",
+  "stability": 0.5
+ },
+ {
+  "tuong": "moc_tinh",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, calm, ancient voice] Roots run deeper than fear.",
+  "voiceId": 526,
+  "giong": "Eldros the Wise",
+  "stability": 0.5
+ },
+ {
+  "tuong": "thanh_long",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Thunder answers my call.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "thanh_long",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Thunder answers my call.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "hai_long",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Many heads. One hunger.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "hai_long",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Many heads. One hunger.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "han_ngac",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Cold jaws. Colder heart.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "han_ngac",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Cold jaws. Colder heart.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "so_ngoc",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Eight arms. No mercy.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "so_ngoc",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Eight arms. No mercy.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "uyen_xa",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[low, hissing whisper] Follow the light... down.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "uyen_xa",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[low, hissing whisper] Follow the light... down.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "lien_kinh",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The deep swallows all.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "lien_kinh",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The deep swallows all.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "hong_lien",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[confident, fiery] Feel the flame!",
+  "voiceId": 1270,
+  "giong": "Jace Bryan Hammond",
+  "stability": 0.5
+ },
+ {
+  "tuong": "hong_lien",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[confident, fiery] Feel the flame!",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "giap_long",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] My blade is hungry.",
+  "voiceId": 1270,
+  "giong": "Jace Bryan Hammond",
+  "stability": 0.5
+ },
+ {
+  "tuong": "giap_long",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] My blade is hungry.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "huyen_viem",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Clay cracks. Fire endures.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "huyen_viem",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Clay cracks. Fire endures.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "hoa_tinh",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The white flame hunts.",
+  "voiceId": 1270,
+  "giong": "Jace Bryan Hammond",
+  "stability": 0.5
+ },
+ {
+  "tuong": "hoa_tinh",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The white flame hunts.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "lan_hoa",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The mountain wakes!",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "lan_hoa",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The mountain wakes!",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "phu_van",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Four fists. Zero fear.",
+  "voiceId": 1270,
+  "giong": "Jace Bryan Hammond",
+  "stability": 0.5
+ },
+ {
+  "tuong": "phu_van",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Four fists. Zero fear.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "hat_de",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, calm, ancient voice] Stone kings never fall.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "hat_de",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, calm, ancient voice] Stone kings never fall.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "rua_nui",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The sands... hunger.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "rua_nui",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] The sands... hunger.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "ho_kim_cuong",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Everything sinks.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "ho_kim_cuong",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Everything sinks.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "cu_phu",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] I fell from the stars.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "cu_phu",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] I fell from the stars.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ },
+ {
+  "tuong": "giap_nham",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Worlds orbit me.",
+  "voiceId": 524,
+  "giong": "Lord Nytherion",
+  "stability": 0.5
+ },
+ {
+  "tuong": "giap_nham",
+  "kieu": "C",
+  "tinh": "vao",
+  "text": "[deep, slow, menacing voice] Worlds orbit me.",
+  "voiceId": 522,
+  "giong": "Malgorn the Hollow",
+  "stability": 0.5
+ }
+]

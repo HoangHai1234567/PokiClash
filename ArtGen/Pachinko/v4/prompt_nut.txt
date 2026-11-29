@@ -1,0 +1,34 @@
+Nút thả bi tủ hải trình
+Magnific GPT 2.6, 1:1, 1k, quality high, nền trong suốt, 95 credit / lượt, project PokiWar.
+Lưu: ArtGen/Pachinko/tai_ve/hai_trinh/nut_push_hai_trinh.png. Cắt: py -3 -I ArtGen/Pachinko/v4/cat_nut.py,
+rồi menu PokiClash/Prefab/Máy bi/bố cục bản 2 (concept 2).
+
+===== Lượt 2 (2026-11-29 tối, đang dùng) =====
+Người dùng: "chỗ gắn nút không có logic gì cả, tự nhiên lòi ra cái nút ở đấy; clash of critters phần dưới của máy họ làm kiểu giả 3D
+nên góc nhìn của cái nút bấm mới hợp lý, xem kĩ rồi gen lại". Phần dưới tủ thay bằng bàn điều khiển giả 3D (prompt_ban.txt); nút là
+vòm có cổ đồng đứng trong ổ đồng giữa mặt bàn.
+
+Ảnh mẫu:
+image 1 = tai_ve/hai_trinh/ban_dieu_khien.png trên nền trắng: bàn điều khiển có ổ đồng trống
+image 2 = ban_dieu_khien.png cắt (600,70)-(1120,270), phóng 2x: ổ đồng
+image 3 = nut_push_hai_trinh_v1.png trên nền trắng: nút lượt 1 (giữ màu, sao, nét; vành rộng không vừa ổ)
+
+PROMPT:
+Image 1 = the front console of a ship-themed pinball machine in fake 3D: we look slightly down at its flat wooden desk top; in the middle of the desk top there is an empty round brass socket (an elliptical brass ring plate with rivets and a dark recess). Image 2 = close-up of that socket. Image 3 = the previous push button in 4 states (keep its colours, its star and its hand-drawn look, but its wide flat rim does NOT fit the socket).
+
+Draw a sprite sheet of ONE push button CAP in 4 states, 2x2 grid, one cap centred in each quarter, on a fully transparent background. The cap stands in the socket of image 2, so draw it from the SAME camera angle as the socket: seen from the front and only a little from above (we see mostly the side of the dome and a little of its top). Draw the cap only: no socket plate, no rivet ring, no desk, no planks, no text, no grid lines.
+
+The cap: a round dome on a short brass collar. The bottom edge of the collar is a flat ellipse about 5 times wider than tall, exactly the shape of the dark recess in image 2, so the collar fits into the recess. Along the front of the collar a row of 7 small round cream light bulbs. The dome is about 0.6 times as tall as it is wide, with a big five-point star on its front-top. The whole cap is about 1.6 times as wide as it is tall and fills about 80 % of the width of its quarter.
+
+The 4 states (the collar is IDENTICAL in all four: same size, same shape, same position in its quarter; only the dome and the bulb colour change):
+- top left, NORMAL: golden-yellow dome, red star, cream bulbs.
+- top right, PRESSED: the same dome pushed down into the collar, about 35 % lower (only the upper part of the dome shows above the collar, the star sits lower); cream bulbs.
+- bottom left, OUT OF BALLS (disabled): pale grey stone dome, mid-grey star, dull grey unlit bulbs, collar brass slightly greyed.
+- bottom right, BIG BET: strong red dome, golden-yellow star, bright warm-yellow bulbs.
+
+STYLE (very important): exactly the hand-drawn style of images 1 and 3: wobbly dark-brown ink outline about 5 px thick at this image size, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, one flat colour per area, slightly rough paper feel, chunky cute shapes, muted golden brass like image 1. Not vector, not glossy, not 3D render. No white highlight streaks, no shine spots, no gradients, no glow, no drop shadow, no cast shadow, nothing under the cap.
+
+===== Lượt 1 (2026-11-29 chiều, đã thay) =====
+"nút thả bi chưa khớp với máy" (vòm casino bóng loáng): vòm vành rộng bóng đèn, mép gỗ, đặt trên bánh lái vẽ phẳng trên vách tủ.
+Ảnh mẫu: concept_C.png cắt nút trên bánh lái (phóng 3x), tai_ve/casino/nut_push_casino.png, pk_than_may_v2.png cắt bánh lái,
+tai_ve/hai_trinh/mon_duoi.png. Tờ giữ ở tai_ve/hai_trinh/nut_push_hai_trinh_v1.png.

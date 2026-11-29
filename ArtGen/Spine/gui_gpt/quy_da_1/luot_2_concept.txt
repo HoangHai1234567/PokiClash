@@ -1,0 +1,43 @@
+QUỶ ĐÁ (quy_da), dạng 1, lượt 2 concept: 3 hướng A / B / C (GPT 2.6 qua Magnific, 1k high, 3:2, 95 credit / ảnh, project PokiWar).
+Lượt 1 (sơ đồ khối elip) ra chồng bi đá tròn, quá đơn giản: lượt 2 bỏ sơ đồ, tả dáng bằng lời, đòi khối đá góc cạnh + nắm đấm to có ngón.
+Ảnh mẫu tải lên Magnific theo thứ tự:
+image 1 = D:\PokiClash\ArtGen\Islands\refs\world_style.png : nét vẽ tay của game (bút mực + chì màu + sáp)
+image 2 = D:\PokiClash\Assets\03 Art\Heroes\Resources\tien_la_2\tien_la_2_portrait.png : một tướng của game (Cầu Gai) làm mẫu cách tô
+SAVE: D:\PokiClash\ArtGen\Spine\inbox\quy_da_1\tai_ve\L2_<A|B|C>.png (trùng tên thì _2, _3...). Không sửa, dời, xoá file khác.
+
+===== PHẦN CHUNG =====
+A character design for a creature-battling game: a little ROCK IMP, the first and youngest form of an earth-element creature line. One
+character, full body, centred, occupying about 75% of the image height, in a three-quarter view with its face and body turned to the
+viewer's RIGHT, in a ready-to-fight stance: leaning slightly forward, the near fist raised in front of the chest, the far fist pulled back.
+SPIRIT BODY: it has NO arms and NO legs. Its two big fists and its two feet float freely next to the body, each separated from the body
+and from each other by a clear empty gap of background (at least 40 px). Nothing connects them, nothing overlaps them.
+SHAPES (important): every part is a chunky, craggy rock with flat facets, chipped corners and cracks, never a smooth sphere or ellipse:
+- head: a big blocky boulder (about 45% of the full height) with a heavy jutting brow ledge, two short stout horns of rock, a wide jaw;
+  big round eyes under the brow with a determined, ready-to-fight look, a confident grin showing two small fangs;
+- body: a smaller chunky rock torso under the head, slightly tapered at the bottom;
+- fists: oversized blocky stone fists (each almost as big as the torso) with four clearly separated chunky fingers curled in and a thumb,
+  square knuckle stones;
+- feet: two small wedge-shaped stone feet;
+- two or three small rock chips float around it.
+Cute but brave and tough, chibi proportions, appealing like a premium monster-collector design; never scary, not a goofy mascot.
+STYLE: hand-drawn like image 1 (coloured pencil and wax crayon on paper); way of colouring like image 2, a creature from the same game.
+Flat colours: one even colour per area, pencil and crayon strokes only as texture. NO shading, no cast shadow, no light and dark sides,
+no highlights, no glow, no aura, no gradients; keep only one small light dot in each eye.
+NO OUTLINES: no ink contour line around the character or its parts; separate areas only by flat colour with pencil and crayon texture.
+Keep only small interior marks (pupils, eye shine, thin mouth line, short pencil strokes for cracks, facets, strata).
+BACKGROUND: plain flat green #3AE03A edge to edge. Not black, not dark, no vignette, no glow or halo, no ground, no shadow, no text.
+
+===== HƯỚNG A · quỷ sa thạch =====
+DESIGN A "sandstone imp": layered canyon sandstone: flat strata bands of warm ochre, sand yellow and terracotta following the facets of
+every rock; horns of darker red-brown rock; a small cluster of orange-amber crystal shards growing out of the top of the head between the
+horns and out of the back of each fist; cream knuckle stones.
+
+===== HƯỚNG B · quỷ hoa cương tinh thể vàng =====
+DESIGN B "granite & topaz imp": speckled warm light-grey granite (pale grey-beige with small dark-brown and pink speckles); the horns are
+clusters of yellow topaz crystals (facets drawn only with pencil lines, no shine); a ridge of small topaz crystals along the top of the
+head and on the knuckles of each fist.
+
+===== HƯỚNG C · quỷ đá bazan vân vàng =====
+DESIGN C "basalt & gold-ore imp": cool slate-grey basalt with lighter-grey hexagonal column facets; flat golden-yellow ore veins (no shine,
+no glow) running across head, body and fists; gold-veined horns; a gold nugget set in the forehead. Despite the dark rock it reads as a
+cute, brave little creature.

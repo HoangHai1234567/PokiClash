@@ -45,11 +45,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forms:
-  - {fileID: 11400000, guid: dfc8bb6168fa72a47bd19ae2623da877, type: 2}
-  - {fileID: 11400000, guid: 7beec5072f1b42146a73759cf7bf101e, type: 2}
+  - {fileID: 11400000, guid: 4cd38704e41ad9843b6a9dbd2dcb2420, type: 2}
+  - {fileID: 11400000, guid: 4f27b2a44e9f8184583c19084e62c6c8, type: 2}
   formKeys:
-  - cong_da_1
-  - cong_da_2
+  - so_thach_1
+  - so_thach_2
   pack: 
   SplitFx: 0
   Manual: 0

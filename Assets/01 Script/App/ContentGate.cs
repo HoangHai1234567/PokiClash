@@ -1,6 +1,7 @@
 // Chặn chuyển màn tới khi đủ gói tải sau (GD_Claude/27_TaiNoiDungSau.md): SceneRouter hỏi PacksFor trước khi rời màn cũ, chờ các gói
 // đó nạp xong; gói lỗi (mất mạng, chưa tải) thì ở lại màn cũ và báo. Vào đảo: gói của đảo. Vào trận: gói đảo của ải (địch cùng hệ đảo)
-// và gói của tướng trong đội (trừ dòng tướng khởi đầu, nằm trong bản cài).
+// và gói của tướng trong đội (trừ dòng tướng khởi đầu, nằm trong bản cài). Vào Nhà: gói của mọi tướng đang có (người dùng 2026-11-29:
+// "mở Nhà ra thì tướng đang sở hữu bắt buộc phải có đủ animation"; trước đây tướng có gói chưa nạp đứng chân dung tĩnh cả lượt).
 using System.Collections.Generic;
 using PokiClash.Core;
 using PokiClash.Game;
@@ -25,6 +26,14 @@ namespace PokiClash
                 if (team != null)
                     foreach (var id in team)
                         AddHero(r, d, id);
+            }
+            else if (scene == SceneIds.Home)
+            {
+                var s = App.Save?.Data;
+                if (s != null)
+                    foreach (var kv in s.heroes)
+                        if (kv.Value != null && kv.Value.owned)
+                            AddHero(r, d, kv.Key);
             }
             return r;
         }

@@ -392,6 +392,15 @@ namespace PokiClash.EditorTools
             home.GetType().GetMethod("OnTap", AnyMember).Invoke(home, new object[] { new Vector2(r.center.x, r.yMin + r.height * 0.3f) });
         }
 
+        // chạm giữa vật đang được khoanh ở màn Nhà (khoá Guide) qua OnTap, như ngón tay chạm xuống bản đồ
+        static void TapKey(HomeScene home, string key)
+        {
+            var t = Guide.Target(key);
+            if (!t) return;
+            var r = (Rect)home.GetType().GetMethod("ViewRect", AnyMember).Invoke(null, new object[] { t });
+            home.GetType().GetMethod("OnTap", AnyMember).Invoke(home, new object[] { new Vector2(r.center.x, r.yMin + r.height * 0.7f) }); // phần dưới ảnh (ViewRect: yMin là mép trên): chân công trình
+        }
+
         static IEnumerator RunTour()
         {
             var path = App.Save.FilePath;
@@ -455,7 +464,21 @@ namespace PokiClash.EditorTools
                             yield return new WaitForSecondsRealtime(1.2f); // bi bay lên chip
                             log.AppendLine($"  hái Cây bi: bi {before} → {App.Save.Data.balls}");
                         }
+                        // G4a (2026-11-29): chạm Ruộng rau như người chơi (chạm giả vào vật sẽ trúng bong bóng con của nó, không chọn công trình)
+                        if (homeScene && id == Tutorial.HireTap)
+                        {
+                            TapKey(homeScene, "home.hire");
+                            yield return new WaitForSecondsRealtime(0.5f);
+                            log.AppendLine("  chạm công trình để giao tướng");
+                            continue;
+                        }
                         ov.DebugTap();
+                        if (homeScene && id == Tutorial.HirePick)
+                        {
+                            yield return new WaitForSecondsRealtime(0.5f);
+                            var hb = App.Save.Data.home.buildings.Find(b => b.slots.Exists(sl => sl.hero != null));
+                            log.AppendLine($"  giao tướng: {(hb != null ? hb.def : "chưa ai làm")}");
+                        }
                         continue;
                     }
                     // trong trận không có bước ép: chọn thẻ đầu; hộp kết quả, lên cấp: không có bước thì đóng bằng nút đầu

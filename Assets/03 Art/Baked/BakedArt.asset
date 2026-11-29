@@ -338,6 +338,120 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: afe0a531ca7a35349a65129d56ffdad6, type: 3}
   - name: fx_bua
     clip: {fileID: 8300000, guid: 8804cd16c4c80b148ac1850276ce53d5, type: 3}
+  - name: voice_su_tu_lua
+    clip: {fileID: 8300000, guid: 41121436a4ac3114698ba2ad7a1e7039, type: 3}
+  - name: voice_tam_kiem
+    clip: {fileID: 8300000, guid: 4393368b0b64e5c4f949ef69aedf621f, type: 3}
+  - name: voice_tam_kiem_1
+    clip: {fileID: 8300000, guid: 2b525ada28c2621498159f0cfd68c1a3, type: 3}
+  - name: voice_ti_tach
+    clip: {fileID: 8300000, guid: 51390c841599ff54caa5dbdc7e1074b4, type: 3}
+  - name: voice_bo_cap
+    clip: {fileID: 8300000, guid: 5fba311085c7edc4699b65b16f8fe264, type: 3}
+  - name: voice_bo_ngua
+    clip: {fileID: 8300000, guid: ae86fdb5d8e6a204ab462d85c8a0f84c, type: 3}
+  - name: voice_bom_la
+    clip: {fileID: 8300000, guid: 86e3b8f714086fa4d876d0f461ecec47, type: 3}
+  - name: voice_cao_da
+    clip: {fileID: 8300000, guid: 17dd856fb03d46340b8e7b23949366b1, type: 3}
+  - name: voice_chien_than
+    clip: {fileID: 8300000, guid: 712cbbcf8ecdcea4a9fca958b1df8ffd, type: 3}
+  - name: voice_doc_giac
+    clip: {fileID: 8300000, guid: dcd04df3c4691c643b9938da6fdac63f, type: 3}
+  - name: voice_gac_da
+    clip: {fileID: 8300000, guid: 75760901738f6b645ba8e2299f257a6e, type: 3}
+  - name: voice_giap_long
+    clip: {fileID: 8300000, guid: c45c8aab7ee568d40b4d6476c1e356c9, type: 3}
+  - name: voice_giap_nham
+    clip: {fileID: 8300000, guid: 80c4acf23a691e447ba58eac6342efdb, type: 3}
+  - name: voice_giong_bao
+    clip: {fileID: 8300000, guid: 72318aae0190d4145a1d3985c3b2536c, type: 3}
+  - name: voice_giong_bao_b
+    clip: {fileID: 8300000, guid: d48383ac0a2bb3347bd1c1e1c9685db2, type: 3}
+  - name: voice_giong_bao_c
+    clip: {fileID: 8300000, guid: d806964f643abc64e8732fb413b439af, type: 3}
+  - name: voice_ha_ba
+    clip: {fileID: 8300000, guid: 7a4fba16a052316488841a0878d742b9, type: 3}
+  - name: voice_hat_de
+    clip: {fileID: 8300000, guid: bf83aed7fada49a4fb25789a9e1e75db, type: 3}
+  - name: voice_ho_khoan
+    clip: {fileID: 8300000, guid: 754e1a293d6fe02478759cc1edc70b01, type: 3}
+  - name: voice_ho_kim_cuong
+    clip: {fileID: 8300000, guid: 68e79ec326c62db44ae05e126d6739b9, type: 3}
+  - name: voice_hong_lien
+    clip: {fileID: 8300000, guid: 93d55cfc25872ff489ad0846fe42a09f, type: 3}
+  - name: voice_huyen_viem
+    clip: {fileID: 8300000, guid: 76cbc1e841ad75b4b8e793c87a070a0e, type: 3}
+  - name: voice_khien_bac
+    clip: {fileID: 8300000, guid: 538ba97bb9330d649ad5dc68f483aef9, type: 3}
+  - name: voice_kim_nghe
+    clip: {fileID: 8300000, guid: c8e76f6b6e49efd4189673c4fed42d09, type: 3}
+  - name: voice_kim_su
+    clip: {fileID: 8300000, guid: b1277fc2aef6b1d4a8392b6e93462208, type: 3}
+  - name: voice_lan_hoa
+    clip: {fileID: 8300000, guid: 41f93179ba9792545ae78f6f39bb5d55, type: 3}
+  - name: voice_lien_kinh
+    clip: {fileID: 8300000, guid: 03d9a6c210ef007418f695c3343fc909, type: 3}
+  - name: voice_long_vuot
+    clip: {fileID: 8300000, guid: 644126da06d7dc04ebd76f79715c76ff, type: 3}
+  - name: voice_mam_u
+    clip: {fileID: 8300000, guid: 9369690c5fe84484c9f148db758d860f, type: 3}
+  - name: voice_mam_u_b
+    clip: {fileID: 8300000, guid: 301cafb83cf28c842adae1453e73574f, type: 3}
+  - name: voice_mam_u_c
+    clip: {fileID: 8300000, guid: 6b1d49450062e8841953e687f6af7d7e, type: 3}
+  - name: voice_nguu_quyen
+    clip: {fileID: 8300000, guid: 698208af36816074e8b600cb1ee9a991, type: 3}
+  - name: voice_nham_than
+    clip: {fileID: 8300000, guid: e8f757c171c1555409ab4cae98561d32, type: 3}
+  - name: voice_phi_thuong
+    clip: {fileID: 8300000, guid: b8156fb770fa69d43bf5e2e3cb21eafa, type: 3}
+  - name: voice_phu_van
+    clip: {fileID: 8300000, guid: 19e36122037e7da47aa33d965121aea5, type: 3}
+  - name: voice_phu_van_b
+    clip: {fileID: 8300000, guid: bf82fe91585799b448788a623e65b100, type: 3}
+  - name: voice_rua_nui
+    clip: {fileID: 8300000, guid: 93214473ea1924c4e94e86c66879282f, type: 3}
+  - name: voice_thach_nhan
+    clip: {fileID: 8300000, guid: 266e9dabd4800284eb427ee0378b1ce8, type: 3}
+  - name: voice_thiet_phu
+    clip: {fileID: 8300000, guid: cba91bfa320b8f14385dccec27dba122, type: 3}
+  - name: voice_tho_hoang
+    clip: {fileID: 8300000, guid: a0d9997d2d7e26d4ea2ee9c6e4952af4, type: 3}
+  - name: voice_tien_la
+    clip: {fileID: 8300000, guid: c027f565db4d08f448d6431f57057d45, type: 3}
+  - name: voice_ung_thep
+    clip: {fileID: 8300000, guid: 20c063db3c5ad2443aaa628b21b4a8bb, type: 3}
+  - name: voice_uyen_xa
+    clip: {fileID: 8300000, guid: e12f14c39b166f1468b1510311504dcb, type: 3}
+  - name: voice_ca_den
+    clip: {fileID: 8300000, guid: acfdb16d8f0d8484aa4e977c23315657, type: 3}
+  - name: voice_cu_phu
+    clip: {fileID: 8300000, guid: 08037e666881aec40b6acc5b67c1607a, type: 3}
+  - name: voice_cu_phu_b
+    clip: {fileID: 8300000, guid: 85d8e92076f4ff74eb2fa1f2ed58a5ab, type: 3}
+  - name: voice_gio_loc
+    clip: {fileID: 8300000, guid: 659f463c068cd944e91f22b0b2f65897, type: 3}
+  - name: voice_hai_long
+    clip: {fileID: 8300000, guid: 8a2c739a08c471b43a8f865d9e02a332, type: 3}
+  - name: voice_han_ngac
+    clip: {fileID: 8300000, guid: fb085044006489d4798fea17cd219a80, type: 3}
+  - name: voice_hoa_nhan
+    clip: {fileID: 8300000, guid: 6446a6089e55aed4a865d89b5f303e3e, type: 3}
+  - name: voice_hoa_tinh
+    clip: {fileID: 8300000, guid: f86e09d18f16ad64f856414f0e7803d6, type: 3}
+  - name: voice_lung_vuong
+    clip: {fileID: 8300000, guid: 5c7cbece60a56114c842a8e3878aa979, type: 3}
+  - name: voice_moc_tinh
+    clip: {fileID: 8300000, guid: 590e1239ce3f43a4491f74179228ece6, type: 3}
+  - name: voice_phong_linh
+    clip: {fileID: 8300000, guid: dbe2dc4aaf4a11b4086bda5209d88fa9, type: 3}
+  - name: voice_so_ngoc
+    clip: {fileID: 8300000, guid: c5b145f341dfb9c438012c3b865831e7, type: 3}
+  - name: voice_thach_giai
+    clip: {fileID: 8300000, guid: 1904b0c4a5f2c5043baadfbdbf5583da, type: 3}
+  - name: voice_thanh_long
+    clip: {fileID: 8300000, guid: d8179b21901783b429609db6681e7685, type: 3}
   music:
   - name: chude
     clip: {fileID: 8300000, guid: 277ae208646531048a97dea61d0aa06f, type: 3}

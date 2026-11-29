@@ -1,0 +1,37 @@
+Gen 2026-11-29, Magnific GPT 2.6, 2k high (175 credit / ảnh), project PokiWar. Mỗi đảo 2 ảnh mẫu:
+  image 1 = D:\PokiClash\ArtGen\Islands\sanh_moi\dao_rieng\mau\mau_<hệ>.png : đảo cũ cắt từ bản đồ liền, đặt trên biển phẳng
+  image 2 = D:\PokiClash\ArtGen\Islands\sanh_moi\dao_rieng\gen\hoa_1.png  : đảo Hỏa mới đã duyệt (mốc giản lược, nét)
+SAVE: D:\PokiClash\ArtGen\Islands\sanh_moi\dao_rieng\gen\<hệ>_1.png   (kim 3:2, thuy 3:2, moc 2:3, tho 3:4)
+
+=== PHẦN CHUNG (đầu mỗi prompt) ===
+Image 1 is the current <NAME> island, cut out of a bigger world map and pasted on flat sea: <LEFTOVERS>. Image 2 is the already approved simplified Fire island of the same world map: match its level of simplification, its line weight, its crayon texture, its colour saturation, its viewing angle and the way its shore, white foam line and cliffs are drawn, so that both islands clearly belong to one set.
+
+Redraw image 1 as ONE complete standalone island alone in the open sea, for a game world map seen from a high three-quarter top-down view. Keep the same concept and the same hand-drawn storybook style (dark brown ink outlines, coloured pencil and crayon texture, bright saturated colours), light from the top-left, but make it MUCH SIMPLER and calmer to read at a glance, like image 2.
+
+=== PHẦN CUỐI (cuối mỗi prompt) ===
+SHAPE: a natural, rounded, slightly irregular coastline all the way around (no straight cut edges); the island is centred with open sea on every side.
+SEA: plain flat turquoise sea of one even colour (#06DEFC) everywhere around the island, with only a thin white foam line hugging the shoreline; no wave marks, no rocks or objects in the water, no drop shadow under the island.
+
+=== KIM (Metal) ===
+LEFTOVERS: the straight bottom-left edge, the thin wooden pier piece at the top-left and the green grass and sand bits at the right and bottom edges are leftovers of the cut, not part of the island
+KEEP (big and clear): a cluster of three or four big snow-capped grey-blue mountains at the back; in the centre a white stone bell tower on a stepped base, with a golden bell hanging inside it, a pair of white wings on its sides and a big golden sun emblem with rays on its top; a straight stone staircase leading down from the tower towards the front; snowy white ground with a few snow-covered pine trees; grey-blue rock cliffs with snow on top dropping into the sea all around.
+SIMPLIFY: mountains as a few big simple shapes with plain white snow caps and few lines; only four or five pine trees; cliffs as a few large simple blocks; remove the many little ledges, icicles, small rocks and the small frozen waterfalls; leave clear areas of flat white snow so the eye rests.
+DO NOT DRAW: the wooden pier, grass, sand, waterfalls, rivers, bridges, boats, text, letters or signs, characters or creatures.
+
+=== THUY (Water) ===
+LEFTOVERS: the wooden stairway going up off the top edge is the end of a bridge, and the boats, coral, small rocks and the blue whirlpool in the water are separate sea objects; none of them are part of the island
+KEEP (big and clear): a rocky green hill in the middle; on its top an old temple ruin: a big white stone dragon statue curling over a white stone arch, with three broken white stone columns around it; a straight stone staircase down the front of the hill; a small red-and-white striped lighthouse on a rocky point at the left; a sandy beach at the front with two palm trees; a small broken wooden shipwreck lying on the beach at the front-left; a short wooden pier with a lamp post and two barrels reaching out to the right from the beach into the sea; one waterfall falling from the right cliff into the sea; grey rock cliffs dropping into the sea.
+SIMPLIFY: only three columns; only a handful of bushes; grass as large flat green areas; cliffs as a few large simple blocks; remove pebbles, small rocks, extra ledges and tiny props; leave clear empty areas of flat colour so the eye rests.
+DO NOT DRAW: the stairway at the top edge, the whirlpool, boats, coral, rocks in the water, bridges, text, letters or signs, characters or creatures other than the dragon statue.
+
+=== MOC (Wood) ===
+LEFTOVERS: the straight right edge with the rope bridge, the river and the waterfalls along the far right edge are leftovers of the cut, not part of the island
+KEEP (big and clear): a huge ancient tree in the centre with a wide crown of bright green leaves and a thick brown trunk carved with one big spiral; at the foot of the trunk a dark hollow doorway with a short stone staircase, guarded by two green jade dragon statues on stone pedestals, one on each side, facing the viewer; green forest ground around it with a few round green trees and a few pine trees; a few small pink flowers; one waterfall falling from the cliff at the front-left into the sea; grey rock cliffs dropping into the sea.
+SIMPLIFY: the forest as a handful of big round trees and pines, not dozens; tree crowns as big simple leaf masses; only one waterfall; cliffs as a few large simple blocks; remove most rocks, pebbles, small bushes and tiny props; leave clear empty areas of flat green so the eye rests.
+DO NOT DRAW: the rope bridge, rivers, the waterfalls at the right edge, boats, text, letters or signs, characters or creatures other than the two dragon statues.
+
+=== THO (Earth) ===
+LEFTOVERS: the straight left and top edges, and the rope bridge and river along the left edge are leftovers of the cut, not part of the island
+KEEP (big and clear): a stepped sand-coloured stone pyramid temple at the back with a small red-pillared shrine on its top under a big golden sun disc with rays; two white stone guardian lion statues, one on each side of the temple stairs; in front of the temple a large round paved stone plaza with a golden rim; two or three flat-topped red-orange rock mesas; one stone stairway winding down the cliff towards the shore; sandy yellow ground with a few small green shrubs; tall red-orange layered rock cliffs dropping into the sea.
+SIMPLIFY: only two or three mesas; cliffs as a few big layered blocks with few lines; only a handful of shrubs; remove most pebbles, small rocks, cracks and tiny props; leave clear empty areas of flat sand colour so the eye rests.
+DO NOT DRAW: the rope bridge, rivers, waterfalls, boats, text, letters or signs, characters or creatures other than the two lion statues.

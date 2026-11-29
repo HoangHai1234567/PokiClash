@@ -1,4 +1,4 @@
-// Sổ tay: cài đặt (âm thanh, rung máy, gợi ý trong trận) có hiệu lực ngay, mục "Gói hỗ trợ"
+// Sổ tay: cài đặt (âm thanh, rung máy, gợi ý trong trận, bỏ qua đi tàu) có hiệu lực ngay, mục "Gói hỗ trợ"
 // (Thẻ Phiêu Lưu, Bỏ quảng cáo: trạng thái, hạn còn lại) và xoá dữ liệu có xác nhận.
 // Bản dev (Editor, Development Build) có thêm Bảng thử, Chỉnh số, Máy tự chơi (App/Dev/NotebookDev.cs). Tờ giấy cuộn dọc.
 // Control sakuga (2026-11-28, học repo sakuga-vfx; UI/Kit/Sakuga): công tắc thay nút Bật/Tắt, thanh trượt âm lượng nhạc / tiếng,
@@ -38,6 +38,8 @@ namespace PokiClash
             public SketchButton reset;
             // control sakuga (menu "PokiClash/Prefab/Giao diện chung/Sakuga: ... + Sổ tay"): có thì thay nút Bật/Tắt cũ (nút cũ ẩn)
             public SakugaToggle soundT, hintsT, hapticsT, flashT;
+            // dòng "Bỏ qua đi tàu" (menu PokiClash/Prefab/Hộp thoại và màn/Sổ tay: thêm dòng Bỏ qua đi tàu), 2026-11-29; không có nút Bật/Tắt cũ
+            public SakugaToggle shipT;
             public SakugaSlider music, sfx; // âm lượng nhạc nền / tiếng (settings.music, settings.sfx)
             public SakugaRadio languageR; // Ngôn ngữ: Tiếng Việt | English
             public TextMeshProUGUI version;
@@ -80,6 +82,8 @@ namespace PokiClash
             // bật rung thì rung thử một cú để người chơi biết máy có rung
             Switch(p.hapticsT, p.haptics, st.haptics, x => st.haptics = x, x => { if (x) Haptics.Play(Haptic.OpenSilver); });
             Switch(p.flashT, p.lowFlash, st.lowFlash, x => st.lowFlash = x);
+            // bật thì sảnh / Nhà / đảo Casino chuyển bằng mây khép thường (ShipVoyage.Takes đọc thẳng bản lưu, không cần áp gì thêm)
+            Switch(p.shipT, null, st.skipShip, x => st.skipShip = x);
             // kéo thì nghe ngay (đổi thẳng AudioService), thả mới lưu; thanh tiếng kêu tách mỗi nấc 10 % để thử độ to
             Volume(p.music, st.music, v => App.Audio.MusicLevel = v, v => st.music = v, false);
             Volume(p.sfx, st.sfx, v => App.Audio.SfxLevel = v, v => st.sfx = v, true);

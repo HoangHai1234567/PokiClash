@@ -27,7 +27,7 @@
 // (day_multiply) và tia nắng (day_rays) phủ biển, dưới ảnh chụp màn (ảnh đã nhuộm sẵn); biển tối thêm về đêm (DayCycle.SeaNight);
 // mây nhân CloudTint × màu cảnh như mây sảnh; tàu nhân màu cảnh, đêm thắp đèn lồng.
 // Canvas riêng thứ tự 9 (dưới thanh trên 10: thanh trên, kệ chung đứng yên như giao diện, thế giới trôi); màn tải 15 (che thanh trên).
-// SceneRouter dùng lớp này thay màn mây CloudCover khi Takes(cũ, mới) đúng. Không sinh GameObject lúc chạy: mây, bọt là ảnh dựng sẵn
+// SceneRouter dùng lớp này thay màn mây CloudCover khi Takes(cũ, mới) đúng (cài đặt "Bỏ qua đi tàu" bật thì Takes sai, trừ màn tải). Không sinh GameObject lúc chạy: mây, bọt là ảnh dựng sẵn
 // trong prefab (menu "PokiClash/Prefab/Sảnh và đảo/Bến tàu: tàu sảnh, chuyến tàu qua mây, màn tải", Editor/ShipBuild.cs); lớp biển của
 // prefab đổi sang vật liệu biển chung (Resources/SeaWorld.mat, shader PokiClash/UISeaWorld) lúc chạy, nét sóng rời của bản cũ tắt.
 using System.Collections;
@@ -239,6 +239,9 @@ namespace PokiClash
                 ax = Vector2.up;
                 return true;
             }
+            // người chơi bật "Bỏ qua đi tàu" trong Sổ tay (2026-11-29): SceneRouter dùng mây khép thường (CloudCover). Màn tải ở trên vẫn đi
+            // tàu vì nó che lúc nạp game. Tàu của màn mới tự đậu ở bến khi bật (PierShip.OnEnable → Park) nên không cần dọn gì thêm.
+            if (App.Save?.Data?.settings.skipShip == true) return false;
             // sảnh → Nhà thẳng lên, về thẳng xuống
             if (from == SceneIds.Hub && to == SceneIds.Home) ax = Vector2.up;
             else if (from == SceneIds.Home && to == SceneIds.Hub) ax = Vector2.down;
@@ -566,7 +569,8 @@ namespace PokiClash
             SetBar(1);
             // thanh sakuga chạy mịn tới đầy rồi mới nổ BAM!: chờ nó (tối đa 0,7 s) cho cú nổ diễn trước khi tàu đi
             for (float w = 0; sakugaBar && !sakugaBar.Done && w < 0.7f; w += Time.unscaledDeltaTime) yield return null;
-            yield return new WaitForSecondsRealtime(sakugaBar ? 0.3f : 0.2f);
+            // thanh lướt sóng (2026-11-30): sóng đập, Tí Tách bật nhảy rồi đáp xuống đầu thanh mất ~0,52 s: chờ đáp xong mới mờ
+            yield return new WaitForSecondsRealtime(sakugaBar ? SakugaProgress.JumpDur + 0.08f : 0.2f);
             if (sakugaBar) sakugaBar.Dismiss();
             // dải mây hiện ra ngay trước mặt, tàu tăng tốc đi vào
             bandA = qc + H / 2 + 40;

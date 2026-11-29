@@ -672,9 +672,6 @@ MonoBehaviour:
     - name: "Hi\u1EC7p S\u0129 Dung Nham"
       aola: quy_lava_2
       size: 0.54
-    - name: "Hi\u1EC7p S\u0129 Dung Nham"
-      aola: quy_lava_2
-      size: 0.66
     minion: 0
   - id: hoa_nhan
     name: "H\u1ECFa Nh\xE3n"
@@ -869,9 +866,9 @@ MonoBehaviour:
       size: 1.08
     minion: 0
   - id: thach_nhan
-    name: "Th\u1EA1ch Gi\xE1p"
-    title: "Tatu mai \u0111\xE1 h\u1ED5 ph\xE1ch"
-    aola: cong_da_1
+    name: "S\u1ECD Th\u1EA1ch"
+    title: "Kh\u1EE7ng long s\u1EEBng mai s\u1ECD sa th\u1EA1ch"
+    aola: so_thach_1
     elem: 4
     rarity: 1
     stats: 460000005f00000028000000550000005f00000019000000
@@ -879,15 +876,15 @@ MonoBehaviour:
     ult: thach_nhan_ult
     passive: thach_nhan_pas
     shards: 15
-    line: "D\xF2ng Th\u1EA1ch Gi\xE1p"
-    size: 0.77
+    line: "D\xF2ng S\u1ECD Th\u1EA1ch"
+    size: 0.8
     forms:
-    - name: "Th\u1EA1ch Gi\xE1p Nhi"
-      aola: cong_da_1
-      size: 0.77
-    - name: "Th\u1EA1ch Gi\xE1p"
-      aola: cong_da_2
-      size: 0.95
+    - name: "S\u1ECD Th\u1EA1ch Nhi"
+      aola: so_thach_1
+      size: 0.8
+    - name: "S\u1ECD Th\u1EA1ch"
+      aola: so_thach_2
+      size: 1
     minion: 0
   - id: lung_vuong
     name: "Sa T\xEDch"

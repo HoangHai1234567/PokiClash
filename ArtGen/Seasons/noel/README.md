@@ -60,3 +60,9 @@ Người dùng: "các màn home / đảo casino chưa thấy tuyết, làm giố
 mũi nâu, không đặt tên: "Rudolph mũi đỏ" là nhân vật có chủ. Nhạc: không dùng bản thu có sẵn hay bài Giáng sinh hiện đại (All I Want
 for Christmas, Last Christmas, Let It Snow...); các bài cổ như Jingle Bells, We Wish You a Merry Christmas đã hết bản quyền phần nhạc,
 nhưng bản thu của người khác vẫn có chủ. Bài ở đây do Lyria sáng tác mới.
+
+## Đảo sảnh rời (2026-11-29)
+
+Đảo sảnh vẽ lại thành 5 đảo rời ít chi tiết (`ArtGen/Islands/sanh_moi/dao_rieng`): lớp tuyết 4 đảo (Hỏa, Mộc, Thổ, Thủy) gen lại bằng
+`dao_rieng/tuyet_moi.py` (đệm `gen/dem_<hệ>.png`, ghi `gen/pad_meta.json`, prompt trong script, GPT 2.6 1k high) → `tach_tuyet.py hoa moc tho thuy`
+→ `xuat_noel.py`. Lớp tuyết cũ sao lưu ở `dao_rieng/cu/noel/`. Đảo Casino giữ nguyên.

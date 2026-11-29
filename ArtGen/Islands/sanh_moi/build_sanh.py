@@ -198,6 +198,10 @@ def ring_clouds(fill):
 
 def main():
     global AVOID
+    # từ 2026-11-29 sảnh dùng 5 đảo rời ít chi tiết (dao_rieng/dua_vao_sanh.py); chạy script này sẽ đè lại đảo cắt từ tranh liền cũ
+    if json.load(open(os.path.join(ART, "hub_map.json"), encoding="utf-8")).get("layered") and "--tranh-lien" not in sys.argv:
+        print("DỪNG: sảnh đang dùng đảo rời (dao_rieng/dua_vao_sanh.py). Muốn về tranh liền cũ thì chạy thêm --tranh-lien.")
+        return
     src0 = Image.open(SRC).convert("RGB")
     src, fill = open_sea(src0)
     src.save(os.path.join(HERE, "concept_I_mo_bien.png"))

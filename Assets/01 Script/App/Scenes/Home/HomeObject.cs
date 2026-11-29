@@ -25,6 +25,8 @@ namespace PokiClash
         [SerializeField] ClickCatcher bubbleTap; // chạm bong bóng là thu (HomeScene gán BubbleTapped)
 
         public RectTransform Rt => (RectTransform)transform;
+        // chỗ khoanh "chạm bong bóng để thu" của hướng dẫn (FTUE Nhà G5): ô bắt chạm, không có thì nền bong bóng
+        public RectTransform BubbleRt => bubbleTap ? (RectTransform)bubbleTap.transform : bubble ? bubble.rectTransform : null;
         public Action<HomeObject> BubbleTapped; // chạm bong bóng
         float fill = -1; // -1 = không vòng
         bool full;

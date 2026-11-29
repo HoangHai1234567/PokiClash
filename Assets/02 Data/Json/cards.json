@@ -2826,10 +2826,10 @@
   {
    "id": "thach_nhan_skill",
    "owner": "thach_nhan",
-   "name": "Văng Sỏi",
+   "name": "Tinh Thể Phóng",
    "rarity": "common",
    "kind": "skill",
-   "icon": "rock",
+   "icon": "star",
    "cost": {
     "mana": 30
    },
@@ -2847,10 +2847,10 @@
   {
    "id": "thach_nhan_ult",
    "owner": "thach_nhan",
-   "name": "Mưa Hổ Phách",
+   "name": "Địa Chấn Tinh Thể",
    "rarity": "uncommon",
    "kind": "ult",
-   "icon": "star",
+   "icon": "crack",
    "cost": {
     "rage": 100,
     "mana": 40
@@ -2873,7 +2873,7 @@
   {
    "id": "thach_nhan_pas",
    "owner": "thach_nhan",
-   "name": "Mai Đá",
+   "name": "Mai Sọ Sa Thạch",
    "rarity": "common",
    "kind": "passive",
    "icon": "shield",

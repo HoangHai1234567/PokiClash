@@ -1,0 +1,36 @@
+Bản 2 (2026-11-29). Người dùng chê bản 1: quá đơn giản, dáng các đảo giống nhau, xếp tách xa. Hướng: giữ bố cục bản đồ gốc, GPT vẽ lại
+TẠI CHỖ từng đảo (giữ dáng, cỡ, vị trí mốc), chi tiết vừa (bớt khoảng một nửa đồ vụn), mép cắt thẳng vẽ tiếp thành bờ đá (sẽ nằm dưới
+đảo bên cạnh); ghép sát, chồng lên nhau theo lớp (Hỏa, Kim sau; Mộc, Thổ giữa; Thủy trước).
+Magnific GPT 2.6, 2k high (175 credit / ảnh), project PokiWar. Một ảnh mẫu:
+  image 1 = D:\PokiClash\ArtGen\Islands\sanh_moi\dao_rieng\mau\mau_<hệ>_v2.png (chỗ đặt trong khung: mau/mau_meta.json)
+SAVE: D:\PokiClash\ArtGen\Islands\sanh_moi\dao_rieng\gen\<hệ>_2.png   (hoa 4:3, kim 3:2, thuy 3:2, moc 2:3, tho 3:4)
+
+=== PHẦN CHUNG ===
+Image 1 is the <NAME> island of a game world map, cut out of the full map along its borders with the neighbouring islands and pasted on flat sea. <LEFTOVERS>
+
+Redraw this island IN PLACE as one complete island: keep its silhouette, its size and its position in the frame, and keep every main landmark at the same place and the same size, in the same high three-quarter top-down view and the same hand-drawn storybook style as image 1 (dark brown ink outlines, coloured pencil and crayon hatching, bright saturated colours), light from the top-left. Where image 1 has straight cut edges (where it touched its neighbours), finish the island with natural rock cliffs and coastline that bulge slightly outward, so that no edge is straight; those parts will sit under the neighbouring islands.
+
+DETAIL LEVEL: medium. Clearly calmer and less busy than image 1, but still rich and characterful, NOT a simple flat icon: keep the landmark, the different heights, terraces and layered cliffs that give this island its own shape, and the medium-size rocks, trees and props listed below; remove the clutter: most tiny pebbles and scattered small stones, cracks on every surface, dense hatching marks and tiny repeated props, so that there are calmer areas of colour between the features. Roughly half of the small details of image 1.
+
+=== PHẦN CUỐI ===
+SEA: plain flat turquoise sea of one even colour (#06DEFC) everywhere around the island, with only a thin white foam line hugging the shoreline; no wave marks, no objects in the water, no drop shadow under the island. No text, letters or signs; no characters or creatures other than the statues named above.
+
+=== HOA (Fire), 4:3 ===
+LEFTOVERS: The icy white rocks along the right edge belong to the neighbouring snow island: drop them.
+KEEP: the big volcano cone with its round crater full of bright orange lava inside a ring of big rounded stones, and two flames on the crater rim; four or five lava streams of different widths running down the dark purple-brown slopes, with a few rocky ridges and two or three stone spires between them; the stone terrace on the front slope with the stone staircase and the two white guardian lion statues; green grass ledges at two levels on the left side with a few bushes and two or three small pine trees; one small waterfall dropping down the lower-left cliff; layered grey cliffs around the base; at the top-right corner the wooden pier tower reaching up into the sea, with its lamp post, two barrels and a crate.
+
+=== KIM (Metal), 3:2 ===
+LEFTOVERS: The thin wooden pier piece at the top-left belongs to a dock of the neighbouring island, and the green grass and sand bits along the right and bottom edges belong to other islands: drop them.
+KEEP: a jagged range of five or six snow-capped grey-blue mountains of different heights across the back; in the centre the white stone bell tower with the golden bell inside, white wings on its sides and the golden sun emblem with rays on its top; the stone staircase leading down from the tower; snowy terraces at two or three levels with ice-blue rock cliffs between them; six to eight snow-covered pine trees in small groups; one or two small frozen waterfalls on the cliffs; icy grey-blue cliffs with snowy edges around the base.
+
+=== THUY (Water), 3:2 ===
+LEFTOVERS: The wooden stairway at the top edge is the end of a bridge, and the boats, coral, rocks in the water and the blue whirlpool are separate sea objects: drop all of them.
+KEEP: the rocky hill with its grassy top; on top the old temple ruin: the big white stone dragon statue curling over the white stone arch, with four or five broken white columns around it; the stone staircase down the front of the hill; the red-and-white striped lighthouse on a rocky point at the left; the sandy beach at the bottom with two or three palm trees and a few rocks; the small broken wooden shipwreck lying on the beach at the bottom-left; the long wooden pier with a lamp post, barrels and a crate reaching out to the right into the sea; the waterfall on the right cliff; layered grey cliffs.
+
+=== MOC (Wood), 2:3 ===
+LEFTOVERS: The rope bridge, the blue river in the canyon and the reddish cliffs along the far right edge belong to the neighbouring desert island: drop them (keep this island's own grey cliffs on its right side).
+KEEP: a tall forested plateau; the huge ancient tree with a wide bright green crown and a thick trunk carved with a big spiral; at its foot the hollow doorway with short stone stairs, guarded by the two green jade dragon statues on stone pedestals; forest of round leafy trees and pine trees in several clusters around it (about half as many trees as image 1, bigger and clearer); some small pink flowers; grassy terraces at several levels with layered grey cliffs; two waterfalls: one cascading down the lower-left cliffs in two steps, one falling down the upper-right cliff.
+
+=== THO (Earth), 3:4 ===
+LEFTOVERS: The straight left and top edges, the rope bridge and the blue river along the left edge belong to the canyon between islands: drop them.
+KEEP: a big desert plateau of red-orange layered rock at several heights; at the top the stepped sandstone pyramid temple with the small red-pillared shrine under the big golden sun disc with rays, and the two white guardian lion statues beside its stairs; in front of it the large round paved plaza with a golden rim; four or five flat-topped mesa pillars of different heights; a stone stairway zig-zagging down the terraces towards the shore; sandy yellow ground with some small green shrubs and grass tufts; tall layered red-orange canyon cliffs.

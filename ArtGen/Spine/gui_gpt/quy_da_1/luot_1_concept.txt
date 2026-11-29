@@ -1,0 +1,45 @@
+QUỶ ĐÁ (quy_da), dạng 1, lượt 1 concept: 3 hướng A / B / C, gen thẳng bằng công cụ Magnific trong phiên Claude (GPT 2.6, 1k high, 3:2,
+95 credit / ảnh), project PokiWar. Ảnh mẫu tải lên Magnific theo thứ tự:
+image 1 = D:\PokiClash\ArtGen\Spine\inbox\quy_da_1\mau\bo_cuc.png : sơ đồ bố cục 1536x1024 (khối xám: đầu, thân, 2 nắm đấm bay, 2 bàn chân bay, nền xanh lá)
+image 2 = D:\PokiClash\ArtGen\Islands\refs\world_style.png : nét vẽ tay của game (bút mực + chì màu + sáp)
+image 3 = D:\PokiClash\Assets\03 Art\Heroes\Resources\tien_la_2\tien_la_2_portrait.png : một tướng của game (Cầu Gai) làm mẫu tỉ lệ, cách tô
+SAVE: D:\PokiClash\ArtGen\Spine\inbox\quy_da_1\tai_ve\L1_<A|B|C>.png (trùng tên thì _2, _3...). Không sửa, dời, xoá file khác.
+
+===== PHẦN CHUNG (gửi kèm mỗi hướng) =====
+Image 1 is a rough LAYOUT DIAGRAM (flat grey blocks on green) of a small rock creature in a three-quarter view, its face turned to the
+viewer's RIGHT (the two dark dots mark where the eyes go). Use it ONLY for the pose, the position and size of every part and the gaps
+between them; the block shapes are rough. Draw ONE character at exactly this position and size on the 1536x1024 canvas:
+- HEAD: a big rounded boulder (the large upper block) with the face on its right half, and two short stout horns (the two small blocks on top);
+- BODY: a smaller rounded boulder under the head (the head overlaps the top of it);
+- two big floating stone FISTS: the near one (viewer's right, in front, a bit lower) and the far one (viewer's left, behind the body);
+- two small floating stone FEET under the body.
+SPIRIT STYLE: the fists and feet are NOT attached: there are NO arms and NO legs at all. Each fist and each foot floats on its own with a
+clear empty gap of background (about 40-60 px) between it and the body, like a magical rock spirit. Fists and feet must not touch or
+overlap the body, the head or each other.
+The character is the FIRST, youngest form of an earth-element creature line for a creature-battling game: a little rock imp, cute but
+brave: big round eyes with a determined, ready-to-fight look (brows lowered), a confident grin showing two small fangs; chibi proportions
+(head about half of the full height). Cute, never scary, not a goofy mascot.
+STYLE: hand-drawn like image 2 (coloured pencil and wax crayon on paper); proportions and way of colouring like image 3, a creature from
+the same game. Flat colours: one even colour per area, pencil and crayon strokes only as texture. NO shading, no cast shadow, no light
+and dark areas, no highlights, no glow, no aura, no gradients; keep only one small light dot in each eye.
+NO OUTLINES: do not draw any ink contour line around the character or around any of its parts; separate the areas only by flat colour
+with coloured-pencil and wax-crayon texture. Keep only small interior marks that are not outlines (pupils, eye shine, a thin mouth line,
+short pencil strokes for rock cracks, strata and crystal facets).
+BACKGROUND: the whole background stays plain flat green #3AE03A exactly like image 1, edge to edge. Not black, not dark, no vignette, no
+glow or halo around the character, no ground, no shadow under the feet, no text, no border.
+
+===== HƯỚNG A · quỷ sa thạch =====
+DESIGN A "sandstone imp": made of layered canyon sandstone: flat horizontal strata bands of warm ochre, sand yellow and terracotta across
+the head, body, fists and feet (each band one flat colour, pencil texture). Two short curved horns of darker red-brown rock. A slightly
+darker carved brow ridge over the eyes. Each fist has a row of lighter cream knuckle stones. The feet are flat sandstone pebbles. Two or
+three tiny sandstone pebbles float near the body.
+
+===== HƯỚNG B · quỷ hoa cương tinh thể vàng =====
+DESIGN B "granite & topaz imp": made of speckled warm light-grey granite (pale grey-beige with small dark-brown and pink speckles). The two
+horns are clusters of yellow topaz crystals (warm yellow, facets marked only with pencil lines, no shine). Small topaz crystals also
+sprout from the knuckles of each fist and from the top of the body behind the head. The feet are smooth granite pebbles.
+
+===== HƯỚNG C · quỷ đá bazan vân vàng =====
+DESIGN C "basalt & gold-ore imp": made of cool slate-grey basalt with faint lighter-grey hexagonal column facets (pencil lines). Thin flat
+veins of gold ore (flat golden yellow, no shine, no glow) run across the head, body and fists. Two short horns of gold-veined basalt, a
+small gold nugget on the forehead. The feet are flat basalt slabs. Despite the dark rock it must read as a cute, brave little creature.

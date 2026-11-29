@@ -1,0 +1,84 @@
+{
+ "tieu_de": "Gen lại lần 2: Hải Long, Hàn Ngạc (tiếng cười rít kiểu Ghidorah), Linh Điểu (phượng hoàng hoành tráng, vang)",
+ "gioi_thieu_html": "<p>Mỗi con 2 cách: <b>Seed Audio</b> (10 giây, 3 lần kêu, đã cắt đoạn) và <b>ElevenLabs SFX</b> (4 bản riêng, chuyên tiếng quái vật). Không có chữ nào bị đọc thành lời.</p>",
+ "tinh": {
+  "seed": "Seed Audio",
+  "sfx": "ElevenLabs SFX"
+ },
+ "kieu": {
+  "S": "Seed Audio",
+  "A": "ElevenLabs SFX"
+ },
+ "bien_the": {
+  "d1": "đoạn 1",
+  "d2": "đoạn 2",
+  "d3": "đoạn 3",
+  "d4": "đoạn 4",
+  "d5": "đoạn 5",
+  "d6": "đoạn 6",
+  "d7": "đoạn 7",
+  "d8": "đoạn 8"
+ },
+ "tuong": {
+  "hai_long": {
+   "ten": "Hải Long",
+   "he": "Thủy",
+   "mo_ta": "tiếng cười rít dồn dập kiểu Ghidorah, 3 đầu lệch tông, trầm rền bên dưới",
+   "giong": "ba đầu chồng nhau",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "3 đầu cười rít kim loại dồn dập + sấm rền"
+    },
+    "A": {
+     "sfx": "giant three-headed dragon, rapid high metallic cackling trill, heads overlapping, deep rumble"
+    }
+   }
+  },
+  "han_ngac": {
+   "ten": "Hàn Ngạc",
+   "he": "Thủy",
+   "mo_ta": "tiếng cười rít kiểu Ghidorah một giọng, lạnh, ngân",
+   "giong": "rồng rắn biển băng",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "rít cười nhanh như chim, kim loại lạnh, ngân"
+    },
+    "A": {
+     "sfx": "icy sea serpent dragon screech, rapid cackling bird-like trill, cold ringing echo"
+    }
+   }
+  },
+  "gio_loc": {
+   "ten": "Linh Điểu",
+   "he": "Mộc",
+   "mo_ta": "phượng hoàng hét hoành tráng, vang dội như trong thung lũng lớn",
+   "giong": "phượng hoàng",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "phượng hoàng hét vang cả thung lũng, đuôi ngân dài"
+    },
+    "A": {
+     "sfx": "epic phoenix scream, soaring, long reverberating canyon echo, cinematic"
+    }
+   }
+  }
+ }
+}

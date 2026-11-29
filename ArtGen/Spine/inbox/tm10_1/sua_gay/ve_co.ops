@@ -1,0 +1,30 @@
+# Hải Long dạng 1, ảnh cổ lai_neck_k: kéo dài lưng có vây xuống dưới mặt nước + lấp khe dưới cằm (2026-11-29)
+# Lớp (trên xuống): base (ảnh gốc) > vay1..vay3 (bản dải vây dời theo nhịp) > lap (xanh lót).
+# Dải nguồn: hàng 216..261 (một nhịp vây 44 px + 2 px chồng), cột 0..131, ngay trên nét sóng của concept; mỗi nhịp lưng lệch phải 13 px.
+paint.open lai_neck_k
+paint.layer dup lai_neck_k name=base
+paint.layer rename lai_neck_k name="base copy" to=vay1
+paint.select lai_neck_k rect name=dai at=0,216 size=132,46
+paint.select lai_neck_k rect name=ngoai at=0,216 size=132,46
+paint.select.mod invert name=ngoai
+paint.erase lai_neck_k layer=vay1 mask=ngoai
+# đường viền bụng cắt qua góc trên phải của dải (112,216 -> 137,240): không chép theo
+paint.select lai_neck_k lasso name=bung pts="100,212;142,212;142,252"
+paint.erase lai_neck_k layer=vay1 mask=bung
+paint.layer dup lai_neck_k name=vay1
+paint.layer rename lai_neck_k name="vay1 copy" to=vay2
+paint.layer dup lai_neck_k name=vay1
+paint.layer rename lai_neck_k name="vay1 copy" to=vay3
+paint.move lai_neck_k layer=vay1 region=dai dx=13 dy=44 bilinear=off
+paint.move lai_neck_k layer=vay2 region=dai dx=26 dy=88 bilinear=off
+paint.move lai_neck_k layer=vay3 region=dai dx=39 dy=132 bilinear=off
+paint.layer order lai_neck_k name=vay1 to=bottom
+paint.layer order lai_neck_k name=vay2 to=bottom
+paint.layer order lai_neck_k name=vay3 to=bottom
+# nét cong của sóng concept ở chân vây gốc (bên phải đường lưng): xoá ở lớp gốc, bản vay1 có vân chì nằm dưới
+paint.erase lai_neck_k layer=base region=rect:64,261,40,19
+# xanh lót dưới cùng: khe dưới cằm (các bản vây đã phủ tới mép chéo cũ)
+paint.layer add lai_neck_k name=lap
+paint.layer order lai_neck_k name=lap to=bottom
+paint.poly lai_neck_k layer=lap pts=116,26,262,26,262,50,240,46,200,42,160,40,140,44,126,54,116,58 color=89EBC8FF fill=on
+paint.poly lai_neck_k layer=lap pts=122,262,150,262,172,330,176,393,150,393,136,330 color=89EBC8FF fill=on

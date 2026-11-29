@@ -1066,11 +1066,6 @@
      "name": "Hiệp Sĩ Dung Nham",
      "aola": "quy_lava_2",
      "size": 0.54
-    },
-    {
-     "name": "Hiệp Sĩ Dung Nham",
-     "aola": "quy_lava_2",
-     "size": 0.66
     }
    ]
   },
@@ -1387,9 +1382,9 @@
   },
   {
    "id": "thach_nhan",
-   "name": "Thạch Giáp",
-   "title": "Tatu mai đá hổ phách",
-   "aola": "cong_da_1",
+   "name": "Sọ Thạch",
+   "title": "Khủng long sừng mai sọ sa thạch",
+   "aola": "so_thach_1",
    "elem": "tho",
    "rarity": "uncommon",
    "stats": [
@@ -1404,18 +1399,18 @@
    "ult": "thach_nhan_ult",
    "passive": "thach_nhan_pas",
    "shards": 15,
-   "line": "Dòng Thạch Giáp",
-   "size": 0.77,
+   "line": "Dòng Sọ Thạch",
+   "size": 0.8,
    "forms": [
     {
-     "name": "Thạch Giáp Nhi",
-     "aola": "cong_da_1",
-     "size": 0.77
+     "name": "Sọ Thạch Nhi",
+     "aola": "so_thach_1",
+     "size": 0.8
     },
     {
-     "name": "Thạch Giáp",
-     "aola": "cong_da_2",
-     "size": 0.95
+     "name": "Sọ Thạch",
+     "aola": "so_thach_2",
+     "size": 1.0
     }
    ]
   },

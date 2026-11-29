@@ -1,0 +1,26 @@
+{
+ "tieu_de": "Giọng tướng thử lượt 4: tiếng quái vật đáng yêu (Tí Tách, Quỷ Lava)",
+ "gioi_thieu_html": "<p>Không giọng người, chỉ tiếng kêu của quái vật nhỏ đáng yêu, phát khi vào sân / xem tướng. Mỗi tướng 2 kiểu mô tả × 4 bản; mỗi bản có thêm <b>cao +3 cung</b> (nhỏ, non hơn, xử lý không tốn credit). Vong Kỵ đã chốt ở lượt 3 (câu 3, Lord Nytherion, giáp thép).</p>",
+ "tinh": {"p1": "Kiểu 1", "p2": "Kiểu 2"},
+ "kieu": {"A": "Tiếng quái vật đáng yêu"},
+ "bien_the": {"cao": "cao +3 cung"},
+ "tuong": {
+  "ti_tach": {
+   "ten": "Tí Tách", "he": "Thủy", "mo_ta": "Võ sĩ giọt mưa, tướng khởi đầu",
+   "giong": "ElevenLabs SFX (không giọng người)", "am_B": "không dùng",
+   "cau": {"A": {
+    "p1": "cute little water monster creature cry, short bubbly chirp-trill rising at the end, like a happy baby creature calling out",
+    "p2": "adorable small water spirit monster, determined squeaky little battle cry with a playful gurgle and a water drip pop"
+   }}
+  },
+  "quy_lava": {
+   "id_game": "su_tu_lua",
+   "ten": "Tiểu Quỷ Lava", "he": "Hỏa", "mo_ta": "Quỷ lửa cầm khiên, tướng khởi đầu",
+   "giong": "ElevenLabs SFX (không giọng người)", "am_B": "không dùng",
+   "cau": {"A": {
+    "p1": "cute little fire monster creature cry, short raspy-squeaky growl that ends in a cheeky chirp, tiny ember crackle",
+    "p2": "adorable tiny lava imp monster, playful mini roar like a baby dragon puppy, with a soft fire puff"
+   }}
+  }
+ }
+}

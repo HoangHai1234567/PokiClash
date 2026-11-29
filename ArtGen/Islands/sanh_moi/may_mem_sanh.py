@@ -85,15 +85,20 @@ def ring_clouds(land, avoid, aspects, margin=480, seed=57, step=(196, 128)):
     return out
 
 
-def fog_clouds(poly, avoid, aspects, shape, seed, step=(165, 108)):
+def fog_clouds(poly, avoid, aspects, shape, seed, step=(165, 108), mask=None):
     """Mây che một đảo: tâm trong vùng (cách mép vùng >= 0,18 bề ngang để mây không tràn sang đảo bên cạnh quá bản cũ), rồi soát che
-    kín: điểm vùng nào chưa nằm trong 85% elip một đám thì thêm đám ở đó (tới khi kín hết, trừ khung bến tàu)."""
+    kín: điểm vùng nào chưa nằm trong 85% elip một đám thì thêm đám ở đó (tới khi kín hết, trừ khung bến tàu).
+    mask (đảo rời, --rieng): vùng là phần nhìn thấy của đảo thay cho đa giác poly."""
     rng = np.random.default_rng(seed)
     H, W = shape
-    pm = T.poly_mask(poly, shape)
+    pm = mask if mask is not None else T.poly_mask(poly, shape)
     dpoly = ndimage.distance_transform_edt(pm)
-    xs = [p[0] for p in poly]
-    ys = [p[1] for p in poly]
+    if mask is not None:
+        yy0, xx0 = np.nonzero(mask)
+        xs, ys = [xx0.min(), xx0.max()], [yy0.min(), yy0.max()]
+    else:
+        xs = [p[0] for p in poly]
+        ys = [p[1] for p in poly]
     out = []
 
     def ok_avoid(x, y, w, h):
@@ -105,7 +110,10 @@ def fog_clouds(poly, avoid, aspects, shape, seed, step=(165, 108)):
         row += 1
         for x in range(int(min(xs)) - 30, int(max(xs)) + 40, step[0]):
             jx, jy = x + off + rng.uniform(-28, 28), y + rng.uniform(-18, 18)
-            if not B.inside(poly, jx, jy):
+            if mask is not None:
+                if not mask[int(np.clip(jy, 0, H - 1)), int(np.clip(jx, 0, W - 1))]:
+                    continue
+            elif not B.inside(poly, jx, jy):
                 continue
             art = int(rng.integers(len(aspects)))
             w = rng.uniform(340, 420)
@@ -169,29 +177,65 @@ def draw(prev, cl, arts, alpha=255):
             prev.alpha_composite(im.crop((sx0, sy0, sx1, sy1)), (x0 + sx0, y0 + sy0))
 
 
+def rieng_masks(data, W, H):
+    """Đảo rời chồng lớp (dao_rieng/dua_vao_sanh.py): phần nhìn thấy của từng đảo ở cỡ ảnh nới W x H (đảo sau trong "islands" đè đảo
+    trước). Trả (đất = hợp mọi đảo kể cả vật trên biển, {hệ: khối nhìn thấy lớn nhất của đảo})."""
+    alphas = []
+    for isl in data["islands"]:
+        u0, v0, u1, v1 = isl["rect"]
+        a = Image.open(os.path.join(ART, isl["sprite"] + ".png")).convert("RGBA").getchannel("A")
+        x0, y0, x1, y1 = round(u0 * W), round(v0 * H), round(u1 * W), round(v1 * H)
+        m = np.zeros((H, W), bool)
+        m[y0:y1, x0:x1] = np.asarray(a.resize((x1 - x0, y1 - y0), Image.BILINEAR)) > 128
+        alphas.append((isl["zone"], m))
+    land = np.zeros((H, W), bool)
+    vis = {}
+    for i, (zone, m) in enumerate(alphas):
+        later = np.zeros((H, W), bool)
+        for _, m2 in alphas[i + 1:]:
+            later |= m2
+        v = m & ~later
+        lab, n = ndimage.label(v)
+        if n:
+            sizes = ndimage.sum(v, lab, range(1, n + 1))
+            v = lab == (int(np.argmax(sizes)) + 1)
+        vis[zone] = v
+        land |= m
+    return land, vis
+
+
 def main():
     ghi = "--ghi" in sys.argv
     arts = load_arts()
     aspects = [im.height / im.width for im in arts]
-    src0 = Image.open(B.SRC).convert("RGB")
-    src, fill = B.open_sea(src0)
-    fix = os.path.join(HERE, "bo_dao", "sua_bo_dao_1.png")
-    if os.path.exists(fix):
-        src.paste(Image.open(fix).convert("RGB").resize((src0.width, src0.height), Image.LANCZOS), (0, B.TOP))
-    W, H = src.size
+    path = os.path.join(ART, "hub_map.json")
+    data = json.load(open(path, encoding="utf-8"))
     avoid = [(x0, y0 + B.TOP, x1, y1 + B.TOP) for x0, y0, x1, y1 in B.AVOID]
-    land = T.land_mask(src)
+    if "--rieng" in sys.argv or data.get("layered"):
+        # đảo rời (2026-11-29): đất, vùng mây che lấy từ ảnh đảo trong hub_map.json, ảnh soi là world_map.png thu nửa
+        W, H = data["img"]
+        src = Image.open(os.path.join(ART, "world_map.png")).convert("RGB").resize((W, H), Image.LANCZOS)
+        land, vis = rieng_masks(data, W, H)
+        realm_src = [(r["zone"], None, vis.get(r["zone"])) for r in data["realms"]]
+    else:
+        src0 = Image.open(B.SRC).convert("RGB")
+        src, fill = B.open_sea(src0)
+        fix = os.path.join(HERE, "bo_dao", "sua_bo_dao_1.png")
+        if os.path.exists(fix):
+            src.paste(Image.open(fix).convert("RGB").resize((src0.width, src0.height), Image.LANCZOS), (0, B.TOP))
+        W, H = src.size
+        land = T.land_mask(src)
+        realm_src = [(zone, [(p[0], p[1] + B.TOP) for p in poly], None) for zone, at, poly in B.REALMS]
     ring = order(ring_clouds(land, avoid, aspects))
     realms = []
-    for i, (zone, at, poly) in enumerate(B.REALMS):
-        polys = [(p[0], p[1] + B.TOP) for p in poly]
-        cl = order(fog_clouds(polys, avoid, aspects, land.shape, 31 + i))
+    for i, (zone, polys, mask) in enumerate(realm_src):
+        if polys is None and mask is None:
+            continue
+        cl = order(fog_clouds(polys, avoid, aspects, land.shape, 31 + i, mask=mask))
         realms.append((zone, cl))
         print(zone, len(cl), "đám mây che")
     print("mây vành", len(ring), "đám")
 
-    path = os.path.join(ART, "hub_map.json")
-    data = json.load(open(path, encoding="utf-8"))
     old_ring = data.get("ring", [])
     # tờ soi: trái bản cũ (hình mây cũ), phải bản mới; trên: chỉ vành, dưới: vành + mây che
     pad = 240

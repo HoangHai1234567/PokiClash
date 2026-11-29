@@ -1,0 +1,100 @@
+[
+ {
+  "tuong": "phong_linh",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A real adult elephant trumpets loudly: three separate trumpet calls with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "moc_tinh",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A large tiger-like forest beast gives a deep, rounded, booming roar: three separate roars with a long pause between each. Low and full, not raspy, not hoarse.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "hai_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A colossal three-headed dragon calls out: high-pitched metallic chittering shrieks and cackling electric trills from several heads overlapping: three separate bursts with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "han_ngac",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A mythical icy phoenix-like bird gives a piercing, majestic screech with a cold ringing tail: three separate screeches with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "so_ngoc",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A small grumpy octopus creature makes soft wet bubbly gurgles and a low playful burble: three short calls with a long pause between each. Cute and mild, not aggressive.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "hoa_tinh",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A real tiger roars powerfully: three separate roars with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "cu_phu",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A huge heavy beast gives a deep, realistic, chest-rumbling roar with a gravelly rocky texture: three separate roars with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "thach_giai",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A big frog croaks: deep round ribbit croaks: three short croak calls with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "ca_den",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A small gruff deep-sea fish creature gives a light, playful, throaty pirate-like growl, a rolling rumble in the throat: three short growls with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "hoa_nhan",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A small lava-rock creature gives a light, low, crackling growl: three short growls with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "nham_than",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A small rock golem made of stone and flames gives a heavy, gravelly, rumbling stone grunt with a faint fire crackle: three short calls with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "lung_vuong",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A snake hisses: a sharp, sly hiss: three separate hisses with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "gio_loc",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A mythical phoenix screams: a soaring, warm, fiery, ringing bird cry: three separate cries with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "thanh_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience.] [A great eastern dragon roars: a deep, majestic, thunderous roar with a rolling growl: three separate roars with a long pause between each.] Creature sound only: no human voice, no speech, no words.",
+  "maxDuration": 10
+ }
+]

@@ -9,6 +9,7 @@
 //     thì chạm rương nào cũng mở một lần mọi rương đã tới giờ, quà gộp một hộp "Rương AFK ×n" (người dùng 2026-11-28; hộp mở rương dùng
 //     rig: nhắc, gồng, bật nắp).
 //   - Nút: Nhận mảnh (chính, xanh) và TV Tăng tốc ×2 (phụ, cam; đang tăng tốc thì ẩn, Nhận ra giữa). Luật chơi gom vào nút (i).
+//     Nhận xong mà khay còn rương thì hộp vẫn mở (người dùng 2026-11-29), khay trống mới đóng.
 // Nút có hình TV đi qua lớp Ads (giới hạn mỗi ngày; bản dev: quảng cáo giả lập 3 giây; chưa có SDK thì ẩn). Bi thụ động ở Cây bi.
 // Thẻ Phiêu Lưu: khay 5 ô, rương mở trong 1 giờ. Số liệu tự làm mới mỗi nửa giây khi hộp đang mở.
 // Prefab Assets/04 Prefabs/Dialogs/Afk (menu "PokiClash/Prefab/Hộp thoại và màn/AFK: hộp Đội tự đi ải", EditorTools.AfkDialogMenu),
@@ -321,7 +322,9 @@ namespace PokiClash
                 if (x.unlocked) App.Toasts.Show(Loc.F("Mở khóa {0}!", D.Hero(x.hero).name), App.Art.Icon("star"));
             // mảnh tướng toả ra từ nút Nhận rồi chui vào ô Tướng (RewardFly)
             if (shards > 0) RewardFly.Send(RewardFly.To.Heroes, App.Art.Icon("shard"), p.claim.transform.position, shards);
-            Close();
+            // còn rương trong khay (đang đếm, chờ hay mở được) thì giữ hộp để mở tiếp (người dùng 2026-11-29); khay trống mới đóng
+            if (S.afk.chests.Count > 0) Refresh();
+            else Close();
         }
 
         // sang đảo của ải đang AFK: chạm ải đã thắng, bấm "AFK ải này"

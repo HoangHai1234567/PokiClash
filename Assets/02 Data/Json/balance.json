@@ -1109,10 +1109,10 @@
    {"b": "dirt", "gx": 29, "gy": 29}
   ],
   "tiles": [
-   {"id": "dirt", "name": "Đất", "wood": 1},
-   {"id": "sand", "name": "Cát", "wood": 1},
-   {"id": "stone", "name": "Đường đá", "wood": 2, "ore": 1},
-   {"id": "water", "name": "Nước", "wood": 3, "block": true}
+   {"id": "dirt", "name": "Đất", "wood": 0},
+   {"id": "sand", "name": "Cát", "wood": 0},
+   {"id": "stone", "name": "Đường đá", "wood": 0, "ore": 0},
+   {"id": "water", "name": "Nước", "wood": 0, "block": true}
   ],
   "fishDeco": "cup_fish",
   "fish": [

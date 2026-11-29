@@ -1,0 +1,134 @@
+[
+ {
+  "file": "vong_ky_C_c1_1.mp3",
+  "tuong": "vong_ky",
+  "kieu": "C",
+  "tinh": "c1",
+  "id": "nVSjrkkYQD",
+  "dai": 4.0,
+  "tre": 0.04,
+  "rms": -22.7,
+  "dinh": -3.9
+ },
+ {
+  "file": "vong_ky_C_c1_2.mp3",
+  "tuong": "vong_ky",
+  "kieu": "C",
+  "tinh": "c1",
+  "id": "bxeTcWG5Y2",
+  "dai": 4.0,
+  "tre": 0.08,
+  "rms": -24.7,
+  "dinh": -3.9
+ },
+ {
+  "file": "vong_ky_C_c2_1.mp3",
+  "tuong": "vong_ky",
+  "kieu": "C",
+  "tinh": "c2",
+  "id": "fHWAZZwCDY",
+  "dai": 5.76,
+  "tre": 0.2,
+  "rms": -21.9,
+  "dinh": -2.4
+ },
+ {
+  "file": "vong_ky_C_c2_2.mp3",
+  "tuong": "vong_ky",
+  "kieu": "C",
+  "tinh": "c2",
+  "id": "bxeTc0n5Y2",
+  "dai": 5.12,
+  "tre": 0.2,
+  "rms": -23.8,
+  "dinh": -3.8
+ },
+ {
+  "file": "vong_ky_C_c3_1.mp3",
+  "tuong": "vong_ky",
+  "kieu": "C",
+  "tinh": "c3",
+  "id": "s7hoXkzl8e",
+  "dai": 5.44,
+  "tre": 0.11,
+  "rms": -24.2,
+  "dinh": -5.3
+ },
+ {
+  "file": "vong_ky_C_c3_2.mp3",
+  "tuong": "vong_ky",
+  "kieu": "C",
+  "tinh": "c3",
+  "id": "rg8eDbnxtc",
+  "dai": 5.12,
+  "tre": 0.11,
+  "rms": -25.4,
+  "dinh": -2.9
+ },
+ {
+  "file": "vong_ky_C_c4_1.mp3",
+  "tuong": "vong_ky",
+  "kieu": "C",
+  "tinh": "c4",
+  "id": "s7hoXrYl8e",
+  "dai": 4.72,
+  "tre": 0.12,
+  "rms": -22.1,
+  "dinh": -2.8
+ },
+ {
+  "file": "vong_ky_C_c4_2.mp3",
+  "tuong": "vong_ky",
+  "kieu": "C",
+  "tinh": "c4",
+  "id": "JNQahUYOq4",
+  "dai": 4.32,
+  "tre": 0.17,
+  "rms": -23.4,
+  "dinh": -3.9
+ },
+ {
+  "file": "ti_tach_C_c1_1.mp3",
+  "tuong": "ti_tach",
+  "kieu": "C",
+  "tinh": "c1",
+  "id": "CqcGALpEEy",
+  "dai": 3.92,
+  "tre": 0.09,
+  "rms": -21.1,
+  "dinh": -4.6
+ },
+ {
+  "file": "ti_tach_C_c1_2.mp3",
+  "tuong": "ti_tach",
+  "kieu": "C",
+  "tinh": "c1",
+  "id": "1lopD4Er4r",
+  "dai": 3.84,
+  "tre": 0.11,
+  "rms": -28.3,
+  "dinh": -10.2
+ },
+ {
+  "file": "quy_lava_C_c1_1.mp3",
+  "tuong": "quy_lava",
+  "kieu": "C",
+  "tinh": "c1",
+  "id": "gOaI82LSXO",
+  "dai": 5.36,
+  "tre": 0.0,
+  "rms": -27.7,
+  "dinh": -9.3
+ },
+ {
+  "file": "quy_lava_C_c1_2.mp3",
+  "tuong": "quy_lava",
+  "kieu": "C",
+  "tinh": "c1",
+  "id": "yiHCf0gPW9",
+  "dai": 4.96,
+  "tre": 0.11,
+  "rms": -32.8,
+  "dinh": -13.1
+ }
+]

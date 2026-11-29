@@ -445,26 +445,27 @@ namespace PokiClash.Tests
             var h = Home.Of(s, d, 0);
             Assert.AreEqual(2, c.tile);
             Assert.AreEqual(36, Home.TilesPerSide(c));
-            h.wood = 20;
-            h.ore = 2;
+            // lát ô miễn phí (người dùng 2026-11-29: giá bốn loại ô về 0 trong balance.json): không gỗ, không quặng vẫn lát được, không trừ gì
+            Assert.IsTrue(c.tiles.All(t => t.wood == 0 && t.ore == 0), "ô lát không tốn tài nguyên");
+            h.wood = 0;
+            h.ore = 0;
             // ô lát (22,26) = ô lưới 44..45 x 52..53: trống, trong khoảnh đầu
             Assert.AreEqual(HomeErr.Ok, Home.Paint(s, d, 22, 26, "dirt"));
-            Assert.AreEqual(19, h.wood);
+            Assert.AreEqual(0, h.wood);
             Assert.AreEqual("dirt", Home.TileAt(h, c, 22, 26));
             Assert.AreEqual(HomeErr.Busy, Home.CanPaint(s, d, 22, 26, "dirt"), "đã là đất");
             Assert.AreEqual(HomeErr.Locked, Home.CanPaint(s, d, 5, 15, "sand"), "ô rừng chưa mở");
             var main = B(s, "main");
             Assert.AreEqual(HomeErr.Overlap, Home.CanPaint(s, d, main.gx / 2 + 1, main.gy / 2 + 1, "sand"), "không lát dưới công trình");
             Assert.AreEqual(HomeErr.Ok, Home.Paint(s, d, 23, 26, "stone"));
-            Assert.AreEqual(1, h.ore);
+            Assert.AreEqual(0, h.ore);
             // nước chặn xây
             Assert.AreEqual(HomeErr.Ok, Home.Paint(s, d, 22, 27, "water"));
             Assert.AreEqual(HomeErr.Blocked, Home.CanPlace(s, d, "well", 44, 54));
-            double w0 = h.wood;
-            Assert.AreEqual(HomeErr.Ok, Home.Paint(s, d, 22, 27, "sand"), "lát đè: hoàn giá nước (3 gỗ), trả giá cát (1 gỗ)");
-            Assert.AreEqual(w0 + 3 - 1, h.wood);
+            Assert.AreEqual(HomeErr.Ok, Home.Paint(s, d, 22, 27, "sand"), "lát đè");
+            Assert.AreEqual(0, h.wood, "lát đè không trừ, không hoàn");
             Assert.AreEqual(HomeErr.Ok, Home.Paint(s, d, 22, 27, "grass"));
-            Assert.AreEqual(w0 + 3, h.wood, "xoá về cỏ: hoàn đủ, đổi ô không mất tài nguyên");
+            Assert.AreEqual(0, h.wood, "xoá về cỏ");
             Assert.IsNull(Home.TileAt(h, c, 22, 27));
             Assert.AreEqual(HomeErr.Ok, Home.CanPlace(s, d, "well", 44, 54));
             // không lát lên suối, hồ, mạch quặng

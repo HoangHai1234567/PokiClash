@@ -1,0 +1,344 @@
+{
+ "_ghi_chu": "Giọng đã chốt cho từng tướng (mã tướng trong heroes.json). Đường dẫn tính từ ArtGen/Sfx/giong. dang1 = bản riêng cho dạng đầu của tướng nhiều dạng (đổi tông giữ nhịp, cung); không có thì mọi dạng dùng chung. Đưa vào game: py -3 -I xuat_giong.py",
+ "tam_kiem": {
+  "ten": "Vong Kỵ",
+  "file": "thu_1129_3/chuan/vong_ky_C_c3_2__thep.ogg",
+  "goc": "thu_1129_3/raw/vong_ky_C_c3_2.mp3",
+  "cau": "The grave let me go... You will not be so lucky.",
+  "giong": "Lord Nytherion (ElevenLabs 524, eleven_v4, stability 0.5, tag [deep, slow, menacing voice])",
+  "xu_ly": "giáp thép: hạ 2 cung + cộng hưởng kim loại + dội (xu_ly.py loai thep, cung -2)",
+  "chot": "2026-11-29",
+  "dang1": {
+   "cung": 3,
+   "vi_sao": "dạng đầu Vong Kỵ Nhi non hơn (người dùng duyệt đề xuất 2026-11-29)"
+  }
+ },
+ "ti_tach": {
+  "ten": "Tí Tách",
+  "file": "thu_1129_6/chuan/ti_tach_C_h1_3.ogg",
+  "goc": "thu_1129_6/raw/ti_tach_C_h1_3.mp3",
+  "cau": "Hellooo!",
+  "giong": "Mike Rodent (ElevenLabs 521, eleven_v4, stability 0.4, tag [cute, cheerful])",
+  "xu_ly": "không nâng tông (chỉ cắt lặng, chuẩn âm lượng)",
+  "chot": "2026-11-29"
+ },
+ "su_tu_lua": {
+  "ten": "Tiểu Quỷ Lava",
+  "file": "thu_1129_6/chuan/quy_lava_C_f1_1.ogg",
+  "goc": "thu_1129_6/raw/quy_lava_C_f1_1.mp3",
+  "cau": "Fire!",
+  "giong": "Mike Rodent (ElevenLabs 521, eleven_v4, stability 0.4, tag [tiny voice, trying to sound tough and serious])",
+  "xu_ly": "không nâng tông (chỉ cắt lặng, chuẩn âm lượng)",
+  "chot": "2026-11-29"
+ },
+ "ho_khoan": {
+  "ten": "Sa Long",
+  "giong": "Seed Audio: Rok: tiny baby sandstone dragon creature, gravelly squeaky little voice, proud and playful",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/ho_khoan_S_seed_1__d1.ogg"
+ },
+ "ung_thep": {
+  "ten": "Pháo Giáp",
+  "giong": "Seed Audio: Bastion: huge armored siege beast, deep metallic rumbling growl, heavy and slow",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/ung_thep_S_seed_1__d1.ogg"
+ },
+ "long_vuot": {
+  "ten": "Long Vuốt",
+  "giong": "Seed Audio: Thornclaw: young leaf dragon, sharp hissing roar, fierce and proud",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/long_vuot_S_seed_1__d3.ogg"
+ },
+ "uyen_xa": {
+  "ten": "Uyên Xà",
+  "giong": "Seed Audio: Lumen: deep-sea lantern serpent, long eerie hiss with a soft rattle",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/uyen_xa_S_seed_1__d1.ogg"
+ },
+ "lien_kinh": {
+  "ten": "Thôn Kình",
+  "giong": "Seed Audio: Abyss: colossal faceless whale, deep echoing whale-song moan",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/lien_kinh_S_seed_1__d1.ogg"
+ },
+ "lan_hoa": {
+  "ten": "Hỏa Sơn Long",
+  "giong": "Seed Audio: Magmaw: huge two-horned volcano dinosaur, rumbling earth-shaking roar",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/lan_hoa_S_seed_1__d2.ogg"
+ },
+ "phu_van": {
+  "ten": "Sơn Viên",
+  "giong": "Seed Audio: Crag: four-armed stone ape, chest-thumping grunts and a big roar",
+  "chot": "2026-11-30",
+  "chon": [
+   "loat_seed/chuan/phu_van_S_seed_1__d2.ogg",
+   "loat_seed/chuan/phu_van_S_seed_1__d3.ogg"
+  ],
+  "ghi": "nhiều đoạn: game phát ngẫu nhiên"
+ },
+ "rua_nui": {
+  "ten": "Sa Trùng",
+  "giong": "Seed Audio: Dunemaw: giant sandworm, gritty grinding rumble and a hungry screech",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/rua_nui_S_seed_1__d1.ogg"
+ },
+ "ho_kim_cuong": {
+  "ten": "Bùn Ngoạm",
+  "giong": "Seed Audio: Sludge: mud monster, thick bubbling gulp and a sloppy growl",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/ho_kim_cuong_S_seed_1__d3.ogg"
+ },
+ "bo_cap": {
+  "ten": "Thiết Tinh",
+  "giong": "Seed Audio: Tink: tiny iron crystal spirit, bright tinkly little voice, gender-neutral, cheerful",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/bo_cap_S_seed_1__d3.ogg"
+ },
+ "bo_ngua": {
+  "ten": "Thiết Khoáng",
+  "giong": "Seed Audio: Dugg: small iron-ore mole spirit, chunky grumbly little voice, busy and eager",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/bo_ngua_S_seed_1__d2.ogg"
+ },
+ "phi_thuong": {
+  "ten": "Thiết Cưa",
+  "giong": "Seed Audio: Zik: small chainsaw-tailed critter, buzzy energetic little voice, cheeky boy",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/phi_thuong_S_seed_1__d2.ogg"
+ },
+ "tien_la": {
+  "ten": "Cầu Gai",
+  "giong": "Seed Audio: Pokey: round little cactus creature, hungry squishy cheerful voice, gender-neutral",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/tien_la_S_seed_1__d1.ogg"
+ },
+ "mam_u": {
+  "ten": "Mầm Ú",
+  "giong": "Seed Audio: Mupu: chubby seed sprout spirit, soft round sleepy-happy voice, gender-neutral",
+  "chot": "2026-11-30",
+  "chon": [
+   "loat_seed/chuan/mam_u_S_seed_1__d1.ogg",
+   "loat_seed/chuan/mam_u_S_seed_1__d2.ogg",
+   "loat_seed/chuan/mam_u_S_seed_1__d3.ogg"
+  ],
+  "ghi": "nhiều đoạn: game phát ngẫu nhiên"
+ },
+ "bom_la": {
+  "ten": "Lộc Phong",
+  "giong": "Seed Audio: Fawnlet: young wooden maple deer, light springy boyish voice, gentle and brave",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/bom_la_S_seed_1__d3.ogg"
+ },
+ "ha_ba": {
+  "ten": "Sò Ngoạm",
+  "giong": "Seed Audio: Shlup: mutant clam with a long tongue, wet snappy little voice, greedy",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/ha_ba_S_seed_1__d4.ogg"
+ },
+ "giong_bao": {
+  "ten": "Giông Bão",
+  "giong": "Seed Audio: Plitt: rain salamander, drizzly breezy voice, playful boy",
+  "chot": "2026-11-30",
+  "chon": [
+   "loat_seed/chuan/giong_bao_S_seed_1__d1.ogg",
+   "loat_seed/chuan/giong_bao_S_seed_1__d2.ogg",
+   "loat_seed/chuan/giong_bao_S_seed_1__d3.ogg"
+  ],
+  "ghi": "nhiều đoạn: game phát ngẫu nhiên"
+ },
+ "nham_than": {
+  "ten": "Nham Thần",
+  "giong": "Seed Audio (tiếng thú, không lời): gừ đá nặng hợp golem",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/nham_than_S_seed_1__d1.ogg"
+ },
+ "nguu_quyen": {
+  "ten": "Hỏa Quy",
+  "giong": "Seed Audio: Torum: slow stone turtle with a fire on its back, deep sleepy little voice, steady",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/nguu_quyen_S_seed_1__d1.ogg"
+ },
+ "thach_nhan": {
+  "ten": "Sọ Thạch",
+  "giong": "Seed Audio: Kromp: stubby baby horned dinosaur with a sandstone skull frill, chunky gruff little voice, stubborn and brave (bản cũ theo Quỷ Đá đã ẩn)",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/thach_nhan_S_seed_1__d1.ogg",
+  "ghi": "người dùng chọn bản theo mô tả Quỷ Đá (seed_1); có bản riêng Sọ Thạch seed_2 chưa nghe"
+ },
+ "cao_da": {
+  "ten": "Tê Thiềm",
+  "giong": "Seed Audio: Brrup: chunky rhino toad, croaky bouncy voice, eager to charge",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/cao_da_S_seed_1__d1.ogg"
+ },
+ "doc_giac": {
+  "ten": "Thiết Vệ",
+  "giong": "Seed Audio: Guardlet: small iron soldier with shield and spear, young boyish voice trying to sound tough",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/doc_giac_S_seed_1__d1.ogg"
+ },
+ "khien_bac": {
+  "ten": "Quỷ Xích",
+  "giong": "Seed Audio: Chainbelly: fat chain demon, gravelly jolly-menacing voice with a rumbling laugh",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/khien_bac_S_seed_1__d1.ogg"
+ },
+ "chien_than": {
+  "ten": "Sói Giáp",
+  "giong": "Seed Audio: Ironfang: armored wolf warrior, rough proud baritone with a growl in it",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/chien_than_S_seed_1__d1.ogg"
+ },
+ "thiet_phu": {
+  "ten": "Thần Cơ",
+  "giong": "Seed Audio: Colossus: ancient destruction machine, cold metallic robotic voice, flat and precise",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/thiet_phu_S_seed_1__d1.ogg"
+ },
+ "kim_nghe": {
+  "ten": "Nhật Vương",
+  "giong": "Seed Audio: Sunking: robot sun king, regal booming voice with a radiant metallic hum",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/kim_nghe_S_seed_1__d2.ogg"
+ },
+ "tho_hoang": {
+  "ten": "Voọc Tướng",
+  "giong": "Seed Audio: Leafblade: leaf-armored monkey swordsman, calm sharp young male voice, quiet confidence",
+  "chot": "2026-11-30",
+  "noi": [
+   "loat_seed/chuan/tho_hoang_S_seed_1__d1.ogg",
+   "loat_seed/chuan/tho_hoang_S_seed_1__d2.ogg"
+  ],
+  "ghi": "nối One leaf. + One cut. (người dùng dặn)"
+ },
+ "hong_lien": {
+  "ten": "Viêm Sư",
+  "giong": "Seed Audio: Pyro: young male fire mage, energetic theatrical voice, fiery and confident",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/hong_lien_S_seed_1__d1.ogg"
+ },
+ "giap_long": {
+  "ten": "Viêm Đao",
+  "giong": "Seed Audio: Cinderblade: fire demon carrying a giant blade, hungry gravelly snarl, menacing",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/giap_long_S_seed_1__d1.ogg"
+ },
+ "huyen_viem": {
+  "ten": "Viêm Dũng",
+  "giong": "Seed Audio: Kilnguard: terracotta soldier with a lava core, deep stony male voice, steady and grave",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/huyen_viem_S_seed_1__d1.ogg"
+ },
+ "hat_de": {
+  "ten": "Cổ Vương",
+  "giong": "Seed Audio: Old King: ancient stone king statue, slow ancient grand male voice, echoing",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/hat_de_S_seed_1__d1.ogg"
+ },
+ "kim_su": {
+  "ten": "Hỏa Cung",
+  "giong": "Seed Audio: Flick: small fire imp archer, cocky young boyish voice, quick",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/kim_su_S_seed_1__d1.ogg"
+ },
+ "gac_da": {
+  "ten": "Gạc Đá",
+  "giong": "Seed Audio: Antler: ancient antlered stone guardian, slow deep gentle male voice, mossy and wise",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/gac_da_S_seed_1__d2.ogg"
+ },
+ "giap_nham": {
+  "ten": "Thổ Tinh",
+  "giong": "Seed Audio: Terra: living rock planet, vast deep cosmic male voice, calm and immense",
+  "chot": "2026-11-30",
+  "file": "loat_seed/chuan/giap_nham_S_seed_1__d1.ogg"
+ },
+ "han_ngac": {
+  "ten": "Hàn Ngạc",
+  "file": "loat_seed_3/chuan/han_ngac_S_seed_1__d2.ogg",
+  "giong": "Seed Audio: icy sea-serpent dragon, rapid cackling bird-like screech, cold ringing echo",
+  "chot": "2026-11-30"
+ },
+ "gio_loc": {
+  "ten": "Linh Điểu",
+  "file": "loat_nguoi/chuan/gio_loc_S_tai_1.ogg",
+  "giong": "tiếng chim ưng người dùng tải (dragon-studio hawk call, có vẻ từ Pixabay)",
+  "chot": "2026-11-30",
+  "ghi": "người dùng: chỉ muốn tiếng chim ưng kêu"
+ },
+ "hai_long": {
+  "ten": "Hải Long",
+  "noi": [
+   "loat_seed_6/chuan/hai_long_S_seed_2__d1.ogg",
+   "loat_seed_6/chuan/hai_long_S_seed_2__d2.ogg"
+  ],
+  "giong": "Seed Audio: three-headed sea dragon, very low roar with rapid rattling tremolo + metallic screeches (theo số đo Ghidorah 2019)",
+  "chot": "2026-11-30",
+  "ghi": "người dùng: nối bản 2 đoạn 1 + đoạn 2"
+ },
+ "phong_linh": {
+  "ten": "Lâm Tượng",
+  "giong": "Seed Audio (tiếng thú, không lời): voi kêu",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/phong_linh_S_seed_1__d2.ogg"
+ },
+ "moc_tinh": {
+  "ten": "Giác Mộc",
+  "giong": "Seed Audio (tiếng thú, không lời): gầm ồm kiểu hổ, không khàn",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/moc_tinh_S_seed_1__d1.ogg"
+ },
+ "so_ngoc": {
+  "ten": "Bát Trảo",
+  "giong": "Seed Audio (tiếng thú, không lời): ọc ọc sủi bọt, bớt dữ",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/so_ngoc_S_seed_1__d2.ogg"
+ },
+ "hoa_tinh": {
+  "ten": "Bạch Viêm Hổ",
+  "giong": "Seed Audio (tiếng thú, không lời): hổ gầm thật",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/hoa_tinh_S_seed_1__d1.ogg"
+ },
+ "cu_phu": {
+  "ten": "Thiên Thạch Thú",
+  "giong": "Seed Audio (tiếng thú, không lời): gầm thật, chất đá",
+  "chot": "2026-11-30",
+  "chon": [
+   "loat_seed_2/chuan/cu_phu_S_seed_1__d1.ogg",
+   "loat_seed_2/chuan/cu_phu_S_seed_1__d2.ogg"
+  ],
+  "ghi": "nhiều đoạn: game phát ngẫu nhiên"
+ },
+ "thach_giai": {
+  "ten": "Thạch Giải",
+  "giong": "Seed Audio (tiếng thú, không lời): ếch kêu ộp",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/thach_giai_S_seed_1__d1.ogg"
+ },
+ "ca_den": {
+  "ten": "Hải Đăng",
+  "giong": "Seed Audio (tiếng thú, không lời): gừ nhẹ kiểu cướp biển",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/ca_den_S_seed_1__d1.ogg"
+ },
+ "hoa_nhan": {
+  "ten": "Hỏa Nhãn",
+  "giong": "Seed Audio (tiếng thú, không lời): gừ nhẹ",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/hoa_nhan_S_seed_1__d1.ogg"
+ },
+ "lung_vuong": {
+  "ten": "Sa Tích",
+  "giong": "Seed Audio (tiếng thú, không lời): rắn rít",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/lung_vuong_S_seed_1__d2.ogg"
+ },
+ "thanh_long": {
+  "ten": "Thanh Long",
+  "giong": "Seed Audio (tiếng thú, không lời): rồng gầm",
+  "chot": "2026-11-30",
+  "file": "loat_seed_2/chuan/thanh_long_S_seed_1__d1.ogg"
+ }
+}

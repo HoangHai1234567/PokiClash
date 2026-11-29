@@ -461,6 +461,9 @@ namespace PokiClash.UI
         // cụm múi mây (x, y, bán kính), nét lw, tông sáng dời (lx, lên) × deep, arcs: đường chia múi
         public void PaintBlob(List<Vector3> cs, float lw, float lx, float deep, bool arcs) => Blob(cs, lw, lx, deep, arcs, fill, dust);
 
+        // như PaintBlob, tông tối riêng (bọt sóng thanh tải: kem + lam nhạt thay giấy sẫm)
+        public void PaintBlob(List<Vector3> cs, float lw, float lx, float deep, bool arcs, Color shadeC) => Blob(cs, lw, lx, deep, arcs, fill, shadeC);
+
         // nét gấp khúc màu nhấn (đầu tròn)
         public void PaintAccentLine(List<Vector2> pts, float w) => Stroke(pts, false, w, accent, Tex.Fill);
 
@@ -495,6 +498,7 @@ namespace PokiClash.UI
             public float size;
             public Vector3[] lobes; // (góc, khoảng, bán kính) + pha, tốc trong lobeExtra
             public Vector2[] extra;
+            public Color? shade; // tông tối (null: giấy sẫm dust)
             static readonly List<Vector3> cs = new List<Vector3>();
 
             public override void Draw(SakugaFx f, float k)
@@ -510,12 +514,12 @@ namespace PokiClash.UI
                     cs.Add(new Vector3(c.x + Mathf.Cos(a) * d, c.y + Mathf.Sin(a) * d + Out(k) * 5 * K * e.y,
                         l.z * grow * die * (1 + Mathf.Sin(t * 9 + e.x) * 0.05f)));
                 }
-                f.Blob(cs, 1.5f * K, 0.5f, 1.5f, size > 6.5f * K, f.fill, f.dust);
+                f.Blob(cs, 1.5f * K, 0.5f, 1.5f, size > 6.5f * K, f.fill, shade ?? f.dust);
             }
         }
 
         // bụi mây: múi phồng lên có nảy, cuộn, co nhỏ rồi mất (vel: đơn vị CSS mỗi giây, y lên trên)
-        public void Puff(Vector2 p, int n = 5, float size = 13, Vector2? vel = null, float life = 0.8f, float spread = 1)
+        public void Puff(Vector2 p, int n = 5, float size = 13, Vector2? vel = null, float life = 0.8f, float spread = 1, Color? shade = null)
         {
             size *= K;
             var v = (vel ?? new Vector2(0, 18)) * K;
@@ -528,7 +532,7 @@ namespace PokiClash.UI
                 lobes[i] = new Vector3((i - 1f) / n * TAU + Rnd(0, 0.6f), Rnd(0.25f, 0.9f) * size * spread, Rnd(0.55f, 1f) * size);
                 extra[i] = new Vector2(Rnd(0, TAU), Rnd(0.6f, 1.3f));
             }
-            Add(new PuffFx { p = p, vel = v, size = size, lobes = lobes, extra = extra }, life);
+            Add(new PuffFx { p = p, vel = v, size = size, lobes = lobes, extra = extra, shade = shade }, life);
         }
 
         sealed class BurstFx : Fx
@@ -763,6 +767,17 @@ namespace PokiClash.UI
                 float a = Mathf.PI / 2 + Rnd(-1.1f, 1.1f), v = Rnd(100, 210) * K;
                 Add(new DropFx { p = p + new Vector2(0, 6 * K), vel = Dir(a) * v, r0 = Rnd(2, 4) * K, grav = 520 * K, water = wc, foam = fc }, life * Rnd(0.8f, 1.15f));
             }
+        }
+
+        // giọt nước toé (hình lệ như giọt của Splash) bay theo hướng dir ± spread (rad, y lên trên), tốc speed px CSS / giây
+        public void Drops(Vector2 p, int n = 3, float dir = Mathf.PI / 2, float spread = 0.6f, float speed = 150, float size = 3, float life = 0.6f,
+            Color? water = null, Color? foam = null)
+        {
+            var wc = water ?? this.water;
+            var fc = foam ?? fill;
+            for (int i = 0; i < n; i++)
+                Add(new DropFx { p = p, vel = Dir(dir + Rnd(-spread, spread)) * speed * Rnd(0.7f, 1.2f) * K, r0 = size * Rnd(0.7f, 1.2f) * K, grav = 520 * K, water = wc, foam = fc },
+                    life * Rnd(0.8f, 1.15f));
         }
 
         sealed class SlashFx : Fx

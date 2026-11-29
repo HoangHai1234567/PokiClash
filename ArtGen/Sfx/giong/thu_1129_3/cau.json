@@ -1,0 +1,44 @@
+{
+ "tieu_de": "Giọng tướng thử lượt 3: câu ngầu kiểu thoại LoL",
+ "gioi_thieu_html": "<p>Một câu khi vào sân / xem tướng, viết theo cách thoại tướng LoL (học phong cách thoại của Mordekaiser: câu ngắn, hai vế đối nhau, mệnh lệnh, khinh miệt; chủ đề cái chết, thép, thống trị). Câu là của mình, không chép câu LoL. <b>Vong Kỵ</b>: giọng trầm kiểu Mordekaiser, 4 câu × 2 giọng; mỗi bản có thêm <b>giáp thép</b> (hạ 2 cung + cộng hưởng kim loại + dội) và <b>giáp thép nặng</b> (hạ 3 cung + lớp trầm một quãng tám), làm bằng xử lý, không tốn credit. Tí Tách, Quỷ Lava: mỗi con một câu ngầu để so với bản dễ thương lượt 2.</p>",
+ "tinh": {"c1": "Câu 1", "c2": "Câu 2", "c3": "Câu 3", "c4": "Câu 4"},
+ "kieu": {"C": "Tiếng Anh, kiểu thoại LoL"},
+ "bien_the": {"thep": "giáp thép", "thep_nang": "giáp thép nặng"},
+ "tuong": {
+  "vong_ky": {
+   "id_game": "tam_kiem",
+   "ten": "Vong Kỵ", "he": "Kim", "mo_ta": "Kỵ sĩ cổ đại bị nguyền, giọng trầm kim loại kiểu Mordekaiser",
+   "giong": "Malgorn the Hollow (trầm, cổ xưa) / Lord Nytherion (trầm, ra lệnh)",
+   "am_B": "không dùng",
+   "cot_truyen": "Kỵ sĩ của một vương quốc đã mất, chết rồi bò dậy khỏi mồ; giờ cưỡi ngựa chiến đấu tiếp.",
+   "giong_ban": {"C": ["Malgorn the Hollow", "Lord Nytherion"]},
+   "cau": {"C": {
+    "c1": "[deep, slow, menacing voice] Death tried. Death failed.",
+    "c2": "[deep, slow, menacing voice] My kingdom is dust. My blade is not.",
+    "c3": "[deep, slow, menacing voice] The grave let me go... You will not be so lucky.",
+    "c4": "[deep, slow, menacing voice] I ride again... and the living tremble."
+   }},
+   "nghia_C": {
+    "c1": "Cái chết đã thử. Cái chết đã thua.",
+    "c2": "Vương quốc của ta thành tro bụi. Lưỡi kiếm của ta thì không.",
+    "c3": "Nấm mồ đã tha ta... Ngươi sẽ không may mắn như vậy đâu.",
+    "c4": "Ta lại lên ngựa... và kẻ sống phải run sợ."
+   }
+  },
+  "ti_tach": {
+   "ten": "Tí Tách", "he": "Thủy", "mo_ta": "Võ sĩ giọt mưa; dạng 2 Sóng Thần",
+   "giong": "Lila Kim / Tessa Morgan", "am_B": "không dùng",
+   "giong_ban": {"C": ["Lila Kim", "Tessa Morgan"]},
+   "cau": {"C": {"c1": "[calm, confident] Every storm... begins with a single drop."}},
+   "nghia_C": {"c1": "Mọi cơn bão... đều bắt đầu từ một giọt mưa."}
+  },
+  "quy_lava": {
+   "id_game": "su_tu_lua",
+   "ten": "Tiểu Quỷ Lava", "he": "Hỏa", "mo_ta": "Quỷ lửa cầm khiên; dạng 2 Hiệp Sĩ Dung Nham",
+   "giong": "Mike Rodent / Old Pip Quickroot", "am_B": "không dùng",
+   "giong_ban": {"C": ["Mike Rodent", "Old Pip Quickroot"]},
+   "cau": {"C": {"c1": "[sly, menacing chuckle] Heh. Born in fire... built to burn."}},
+   "nghia_C": {"c1": "Hừ. Sinh ra trong lửa... sinh ra để thiêu đốt."}
+  }
+ }
+}

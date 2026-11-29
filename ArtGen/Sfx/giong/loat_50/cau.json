@@ -1,0 +1,1004 @@
+{
+ "tieu_de": "Giọng tướng loạt 47 con: một câu vào sân / xem tướng",
+ "gioi_thieu_html": "<p>Nhóm <b>nhóc</b>: 1–3 từ, giọng nam trẻ (Mike Rodent / Noel Wagner), có bản <b>+3 cung</b> (cũng là bản cho dạng 1). Nhóm <b>ngầu</b>: câu kiểu thoại LoL, giọng trầm; tướng hệ Kim có bản <b>giáp thép</b>, các hệ khác có bản <b>trầm −2 cung</b>. Mỗi tướng 2 giọng.</p>",
+ "tinh": {
+  "vao": "Vào sân / xem tướng"
+ },
+ "kieu": {
+  "C": "Tiếng Anh"
+ },
+ "bien_the": {
+  "g3": "+3 cung",
+  "thep": "giáp thép",
+  "t2": "trầm −2 cung"
+ },
+ "tuong": {
+  "bo_cap": {
+   "ten": "Thiết Tinh",
+   "he": "Kim",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Shiny!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Lấp lánh!"
+   }
+  },
+  "bo_ngua": {
+   "ten": "Thiết Khoáng",
+   "he": "Kim",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Dig dig!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Đào đào!"
+   }
+  },
+  "doc_giac": {
+   "ten": "Thiết Vệ",
+   "he": "Kim",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[tiny voice, trying to sound tough and serious] On guard!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Thủ thế!"
+   }
+  },
+  "phi_thuong": {
+   "ten": "Thiết Cưa",
+   "he": "Kim",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Buzz buzz!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Rè rè!"
+   }
+  },
+  "tien_la": {
+   "ten": "Cầu Gai",
+   "he": "Mộc",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Nom nom!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Măm măm!"
+   }
+  },
+  "mam_u": {
+   "ten": "Mầm Ú",
+   "he": "Mộc",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Sprout!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Nảy mầm!"
+   }
+  },
+  "bom_la": {
+   "ten": "Lộc Phong",
+   "he": "Mộc",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Hop hop!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Nhảy nhảy!"
+   }
+  },
+  "thach_giai": {
+   "ten": "Thạch Giải",
+   "he": "Thủy",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Snip snip!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Kẹp kẹp!"
+   }
+  },
+  "ca_den": {
+   "ten": "Hải Đăng",
+   "he": "Thủy",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Lights on!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Bật đèn!"
+   }
+  },
+  "ha_ba": {
+   "ten": "Sò Ngoạm",
+   "he": "Thủy",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Chomp!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Đớp!"
+   }
+  },
+  "giong_bao": {
+   "ten": "Giông Bão",
+   "he": "Thủy",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Rain, rain!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Mưa ơi, mưa!"
+   }
+  },
+  "hoa_nhan": {
+   "ten": "Hỏa Nhãn",
+   "he": "Hỏa",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] I see you!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Thấy rồi nhé!"
+   }
+  },
+  "kim_su": {
+   "ten": "Hỏa Cung",
+   "he": "Hỏa",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Bullseye!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Trúng hồng tâm!"
+   }
+  },
+  "nham_than": {
+   "ten": "Nham Thần",
+   "he": "Hỏa",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[tiny voice, trying to sound tough and serious] Magma!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Dung nham!"
+   }
+  },
+  "nguu_quyen": {
+   "ten": "Hỏa Quy",
+   "he": "Hỏa",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[tiny voice, trying to sound tough and serious] Slow... and steady!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Chậm... mà chắc!"
+   }
+  },
+  "thach_nhan": {
+   "ten": "Quỷ Đá",
+   "he": "Thổ",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Rock on!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Quẩy lên!"
+   }
+  },
+  "lung_vuong": {
+   "ten": "Sa Tích",
+   "he": "Thổ",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Sneaky!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Rón rén!"
+   }
+  },
+  "cao_da": {
+   "ten": "Tê Thiềm",
+   "he": "Thổ",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cute, cheerful] Ribbit... charge!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Ộp... xông lên!"
+   }
+  },
+  "ho_khoan": {
+   "ten": "Sa Long",
+   "he": "Thổ",
+   "mo_ta": "nhóm nhóc",
+   "giong": "Mike Rodent / Noel Wagner",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Mike Rodent",
+     "Noel Wagner"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[tiny voice, trying to sound tough and serious] Rawr!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Gràooo!"
+   }
+  },
+  "khien_bac": {
+   "ten": "Quỷ Xích",
+   "he": "Kim",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Jace Bryan Hammond / Malgorn the Hollow",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Jace Bryan Hammond",
+     "Malgorn the Hollow"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[gravelly, menacing laugh] Chains for everyone!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Xích cho tất cả!"
+   }
+  },
+  "chien_than": {
+   "ten": "Sói Giáp",
+   "he": "Kim",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Jace Bryan Hammond / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Jace Bryan Hammond",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] The pack never falls."
+    }
+   },
+   "nghia_C": {
+    "vao": "Bầy sói không bao giờ gục."
+   }
+  },
+  "thiet_phu": {
+   "ten": "Thần Cơ",
+   "he": "Kim",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Axel Virex / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Axel Virex",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cold, robotic voice] Target found. Erase."
+    }
+   },
+   "nghia_C": {
+    "vao": "Đã thấy mục tiêu. Xóa sổ."
+   }
+  },
+  "ung_thep": {
+   "ten": "Pháo Giáp",
+   "he": "Kim",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Walls fall. I do not."
+    }
+   },
+   "nghia_C": {
+    "vao": "Tường thành sụp. Ta thì không."
+   }
+  },
+  "kim_nghe": {
+   "ten": "Nhật Vương",
+   "he": "Kim",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Axel Virex / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Axel Virex",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[cold, robotic voice] Bow to the sun."
+    }
+   },
+   "nghia_C": {
+    "vao": "Cúi đầu trước Mặt Trời."
+   }
+  },
+  "gac_da": {
+   "ten": "Gạc Đá",
+   "he": "Mộc",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Keaton Chandler Palmer / Eldros the Wise",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Keaton Chandler Palmer",
+     "Eldros the Wise"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, calm, ancient voice] The forest... remembers."
+    }
+   },
+   "nghia_C": {
+    "vao": "Khu rừng... vẫn nhớ."
+   }
+  },
+  "phong_linh": {
+   "ten": "Lâm Tượng",
+   "he": "Mộc",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Keaton Chandler Palmer / Eldros the Wise",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Keaton Chandler Palmer",
+     "Eldros the Wise"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, calm, ancient voice] The forest marches with me."
+    }
+   },
+   "nghia_C": {
+    "vao": "Cả khu rừng hành quân cùng ta."
+   }
+  },
+  "gio_loc": {
+   "ten": "Linh Điểu",
+   "he": "Mộc",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Keaton Chandler Palmer / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Keaton Chandler Palmer",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[proud, soaring voice] Wings of the wild!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Đôi cánh của hoang dã!"
+   }
+  },
+  "long_vuot": {
+   "ten": "Long Vuốt",
+   "he": "Mộc",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] My claws never dull."
+    }
+   },
+   "nghia_C": {
+    "vao": "Vuốt ta không bao giờ cùn."
+   }
+  },
+  "tho_hoang": {
+   "ten": "Voọc Tướng",
+   "he": "Mộc",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Jace Bryan Hammond / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Jace Bryan Hammond",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[calm, sharp voice] One leaf. One cut."
+    }
+   },
+   "nghia_C": {
+    "vao": "Một chiếc lá. Một nhát chém."
+   }
+  },
+  "moc_tinh": {
+   "ten": "Giác Mộc",
+   "he": "Mộc",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Keaton Chandler Palmer / Eldros the Wise",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Keaton Chandler Palmer",
+     "Eldros the Wise"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, calm, ancient voice] Roots run deeper than fear."
+    }
+   },
+   "nghia_C": {
+    "vao": "Rễ cắm sâu hơn nỗi sợ."
+   }
+  },
+  "thanh_long": {
+   "ten": "Thanh Long",
+   "he": "Mộc",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Lord Nytherion / Malgorn the Hollow",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Lord Nytherion",
+     "Malgorn the Hollow"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Thunder answers my call."
+    }
+   },
+   "nghia_C": {
+    "vao": "Sấm sét đáp lời ta."
+   }
+  },
+  "hai_long": {
+   "ten": "Hải Long",
+   "he": "Thủy",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Many heads. One hunger."
+    }
+   },
+   "nghia_C": {
+    "vao": "Nhiều đầu. Một cơn đói."
+   }
+  },
+  "han_ngac": {
+   "ten": "Hàn Ngạc",
+   "he": "Thủy",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Cold jaws. Colder heart."
+    }
+   },
+   "nghia_C": {
+    "vao": "Hàm lạnh. Tim còn lạnh hơn."
+   }
+  },
+  "so_ngoc": {
+   "ten": "Bát Trảo",
+   "he": "Thủy",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Eight arms. No mercy."
+    }
+   },
+   "nghia_C": {
+    "vao": "Tám tay. Không khoan nhượng."
+   }
+  },
+  "uyen_xa": {
+   "ten": "Uyên Xà",
+   "he": "Thủy",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[low, hissing whisper] Follow the light... down."
+    }
+   },
+   "nghia_C": {
+    "vao": "Đi theo ánh sáng... xuống sâu."
+   }
+  },
+  "lien_kinh": {
+   "ten": "Thôn Kình",
+   "he": "Thủy",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] The deep swallows all."
+    }
+   },
+   "nghia_C": {
+    "vao": "Vực sâu nuốt chửng tất cả."
+   }
+  },
+  "hong_lien": {
+   "ten": "Viêm Sư",
+   "he": "Hỏa",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Jace Bryan Hammond / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Jace Bryan Hammond",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[confident, fiery] Feel the flame!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Hãy cảm nhận ngọn lửa!"
+   }
+  },
+  "giap_long": {
+   "ten": "Viêm Đao",
+   "he": "Hỏa",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Jace Bryan Hammond / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Jace Bryan Hammond",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] My blade is hungry."
+    }
+   },
+   "nghia_C": {
+    "vao": "Lưỡi đao của ta đang đói."
+   }
+  },
+  "huyen_viem": {
+   "ten": "Viêm Dũng",
+   "he": "Hỏa",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Clay cracks. Fire endures."
+    }
+   },
+   "nghia_C": {
+    "vao": "Đất sét nứt. Lửa còn mãi."
+   }
+  },
+  "hoa_tinh": {
+   "ten": "Bạch Viêm Hổ",
+   "he": "Hỏa",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Jace Bryan Hammond / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Jace Bryan Hammond",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] The white flame hunts."
+    }
+   },
+   "nghia_C": {
+    "vao": "Ngọn lửa trắng đi săn."
+   }
+  },
+  "lan_hoa": {
+   "ten": "Hỏa Sơn Long",
+   "he": "Hỏa",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] The mountain wakes!"
+    }
+   },
+   "nghia_C": {
+    "vao": "Ngọn núi thức giấc!"
+   }
+  },
+  "phu_van": {
+   "ten": "Sơn Viên",
+   "he": "Thổ",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Jace Bryan Hammond / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Jace Bryan Hammond",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Four fists. Zero fear."
+    }
+   },
+   "nghia_C": {
+    "vao": "Bốn nắm đấm. Không chút sợ."
+   }
+  },
+  "hat_de": {
+   "ten": "Cổ Vương",
+   "he": "Thổ",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Lord Nytherion / Malgorn the Hollow",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Lord Nytherion",
+     "Malgorn the Hollow"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, calm, ancient voice] Stone kings never fall."
+    }
+   },
+   "nghia_C": {
+    "vao": "Vua đá không bao giờ ngã."
+   }
+  },
+  "rua_nui": {
+   "ten": "Sa Trùng",
+   "he": "Thổ",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] The sands... hunger."
+    }
+   },
+   "nghia_C": {
+    "vao": "Cát... đang đói."
+   }
+  },
+  "ho_kim_cuong": {
+   "ten": "Bùn Ngoạm",
+   "he": "Thổ",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Malgorn the Hollow / Lord Nytherion",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Malgorn the Hollow",
+     "Lord Nytherion"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Everything sinks."
+    }
+   },
+   "nghia_C": {
+    "vao": "Mọi thứ đều chìm."
+   }
+  },
+  "cu_phu": {
+   "ten": "Thiên Thạch Thú",
+   "he": "Thổ",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Lord Nytherion / Malgorn the Hollow",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Lord Nytherion",
+     "Malgorn the Hollow"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] I fell from the stars."
+    }
+   },
+   "nghia_C": {
+    "vao": "Ta rơi xuống từ các vì sao."
+   }
+  },
+  "giap_nham": {
+   "ten": "Thổ Tinh",
+   "he": "Thổ",
+   "mo_ta": "nhóm ngầu",
+   "giong": "Lord Nytherion / Malgorn the Hollow",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "C": [
+     "Lord Nytherion",
+     "Malgorn the Hollow"
+    ]
+   },
+   "cau": {
+    "C": {
+     "vao": "[deep, slow, menacing voice] Worlds orbit me."
+    }
+   },
+   "nghia_C": {
+    "vao": "Các thế giới xoay quanh ta."
+   }
+  }
+ }
+}

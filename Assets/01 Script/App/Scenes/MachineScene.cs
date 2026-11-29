@@ -248,6 +248,9 @@ namespace PokiClash
 
         // "làm nút ấn khi thả bóng to hơn chút nữa, làm nó sáng lên để người chơi biết là ấn được": nút PUSH to thêm PushGrow; quầng
         // sáng mềm cộng sáng (pk_g_quang, material UIAdditive) sau vòm, thở khi bấm được (hết bi / hết lượt đợt thì tắt).
+        // Bản hải trình (2026-11-29 "nút thả bi chưa khớp với máy"): vòm là con cỡ cố định trong vùng bấm, MachineV2Menu đặt đúng cỡ trong
+        // vành bánh lái vẽ trên tủ, nên không phóng nút lúc chạy (phóng thì vòm trồi lên dải đỏ, lệch phải); bản casino (vòm căng theo nút)
+        // giữ cách cũ.
         const float PushGrow = 1.16f;
         Vector2 dropHome, dropPosHome;
         UnityEngine.UI.Image pushGlow;
@@ -256,14 +259,19 @@ namespace PokiClash
         {
             if (!p.dropDome || !V2) return;
             var dr = p.drop.Rect;
-            if (dropHome == Vector2.zero)
+            var dome = p.dropDome.rectTransform;
+            bool fixedDome = dome.anchorMin == dome.anchorMax;
+            if (!fixedDome)
             {
-                dropHome = dr.sizeDelta;
-                dropPosHome = dr.anchoredPosition;
+                if (dropHome == Vector2.zero)
+                {
+                    dropHome = dr.sizeDelta;
+                    dropPosHome = dr.anchoredPosition;
+                }
+                // to lên từ chân nút (mép dưới đứng yên, khỏi đè thanh túi bi bên dưới)
+                dr.sizeDelta = dropHome * PushGrow;
+                dr.anchoredPosition = dropPosHome + new Vector2(0, dr.pivot.y * (dr.sizeDelta.y - dropHome.y));
             }
-            // to lên từ chân nút (mép dưới đứng yên, khỏi đè thanh túi bi bên dưới)
-            dr.sizeDelta = dropHome * PushGrow;
-            dr.anchoredPosition = dropPosHome + new Vector2(0, dr.pivot.y * (dr.sizeDelta.y - dropHome.y));
             if (pushGlow) return;
             var go = new GameObject("sang_nut", typeof(RectTransform), typeof(CanvasRenderer), typeof(UnityEngine.UI.Image));
             go.layer = dr.gameObject.layer;
@@ -271,8 +279,17 @@ namespace PokiClash
             rt.SetParent(p.dropDome.transform.parent, false);
             rt.SetSiblingIndex(p.dropDome.transform.GetSiblingIndex()); // ngay sau vòm (dưới vòm)
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-            rt.anchoredPosition = p.dropDome.rectTransform.anchoredPosition;
-            rt.sizeDelta = dropHome * PushGrow * 1.45f;
+            if (fixedDome)
+            {
+                // giữa vòm (vòm neo giữa vùng bấm, gốc ở chân vòm)
+                rt.anchoredPosition = dome.anchoredPosition + (new Vector2(0.5f, 0.5f) - dome.pivot) * dome.sizeDelta;
+                rt.sizeDelta = dome.sizeDelta * PushGrow * 1.45f;
+            }
+            else
+            {
+                rt.anchoredPosition = dome.anchoredPosition;
+                rt.sizeDelta = dropHome * PushGrow * 1.45f;
+            }
             pushGlow = go.GetComponent<UnityEngine.UI.Image>();
             pushGlow.sprite = Art("pk_g_quang");
             pushGlow.material = Resources.Load<Material>("UIAdditive");

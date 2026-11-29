@@ -1,0 +1,40 @@
+{
+ "ti_tach": {
+  "C": [
+   {
+    "ma": "c4",
+    "loai": "cung",
+    "cung": 4
+   },
+   {
+    "ma": "c7",
+    "loai": "cung",
+    "cung": 7
+   },
+   {
+    "ma": "g5",
+    "loai": "doi",
+    "cung": 5
+   }
+  ]
+ },
+ "quy_lava": {
+  "C": [
+   {
+    "ma": "c4",
+    "loai": "cung",
+    "cung": 4
+   },
+   {
+    "ma": "c7",
+    "loai": "cung",
+    "cung": 7
+   },
+   {
+    "ma": "g5",
+    "loai": "doi",
+    "cung": 5
+   }
+  ]
+ }
+}

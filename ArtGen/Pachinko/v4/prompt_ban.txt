@@ -1,0 +1,40 @@
+Bàn điều khiển giả 3D thay phần dưới tủ hải trình (2026-11-29 tối)
+Người dùng: "chỗ gắn nút không có logic gì cả, tự nhiên lòi ra cái nút ở đấy; bạn xem kĩ clash of critters, phần dưới của máy họ làm
+kiểu giả 3D nên góc nhìn của cái nút bấm mới hợp lý, xem kĩ rồi gen lại".
+
+Học từ máy bi Clash of Critters (chỉ soi cục bộ D:\CrittersRipper: txsc_pinball_desk2.png, analysis_ui/over_8.0.png; không gửi hình
+của họ lên Magnific, prompt không nhắc tên game): mặt chơi đứng thẳng; dưới hàng ô là bàn điều khiển nhô về phía người xem, thấy
+mặt bàn nằm ngang (rất dẹt vì phối cảnh) có núm nhỏ, rồi mặt trước đứng; nút PUSH đứng trên mặt bàn nên nhìn từ trên thấy đỉnh vòm,
+bệ xanh ôm chân nút chạy xuống mép bàn; nút cược đứng trên đế riêng trên mặt bàn; đỉnh nút chạm đáy hàng ô.
+
+Magnific GPT 2.6, 1720 x 600 (đúng tỉ lệ vùng thay trên ảnh thân máy: (0,1565)-(1360,2040)), quality high, nền trong suốt, 95 credit.
+Lưu: ArtGen/Pachinko/tai_ve/hai_trinh/ban_dieu_khien.png. Ghép vào thân máy + đo lại bóng gờ đế:
+py -3 -I ArtGen/Pachinko/v2/cat_v2.py --chi-than-may, rồi menu PokiClash/Prefab/Máy bi/bố cục bản 2 (concept 2).
+Số đo trên ảnh 1720 x 600: dải đỏ y 0–60; mặt bàn ~40–220; ổ đồng vành x 655–1065 y 108–215, lòng x 708–1012 y 128–188; mép bàn
+220–250; bệ đồng x 720–1000 y 250–365; dải đỏ đáy ~505–560. Đổi ra px khối: x = 30 + 0,593 x, y = 1283,75 + 0,593 y.
+
+Ảnh mẫu (dựng trong scratchpad rồi tải lên):
+image 1 = Temp/PokiShots/dau_may/1_khung_1080x1920_a.png thu 720x1280: màn máy bi hiện tại (bối cảnh)
+image 2 = khung bố cục 1720x600 vẽ bằng PIL: 1 dải đỏ, 2 mặt bàn ván gỗ nhìn từ trên, 3 ổ đồng trống, 4 mặt trước, 5 bệ đồng,
+          6 và 7 vùng ván trơn cho viên cược / khay / hai thanh, 8 mỏ neo, trụ góc, đế đỏ + chân
+image 3 = Assets/03 Art/Pachinko/pk_than_may_v2.png (bản cũ) cắt (0,1380)-(1360,2040) trên nền trắng: phần dưới tủ cũ
+
+===== PROMPT =====
+Image 1 = the whole pinball machine screen of a cute hand-drawn mobile game: a ship-themed cabinet (teal planks, brass bands, red rails with cream bulbs) standing on a wooden pier. Image 2 = the exact layout of the new part to draw (a wireframe: numbered zones, the numbers, words and blue boxes are only notes, never draw them). Image 3 = the current lower part of the cabinet (keep its colours, pen and paper; but its flat upright plank wall with a ship's wheel painted on it is WRONG and must be replaced).
+
+Draw ONLY the new lower part of the cabinet, below the row of five slots: a front CONSOLE in fake 3D, like a desk sticking out toward the viewer. The playfield above stays upright; the camera looks slightly down at this console, so we see its flat horizontal TOP SURFACE (foreshortened) and, under its front edge, its upright FRONT FACE. Follow image 2 exactly: same zones, same positions and proportions, filling the whole image width.
+
+Zones (left and right as seen by the viewer):
+1. Top band, touching the top edge of the image across the full width: the red rail with a row of round cream bulbs and thin brass trim, exactly like the red rail in image 3. It is upright (the bottom of the playfield frame).
+2. TOP SURFACE of the console desk, between the two corner posts: a flat horizontal deck of warm honey-coloured wooden planks running away from the viewer (plank lines slightly converging toward the back), so it clearly reads as a desk top seen from above. Keep it calm: only a small coiled rope near the left end and a small brass compass dial near the right end, nothing in the middle.
+3. In the middle of the desk top: an EMPTY round brass socket seen from above: a flat elliptical brass ring plate with small rivets around it and a dark round recess inside. Nothing stands in it (the game places its own push button there).
+4. Under the desk: a rounded brass-trimmed front lip, then the upright FRONT FACE of painted teal-green planks with brass rivets, with a rope garland hanging in loops just under the lip, like image 3.
+5. On the front face right under the socket: a brass mount plate, slightly narrower at the bottom, with rivets: the front of the socket's mount.
+6. and 7. Plain teal planks only (the game puts its own frames and bars there): no frames, no panels, no portholes, no text.
+8. A small golden anchor in the bottom-left corner of the front face, like image 3.
+Corner posts at the far left and far right: teal posts with brass bands and round brass caps, from the base up to the level of the desk top.
+Bottom: a red base strip with small brass studs, and two short red feet at the bottom corners, like image 3; transparent between the feet.
+
+No ship's wheel. No push button. No text, no numbers, no labels. Fully transparent background outside the cabinet shape.
+
+STYLE (very important): exactly the hand-drawn style of images 1 and 3: wobbly dark-brown ink outline about 7 px thick at this image size, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, one flat colour per area, slightly rough paper feel, chunky cute shapes. Not vector, not glossy, not 3D render. No drop shadows, no cast shadows, no gradients, no glow, no white highlights.

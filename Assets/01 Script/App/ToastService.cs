@@ -1,6 +1,7 @@
 // Thông báo ngắn ở phía trên, diễn theo <sakuga-toast> của repo sakuga-vfx (MIT; 2026-11-28, người dùng: "gắn hiệu ứng sakuga cho
 // thông báo"): lao vào từ trái, kéo dài theo tốc độ (lò xo 280, 18), vạch tốc độ sau đuôi → đáp: chùm vạch, ba cụm bụi dưới chân, mảnh,
-// nêm, chữ SKID! chấm, hai cung rung → đứng HoldT giây → co nhỏ biến mất (lò xo 500) kèm một cụm bụi, không mờ dần.
+// nêm, hai cung rung → đứng HoldT giây → co nhỏ biến mất (lò xo 500) kèm một cụm bụi, không mờ dần.
+// Không có chữ SKID! (người dùng bỏ 2026-11-29: chưa hợp theme).
 // Mỗi thông báo là một bản sao prefab Assets/04 Prefabs/Dialogs/ThongBao (giấy nhớ vàng băng keo hồng). Hiệu ứng vẽ trên lớp
 // Kit/SakugaLop dưới "Thong bao" của App (không có lớp thì vẫn bay, đáp, co như trên, chỉ không có hiệu ứng).
 // Chống dồn (người dùng dặn 2026-11-04, bấm liên tục ở máy bi, bảng chặng): thông báo cùng nội dung đang hiện thì không sinh thêm,
@@ -179,7 +180,7 @@ namespace PokiClash
             else if (e.state == 3 && e.ss.x < 0.03f) e.state = 0;
         }
 
-        // đáp: chùm vạch, bụi dưới chân, mảnh, nêm, SKID!, cung rung (số đo của repo, px CSS × K)
+        // đáp: chùm vạch, bụi dưới chân, mảnh, nêm, cung rung (số đo của repo, px CSS × K)
         void Land(Entry e)
         {
             e.state = 2;
@@ -195,7 +196,6 @@ namespace PokiClash
             f.Puff(c + new Vector2(w / 2 + 8 * K, -10 * K), 3, 7, new Vector2(20, 18), 0.6f);
             f.Shards(c + new Vector2(-w / 2, -12 * K), 4, 190, 4, 0.75f, Mathf.PI - 0.5f, 1.6f);
             f.Ticks(c + new Vector2(30 * K, -h / 2 - 12 * K), 2, 4, 16, -0.5f);
-            f.Word(SkWord.Skid, c + new Vector2(-34 * K, 58 * K), 124, 0.1f, 0.95f);
             f.Wob(c + new Vector2(w / 2 + 6 * K, 0), 1);
         }
 

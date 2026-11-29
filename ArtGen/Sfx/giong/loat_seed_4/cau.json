@@ -1,0 +1,58 @@
+{
+ "tieu_de": "Gen lại lần 3: Hải Long (tiếng cười rít Ghidorah, tinh chỉnh), Linh Điểu (chim ưng)",
+ "gioi_thieu_html": "<p>Chỉ Seed Audio (bỏ ElevenLabs). Mỗi con 2 bản 10 giây, mỗi bản kêu 3 lần, đã cắt đoạn.</p>",
+ "tinh": {
+  "seed": "Vào sân / xem tướng"
+ },
+ "kieu": {
+  "S": "Seed Audio"
+ },
+ "bien_the": {
+  "d1": "đoạn 1",
+  "d2": "đoạn 2",
+  "d3": "đoạn 3",
+  "d4": "đoạn 4",
+  "d5": "đoạn 5",
+  "d6": "đoạn 6",
+  "d7": "đoạn 7",
+  "d8": "đoạn 8"
+ },
+ "tuong": {
+  "hai_long": {
+   "ten": "Hải Long",
+   "he": "Thủy",
+   "mo_ta": "tiếng cười rít Ghidorah, tinh chỉnh",
+   "giong": "bản 1: chỉ tiếng cười rít thuần (nhanh, có nhịp, kim loại chao); bản 2: một đầu dẫn, hai đầu đáp khẽ thấp hơn",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "bản 1 · cười rít thuần",
+     "bản 2 · 1 đầu dẫn + 2 đầu đáp"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "không sấm rền, không chồng đầu ồn ào"
+    }
+   }
+  },
+  "gio_loc": {
+   "ten": "Linh Điểu",
+   "he": "Mộc",
+   "mo_ta": "chim ưng rít",
+   "giong": "bản 1: diều hâu rít khàn sắc, tụt giọng; bản 2: đại bàng rít vang vách núi",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "S": [
+     "bản 1 · diều hâu",
+     "bản 2 · đại bàng vang vách núi"
+    ]
+   },
+   "cau": {
+    "S": {
+     "seed": "tiếng chim ưng thật"
+    }
+   }
+  }
+ }
+}

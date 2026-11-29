@@ -83,11 +83,12 @@ namespace PokiClash.EditorTools
             }
             foreach (var (name, file) in Sfx) Put(baked.sfx, name, $"{Root}/Sfx/{file}");
             foreach (var k in Music) Put(baked.music, k, $"{Root}/Music/bgm_{k}.mp3");
+            int voices = ImportVoices(baked);
             EditorUtility.SetDirty(baked);
             AssetDatabase.SaveAssets();
 
             bool added = AddChannels();
-            Debug.Log($"[Âm thanh] Đã nạp {Sfx.Length} tiếng, {Music.Length} bài nhạc vào BakedArt" +
+            Debug.Log($"[Âm thanh] Đã nạp {Sfx.Length} tiếng, {Music.Length} bài nhạc, {voices} câu thoại tướng vào BakedArt" +
                       (added ? "; thêm kênh nhạc vào prefab App" : "; prefab App đã có kênh nhạc") +
                       (missing > 0 ? $"; THIẾU {missing} file (xem lỗi)" : ""));
         }
@@ -113,6 +114,39 @@ namespace PokiClash.EditorTools
             imp.ClearSampleSettingOverride("iOS");
             imp.SaveAndReimport();
             return true;
+        }
+
+        // thoại tướng (2026-11-29, ArtGen/Sfx/giong/xuat_giong.py): mọi voice_*.ogg ở Assets/03 Art/Audio/Voice, tên tiếng = tên file
+        // (voice_<mã tướng>, bản dạng đầu voice_<mã>_1; HeroVoice). Giọng nói: mono, 22 kHz, Vorbis 50 %, nén trong bộ nhớ (khoảng 50 câu
+        // vài giây, giải nén lúc nạp sẽ tốn RAM). Câu đã bỏ khỏi thư mục thì gỡ khỏi BakedArt.
+        static int ImportVoices(BakedArt baked)
+        {
+            var have = new HashSet<string>();
+            foreach (var guid in AssetDatabase.FindAssets("voice_ t:AudioClip", new[] { $"{Root}/Voice" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                string name = System.IO.Path.GetFileNameWithoutExtension(path);
+                if (!name.StartsWith(HeroVoice.Prefix)) continue;
+                var imp = AssetImporter.GetAtPath(path) as AudioImporter;
+                if (!imp) continue;
+                imp.forceToMono = true;
+                imp.loadInBackground = false;
+                var s = imp.defaultSampleSettings;
+                s.loadType = AudioClipLoadType.CompressedInMemory;
+                s.compressionFormat = AudioCompressionFormat.Vorbis;
+                s.quality = 0.5f;
+                s.preloadAudioData = true;
+                s.sampleRateSetting = AudioSampleRateSetting.OverrideSampleRate;
+                s.sampleRateOverride = 22050;
+                imp.defaultSampleSettings = s;
+                imp.ClearSampleSettingOverride("Android");
+                imp.ClearSampleSettingOverride("iOS");
+                imp.SaveAndReimport();
+                Put(baked.sfx, name, path);
+                have.Add(name);
+            }
+            baked.sfx.RemoveAll(c => c.name != null && c.name.StartsWith(HeroVoice.Prefix) && !have.Contains(c.name));
+            return have.Count;
         }
 
         static void Put(List<BakedArt.ClipItem> list, string name, string path)

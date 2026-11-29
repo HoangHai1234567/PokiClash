@@ -73,6 +73,7 @@ namespace PokiClash.EditorTools
             {
                 Object.DestroyImmediate(root);
             }
+            SakugaKitMenu.PatchBootTitle(); // thanh tải lướt sóng (SakugaProgress) mất khi dựng lại từ đầu: gắn lại
             var prefab = AssetDatabase.LoadAssetAtPath<BootTitle>(PrefabPath);
             var appRoot = PrefabUtility.LoadPrefabContents(AppPath);
             try

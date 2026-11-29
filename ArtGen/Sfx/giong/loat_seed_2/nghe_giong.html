@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giọng tướng thử</title>
+<style>
+:root{--nen:#f6f1e7;--giay:#fffdf8;--chu:#2b2420;--mo:#7a6d62;--vien:#d9cdbd;--nhan:#9a4f2a;--tag:#8a7f75}
+@media (prefers-color-scheme:dark){:root{--nen:#1d1a17;--giay:#26221e;--chu:#eee6dc;--mo:#a89b8e;--vien:#3d362f;--nhan:#e09a6f;--tag:#8f8478}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.5 system-ui,"Segoe UI",sans-serif;padding:20px 16px 120px}
+main{max-width:1180px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+.dau p{margin:4px 0;color:var(--mo)}
+.tuong{background:var(--giay);border:1px solid var(--vien);border-radius:10px;padding:14px 16px;margin:18px 0}
+h2{margin:0 0 4px;font-size:19px} h2 small{font-weight:400;color:var(--mo);font-size:14px}
+.meta,.ct{margin:2px 0 8px;color:var(--mo);font-size:13.5px}
+.dau_tuong{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.anh{display:flex;gap:6px}
+.anh figure{margin:0;text-align:center;width:88px}
+.anh img{width:88px;height:110px;object-fit:contain;background:var(--nen);border:1px solid var(--vien);border-radius:8px}
+.anh figcaption{font-size:11px;color:var(--mo);line-height:1.2;margin-top:2px}
+.bang{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:760px}
+th,td{border-top:1px solid var(--vien);padding:8px;vertical-align:top;text-align:left}
+thead th{font-size:13px;color:var(--mo);font-weight:600}
+tbody th{width:110px;font-size:13.5px}
+td{width:30%}
+.cau{font-weight:600;margin-bottom:2px} .cau.prompt{font-weight:400;font-size:12.5px;color:var(--mo);font-style:italic}
+.tag{font-weight:400;color:var(--tag);font-size:12px}
+.nghia{font-size:12.5px;color:var(--mo);margin-bottom:4px}
+.ban{display:flex;align-items:center;gap:6px;margin:4px 0;flex-wrap:wrap}
+.nhan{font-size:12px;color:var(--nhan);min-width:120px}
+audio{height:30px;width:210px;max-width:100%}
+.raw{font-size:11px;color:var(--mo)}
+.chot{position:fixed;left:0;right:0;bottom:0;background:var(--giay);border-top:1px solid var(--vien);padding:10px 16px}
+.chot .trong{max-width:1180px;margin:0 auto;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.chot select,.chot input[type=text]{font:inherit;padding:4px 6px;background:var(--nen);color:var(--chu);border:1px solid var(--vien);border-radius:6px}
+.chot input[type=text]{flex:1;min-width:200px}
+button{font:inherit;padding:6px 14px;border-radius:6px;border:1px solid var(--nhan);background:var(--nhan);color:#fff;cursor:pointer}
+#ra{width:100%;margin-top:6px;display:none;font:12px monospace;background:var(--nen);color:var(--chu);border:1px solid var(--vien)}
+</style></head><body><main>
+<div class="dau">
+ <h1>Giọng tướng: 11 con còn lại cần chọn</h1>
+ <p>Gen lại theo góp ý 30/11. Tiếng quái thú chỉ là tiếng thú, không nói thành chữ (không còn "grah", "blub"). Mỗi bản 10 giây, 3 lần kêu, đã cắt thành đoạn.</p>
+ <p>Tick những bản ưng, chọn kiểu chốt ở thanh dưới, rồi bấm <b>Chép lựa chọn</b> và dán vào chat.</p>
+</div>
+
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/phong_linh_1/phong_linh_1_portrait.png" alt="Tượng Mầm" loading="lazy"><figcaption>Tượng Mầm</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/phong_linh_2/phong_linh_2_portrait.png" alt="Lâm Tượng" loading="lazy"><figcaption>Lâm Tượng</figcaption></figure></div><div>
+ <h2>Lâm Tượng <small>Mộc · voi kêu</small></h2>
+ <p class="meta"><b>Giọng:</b> A real adult elephant trumpets loudly: three separate trumpet calls with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">voi kêu</div><label class="ban"><input type="checkbox" value="phong_linh_S_seed_1"><span class="nhan">cả bản 10 giây · 9.9s</span><audio controls preload="none" src="chuan/phong_linh_S_seed_1.ogg"></audio><a class="raw" href="raw/phong_linh_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="phong_linh_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 0.9s</span><audio controls preload="none" src="chuan/phong_linh_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="phong_linh_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 1.9s</span><audio controls preload="none" src="chuan/phong_linh_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="phong_linh_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 1.8s</span><audio controls preload="none" src="chuan/phong_linh_S_seed_1__d3.ogg"></audio></label><label class="ban"><input type="checkbox" value="phong_linh_S_seed_1__d4"><span class="nhan">cả bản 10 giây · đoạn 4 · 1.3s</span><audio controls preload="none" src="chuan/phong_linh_S_seed_1__d4.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/giac_moc_1/giac_moc_1_portrait.png" alt="Giác Mộc Non" loading="lazy"><figcaption>Giác Mộc Non</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/giac_moc_2/giac_moc_2_portrait.png" alt="Giác Mộc" loading="lazy"><figcaption>Giác Mộc</figcaption></figure></div><div>
+ <h2>Giác Mộc <small>Mộc · gầm ồm kiểu hổ, không khàn</small></h2>
+ <p class="meta"><b>Giọng:</b> A large tiger-like forest beast gives a deep, rounded, booming roar: three separate roars with a long pause between each. Low and full, not raspy, not hoarse.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">gầm ồm kiểu hổ, không khàn</div><label class="ban"><input type="checkbox" value="moc_tinh_S_seed_1"><span class="nhan">cả bản 10 giây · 9.8s</span><audio controls preload="none" src="chuan/moc_tinh_S_seed_1.ogg"></audio><a class="raw" href="raw/moc_tinh_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="moc_tinh_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 2.0s</span><audio controls preload="none" src="chuan/moc_tinh_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="moc_tinh_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 2.1s</span><audio controls preload="none" src="chuan/moc_tinh_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="moc_tinh_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 2.1s</span><audio controls preload="none" src="chuan/moc_tinh_S_seed_1__d3.ogg"></audio></label><label class="ban"><input type="checkbox" value="moc_tinh_S_seed_1__d4"><span class="nhan">cả bản 10 giây · đoạn 4 · 0.4s</span><audio controls preload="none" src="chuan/moc_tinh_S_seed_1__d4.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/so_ngoc_1/so_ngoc_1_portrait.png" alt="Trảo Nhi" loading="lazy"><figcaption>Trảo Nhi</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/so_ngoc_2/so_ngoc_2_portrait.png" alt="Bát Trảo" loading="lazy"><figcaption>Bát Trảo</figcaption></figure></div><div>
+ <h2>Bát Trảo <small>Thủy · ọc ọc sủi bọt, bớt dữ</small></h2>
+ <p class="meta"><b>Giọng:</b> A small grumpy octopus creature makes soft wet bubbly gurgles and a low playful burble: three short calls with a long pause between each. Cute and mild, not aggressive.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">ọc ọc sủi bọt, bớt dữ</div><label class="ban"><input type="checkbox" value="so_ngoc_S_seed_1"><span class="nhan">cả bản 10 giây · 9.8s</span><audio controls preload="none" src="chuan/so_ngoc_S_seed_1.ogg"></audio><a class="raw" href="raw/so_ngoc_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="so_ngoc_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 2.3s</span><audio controls preload="none" src="chuan/so_ngoc_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="so_ngoc_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 2.2s</span><audio controls preload="none" src="chuan/so_ngoc_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="so_ngoc_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 2.3s</span><audio controls preload="none" src="chuan/so_ngoc_S_seed_1__d3.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/hoa_ho_non/hoa_ho_non_portrait.png" alt="Viêm Hổ Nhi" loading="lazy"><figcaption>Viêm Hổ Nhi</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/hoa_ho_1/hoa_ho_1_portrait.png" alt="Bạch Viêm Hổ" loading="lazy"><figcaption>Bạch Viêm Hổ</figcaption></figure></div><div>
+ <h2>Bạch Viêm Hổ <small>Hỏa · hổ gầm thật</small></h2>
+ <p class="meta"><b>Giọng:</b> A real tiger roars powerfully: three separate roars with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">hổ gầm thật</div><label class="ban"><input type="checkbox" value="hoa_tinh_S_seed_1"><span class="nhan">cả bản 10 giây · 7.9s</span><audio controls preload="none" src="chuan/hoa_tinh_S_seed_1.ogg"></audio><a class="raw" href="raw/hoa_tinh_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="hoa_tinh_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 5.0s</span><audio controls preload="none" src="chuan/hoa_tinh_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="hoa_tinh_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 1.2s</span><audio controls preload="none" src="chuan/hoa_tinh_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="hoa_tinh_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 0.7s</span><audio controls preload="none" src="chuan/hoa_tinh_S_seed_1__d3.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/tinh_hach_non/tinh_hach_non_portrait.png" alt="Thiên Thạch Thú Non" loading="lazy"><figcaption>Thiên Thạch Thú Non</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/tinh_hach_1/tinh_hach_1_portrait.png" alt="Thiên Thạch Thú" loading="lazy"><figcaption>Thiên Thạch Thú</figcaption></figure></div><div>
+ <h2>Thiên Thạch Thú <small>Thổ · gầm thật, chất đá</small></h2>
+ <p class="meta"><b>Giọng:</b> A huge heavy beast gives a deep, realistic, chest-rumbling roar with a gravelly rocky texture: three separate roars with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">gầm thật, chất đá</div><label class="ban"><input type="checkbox" value="cu_phu_S_seed_1"><span class="nhan">cả bản 10 giây · 8.5s</span><audio controls preload="none" src="chuan/cu_phu_S_seed_1.ogg"></audio><a class="raw" href="raw/cu_phu_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="cu_phu_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 1.4s</span><audio controls preload="none" src="chuan/cu_phu_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="cu_phu_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 2.7s</span><audio controls preload="none" src="chuan/cu_phu_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="cu_phu_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 3.2s</span><audio controls preload="none" src="chuan/cu_phu_S_seed_1__d3.ogg"></audio></label><label class="ban"><input type="checkbox" value="cu_phu_S_seed_1__d4"><span class="nhan">cả bản 10 giây · đoạn 4 · 1.3s</span><audio controls preload="none" src="chuan/cu_phu_S_seed_1__d4.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/thach_giai_1/thach_giai_1_portrait.png" alt="Thạch Giải" loading="lazy"><figcaption>Thạch Giải</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/thach_giai_2/thach_giai_2_portrait.png" alt="Thạch Thành Giải" loading="lazy"><figcaption>Thạch Thành Giải</figcaption></figure></div><div>
+ <h2>Thạch Giải <small>Thủy · ếch kêu ộp</small></h2>
+ <p class="meta"><b>Giọng:</b> A big frog croaks: deep round ribbit croaks: three short croak calls with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">ếch kêu ộp</div><label class="ban"><input type="checkbox" value="thach_giai_S_seed_1"><span class="nhan">cả bản 10 giây · 9.9s</span><audio controls preload="none" src="chuan/thach_giai_S_seed_1.ogg"></audio><a class="raw" href="raw/thach_giai_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="thach_giai_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 0.7s</span><audio controls preload="none" src="chuan/thach_giai_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="thach_giai_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 0.6s</span><audio controls preload="none" src="chuan/thach_giai_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="thach_giai_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 0.6s</span><audio controls preload="none" src="chuan/thach_giai_S_seed_1__d3.ogg"></audio></label><label class="ban"><input type="checkbox" value="thach_giai_S_seed_1__d4"><span class="nhan">cả bản 10 giây · đoạn 4 · 0.6s</span><audio controls preload="none" src="chuan/thach_giai_S_seed_1__d4.ogg"></audio></label><label class="ban"><input type="checkbox" value="thach_giai_S_seed_1__d5"><span class="nhan">cả bản 10 giây · đoạn 5 · 0.7s</span><audio controls preload="none" src="chuan/thach_giai_S_seed_1__d5.ogg"></audio></label><label class="ban"><input type="checkbox" value="thach_giai_S_seed_1__d6"><span class="nhan">cả bản 10 giây · đoạn 6 · 0.7s</span><audio controls preload="none" src="chuan/thach_giai_S_seed_1__d6.ogg"></audio></label><label class="ban"><input type="checkbox" value="thach_giai_S_seed_1__d7"><span class="nhan">cả bản 10 giây · đoạn 7 · 0.3s</span><audio controls preload="none" src="chuan/thach_giai_S_seed_1__d7.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/ca_den_1/ca_den_1_portrait.png" alt="Lồng Đèn" loading="lazy"><figcaption>Lồng Đèn</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/ca_den_2/ca_den_2_portrait.png" alt="Hải Đăng" loading="lazy"><figcaption>Hải Đăng</figcaption></figure></div><div>
+ <h2>Hải Đăng <small>Thủy · gừ nhẹ kiểu cướp biển</small></h2>
+ <p class="meta"><b>Giọng:</b> A small gruff deep-sea fish creature gives a light, playful, throaty pirate-like growl, a rolling rumble in the throat: three short growls with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">gừ nhẹ kiểu cướp biển</div><label class="ban"><input type="checkbox" value="ca_den_S_seed_1"><span class="nhan">cả bản 10 giây · 8.9s</span><audio controls preload="none" src="chuan/ca_den_S_seed_1.ogg"></audio><a class="raw" href="raw/ca_den_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="ca_den_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 2.0s</span><audio controls preload="none" src="chuan/ca_den_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="ca_den_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 1.8s</span><audio controls preload="none" src="chuan/ca_den_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="ca_den_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 1.9s</span><audio controls preload="none" src="chuan/ca_den_S_seed_1__d3.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/hoa_nhan_1/hoa_nhan_1_portrait.png" alt="Nhãn Than" loading="lazy"><figcaption>Nhãn Than</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/hoa_nhan_2/hoa_nhan_2_portrait.png" alt="Hỏa Nhãn" loading="lazy"><figcaption>Hỏa Nhãn</figcaption></figure></div><div>
+ <h2>Hỏa Nhãn <small>Hỏa · gừ nhẹ</small></h2>
+ <p class="meta"><b>Giọng:</b> A small lava-rock creature gives a light, low, crackling growl: three short growls with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">gừ nhẹ</div><label class="ban"><input type="checkbox" value="hoa_nhan_S_seed_1"><span class="nhan">cả bản 10 giây · 9.9s</span><audio controls preload="none" src="chuan/hoa_nhan_S_seed_1.ogg"></audio><a class="raw" href="raw/hoa_nhan_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="hoa_nhan_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 2.4s</span><audio controls preload="none" src="chuan/hoa_nhan_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="hoa_nhan_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 4.5s</span><audio controls preload="none" src="chuan/hoa_nhan_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="hoa_nhan_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 1.0s</span><audio controls preload="none" src="chuan/hoa_nhan_S_seed_1__d3.ogg"></audio></label><label class="ban"><input type="checkbox" value="hoa_nhan_S_seed_1__d4"><span class="nhan">cả bản 10 giây · đoạn 4 · 0.6s</span><audio controls preload="none" src="chuan/hoa_nhan_S_seed_1__d4.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/nham_than_1/nham_than_1_portrait.png" alt="Nham Con" loading="lazy"><figcaption>Nham Con</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/nham_than_2/nham_than_2_portrait.png" alt="Nham Thần" loading="lazy"><figcaption>Nham Thần</figcaption></figure></div><div>
+ <h2>Nham Thần <small>Hỏa · gừ đá nặng hợp golem</small></h2>
+ <p class="meta"><b>Giọng:</b> A small rock golem made of stone and flames gives a heavy, gravelly, rumbling stone grunt with a faint fire crackle: three short calls with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">gừ đá nặng hợp golem</div><label class="ban"><input type="checkbox" value="nham_than_S_seed_1"><span class="nhan">cả bản 10 giây · 9.9s</span><audio controls preload="none" src="chuan/nham_than_S_seed_1.ogg"></audio><a class="raw" href="raw/nham_than_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="nham_than_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 1.8s</span><audio controls preload="none" src="chuan/nham_than_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="nham_than_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 2.1s</span><audio controls preload="none" src="chuan/nham_than_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="nham_than_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 2.2s</span><audio controls preload="none" src="chuan/nham_than_S_seed_1__d3.ogg"></audio></label><label class="ban"><input type="checkbox" value="nham_than_S_seed_1__d4"><span class="nhan">cả bản 10 giây · đoạn 4 · 2.3s</span><audio controls preload="none" src="chuan/nham_than_S_seed_1__d4.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/than_lan_cat_1/than_lan_cat_1_portrait.png" alt="Sa Tích Nhi" loading="lazy"><figcaption>Sa Tích Nhi</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/than_lan_cat_2/than_lan_cat_2_portrait.png" alt="Sa Tích" loading="lazy"><figcaption>Sa Tích</figcaption></figure></div><div>
+ <h2>Sa Tích <small>Thổ · rắn rít</small></h2>
+ <p class="meta"><b>Giọng:</b> A snake hisses: a sharp, sly hiss: three separate hisses with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">rắn rít</div><label class="ban"><input type="checkbox" value="lung_vuong_S_seed_1"><span class="nhan">cả bản 10 giây · 9.9s</span><audio controls preload="none" src="chuan/lung_vuong_S_seed_1.ogg"></audio><a class="raw" href="raw/lung_vuong_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="lung_vuong_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 2.5s</span><audio controls preload="none" src="chuan/lung_vuong_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="lung_vuong_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 1.5s</span><audio controls preload="none" src="chuan/lung_vuong_S_seed_1__d2.ogg"></audio></label><label class="ban"><input type="checkbox" value="lung_vuong_S_seed_1__d3"><span class="nhan">cả bản 10 giây · đoạn 3 · 2.1s</span><audio controls preload="none" src="chuan/lung_vuong_S_seed_1__d3.ogg"></audio></label><label class="ban"><input type="checkbox" value="lung_vuong_S_seed_1__d4"><span class="nhan">cả bản 10 giây · đoạn 4 · 3.6s</span><audio controls preload="none" src="chuan/lung_vuong_S_seed_1__d4.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+<section class="tuong">
+ <div class="dau_tuong"><div class="anh"><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/moc_vuong_d1/moc_vuong_d1_portrait.png" alt="Thanh Long Con" loading="lazy"><figcaption>Thanh Long Con</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/moc_vuong_d2/moc_vuong_d2_portrait.png" alt="Thanh Long" loading="lazy"><figcaption>Thanh Long</figcaption></figure><figure><img src="../../../../Assets/03%20Art/Heroes/Resources/moc_vuong_1/moc_vuong_1_portrait.png" alt="Lôi Thanh Long" loading="lazy"><figcaption>Lôi Thanh Long</figcaption></figure></div><div>
+ <h2>Thanh Long <small>Mộc · rồng gầm</small></h2>
+ <p class="meta"><b>Giọng:</b> A great eastern dragon roars: a deep, majestic, thunderous roar with a rolling growl: three separate roars with a long pause between each.</p>
+ </div></div>
+ <div class="bang"><table>
+  <thead><tr><th></th><th>S · Tiếng (Seed Audio)</th></tr></thead>
+  <tbody><tr><th>Vào sân / xem tướng</th><td><div class="cau">rồng gầm</div><label class="ban"><input type="checkbox" value="thanh_long_S_seed_1"><span class="nhan">cả bản 10 giây · 9.8s</span><audio controls preload="none" src="chuan/thanh_long_S_seed_1.ogg"></audio><a class="raw" href="raw/thanh_long_S_seed_1.mp3" title="bản gốc chưa xử lý">gốc</a></label><label class="ban"><input type="checkbox" value="thanh_long_S_seed_1__d1"><span class="nhan">cả bản 10 giây · đoạn 1 · 3.2s</span><audio controls preload="none" src="chuan/thanh_long_S_seed_1__d1.ogg"></audio></label><label class="ban"><input type="checkbox" value="thanh_long_S_seed_1__d2"><span class="nhan">cả bản 10 giây · đoạn 2 · 3.1s</span><audio controls preload="none" src="chuan/thanh_long_S_seed_1__d2.ogg"></audio></label></td></tr></tbody>
+ </table></div>
+</section>
+</main>
+<div class="chot"><div class="trong">
+ <label>Tướng thú dùng kiểu <select id="thu"><option value="">?</option><option>A</option><option>B</option><option>C</option><option value="B+A">B chen gầm A</option></select></label>
+ <label>Tướng dạng người <select id="nguoi"><option value="">?</option><option>A</option><option>B</option><option>C</option></select></label>
+ <input type="text" id="ghi" placeholder="Ghi chú (giọng nào chưa hợp, câu nào dài...)">
+ <button id="chep">Chép lựa chọn</button>
+ <textarea id="ra" rows="3" readonly></textarea>
+</div></div>
+<script>
+document.querySelectorAll('audio').forEach(a=>a.addEventListener('play',()=>document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause()})));
+document.getElementById('chep').onclick=async()=>{
+ const chon=[...document.querySelectorAll('input[type=checkbox]:checked')].map(c=>c.value);
+ const s='loat_seed_2 | thu='+document.getElementById('thu').value+' | nguoi='+document.getElementById('nguoi').value+
+   ' | chon='+chon.join(',')+' | ghi='+document.getElementById('ghi').value;
+ const ra=document.getElementById('ra'); ra.style.display='block'; ra.value=s; ra.select();
+ try{await navigator.clipboard.writeText(s);document.getElementById('chep').textContent='Đã chép';}catch(e){document.execCommand('copy');}
+};
+</script></body></html>

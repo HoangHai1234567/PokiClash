@@ -449,7 +449,7 @@ Người dùng dặn soi kỹ việc Critters cho đổi từng ô sang cát, đ
 |---|---|
 | Ô đường đất là chân thoi 2x2 ô lưới (`txui_homestead_road_muddyroad_c_13`, 200 x 102 px), mép giáp cỏ chồng thêm "môi cỏ": 13 miếng (mép đơn hai hướng, mép đôi, mép ba, tuýp cỏ góc trong `c_1..c_13`); prefab `pbsc_homestead_road_muddy_2..15` ghép các miếng theo ô hàng xóm | Ô lát 2x2 ô lưới (`home.tile`), lưới ô lát 24 x 24. Mép do code dựng theo `Home.TileMask` (8 hướng: 4 cạnh, 4 góc) nên luôn khít, chỉ cần vẽ một mẫu môi cỏ mỗi hướng |
 | Ô nước kiểu ao trũng: viền cỏ, bờ đất nâu, nước xanh; 7 miếng `road_water_corner_inside/outside/line`, `up`, `down`, `middlle` (bờ trên thấy vách đất, bờ dưới không); thêm bộ `waterroad_01..23` | Nước: bờ phía xa (cạnh -tx, -ty) vẽ vách đất, bờ gần chỉ viền cỏ; mặt nước dùng shader `InkWater` |
-| Nhiều bộ đường (đất, gạch xanh xám, sô-cô-la, cỏ, gạch hoa) | Đợt đầu 4 loại: đất (1 gỗ), cát (1 gỗ), đường đá (2 gỗ, 1 quặng), nước (3 gỗ, chặn xây) |
+| Nhiều bộ đường (đất, gạch xanh xám, sô-cô-la, cỏ, gạch hoa) | Đợt đầu 4 loại: đất, cát, đường đá, nước (chặn xây). Từ 2026-11-29 **miễn phí** (người dùng dặn: "phần lát nền không cost người chơi tài nguyên"; giá về 0 trong `balance.json`, khay ghi "Miễn phí"). Trước đó: đất, cát 1 gỗ; đường đá 2 gỗ 1 quặng; nước 3 gỗ |
 
 Luật (`Home.CanPaint`, `Home.Paint`, test `LatO_DatCatNuoc_MepTheoHangXom`):
 - chỉ lát trên ô rừng đã mở;

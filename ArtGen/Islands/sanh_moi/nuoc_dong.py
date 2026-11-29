@@ -37,26 +37,24 @@ FLOW_DIR = os.path.join(ROOT, "Assets", "03 Art", "Baked", "Islands", "Resources
 PREVIEW = os.path.join(HERE, "nuoc_dong")
 W1, H1 = 1024, 1796
 
-# vùng được có nước chảy (chữ nhật x0, y0, x1, y1), trừ EXCLUDE (vách băng đảo Kim: vệt lam là băng, để yên)
-REGIONS = [(100, 420, 560, 1075), (630, 1275, 725, 1400)]
-EXCLUDE = [(405, 380, 610, 600)]
+# Bản đảo rời ít chi tiết (2026-11-29, ArtGen/Islands/sanh_moi/dao_rieng): world_map.png là ảnh ghép 5 đảo rời chồng lớp; mỗi đảo chỉ
+# nhận nước ở phần nhìn thấy (đảo sau trong hub_map.json "islands" đè đảo trước). Toạ độ cũ (tranh liền) xem git trước 2026-11-29.
+# vùng được có nước chảy (chữ nhật x0, y0, x1, y1), trừ EXCLUDE; hai thác băng đảo Kim (x 520–615) nằm ngoài vùng: là băng, để yên
+REGIONS = [(125, 400, 455, 1075), (625, 1278, 720, 1410)]
+EXCLUDE = [(392, 470, 540, 556), (403, 556, 540, 568)]  # khe biển giữa Hỏa, Kim, Mộc (bị vây kín, không phải suối)
 # thác: trong ô này nước chảy thẳng xuống (vệt trôi nhanh); chân thác (x, y) có bọt cuộn và vòng gợn
 FALLS = [
-    ((168, 446, 188, 482), (178, 484), 0.7),   # Mộc trên, thác nhỏ dưới dòng từ núi lửa
-    ((256, 503, 290, 558), (273, 560), 0.9),
-    ((316, 578, 348, 632), (332, 634), 0.9),
-    ((468, 640, 497, 692), (479, 695), 0.9),   # hẻm Mộc – Thổ, dưới cầu treo
-    ((468, 752, 492, 808), (483, 811), 0.85),
-    ((125, 986, 165, 1058), (145, 1063), 0.95),  # Mộc dưới, đổ ra biển
-    ((199, 993, 242, 1068), (221, 1073), 0.95),
-    ((643, 1289, 714, 1378), (679, 1384), 0.95),  # đảo Thủy
+    ((136, 414, 166, 440), (151, 442), 0.7),     # Hỏa, thác nhỏ sườn trái núi lửa
+    ((360, 572, 402, 650), (381, 654), 0.9),     # Mộc trên, dòng từ góc trên phải
+    ((126, 978, 170, 1052), (148, 1058), 0.95),  # Mộc dưới, đổ ra biển
+    ((662, 1295, 714, 1395), (686, 1402), 0.95),  # đảo Thủy
 ]
-SOURCES = [(128, 432), (268, 896)]  # đầu nguồn: dòng từ núi lửa, dòng từ bậc cây thần; cụm khác lấy điểm cao nhất
+SOURCES = [(395, 566), (222, 946)]  # đầu nguồn: dòng trên đảo Mộc (đỉnh thác trên), dòng dưới cây thần; cụm khác lấy điểm cao nhất
 RIVER_SPEED = 13.0  # px ảnh nới / giây (vệt bọt sông trôi)
 FALL_SPEED = 42.0   # px ảnh nới / giây (vệt thác trôi xuống)
 PERIOD = 15.0       # px ảnh nới giữa hai dải bọt sông (pha ghi vào trường)
 # lấp lánh mặt biển (KR5 WaterSparks): vũng gần đảo, ven bờ
-GLINTS = [(300, 1215), (585, 1180), (790, 1305), (255, 1470), (860, 1460), (95, 1255), (500, 1105), (930, 1195), (70, 1110)]
+GLINTS = [(150, 150), (1005, 330), (230, 1190), (590, 1585), (975, 1400), (260, 1575), (860, 1555), (60, 1150), (1000, 1170)]
 
 
 def water_mask(src):
@@ -331,14 +329,23 @@ def main():
     w2 &= waterish
     w2 = ndimage.binary_opening(w2, iterations=1)
     flows = []
+    # phần nhìn thấy của từng đảo (đảo rời chồng lớp: đảo sau trong "islands" đè đảo trước)
+    owns = []
     for isl in hub["islands"]:
-        zone = isl["zone"]
-        u0, v0, u1, v1 = isl["rect"]
-        X0, Y0, X1, Y1 = round(u0 * W1), round(v0 * H1), round(u1 * W1), round(v1 * H1)
+        u0, v0 = isl["rect"][0], isl["rect"][1]
         alpha = np.asarray(Image.open(os.path.join(ART, isl["sprite"] + ".png")).convert("RGBA"))[..., 3]
         own = np.zeros(w2.shape, bool)
+        X0, Y0 = round(u0 * big.width), round(v0 * big.height)
         hh, ww = alpha.shape
-        own[Y0 * 2:Y0 * 2 + hh, X0 * 2:X0 * 2 + ww] = alpha > 200
+        hh, ww = min(hh, big.height - Y0), min(ww, big.width - X0)
+        own[Y0:Y0 + hh, X0:X0 + ww] = alpha[:hh, :ww] > 200
+        owns.append(own)
+    for i in range(len(owns)):
+        for later in owns[i + 1:]:
+            owns[i] = owns[i] & ~later
+    for isl, own in zip(hub["islands"], owns):
+        zone = isl["zone"]
+        u0, v0, u1, v1 = isl["rect"]
         mine = w2 & own
         if mine.sum() < 200:
             continue

@@ -1,0 +1,24 @@
+{
+ "tieu_de": "Giọng tướng thử lượt 6: giọng trung tính, Tí Tách \"Hello\", Quỷ Lava \"Fire!\"",
+ "gioi_thieu_html": "<p>Bỏ hết giọng nữ. Giọng trung tính: <b>Avery Quinn</b> (giọng không rõ nam nữ duy nhất trong kho), cùng 2 giọng nam trẻ hoạt hình <b>Noel Wagner</b>, <b>Mike Rodent</b>. Nâng tông nhẹ giữ nhịp cho ra chất trẻ con / thú nhỏ không rõ nam nữ (xử lý, không tốn credit): <b>+3 cung</b>, <b>+5 cung</b> (giữ nhịp nói), <b>+4 cung tua nhanh</b>.</p>",
+ "tinh": {"h1": "Câu 1", "h2": "Câu 2", "f1": "Câu 1", "f2": "Câu 2"},
+ "kieu": {"C": "Tiếng Anh, giọng trung tính"},
+ "bien_the": {"g3": "+3 cung", "g5": "+5 cung", "c4": "+4 cung tua nhanh"},
+ "tuong": {
+  "ti_tach": {
+   "ten": "Tí Tách", "he": "Thủy", "mo_ta": "Võ sĩ giọt mưa, tướng khởi đầu",
+   "giong": "Avery Quinn (trung tính) / Noel Wagner / Mike Rodent", "am_B": "không dùng",
+   "giong_ban": {"C": {"h1": ["Avery Quinn", "Noel Wagner", "Mike Rodent"], "h2": ["Noel Wagner"]}},
+   "cau": {"C": {"h1": "[cute, cheerful] Hellooo!", "h2": "[sweet, bubbly] Hello! [giggles]"}},
+   "nghia_C": {"h1": "Xin chàooo!", "h2": "Xin chào! (cười khúc khích)"}
+  },
+  "quy_lava": {
+   "id_game": "su_tu_lua",
+   "ten": "Tiểu Quỷ Lava", "he": "Hỏa", "mo_ta": "Quỷ lửa cầm khiên, tướng khởi đầu",
+   "giong": "Mike Rodent / Avery Quinn (trung tính) / Noel Wagner", "am_B": "không dùng",
+   "giong_ban": {"C": {"f1": ["Mike Rodent", "Avery Quinn", "Noel Wagner"], "f2": ["Mike Rodent", "Avery Quinn"]}},
+   "cau": {"C": {"f1": "[tiny voice, trying to sound tough and serious] Fire!", "f2": "[puffed up, serious tiny voice] Fire... FIRE!"}},
+   "nghia_C": {"f1": "Lửa!", "f2": "Lửa... LỬA!"}
+  }
+ }
+}

@@ -1,0 +1,13 @@
+SỌ THẠCH (so_thach), dạng 1 trên rig Sword x Staff monster_3353, lượt 1 concept: 3 hướng A / B / C hệ Đất, gen thẳng bằng Magnific trong
+phiên Claude (GPT 2.6, 1k high, 3:2, 95 credit / ảnh), project PokiWar. Ảnh mẫu tải lên Magnific theo thứ tự:
+image 1 = D:\PokiClash\ArtGen\Spine\inbox\so_thach_1\mauo_cuc.png : sơ đồ bố cục 1536x1024 (khối phẳng đúng hình từng part của rig monster_3353, khung 0 idle_01, nền xanh lá)
+image 2 = D:\PokiClash\ArtGen\Islandsefs\world_style.png : nét vẽ tay của game
+image 3 = D:\PokiClash\Assets Art\Heroes\Resources	ien_la_2	ien_la_2_portrait.png : một tướng của game (Cầu Gai) làm mẫu tỉ lệ, cách tô
+SAVE: D:\PokiClash\ArtGen\Spine\inbox\so_thach_1	ai_ve\L1_<A|B|C>.png. Không sửa, dời, xoá file khác.
+
+PHẦN CHUNG: sơ đồ → mai sọ đá lớn có hốc mắt (mắt quả quyết nhìn ra), sừng nhỏ trên đỉnh, hàm dưới mai, thân nâu thấp mập đuôi ngắn, bốn chân
+ngắn có móng tinh thể nhỏ, BẢY gai (hai trên mai, năm dọc lưng to → nhỏ). Dạng 1 hệ ĐẤT, chibi, dễ thương mà dũng. Tô phẳng, không bóng, không
+quầng, không viền, nền xanh #3AE03A phẳng (bản đầy đủ trong lời gọi images_generate của phiên 2026-11-29 khuya).
+A "sa thạch hổ phách": mai sa thạch kem vân lớp, gai tinh thể hổ phách cam vàng, sừng xương kem, thân nâu đất ấm lốm đốm sỏi, móng hổ phách.
+B "đất nung, thạch anh vàng": mai đất nung vàng đất có gờ khắc, gai tinh thể thạch anh vàng nhạt, thân nâu umber sẫm, móng thạch anh vàng.
+C "đá hẻm núi": mai đá hẻm núi sọc cát + đất nung, gai là mảnh đá phiến xám nâu sứt cạnh (không đá quý), thân nâu sô-cô-la, móng đá phiến.

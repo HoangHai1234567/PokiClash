@@ -47,10 +47,8 @@ MonoBehaviour:
   forms:
   - {fileID: 11400000, guid: a3681694e267f134a8a8647f724270c6, type: 2}
   - {fileID: 11400000, guid: 251110c3d58e38346aac4d19985628ba, type: 2}
-  - {fileID: 11400000, guid: 251110c3d58e38346aac4d19985628ba, type: 2}
   formKeys:
   - quy_lava_1
-  - quy_lava_2
   - quy_lava_2
   pack: 
   SplitFx: 0

@@ -209,7 +209,8 @@ namespace PokiClash.EditorTools
                 {
                     var m = HomeSceneMenu.Img(bar.transform, "moc_ruong_" + i, chestSp, Color.white);
                     m.preserveAspect = true;
-                    HomeSceneMenu.At(m.rectTransform, new Vector2((i + 1) * 0.25f, 1), new Vector2(0, -BarH * 0.35f), new Vector2(mw, mh), new Vector2(0.5f, 0));
+                    // tâm rương nằm giữa chiều cao thanh, đúng vạch giờ (người dùng 2026-11-29: ngồi lửng trên mép trên trông lệch)
+                    HomeSceneMenu.At(m.rectTransform, new Vector2((i + 1) * 0.25f, 0.5f), Vector2.zero, new Vector2(mw, mh), new Vector2(0.5f, 0.5f));
                     marks[i] = m.rectTransform;
                 }
 

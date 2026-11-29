@@ -59,5 +59,15 @@ Người dùng: "làm các hiệu ứng này sang theme của mình, làm lại 
   ngữ là radio hai lựa chọn.
 - Dựng / dựng lại: menu "PokiClash/Prefab/Giao diện chung/Sakuga: lớp hiệu ứng, công tắc, thanh trượt + Sổ tay" (hoặc cờ
   `Temp/sakuga_build.flag`); menu chụp luôn tờ xem trước trong cảnh preview (không Play) ra `xem/sakuga_xem.png`.
+- Thanh tải "Tí Tách lướt sóng" (2026-11-30). Bản đầu vẽ sóng bằng code (`SakugaWaveFill`) bị chê "chưa đủ đẹp"; người dùng muốn
+  thiết kế hẳn lại, chọn ý "thú lướt sóng", vẽ lai. Làm theo đúng bài học của repo ("nước vẽ bằng code không bao giờ giống tranh"):
+  dải 5 khung chính gen trước (`song/khung_chinh/strip_B.png`, được chọn), rồi gen 3 tờ nền trong (6 khung ngọn sóng lặp, 6 dáng
+  Tí Tách + ván, 6 khung vương miện nước; `song/gen/`), Magnific project PokiWar, GPT 2.6 1k high, 95 credit/ảnh (6 ảnh = 570).
+  `song/cat_song.py` cắt về thang chung (thanh dày 96 px), căn theo viền thanh như repo căn khung công tắc theo vỏ →
+  `Assets/03 Art/Baked/Sakuga/LuotSong/*.png` + `song/song_meta.json`. `SakugaProgress` (viết lại) điều khiển trên lò xo: sóng to
+  dần, nhịp khung theo tốc độ, Tí Tách cúi lấy đà / lướt / ngồi theo tốc độ, WHOOSH!, đầy thì vương miện + BAM! + bật nhảy (ván
+  lật kickflip) + đáp đầu thanh + lấp lánh. Dựng vào ChuyenTau + BootTitle bằng `SakugaKitMenu.SurfInto`; menu "Sakuga: thanh tải
+  lướt sóng (ChuyenTau + BootTitle)" hoặc cờ `Temp/sakuga_song.flag` (nội dung `xem`: chỉ chụp) → `xem/tai_song.png`,
+  `xem/tai_song_zoom.png`. Thanh mới dày 76 (cũ 56): khung y 50, chữ % y -17, mẹo y -76 trên giấy ghi chú.
 - Chỗ nên đem dùng tiếp (repo có sẵn mẫu): thông báo (trượt vào, bụi + SKID!), thanh tải (mây giông + RUMBLE, xong thì BAM!), nút xác
   nhận lớn (lõm, sao sau nút, BAM!), tooltip (CLICK!), sao đánh giá (POP!).

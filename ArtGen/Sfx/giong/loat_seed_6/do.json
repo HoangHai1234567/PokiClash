@@ -1,0 +1,24 @@
+[
+ {
+  "file": "hai_long_S_seed_1.mp3",
+  "tuong": "hai_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "bxeMknb5Y2",
+  "dai": 10.03,
+  "tre": 0.12,
+  "rms": -13.5,
+  "dinh": -1.1
+ },
+ {
+  "file": "hai_long_S_seed_2.mp3",
+  "tuong": "hai_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "YMUl01nWeC",
+  "dai": 10.03,
+  "tre": 0.17,
+  "rms": -12.8,
+  "dinh": -1.2
+ }
+]

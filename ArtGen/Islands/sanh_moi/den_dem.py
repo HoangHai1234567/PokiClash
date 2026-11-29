@@ -16,27 +16,60 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 ART = os.path.join(ROOT, "Assets", "03 Art", "Islands")
 
-# vùng phát sáng: (khung x0, y0, x1, y1 theo tỉ lệ ảnh đảo, bộ lọc màu); chỉ điểm ảnh lọt cả khung lẫn màu mới sáng
+# Bản đảo rời ít chi tiết (2026-11-29, ArtGen/Islands/sanh_moi/dao_rieng): khung và đuốc ghi theo toạ độ ảnh nới 1024 x 1796
+# (= world_map / 2, như nuoc_dong.py), đổi ra tỉ lệ ảnh đảo theo "rect" trong hub_map.json; đảo chồng lớp nên chỗ phát sáng chỉ lấy phần
+# nhìn thấy của đảo (đảo sau trong "islands" che). Bảng tỉ lệ cũ (tranh liền) xem git trước 2026-11-29.
+W1, H1 = 1024, 1796
+# vùng phát sáng: (khung x0, y0, x1, y1 ảnh nới, bộ lọc màu); chỉ điểm ảnh lọt cả khung lẫn màu mới sáng
 EMIT = {
-    "hoa": [((0.10, 0.12, 0.84, 1.00), "lava")],                      # dung nham, miệng núi lửa, hai đám lửa trên sườn
-    "kim": [((0.52, 0.17, 0.71, 0.41), "gold"),                      # ông mặt trời trên tháp chuông
-            ((0.57, 0.44, 0.67, 0.59), "gold")],                     # chuông vàng
-    "tho": [((0.40, 0.05, 0.74, 0.27), "gold")],                     # mặt trời, mái vàng của đền
-    "moc": [((0.20, 0.36, 0.72, 0.62), "glowwood")],                 # vân xoáy, sáng trên thân cây thần
-    # xoáy nước không lấy: phần động "swirl" (IslandAnim) quay trên đó, ảnh tĩnh phủ lên thành chồng hình
-    "thuy": [((0.40, 0.17, 0.62, 0.47), "stone"),                    # cổng rồng, cột đá trắng
-             ((0.245, 0.425, 0.29, 0.50), "lamp"),                   # buồng đèn hải đăng
-             ((0.895, 0.705, 0.935, 0.76), "lamp")],                 # đèn cột đầu cầu tàu
+    "hoa": [((225, 145, 525, 470), "lava")],                         # dung nham, miệng núi lửa, hai đám lửa trên miệng
+    "kim": [((735, 222, 832, 322), "gold"),                          # ông mặt trời trên tháp chuông
+            ((758, 348, 802, 402), "gold")],                         # chuông vàng
+    "tho": [((695, 555, 872, 700), "gold")],                         # mặt trời, mái vàng của đền
+    "moc": [((118, 628, 442, 872), "glowwood")],                     # vân xoáy, sáng trên thân cây thần
+    # xoáy nước là phần động "whirlpool" (IslandAnim), không có trong ảnh đảo
+    "thuy": [((445, 1118, 582, 1266), "stone"),                      # cổng rồng, cột đá trắng
+             ((292, 1282, 322, 1308), "lamp"),                       # buồng đèn hải đăng
+             ((866, 1410, 896, 1442), "lamp")],                      # đèn cột đầu cầu tàu
 }
 
-# đuốc: (x, y chân đuốc theo tỉ lệ ảnh đảo, kiểu): torch = cột + chậu + lửa; lamp = chỉ ánh lửa trong đèn có sẵn trong tranh
+# đuốc: (x, y chân đuốc ảnh nới, kiểu): torch = cột + chậu + lửa; lamp = chỉ ánh lửa trong đèn có sẵn trong tranh
 TORCHES = {
-    "hoa": [(0.540, 0.690, "torch"), (0.645, 0.690, "torch"), (0.874, 0.140, "lamp")],
-    "kim": [(0.530, 0.680, "torch"), (0.710, 0.680, "torch")],
-    "tho": [(0.500, 0.370, "torch"), (0.645, 0.370, "torch")],
-    "moc": [(0.385, 0.610, "torch"), (0.500, 0.610, "torch")],
-    "thuy": [(0.430, 0.490, "torch"), (0.585, 0.490, "torch"), (0.265, 0.462, "lamp"), (0.915, 0.728, "lamp")],
+    "hoa": [(350, 420, "torch"), (425, 420, "torch"), (555, 142, "lamp")],   # hai bên chân bậc, đèn đầu tháp cầu (bến trên)
+    "kim": [(722, 442, "torch"), (848, 442, "torch")],                       # hai góc chân tháp chuông
+    "tho": [(742, 758, "torch"), (818, 758, "torch")],                       # chân bậc đền, mép sân tròn
+    "moc": [(212, 902, "torch"), (288, 902, "torch")],                       # chân bậc hốc cây
+    "thuy": [(455, 1283, "torch"), (594, 1283, "torch"), (307, 1295, "lamp"), (884, 1426, "lamp")],
 }
+
+
+def load_hub():
+    return json.load(open(os.path.join(ART, "hub_map.json"), encoding="utf-8"))
+
+
+def to_ratio(isl, x, y):
+    u0, v0, u1, v1 = isl["rect"]
+    return (x / W1 - u0) / (u1 - u0), (y / H1 - v0) / (v1 - v0)
+
+
+def visible(hub, zone, H, W):
+    """Mặt nạ phần nhìn thấy của ảnh đảo zone (cỡ H x W): bỏ chỗ các đảo vẽ sau đè lên."""
+    isls = hub["islands"]
+    i = next(k for k, it in enumerate(isls) if it["zone"] == zone)
+    u0, v0, u1, v1 = isls[i]["rect"]
+    vis = np.ones((H, W), bool)
+    for it in isls[i + 1:]:
+        a = np.asarray(Image.open(os.path.join(ART, it["sprite"] + ".png")).convert("RGBA"))[..., 3] > 128
+        p0, q0, p1, q1 = it["rect"]
+        # khung của đảo sau theo px ảnh đảo này (cùng tỉ lệ px bản đồ)
+        sx, sy = W / (u1 - u0), H / (v1 - v0)
+        X0, Y0 = round((p0 - u0) * sx), round((q0 - v0) * sy)
+        X1, Y1 = X0 + a.shape[1], Y0 + a.shape[0]
+        cx0, cy0, cx1, cy1 = max(0, X0), max(0, Y0), min(W, X1), min(H, Y1)
+        if cx0 >= cx1 or cy0 >= cy1:
+            continue
+        vis[cy0:cy1, cx0:cx1] &= ~a[cy0 - Y0:cy1 - Y0, cx0 - X0:cx1 - X0]
+    return vis
 
 
 def color_mask(rgb, kind):
@@ -58,16 +91,20 @@ def color_mask(rgb, kind):
     raise ValueError(kind)
 
 
-def build(zone, preview):
+def build(zone, preview, hub):
+    isl = next(it for it in hub["islands"] if it["zone"] == zone)
     src = Image.open(os.path.join(ART, f"sanh_dao_{zone}.png")).convert("RGBA")
     a = np.asarray(src)
     H, W = a.shape[:2]
     rgb, alpha = a[..., :3], a[..., 3]
+    vis = visible(hub, zone, H, W)
     mask = np.zeros((H, W), bool)
-    for (x0, y0, x1, y1), kind in EMIT[zone]:
+    for (bx0, by0, bx1, by1), kind in EMIT[zone]:
+        x0, y0 = to_ratio(isl, bx0, by0)
+        x1, y1 = to_ratio(isl, bx1, by1)
         box = np.zeros((H, W), bool)
-        box[int(y0 * H):int(y1 * H), int(x0 * W):int(x1 * W)] = True
-        mask |= box & color_mask(rgb, kind) & (alpha > 200)
+        box[max(0, int(y0 * H)):int(y1 * H), max(0, int(x0 * W)):int(x1 * W)] = True
+        mask |= box & color_mask(rgb, kind) & (alpha > 200) & vis
     # bỏ hạt lẻ (co rồi nở 1 px), mép mềm 1 px; chỉ dùng PIL, numpy (máy không có scipy)
     m = Image.fromarray((mask * 255).astype(np.uint8), "L").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
     mask = np.asarray(m) > 127
@@ -98,15 +135,17 @@ def build(zone, preview):
         img.save(os.path.join(ART, f"sanh_phat_{zone}.png"), optimize=True)
     return {"zone": zone, "emit": f"sanh_phat_{zone}",
             "emitRect": [round(float(x0) / W, 5), round(float(y0) / H, 5), round(float(x1) / W, 5), round(float(y1) / H, 5)],
-            "torches": [{"x": x, "y": y, "k": k} for x, y, k in TORCHES[zone]], "px": int(mask.sum())}
+            "torches": [{"x": round(rx, 4), "y": round(ry, 4), "k": k}
+                        for (rx, ry), k in ((to_ratio(isl, x, y), k) for x, y, k in TORCHES[zone])], "px": int(mask.sum())}
 
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     preview = "--xem" in sys.argv
+    hub = load_hub()
     items = []
-    for z in ["thuy", "hoa", "kim", "moc", "tho"]:
-        it = build(z, preview)
+    for z in [it["zone"] for it in hub["islands"]]:
+        it = build(z, preview, hub)
         if it:
             print(z, it["emitRect"], "điểm sáng", it.pop("px"))
             items.append(it)

@@ -100,7 +100,7 @@ namespace PokiClash.EditorTools
 
         // ---------- sảnh ----------
 
-        static void Hub()
+        internal static void Hub()
         {
             var json = AssetDatabase.LoadAssetAtPath<TextAsset>(MapJson);
             var map = J.Obj(MiniJson.Parse(json.text));

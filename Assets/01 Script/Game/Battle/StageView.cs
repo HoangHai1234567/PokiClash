@@ -124,7 +124,7 @@ namespace PokiClash
         static readonly Dictionary<string, (string mana, string ult)> FireFx = new Dictionary<string, (string, string)>
         {
             { "hoa_nhan", ("tia_mat", "quyen_xoay") }, { "nham_than", ("phun", "n_cau_lan") }, { "kim_su", ("ten", "no_lon") },
-            { "su_tu_lua", ("tia_mat", "phun_nham") }, // Tiểu Quỷ Lava: chiêu mana chĩa giáo bắn tia lửa năng lượng (ELaser bảng lửa từ xương mieng ở mũi giáo; 2026-11-25, trước: "cau" cầu lửa, lệch clip); chiêu cuối dung nham phun dưới chân đối thủ (trước chưa có dòng, chiêu cuối không có hạt nào)
+            { "su_tu_lua", ("n_lava_cau", "n_lava_nui") }, // Tiểu Quỷ Lava (HatLava.cs, đi đường "n_"; 2026-11-29 đợt 5 tướng khởi đầu, GD_Claude/38): chiêu mana tụ cầu lửa to ở mũi giáo ~1 s rồi đâm giáo nhả cầu (trước: "tia_mat", trùng Hỏa Nhãn); chiêu cuối lúc mũi giáo cắm: cột dung nham ngay chỗ cắm, hai cột phụ, đạn dung nham, nổ kết (trước: "phun_nham" trào 0,42 s sau lúc chạm). Dạng: HoaManaDang / HoaUltDang
             { "hong_lien", ("n_kim_phap", "n_cau_phap") }, // suất này nay là pháp sư lửa (Viêm Sư, 2026-11-14; HatPhap.cs, đi đường "n_"): kim lửa quanh đầu trượng rồi phóng; chiêu cuối cầu lửa của rig phình to, mốc ban_cau cầu hạt lao tới đối thủ (trước: "kim", "loc_xoay")
             { "giap_long", ("dat_trao", "n_dao_lien") }, // suất này nay là quỷ lửa cầm đao (Viêm Đao, 2026-11-13): chiêu mana bổ đao cắm đất, dung nham trào dưới chân địch; chiêu cuối lao tới liên hoàn chém: mỗi nhát một lưỡi liềm lửa (n_dao_lien, HatChieuDoiMau.cs, 2026-11-25; trước: mã chung "no_lon"), nổ lớn ở nhát bổ kết (trước nữa: "phun", "phun_nham")
             { "huyen_viem", ("n_dat_dam", "no_lon") }, // suất này nay là Viêm Dũng, chiến binh đất nung lõi dung nham (2026-11-14; HatDat.cs, đi đường "n_"): lao tới đâm rồi chém liên hoàn, dung nham trào ở nhát bổ kết; chiêu cuối năm kiếm của rig bay tới, nổ lớn (trước: "kim", "loc_xoay")
@@ -133,10 +133,17 @@ namespace PokiClash
             { "nguu_quyen", ("n_cau_rua", "n_cau_sung") }, // suất này nay là rùa golem lửa (Hỏa Quy, 2026-11-13; HatRua.cs, đi đường "n_" để cầu tụ TRƯỚC khung nhả): tụ cầu lửa ở mõm rồi bắn; chiêu cuối lửa trên lưng bị hút vào cầu lửa trên mũi sừng, hất sừng phóng cầu
         };
 
+        // chiêu mana hệ Hỏa theo từng DẠNG (đè lên FireFx; 2026-11-29)
+        static readonly Dictionary<string, string[]> HoaManaDang = new Dictionary<string, string[]>
+        {
+            { "su_tu_lua", new[] { "n_lava_cau1", "n_lava_cau" } }, // Tiểu Quỷ Lava dạng 1: cầu nhỏ hơn, nổ nhẹ hơn
+        };
+
         // chiêu cuối hệ Hỏa theo từng DẠNG (đè lên FireFx): Hỏa Quy dạng 1 (rùa non) chỉ có ba ngọn lửa và sừng mầm ngắn nên dùng bản nhẹ
         static readonly Dictionary<string, string[]> HoaUltDang = new Dictionary<string, string[]>
         {
             { "nguu_quyen", new[] { "n_cau_sung1", "n_cau_sung" } },
+            { "su_tu_lua", new[] { "n_lava_nui1", "n_lava_nui" } }, // Tiểu Quỷ Lava: chiêu cuối "Giáo Núi Lửa" (pose H1 người dùng chọn 2026-11-29 tối; clip đứng tại chỗ), dạng 1 nhẹ hơn
             { "hong_lien", new[] { "n_cau_phap1", "n_cau_phap" } }, // Viêm Đồng (dạng 1): trượng ngắn, cầu lửa nhỏ và ở chỗ khác dạng 2
             { "hoa_tinh", new[] { "n_ho_anh1", "n_ho_anh" } }, // Viêm Hổ Nhi (dạng 1): 6 lượt lướt thay vì 12
             { "lan_hoa", new[] { "n_nui_ten1", "n_nui_ten2", "n_nui_ten" } }, // Hỏa Sơn Nhi (dạng 1): 8 phát; Hỏa Sơn Thú (dạng 2): 12 phát; Hỏa Sơn Long: 16 phát
@@ -152,7 +159,7 @@ namespace PokiClash
             // một mã cho cả dòng: hai dạng khác kiểu thì lấy kiểu dạng 1). Bảng nháp cho bước VFX riêng, chưa xem trong trận
             // 2026-11-25 (người dùng: "làm thêm các chiêu thức cho các tướng, không chỉ xoay quanh kiểu cầu/tia"; duyệt bảng): chiêu nước mới theo
             // gói mẫu ở HatNuocChieu.cs, bám động tác clip có sẵn; không có lưới shader thì tự về chiêu cũ (tia / cầu)
-            { "ti_tach", ("n_lien_dan", new[] { "n_va", "n_va" }) },          // há miệng bắn 5 viên đạn nước liên tiếp; chiêu cuối nhảy đè: nước toé lúc chạm
+            { "ti_tach", ("n_lien_dan", new[] { "n_tach_mua", "n_tach_song" }) }, // há miệng bắn 5 viên đạn nước liên tiếp; chiêu cuối nhảy đè (HatTiTach.cs, 2026-11-29 đợt 5 tướng khởi đầu): dạng 1 mây mưa tụ rồi rơi đè thành cột nước + thác dội, dạng 2 "Bão Tách" (bỏ sóng 2026-11-29 tối): bão to hơn, bốn mạch phun, lốc nước trùm kết (trước: "n_va" cả hai dạng)
             { "thach_giai", ("n_bong_nay", new[] { "n_cau_nhot", "n_cau_nhot" }) }, // há miệng thổi 3 bong bóng nảy; chiêu cuối ợ cầu nước bọc lấy đối thủ rồi vỡ
             { "ca_den", ("n_bom", new[] { "n_tia", "n_tia" }) },              // há miệng phụt bom nước bay vồng nổ cột nước; Thủy Pháo (dậm chân gầm, tia to) ở cả hai dạng
             { "ha_ba", ("n_ngoc", new[] { "n_va", "n_va" }) },                 // suất này nay là dòng sò đột biến (2026-11-11): phồng lên phụt viên ngọc trai; chiêu cuối lè lưỡi lao tới quật: nước toé lúc chạm
@@ -161,7 +168,7 @@ namespace PokiClash
             { "lien_kinh", ("n_va", new[] { "n_cau_ma", "n_cau_ma" }) },       // suất này nay là dòng cá voi biến dị (2026-11-11): chiêu mana xoay người quật đuôi (nước toé lúc chạm); chiêu cuối há to triệu hồi cầu ma thủy xanh ngọc (gói MagicWater_OrbLoop) ngay ở thân đối thủ rồi nổ (2026-11-25, người dùng đổi từ sóng thần; trước nữa: tia to)
             { "uyen_xa", ("n_thuy_xa", new[] { "n_xa_chem", "n_xa_chem" }) },  // suất này nay là dòng rắn nước có sừng (2026-11-11): nước tụ giữa hai sừng thành rắn nước trườn tới ngoạm; chiêu cuối lao tới, đuôi sừng quất: ba nhát chém nước (2026-11-25, trước: tia / toé)
             { "han_ngac", ("n_loc", new[] { "n_bao_xoay1", "n_bao_xoay" }) },  // suất này nay là dòng rồng vây (2026-11-12): quạt cánh tạo lốc xoáy nước lướt tới địch; chiêu cuối siêu bão xoáy dưới chân đối thủ, mảnh băng bay vòng (2026-11-25, trước: sóng / mưa)
-            { "hai_long", ("n_loat_tia", new[] { "n_song", "n_xoay", "n_voi" }) }, // mỗi đầu bắn một tia Water Laser đúng lúc vươn ra (1 đầu 3 tia toả / 3 / 5 đầu theo dạng; HatHaiLongTia.cs, người dùng 2026-11-25: loạt cầu nước "nhìn yếu quá, làm nó bắn thành nhiều laser beam"); chiêu gầm ba dạng mạnh dần
+            { "hai_long", ("n_loat_tia", new[] { "n_hl_bao", "n_xoay", "n_voi" }) }, // mỗi đầu bắn một tia Water Laser đúng lúc vươn ra (1 đầu 3 tia toả / 3 / 5 đầu theo dạng; HatHaiLongTia.cs, người dùng 2026-11-25: loạt cầu nước "nhìn yếu quá, làm nó bắn thành nhiều laser beam"); chiêu gầm ba dạng mạnh dần; dạng 1 bỏ sóng thần, chỉ còn bão lốc + sét (n_hl_bao, người dùng 2026-11-29)
         };
 
         // đòn đánh thường của tướng Thủy đứng yên bắn (rig khai "stay" cho clip attack): mã hạt nước của viên đạn. Tướng không có
@@ -208,7 +215,7 @@ namespace PokiClash
         // Tướng Kim không có trong bảng: như cũ (hiệu ứng trong clip hoặc tia cũ).
         static readonly Dictionary<string, (string[] mana, string[] ult)> KimFx = new Dictionary<string, (string[], string[])>
         {
-            { "bo_cap", (new[] { "n_sat_ban1", "n_sat_ban2" }, new[] { "n_sat_dap1", "n_sat_dap" }) }, // suất này nay là Thiết Tinh, tinh linh tinh thể sắt (HatSat.cs): tinh thể của rig xếp vòng cung trên đầu rồi lần lượt găm vào đối thủ (8 / 10 viên); chiêu cuối nhảy dập: vòng cột tinh thể trồi quanh đối thủ
+            { "bo_cap", (new[] { "n_sat_ban1", "n_sat_ban2" }, new[] { "n_sat_vuong1", "n_sat_vuong" }) }, // suất này nay là Thiết Tinh, tinh linh tinh thể sắt (HatSat.cs): tinh thể của rig xếp vòng cung trên đầu rồi lần lượt găm vào đối thủ (8 / 10 viên); chiêu cuối "Vương Miện Kiếm Tinh" (pose K1 người dùng chọn 2026-11-29 tối; rig bỏ skill_land, đứng tại chỗ): bánh xe tinh thể quay sau lưng, mưa kiếm, tinh thể khổng lồ cắm xuống
             { "bo_ngua", (new[] { "n_khoang_ban1", "n_khoang_ban2" }, new[] { "n_khoang_dao1", "n_khoang_dao" }) }, // suất này nay là Thiết Khoáng, tinh linh quặng sắt chui đất (2026-11-16, rig quang_sat_<k>, HatKhoang.cs): hai tay quặng (dạng 2 thêm năm gai) bay găm vào đối thủ (mảnh của rig, xương fly_*, game lái): mỗi mảnh găm một cú nổ dăm quặng; chiêu cuối đất toé lúc cắm hố, đất hất sau gò chạy ngầm (rig khai lunge), đất nổ lúc trồi, húc từ dưới: chớp + vòng cột tinh thể (dạng 2 trồi húc hai lần)
             { "doc_giac", (new[] { "n_giao_nem1", "n_giao_nem" }, new[] { "n_kim_sat1", "n_kim_sat" }) }, // suất này nay là Thiết Vệ, chiến binh sắt khiên giáo (2026-11-16, HatGiao.cs): ném giáo (cây giáo là mảnh của rig, xương fly_0, game lái) rồi giáo mọc lại trong tay; chiêu cuối giơ giáo gọi kim sắt thành vòng cung trên đầu, dậm giáo xuống đất, kim lao găm vào đối thủ (7 / 11 kim)
             { "phi_thuong", (new[] { "n_cua_quat" }, new[] { "n_cua_lien" }) }, // suất này nay là Thiết Cưa, tinh linh đuôi máy cưa (2026-11-16, HatCua.cs): rig tự lao tới quật đuôi cưa (tia lửa cưa toé lúc trúng, không bắn tia nữa); chiêu cuối giật dây ba lần (khói, máy nổ), hút khí vào đĩa cưa, ghì cưa 11 nhát tia lửa
@@ -236,7 +243,7 @@ namespace PokiClash
         // cuối và đòn thường theo từng DẠNG (dạng 1, 2 là hai rig khác nhau: quai/doi_tho5_dang2.py). Tướng Thổ không có trong bảng: như cũ.
         static readonly Dictionary<string, (string[] mana, string[] ult)> ThoFx = new Dictionary<string, (string[], string[])>
         {
-            { "thach_nhan", (new[] { "n_giap_soi", "n_giap_soi2" }, new[] { "n_giap_mua", "n_giap_mua2" }) }, // Thạch Giáp Nhi (rig cong_da_1) / Thạch Giáp (cong_da_2): lắc mai, sỏi / ba cụm pha lê của rig bay găm; chiêu cuối pha lê vọt lên trời, mưa pha lê hổ phách (dạng 2 dày hơn, mảnh to hơn)
+            { "thach_nhan", (new[] { "n_so_ban1", "n_so_ban" }, new[] { "n_so_dia1", "n_so_dia" }) }, // suất này nay là Sọ Thạch (2026-11-29, HatSoThach.cs; rig Sword x Staff so_thach_1 / so_thach_2): tụ ở mũi sừng (dạng 2: miệng gầm), ba / năm tinh thể bay găm; chiêu cuối "Địa Chấn Tinh Thể": dập đất, vết nứt, ba đợt cụm tinh thể hổ phách, vỡ (dạng 2 rừng tinh thể, mưa mảnh). Trước: Quỷ Đá n_quy_* (HatQuyDa.cs), Thạch Giáp n_giap_*
             { "lung_vuong", (new[] { "n_tich_phien", "n_tich_phien2" }, new[] { "n_tich_loc", "n_tich_loc2" }) }, // Sa Tích Nhi (than_lan_cat_1) / Sa Tích (than_lan_cat_2): ba / năm phiến đất nung bay găm rồi về lắp; chiêu cuối dậm (dạng 2 đập hai lần), lốc cát trùm đối thủ
             { "cao_da", (new[] { "n_thiem_phun", "n_thiem_phun2" }, new[] { "n_thiem_lan", "n_thiem_bo2" }) }, // Tê Thiềm Nhi (thu_da_1) / Tê Thiềm (thu_da_2): há hàm hút đá, phun tảng đá; chiêu cuối cuộn tròn lăn nện / nhảy tới bổ khối pha lê (cả hai rig khai lunge cho skill)
             { "ho_khoan", (new[] { "n_long_luoi1", "n_long_luoi" }, new[] { "n_long_cot1", "n_long_cot" }) }, // Sa Long Nhi (rong_cat_non) / Sa Long (rong_cat_1): hai / ba lưỡi cát trăng khuyết; chiêu cuối nện đất, vết nứt, hai / ba cột sa thạch
@@ -251,7 +258,7 @@ namespace PokiClash
         // đòn đánh thường của tướng Thổ theo DẠNG (HatLua.AtkLao nhận thì phát cả khi lao tới)
         static readonly Dictionary<string, string[]> ThoAtk = new Dictionary<string, string[]>
         {
-            { "thach_nhan", new[] { "n_giap_huc", "n_giap_huc2" } }, // Thạch Giáp: lao húc đầu: chớp, dăm đá, bụi (dạng 2 nặng hơn, vòng bụi)
+            { "thach_nhan", new[] { "n_so_huc1", "n_so_huc" } }, // Sọ Thạch (rig khai lunge attack): húc mai: sao kem, nổ sa thạch, dăm hổ phách (trước: Quỷ Đá n_quy_dam*, Thạch Giáp n_giap_huc*)
             { "lung_vuong", new[] { "n_tich_dop", "n_tich_dop2" } }, // Sa Tích: chồm đớp: vết cắn hai cung kem, dăm cát
             { "cao_da", new[] { "n_thiem_giang", "n_thiem_dam2" } }, // Tê Thiềm: chồm giáng sừng / lao đâm mũi khối pha lê
             { "ho_khoan", new[] { "n_long_vuot1", "n_long_vuot" } }, // Sa Long: lao chém vuốt: ba vệt vuốt, dăm cát (dạng 1 nhẹ hơn)
@@ -282,7 +289,9 @@ namespace PokiClash
         public static string FireMana(HeroDef h, int form = 0)
         {
             if (h == null) return null;
-            if (h.elem == Elem.Hoa) return FireFx.TryGetValue(h.id, out var f) ? f.mana : "cau";
+            if (h.elem == Elem.Hoa)
+                return HoaManaDang.TryGetValue(h.id, out var hm) && hm.Length > 0 ? hm[Mathf.Clamp(form, 0, hm.Length - 1)]
+                    : FireFx.TryGetValue(h.id, out var f) ? f.mana : "cau";
             if (h.elem == Elem.Moc) return MocFx.TryGetValue(h.id, out var m) ? m.mana : null;
             if (h.elem == Elem.Kim) return KimFx.TryGetValue(h.id, out var k) && k.mana.Length > 0 ? k.mana[Mathf.Clamp(form, 0, k.mana.Length - 1)] : null;
             if (h.elem == Elem.Tho) return ThoFx.TryGetValue(h.id, out var o) && o.mana.Length > 0 ? o.mana[Mathf.Clamp(form, 0, o.mana.Length - 1)] : null;

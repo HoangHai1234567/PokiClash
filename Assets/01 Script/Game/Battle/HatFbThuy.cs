@@ -426,6 +426,21 @@ namespace PokiClash
             return NCau(mouth, foeBody, casterFeet.y, foeFeet, tH, lead);
         }
 
+        // ================= chiêu cuối Hải Long dạng 1, không sóng (2026-11-29) =================
+        // Người dùng: "chiêu cuối dạng 1 tướng này bạn bỏ cái sóng đi". Thay NSong (sóng thần lăn tới đổ ập; NSong vẫn dùng cho Thôn Kình)
+        // bằng riêng bão Hải Long: gầm thì gợn nước dưới chân, nước tụ về chỗ đối thủ lúc lấy đà, rồi lốc phụ + sét (HaiLongBao, 3 lốc 5 sét
+        // thay 2 / 4 cho bù chỗ trống của con sóng). Giữ đúng nhịp của NSong (T0 = max(0,18; lead), nhả 0,62 s, trúng lớn ở T0 + 0,66, trả
+        // về T0 + 0,62) nên giờ chạm, giờ giữ dáng (HoldNuoc 0,3) và lượt đánh không đổi.
+        public float NHaiLongBao(Vector2 casterFeet, float casterH, Vector2 foeFeet, float tH, float lead)
+        {
+            const float TT = 0.62f, TR = 0.14f;
+            float T0 = Mathf.Max(TR + 0.04f, lead);
+            At(0.05f, () => Ripple(casterFeet + new Vector2(0, -2), 0.22f * casterH, 0.66f * casterH));
+            Gather(t => foeFeet + new Vector2(0, -0.55f * tH), 0, T0, 80, 55);
+            HaiLongBao(foeFeet, tH, T0 - TR, T0 + TT + 0.5f, T0 + TT + 0.04f, 3, 5);
+            return T0 + TT;
+        }
+
         // ================= bão của chiêu cuối Hải Long (2026-11-19) =================
         // Người dùng: "chiêu cuối con này chưa epic, thêm nhiều lốc xoáy và sét đánh vào". Gọi thêm trong NVoi (dạng 3), NXoay (dạng 2), NSong
         // (dạng 1) khi bảng nước là của hai_long, không đổi giờ chạm / nhịp / giờ trả về của chiêu:

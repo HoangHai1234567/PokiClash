@@ -272,6 +272,7 @@ namespace PokiClash
             yield return new WaitForSecondsRealtime(0.2f / fast);
             if (!alive) yield break;
             view.Stage.SetActor(0, b.ActiveOf(0).hero, false, true, Teams.LookStar(b.Data.Cfg, b.ActiveOf(0)));
+            HeroVoice.Play(b.ActiveOf(0).hero, Teams.LookStar(b.Data.Cfg, b.ActiveOf(0)), 0.35f); // thoại tướng mình lúc ra sân
         }
 
         // màn VS kiểu trang truyện tranh (BattleIntro): đội địch khung trên, đội bạn khung dưới, lực chiến cả đội như hộp Chuẩn bị trận

@@ -43,6 +43,14 @@ if HAI_TRINH:
                 "nen_phong_v2.png": "hai_trinh/nen_chieu.png"})
 # ba nền theo giờ (MachineDayBg): sáng 5h–16h, chiều tà 16h–19h, tối 19h–5h
 DAY_BG = {"pk_nen_sang": "hai_trinh/nen_sang.png", "pk_nen_chieu": "hai_trinh/nen_chieu.png", "pk_nen_dem": "hai_trinh/nen_dem.png"}
+# bàn điều khiển giả 3D thay phần dưới tủ hải trình (người dùng 2026-11-29: "chỗ gắn nút không có logic ... phần dưới của máy họ làm
+# kiểu giả 3D nên góc nhìn của cái nút bấm mới hợp lý"; prompt v4/prompt_ban.txt): mặt bàn nhìn từ trên có ổ đồng giữa (nút thả bi
+# ngồi trong ổ), mặt trước ván xanh ngọc. Ảnh phủ cả bề ngang thân máy từ mép trên dải đỏ (BAN_TOP px khối) xuống đáy; dải đỏ trên
+# cùng chiếm BAN_RAIL chiều cao ảnh (bóng gờ đế chỉ lấy trong dải này). --ban-cu: thân máy cũ (vách phẳng có bánh lái).
+BAN = os.path.join(IN, "hai_trinh", "ban_dieu_khien.png")
+BAN_TOP, BAN_RAIL = 1283.75, 0.1
+# nút thả bi tủ hải trình cắt riêng bằng v4/cat_nut.py (push() ở đây là bản casino): có tờ thì bỏ qua push()
+NUT_HAI_TRINH = HAI_TRINH and os.path.exists(os.path.join(IN, "hai_trinh", "nut_push_hai_trinh.png"))
 
 
 def cab_region():
@@ -101,16 +109,48 @@ def save(im, name, folder=ART):
     return name
 
 
+def paste_console(im, reg, sc):
+    """Ghép bàn điều khiển (BAN) lên thân máy: phủ cả bề ngang từ BAN_TOP xuống; thân cũ chỗ bàn trong suốt (giữa hai chân, quanh
+    bàn) bỏ đi để núm bánh lái cũ khỏi lộ, trừ dải đỏ trên cùng (góc trụ cũ nối với trụ bàn)."""
+    b = np.array(Image.open(BAN).convert("RGBA"))
+    b[:, :, 3][b[:, :, 3] >= 250] = 255
+    core = (b[:, :, 3] > 128).astype(np.uint8)
+    b[:, :, 3][~(cv2.dilate(core, np.ones((9, 9), np.uint8)) > 0)] = 0  # GPT 2.6 rải độ đục 1–63 khắp tờ
+    ban = Image.fromarray(b, "RGBA")
+    w = im.width
+    h = round(w * ban.height / ban.width)
+    ban = ban.resize((w, h), Image.LANCZOS)
+    y0 = round((BAN_TOP - reg[1]) * sc)
+    h = min(h, im.height - y0)
+    a = np.array(im)
+    hole = np.array(ban)[:h, :, 3] < 128
+    hole[:round(BAN_RAIL * h)] = False
+    sub = a[y0:y0 + h]
+    sub[:, :, 3][hole] = 0
+    a[y0:y0 + h] = sub
+    im = Image.fromarray(a, "RGBA")
+    im.alpha_composite(ban.crop((0, 0, w, h)), (0, y0))
+    return im
+
+
 def cabinet(do):
     im = load("than_may_v2.png")
     reg = cab_region()
     sc = im.width / (reg[2] - reg[0])
     k = im.width / 1024  # tờ 1k: 1, tờ 2k: 2 (ngưỡng đo theo tỉ lệ)
+    console = HAI_TRINH and os.path.exists(BAN) and "--ban-cu" not in sys.argv
+    if console:
+        im = paste_console(im, reg, sc)
     found = bulbs_in(im, (120 * k * k, 900 * k * k))
     rail0 = LAY["cab"]["rail"][0]
+    if console:
+        bw, bh = Image.open(BAN).size
+        rail_bot = BAN_TOP + BAN_RAIL * (reg[2] - reg[0]) * bh / bw  # đáy dải đỏ trên của bàn (px khối)
     frame, rail = [], []
     for x, y, r in found:
         bx, by, br = reg[0] + x / sc, reg[1] + y / sc, r / sc
+        if console and by > BAN_TOP and by > rail_bot:
+            continue  # trên mặt bàn, mặt trước: dây thừng, la bàn, không phải bóng đèn
         (rail if by > rail0 - 6 else frame).append([round(bx, 1), round(by, 1), round(br, 1)])
     # thứ tự chạy: chân cột trái lên, qua vòm, xuống chân cột phải (góc quanh một điểm dưới mọi bóng)
     frame.sort(key=lambda p: -math.atan2(1500 - p[1], p[0] - 540))
@@ -496,26 +536,39 @@ def preview(path):
     print("ảnh ghép thử:", path)
 
 
-def main():
-    do = {}
-    cabinet(do)
-    if "--mat-cu" in sys.argv:
-        board_face()  # bản 2: mặt bàn cũ bỏ góc cam; bản 3 dùng ghep_ban_v2.py
-    scoreboard(do)
-    digits()
-    push(do)
-    items()
-    fx(do)
-    shooting_star(do)
-    chevron_glow()
-    room()
-    lanterns(do)
+def write_do(do):
     # cho Unity (JsonUtility không đọc mảng lồng): bóng thân máy thành một vòng liền (khung từ chân cột trái qua vòm xuống chân cột
     # phải, rồi gờ đế từ phải sang trái), phẳng x, y, r; lõi bóng của ảnh sáng vàng
     loop = do["cabinet"]["bulbs"] + do["cabinet"]["rail"][::-1]
     do["unity"] = {"rect": do["cabinet"]["rect"], "bulbs": [v for b in loop for v in b], "core": do["fx_core"]["fx2_den_vang"]}
     with open(os.path.join(HERE, "refs", "v2_do.json"), "w", encoding="utf-8") as f:
         json.dump(do, f, ensure_ascii=False, indent=1)
+
+
+def main():
+    if "--chi-than-may" in sys.argv:
+        # chỉ cắt lại thân máy (+ bàn điều khiển) và bóng thân máy; giữ số đo khác của v2_do.json, không đụng ảnh khác (6 món, nút,
+        # chữ số... của bản hải trình do v4/cat_*.py cắt, chạy cả file sẽ đè bằng bản casino)
+        with open(os.path.join(HERE, "refs", "v2_do.json"), encoding="utf-8") as f:
+            do = json.load(f)
+        cabinet(do)
+        write_do(do)
+        return
+    do = {}
+    cabinet(do)
+    if "--mat-cu" in sys.argv:
+        board_face()  # bản 2: mặt bàn cũ bỏ góc cam; bản 3 dùng ghep_ban_v2.py
+    scoreboard(do)
+    digits()
+    if not NUT_HAI_TRINH:
+        push(do)
+    items()
+    fx(do)
+    shooting_star(do)
+    chevron_glow()
+    room()
+    lanterns(do)
+    write_do(do)
     if "--xem" in sys.argv:
         preview(sys.argv[sys.argv.index("--xem") + 1])
 

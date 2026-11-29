@@ -1,0 +1,5 @@
+{
+ "ti_tach": {"B": [{"ma": "cao", "loai": "cung", "cung": 3}], "C": [{"ma": "cao", "loai": "cung", "cung": 3}]},
+ "quy_lava": {"B": [{"ma": "cao", "loai": "cung", "cung": 3}], "C": [{"ma": "cao", "loai": "cung", "cung": 3}]},
+ "vong_ky": {"B": [{"ma": "cao", "loai": "cung", "cung": 3}], "C": [{"ma": "cao", "loai": "cung", "cung": 3}]}
+}

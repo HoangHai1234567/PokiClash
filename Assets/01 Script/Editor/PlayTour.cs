@@ -713,6 +713,7 @@ namespace PokiClash.EditorTools
             ClickButton("Nhận mảnh");
             yield return new WaitForSecondsRealtime(0.5f);
             Debug.Log($"[Thử] AFK 1 giờ, nhận mảnh: bi không đổi {s.balls - b0 == 0}, giờ AFK còn {s.afk.hours}");
+            App.Modals.CloseAll(); // khay còn rương thì hộp không tự đóng
 
             Afk.Travel(s, 8 * H);
             Trees.Travel(s, 8 * H);
@@ -774,7 +775,8 @@ namespace PokiClash.EditorTools
             }
             ClickButton("Nhận mảnh");
             yield return new WaitForSecondsRealtime(0.5f);
-            App.OpenAfk();
+            Debug.Log($"[Thử] Nhận mảnh khi khay còn {s.afk.chests.Count} rương: hộp vẫn mở {App.Modals.Count > 0} (đợi {s.afk.chests.Count > 0})");
+            if (App.Modals.Count == 0) App.OpenAfk();
             yield return new WaitForSecondsRealtime(0.6f);
             ClickByName("afk_tang_toc");
             yield return new WaitForSecondsRealtime(4.2f);

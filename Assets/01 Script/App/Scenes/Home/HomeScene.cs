@@ -179,6 +179,13 @@ namespace PokiClash
         int dragHover = -1; // công trình đang sáng dưới quái đang kéo
         const int MaxRoam = 14, MaxSleep = 4;
 
+        // FTUE Nhà kỹ (người dùng 2026-11-29, GD_Claude/25_FTUE.md chặng G): hộp chọn tướng đang mở (bước G4c), công trình đang dẫn giao
+        // tướng / đặt mới, công trình vừa đặt lần đầu chờ lời giải thích, đồ vừa thu lần đầu, bước đã lướt máy tới (chỉ lướt một lần)
+        FarmPickerDialog pickerOpen;
+        int pickerFor = -1, hireId = -1, placedId = -1, unlockLv;
+        string unlockDef, focused;
+        bool gotEvo, gotStones, gotFish;
+
         static SaveData S => App.Save.Data;
         static GameData D => App.Data;
         static HomeConfig C => App.Data.Cfg.home;
@@ -683,6 +690,17 @@ namespace PokiClash
             if (chipWood) chipWood.Tapped = () => ResTapped("wood");
             if (chipOre) chipOre.Tapped = () => ResTapped("ore");
             if (chipBread) chipBread.Tapped = () => ResTapped("bread");
+            // chỗ khoanh của FTUE Nhà: từng ô tài nguyên, cả hàng ô (G4r), tấm xây (G9)
+            Guide.Mark("home.chip.wood", chipWood);
+            Guide.Mark("home.chip.ore", chipOre);
+            Guide.Mark("home.chip.bread", chipBread);
+            var resRow = CommonParent(chipWood, chipBread);
+            Guide.Mark("home.res", resRow ? (Component)resRow : chipWood);
+            Guide.Mark("home.tray", sheet ? sheet : tray);
+            pickerOpen = null;
+            pickerFor = hireId = placedId = -1;
+            unlockDef = focused = null;
+            gotEvo = gotStones = gotFish = false;
             Guide.Mark("home.build", hudBuild ? (Component)hudBuild : btnBuild);
             var island = LobbyDock.I ? LobbyDock.I.IslandButton : null;
             Guide.Mark("home.sail", island ? (Component)island : hudSail ? (Component)hudSail : btnSail);
@@ -916,9 +934,10 @@ namespace PokiClash
             int wood = Mathf.FloorToInt((float)h.wood), ore = Mathf.FloorToInt((float)h.ore);
             string msg = what switch
             {
-                "wood" => Loc.F("Gỗ {0}/{1}: Xưởng gỗ làm ra, nâng Kho để chứa thêm", wood, Mathf.FloorToInt((float)Home.WoodCap(h, cfg))),
-                "ore" => Loc.F("Quặng {0}/{1}: Mỏ làm ra, nâng Kho để chứa thêm", ore, Mathf.FloorToInt((float)Home.OreCap(h, cfg))),
-                _ => Loc.F("Bánh {0}/{1}: Bếp làm ra, tướng ăn thì hết nghỉ", h.bread, C.breadCap),
+                // FTUE Nhà 2026-11-29: ghi cả chỗ dùng, không chỉ chỗ làm ra
+                "wood" => Loc.F("Gỗ {0}/{1}: Xưởng gỗ làm ra. Dùng để xây, nâng cấp, trang trí. Nâng Kho để chứa thêm", wood, Mathf.FloorToInt((float)Home.WoodCap(h, cfg))),
+                "ore" => Loc.F("Quặng {0}/{1}: Mỏ làm ra. Dùng nâng Nhà chính, công trình cấp cao; Lò rèn rèn ra đá tiềm năng", ore, Mathf.FloorToInt((float)Home.OreCap(h, cfg))),
+                _ => Loc.F("Bánh {0}/{1}: Bếp làm ra. Chạm tướng đang nghỉ, cho ăn bánh là hết nghỉ", h.bread, C.breadCap),
             };
             var chip = what == "wood" ? chipWood : what == "ore" ? chipOre : chipBread;
             App.Audio.Play("click");
@@ -1437,6 +1456,14 @@ namespace PokiClash
         {
             var s = S;
             if (s?.home == null || shipArriving || (pier && pier.Busy) || App.Router == null || App.Router.Busy || !Guide.Idle) return;
+            // G4c: hộp chọn tướng mở trong lúc dẫn giao tướng đầu: khoanh dòng làm nhanh nhất (hộp nằm trên cùng thì lớp phủ hiện trên hộp)
+            if (pickerOpen && pickerOpen.gameObject.activeInHierarchy)
+            {
+                // đã giao xong mà hộp còn đang đóng (hoạt cảnh): không khoanh lại dòng đã mất, kẻo bước treo tới khi hết giờ chờ
+                if (!Tutorial.Done(s, Tutorial.HomeHire) && pickerFor >= 0 && pickerFor == hireId && !HasWorker())
+                    Guide.Force(Tutorial.HirePick, "home.picker.row", Loc.T("Chọn một tướng. Số mỗi giờ là sức làm; tướng hợp hệ làm nhanh hơn."), null, true);
+                return;
+            }
             if (App.Modals != null && App.Modals.Count > 0) return;
             // C22–C24 (người dùng 2026-11-24): lần đầu về Nhà trong chuỗi bắt buộc, giới thiệu qua (không chi tiết) Nhà chính, ruộng
             // vườn, xưởng gỗ và kho, rồi mới tới Cây bi. Bản lưu đã xong chuỗi thì bỏ qua cả ba
@@ -1465,6 +1492,12 @@ namespace PokiClash
                     Guide.Show(Tutorial.TreeSpot, Guide.Mode.Hint, "home.ghost", Loc.T("Kéo cây tới chỗ bạn thích, rồi bấm Đặt."), null, true, null, 30);
                 return;
             }
+            // chuỗi bắt buộc xong (và đã đi hết phần Nhà của chuỗi): các lời theo lúc G5–G9
+            if (Tutorial.CoreDone(s) && Tutorial.HomeToured(s))
+            {
+                TutorLater();
+                return;
+            }
             if (mode != Mode.Normal || ghost) return;
             if (!Tutorial.Done(s, Tutorial.TreeTap))
             {
@@ -1481,8 +1514,279 @@ namespace PokiClash
                     D.Cfg.trees.perHour.ToString("0.#"), D.Cfg.trees.cap.ToString("0")));
                 return;
             }
+            // G4 (chuỗi bắt buộc, sau khi hái Cây bi): giao tướng đầu, rồi giới thiệu thanh tài nguyên Nhà
+            if (!Tutorial.Done(s, Tutorial.HomeHire))
+            {
+                TutorHire();
+                return;
+            }
+            if (!Tutorial.Done(s, Tutorial.HomeRes))
+            {
+                Guide.SayAt(Tutorial.HomeRes, "home.res", Loc.T("Kho của Nhà: gỗ, quặng, bánh. Gỗ để xây và nâng cấp, quặng cho công trình lớn, bánh cho tướng đang nghỉ. Chạm từng ô để xem lại."));
+                return;
+            }
             // C25: đi hết Nhà trong chuỗi bắt buộc thì gợi ý về sảnh (Cửa hàng mở ở đó), không chặn
             if (!Tutorial.CoreDone(s)) Guide.Hint(Tutorial.HomeBack, "home.sail", Loc.T("Về sảnh xem có gì mới!"), 10);
+        }
+
+        // G4 (chuỗi bắt buộc): giao tướng đầu vào Ruộng rau / Vườn cây. Ba bước lặp theo trạng thái (như G3): chạm công trình → Giao tướng →
+        // chọn tướng (G4c ở đầu Tutor, lúc hộp mở). Xong khi đã có tướng làm ở một công trình ra đồ; không còn chỗ hay tướng rảnh thì bỏ qua
+        void TutorHire()
+        {
+            var s = S;
+            var h = s.home;
+            double now = Now;
+            var cfg = D.Cfg;
+            bool working = HasWorker();
+            var fb = working ? null : h.buildings.FirstOrDefault(b => (b.def == "field" || b.def == "orchard") && b.job != 1 &&
+                                                                     b.slots.Any(sl => sl.hero == null) && objs.TryGetValue(b.id, out var bo) && bo);
+            if (fb == null || !D.Heroes.Any(x => Home.Free(s, h, x.id, now)))
+            {
+                hireId = -1;
+                Guide.Skip(Tutorial.HomeHire, Tutorial.HireTap, Tutorial.HireRing, Tutorial.HirePick);
+                return;
+            }
+            hireId = fb.id;
+            var df = Home.Def(cfg, fb.def);
+            if (selBuilding == fb.id && SelOn)
+            {
+                Guide.Force(Tutorial.HireRing, "home.ring.team", Loc.F("Bấm Giao tướng để chọn tướng làm {0}.", df.Name), null, true);
+                return;
+            }
+            FocusOnce(Tutorial.HireTap, fb);
+            Guide.Mark("home.hire", objs[fb.id]);
+            Guide.Force(Tutorial.HireTap, "home.hire", Loc.F("{0} chưa có ai làm. Chạm vào {0} để giao tướng: tướng làm thì ra bi, cả khi bạn vắng.", df.Name), null, true);
+        }
+
+        // G5–G9 (theo lúc, công tắc Gợi ý; sau chuỗi bắt buộc): mỗi lần một bước, thứ tự ưu tiên như dưới
+        void TutorLater()
+        {
+            var s = S;
+            var h = s.home;
+            var cfg = D.Cfg;
+            double now = Now;
+            // G6p: công trình vừa đặt lần đầu (mỗi loại; trang trí chung một lời): khoanh nó, nói tác dụng. Chạy cả ở chế độ xây
+            if (placedId >= 0 && !ghost)
+            {
+                var pb = Home.Find(h, placedId);
+                var pdf = pb != null ? Home.Def(cfg, pb.def) : null;
+                string pid = pdf == null ? null : Tutorial.Placed(Home.IsDeco(pdf) ? "deco" : pdf.id);
+                placedId = -1;
+                if (pid != null && Guide.Can(pid) && objs.TryGetValue(pb.id, out var po) && po)
+                {
+                    ClearSel(pid);
+                    FocusOn(pb, 0.45f);
+                    Guide.Mark("home.intro", po);
+                    Guide.SayAt(pid, "home.intro", $"{pdf.Name}: {Tutorial.Purpose(cfg, pdf)}");
+                    return;
+                }
+            }
+            if (mode == Mode.Paint)
+            {
+                Guide.Note(Tutorial.PaintMode, "home.tray", Loc.T("Lát ô miễn phí: chọn loại ô rồi chạm đất, Cỏ để xoá. Ô lát chỉ để trang trí."), 5);
+                return;
+            }
+            if (mode == Mode.Build)
+            {
+                // G6: đang dẫn đặt công trình mới mở: thẻ của nó trên khay, rồi bóng ma (thẻ khoá hay hết chỗ đặt thì thôi dẫn, không ép)
+                if (unlockDef != null && !Tutorial.Done(s, Tutorial.UnlockDone(unlockLv)) && (ghost || CanStart(unlockDef)))
+                {
+                    var udf = Home.Def(cfg, unlockDef);
+                    if (!ghost)
+                    {
+                        if (!InTab(udf))
+                        {
+                            tab = 0;
+                            BuildTray();
+                        }
+                        Guide.Force(Tutorial.UnlockTray, "home.tray.new", Loc.F("Chọn {0}.", udf.Name), null, true);
+                    }
+                    else if (ghostDef == unlockDef && moveId < 0 && !(tap && tap.Grabbing))
+                        Guide.Show(Tutorial.UnlockSpot, Guide.Mode.Hint, "home.ghost", SpotText(udf), null, true, null, 30);
+                    return;
+                }
+                if (ghost) return;
+                if (tab == 3 && Guide.SayAt(Tutorial.DecoTab, "home.tray", Tutorial.BeautyText(cfg))) return;
+                Guide.Note(Tutorial.BuildMode, "home.tray", Loc.T("Thẻ sáng là xây được, thẻ mờ ghi điều kiện còn thiếu. Ở chế độ xây, chạm công trình để nhấc lên dời chỗ."), 5);
+                return;
+            }
+            if (ghost) return;
+            if (TutorUnlock()) return;
+            // G5: lần đầu có đồ chờ thu: ép chạm bong bóng
+            if (!Tutorial.Done(s, Tutorial.Collect))
+                foreach (var b in h.buildings)
+                {
+                    if (IsTree(b) || Home.Def(cfg, b.def)?.kind != "prod" || Home.Stock(b) <= 0) continue;
+                    if (!objs.TryGetValue(b.id, out var o) || !o || !o.BubbleRt || !o.BubbleRt.gameObject.activeInHierarchy) continue;
+                    ClearSel(Tutorial.Collect);
+                    FocusOnce(Tutorial.Collect, b);
+                    Guide.Mark("home.bubble", o.BubbleRt);
+                    if (Guide.Force(Tutorial.Collect, "home.bubble", Loc.T("Có đồ làm xong! Chạm bong bóng để thu."))) return;
+                    break;
+                }
+            // G5g, G5q, G5b: lần đầu có gỗ, quặng, bánh: khoanh ô của nó, nói dùng làm gì
+            if (h.wood >= 1 && Guide.SayAt(Tutorial.ResWood, "home.chip.wood",
+                    Loc.T("Gỗ: Xưởng gỗ làm ra. Dùng để xây, nâng cấp công trình, nâng Nhà chính và mua trang trí. Kho đầy thì nâng Kho."))) return;
+            if (h.ore >= 1 && Guide.SayAt(Tutorial.ResOre, "home.chip.ore",
+                    Loc.T("Quặng: Mỏ làm ra. Dùng nâng Nhà chính từ cấp 4, công trình cấp cao và trang trí; Lò rèn rèn quặng thành đá tiềm năng."))) return;
+            if (h.bread >= 1 && Guide.SayAt(Tutorial.ResBread, "home.chip.bread",
+                    Loc.F("Bánh: Bếp làm ra, giữ tối đa {0}. Chạm tướng đang nghỉ, cho ăn bánh là hết nghỉ ngay.", C.breadCap))) return;
+            // G5e, G5s, G5c: lần đầu thu đá tiến hóa (Mỏ), đá tiềm năng (Lò rèn), đồ câu (Ao cá)
+            if (gotEvo)
+            {
+                gotEvo = false;
+                if (Guide.Say(Tutorial.GotEvo, Loc.T("Mỏ đào được đá tiến hóa! Đá tiến hóa dùng để tiến hóa tướng ở màn Tướng: đổi dạng, mạnh hơn."))) return;
+            }
+            if (gotStones)
+            {
+                gotStones = false;
+                if (Guide.Say(Tutorial.GotStones, Loc.T("Lò rèn rèn ra đá tiềm năng! Đá tiềm năng dùng ở Hang Tiềm Năng để nâng tiềm năng tướng."))) return;
+            }
+            if (gotFish)
+            {
+                gotFish = false;
+                if (Guide.Say(Tutorial.GotFish, Loc.T("Ao cá câu được đồ! Mỗi lần câu ra bi, đôi khi ra thẻ chiêu (vào bộ thẻ), hiếm khi ra Cúp câu cá để trang trí."))) return;
+            }
+            if (TutorMain()) return;
+            // G8: lần đầu có ô rừng dọn được
+            if (!Tutorial.Done(s, Tutorial.Lot))
+                foreach (var kv in forests)
+                {
+                    if (!kv.Value || s.home.clearing.ContainsKey(kv.Key) || Home.CanClear(s, D, kv.Key) != HomeErr.Ok) continue;
+                    ClearSel(Tutorial.Lot);
+                    FocusOnce(Tutorial.Lot, kv.Value.Rt);
+                    Guide.Mark("home.lot", kv.Value);
+                    if (Guide.Hint(Tutorial.Lot, "home.lot", Loc.T("Ô rừng này dọn được! Dọn rừng để có thêm đất xây: miễn phí, còn rơi gỗ và bi."), 8)) return;
+                    break;
+                }
+            // G5r: lần đầu có tướng nghỉ
+            if (!Tutorial.Done(s, Tutorial.Rest))
+            {
+                string hero = h.rest.Where(kv => kv.Value > now).Select(kv => kv.Key).FirstOrDefault();
+                if (hero != null)
+                {
+                    string name = D.Hero(hero)?.name ?? "";
+                    string text = Loc.F("{0} làm hết sức nên đang nghỉ, nghỉ xong lại làm được. Suối nước nóng giúp nghỉ nhanh hơn; Bếp làm bánh, cho ăn bánh là hết nghỉ ngay.", name) +
+                                  (Home.Level(h) < 4 ? Loc.T(" (Bếp, Suối nước nóng mở ở Nhà chính cấp 4.)") : "");
+                    if (pets.TryGetValue(hero, out var pet) && pet && pet.gameObject.activeInHierarchy)
+                    {
+                        ClearSel(Tutorial.Rest);
+                        FocusOnce(Tutorial.Rest, (RectTransform)pet.transform);
+                        Guide.Mark("home.rest", pet);
+                        if (Guide.SayAt(Tutorial.Rest, "home.rest", text)) return;
+                    }
+                    else if (Guide.Say(Tutorial.Rest, text)) return;
+                }
+            }
+            // G5k: lần đầu kho đầy gỗ hoặc quặng: khoanh Kho
+            if (!Tutorial.Done(s, Tutorial.StoreFull) && (h.wood >= Home.WoodCap(h, cfg) - 0.5 || h.ore >= Home.OreCap(h, cfg) - 0.5))
+            {
+                var st = h.buildings.FirstOrDefault(b => b.def == "storage");
+                if (st != null && objs.TryGetValue(st.id, out var so) && so)
+                {
+                    ClearSel(Tutorial.StoreFull);
+                    FocusOnce(Tutorial.StoreFull, st);
+                    Guide.Mark("home.store", so);
+                    Guide.SayAt(Tutorial.StoreFull, "home.store", Loc.T("Kho đầy! Gỗ, quặng làm ra sẽ nằm chờ ở công trình, không thu thêm được. Nâng Kho để chứa nhiều hơn, hoặc dùng bớt để xây."));
+                }
+            }
+        }
+
+        // G6: Nhà chính lên cấp mở công trình mới: ép bấm Xây (bước khay, bóng ma ở TutorLater lúc đang xây). Mỗi cấp một lần, xong khi đã
+        // đặt một công trình mới của cấp đó; chưa đủ gỗ, quặng hay thợ bận thì chờ, không ép
+        bool TutorUnlock()
+        {
+            var s = S;
+            var h = s.home;
+            var cfg = D.Cfg;
+            int lv = Home.Level(h);
+            for (int L = 2; L <= lv; L++)
+            {
+                string flag = Tutorial.UnlockDone(L);
+                if (Tutorial.Done(s, flag)) continue;
+                var defs = C.buildings.Where(df => df.home == L && (df.kind == "prod" || df.kind == "support")).ToList();
+                if (defs.Count == 0 || defs.Any(df => Home.CountOf(h, df.id) > 0))
+                {
+                    Guide.Skip(flag);
+                    continue;
+                }
+                var nd = defs.FirstOrDefault(df => CanStart(df.id));
+                if (nd == null) return false;
+                unlockDef = nd.id;
+                unlockLv = L;
+                ClearSel(Tutorial.UnlockBuild);
+                return Guide.Force(Tutorial.UnlockBuild, "home.build",
+                    Loc.F("Nhà chính cấp {0} mở thêm: {1}! Bấm Xây để đặt.", L, string.Join(", ", defs.Select(df => df.Name))), null, true);
+            }
+            unlockDef = null;
+            return false;
+        }
+
+        // G7: lần đầu đủ gỗ nâng Nhà chính (cấp 1 → 2): chạm Nhà chính → Lên cấp, lặp tới khi bắt đầu nâng
+        bool TutorMain()
+        {
+            var s = S;
+            if (Tutorial.Done(s, Tutorial.MainUp)) return false;
+            var m = Home.Main(s.home);
+            if (m == null || m.level >= 2 || m.job != 0)
+            {
+                Guide.Skip(Tutorial.MainUp, Tutorial.MainTap, Tutorial.MainRing);
+                return false;
+            }
+            if (Home.CanUpgrade(s, D, m.id) != HomeErr.Ok || !objs.TryGetValue(m.id, out var mo) || !mo) return false;
+            if (selBuilding == m.id && SelOn)
+                return Guide.Force(Tutorial.MainRing, "home.ring.up", Loc.T("Bấm Lên cấp. Nhà chính cấp cao mở thêm công trình, chỗ tướng và đất."), null, true);
+            ClearSel(Tutorial.MainTap, m.id);
+            FocusOnce(Tutorial.MainTap, m);
+            Guide.Mark("home.main", mo);
+            return Guide.Force(Tutorial.MainTap, "home.main", Loc.T("Đủ gỗ để nâng Nhà chính! Chạm Nhà chính."), null, true);
+        }
+
+        // lời bóng ma công trình mới (G6): chỗ đặt đặc biệt của Mỏ, Cối nước, Giếng
+        static string SpotText(HomeBuildingDef df) => df.need == "ore" ? Loc.F("{0} chỉ đặt được trên mạch quặng. Kéo tới đó rồi bấm Đặt.", df.Name)
+            : df.need == "stream" ? Loc.F("{0} phải sát suối. Kéo tới bờ suối rồi bấm Đặt.", df.Name)
+            : df.kind == "support" && df.levels.Count > 0 && df.levels[0].radius > 0 ? Loc.F("Đặt {0} giữa ruộng và vườn: vòng xanh là vùng được tưới. Bấm Đặt.", df.Name)
+            : Loc.T("Kéo tới chỗ trống rồi bấm Đặt.");
+
+        // đã có tướng làm ở một công trình ra đồ (G4 xong)
+        static bool HasWorker() => S.home.buildings.Any(b => Home.Def(D.Cfg, b.def)?.kind == "prod" && b.slots.Any(sl => sl.hero != null));
+
+        // bỏ chọn trước khi khoanh một vật khác trên bản đồ: vòng nút của vật đang chọn có thể nằm đè chỗ khoanh (thử 2026-11-29: nút
+        // Lên cấp của Ruộng rau đè đúng bong bóng thu). Chỉ khi bước id hiện được, không thì người chơi tắt Gợi ý sẽ không chọn được gì
+        void ClearSel(string id, int keep = -1)
+        {
+            if ((selBuilding < 0 && selLot < 0) || (keep >= 0 && selBuilding == keep) || !Guide.Can(id, true)) return;
+            selBuilding = selLot = -1;
+            Pick(null, false);
+            HideSel();
+        }
+
+        // xây được ngay và còn chỗ đặt (Mỏ cần mạch quặng, Cối nước cần suối trên đất đã mở): mới dẫn đặt, không thì kẹt ở bước ép
+        static bool CanStart(string def) => Home.CanBuild(S, D, def) == HomeErr.Ok && Home.FindSpot(S, D, def) != null;
+
+        // máy lướt tới chỗ của bước id một lần (bước lặp gọi mỗi nửa giây: không giành máy với ngón tay người chơi); bước không hiện được
+        // (tắt Gợi ý) thì không lướt
+        void FocusOnce(string id, HomeBuilding b)
+        {
+            if (focused == id || b == null || !Guide.Can(id, true)) return;
+            focused = id;
+            FocusOn(b, 0.45f);
+        }
+
+        void FocusOnce(string id, RectTransform rt)
+        {
+            if (focused == id || !rt || !landView || !landView.On || !Guide.Can(id, true)) return;
+            focused = id;
+            var lp = world.InverseTransformPoint(rt.position); // lớp kéo neo trên trái: y local âm đi xuống
+            landView.Show(new Vector2(lp.x, -lp.y), landView.Zoom, 0.45f);
+        }
+
+        static Transform CommonParent(Component a, Component b)
+        {
+            for (var p = a ? a.transform.parent : null; p; p = p.parent)
+                if (b && b.transform.IsChildOf(p))
+                    return p;
+            return null;
         }
 
         // giới thiệu qua một công trình (C22–C24): lướt máy tới, khoanh sáng, lời tướng đồng hành, chạm đâu cũng qua (Guide.SayAt).
@@ -1624,6 +1928,7 @@ namespace PokiClash
                     tabs[i].SetRole(i == tab ? BtnColor.Green : BtnColor.Paper);
                 }
             if (sheet) tray.anchoredPosition = new Vector2(0, tray.anchoredPosition.y); // khay là nội dung cuộn ngang: về đầu
+            Guide.Mark("home.tray.new", null);
             if (mode == Mode.Build)
             {
                 TreeTrayItem();
@@ -1646,14 +1951,25 @@ namespace PokiClash
                     btn.Interactable = e == HomeErr.Ok;
                     var id = df.id;
                     btn.SetOnClick(() => StartGhost(id));
+                    if (id == unlockDef && e == HomeErr.Ok) Guide.Mark("home.tray.new", btn); // FTUE Nhà G6: thẻ công trình vừa mở
                 }
             }
             else if (mode == Mode.Paint)
             {
+                // lát ô miễn phí (người dùng 2026-11-29: giá ô về 0 trong balance.json); số liệu còn giá thì vẫn ghi giá
                 foreach (var t in new[] { new HomeTileDef { id = "grass", name = "Cỏ" } }.Concat(C.tiles))
                 {
-                    var btn = Ui.Spawn(trayPrefab, tray);
-                    btn.SetText($"{t.Name}\n{(t.wood > 0 ? t.wood + Loc.T(" gỗ") : "")}{(t.ore > 0 ? Loc.F(" {0} quặng", t.ore) : "")}");
+                    // thẻ có icon như khay Xây (icon_home_tile_<mã>, ArtGen/Home/icons/build_tile_icons.py, 2026-11-29); chưa có ảnh thì thẻ chữ
+                    SketchButton btn;
+                    if (trayIconPrefab && App.Art && App.Art.HasArt("icon_home_tile_" + t.id))
+                    {
+                        var it = Ui.Spawn(trayIconPrefab, tray);
+                        it.SetIcon(Icon("home_tile_" + t.id), true);
+                        btn = it.Button;
+                    }
+                    else btn = Ui.Spawn(trayPrefab, tray);
+                    string price = (t.wood > 0 ? t.wood + Loc.T(" gỗ") : "") + (t.ore > 0 ? Loc.F(" {0} quặng", t.ore) : "");
+                    btn.SetText($"{t.Name}\n{(price.Length > 0 ? price : Loc.T("Miễn phí"))}");
                     if (t.id == paintTile) btn.SetRole(BtnColor.Green); // ô đang chọn tô xanh (phông không có dấu ✓, soát UI 2026-11-23)
                     var id = t.id;
                     btn.SetOnClick(() =>
@@ -1909,6 +2225,15 @@ namespace PokiClash
             // cây bi đầu tiên đặt xong: hướng dẫn đặt cây xong, về chế độ thường để chạm cây hái bi (bước TreeTap)
             bool firstTree = moveId < 0 && ghostDef == "tree" && !Tutorial.Done(S, Tutorial.TreePlaced);
             if (moveId < 0 && ghostDef == "tree") Guide.Skip(Tutorial.TreePlaced, Tutorial.TreeBuild, Tutorial.TreeTray, Tutorial.TreeSpot);
+            // FTUE Nhà G6: đặt xong công trình đang dẫn thì xong bước mở cấp đó; mỗi loại đặt lần đầu chờ lời giải thích tác dụng (TutorLater)
+            bool fresh = moveId < 0 && ghostDef != "tree";
+            if (fresh && ghostDef == unlockDef)
+            {
+                Guide.Skip(Tutorial.UnlockDone(unlockLv));
+                Guide.Cancel(Tutorial.UnlockTray);
+                Guide.Cancel(Tutorial.UnlockSpot);
+                unlockDef = null;
+            }
             EndGhost();
             HideSel();
             App.Save.Save();
@@ -1918,6 +2243,7 @@ namespace PokiClash
             // đặt xuống: công trình nhún một cái
             var placed = Home.At(S.home, D.Cfg, at.x, at.y);
             if (placed != null && objs.TryGetValue(placed.id, out var po)) po.Bounce(0.8f);
+            if (fresh && placed != null) placedId = placed.id;
         }
 
         static string ErrText(HomeErr e) => e switch
@@ -1995,6 +2321,9 @@ namespace PokiClash
                 selPop = true;
                 Pick(objs.TryGetValue(b.id, out var bo) ? bo : null, true);
                 RefreshPanel();
+                // FTUE Nhà: đã chạm đúng công trình đang dẫn: bỏ bước "chạm vào…" ngay (lớp phủ có thể lỡ cú chạm), Tutor sang bước nút vòng
+                if (b.id == hireId) Guide.Cancel(Tutorial.HireTap);
+                if (b.def == "main") Guide.Cancel(Tutorial.MainTap);
                 return;
             }
             int lot = Home.LotOfCell(C, cell.x, cell.y);
@@ -2059,6 +2388,9 @@ namespace PokiClash
             var df = Home.Def(d.Cfg, b.def);
             string title = $"{df.Name}{(Home.IsDeco(df) ? "" : Loc.F(" cấp {0}", b.level))}";
             var lines = new List<string>();
+            // dòng đầu nút Chi tiết: công trình này để làm gì (FTUE Nhà 2026-11-29: người chơi hiểu từng thứ và tác dụng)
+            string purpose = Tutorial.Purpose(d.Cfg, df);
+            if (!string.IsNullOrEmpty(purpose)) lines.Add(purpose);
             string sub = null;
             if (b.job != 0)
             {
@@ -2119,7 +2451,7 @@ namespace PokiClash
                 // chỗ trống thì chọn tướng vào chỗ đó; đủ người thì đổi ca ô mệt nhất (hộp chọn tướng có nút rút ra)
                 int empty = b.slots.FindIndex(sl => sl.hero == null);
                 int tired = b.slots.Count == 0 ? -1 : b.slots.Select((sl, i) => (sl, i)).OrderBy(x => x.sl.energy).First().i;
-                if (empty >= 0) items.Add(new RingItem(Icon("team"), Loc.T("Giao tướng"), BtnColor.Blue, () => Picker(bid, empty)));
+                if (empty >= 0) items.Add(new RingItem(Icon("team"), Loc.T("Giao tướng"), BtnColor.Blue, () => Picker(bid, empty)).Key("home.ring.team"));
                 else if (tired >= 0) items.Add(new RingItem(Icon("team"), Loc.T("Đổi ca"), BtnColor.Blue, () => Picker(bid, tired)));
             }
             if (b.job != 0) items.Add(new RingItem(Icon("tv"), Loc.T("Nhanh 30'"), BtnColor.Purple, () => SpeedUp(bid, -1)));
@@ -2128,7 +2460,7 @@ namespace PokiClash
             {
                 var upErr = ue;
                 items.Add(new RingItem(Icon("up"), Loc.T("Lên cấp"), BtnColor.Green, () => Upgrade(bid), Cost(up.Value.wood, up.Value.ore),
-                    ue == HomeErr.Ok, () => App.Toasts.Show(ErrText(upErr), Icon("lock"))));
+                    ue == HomeErr.Ok, () => App.Toasts.Show(ErrText(upErr), Icon("lock"))).Key("home.ring.up"));
             }
             items.Add(new RingItem(Icon("swap"), Loc.T("Dời"), BtnColor.Yellow, () =>
             {
@@ -2198,7 +2530,12 @@ namespace PokiClash
             if (e == HomeErr.Ok && S.home.cleared.Count > 0) ReportCleared(); // dọn tức thì (0 phút): cây bay, bi bay trước lần lưu
             else Done(e);
         }
-        void Upgrade(int id) => Done(Home.Upgrade(S, D, Now, id));
+        void Upgrade(int id)
+        {
+            var e = Home.Upgrade(S, D, Now, id);
+            if (e == HomeErr.Ok && Home.Find(S.home, id)?.def == "main") Guide.Skip(Tutorial.MainUp, Tutorial.MainTap, Tutorial.MainRing); // FTUE G7
+            Done(e);
+        }
 
         void StoreDeco(int id)
         {
@@ -2228,19 +2565,42 @@ namespace PokiClash
         void Picker(int id, int slot)
         {
             if (!pickerPrefab) return;
-            App.Modals.Open(pickerPrefab).ShowHome(id, slot, reopen =>
+            // FTUE Nhà G4: hộp mở thì bỏ bước "bấm Giao tướng" (nút vòng nằm dưới hộp), Tutor khoanh dòng tướng trong hộp
+            Guide.Cancel(Tutorial.HireRing);
+            pickerFor = id;
+            pickerOpen = App.Modals.Open(pickerPrefab);
+            pickerOpen.ShowHome(id, slot, reopen =>
             {
+                Guide.Cancel(Tutorial.HirePick); // hộp đã đóng: bỏ bước khoanh dòng tướng (lớp phủ có thể lỡ cú chạm)
                 Render();
                 if (reopen) Picker(id, slot);
             });
         }
 
-        void Harvest(int id) => ShowYield(Home.Harvest(S, D, Now, id));
+        void Harvest(int id)
+        {
+            NoteFish(Home.Find(S.home, id));
+            ShowYield(Home.Harvest(S, D, Now, id));
+        }
 
-        void HarvestAll() => ShowYield(Home.HarvestAll(S, D, Now));
+        void HarvestAll()
+        {
+            foreach (var b in S.home.buildings) NoteFish(b);
+            ShowYield(Home.HarvestAll(S, D, Now));
+        }
+
+        // FTUE Nhà G5c: Ao cá có đồ chờ thu lúc bấm thu: lần đầu thì nói câu được gì
+        void NoteFish(HomeBuilding b)
+        {
+            if (b != null && Home.Stock(b) > 0 && Home.Def(D.Cfg, b.def)?.output == "fish") gotFish = true;
+        }
 
         void ShowYield(HomeYield y)
         {
+            // FTUE Nhà: đã tự thu thì xong bước "chạm bong bóng"; đá thu lần đầu thì nói dùng làm gì (TutorLater)
+            if (y.Any && !Tutorial.Done(S, Tutorial.Collect)) Guide.Skip(Tutorial.Collect);
+            if (y.evo > 0) gotEvo = true;
+            if (y.stones > 0) gotStones = true;
             if (!y.Any)
             {
                 App.Toasts.Show(y.bagFull ? Loc.F("Túi bi đầy ({0}/{1}). Thả bi ở máy bi rồi quay lại thu.", S.balls, BallBag.Cap(S, D.Cfg, Now)) : Loc.T("Chưa có gì để thu"),

@@ -1,0 +1,156 @@
+[
+ {
+  "file": "phong_linh_S_seed_1.mp3",
+  "tuong": "phong_linh",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "dt6PzatXSL",
+  "dai": 10.03,
+  "tre": 0.13,
+  "rms": -16.2,
+  "dinh": -2.2
+ },
+ {
+  "file": "moc_tinh_S_seed_1.mp3",
+  "tuong": "moc_tinh",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "YMUs9d6WeC",
+  "dai": 10.03,
+  "tre": 0.26,
+  "rms": -21.8,
+  "dinh": -2.2
+ },
+ {
+  "file": "hai_long_S_seed_1.mp3",
+  "tuong": "hai_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "lJvIH9Cgv9",
+  "dai": 10.03,
+  "tre": 0.13,
+  "rms": -28.6,
+  "dinh": -11.1
+ },
+ {
+  "file": "han_ngac_S_seed_1.mp3",
+  "tuong": "han_ngac",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "ovRNWQ5829",
+  "dai": 10.03,
+  "tre": 0.39,
+  "rms": -19.4,
+  "dinh": -2.7
+ },
+ {
+  "file": "so_ngoc_S_seed_1.mp3",
+  "tuong": "so_ngoc",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "9Z5FsbYNYZ",
+  "dai": 10.03,
+  "tre": 0.45,
+  "rms": -32.7,
+  "dinh": -12.4
+ },
+ {
+  "file": "hoa_tinh_S_seed_1.mp3",
+  "tuong": "hoa_tinh",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "xSIXEISjfW",
+  "dai": 8.1,
+  "tre": 0.35,
+  "rms": -23.4,
+  "dinh": -4.4
+ },
+ {
+  "file": "cu_phu_S_seed_1.mp3",
+  "tuong": "cu_phu",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "9Z5FsKcNYZ",
+  "dai": 10.03,
+  "tre": 0.4,
+  "rms": -16.8,
+  "dinh": -1.4
+ },
+ {
+  "file": "thach_giai_S_seed_1.mp3",
+  "tuong": "thach_giai",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "1loefIsr4r",
+  "dai": 10.03,
+  "tre": 0.44,
+  "rms": -21.8,
+  "dinh": -2.5
+ },
+ {
+  "file": "ca_den_S_seed_1.mp3",
+  "tuong": "ca_den",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "MBP72xxDCm",
+  "dai": 10.03,
+  "tre": 0.4,
+  "rms": -32.4,
+  "dinh": -11.5
+ },
+ {
+  "file": "hoa_nhan_S_seed_1.mp3",
+  "tuong": "hoa_nhan",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "ksBpfYz16B",
+  "dai": 10.03,
+  "tre": 0.65,
+  "rms": -32.8,
+  "dinh": -15.4
+ },
+ {
+  "file": "nham_than_S_seed_1.mp3",
+  "tuong": "nham_than",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "Syfm5d6Ub8",
+  "dai": 10.03,
+  "tre": 0.14,
+  "rms": -21.1,
+  "dinh": -5.1
+ },
+ {
+  "file": "lung_vuong_S_seed_1.mp3",
+  "tuong": "lung_vuong",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "1loeCcur4r",
+  "dai": 10.03,
+  "tre": 0.62,
+  "rms": -34.4,
+  "dinh": -13.8
+ },
+ {
+  "file": "gio_loc_S_seed_1.mp3",
+  "tuong": "gio_loc",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "vQn2poqa47",
+  "dai": 10.03,
+  "tre": 0.75,
+  "rms": -19.9,
+  "dinh": -4.6
+ },
+ {
+  "file": "thanh_long_S_seed_1.mp3",
+  "tuong": "thanh_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "id": "TdOURzGVNR",
+  "dai": 10.03,
+  "tre": 0.38,
+  "rms": -11.1,
+  "dinh": -1.0
+ }
+]

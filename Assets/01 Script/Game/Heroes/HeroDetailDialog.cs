@@ -1,8 +1,16 @@
 // Hộp chi tiết tướng (prefab Assets/04 Prefabs/Dialogs/ChiTietTuong, mở bằng HeroDetail.Open), từ trên xuống:
-// - sân khấu: tướng to (Items/OXemTuong) đứng giữa, 4 nút clip dưới chân, góc trên trái là tên, hệ, sao (5 sao tô màu bậc) và nhãn
-//   bậc ("Bạc 3 sao"), huy hiệu, độ hiếm, danh hiệu;
-// - thanh mốc tiến hóa theo bậc (EvolutionStrip), hàng 4 chỉ số (số gọn NumFmt.Short), khung mảnh và nơi rơi (tướng chưa có);
-// - 3 thẻ riêng cỡ nhỏ (chạm mở ChiTietThe), dưới mỗi thẻ là nút "Lên cấp n", thanh bản sao hoặc "Cấp tối đa";
+// - sân khấu chiếm phần lớn hộp (người dùng dặn 2026-11-29; menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: sân khấu,
+//   tờ chỉ số, lớp thẻ bài"): tướng to (Items/OXemTuong) tự diễn, đứng vài giây lại diễn một đòn ngẫu nhiên trong các clip dạng đó có,
+//   chạm vào tướng thì diễn ngay; khung cắt hình kéo tới mép trên sân khấu (đại đao không bị cắt). Góc trên trái là tên, hệ, sao
+//   (5 sao tô màu bậc) và nhãn bậc ("Bạc 3 sao"), huy hiệu, độ hiếm, danh hiệu; góc trên phải là dòng tiến hóa. Hàng dưới đầu hộp:
+//   viên lực chiến (trái), nút "Thẻ bài" và "Chỉ số" (phải); Chỉ số bật tắt tờ ghi chú dán băng keo ở nửa phải sân khấu (Máu, Công,
+//   Thủ, dòng cấp / bậc / huy hiệu; tướng lùi sang trái, vẫn diễn). Máy dài thì sân khấu cao thêm, phần dưới giữ nguyên (FitStage).
+//   Hàng nút clip mảnh ở đáy sân khấu chỉ để thử animation trên máy, sau này bỏ;
+// - thanh mốc tiến hóa theo bậc (EvolutionStrip), khung mảnh và nơi rơi (tướng chưa có);
+// - 3 thẻ riêng không nằm trong hộp nữa (người dùng dặn 2026-11-29): nút "Thẻ bài" (phồng nhịp khi có thẻ lên cấp được) mở lớp phủ
+//   đen mờ, 3 thẻ bay từ nút ra giữa màn; chạm nền thì thẻ bay về. Mỗi thẻ chạm mở ChiTietThe, dưới thẻ là nút "Lên cấp n", thanh bản sao hoặc "Cấp tối đa".
+//   Hướng dẫn C10 (nâng Chiêu tướng đồng hành): ép bấm nút Thẻ bài trước (bước "c10a", lặp tới khi C10 xong), thẻ bay ra xong mới
+//   khoanh nút Lên cấp;
 // - thanh mảnh của lần lên sao kế, dòng điều kiện và hàng nút Tiềm năng, "Lên sao" (chỉ tốn mảnh; bước đi qua mốc bậc cũ cần cấp
 //   người chơi), đội. Tiến hóa (đá + cấp, đổi hình) là nút riêng màu xanh lá trên thanh tiến hóa, giữa mốc đang ở và mốc kế
 //   (người dùng dặn 2026-11-19: tách rõ lên sao với tiến hóa; tướng có bao nhiêu hình thì bấy nhiêu bậc, StarTier.Stops);
@@ -44,7 +52,7 @@ namespace PokiClash
             public UiElemTag elemTag;
             public BadgeIcon badge;
             public UiStars stars;
-            public TextMeshProUGUI[] stats; // Máu, Công, Thủ, Tốc
+            public TextMeshProUGUI[] stats; // Máu, Công, Thủ (trên tờ chỉ số)
             public EvolutionStrip evolution; // thanh mốc tiến hóa dưới hàng ô xem (menu Thêm thanh tiến hóa vào ChiTietTuong)
             // tướng chưa có
             public GameObject shardBox;
@@ -65,6 +73,22 @@ namespace PokiClash
             public TextMeshProUGUI tierLabel;
             public UiBar evolveBar;
             public Image evolveIcon;
+            // sân khấu nửa hộp (menu "Hộp chi tiết tướng: sân khấu, tờ chỉ số, lớp thẻ bài"): chỗ cao của sân khấu trong cột, tờ chỉ số
+            // (CanvasGroup để mờ dần), nút bật tắt, viên lực chiến, vùng chạm tướng. Prefab chưa dựng thì null: hộp chạy như cũ
+            public LayoutElement stage;
+            public CanvasGroup note;
+            public SketchButton noteToggle;
+            public TextMeshProUGUI power;
+            public ClickCatcher heroTap;
+            // lớp thẻ bài (menu "Hộp chi tiết tướng: sân khấu, tờ chỉ số, lớp thẻ bài"): lớp phủ kín màn trên tờ giấy (CanvasGroup), nền đen mờ chạm
+            // để đóng, hàng 3 cột thẻ (cardRow cũ dời vào đây), tiêu đề; nút mở và nhịp phồng của nó. Prefab chưa dựng thì null: thẻ
+            // nằm trong hộp như cũ
+            public CanvasGroup cardsLayer;
+            public ClickCatcher cardsClose;
+            public RectTransform cardsFan;
+            public TextMeshProUGUI cardsTitle;
+            public SketchButton cardsButton;
+            public Pulse cardsPulse;
         }
 
         // nút thứ 5 "Mana" (menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: hạt lửa + nút Mana"): clip bắn + chiêu mana bằng hạt;
@@ -79,18 +103,304 @@ namespace PokiClash
 
         void Update()
         {
-            if (p.clips == null || !p.viewer) return;
-            for (int i = FirstOptional; i < p.clips.Length && i < ClipIds.Length; i++)
-            {
-                var b = p.clips[i];
-                bool has = p.viewer.Has(ClipIds[i]);
-                if (b && b.gameObject.activeSelf != has) b.gameObject.SetActive(has);
-            }
+            if (!p.viewer) return;
+            if (p.clips != null)
+                for (int i = FirstOptional; i < p.clips.Length && i < ClipIds.Length; i++)
+                {
+                    var b = p.clips[i];
+                    bool has = p.viewer.Has(ClipIds[i]);
+                    if (b && b.gameObject.activeSelf != has) b.gameObject.SetActive(has);
+                }
+            Showcase();
+            NoteStep(Time.unscaledDeltaTime);
+            CardsStep(Time.unscaledDeltaTime);
         }
         const float CardH = 292, SlotH = 84; // thẻ mini và chỗ nút/thanh dưới thẻ
 
         [SerializeField] Parts p;
-        [SerializeField] float viewSize = 520; // cạnh ô xem tướng trên sân khấu
+        [SerializeField] float viewSize = 740; // cạnh ô xem tướng trên sân khấu (sân khấu nửa hộp: FitStage tính lại theo máy)
+
+        // ---------- sân khấu co giãn theo máy ----------
+        // sân khấu chuẩn 900 (máy 16:9 vừa khít tờ giấy); máy dài thêm chỗ thì sân khấu cao thêm, máy ngắn thì thấp đi (phần dưới giữ
+        // nguyên, người dùng dặn 2026-11-05). Ô xem cao bằng sân khấu trừ chỗ đầu hộp và hàng nút đáy.
+        // Ô xem tối đa 820: tướng rộng (Cầu Gai rộng ~1,05 cạnh ô) ở 900 tràn cắt hai mép sân khấu (chụp thử 2026-11-29); bỏ hàng thẻ
+        // khỏi hộp thì sân khấu lên trần 1200 trên mọi máy, đủ chỗ cao cho 820.
+        const float StageBase = 900, StageMin = 820, StageMax = 1200, ViewPad = 160, ViewMax = 820, SheetMargin = 36;
+        const float MaskGap = 6; // khung cắt hình dừng cách mép trên sân khấu
+
+        void FitStage()
+        {
+            if (!p.stage) return;
+            float h = StageBase;
+            p.stage.preferredHeight = h;
+            var ms = GetComponentInParent<ModalSheet>();
+            var canvas = GetComponentInParent<Canvas>();
+            var screen = canvas ? (RectTransform)canvas.rootCanvas.transform : null;
+            if (ms && ms.Sheet && screen && screen.rect.height > 100)
+            {
+                LayoutRebuilder.ForceRebuildLayoutImmediate(ms.Sheet);
+                float spare = screen.rect.height - ms.Sheet.rect.height - 2 * SheetMargin;
+                h = Mathf.Clamp(StageBase + spare, StageMin, StageMax);
+                p.stage.preferredHeight = h;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(ms.Sheet);
+            }
+            viewSize = Mathf.Min(h - ViewPad, ViewMax);
+            // sân khấu cao hơn chuẩn (máy dài): nâng ô xem cho tướng (cao ~76% ô) nằm giữa khoảng trống từ đáy ô gốc tới hàng
+            // lực chiến; máy 16:9 không thừa nên giữ chỗ gốc
+            var box = (RectTransform)p.viewer.transform;
+            if (viewY0 < 0) viewY0 = box.anchoredPosition.y;
+            float extra = h - HeadZone - viewY0 - 0.76f * viewSize;
+            float y = viewY0 + Mathf.Max(0, extra * 0.5f);
+            box.anchoredPosition = new Vector2(box.anchoredPosition.x, y);
+            // khung cắt kéo lên tới mép trên sân khấu (đại đao, tai, sừng cao không bị cắt ngang; chữ đầu hộp vẽ đè lên hình)
+            p.viewer.MaskTop = Mathf.Max(0, h - MaskGap - y - viewSize);
+        }
+
+        const float HeadZone = 280; // đầu hộp + hàng lực chiến, nút Chỉ số (tính từ mép trên sân khấu)
+        // chỗ neo dáng đánh / chiêu trên ô rộng (HeroViewer.AttackX): 0,32 thì Hải Long (rộng) hụt mép trái, 0,4 thì Cầu Gai lao tới
+        // chạm mép phải (chụp thử 2026-11-29)
+        const float AttackX = 0.36f;
+        float viewY0 = -1; // đáy ô xem theo prefab
+
+        // ---------- tự diễn ----------
+        // Đứng vài giây lại diễn một đòn ngẫu nhiên (không lặp đòn vừa diễn) trong các clip dạng đang hiện có; Đi chỉ đi một đoạn rồi
+        // đứng lại. Tướng chưa có (bóng sẫm) chỉ diễn Đánh, không bắn hạt chiêu lộ màu. Nút clip thử và chạm tướng diễn ngay.
+        static readonly string[] ShowClips = { HeroViewer.Attack, HeroViewer.Skill, HeroViewer.Cast, HeroViewer.Walk };
+        static readonly int[] ShowWeight = { 3, 2, 2, 1 };
+        const float ShowFirst = 2.2f, ShowGapMin = 3.5f, ShowGapMax = 6.5f, WalkLen = 2.6f;
+        float showAt, walkStop = -1;
+        bool showBusy; // lần trước thấy tướng đang diễn: về Đứng thì hẹn đòn kế
+        string lastShow;
+
+        bool CanShow(string c)
+        {
+            if (App.Save?.Data == null) return false; // script nạp lại giữa lúc Play: App về null, hộp đang mở đứng yên thay vì lỗi mỗi khung
+            if (!App.Save.Data.Hero(id).owned) return c == HeroViewer.Attack;
+            return c == HeroViewer.Attack || c == HeroViewer.Skill || p.viewer.Has(c);
+        }
+
+        void Showcase()
+        {
+            var v = p.viewer;
+            float now = Time.unscaledTime;
+            if (walkStop > 0 && now >= walkStop)
+            {
+                walkStop = -1;
+                if (v.Clip == HeroViewer.Walk) v.Play(HeroViewer.Idle);
+            }
+            if (!v.Resting)
+            {
+                showBusy = true;
+                return;
+            }
+            if (showBusy)
+            {
+                showBusy = false;
+                showAt = now + UnityEngine.Random.Range(ShowGapMin, ShowGapMax);
+            }
+            if (now >= showAt) PlayNext();
+        }
+
+        void PlayNext()
+        {
+            var v = p.viewer;
+            if (!v || id == null || !(v.Resting || v.Clip == HeroViewer.Walk)) return;
+            int total = 0, can = 0;
+            for (int i = 0; i < ShowClips.Length; i++)
+                if (CanShow(ShowClips[i])) can++;
+            for (int i = 0; i < ShowClips.Length; i++)
+                if (CanShow(ShowClips[i]) && (can < 2 || ShowClips[i] != lastShow)) total += ShowWeight[i];
+            if (total <= 0) return;
+            int r = UnityEngine.Random.Range(0, total);
+            string pick = HeroViewer.Attack;
+            for (int i = 0; i < ShowClips.Length; i++)
+            {
+                if (!CanShow(ShowClips[i]) || (can >= 2 && ShowClips[i] == lastShow)) continue;
+                r -= ShowWeight[i];
+                if (r >= 0) continue;
+                pick = ShowClips[i];
+                break;
+            }
+            PlayClip(pick);
+            if (pick == HeroViewer.Walk) walkStop = Time.unscaledTime + WalkLen;
+        }
+
+        // diễn một clip (tự diễn, nút thử, chạm tướng): Đi bấm tay thì đi mãi tới khi bấm clip khác
+        void PlayClip(string c)
+        {
+            lastShow = c;
+            walkStop = -1;
+            showBusy = true;
+            p.viewer.Play(c);
+        }
+
+        // ---------- tờ chỉ số ----------
+        // nút "Chỉ số" bật tắt tờ ghi chú ở nửa phải sân khấu: mờ dần và trượt vào 0,18 giây, tướng lùi sang giữa phần trái còn lại.
+        // Nhớ đang mở hay cất trong một lần chơi (mở tướng khác vẫn như lần trước).
+        static bool noteOpen;
+        float noteK = -1; // 0 cất, 1 mở; -1 chưa đặt (Show đặt ngay, không chạy hiệu ứng)
+        Vector2 notePos; // chỗ tờ lúc mở (theo prefab)
+        bool notePosSet;
+        const float NoteTime = 0.18f, NoteSlide = 48, NoteGap = 16, NoteScale = 0.72f; // tướng thu nhỏ khi tờ mở
+
+        void ToggleNote()
+        {
+            noteOpen = !noteOpen;
+            LabelNote();
+        }
+
+        void LabelNote()
+        {
+            if (!p.noteToggle) return;
+            p.noteToggle.SetText(noteOpen ? Loc.T("Đóng") : Loc.T("Chỉ số"));
+            p.noteToggle.FitWidth();
+        }
+
+        void NoteStep(float dt)
+        {
+            if (!p.note) return;
+            float target = noteOpen ? 1 : 0;
+            if (noteK == target) return;
+            noteK = noteK < 0 ? target : Mathf.MoveTowards(noteK, target, dt / NoteTime);
+            var rt = (RectTransform)p.note.transform;
+            if (!notePosSet)
+            {
+                notePos = rt.anchoredPosition;
+                notePosSet = true;
+            }
+            float e = noteK * noteK * (3 - 2 * noteK);
+            bool on = e > 0.001f;
+            if (p.note.gameObject.activeSelf != on) p.note.gameObject.SetActive(on);
+            p.note.alpha = e;
+            p.note.blocksRaycasts = p.note.interactable = noteOpen;
+            rt.anchoredPosition = notePos + new Vector2((1 - e) * NoteSlide, 0);
+            p.viewer.ShiftX = -e * (rt.rect.width + NoteGap) * 0.5f;
+            p.viewer.ShiftScale = Mathf.Lerp(1, NoteScale, e);
+        }
+
+        // ---------- lớp thẻ bài ----------
+        // Bấm "Thẻ bài": nền đen mờ hiện dần, 3 thẻ bay từ nút ra chỗ của mình (so le 0,07 giây, vượt nhẹ rồi về, xoay thẳng lại).
+        // Chạm nền: thẻ bay ngược về nút rồi tắt lớp. Chỗ của thẻ là chỗ trong prefab, ghi lại lần mở đầu.
+        const float CardsFly = 0.38f, CardsStagger = 0.07f, CardsBack = 0.2f, CardsFade = 0.18f, CardsFrom = 0.2f, CardsTilt = 22;
+        bool cardsOpen, cardsShown; // đang mở; đã bay ra xong (bước hướng dẫn nút Lên cấp chờ tới lúc này)
+        float cardsT = -1; // giây từ lúc bấm mở / đóng; -1: đứng yên
+        Vector3[] cardsHome; // chỗ cột thẻ trong hàng (localPosition)
+        Vector3[] cardsCenter; // tâm thẻ so với gốc cột (để thẻ bắt đầu đúng ở nút)
+        string upGuide; // lời bước C10 chờ thẻ bay ra xong
+
+        void OpenCards()
+        {
+            if (!p.cardsLayer || cardsOpen) return;
+            Guide.Cancel(Tutorial.UpCard + "a");
+            if (cardsHome == null)
+            {
+                cardsHome = new Vector3[p.cards.Length];
+                cardsCenter = new Vector3[p.cards.Length];
+                for (int i = 0; i < p.cards.Length; i++)
+                {
+                    var col = p.cards[i].col;
+                    var card = (RectTransform)p.cards[i].card.transform;
+                    cardsHome[i] = col.localPosition;
+                    cardsCenter[i] = p.cardsFan.InverseTransformPoint(card.TransformPoint(card.rect.center)) - col.localPosition;
+                }
+            }
+            cardsOpen = true;
+            cardsShown = false;
+            cardsT = 0;
+            p.cardsLayer.gameObject.SetActive(true);
+            p.cardsLayer.blocksRaycasts = p.cardsLayer.interactable = true;
+            App.Audio.Play("whoosh");
+            CardsPose();
+        }
+
+        void CloseCards()
+        {
+            if (!cardsOpen) return;
+            cardsOpen = false;
+            cardsShown = false;
+            cardsT = 0;
+            p.cardsLayer.blocksRaycasts = p.cardsLayer.interactable = false;
+        }
+
+        // tắt ngay (mở hộp, đổi tướng): không chạy hiệu ứng
+        void HideCards()
+        {
+            cardsOpen = cardsShown = false;
+            cardsT = -1;
+            if (!p.cardsLayer) return;
+            p.cardsLayer.gameObject.SetActive(false);
+            p.cardsLayer.alpha = 0;
+        }
+
+        void CardsStep(float dt)
+        {
+            if (!p.cardsLayer || cardsT < 0) return;
+            cardsT += dt;
+            CardsPose();
+            if (cardsOpen && !cardsShown && cardsT >= CardsFly + CardsStagger * (p.cards.Length - 1))
+            {
+                cardsShown = true;
+                cardsT = -1;
+                FireUpGuide();
+            }
+            else if (!cardsOpen && cardsT >= CardsBack)
+            {
+                cardsT = -1;
+                p.cardsLayer.gameObject.SetActive(false);
+            }
+        }
+
+        void CardsPose()
+        {
+            if (cardsHome == null) return;
+            float t = Mathf.Max(0, cardsT);
+            p.cardsLayer.alpha = cardsOpen ? Mathf.Clamp01(t / CardsFade) : 1 - Mathf.Clamp01(t / CardsBack);
+            Vector3 btn = p.cardsButton ? p.cardsFan.InverseTransformPoint(p.cardsButton.transform.position) : Vector3.zero;
+            int n = p.cards.Length;
+            for (int i = 0; i < n; i++)
+            {
+                float u = cardsOpen ? Mathf.Clamp01((t - i * CardsStagger) / CardsFly) : 1 - Mathf.Clamp01(t / CardsBack);
+                float e = cardsOpen ? OutBack(u) : u * u * (3 - 2 * u);
+                var col = p.cards[i].col;
+                var from = btn - cardsCenter[i];
+                col.localPosition = Vector3.LerpUnclamped(from, cardsHome[i], e);
+                float s = Mathf.LerpUnclamped(CardsFrom, 1, e);
+                col.localScale = new Vector3(s, s, 1);
+                col.localEulerAngles = new Vector3(0, 0, (1 - e) * CardsTilt * (i - (n - 1) * 0.5f));
+            }
+        }
+
+        static float OutBack(float u)
+        {
+            const float c1 = 1.70158f, c3 = c1 + 1;
+            float v = u - 1;
+            return 1 + c3 * v * v * v + c1 * v * v;
+        }
+
+        // bước C10: thẻ đang nằm trong lớp chưa mở thì ép bấm nút Thẻ bài trước (lặp tới khi C10 xong), bay ra xong mới khoanh Lên cấp
+        void UpCardGuide(string text)
+        {
+            if (!p.cardsLayer || !p.cardsButton)
+            {
+                Guide.Force(Tutorial.UpCard, "hero.up.skill", text);
+                return;
+            }
+            upGuide = text;
+            if (cardsShown)
+            {
+                FireUpGuide();
+                return;
+            }
+            Guide.Mark("hero.cards", p.cardsButton);
+            Guide.Force(Tutorial.UpCard + "a", "hero.cards", Loc.T("Mở thẻ bài: Chiêu đủ bản sao để lên cấp."), null, true);
+        }
+
+        void FireUpGuide()
+        {
+            if (upGuide == null) return;
+            Guide.Force(Tutorial.UpCard, "hero.up.skill", upGuide);
+            upGuide = null;
+        }
         [SerializeField] CardDetailDialog cardDetail; // prefab Dialogs/ChiTietThe
         [SerializeField] SketchButton wheel; // nút Tương khắc (menu Tương khắc: hộp và icon ô tướng); trống thì như cũ
 
@@ -104,35 +414,6 @@ namespace PokiClash
         public void Setup(Parts parts) => p = parts;
 
         static Sprite Icon(string n) => App.Art ? App.Art.Icon(n) : null;
-
-        // Bỏ ô Tốc (người dùng duyệt 2026-11-17: trận không dùng tốc). Hàng "chi_so" của prefab: mỗi chỉ số là 3 con liền nhau
-        // (icon, nhãn, số) đặt cố định; ẩn nhóm thứ 4 và dời nhóm 2, 3 cho 3 nhóm giãn đều trên đúng khoảng cũ. Nhóm 1 và số thứ 4
-        // không dời nên gọi lại nhiều lần vẫn ra như nhau. Prefab khác cấu trúc (mỗi số một ô riêng) thì dùng Ui.DropLastCell.
-        static void DropSpeedGroup(TextMeshProUGUI[] nums)
-        {
-            var row = nums[0].transform.parent;
-            bool shared = true;
-            foreach (var n in nums) shared &= n.transform.parent == row && n.transform.GetSiblingIndex() >= 2;
-            if (!shared)
-            {
-                Ui.DropLastCell(System.Array.ConvertAll(nums, x => (RectTransform)x.transform.parent));
-                return;
-            }
-            Transform[] Group(int i)
-            {
-                int s = nums[i].transform.GetSiblingIndex();
-                return new[] { row.GetChild(s - 2), row.GetChild(s - 1), nums[i].transform };
-            }
-            // đo bằng localPosition (mỗi ô có thể neo theo mốc riêng nên anchoredPosition không so được với nhau)
-            float x0 = nums[0].transform.localPosition.x, x3 = nums[3].transform.localPosition.x;
-            foreach (var t in Group(3)) t.gameObject.SetActive(false);
-            for (int i = 1; i < 3; i++)
-            {
-                float dx = Mathf.Lerp(x0, x3, i / 2f) - nums[i].transform.localPosition.x;
-                if (Mathf.Abs(dx) < 0.01f) continue;
-                foreach (var t in Group(i)) t.localPosition += new Vector3(dx, 0, 0);
-            }
-        }
 
         // chữ đầu hộp (sao, bậc, độ hiếm) vẽ trên hình tướng: hình to hay tràn lên chữ (người dùng dặn 2026-11-19: sao, bậc phải rõ).
         // Đưa nhánh chứa chữ lên sau nhánh chứa ô xem ở cha chung; cha chung có LayoutGroup thì thôi (đổi thứ tự sẽ dời chỗ)
@@ -160,13 +441,29 @@ namespace PokiClash
             id = heroId;
             onChange = changed;
             if (p.stars && p.viewer) DrawAbove(p.stars.transform, p.viewer.transform);
-            BindViewer();
             for (int i = 0; i < p.clips.Length && i < ClipIds.Length; i++)
             {
                 var clip = ClipIds[i];
-                p.clips[i].SetOnClick(() => p.viewer.Play(clip));
+                p.clips[i].SetOnClick(() => PlayClip(clip));
             }
+            if (p.heroTap) p.heroTap.OnClick = PlayNext;
+            if (p.stage) p.viewer.AttackX = AttackX; // prefab cũ (sân khấu nhỏ) giữ 0,32
+            if (p.noteToggle) p.noteToggle.SetOnClick(ToggleNote);
+            if (p.cardsButton) p.cardsButton.SetOnClick(OpenCards);
+            if (p.cardsClose) p.cardsClose.OnClick = CloseCards;
+            HideCards();
+            upGuide = null;
+            LabelNote();
+            noteK = -1; // đặt tờ chỉ số ngay theo lần trước, không chạy hiệu ứng
             Render(null);
+            FitStage(); // sau Render: phần dưới đã đủ hàng (tướng chưa có ít hàng hơn) mới đo được chỗ thừa
+            BindViewer();
+            NoteStep(0);
+            lastShow = null;
+            walkStop = -1;
+            showBusy = false;
+            showAt = Time.unscaledTime + ShowFirst;
+            HeroVoice.Play(App.Data.Hero(id), 0, 0.3f); // thoại tướng khi mở chi tiết (sau tiếng mở hộp)
         }
 
         // dựng lại ô xem theo sao hiện tại (lên sao qua mốc tiến hóa thì đổi dạng)
@@ -178,7 +475,8 @@ namespace PokiClash
             var s = App.Save.Data;
             var hp = s.Hero(id);
             var hero = App.Data.Hero(id);
-            if (!hp.owned)
+            bool unlock = !hp.owned;
+            if (unlock)
             {
                 Progress.UnlockHero(s, id);
                 hp.star = 1;
@@ -187,6 +485,12 @@ namespace PokiClash
             App.Save.Save();
             App.Toasts.Show($"Hack: {hero.name} {StarTier.Label(App.Data.Cfg, hero, hp.star)} ({HeroArt.FormOf(hero).name})", Icon("star"));
             onChange?.Invoke();
+            if (unlock)
+            {
+                // vừa có tướng: phần dưới thêm hàng nút, thanh mảnh nên sân khấu đo lại
+                Render(null);
+                FitStage();
+            }
             BindViewer();
             Render(HeroViewer.Skill);
         }
@@ -233,8 +537,8 @@ namespace PokiClash
             }
             p.line.text = hero.line;
             double[] values = { stats.hp, stats.atk, stats.def };
-            if (p.stats.Length == 4) DropSpeedGroup(p.stats); // bỏ ô Tốc
             for (int i = 0; i < p.stats.Length && i < values.Length; i++) p.stats[i].text = NumFmt.Short(values[i]);
+            if (p.power) p.power.text = NumFmt.Short(HeroStats.Power(cfg, stats, s.level));
             p.statNote.text = Loc.F("Ở cấp {0}", s.level) + (hp.owned ? $", {tierText}" : "") +
                               (badge > 0 ? Loc.F(", huy hiệu {0} +{1:0}%", Badges.TierName(cfg, badge), Badges.Bonus(cfg, badge) * 100) : "");
             if (p.evolution) p.evolution.Bind(hero, hp.star, hp.owned, cfg);
@@ -258,6 +562,8 @@ namespace PokiClash
             // ---------- 3 thẻ riêng: dưới thẻ là nút lên cấp (đủ bản sao), thanh bản sao hoặc "Cấp tối đa" ----------
             float rowH = hp.owned ? CardH + SlotH : CardH;
             p.cardRow.preferredHeight = rowH;
+            bool anyUp = false;
+            if (p.cardsTitle) p.cardsTitle.text = Loc.F("Thẻ bài của {0}", hero.name);
             for (int i = 0; i < p.cards.Length; i++)
             {
                 var c = p.cards[i];
@@ -277,6 +583,7 @@ namespace PokiClash
                     c.bar.Set(Mathf.Min(cp.copies, req), req, 0, Loc.F("{0}/{1} bản sao", cp.copies, req), true);
                 }
                 c.up.gameObject.SetActive(canUp);
+                anyUp |= canUp;
                 if (!canUp) continue;
                 // hướng dẫn người mới (C10): nâng Chiêu của tướng đồng hành. Bước ghi xong ngay trong hàm bấm, không chờ lớp phủ thấy cú
                 // chạm: nút và lớp phủ cùng nhận một cú chạm mà không có thứ tự chạy cố định, nút chạy trước thì nút ẩn (hết bản sao), lớp
@@ -285,7 +592,7 @@ namespace PokiClash
                 if (slot == CardSlot.Skill && id == s.starter)
                 {
                     Guide.Mark("hero.up.skill", c.up);
-                    if (tutUp) Guide.Force(Tutorial.UpCard, "hero.up.skill", Loc.F("{0} cấp {1}: mạnh thêm 15%.", card.name, cp.lv + 1));
+                    if (tutUp) UpCardGuide(Loc.F("{0} cấp {1}: mạnh thêm 15%.", card.name, cp.lv + 1));
                 }
                 string label = Loc.F("Lên cấp {0}", cp.lv + 1);
                 c.up.name = "nut_" + label;
@@ -305,6 +612,12 @@ namespace PokiClash
                     onChange?.Invoke();
                     Render(HeroViewer.Skill);
                 });
+            }
+            // nút Thẻ bài phồng nhịp khi có thẻ lên cấp được (thẻ không còn nằm sẵn trong hộp để thấy nút Lên cấp)
+            if (p.cardsPulse)
+            {
+                p.cardsPulse.enabled = anyUp;
+                if (!anyUp) p.cardsPulse.transform.localScale = Vector3.one;
             }
 
             // ---------- hàng nút (tướng đã có) ----------

@@ -1,0 +1,324 @@
+[
+ {
+  "tuong": "ung_thep",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Bastion (huge armored siege beast, deep metallic rumbling growl, heavy and slow) roars three short takes with a pause between each: \"Hrrrooomm!\" ... \"Grrr-BOOM!\" ... \"Hrrraaagh!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "phong_linh",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Mossback (giant mossy mammoth, deep warm trumpeting bellow, mighty but kind) trumpets three short takes with a pause between each: \"Hrooooo!\" ... \"Brrrooo-ah!\" ... \"Hoooom!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "long_vuot",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Thornclaw (young leaf dragon, sharp hissing roar, fierce and proud) roars three short takes with a pause between each: \"Skreeeah!\" ... \"Hsss-RAAH!\" ... \"Grrraaah!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "moc_tinh",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Oakhorn (ancient one-horned tree beast, creaking wooden groan rising into a deep roar) groans three short takes with a pause between each: \"Hrrrooo...\" ... \"Grrrooaam!\" ... \"Hoooorrr!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "hai_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Hydra (many-headed sea dragon, layered watery roars from several throats at once) roars three short takes with a pause between each: \"Grrraaaah!\" ... \"Hssss-ROAR!\" ... \"Rrraaagh!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "han_ngac",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Frostjaw (ice crocodile from the deep, cold rattling hiss ending in a jaw snap) hisses three short takes with a pause between each: \"Hsssss... SNAP!\" ... \"Grrrrr-hah!\" ... \"Krrrssh!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "so_ngoc",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Inkmaw (monster octopus, wet gurgling bellow with bubbly clicks) bellows three short takes with a pause between each: \"Glorrrb!\" ... \"Blub-blub, GRAAH!\" ... \"Gloooorg!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "uyen_xa",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Lumen (deep-sea lantern serpent, long eerie hiss with a soft rattle) hisses three short takes with a pause between each: \"Hsssssss...\" ... \"Sssss-hah!\" ... \"Hhssss!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "lien_kinh",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Abyss (colossal faceless whale, deep echoing whale-song moan) moans three short takes with a pause between each: \"Hoooooom...\" ... \"Mmmwoooo!\" ... \"Hrrooooom!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "hoa_tinh",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Blaze (white fire tiger, powerful snarl into a roar) roars three short takes with a pause between each: \"Rrrraaawr!\" ... \"Grrr-RAAH!\" ... \"Hrrraaagh!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "lan_hoa",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Magmaw (huge two-horned volcano dinosaur, rumbling earth-shaking roar) roars three short takes with a pause between each: \"GRRROOOAAR!\" ... \"Hrrrm... RAAAH!\" ... \"Groooaaagh!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "phu_van",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Crag (four-armed stone ape, chest-thumping grunts and a big roar) grunts three short takes with a pause between each: \"Hoo-hoo-HAAH!\" ... \"Grrah! Hoo!\" ... \"Hraaaagh!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "rua_nui",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Dunemaw (giant sandworm, gritty grinding rumble and a hungry screech) screeches three short takes with a pause between each: \"Grrrrrkkk...\" ... \"Skreeeeh!\" ... \"Hrrrrksss!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "ho_kim_cuong",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Sludge (mud monster, thick bubbling gulp and a sloppy growl) gulps three short takes with a pause between each: \"Glrrrrk... GULP!\" ... \"Bluurrgh!\" ... \"Gloop-grrah!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "cu_phu",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Starfall (meteor beast with a crystal back, deep roar with a ringing crystal edge) roars three short takes with a pause between each: \"Grrrooom!\" ... \"Hrrraaagh!\" ... \"Rrrrmmm-RAH!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "bo_cap",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Tink (tiny iron crystal spirit, bright tinkly little voice, gender-neutral, cheerful) chirps three short takes with a pause between each: \"Tink-tink! Shiri-shiri!\" ... \"Tinka!\" ... \"Shiri-tink!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "bo_ngua",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Dugg (small iron-ore mole spirit, chunky grumbly little voice, busy and eager) chatters three short takes with a pause between each: \"Dugga-dug!\" ... \"Mrrp, dug-dug!\" ... \"Dugga!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "phi_thuong",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Zik (small chainsaw-tailed critter, buzzy energetic little voice, cheeky boy) buzzes three short takes with a pause between each: \"Zzzik-zik!\" ... \"Bzzra!\" ... \"Zik-zik-zaa!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "tien_la",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Pokey (round little cactus creature, hungry squishy cheerful voice, gender-neutral) chomps three short takes with a pause between each: \"Nyom-nyom!\" ... \"Pika-nom!\" ... \"Nyomnyom!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "mam_u",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Mupu (chubby seed sprout spirit, soft round sleepy-happy voice, gender-neutral) coos three short takes with a pause between each: \"Mupu!\" ... \"Mupu-pu!\" ... \"Puuu-mi!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "bom_la",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Fawnlet (young wooden maple deer, light springy boyish voice, gentle and brave) calls three short takes with a pause between each: \"Hippa!\" ... \"Hip-hop, leef!\" ... \"Hippa-hoo!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "thach_giai",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Klak (small hermit crab, clicky crisp little voice, shy then bold) clicks three short takes with a pause between each: \"Kliki-klak!\" ... \"Klak!\" ... \"Kliki!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "ca_den",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Bloo (little deep-sea lantern fish, bubbly glowing voice, curious, gender-neutral) bubbles three short takes with a pause between each: \"Blip-bloo!\" ... \"Bloo-blip!\" ... \"Plim-bloo!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "ha_ba",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Shlup (mutant clam with a long tongue, wet snappy little voice, greedy) slurps three short takes with a pause between each: \"Shlup-chomp!\" ... \"Chompa!\" ... \"Shlurp!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "giong_bao",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Plitt (rain salamander, drizzly breezy voice, playful boy) sings out three short takes with a pause between each: \"Plitta-pla!\" ... \"Wa-plish!\" ... \"Plitta!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "hoa_nhan",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Pik (fiery one-eyed critter, crackly bright little voice, nosy) chirps three short takes with a pause between each: \"Pikka-pik!\" ... \"Ooh, pikka!\" ... \"Pik-pik!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "nham_than",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Magu (little magma lord, tiny voice trying to sound grand and serious) declares three short takes with a pause between each: \"Magu-magu!\" ... \"Maguuuu!\" ... \"Ma-GOO!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "nguu_quyen",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Torum (slow stone turtle with a fire on its back, deep sleepy little voice, steady) rumbles three short takes with a pause between each: \"Tooo-rum...\" ... \"Rumm-tok.\" ... \"Tooorum!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "thach_nhan",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Rokka (small sandstone imp with floating hands, gravelly playful voice, gender-neutral) chants three short takes with a pause between each: \"Grok-grok!\" ... \"Rokka!\" ... \"Grokka-rok!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "lung_vuong",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Sik (sneaky little lizard in a clay cloak, whispery sly voice) whispers three short takes with a pause between each: \"Tsst-tsik!\" ... \"Sikka-sik!\" ... \"Tsssik!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "cao_da",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Brrup (chunky rhino toad, croaky bouncy voice, eager to charge) croaks three short takes with a pause between each: \"Brrup-brrup!\" ... \"Grroak!\" ... \"Brrup-HA!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "gio_loc",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Kyri (sacred forest bird, clear ringing trill, noble) trills three short takes with a pause between each: \"Kyii-ri!\" ... \"Kirrri-yo!\" ... \"Kyiiii!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "doc_giac",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Guardlet (small iron soldier with shield and spear, young boyish voice trying to sound tough) shouts the same line three times, each delivery a little different, with a pause between each: \"On guard!\" ... \"On guard!\" ... \"On guard!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "khien_bac",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Chainbelly (fat chain demon, gravelly jolly-menacing voice with a rumbling laugh) bellows the same line three times, each delivery a little different, with a pause between each: \"Chains for everyone!\" ... \"Chains for everyone!\" ... \"Chains for everyone!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "chien_than",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Ironfang (armored wolf warrior, rough proud baritone with a growl in it) says the same line three times, each delivery a little different, with a pause between each: \"The pack never falls.\" ... \"The pack never falls.\" ... \"The pack never falls.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "thiet_phu",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Colossus (ancient destruction machine, cold metallic robotic voice, flat and precise) states the same line three times, each delivery a little different, with a pause between each: \"Target found. Erase.\" ... \"Target found. Erase.\" ... \"Target found. Erase.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "kim_nghe",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Sunking (robot sun king, regal booming voice with a radiant metallic hum) commands the same line three times, each delivery a little different, with a pause between each: \"Bow to the sun.\" ... \"Bow to the sun.\" ... \"Bow to the sun.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "tho_hoang",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Leafblade (leaf-armored monkey swordsman, calm sharp young male voice, quiet confidence) says the same line three times, each delivery a little different, with a pause between each: \"One leaf. One cut.\" ... \"One leaf. One cut.\" ... \"One leaf. One cut.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "hong_lien",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Pyro (young male fire mage, energetic theatrical voice, fiery and confident) exclaims the same line three times, each delivery a little different, with a pause between each: \"Feel the flame!\" ... \"Feel the flame!\" ... \"Feel the flame!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "giap_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Cinderblade (fire demon carrying a giant blade, hungry gravelly snarl, menacing) snarls the same line three times, each delivery a little different, with a pause between each: \"My blade is hungry.\" ... \"My blade is hungry.\" ... \"My blade is hungry.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "huyen_viem",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Kilnguard (terracotta soldier with a lava core, deep stony male voice, steady and grave) says the same line three times, each delivery a little different, with a pause between each: \"Clay cracks. Fire endures.\" ... \"Clay cracks. Fire endures.\" ... \"Clay cracks. Fire endures.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "hat_de",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Old King (ancient stone king statue, slow ancient grand male voice, echoing) proclaims the same line three times, each delivery a little different, with a pause between each: \"Stone kings never fall.\" ... \"Stone kings never fall.\" ... \"Stone kings never fall.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "kim_su",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Flick (small fire imp archer, cocky young boyish voice, quick) cheers the same line three times, each delivery a little different, with a pause between each: \"Bullseye!\" ... \"Bullseye!\" ... \"Bullseye!\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "thanh_long",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Azure (eastern dragon god, majestic resonant male voice, wise and powerful) declares the same line three times, each delivery a little different, with a pause between each: \"Thunder answers my call.\" ... \"Thunder answers my call.\" ... \"Thunder answers my call.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "gac_da",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Antler (ancient antlered stone guardian, slow deep gentle male voice, mossy and wise) murmurs the same line three times, each delivery a little different, with a pause between each: \"The forest... remembers.\" ... \"The forest... remembers.\" ... \"The forest... remembers.\"",
+  "maxDuration": 10
+ },
+ {
+  "tuong": "giap_nham",
+  "kieu": "S",
+  "tinh": "seed",
+  "text": "[Dry studio recording, close mic, no music, no ambience, no sound effects.] Terra (living rock planet, vast deep cosmic male voice, calm and immense) intones the same line three times, each delivery a little different, with a pause between each: \"Worlds orbit me.\" ... \"Worlds orbit me.\" ... \"Worlds orbit me.\"",
+  "maxDuration": 10
+ }
+]

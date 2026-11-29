@@ -49,14 +49,18 @@ namespace PokiClash.EditorTools
         const string SeaMatPath = "Assets/03 Art/Shaders/pk_nuoc_bien.mat"; // vật liệu biển cầu tàu (PokiClash/UIPierSea)
 
         // phía dưới tủ hải trình (người dùng 2026-11-28: "nút ấn thì lệch, 2 thanh bóng và quà thì lệch ra ngoài, căn chỉnh thì lệch"):
-        // nút thả canh tâm bánh lái vẽ trên tủ (đo trên pk_than_may_v2: (540, 1480) px khối máy), đế nút (vòng bóng đèn, 73,5 % chiều cao
-        // ảnh nút) trùng tâm; cột trái viên cược + thanh túi bi, cột phải khay rương + thanh mốc quà và ô quà, cả hai cột trong tấm ván
-        // (y 1382–1566, giữa dây thừng và dải đỏ đáy). Món vẽ ArtGen/Pachinko/v4/cat_duoi.py (lòng xanh than đo ở refs/duoi_do.json).
+        // cột trái viên cược + thanh túi bi, cột phải khay rương + thanh mốc quà và ô quà. Món vẽ ArtGen/Pachinko/v4/cat_duoi.py (lòng
+        // xanh than đo ở refs/duoi_do.json).
+        // 2026-11-29 "chỗ gắn nút không có logic ... phần dưới của máy họ làm kiểu giả 3D": phần dưới thân máy thay bằng bàn điều khiển
+        // giả 3D (ArtGen/Pachinko/tai_ve/hai_trinh/ban_dieu_khien.png, ghép vào pk_than_may_v2 bằng cat_v2.py --chi-than-may): mặt bàn
+        // nhìn từ trên (y ~1320–1414 px khối) có ổ đồng giữa, mép trước lòng ổ ở SocketC; mặt trước ván xanh ngọc y 1432–1583. Nút thả
+        // bi là vòm có cổ đồng (v4/cat_nut.py) đứng trong ổ: rộng PushW, mép dưới cổ (trừ 8 px đệm cuối ảnh) đặt ở SocketC; vùng bấm
+        // nut_tha_bi là ô PushHitW × (PushHitTop..PushHitBot) quanh vòm và ổ, vòm là con cỡ cố định trong đó. Hai hàng món ở mặt trước.
         static string DuoiPath => Path.GetFullPath(Path.Combine(Application.dataPath, "../ArtGen/Pachinko/v4/refs/duoi_do.json"));
-        static readonly Vector2 WheelHub = new Vector2(540, 1480), BetC = new Vector2(220, 1434), TrayC = new Vector2(862, 1434);
-        const float PushW = 250, PushBase = 0.735f, BetW = 186, TrayW = 186;
-        const float CounterX0 = 92, CounterW = 256, RowY = 1527; // thanh túi bi (trái), hàng thanh dưới
-        const float GiftX0 = 700, GiftW = 236, GiftH = 56, GiftDiscX = 962, GiftD = 84; // khung thanh mốc quà, ô quà (phải)
+        static readonly Vector2 SocketC = new Vector2(540, 1397), BetC = new Vector2(225, 1476), TrayC = new Vector2(855, 1476);
+        const float PushW = 215, PushHitW = 300, PushHitTop = 1245, PushHitBot = 1440, BetW = 170, TrayW = 170;
+        const float CounterX0 = 92, CounterW = 220, RowY = 1551; // thanh túi bi (trái), hàng thanh dưới
+        const float GiftX0 = 700, GiftW = 200, GiftH = 46, GiftDiscX = 955, GiftD = 66; // khung thanh mốc quà, ô quà (phải)
 
         [System.Serializable]
         sealed class DuoiItem
@@ -272,11 +276,14 @@ namespace PokiClash.EditorTools
                 bool dayBg = System.Array.TrueForAll(DayBgNames, n => S(n)) && File.Exists(LopPath);
                 var lop = dayBg ? JsonUtility.FromJson<LopDo>(File.ReadAllText(LopPath)) : null;
                 var duoi = dayBg && File.Exists(DuoiPath) && S("pk_khung_qua") && S("pk_dia_qua") ? JsonUtility.FromJson<DuoiDo>(File.ReadAllText(DuoiPath)) : null;
+                var domeSize = Vector2.zero; // bản hải trình: cỡ vòm trong vùng bấm (zero: vòm căng theo nút như bản casino)
+                float domePad = 0;
                 if (duoi != null)
                 {
                     var pushS = S("pk_push_thuong");
-                    float ph = PushW * pushS.rect.height / pushS.rect.width, pTop = WheelHub.y - PushBase * ph;
-                    lay.push = new[] { WheelHub.x - PushW / 2, pTop, WheelHub.x + PushW / 2, pTop + ph };
+                    domeSize = new Vector2(PushW, PushW * pushS.rect.height / pushS.rect.width);
+                    domePad = 8f / pushS.rect.height; // cat_nut.py chừa 8 px dưới đáy cổ
+                    lay.push = new[] { SocketC.x - PushHitW / 2, PushHitTop, SocketC.x + PushHitW / 2, PushHitBot };
                     lay.bet = RectC(BetC, BetW, duoi.pk_v2_cuoc);
                     lay.tray = RectC(TrayC, TrayW, duoi.pk_v2_khay);
                     lay.counter = RectC(new Vector2(CounterX0 + CounterW / 2, RowY), CounterW, duoi.pk_v2_dem);
@@ -496,9 +503,30 @@ namespace PokiClash.EditorTools
                 var vom = drop.Find("vom") as RectTransform;
                 if (vom)
                 {
-                    vom.Stretch();
-                    vom.pivot = new Vector2(0.5f, 0.06f);
-                    vom.offsetMin = vom.offsetMax = Vector2.zero;
+                    if (domeSize == Vector2.zero)
+                    {
+                        vom.Stretch();
+                        vom.pivot = new Vector2(0.5f, 0.06f);
+                        vom.offsetMin = vom.offsetMax = Vector2.zero;
+                    }
+                    else
+                    {
+                        // vòm neo giữa vùng bấm; gốc co giãn ở chân cổ (6 % từ đáy ảnh: lún, nhảy từ ổ); mép dưới cổ ở SocketC
+                        float h = domeSize.y, cy = (lay.push[1] + lay.push[3]) / 2, cx = (lay.push[0] + lay.push[2]) / 2;
+                        float bottom = SocketC.y + domePad * h; // đáy ảnh (px khối, y xuống)
+                        vom.anchorMin = vom.anchorMax = new Vector2(0.5f, 0.5f);
+                        vom.pivot = new Vector2(0.5f, 0.06f);
+                        vom.sizeDelta = domeSize;
+                        vom.anchoredPosition = new Vector2(SocketC.x - cx, -(bottom - 0.06f * h - cy));
+                        vom.localScale = Vector3.one;
+                        var ring = drop.Find("vong_giu") as RectTransform; // vòng nhịp lúc giữ: quanh vòm
+                        if (ring)
+                        {
+                            ring.anchorMin = ring.anchorMax = ring.pivot = new Vector2(0.5f, 0.5f);
+                            ring.anchoredPosition = new Vector2(SocketC.x - cx, -(bottom - 0.5f * h - cy));
+                            ring.sizeDelta = Vector2.one * PushW * 1.1f;
+                        }
+                    }
                     var vi = vom.GetComponent<Image>();
                     vi.sprite = S("pk_push_thuong");
                     vi.preserveAspect = true;

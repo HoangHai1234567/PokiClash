@@ -1,0 +1,23 @@
+image 1 = D:\PokiClash\ArtGen\Islands\refs\world_style.png: drawing style (hand-drawn ink + coloured pencil + crayon)
+image 2 = D:\PokiClash\ArtGen\Home\icons\tai_ve\icons_A.png: existing building icons of the same game: match their outline weight, colouring and 3/4 isometric angle exactly
+image 3 = D:\PokiClash\ArtGen\Home\icons\refs\tiles_look.png: how the floor tiles look on the game map (blue water, brown dirt path, pale sand, grey cobblestones, on green grass)
+image 4 = D:\PokiClash\ArtGen\Home\icons\refs\grid_3x2.png: numbered 3 x 2 grid, one icon per cell
+SAVE: D:\PokiClash\ArtGen\Home\icons\tai_ve\icons_C.png (if the name exists add _2, _3...; do not edit, move or delete any other file)
+Magnific: gpt-2-6, 1k, quality high, 3:2
+
+A 1536 x 1024 sheet of 5 game icons for the floor tiles of a cozy island base-building mobile game, laid out exactly on the
+3 x 2 grid of image 4 (left to right, top to bottom), one icon per cell; cell 6 stays empty white.
+Each icon is ONE small floor-tile swatch: a flat diamond (rhombus) seen from the same 3/4 isometric angle as the icons in image 2,
+about twice as wide as it is tall, with a thin earth edge showing on its two front sides so it reads as a little slab, centred in its cell,
+filling about 75 % of the cell width, chunky and simple so it reads clearly at 64 px. Colours and materials as in image 3.
+Drawn like image 1 and image 2: thick wobbly dark-brown ink outline (#2B2118), flat coloured-pencil and wax-crayon colour (one flat colour
+per area, pencil hatching only as texture), cheerful and cozy. No glossy highlights, no glow, no gradients, no 3D render. No text, no
+numbers, no letters, no grid lines, no creatures, no people, no buildings. Background: plain flat pure white everywhere around and between the icons.
+NO SHADOWS: no drop shadow, no hard offset shadow, no cast shadow, no shadow under the object or on the ground or background. Shade only with colour-pencil hatching inside the shapes; the game adds shadows itself where needed.
+
+ICONS in grid order:
+1. GRASS tile: a diamond-shaped patch of fresh green lawn with short grass strokes, two tiny white flowers and a small tuft
+2. DIRT tile: a diamond-shaped patch of packed brown earth path with small darker speckles and two little pebbles
+3. SAND tile: a diamond-shaped patch of pale golden beach sand with fine dots, a tiny seashell and a soft ripple line
+4. STONE PATH tile: a diamond-shaped patch of grey rounded cobblestones fitted together, light grey stones with dark ink outlines
+5. WATER tile: a diamond-shaped patch of clear blue water with white ripple curls, a thin brown earth bank along its two front edges

@@ -1,0 +1,36 @@
+{
+ "tieu_de": "Thử Seed Audio: giọng tạo từ mô tả nhân vật",
+ "gioi_thieu_html": "<p>Seed Audio không dùng kho giọng: mô tả nhân vật bằng chữ (ở đây: rồng sa thạch con, giọng sỏi chút chít, tự hào, tinh nghịch) và nó tự tạo giọng. Một lần gen 10 giây, 90 credit, nói 3 lần; đã cắt ra từng đoạn.</p>",
+ "tinh": {
+  "seed": "Thử"
+ },
+ "kieu": {
+  "B": "Tiếng riêng (Seed Audio)"
+ },
+ "bien_the": {
+  "d1": "đoạn 1",
+  "d2": "đoạn 2",
+  "d3": "đoạn 3",
+  "d4": "đoạn 4",
+  "d5": "đoạn 5"
+ },
+ "tuong": {
+  "ho_khoan": {
+   "ten": "Sa Long",
+   "he": "Thổ",
+   "mo_ta": "rồng giáp sa thạch, nhóm nhóc",
+   "giong": "Seed Audio, tạo từ mô tả",
+   "am_B": "không dùng",
+   "giong_ban": {
+    "B": [
+     "cả bản 10 giây"
+    ]
+   },
+   "cau": {
+    "B": {
+     "seed": "Rok (tiny baby sandstone dragon creature, gravelly squeaky little voice, proud and playful): \"Grrah-rok!\" ... \"Rok rok, rawr!\" ... \"Grrrah!\""
+    }
+   }
+  }
+ }
+}

@@ -907,11 +907,27 @@ namespace PokiClash
             var run = foeFeet - casterFeet;
             // khung vẽ sẵn (2026-11-19, người dùng chê "gai lá đâm lên xấu"): gai lá (gai_la) thay cụm gai Tuft / gai dài Spike. Đỉnh phóng của
             // từng cụm rơi đúng nhịp cụm cũ (gọi + 0,07 s), nên khung nứt đất hiện trước một chút; giờ trúng không đổi
-            bool fb = HasFb("gai_la");
+            // 2026-11-29 (đợt 5 tướng khởi đầu; người dùng: "làm lại fx cây trồi lên"): bụi xương rồng dựng từ mảnh rig Cầu Gai (HatCauGai.cs) thay
+            // khung gai lá; chưa nhập ảnh thì về khung gai lá
+            bool cg = CgCo();
+            bool fb = !cg && HasFb("gai_la");
+            float hitCg = s0 + 0.05f + N * Gap + 0.03f;
             for (int i0 = 0; i0 < N; i0++)
             {
                 int i = i0;
                 float tGoi = s0 + 0.05f + i * Gap;
+                if (cg) // hàng bụi lớn dần, so le hai bên đường; giữ tới ~0,35 s sau trúng rồi cùng rút
+                {
+                    var at = casterFeet + run * (0.34f + 0.12f * i) + new Vector2(U(-6, 6), (i & 1) == 0 ? -5 : 5);
+                    float pk = tGoi + 0.07f;
+                    CgCay(at, (0.36f + 0.1f * i) * tH, i < 2 ? 1 : 2, pk, Mathf.Max(0.1f, hitCg + 0.35f - pk), (i & 1) == 0 ? Back : Front, 35 + 0.01f * i, (i & 1) == 1);
+                    At(pk - 0.1f, () =>
+                    {
+                        Shake?.Invoke(0.06f);
+                        VetDat(at + new Vector2(0, 2), 0.22f * tH, 0.7f);
+                    });
+                    continue;
+                }
                 if (fb) // hàng gai so le: cụm chính lớn dần, cụm nhỏ chen giữa lệch sang bên kia, trễ nửa nhịp. Vẽ ở lớp TRƯỚC (người dùng xem trong
                         // game 2026-11-19: gai ở lớp sau bị thân che, không thấy rõ); hàng nằm giữa hai con nên không che mặt ai
                 {
@@ -944,11 +960,22 @@ namespace PokiClash
             if (fb)
                 MocVongGai(foeFeet, tH, hit, 0.4f, casterFeet.x < foeFeet.x ? -1 : 1,
                     new[] { (-0.42f, 1.3f, 0f), (-0.12f, 1.5f, 0.03f), (0.2f, 1.42f, 0.055f), (0.46f, 1.25f, 0.08f) });
+            if (cg)
+            {
+                // đúng khung trúng: cột xương rồng ba khúc trồi SAU LƯNG đối thủ (ló cao trên vai), hai bụi hai bên chân ở lớp trước, một bụi nhỏ sau lưng;
+                // gai bắn tứ tung từ cột lớn ngay sau đỉnh
+                float side = casterFeet.x < foeFeet.x ? -1 : 1;
+                CgCay(foeFeet + new Vector2(side * 0.06f * tH, -3), 1.5f * tH, 3, hit, 0.42f, Back, 34, side > 0);
+                CgCay(foeFeet + new Vector2(-side * 0.42f * tH, -2), 0.7f * tH, 2, hit + 0.04f, 0.38f, Back, 33.9f, side < 0);
+                CgCay(foeFeet + new Vector2(side * 0.5f * tH, 7), 0.55f * tH, 1, hit + 0.03f, 0.39f, Front, 36, side < 0);
+                CgCay(foeFeet + new Vector2(-side * 0.56f * tH, 8), 0.5f * tH, 1, hit + 0.06f, 0.36f, Front, 36.1f, side > 0);
+                At(hit + 0.05f, () => CgGaiBan(foeFeet + new Vector2(side * 0.06f * tH, -0.9f * tH), tH, 10));
+            }
             At(hit, () =>
             {
                 Shake?.Invoke(0.5f);
                 DanhTrung?.Invoke(foeBody, 0.6f);
-                if (!fb)
+                if (!fb && !cg)
                 {
                     Tuft(foeFeet + new Vector2(0, -3), 1.35f * tH, 0.74f, Back, 2 + rng.Next(2));
                     Tuft(foeFeet + new Vector2(-0.52f * tH, 6), 0.4f * tH, 0.66f, Front, 1); // hai cụm trước đứng hai bên, thấp: không che mặt con bị trúng
@@ -976,12 +1003,18 @@ namespace PokiClash
                     float tilt = x * (back ? 1.5f : -1.3f) + U(-0.08f, 0.08f); // sau lưng xoè ra ngoài, phía trước chĩa chéo vào trong
                     var d = new Vector2(Mathf.Sin(tilt), -Mathf.Cos(tilt));
                     var at = foeFeet + new Vector2(x * tH, back ? -2 : 7);
-                    if (!fb) Spike(at, d, (back ? U(1.2f, 1.45f) : U(0.42f, 0.52f)) * tH, 0.62f - j * 0.02f, back ? Back : Front, j, back ? 0.42f : 0.55f);
+                    if (!fb && !cg) Spike(at, d, (back ? U(1.2f, 1.45f) : U(0.42f, 0.52f)) * tH, 0.62f - j * 0.02f, back ? Back : Front, j, back ? 0.42f : 0.55f);
                     Shake?.Invoke(0.12f);
                     for (int i = 0; i < 2; i++) Shard(at + d * 10, d * U(160, 300) + U2(-80, 80), U(0.35f, 0.55f), U(2.4f, 3.8f));
                 });
             }
-            if (!fb)
+            if (cg) // cả hàng rút xuống đất: bụi lún
+                At(hit + 0.5f, () =>
+                {
+                    for (int i = 0; i < 3; i++)
+                        BuiCum(foeFeet + new Vector2(U(-0.5f, 0.5f) * tH, U(-4, 4)), new Vector2(U(-40, 40), -U(15, 35)), U(0.1f, 0.13f) * tH, 0, Back);
+                });
+            if (!fb && !cg)
                 At(hit + 0.5f, () => // gai rút: vụn rơi, bụi lún
                 {
                     for (int i = 0; i < 6; i++)

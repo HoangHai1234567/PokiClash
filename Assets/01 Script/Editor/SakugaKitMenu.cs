@@ -12,11 +12,14 @@
 //    mọi hình sakuga trong Sổ tay dùng material Kit + bảng texel sk_Sakuga (Baked/Sketch);
 // 5) thanh tải màn mở game (ChuyenTau, PatchVoyage: lớp hiệu ứng + SakugaProgress trên thanh; ShipBuild gọi lại khi dựng lại bến tàu)
 //    và thông báo (App.prefab "Thong bao", PatchToasts: lớp hiệu ứng cho ToastService);
+//    thanh tải "Tí Tách lướt sóng" cho ChuyenTau + BootTitle (SurfInto: tranh Baked/Sakuga/LuotSong + ArtGen/Sakuga/song/song_meta.json;
+//    menu riêng "Sakuga: thanh tải lướt sóng", cờ Temp/sakuga_song.flag, nội dung "xem" thì chỉ chụp ArtGen/Sakuga/xem/tai_song.png);
 // 6) tờ xem trước trong cảnh preview (không Play): ArtGen/Sakuga/xem/sakuga_xem.png.
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using PokiClash.Core;
 using PokiClash.UI;
 using TMPro;
 using UnityEditor;
@@ -57,6 +60,7 @@ namespace PokiClash.EditorTools
             string nb = Notebook();
             Debug.Log("[Sakuga] Đã dựng Kit/SakugaLop, Kit/SakugaCongTac, Kit/SakugaThanhTruot; Sổ tay: " + nb);
             PatchVoyage();
+            PatchBootTitle();
             PatchToasts();
             Preview();
         }
@@ -493,19 +497,198 @@ namespace PokiClash.EditorTools
                     Debug.LogWarning("[Sakuga] ChuyenTau: không thấy thanh tải / màn tải");
                     return;
                 }
-                var frame = fill.transform.parent;
-                var bar = frame.GetComponent<SakugaProgress>() ?? frame.gameObject.AddComponent<SakugaProgress>();
-                bar.Setup(fill.rectTransform, fill, pct);
+                var frame = (RectTransform)fill.transform.parent;
+                var bar = SurfInto(frame, fill, pct, false);
                 voyage.SetSakugaBar(bar);
                 var layer = LayerInto(boot.transform.parent);
                 layer.transform.SetAsLastSibling();
                 PrefabUtility.SaveAsPrefabAsset(contents, VoyagePath);
-                Debug.Log("[Sakuga] Thanh tải màn mở game: SakugaProgress trên " + frame.name + ", lớp hiệu ứng dưới " + boot.transform.parent.name);
+                Debug.Log("[Sakuga] Thanh tải màn mở game: thanh lướt sóng trên " + frame.name + ", lớp hiệu ứng dưới " + boot.transform.parent.name);
             }
             finally
             {
                 PrefabUtility.UnloadPrefabContents(contents);
             }
+        }
+
+        // ---------- thanh tải "Tí Tách lướt sóng" (2026-11-30): tranh cắt bởi ArtGen/Sakuga/song/cat_song.py ----------
+
+        const string SurfDir = "Assets/03 Art/Baked/Sakuga/LuotSong/";
+        static string SurfMetaPath => Path.GetFullPath(Path.Combine(Application.dataPath, "../ArtGen/Sakuga/song/song_meta.json"));
+        public const float SurfThick = 76; // bề dày ngoài của thanh trong game (đơn vị UI); tranh dày T px master
+
+        // nhập tranh: Sprite đơn, không mipmap, kẹp mép, ASTC 6x6 trên điện thoại, tối đa 1024
+        static void SurfImport()
+        {
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { SurfDir.TrimEnd('/') }))
+            {
+                var path = AssetDatabase.GUIDToAssetPath(guid);
+                if (!(AssetImporter.GetAtPath(path) is TextureImporter ti)) continue;
+                bool ok = ti.textureType == TextureImporterType.Sprite && ti.spriteImportMode == SpriteImportMode.Single && !ti.mipmapEnabled &&
+                          ti.wrapMode == TextureWrapMode.Clamp && ti.maxTextureSize == 1024 && ti.GetPlatformTextureSettings("Android").overridden;
+                if (ok) continue;
+                ti.textureType = TextureImporterType.Sprite;
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.mipmapEnabled = false;
+                ti.alphaIsTransparency = true;
+                ti.wrapMode = TextureWrapMode.Clamp;
+                ti.filterMode = FilterMode.Bilinear;
+                ti.maxTextureSize = 1024;
+                foreach (var pf in new[] { "Android", "iPhone" })
+                {
+                    var ps = ti.GetPlatformTextureSettings(pf);
+                    ps.overridden = true;
+                    ps.maxTextureSize = 1024;
+                    ps.format = TextureImporterFormat.ASTC_6x6;
+                    ti.SetPlatformTextureSettings(ps);
+                }
+                ti.SaveAndReimport();
+            }
+        }
+
+        static Sprite SurfSpr(string name)
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>(SurfDir + name + ".png");
+            if (!s) Debug.LogError("[Sakuga] Thiếu tranh " + SurfDir + name + ".png (chạy ArtGen/Sakuga/song/cat_song.py)");
+            return s;
+        }
+
+        // Dựng thanh lướt sóng vào khung thanh tải cũ (khung "khung", lõi "loi", chữ %): ảnh khung cũ tắt, khung đổi cỡ theo tranh, chữ % và
+        // mẹo dời xuống; cây "thanh" dựng lại từ đầu mỗi lần chạy. external: BootTitle tự ghi fillAmount của lõi, thanh đọc theo.
+        public static SakugaProgress SurfInto(RectTransform frame, Image fill, TextMeshProUGUI pct, bool external)
+        {
+            Init();
+            SurfImport();
+            var m = J.Obj(MiniJson.Parse(File.ReadAllText(SurfMetaPath)));
+            var bar = J.Obj(J.Get(m, "bar"));
+            var crest = J.Obj(J.Get(m, "crest"));
+            var crTop = J.Obj(J.Get(crest, "top"));
+            var crIn = J.Obj(J.Get(crest, "inside"));
+            var spl = J.Obj(J.Get(m, "splash"));
+            var pose = J.Obj(J.Get(m, "poses"));
+            float F(Dictionary<string, object> o, string key) => (float)J.Num(o, key);
+            float T = F(m, "T"), k = SurfThick / T, W = F(bar, "w"), H = F(bar, "h");
+            Vector2 P(float mx, float my) => new Vector2((mx - W * 0.5f) * k, (H * 0.5f - my) * k);
+
+            var frameImg = frame.GetComponent<Image>();
+            if (frameImg) frameImg.enabled = false;
+            frame.sizeDelta = new Vector2(W, H) * k;
+            frame.anchoredPosition = new Vector2(frame.anchoredPosition.x, 50);
+            if (pct)
+            {
+                pct.rectTransform.anchoredPosition = new Vector2(pct.rectTransform.anchoredPosition.x, -17);
+                if (pct.transform.parent.Find("meo") is RectTransform tip) tip.anchoredPosition = new Vector2(tip.anchoredPosition.x, -76);
+            }
+            fill.enabled = false;
+            for (int i = fill.transform.childCount - 1; i >= 0; i--) Object.DestroyImmediate(fill.transform.GetChild(i).gameObject); // sóng vẽ bằng code cũ
+            var pen = frame.Find("but");
+            if (pen) pen.gameObject.SetActive(false);
+            var old = frame.Find("thanh");
+            if (old) Object.DestroyImmediate(old.gameObject);
+
+            var root = Node("thanh", frame);
+            root.sizeDelta = new Vector2(W, H) * k;
+            Image Full(string name, Transform parent, string spr)
+            {
+                var rt = Node(name, parent, typeof(CanvasRenderer), typeof(Image));
+                Stretch(rt);
+                var im = rt.GetComponent<Image>();
+                im.sprite = SurfSpr(spr);
+                im.raycastTarget = false;
+                return im;
+            }
+            Image Piece(string name, Transform parent, string spr, float w, float h, Vector2 pivot)
+            {
+                var rt = Node(name, parent, typeof(CanvasRenderer), typeof(Image));
+                rt.sizeDelta = new Vector2(w, h) * k;
+                rt.pivot = pivot;
+                var im = rt.GetComponent<Image>();
+                im.sprite = SurfSpr(spr);
+                im.raycastTarget = false;
+                return im;
+            }
+            Full("nen", root, "thanh_nen");
+            var lng = Full("long", root, "thanh_long");
+            lng.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+            var water = Full("nuoc", lng.transform, "thanh_nuoc");
+            water.type = Image.Type.Filled;
+            water.fillMethod = Image.FillMethod.Horizontal;
+            water.fillOrigin = (int)Image.OriginHorizontal.Left;
+            water.fillAmount = 0;
+            float inW = F(crIn, "w"), inH = F(crIn, "h");
+            var crestIn = Piece("song_trong", lng.transform, "song_trong_0", inW, inH, new Vector2(F(crIn, "anchorX") / inW, 1));
+            Full("vien", root, "thanh_vien");
+            // phần trên của ngọn sóng trong khung kẹp: cắt bên trái ở mép ngoài đầu trái thanh (sóng nhỏ lúc đầu không lòi ra ngoài)
+            float Lx = (F(bar, "outerL") - W * 0.5f) * k - 1, Rx = W * 0.5f * k + 260, By = -H * 0.5f * k - 20, Ty = H * 0.5f * k + 700;
+            var clip = Node("song_kep", root, typeof(RectMask2D));
+            clip.pivot = Vector2.zero;
+            clip.anchoredPosition = new Vector2(Lx, By);
+            clip.sizeDelta = new Vector2(Rx - Lx, Ty - By);
+            float tW = F(crTop, "w"), tH = F(crTop, "h"), ov = F(crest, "overlap");
+            var crestTop = Piece("song_tren", clip, "song_tren_0", tW, tH, new Vector2(F(crTop, "anchorX") / tW, ov / tH));
+            crestTop.rectTransform.anchorMin = crestTop.rectTransform.anchorMax = new Vector2(-Lx / (Rx - Lx), -By / (Ty - By)); // gốc = tâm "thanh"
+            float sW = F(spl, "w"), sH = F(spl, "h");
+            var splash = Piece("vuong_mien", root, "vuong_mien_0", sW, sH, new Vector2(F(spl, "anchorX") / sW, F(spl, "overlap") / sH));
+            splash.rectTransform.anchoredPosition = P(F(bar, "outerR"), F(bar, "innerT"));
+            splash.enabled = false;
+            float pW = F(pose, "w"), pH = F(pose, "h"), pAX = F(pose, "anchorX"), pAY = F(pose, "anchorY");
+            var board = Piece("van", root, "tt_van", pW, pH, new Vector2(pAX / pW, (pH - F(pose, "boardCY")) / pH));
+            board.enabled = false;
+            var rider = Piece("tt", root, "tt_ngoi", pW, pH, new Vector2(pAX / pW, (pH - pAY) / pH));
+
+            int n = J.Int(crest, "n"), ns = J.Int(spl, "n");
+            var a = new SakugaProgress.SurfArt
+            {
+                root = root, water = water, crestIn = crestIn, crestTop = crestTop, splash = splash, rider = rider, board = board,
+                crestInFrames = Enumerable.Range(0, n).Select(i => SurfSpr("song_trong_" + i)).ToArray(),
+                crestTopFrames = Enumerable.Range(0, n).Select(i => SurfSpr("song_tren_" + i)).ToArray(),
+                splashFrames = Enumerable.Range(0, ns).Select(i => SurfSpr("vuong_mien_" + i)).ToArray(),
+                poses = new[] { "ngoi", "cui", "luot", "nhay", "vui" }.Select(x => SurfSpr("tt_" + x)).ToArray(),
+                ride = J.Arr(crest, "ride").Select(o => J.Arr(o)).Select(l => new Vector2((float)(double)l[0], (float)(double)l[1])).ToArray(),
+                faceMax = J.Arr(crest, "faceMax").Select(o => (float)(double)o).ToArray(),
+                k = k, w = W, h = H, T = T, innerL = F(bar, "innerL"), innerR = F(bar, "innerR"), innerT = F(bar, "innerT"),
+                outerT = F(bar, "outerT"), outerL = F(bar, "outerL"), outerR = F(bar, "outerR"), crestReach = F(crTop, "anchorX"),
+            };
+            var prog = frame.GetComponent<SakugaProgress>() ?? frame.gameObject.AddComponent<SakugaProgress>();
+            prog.Setup(a, fill, pct, external);
+            return prog;
+        }
+
+        const string BootTitlePath = "Assets/04 Prefabs/Screens/BootTitle.prefab";
+
+        // BootTitle (sa bàn mở game): thanh lướt sóng (chế độ tự đọc lõi; BootTitle tự ghi chữ %); BootTitleMenu gọi lại sau khi dựng lại
+        public static void PatchBootTitle()
+        {
+            Init();
+            var contents = PrefabUtility.LoadPrefabContents(BootTitlePath);
+            try
+            {
+                var bt = contents.GetComponentInChildren<BootTitle>(true);
+                var fill = bt ? bt.p?.barFill : null;
+                if (!fill)
+                {
+                    Debug.LogWarning("[Sakuga] BootTitle: không thấy thanh tải");
+                    return;
+                }
+                SurfInto((RectTransform)fill.transform.parent, fill, null, true);
+                if (bt.p.pct) bt.p.pct.rectTransform.anchoredPosition = new Vector2(bt.p.pct.rectTransform.anchoredPosition.x, -17);
+                if (bt.p.tip) bt.p.tip.rectTransform.anchoredPosition = new Vector2(bt.p.tip.rectTransform.anchoredPosition.x, -76);
+                PrefabUtility.SaveAsPrefabAsset(contents, BootTitlePath);
+                Debug.Log("[Sakuga] BootTitle: thanh lướt sóng trên " + fill.transform.parent.name);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(contents);
+            }
+        }
+
+        [MenuItem("PokiClash/Prefab/Giao diện chung/Sakuga: thanh tải lướt sóng (ChuyenTau + BootTitle)", priority = 74)]
+        public static void PatchSurf()
+        {
+            PatchVoyage();
+            PatchBootTitle();
+            AssetDatabase.SaveAssets();
+            PreviewSurf();
         }
 
         // App.prefab: lớp hiệu ứng làm con của "Thong bao" (ToastService), bỏ qua layout
@@ -545,7 +728,7 @@ namespace PokiClash.EditorTools
             new Group { name = "the_am_thanh", tint = new Color(0.87f, 0.94f, 0.98f), tape = new Color(0.67f, 0.84f, 1f, 0.85f),
                 rows = new[] { ("p.soundT", "loa"), ("p.music", "nhac"), ("p.sfx", "chuong") } },
             new Group { name = "the_choi", tint = new Color(0.9f, 0.96f, 0.86f), tape = new Color(0.75f, 0.93f, 0.67f, 0.85f),
-                rows = new[] { ("p.hapticsT", "rung"), ("p.flashT", "mat"), ("p.hintsT", "den") } },
+                rows = new[] { ("p.hapticsT", "rung"), ("p.flashT", "mat"), ("p.hintsT", "den"), ("p.shipT", "tau") } }, // tau: NotebookShipMenu
             new Group { name = "the_ngon_ngu", tint = new Color(1f, 0.96f, 0.84f), tape = new Color(1f, 0.92f, 0.62f, 0.85f),
                 rows = new[] { ("p.languageR", "ngon_ngu") } },
             new Group { name = "the_huong_dan", tint = new Color(1f, 0.92f, 0.93f), tape = new Color(1f, 0.75f, 0.84f, 0.85f),
@@ -834,35 +1017,9 @@ namespace PokiClash.EditorTools
                 layer.Word(SkWord.Bam, c + new Vector2(10, 84) * K, 176, -0.12f, 1.05f);
                 layer.Shards(c, 7);
                 Run(0.9f, new[] { 0f, 0.04f, 0.08f, 0.14f, 0.2f, 0.3f, 0.45f, 0.6f, 0.8f }, "bam", _ => { });
-                // F. thanh tải: đích tăng như màn tải (tới 0,9 trong 2,4 s rồi 1), chụp mây giông, RUMBLE, BAM!
-                var pbRt = Node("thanh_thu", crt, typeof(CanvasRenderer), typeof(Image));
-                pbRt.sizeDelta = new Vector2(420, 26);
-                pbRt.anchoredPosition = new Vector2(0, -120);
-                var pbImg = pbRt.GetComponent<Image>();
-                pbImg.material = Theme.Plain;
-                pbImg.color = Theme.Paper3;
-                var fillRt = Node("loi", pbRt, typeof(CanvasRenderer), typeof(Image));
-                Stretch(fillRt);
-                var fillImg = fillRt.GetComponent<Image>();
-                fillImg.material = Theme.Plain;
-                fillImg.sprite = Sketch.White;
-                fillImg.color = Theme.Orange;
-                fillImg.type = Image.Type.Filled;
-                fillImg.fillMethod = Image.FillMethod.Horizontal;
-                var prog = pbRt.gameObject.AddComponent<SakugaProgress>();
-                prog.Setup(fillRt, fillImg, null);
-                prog.ResetBar();
-                pbRt.SetSiblingIndex(0);
-                float pe = 0;
-                Run(3.4f, new[] { 0.4f, 0.9f, 1.4f, 1.9f, 2.4f, 2.7f, 2.85f, 3.0f, 3.3f }, "tai", dt =>
-                {
-                    pe += dt;
-                    prog.Set(pe < 2.4f ? Mathf.Min(0.9f, pe / 2.4f) : 1);
-                    prog.Step(dt);
-                });
-                Object.DestroyImmediate(pbRt.gameObject);
+                // F. thanh tải: thanh lướt sóng có tờ riêng (PreviewSurf, ArtGen/Sakuga/xem/tai_song.png)
 
-                // G. thông báo: lao vào, đáp (SKID!), đứng, co nhỏ
+                // G. thông báo: lao vào, đáp, đứng, co nhỏ
                 var host = Node("thong_bao_host", crt, typeof(ToastService));
                 Stretch(host);
                 host.SetSiblingIndex(0);
@@ -963,6 +1120,144 @@ namespace PokiClash.EditorTools
             }
         }
 
+        // tờ xem trước thanh lướt sóng (không Play): đúng bố cục màn tải ChuyenTau (giấy ghi chú 812 × 248, khung, chữ %, mẹo) trên nền biển,
+        // dựng bằng SurfInto như prefab, đích tăng như màn tải (tới 0,9 trong 2,4 s rồi 1); ArtGen/Sakuga/xem/tai_song.png (16 khung) +
+        // tai_song_zoom.png (phóng 2× lúc đang lướt)
+        public static void PreviewSurf()
+        {
+            Init();
+            const int W = 860, H = 480, C = 4;
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+            var rtTex = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var read = new Texture2D(W, H, TextureFormat.RGBA32, false);
+            var frames = new List<Color32[]>();
+            var labels = new List<string>();
+            try
+            {
+                var camGo = new GameObject("cam", typeof(Camera));
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(camGo, scene);
+                var cam = camGo.GetComponent<Camera>();
+                cam.scene = scene;
+                cam.orthographic = true;
+                cam.orthographicSize = H * 0.5f;
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = new Color32(0x1f, 0x5c, 0xc0, 0xff); // biển màn tải
+                cam.transform.position = new Vector3(0, 0, -100);
+                cam.nearClipPlane = 1;
+                cam.farClipPlane = 1000;
+                cam.targetTexture = rtTex;
+                var cvGo = new GameObject("canvas", typeof(RectTransform), typeof(Canvas));
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cvGo, scene);
+                var canvas = cvGo.GetComponent<Canvas>();
+                canvas.renderMode = RenderMode.WorldSpace;
+                canvas.worldCamera = cam;
+                var crt = (RectTransform)cvGo.transform;
+                crt.sizeDelta = new Vector2(W, H);
+                crt.position = Vector3.zero;
+                var note = Node("giay_ghi", crt, typeof(CanvasRenderer), typeof(Image));
+                note.sizeDelta = new Vector2(812, 248);
+                note.anchoredPosition = new Vector2(0, -100);
+                note.localEulerAngles = new Vector3(0, 0, 1);
+                note.GetComponent<Image>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/03 Art/Boot/boot_giay_ghi.png");
+                var frameRt = Node("khung", note, typeof(CanvasRenderer), typeof(Image));
+                frameRt.sizeDelta = new Vector2(608, 56);
+                frameRt.anchoredPosition = new Vector2(0, 37);
+                var fillRt = Node("loi", frameRt, typeof(CanvasRenderer), typeof(Image));
+                fillRt.sizeDelta = new Vector2(588, 36);
+                var fillImg = fillRt.GetComponent<Image>();
+                fillImg.type = Image.Type.Filled;
+                fillImg.fillMethod = Image.FillMethod.Horizontal;
+                TextMeshProUGUI Txt(string name, TMP_FontAsset font, float size, string s, Vector2 pos, Vector2 box)
+                {
+                    var rt = Node(name, note, typeof(CanvasRenderer), typeof(TextMeshProUGUI));
+                    rt.sizeDelta = box;
+                    rt.anchoredPosition = pos;
+                    var t = rt.GetComponent<TextMeshProUGUI>();
+                    t.font = font;
+                    t.fontSize = size;
+                    t.color = Theme.Ink2;
+                    t.alignment = TextAlignmentOptions.Center;
+                    t.text = s;
+                    return t;
+                }
+                var pct = Txt("phan_tram", Theme.Bold, 30, "0%", new Vector2(0, -10), new Vector2(200, 40));
+                var tip = Txt("meo", Theme.Body, 27, "<color=#b8382a><b>Mẹo:</b></color> Ải đã qua tự đánh ra bi khi bạn vắng mặt.", new Vector2(0, -68), new Vector2(720, 76));
+                tip.textWrappingMode = TextWrappingModes.Normal;
+                tip.lineSpacing = -12;
+                var prog = SurfInto(frameRt, fillImg, pct, false);
+                var layer = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(LayerPath), crt)).GetComponent<SakugaFx>();
+                Stretch((RectTransform)layer.transform);
+                layer.transform.SetAsLastSibling();
+                prog.ResetBar();
+
+                void Shot(string label)
+                {
+                    Canvas.ForceUpdateCanvases();
+                    cam.Render();
+                    var prev = RenderTexture.active;
+                    RenderTexture.active = rtTex;
+                    read.ReadPixels(new Rect(0, 0, W, H), 0, 0);
+                    read.Apply();
+                    RenderTexture.active = prev;
+                    frames.Add(read.GetPixels32());
+                    labels.Add(label);
+                }
+
+                const float dt = 1 / 60f;
+                float pe = 0, t = 0;
+                float[] at = { 0.02f, 0.3f, 0.7f, 1.1f, 1.5f, 1.9f, 2.3f, 2.7f, 3.0f, 3.2f, 3.3f, 3.4f, 3.5f, 3.6f, 3.75f, 4.1f };
+                int k = 0;
+                while (t <= 4.15f)
+                {
+                    if (k < at.Length && t + 1e-4f >= at[k])
+                    {
+                        Shot($"tai {at[k]:0.00} p={prog.Value:0.00}");
+                        k++;
+                    }
+                    pe += dt;
+                    prog.Set(pe < 2.4f ? Mathf.Min(0.9f, pe / 2.4f) : 1);
+                    prog.Step(dt);
+                    layer.Step(dt);
+                    t += dt;
+                }
+                // phóng 2× lúc đang lướt (55 %)
+                prog.ResetBar();
+                for (int i = 0; i < 150; i++)
+                {
+                    prog.Set(Mathf.Min(0.55f, i / 150f * 0.8f));
+                    prog.Step(dt);
+                    layer.Step(dt);
+                }
+                layer.gameObject.SetActive(false);
+                note.localScale = Vector3.one * 2;
+                note.anchoredPosition = new Vector2(-0.1f * 616 * 2, -300);
+                Shot("zoom 2x p=0.55");
+            }
+            finally
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);
+                rtTex.Release();
+                Object.DestroyImmediate(rtTex);
+                Object.DestroyImmediate(read);
+            }
+            string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../ArtGen/Sakuga/xem"));
+            Directory.CreateDirectory(dir);
+            int n = frames.Count - 1, rows = (n + C - 1) / C;
+            var sheet = new Texture2D(W * C, H * rows, TextureFormat.RGBA32, false);
+            sheet.SetPixels32(Enumerable.Repeat(new Color32(60, 50, 40, 255), sheet.width * sheet.height).ToArray());
+            for (int i = 0; i < n; i++) sheet.SetPixels32(i % C * W, (rows - 1 - i / C) * H, W, H, frames[i]);
+            sheet.Apply();
+            File.WriteAllBytes(Path.Combine(dir, "tai_song.png"), sheet.EncodeToPNG());
+            Object.DestroyImmediate(sheet);
+            var zoom = new Texture2D(W, H, TextureFormat.RGBA32, false);
+            zoom.SetPixels32(frames[n]);
+            zoom.Apply();
+            File.WriteAllBytes(Path.Combine(dir, "tai_song_zoom.png"), zoom.EncodeToPNG());
+            Object.DestroyImmediate(zoom);
+            File.WriteAllText(Path.Combine(dir, "tai_song.txt"), string.Join("\n", labels.Select((l, i) => i + ": " + l)));
+            Debug.Log($"[Sakuga] Tờ thanh lướt sóng {n} khung: ArtGen/Sakuga/xem/tai_song.png (+ tai_song_zoom.png)");
+        }
+
         static double nextPoll;
 
         [InitializeOnLoadMethod]
@@ -979,6 +1274,15 @@ namespace PokiClash.EditorTools
             {
                 File.Delete(shot);
                 PreviewNotebook();
+            }
+            var song = Path.GetFullPath(Path.Combine(Application.dataPath, "../Temp/sakuga_song.flag"));
+            if (File.Exists(song))
+            {
+                // nội dung "xem": chỉ chụp tờ xem trước; còn lại: gắn sóng vào hai prefab rồi chụp
+                bool viewOnly = File.ReadAllText(song).Trim() == "xem";
+                File.Delete(song);
+                if (viewOnly) PreviewSurf();
+                else PatchSurf();
             }
             if (!File.Exists(flag)) return;
             File.Delete(flag);

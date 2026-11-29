@@ -100,6 +100,32 @@ namespace PokiClash
             return true;
         }
 
+        // ---------- thoại tướng (2026-11-29) ----------
+        // Một câu mỗi tướng: clip "voice_<mã tướng>" (dạng đầu có thể có bản riêng "voice_<mã>_1"), nạp từ Assets/03 Art/Audio/Voice bằng
+        // menu "Nạp nhạc và tiếng"; gọi qua HeroVoice. Một giọng một lúc: còn đang nói (kể cả câu đang chờ delay) thì câu mới bị bỏ.
+        // Nhạc nền hạ xuống VoiceDuck trong lúc nói (UpdateMusic), hạ nhanh VoiceDuckFade giây, nói xong lên lại theo MusicFade.
+        public const float VoiceDuck = 0.4f, VoiceDuckFade = 0.25f;
+        float voiceUntil;
+
+        public bool HasClip(string name) => clips.ContainsKey(name);
+
+        public bool Voice(string name, float delay = 0, float volume = 1)
+        {
+            if (!Enabled || !clips.TryGetValue(name, out var clip)) return false;
+            float now = Time.unscaledTime;
+            if (now < voiceUntil) return false;
+            voiceUntil = now + delay + clip.length + 0.15f;
+            if (delay <= 0) Play(name, volume);
+            else StartCoroutine(PlayAfter(name, delay, volume));
+            return true;
+        }
+
+        System.Collections.IEnumerator PlayAfter(string name, float delay, float volume)
+        {
+            yield return new WaitForSecondsRealtime(delay);
+            Play(name, volume);
+        }
+
         // tiếng lặp nền, một kênh: gọi mỗi khung với độ to mong muốn; 0 thì nhỏ dần rồi dừng
         public void Loop(string name, float volume)
         {
@@ -192,8 +218,9 @@ namespace PokiClash
                 float played = Time.unscaledTime - curStart;
                 if (a.clip && played > 1f && (!a.isPlaying || a.clip.length - a.time < LoopFade)) StartTrack(a.clip);
             }
-            float step = dt / MusicFade * MusicVolume;
-            float level = MusicVolume * Mathf.Clamp01(MusicLevel);
+            bool duck = Time.unscaledTime < voiceUntil; // tướng đang nói (Voice): nhạc hạ nhanh xuống VoiceDuck
+            float step = dt / (duck ? VoiceDuckFade : MusicFade) * MusicVolume;
+            float level = MusicVolume * Mathf.Clamp01(MusicLevel) * (duck ? VoiceDuck : 1);
             for (int i = 0; i < musicSources.Length; i++)
             {
                 var s = musicSources[i];

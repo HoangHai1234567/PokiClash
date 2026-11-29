@@ -1,0 +1,430 @@
+{
+ "bo_cap": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "bo_ngua": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "doc_giac": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "phi_thuong": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "tien_la": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "mam_u": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "bom_la": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "thach_giai": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "ca_den": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "ha_ba": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "giong_bao": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "hoa_nhan": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "kim_su": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "nham_than": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "nguu_quyen": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "thach_nhan": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "lung_vuong": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "cao_da": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "ho_khoan": {
+  "C": [
+   {
+    "ma": "g3",
+    "loai": "doi",
+    "cung": 3
+   }
+  ]
+ },
+ "khien_bac": {
+  "C": [
+   {
+    "ma": "thep",
+    "loai": "thep",
+    "cung": -2,
+    "quang8": 0
+   }
+  ]
+ },
+ "chien_than": {
+  "C": [
+   {
+    "ma": "thep",
+    "loai": "thep",
+    "cung": -2,
+    "quang8": 0
+   }
+  ]
+ },
+ "thiet_phu": {
+  "C": [
+   {
+    "ma": "thep",
+    "loai": "thep",
+    "cung": -2,
+    "quang8": 0
+   }
+  ]
+ },
+ "ung_thep": {
+  "C": [
+   {
+    "ma": "thep",
+    "loai": "thep",
+    "cung": -2,
+    "quang8": 0
+   }
+  ]
+ },
+ "kim_nghe": {
+  "C": [
+   {
+    "ma": "thep",
+    "loai": "thep",
+    "cung": -2,
+    "quang8": 0
+   }
+  ]
+ },
+ "gac_da": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "phong_linh": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "gio_loc": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "long_vuot": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "tho_hoang": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "moc_tinh": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "thanh_long": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "hai_long": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "han_ngac": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "so_ngoc": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "uyen_xa": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "lien_kinh": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "hong_lien": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "giap_long": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "huyen_viem": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "hoa_tinh": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "lan_hoa": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "phu_van": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "hat_de": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "rua_nui": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "ho_kim_cuong": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "cu_phu": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ },
+ "giap_nham": {
+  "C": [
+   {
+    "ma": "t2",
+    "loai": "doi",
+    "cung": -2
+   }
+  ]
+ }
+}
