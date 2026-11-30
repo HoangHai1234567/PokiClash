@@ -2,7 +2,7 @@
 // scene bên trong thôi. ở 2 scene kia bỏ tên và nút back đi"). Nằm trong App.prefab, cùng canvas với thanh trên (Canvas thanh tren, nút
 // sanh_chung ngay dưới Thanh tren), nên sống qua mọi màn: hiện khi màn dùng thanh Hud (sảnh, Nhà, đảo Casino; TopBars.Show gọi Show),
 // ẩn ở các màn bên trong. Gồm:
-// - hàng nút đáy kệ gỗ (hang_nut, dựng bằng HubDockMenu): Cửa hàng, Tướng, Máy Bi, Sổ thẻ, Nhà. Ô dẫn tới màn đang đứng đổi thành
+// - hàng nút đáy kệ gỗ (hang_nut, dựng bằng HubDockMenu): Cửa hàng, Tướng, Máy Bi, Đấu trường (trước 2026-11-30 là Sổ thẻ), Nhà. Ô dẫn tới màn đang đứng đổi thành
 //   "Đảo chính" (về sảnh, icon bản đồ): ở Nhà là ô Nhà, ở đảo Casino là nút Máy Bi giữa (Tháp Máy Bi vẫn chạm được trên đảo);
 // - cột công trình bên phải (cot_cong_trinh, HubBuilding theo HubScene.Buildings): Đền Huy Hiệu, Hang Tiềm Năng, Sổ Phép;
 // - cột ưu đãi bên trái (cua_hang_san, HubShop tự cập nhật; nằm trong vùng an toàn của cùng canvas, dựng bằng ShopMenu.BuildHub).
@@ -69,6 +69,9 @@ namespace PokiClash
         Sprite homeSprite, centerSprite;
         string homeText, centerText;
         bool homeSwapped, centerSwapped;
+        // ô thứ 4 (trước là Sổ thẻ): nút Đảo Đấu Trường (GD_Claude/40), ở đảo đó là "Đảo chính"
+        Image arenaIcon;
+        TextMeshProUGUI arenaLabel;
 
         static SaveData S => App.Save?.Data;
         static GameData D => App.Data;
@@ -97,6 +100,11 @@ namespace PokiClash
                 var row = bottom[2].button.transform.parent ? bottom[2].button.transform.parent.parent : null;
                 var ribbon = row ? row.Find("bang_keo_Máy Bi") : null;
                 centerLabel = ribbon ? ribbon.GetComponentInChildren<TextMeshProUGUI>(true) : null;
+            }
+            if (bottom.Length > 3 && bottom[3].button)
+            {
+                arenaIcon = FindImage(bottom[3].button.transform, "icon");
+                arenaLabel = bottom[3].button.Label;
             }
             Apply();
         }
@@ -171,16 +179,18 @@ namespace PokiClash
                 if (!buildings[i]) continue;
                 var item = items[i];
                 bool temple = item.icon == "crown", cave = item.icon == "rock", farm = item.icon == "seed", tree = item.icon == "leaf",
-                    book = item.icon == "pencil";
+                    book = item.icon == "pencil", cards = item.icon == "cards";
                 bool open = farm ? Home.Open(s, d.Cfg) : temple ? Progress.BadgesOpen(s) : cave ? Progress.CaveOpen(s) : book ? SoPhep.Open(s, d.Cfg) :
                     tree && Trees.Open(s, d.Cfg) > 0;
                 // người mới: công trình chỉ hiện khi tới gần lúc mở (GD_Claude/25_FTUE.md mục 5)
                 var part = farm ? Tutorial.HubPart.Home : temple ? Tutorial.HubPart.Temple : cave ? Tutorial.HubPart.Cave :
-                    book ? Tutorial.HubPart.SoPhep : Tutorial.HubPart.Trees;
+                    book ? Tutorial.HubPart.SoPhep : cards ? Tutorial.HubPart.Cards : Tutorial.HubPart.Trees;
+                if (cards) open = true; // Sổ thẻ (dời từ hàng nút đáy 2026-11-30) luôn mở, hiện theo hướng dẫn như cũ
                 // Nhà dời xuống hàng nút đáy, Cây bi dời vào Nhà (2026-11-23): hai thẻ đó ở cột ẩn hẳn
                 buildings[i].gameObject.SetActive(!farm && !tree && Tutorial.Shows(s, d, part, now));
                 if (tree) Guide.Mark("hub.tree", buildings[i]);
                 if (book) Guide.Mark("hub.sophep", buildings[i]);
+                if (cards) Guide.Mark("hub.cards", buildings[i]); // hướng dẫn C18 khoanh ô Sổ thẻ ở cột
                 // chấm báo: có dãy huy hiệu vừa mở, chưa đánh trận nào; Nhà cần chăm; cây bi đầy; Sổ Phép có nút học được
                 bool alert = (temple && open && Badges.HasNew(s, d)) || (farm && open && Home.Alert(s, d, now)) || (tree && open && Trees.Full(s, d.Cfg, now)) ||
                              (book && open && d.Cfg.sophep.nodes.Any(n => SoPhep.Block(s, d.Cfg, n.id) == ""));
@@ -198,6 +208,12 @@ namespace PokiClash
                         App.Audio.Play("click");
                         Guide.Skip("h_sophep2");
                         SoPhepDialog.Open();
+                        return;
+                    }
+                    if (cards)
+                    {
+                        App.Audio.Play("click");
+                        App.Router.Go(SceneIds.Cards);
                         return;
                     }
                     if ((temple || cave || farm) && open)
@@ -246,7 +262,7 @@ namespace PokiClash
             var d = D;
             double now = PokiClash.Game.SaveService.Now();
             string cur = App.Router ? App.Router.Current : null;
-            bool atHome = cur == SceneIds.Home, atCasino = cur == SceneIds.Casino;
+            bool atHome = cur == SceneIds.Home, atCasino = cur == SceneIds.Casino, atArena = cur == SceneIds.Arena;
             IslandButton = null;
             // người mới: nút hiện dần theo hướng dẫn (Máy Bi sau trận thắng đầu, Tướng sau máy bi, Cửa hàng sau chuỗi bắt buộc, Nhà khi có 2 tướng…)
             MainButton(0, () => ShopSheet.OpenShop(), Offers.AnyClaim(s, d, now) ? 1 : 0, "hub.shop", Tutorial.Shows(s, d, Tutorial.HubPart.Shop, now));
@@ -261,7 +277,16 @@ namespace PokiClash
             }
             // không chấm số bi ở góc (người dùng 2026-11-27: "bỏ noti số đỏ góc phải đi"; số bi đã có trên thanh trên)
             else MainButton(2, () => App.Router.Go(Casino.Open(s, d) ? SceneIds.Casino : SceneIds.Machine), 0, "hub.machine", machineOn);
-            MainButton(3, () => App.Router.Go(SceneIds.Cards), 0, "hub.cards", Tutorial.Shows(s, d, Tutorial.HubPart.Cards, now));
+            // ô thứ 4 (người dùng 2026-11-30): Đảo Đấu Trường thay Sổ thẻ (Sổ thẻ dời sang cột công trình); ở đảo đó là "Đảo chính";
+            // chấm "!" khi có quà mùa trước chờ nhận. Hiện từ khi xong chuỗi hướng dẫn, chưa tới cấp mở thì chạm báo điều kiện
+            SwapArena(atArena);
+            if (atArena)
+            {
+                MainButton(3, GoIsland, 0, null, true);
+                IslandButton = bottom.Length > 3 ? bottom[3].button : null;
+            }
+            else MainButton(3, GoArena, Arena.Open(s, d) && s.arena != null && Arena.SeasonPending(s, d, now) ? 1 : 0, "hub.arena",
+                Tutorial.Shows(s, d, Tutorial.HubPart.Next, now), "!");
             SwapHome(atHome);
             if (atHome)
             {
@@ -290,6 +315,25 @@ namespace PokiClash
             App.Audio.Play("error");
             var farm = Array.Find(HubScene.Buildings, b => b.icon == "seed");
             App.Toasts.Show(farm.need ?? Loc.T("Nhà chưa mở"), Icon("lock"));
+        }
+
+        // Đảo Đấu Trường (GD_Claude/40); chưa mở thì báo điều kiện
+        static void GoArena()
+        {
+            if (Arena.Open(App.Save.Data, App.Data))
+            {
+                App.Router.Go(SceneIds.Arena);
+                return;
+            }
+            App.Audio.Play("error");
+            App.Toasts.Show(Arena.Need(App.Data), Icon("lock"));
+        }
+
+        // ô thứ 4: ở Đảo Đấu Trường là "Đảo chính", nơi khác là nút Đấu trường (đặt cả lúc chạy: prefab chưa vá vẫn đúng hình, chữ)
+        void SwapArena(bool island)
+        {
+            if (arenaIcon) Theme.SetSprite(arenaIcon, Icon(island ? "map" : "arena"));
+            if (arenaLabel) arenaLabel.text = island ? Loc.T("Đảo chính") : Loc.T("Đấu trường");
         }
 
         void SwapHome(bool island)

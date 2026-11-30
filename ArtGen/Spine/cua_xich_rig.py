@@ -84,8 +84,17 @@ BO = ("jingkuai", "youshou")
 # giữa mai trước và lớp sau, lớp sau lộ quanh như con gốc (so 4 phương án E–H cạnh con gốc).
 CHINH_R = {"quang": (-10.0, 30.0, 0.0, 0.85, 930.0, 480.0),
            # tai xa (bản lật của đốt mai sau + sừng): nhích lên + ra ngoài 45 px cho sừng gỉ cam lộ sau quặng (so 3 phương án a–c)
-           "tai_xa": (45.0, -45.0, 0.0, 1.0, 0.0, 0.0)}
+           # 2026-11-30 (người dùng "tai bên kia cũng không hợp lý", bỏ cột quặng giữa): tai xa nay CHỈ là sừng lật (cua_xich_dau.py tai), gắn
+           # theo đầu; dời +45, −45 thì khe giữa sừng xa và thỏi quặng thành lỗ kín (viền sticker tô trắng) lúc cúi đầu → +20, −20, co 0,9
+           # quanh gốc (1040, 500): lộ chút lòng cam như sừng gần, không lỗ (so a / b / c, đếm lỗ kín ở idle 0 / 1,9 / 4 s)
+           "tai_xa": (20.0, -20.0, 0.0, 0.9, 1040.0, 500.0)}
 # dạng đủ: (dx, dy, góc độ ngược kim trên màn hình, tỉ lệ, tâm xoay x, tâm xoay y) px concept; CX_QUANG="dx,dy,goc,s,cx,cy" để thử
+if DANG == "2":
+    # dạng 2 (concept B2, 2026-11-30): thỏi quặng to, cao hơn → dời trái 50, nâng 35 (cột trái lộ sau sừng gần, cột cao giữa đỉnh đầu như
+    # concept); tai xa (bản lật mai sau + sừng lưỡi liềm to) dời ra ngoài 90, lên 60 cho sừng xa lộ bên phải quặng (so 3 phương án)
+    # 2026-11-30 (sửa đầu): tai xa nay là sừng gần lật (cua_xich_dau.py), đặt đúng trục lật, không dời thêm (dời +90, −60 thì sừng xa treo
+    # lơ lửng xa đầu)
+    CHINH_R = {"quang": (-50.0, -35.0, 0.0, 0.85, 930.0, 480.0), "tai_xa": (0.0, 0.0, 0.0, 1.0, 0.0, 0.0)}
 if os.environ.get("CX_QUANG"):
     CHINH_R["quang"] = tuple(float(x) for x in os.environ["CX_QUANG"].split(","))
 for _kv in filter(None, os.environ.get("CX_CHINH", "").split(";")):          # CX_CHINH="tai_xa=dx,dy,goc,s,cx,cy;quang=..."
@@ -106,7 +115,10 @@ SLOT_DOI = {"tofa": "quang", "to_01": "mat", "mai_sau": "mai_sau", "zuoerduo": "
             "youshou": "tay_phai"}
 if TAI and not GOC:
     SLOT_DOI["youerduo"] = TAI
-    DOI[TAI] = "youerduo"
+    # 2026-11-30 (người dùng: "tai bên kia cũng không hợp lý", cả hai dạng): tai xa nay chỉ là sừng gần lật ngang (cua_xich_dau.py tai), gắn
+    # theo lưới MẶT to_01 (xương đầu) → đi cứng theo đầu. Gắn theo lưới tai của họ (bone9 đung đưa) thì lúc cúi đầu sừng xa văng xuống ngang
+    # mõm như cái móc. CX_TAI_GAN=youerduo để thử lại kiểu cũ.
+    DOI[TAI] = os.environ.get("CX_TAI_GAN", "to_01")
 
 
 # ---------------------------------------------------------------- chuyển động của họ (mẫu khung, đã áp ràng buộc)
@@ -485,6 +497,12 @@ def dung():
                  ("cua", "nhát cưa trúng (tia lửa)"), ("nga", "ngã")):
         sk.su_kien(e, m)
     cao = float(max(sp["V"][:, 1].max() for sn, sl_ in sk.atts.items() if sn not in ("day",) for sp in sl_.values()))
+    # CHIỀU CAO KHAI giữ như bản đã vào game (2026-11-30, bỏ cột quặng giữa: đỉnh hình 334 → 289 ở dạng 1, 430 → 402 ở dạng 2). Game co rig
+    # theo số này (AolaActor: unit = height / game.height): để nó tụt thì cả con phóng to theo, cỡ tướng (co_tuong.py) và chỗ đĩa cưa của
+    # HatCua.cs (phần của chiều cao khai) lệch hết. CX_CAO_THAT=1 để khai đúng đỉnh hình.
+    if not GOC and os.environ.get("CX_CAO_THAT") != "1":
+        that, cao = cao, {"1": 334.34, "2": 430.32}[DANG]
+        print(f"  đỉnh hình {that:.1f}, khai chiều cao {cao:.2f} như bản trong game")
     sk.xuong("far", "root", 1.6 * cao, 0.42 * cao)
     tk = sk.tom_tat()
     print(f"{tk['xuong']} xương, {tk['slot']} slot, {tk['dinh']} đỉnh; chiều cao game {cao:.0f}")

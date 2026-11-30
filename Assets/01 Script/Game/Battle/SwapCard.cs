@@ -28,7 +28,7 @@ namespace PokiClash
         {
             name = "tuong_" + index;
             click.OnClick = onClick;
-            portrait.Bind(f.hero, 150, false, f.star);
+            portrait.Bind(f.hero, 150, false, Teams.LookStar(App.Data.Cfg, f)); // dạng như trên sân (dạng hiển thị đã chọn)
             nameText.text = f.hero.name;
             hp.text = $"{NumFmt.Short(f.hp)}/{NumFmt.Short(f.maxHp)}";
             double em = Battle.ElemMult(f, foe), bad = Battle.ElemMult(foe, f);

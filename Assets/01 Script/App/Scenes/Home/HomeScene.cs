@@ -1,6 +1,6 @@
 // Màn Nhà (GD_Claude/21_Nha_Home.md, mốc H2), thay Trang trại. Luật ở Core/Home. Prefab Assets/04 Prefabs/Screens/Home dựng bằng menu
 // "PokiClash/Prefab/Nhà và side meta/Nhà: dựng màn" (Editor/HomeSceneMenu.cs).
-// - Bản đồ: ảnh nền đảo (home_base: đồng cỏ hình thoi, cao nguyên, hồ, suối, mạch quặng, bãi cát, biển, rừng rìa trên) kéo, phóng to thu nhỏ nhẹ (LandView của màn Đảo, chế độ phủ kín màn);
+// - Bản đồ: ảnh nền đảo (home_base: đồng cỏ hình thoi, cao nguyên, hồ, thác, mạch quặng, bãi cát, biển, rừng rìa trên) kéo, phóng to thu nhỏ nhẹ (LandView của màn Đảo, chế độ phủ kín màn);
 //   lưới thoi 72 x 72 (người dùng dặn 2026-11-19: đảo to cho quái đi khắp nơi, máy không cần thấy hết đảo), ô 96 x 48 px; gốc lưới
 //   (góc trên ô 0,0) đo trên ảnh nền (home_art.json, ảnh ghép bằng ArtGen/Home/base/compose_base72.py).
 // - Quái (FarmPet của Trang trại, cảnh chủ là màn này; bật UseRig: rig .atomik chạy walk / idle, đêm sáng nhẹ, người dùng 2026-11-20):
@@ -13,6 +13,8 @@
 //   cỏ rải → ô lát → lưới → vách → môi cỏ → cây rìa → vật (cây ô chưa mở, công trình, trang trí, quái; vẽ xa trước gần sau theo góc dưới
 //   chân thoi) → hạt → mây che rìa (từng đám rời dựng sẵn trong prefab, CloudRing toả quanh tàu) → tàu → sáng tối (DayNight dùng chung
 //   với các đảo: nhuộm theo giờ máy, tia nắng) → tự sáng (mặt nạ cửa sổ, lò của công trình khi tối, không quầng).
+// - Ô lát nước: nền ô dùng vật liệu Resources/home_tile_water (shader PokiClash/UIHomeTileWater, người dùng 2026-11-30: nước tĩnh,
+//   màu phải như biển): ảnh biển chung của SeaAnchor theo toạ độ thế giới + sóng động, liền qua các ô; mép, bờ vẽ sau bằng vật liệu thường.
 // - Chạm: công trình → vòng nút quanh nó (HomeRing, kiểu Clash of Critters 2026-11-22: Thu, Giao tướng, Lên cấp + giá, Dời, Chi tiết;
 //   nhãn tên + trạng thái dưới chân); ô rừng → Dọn; bong bóng trên công trình (vòng tiến độ kho) chạm là thu. Chế độ xây: tấm dưới có
 //   tab lọc + khay cuộn thẻ icon, chạm / kéo đất để dời bóng ma, nút ✓ ✗ cạnh bóng ma; chế độ lát: chọn loại ô, chạm đất để lát.
@@ -25,6 +27,9 @@
 //   chọn Cây bi → kéo, Đặt → chạm cây hái bi.
 // - Chế độ xây hiện lưới thoi phát sáng trên đất đã mở (người dùng dặn 2026-11-19; shader PokiClash/UIHomeGrid trên ảnh "luoi" nằm trên
 //   ô lát, dưới công trình): mờ dần ra xa chỗ đang đặt, chân thoi công trình đang đặt sáng xanh (đặt được) / đỏ (không), viền phập phồng.
+//   Chế độ lát ô cũng hiện lưới (người dùng 2026-11-30: "thao tác hơi khó"): nét theo ô lát, ô vừa chạm sáng xanh / đỏ. Một ngón kéo là
+//   tô liền nhiều ô ngay (người dùng 2026-11-30: "drag để xây hàng loạt"; HomeTap chế độ cọ → OnBrush*), nối theo đường kéo nên kéo nhanh
+//   không sót ô; hai ngón (chuột phải / giữa) là kéo bản đồ, ngón thứ hai chạm sớm thì trả lại các ô vừa tô.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -111,7 +116,7 @@ namespace PokiClash
         [SerializeField] Sprite glowSprite;
         [SerializeField] Image treePrefab;
         [SerializeField] TreeArt[] treeArt;
-        [SerializeField] NamedSprite[] tileArt; // fill_<loại>, lip_<loại>_<mép>, cor_<loại>_<góc>, bank_<mép> (ArtGen/Home/tiles/make_tiles.py)
+        [SerializeField] NamedSprite[] tileArt; // fill_<loại>, lip_<loại>_<mép>, cor_ / cvx_<loại>_<góc>, bank_<mép> (ArtGen/Home/tiles/make_tiles.py)
         [SerializeField] RectTransform rimLayer; // lớp "rung_nen": cây rìa, vẽ dưới lớp vật, không xếp mỗi khung
         [SerializeField] Material emitMat; // mặt nạ tự sáng của công trình (shader PokiClash/UIIslandEmit, tự đọc _PokiNight)
         [SerializeField] float terraceH; // vách cao nguyên dọc hai cạnh trên (px): cây rìa đứng trên bậc cao, nâng lên chừng ấy
@@ -161,6 +166,10 @@ namespace PokiClash
         readonly List<(Image img, int id)> lights = new List<(Image, int)>();
         HomeObject ghost;
         string ghostDef, paintTile = "dirt";
+        bool paintStroke, paintDirty; // đang kéo tô ô lát; nét tô đã đổi ô (lưu khi nhấc tay)
+        Vector2 paintPt; // điểm bản đồ vừa tô tới của nét (đoạn tới điểm mới đi qua ô nào thì lát ô đó)
+        HomeErr paintErr; // lỗi đầu tiên của nét (nét không lát được ô nào thì báo khi nhấc tay)
+        readonly List<(Vector2Int at, string old)> paintUndo = new List<(Vector2Int, string)>(); // ô nét đã đổi + loại cũ
         Vector2Int ghostAt;
         int moveId = -1; // đang dời công trình này (bóng ma thay chỗ nó); -1 = bóng ma xây mới
         Vector2Int grabOffset; // ô dưới ngón trừ góc bóng ma lúc cầm lên
@@ -287,6 +296,14 @@ namespace PokiClash
 
         // Dùng khi nướng prefab (Editor).
         public void SetupGrid(Image grid) => gridImg = grid;
+
+        // Dùng khi nạp lại ảnh ô lát vào prefab (Editor, HomeTilesMenu) mà không dựng lại cả màn.
+        public void SetupTiles(NamedSprite[] tiles)
+        {
+            tileArt = tiles;
+            tileMap = null;
+            tileSig = null;
+        }
 
         // Dùng khi nướng prefab (Editor): vật liệu sáng nhẹ của vật đang chọn
         public void SetupSelect(Material m) => selectMat = m;
@@ -555,6 +572,9 @@ namespace PokiClash
             gridMat.SetFloat("_Fade", 0);
             spreadR = 1000;
             gridMat.SetVector("_Spread", new Vector4(0, 0, 1000, 0));
+            gridMat.SetFloat("_Step", 1);
+            gridMat.SetFloat("_FarDim", 0.14f);
+            GridStep(mode);
             gridImg.enabled = false;
             gridImg.raycastTarget = false;
         }
@@ -583,6 +603,24 @@ namespace PokiClash
             gridMat.SetColor("_GhostCol", ok ? new Color(0.35f, 1f, 0.45f, 1) : new Color(1f, 0.32f, 0.28f, 1));
         }
 
+        // chế độ lát ô: nét lưới theo ô lát (C.tile ô lưới), chân thoi là ô lát vừa chạm / đang tô (xanh lát được, đỏ không), lưới xa
+        // chân thoi chỉ mờ nhẹ; chế độ xây: nét từng ô, lưới xa mờ hẳn để mắt dồn vào chỗ đặt
+        void GridStep(Mode m)
+        {
+            if (!gridMat || m == Mode.Normal) return; // về chế độ thường: giữ nét cũ trong lúc lưới mờ đi
+            bool paint = m == Mode.Paint;
+            gridMat.SetFloat("_Step", paint ? Mathf.Max(1, C.tile) : 1);
+            gridMat.SetFloat("_FarDim", paint ? 0.5f : 0.14f);
+        }
+
+        void GridPaint(int tx, int ty, bool ok)
+        {
+            if (!gridMat) return;
+            int t = Mathf.Max(1, C.tile);
+            gridMat.SetVector("_Ghost", new Vector4(tx * t, ty * t, t, 1));
+            gridMat.SetColor("_GhostCol", ok ? new Color(0.35f, 1f, 0.45f, 1) : new Color(1f, 0.32f, 0.28f, 1));
+        }
+
         // lưới lan ra từ ô giữa khung nhìn khi vào chế độ xây (học Critters: IsometricGridRenderer.spreadSpeed); 1000 = đã lan hết, tắt vệt sáng
         float spreadR = 1000;
         Vector2 spreadC;
@@ -605,7 +643,7 @@ namespace PokiClash
                 spreadR = spreadR > C.grid * 1.5f ? 1000 : spreadR + dt * 36f;
                 gridMat.SetVector("_Spread", new Vector4(spreadC.x, spreadC.y, spreadR, 0));
             }
-            float want = mode == Mode.Build ? 1 : 0;
+            float want = mode != Mode.Normal ? 1 : 0; // xây và lát ô đều hiện lưới (người dùng dặn 2026-11-30)
             if (Mathf.Approximately(gridFade, want) && gridImg.enabled == want > 0) return;
             gridFade = Mathf.MoveTowards(gridFade, want, dt * 5);
             gridMat.SetFloat("_Fade", gridFade);
@@ -720,6 +758,11 @@ namespace PokiClash
             tap.OnHold = OnHold;
             tap.OnGrabMove = OnGrabMove;
             tap.OnGrabEnd = OnGrabEnd;
+            tap.Brush = () => mode == Mode.Paint && paintTile != null; // chưa chọn ô: một ngón kéo bản đồ
+            tap.OnBrushStart = OnBrushStart;
+            tap.OnBrushMove = OnBrushMove;
+            tap.OnBrushEnd = OnBrushEnd;
+            tap.OnBrushCancel = OnBrushCancel;
             tap.pass = landView ? landView.gameObject : null; // kéo, chụm bản đồ: mặt đất chuyển cho LandView
             SetMode(Mode.Normal);
             petsPlaced = false;
@@ -953,8 +996,11 @@ namespace PokiClash
         }
 
         // ô lát nối liền theo hàng xóm (học Clash of Critters): nền ô, rồi mép giữa hai loại do loại thấp vẽ môi của loại cao chờm vào mình
-        // (cỏ > đường đá > cát > đất > nước), góc trong có tuýp, mép xa (-tx, -ty) của ô nước thấy vách bờ đất
-        static readonly string[] Prio = { "water", "dirt", "sand", "stone", "grass" };
+        // (nền đảo > ô tuyết > ô cỏ > đường đá > cát > đất > nước), góc lồi có vỏ sò ôm góc (cvx), góc lõm có cung nối (cor), mép xa (-tx,
+        // -ty) của ô nước thấy vách bờ đất. Hình học các mảnh khớp nhau: ArtGen/Home/tiles/make_tiles.py (2026-11-30).
+        // "grass" là nền đảo (không ô); ô cỏ "co", ô tuyết "tuyet" (người dùng 2026-11-30) không đổi theo mùa: mùa Noel nền thành tuyết
+        // (SeasonSkin đổi lip_grass_*, cor_grass_*), ô cỏ vẫn xanh, viền tuyết của nền chờm vào ô cỏ
+        static readonly string[] Prio = { "water", "dirt", "sand", "stone", "co", "tuyet", "grass" };
 
         static int PrioOf(string t)
         {
@@ -975,8 +1021,10 @@ namespace PokiClash
             string sig = string.Join(",", h.tiles.OrderBy(kv => kv.Key).Select(kv => kv.Key + kv.Value));
             if (sig == tileSig) return;
             tileSig = sig;
-            foreach (var im in tileImgs) Destroy(im.gameObject);
-            tileImgs.Clear();
+            // dùng lại ảnh cũ theo thứ tự thay vì huỷ / tạo lại (kéo tô dựng lại mỗi khung): thứ tự trong danh sách là thứ tự anh em, cũng
+            // là thứ tự vẽ; ảnh mới luôn thêm cuối; thừa thì tắt
+            tileImgs.RemoveAll(im => !im);
+            tileUsed = 0;
             string T(int x, int y) => Home.TileAt(h, c, x, y) ?? "grass";
             var keys = h.tiles.Keys.OrderBy(k => k / n + k % n).ToList();
             foreach (var k in keys) AddTile("fill_" + h.tiles[k], k / n, k % n);
@@ -992,22 +1040,44 @@ namespace PokiClash
                     var nb = T(x + Home.Around[e].dx, y + Home.Around[e].dy);
                     if (nb != t && PrioOf(nb) > PrioOf(t)) AddTile($"lip_{nb}_{e}", x, y);
                 }
+                // góc lồi: hai mép kề cùng một loại cao hơn chờm vào → vỏ sò ôm góc, che đoạn hai nét môi chạy quá nhau ở góc
+                for (int q = 0; q < 4; q++)
+                {
+                    var n1 = T(x + Home.Around[q].dx, y + Home.Around[q].dy);
+                    var n2 = T(x + Home.Around[(q + 1) % 4].dx, y + Home.Around[(q + 1) % 4].dy);
+                    if (n1 == n2 && n1 != t && PrioOf(n1) > PrioOf(t)) AddTile($"cvx_{n1}_{q}", x, y);
+                }
+                // góc lõm: ô chéo là loại cao hơn, hai ô kề đều thấp hơn nó (hai ô đó vẽ môi của nó dọc mép chung) → cung nhỏ nối hai nét
                 for (int q = 0; q < 4; q++)
                 {
                     var n1 = T(x + Home.Around[q].dx, y + Home.Around[q].dy);
                     var n2 = T(x + Home.Around[(q + 1) % 4].dx, y + Home.Around[(q + 1) % 4].dy);
                     var dg = T(x + Home.Around[4 + q].dx, y + Home.Around[4 + q].dy);
-                    if (n1 == t && n2 == t && dg != t && PrioOf(dg) > PrioOf(t)) AddTile($"cor_{dg}_{q}", x, y);
+                    if (dg != t && PrioOf(dg) > PrioOf(t) && PrioOf(n1) < PrioOf(dg) && PrioOf(n2) < PrioOf(dg)) AddTile($"cor_{dg}_{q}", x, y);
                 }
             }
+            for (int i = tileUsed; i < tileImgs.Count; i++) tileImgs[i].gameObject.SetActive(false);
         }
+
+        int tileUsed; // số ảnh đầu tileImgs đang dùng (lần dựng ô lát gần nhất)
 
         // ảnh ô lát 224 x 128: chân thoi 192 x 96 (2 x 2 ô lưới) đặt giữa, góc trên ở (112, 16)
         void AddTile(string name, int tx, int ty)
         {
             var sp = TileSp(name);
             if (!sp) return;
-            var img = Ui.Spawn(tilePrefab, tileLayer);
+            Image img;
+            if (tileUsed < tileImgs.Count)
+            {
+                img = tileImgs[tileUsed];
+                img.gameObject.SetActive(true);
+            }
+            else
+            {
+                img = Ui.Spawn(tilePrefab, tileLayer);
+                tileImgs.Add(img);
+            }
+            tileUsed++;
             Theme.SetSprite(img, sp);
             img.color = Color.white;
             img.raycastTarget = false;
@@ -1018,7 +1088,24 @@ namespace PokiClash
             rt.pivot = new Vector2(0.5f, 1 - 16f / 128f);
             rt.sizeDelta = new Vector2(224 * k, 128 * k);
             rt.anchoredPosition = new Vector2(top.x, -top.y);
-            tileImgs.Add(img);
+            // ô nước: màu, vân như biển và mặt nước động bằng shader (người dùng 2026-11-30), lấy ảnh biển chung theo toạ độ thế giới
+            // nên liền qua các ô và khớp biển quanh đảo; mép, bờ, môi cỏ vẽ sau vẫn dùng vật liệu thường
+            // ảnh dùng lại đang mang vật liệu nước của lần trước thì Theme.SetSprite ở trên đã trả về vật liệu thường (Kit / Plain)
+            if (name == "fill_water" && TileWaterMat()) img.material = tileWaterMat;
+        }
+
+        // vật liệu mặt nước ô lát (shader PokiClash/UIHomeTileWater), nằm trong Resources để bản build có shader; thiếu thì ô nước như cũ
+        Material tileWaterMat;
+        bool tileWaterTried;
+
+        bool TileWaterMat()
+        {
+            if (!tileWaterTried)
+            {
+                tileWaterTried = true;
+                tileWaterMat = Resources.Load<Material>("home_tile_water");
+            }
+            return tileWaterMat;
         }
 
         // rừng trên ô chưa mở: khoảng 16 cây rời rải theo lưới lệch ngẫu nhiên (hạt giống theo ô, lần nào cũng như nhau) + vài bụi, đá,
@@ -1583,7 +1670,7 @@ namespace PokiClash
             }
             if (mode == Mode.Paint)
             {
-                Guide.Note(Tutorial.PaintMode, "home.tray", Loc.T("Lát ô miễn phí: chọn loại ô rồi chạm đất, Cỏ để xoá. Ô lát chỉ để trang trí."), 5);
+                Guide.Note(Tutorial.PaintMode, "home.tray", Loc.T("Lát ô miễn phí: chọn loại ô rồi chạm hoặc kéo trên đất, Xoá để bỏ ô. Hai ngón để kéo bản đồ. Ô lát chỉ để trang trí."), 5);
                 return;
             }
             if (mode == Mode.Build)
@@ -1744,7 +1831,7 @@ namespace PokiClash
 
         // lời bóng ma công trình mới (G6): chỗ đặt đặc biệt của Mỏ, Cối nước, Giếng
         static string SpotText(HomeBuildingDef df) => df.need == "ore" ? Loc.F("{0} chỉ đặt được trên mạch quặng. Kéo tới đó rồi bấm Đặt.", df.Name)
-            : df.need == "stream" ? Loc.F("{0} phải sát suối. Kéo tới bờ suối rồi bấm Đặt.", df.Name)
+            : Home.NeedsWater(df) ? Loc.F("{0} phải sát nước: kéo tới bờ hồ hoặc cạnh ô lát nước rồi bấm Đặt.", df.Name)
             : df.kind == "support" && df.levels.Count > 0 && df.levels[0].radius > 0 ? Loc.F("Đặt {0} giữa ruộng và vườn: vòng xanh là vùng được tưới. Bấm Đặt.", df.Name)
             : Loc.T("Kéo tới chỗ trống rồi bấm Đặt.");
 
@@ -1761,7 +1848,7 @@ namespace PokiClash
             HideSel();
         }
 
-        // xây được ngay và còn chỗ đặt (Mỏ cần mạch quặng, Cối nước cần suối trên đất đã mở): mới dẫn đặt, không thì kẹt ở bước ép
+        // xây được ngay và còn chỗ đặt (Mỏ cần mạch quặng, Cối nước cần hồ / ô nước trên đất đã mở): mới dẫn đặt, không thì kẹt ở bước ép
         static bool CanStart(string def) => Home.CanBuild(S, D, def) == HomeErr.Ok && Home.FindSpot(S, D, def) != null;
 
         // máy lướt tới chỗ của bước id một lần (bước lặp gọi mỗi nửa giây: không giành máy với ngón tay người chơi); bước không hiện được
@@ -1815,9 +1902,12 @@ namespace PokiClash
 
         void SetMode(Mode m)
         {
-            if (m == Mode.Build && mode != Mode.Build) StartSpread();
+            if (m != Mode.Normal && mode != m) StartSpread();
             mode = m;
-            if (m != Mode.Build) EndGhost();
+            if (paintStroke && paintDirty) App.Save.Save(); // ngón khác bấm Xong giữa nét: nét đã tô vẫn lưu
+            paintStroke = paintDirty = false;
+            if (m != Mode.Build) EndGhost(); // cũng xoá chân thoi ô lát (GridGhost khi không có bóng ma)
+            GridStep(m);
             selBuilding = selLot = -1;
             HideSel();
             if (hudBuild)
@@ -1843,12 +1933,16 @@ namespace PokiClash
             }
             // gợi ý chỉ còn một dòng ngắn khi xây / lát; chế độ thường không gợi ý (người dùng 2026-11-22: bỏ dòng gợi ý dài)
             hint.text = m == Mode.Build ? Loc.T("Chọn thẻ để xây · chạm công trình để dời")
-                : m == Mode.Paint ? Loc.T("Chọn loại ô rồi chạm đất · Cỏ để xoá")
+                : m == Mode.Paint ? PaintHint()
                 : "";
             if (ring && hint.transform.parent) hint.transform.parent.gameObject.SetActive(m != Mode.Normal);
             DockLayout(m);
             BuildTray();
         }
+
+        string PaintHint() => paintTile == null
+            ? Loc.T("Chọn loại ô để lát · kéo để xem bản đồ")
+            : Loc.T("Chạm hoặc kéo để lát · hai ngón kéo bản đồ · chạm lại thẻ để bỏ chọn");
 
         // hàng nút Nhà với giao diện sảnh chung (LobbyDock, người dùng 2026-11-27): chế độ thường thì kệ chung nằm sát đáy, hàng nút Nhà bỏ
         // kệ gỗ riêng, các thẻ thu nhỏ xếp dọc ở mép phải ngay trên kệ chung (giữa kệ có nút Máy Bi nhô cao nên không xếp ngang); chế độ
@@ -1956,15 +2050,17 @@ namespace PokiClash
             }
             else if (mode == Mode.Paint)
             {
-                // lát ô miễn phí (người dùng 2026-11-29: giá ô về 0 trong balance.json); số liệu còn giá thì vẫn ghi giá
-                foreach (var t in new[] { new HomeTileDef { id = "grass", name = "Cỏ" } }.Concat(C.tiles))
+                // lát ô miễn phí (người dùng 2026-11-29: giá ô về 0 trong balance.json); số liệu còn giá thì vẫn ghi giá. Thẻ đầu là Xoá
+                // (mã "grass": về nền đảo); ô cỏ, ô tuyết là ô thật (người dùng 2026-11-30: "làm ô cỏ riêng và ô tuyết riêng")
+                foreach (var t in new[] { new HomeTileDef { id = "grass", name = "Xoá" } }.Concat(C.tiles))
                 {
                     // thẻ có icon như khay Xây (icon_home_tile_<mã>, ArtGen/Home/icons/build_tile_icons.py, 2026-11-29); chưa có ảnh thì thẻ chữ
                     SketchButton btn;
-                    if (trayIconPrefab && App.Art && App.Art.HasArt("icon_home_tile_" + t.id))
+                    string icon = TileIcon(t.id);
+                    if (trayIconPrefab && App.Art && App.Art.HasArt("icon_" + icon))
                     {
                         var it = Ui.Spawn(trayIconPrefab, tray);
-                        it.SetIcon(Icon("home_tile_" + t.id), true);
+                        it.SetIcon(Icon(icon), true);
                         btn = it.Button;
                     }
                     else btn = Ui.Spawn(trayPrefab, tray);
@@ -1974,12 +2070,26 @@ namespace PokiClash
                     var id = t.id;
                     btn.SetOnClick(() =>
                     {
-                        paintTile = id;
+                        // chạm lại thẻ đang chọn là bỏ chọn (người dùng 2026-11-30): không chọn ô nào thì một ngón kéo, chụm bản đồ như
+                        // chế độ thường, chạm đất không lát. Ngón khác đang tô dở thì nét dừng (lưu) trước khi đổi ô
+                        if (paintStroke) OnBrushEnd();
+                        paintTile = paintTile == id ? null : id;
+                        if (paintTile == null) GridGhost(false);
+                        hint.text = PaintHint();
                         BuildTray();
                     });
                 }
             }
         }
+
+        // icon thẻ khay Lát ô: Xoá (mã "grass") là thùng rác của màn Cài đặt; ô cỏ dùng icon ô cỏ của tờ C (vẽ trước khi có ô cỏ thật,
+        // lúc đó là thẻ xoá); ô tuyết: ArtGen/Home/icons/tuyet_icon.py
+        static string TileIcon(string id) => id switch
+        {
+            "grass" => "cd_thung_rac",
+            "co" => "home_tile_grass",
+            _ => "home_tile_" + id,
+        };
 
         // Cây bi chờ đặt (mở cùng Nhà, 2026-11-23): thẻ đầu khay ở mọi tab, ghi số cây chờ, đặt miễn phí
         void TreeTrayItem()
@@ -2118,7 +2228,8 @@ namespace PokiClash
             return true;
         }
 
-        // giữ yên trên công trình (chế độ thường hoặc xây): nhấc lên, cùng ngón kéo đi
+        // giữ yên trên công trình (chế độ thường hoặc xây): nhấc lên, cùng ngón kéo đi. Chế độ lát không nhấc (một ngón là cọ; chuột
+        // phải / giữa giữ yên trên công trình cũng không được dời nó)
         bool OnHold(Vector2 p)
         {
             if (mode == Mode.Paint) return false;
@@ -2179,7 +2290,7 @@ namespace PokiClash
         {
             "storage" => Loc.T("Thêm sức chứa gỗ, quặng."),
             "well" => Loc.T("Tưới ruộng, vườn quanh giếng."),
-            "waterwheel" => Loc.T("Tưới rộng; phải sát suối."),
+            "waterwheel" => Loc.T("Tưới rộng; phải sát hồ hoặc ô nước."),
             "hotspring" => Loc.T("Tướng nghỉ nhanh hơn."),
             _ => "",
         };
@@ -2252,7 +2363,7 @@ namespace PokiClash
             HomeErr.Locked => Loc.T("Ô rừng chưa dọn"),
             HomeErr.Blocked => Loc.T("Chỗ này không xây được"),
             HomeErr.NeedOre => Loc.T("Mỏ phải đặt trên mạch quặng"),
-            HomeErr.NeedStream => Loc.T("Cối nước phải sát suối"),
+            HomeErr.NeedWater => Loc.T("Cối nước phải sát hồ hoặc ô nước"),
             HomeErr.OutOfMap => Loc.T("Ra ngoài đảo"),
             HomeErr.Cost => Loc.T("Thiếu gỗ hoặc quặng"),
             HomeErr.Builder => Loc.T("Đội thợ đang bận"),
@@ -2269,6 +2380,139 @@ namespace PokiClash
         };
 
         // ---------- chạm ----------
+
+        // ô lát (C.tile ô lưới) dưới điểm bản đồ p
+        Vector2Int TileOf(Vector2 p)
+        {
+            var cell = CellAt(p);
+            int t = Mathf.Max(1, C.tile);
+            return new Vector2Int(Mathf.FloorToInt(cell.x / (float)t), Mathf.FloorToInt(cell.y / (float)t));
+        }
+
+        // lát một ô lát (chưa vẽ lại, chưa lưu: bên gọi Render / lưu); chân thoi lưới sáng xanh (lát được, kể cả ô đã là loại này) / đỏ.
+        // Đang tô thì ghi loại cũ để trả lại được
+        HomeErr PaintTile(Vector2Int at)
+        {
+            if (paintTile == null) return HomeErr.NotFound; // không chọn ô (Home.Paint với null là xoá ô)
+            string old = Home.TileAt(S.home, C, at.x, at.y);
+            var e = Home.Paint(S, D, at.x, at.y, paintTile);
+            bool ok = e == HomeErr.Ok || e == HomeErr.Busy; // Busy: ô đã là loại này
+            if (e == HomeErr.OutOfMap) GridGhost(false); // không có bóng ma: tắt chân thoi
+            else GridPaint(at.x, at.y, ok);
+            if (e == HomeErr.Ok)
+            {
+                paintDirty = true;
+                if (paintStroke) paintUndo.Add((at, old));
+            }
+            return e;
+        }
+
+        // cú chạm: lát ô dưới điểm p, lỗi thì báo bằng dòng nổi. Trả true khi đã lát (chưa lưu: bên gọi lưu)
+        bool PaintAt(Vector2 p)
+        {
+            var e = PaintTile(TileOf(p));
+            if (e == HomeErr.Ok)
+            {
+                Render();
+                return true;
+            }
+            if (e != HomeErr.Busy) App.Toasts.Show(ErrText(e), Icon("lock"));
+            return false;
+        }
+
+        // ---------- kéo tô (HomeTap chế độ cọ) ----------
+
+        // bắt đầu nét: lát ô dưới chỗ nhấn rồi nối tới chỗ ngón (HomeTap báo khi ngón vượt ngưỡng kéo)
+        void OnBrushStart(Vector2 from, Vector2 to)
+        {
+            if (mode != Mode.Paint || paintTile == null) return;
+            paintStroke = true;
+            paintDirty = false;
+            paintUndo.Clear();
+            paintPt = from;
+            var e = PaintTile(TileOf(from));
+            paintErr = e == HomeErr.Ok ? HomeErr.Busy : e;
+            PaintLine(to, e == HomeErr.Ok);
+            Haptics.Play(Haptic.CardTap);
+        }
+
+        void OnBrushMove(Vector2 p)
+        {
+            if (!paintStroke || mode != Mode.Paint) return;
+            PaintLine(p, false);
+        }
+
+        // lát mọi ô lát đoạn paintPt → p đi qua (liền cạnh, như vẽ bằng bút: kéo nhanh một khung ngón nhảy vài ô vẫn không sót ô, kéo
+        // ngang màn qua các ô thoi thì thành dải nối cạnh chứ không phải chuỗi thoi chạm đỉnh). Đổi ô thì vẽ lại một lần, rung nhẹ
+        void PaintLine(Vector2 p, bool changed)
+        {
+            float t = Mathf.Max(1, C.tile);
+            Vector2 a = CellF(paintPt) / t, b = CellF(p) / t;
+            paintPt = p;
+            int x = Mathf.FloorToInt(a.x), y = Mathf.FloorToInt(a.y);
+            int ex = Mathf.FloorToInt(b.x), ey = Mathf.FloorToInt(b.y);
+            var d = b - a;
+            int sx = d.x > 0 ? 1 : -1, sy = d.y > 0 ? 1 : -1;
+            // đi theo đoạn qua từng ô (Amanatides–Woo): bước theo trục chạm mép ô trước; một trục đã tới ô cuối thì chỉ bước trục kia
+            float stepX = d.x != 0 ? Mathf.Abs(1 / d.x) : float.MaxValue, stepY = d.y != 0 ? Mathf.Abs(1 / d.y) : float.MaxValue;
+            float nextX = d.x != 0 ? (d.x > 0 ? x + 1 - a.x : a.x - x) * stepX : float.MaxValue;
+            float nextY = d.y != 0 ? (d.y > 0 ? y + 1 - a.y : a.y - y) * stepY : float.MaxValue;
+            for (int n = Mathf.Abs(ex - x) + Mathf.Abs(ey - y); n > 0; n--)
+            {
+                bool alongX = x == ex ? false : y == ey || nextX < nextY;
+                if (alongX)
+                {
+                    x += sx;
+                    nextX += stepX;
+                }
+                else
+                {
+                    y += sy;
+                    nextY += stepY;
+                }
+                var e = PaintTile(new Vector2Int(x, y));
+                if (e == HomeErr.Ok) changed = true;
+                else if (paintErr == HomeErr.Busy) paintErr = e;
+            }
+            if (!changed) return;
+            // giữa nét chỉ vẽ lại ô lát và số tài nguyên (công trình, quái, lưới ô rừng không đổi); nhấc tay mới dựng lại cả màn
+            ResText(S.home);
+            RenderTiles(S.home);
+            Haptics.Play(Haptic.Peg, 0.4f);
+        }
+
+        // nhấc tay: cả nét lưu một lần; nét không lát được ô nào (kéo trên đất chưa mở, trên công trình) thì báo lý do như cú chạm
+        void OnBrushEnd()
+        {
+            if (!paintStroke) return;
+            paintStroke = false;
+            if (paintDirty)
+            {
+                // ô chặn đường (TileBlocks), ô nước cạnh cối nước: quái, công trình tính lại. Màn đang tắt (rời màn giữa nét, HomeTap
+                // báo từ OnDisable) thì chỉ lưu: tạo ảnh dưới cây đang tắt dở thì Unity báo lỗi đổi cha
+                if (isActiveAndEnabled) Render();
+                App.Save.Save();
+            }
+            else if (paintErr != HomeErr.Busy && paintErr != HomeErr.Ok && isActiveAndEnabled) App.Toasts.Show(ErrText(paintErr), Icon("lock"));
+            paintDirty = false;
+            paintUndo.Clear();
+        }
+
+        // ngón thứ hai chạm giữa nét (người chơi đặt hai ngón để kéo bản đồ): nét còn non thì trả lại các ô vừa tô (Home.Paint hoàn giá ô
+        // như lát đè), không thì giữ và lưu như nhấc tay
+        void OnBrushCancel(bool undo)
+        {
+            if (!paintStroke) return;
+            if (undo && paintUndo.Count > 0)
+            {
+                for (int i = paintUndo.Count - 1; i >= 0; i--) Home.Paint(S, D, paintUndo[i].at.x, paintUndo[i].at.y, paintUndo[i].old ?? "grass");
+                paintDirty = false;
+                GridGhost(false);
+                Render();
+            }
+            paintErr = HomeErr.Busy; // kéo bản đồ: không báo lỗi của nét
+            OnBrushEnd();
+        }
 
         void OnTap(Vector2 p)
         {
@@ -2290,13 +2534,7 @@ namespace PokiClash
             }
             if (mode == Mode.Paint)
             {
-                var e = Home.Paint(s, d, Mathf.FloorToInt(cell.x / (float)C.tile), Mathf.FloorToInt(cell.y / (float)C.tile), paintTile);
-                if (e == HomeErr.Ok)
-                {
-                    App.Save.Save();
-                    Render();
-                }
-                else if (e != HomeErr.Busy) App.Toasts.Show(ErrText(e), Icon("lock"));
+                if (paintTile != null && PaintAt(p)) App.Save.Save(); // chưa chọn ô: chạm đất không làm gì (Home.Paint với null là xoá)
                 return;
             }
             // chạm trúng tán lá cây bi cũng tính (HitAt), không chỉ ô dưới chân (người dùng 2026-11-23)
@@ -2676,7 +2914,7 @@ namespace PokiClash
             return true;
         }
 
-        // điểm đi chơi gần chỗ đứng: ô đi được trong bán kính 6 ô, đường thẳng không xuyên công trình, hồ, suối
+        // điểm đi chơi gần chỗ đứng: ô đi được trong bán kính 6 ô, đường thẳng không xuyên công trình, hồ, ô nước
         public Vector2 RoamPoint(Vector2 near)
         {
             var c0 = CellF(ToMap(near));

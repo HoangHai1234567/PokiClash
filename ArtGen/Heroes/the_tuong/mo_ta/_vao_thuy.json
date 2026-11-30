@@ -1,0 +1,485 @@
+[
+ {
+  "form": "thach_giai_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thạch Giải",
+  "hero_id": "thach_giai",
+  "hero_name": "Thạch Giải",
+  "title": "Cua ẩn sĩ nhà đá",
+  "rarity": "common",
+  "skill": {
+   "name": "Bọt Nước",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Đá Ngầm Trồi",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Vũng Triều",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thach_giai_1_game.png"
+ },
+ {
+  "form": "thach_giai_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thạch Thành Giải",
+  "hero_id": "thach_giai",
+  "hero_name": "Thạch Giải",
+  "title": "Cua ẩn sĩ nhà đá",
+  "rarity": "common",
+  "skill": {
+   "name": "Bọt Nước",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Đá Ngầm Trồi",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Vũng Triều",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thach_giai_2_game.png"
+ },
+ {
+  "form": "ca_den_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Lồng Đèn",
+  "hero_id": "ca_den",
+  "hero_name": "Hải Đăng",
+  "title": "Cá đèn lồng vực sâu",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Vòi Nước",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Thủy Pháo",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Vụng San Hô",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ca_den_1_game.png"
+ },
+ {
+  "form": "ca_den_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Hải Đăng",
+  "hero_id": "ca_den",
+  "hero_name": "Hải Đăng",
+  "title": "Cá đèn lồng vực sâu",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Vòi Nước",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Thủy Pháo",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Vụng San Hô",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ca_den_2_game.png"
+ },
+ {
+  "form": "ti_tach_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Tí Tách",
+  "hero_id": "ti_tach",
+  "hero_name": "Tí Tách",
+  "title": "Võ sĩ giọt mưa",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Súng Nước",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Mưa Rào",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mưa Đầu Mùa",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ti_tach_1_game.png"
+ },
+ {
+  "form": "ti_tach_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Sóng Thần",
+  "hero_id": "ti_tach",
+  "hero_name": "Tí Tách",
+  "title": "Võ sĩ giọt mưa",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Súng Nước",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Mưa Rào",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mưa Đầu Mùa",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ti_tach_2_game.png"
+ },
+ {
+  "form": "hai_long_1",
+  "form_index": 1,
+  "form_count": 3,
+  "form_name": "Hải Long Nhi",
+  "hero_id": "hai_long",
+  "hero_name": "Hải Long",
+  "title": "Rồng biển nhiều đầu",
+  "rarity": "legend",
+  "skill": {
+   "name": "Hải Long Phun",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Hải Long Gầm",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Vảy Ngọc",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hai_long_1_game.png"
+ },
+ {
+  "form": "hai_long_2",
+  "form_index": 2,
+  "form_count": 3,
+  "form_name": "Hải Long Tam Thủ",
+  "hero_id": "hai_long",
+  "hero_name": "Hải Long",
+  "title": "Rồng biển nhiều đầu",
+  "rarity": "legend",
+  "skill": {
+   "name": "Hải Long Phun",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Hải Long Gầm",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Vảy Ngọc",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hai_long_2_game.png"
+ },
+ {
+  "form": "hai_long_3",
+  "form_index": 3,
+  "form_count": 3,
+  "form_name": "Hải Long Ngũ Đầu",
+  "hero_id": "hai_long",
+  "hero_name": "Hải Long",
+  "title": "Rồng biển nhiều đầu",
+  "rarity": "legend",
+  "skill": {
+   "name": "Hải Long Phun",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Hải Long Gầm",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Vảy Ngọc",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hai_long_3_game.png"
+ },
+ {
+  "form": "han_ngac_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Ngạc Nhi",
+  "hero_id": "han_ngac",
+  "hero_name": "Hàn Ngạc",
+  "title": "Cá sấu băng vực sâu",
+  "rarity": "epic",
+  "skill": {
+   "name": "Hàn Phong",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Cọc Băng",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Hàm Băng",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\han_ngac_1_game.png"
+ },
+ {
+  "form": "han_ngac_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Hàn Ngạc Vương",
+  "hero_id": "han_ngac",
+  "hero_name": "Hàn Ngạc",
+  "title": "Cá sấu băng vực sâu",
+  "rarity": "epic",
+  "skill": {
+   "name": "Hàn Phong",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Cọc Băng",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Hàm Băng",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\han_ngac_2_game.png"
+ },
+ {
+  "form": "ha_ba_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Sò Háu",
+  "hero_id": "ha_ba",
+  "hero_name": "Sò Ngoạm",
+  "title": "Sò đột biến lưỡi dài",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Phụt Ngọc",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Lưỡi Quật",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Hồn Nước",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ha_ba_1_game.png"
+ },
+ {
+  "form": "ha_ba_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Sò Ngoạm",
+  "hero_id": "ha_ba",
+  "hero_name": "Sò Ngoạm",
+  "title": "Sò đột biến lưỡi dài",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Phụt Ngọc",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Lưỡi Quật",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Hồn Nước",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ha_ba_2_game.png"
+ },
+ {
+  "form": "so_ngoc_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Trảo Nhi",
+  "hero_id": "so_ngoc",
+  "hero_name": "Bát Trảo",
+  "title": "Bạch tuộc quái vật gọi bầy",
+  "rarity": "rare",
+  "skill": {
+   "name": "Bóng Mực",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Gọi Bầy",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Túi Mực",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\so_ngoc_1_game.png"
+ },
+ {
+  "form": "so_ngoc_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Bát Trảo",
+  "hero_id": "so_ngoc",
+  "hero_name": "Bát Trảo",
+  "title": "Bạch tuộc quái vật gọi bầy",
+  "rarity": "rare",
+  "skill": {
+   "name": "Bóng Mực",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Gọi Bầy",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Túi Mực",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\so_ngoc_2_game.png"
+ },
+ {
+  "form": "giong_bao_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Giông Mưa",
+  "hero_id": "giong_bao",
+  "hero_name": "Giông Bão",
+  "title": "Kỳ giông gọi mưa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Bầu Phun",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Cầu Mưa",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Bầu Hứng Mưa",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\giong_bao_1_game.png"
+ },
+ {
+  "form": "giong_bao_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Giông Bão",
+  "hero_id": "giong_bao",
+  "hero_name": "Giông Bão",
+  "title": "Kỳ giông gọi mưa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Bầu Phun",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Cầu Mưa",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Bầu Hứng Mưa",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\giong_bao_2_game.png"
+ },
+ {
+  "form": "uyen_xa_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Uyên Nhi",
+  "hero_id": "uyen_xa",
+  "hero_name": "Uyên Xà",
+  "title": "Rắn đèn vực sâu",
+  "rarity": "epic",
+  "skill": {
+   "name": "Thủy Thương",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Mưa Bọt",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Đèn Vực Sâu",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\uyen_xa_1_game.png"
+ },
+ {
+  "form": "uyen_xa_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Uyên Xà",
+  "hero_id": "uyen_xa",
+  "hero_name": "Uyên Xà",
+  "title": "Rắn đèn vực sâu",
+  "rarity": "epic",
+  "skill": {
+   "name": "Thủy Thương",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Mưa Bọt",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Đèn Vực Sâu",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\uyen_xa_2_game.png"
+ },
+ {
+  "form": "lien_kinh_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Kình Nhi",
+  "hero_id": "lien_kinh",
+  "hero_name": "Thôn Kình",
+  "title": "Cá voi vô diện đuôi đá",
+  "rarity": "epic",
+  "skill": {
+   "name": "Quật Đuôi Đá",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Thôn Hải Pháo",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Nuốt Đòn",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\lien_kinh_1_game.png"
+ },
+ {
+  "form": "lien_kinh_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thôn Kình",
+  "hero_id": "lien_kinh",
+  "hero_name": "Thôn Kình",
+  "title": "Cá voi vô diện đuôi đá",
+  "rarity": "epic",
+  "skill": {
+   "name": "Quật Đuôi Đá",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Thôn Hải Pháo",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Nuốt Đòn",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\lien_kinh_2_game.png"
+ }
+]

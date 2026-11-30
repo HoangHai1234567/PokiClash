@@ -49,7 +49,7 @@ PROPS = [
 # phần động (IslandAnim): k, (x, y) ảnh nới, cỡ px ảnh nới, thêm
 ANIM = [
     ("plume", (370, 190), 46, {"c": "#8f8580", "v": 1, "n": 8, "l": 4.4}),  # miệng núi lửa
-    ("whirlpool", (895, 1215), 130, None),  # xoáy nước (easter egg e_xoay ở đây)
+    ("whirlpool", (895, 1215), 130, {"t": 0}),  # xoáy nước, không đinh ba (easter egg e_xoay ở đây)
     ("ripple", (150, 1470), 30, None), ("ripple", (912, 1492), 30, None), ("ripple", (150, 1225), 28, None), ("ripple", (885, 1330), 28, None),
     ("sparkle", (782, 272), 30, None), ("sparkle", (785, 615), 30, None), ("sparkle", (512, 1190), 22, None),
     ("wave", (130, 1150), 70, None), ("wave", (985, 1290), 70, None), ("wave", (620, 1580), 70, None), ("wave", (120, 1560), 60, None),

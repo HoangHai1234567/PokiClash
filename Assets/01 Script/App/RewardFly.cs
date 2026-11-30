@@ -169,7 +169,13 @@ namespace PokiClash
                     return chip && chip.gameObject.activeInHierarchy ? chip : Btn(2);
                 }
                 case To.Heroes: return Btn(1);
-                case To.Cards: return Btn(3);
+                case To.Cards:
+                    // Sổ thẻ dời từ ô thứ 4 hàng đáy sang cột công trình (2026-11-30, ô đó thành Đảo Đấu Trường)
+                    if (lobby && dock.Buildings != null)
+                        foreach (var b in dock.Buildings)
+                            if (b && b.gameObject.activeInHierarchy && b.name.Contains("Sổ thẻ"))
+                                return (RectTransform)b.transform;
+                    return Btn(1);
                 case To.Shop: return Btn(0);
                 case To.Home: return Btn(4);
                 case To.Cave:

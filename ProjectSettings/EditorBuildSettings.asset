@@ -68,6 +68,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/00 Scenes/CasinoUnderground.unity
     guid: a75c329f61ffc1745b9ec7bcef9a2764
+  - enabled: 1
+    path: Assets/00 Scenes/Arena.unity
+    guid: d6d2bcd83cebbf14581c179cd0e90860
+  - enabled: 1
+    path: Assets/00 Scenes/ArenaFight.unity
+    guid: 83ac5565b80e6334e9cdd9edbdeeb548
+  - enabled: 1
+    path: Assets/00 Scenes/ArenaTraining.unity
+    guid: ee98d91abbe07424794e721f0a2dbbd9
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 58293e095eb985441816269aceb0385f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

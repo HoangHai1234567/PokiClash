@@ -189,6 +189,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_kim
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 94d618c8a61cdb048ad776fa6e66f812
+    m_Address: cua_xich_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_kim
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a12621bfed6c6394db352970eadcc275
     m_Address: battle_kim_c06
     m_ReadOnly: 0

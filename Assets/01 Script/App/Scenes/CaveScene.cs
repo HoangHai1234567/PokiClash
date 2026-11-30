@@ -313,7 +313,6 @@ namespace PokiClash
                 anim[i] = AolaSticker.TryCreate(spots[i].body, heroes[i], waitForm[i], heights[i], true);
                 if (anim[i] != null)
                 {
-                    anim[i].HideShadow();
                     spots[i].portrait.gameObject.SetActive(false);
                 }
                 waitForm[i] = null;
@@ -422,7 +421,7 @@ namespace PokiClash
             pickHint.SetActive(elem == null);
             prev.gameObject.SetActive(n > 1);
             next.gameObject.SetActive(n > 1);
-            var st = elem is Elem z1 ? Potential.CaveStage(d, z1, cur) : null;
+            var st = elem is Elem z1 ? Potential.CaveStage(d, z1, cur, S) : null;
             for (int i = 0; i < spots.Length; i++)
             {
                 var en = st != null && i < st.enemies.Count ? st.enemies[i] : null;
@@ -527,7 +526,7 @@ namespace PokiClash
         {
             ClearSquad();
             var d = D;
-            var st = elem is Elem z ? Potential.CaveStage(d, z, cur) : null;
+            var st = elem is Elem z ? Potential.CaveStage(d, z, cur, S) : null;
             for (int i = 0; i < spots.Length; i++)
             {
                 var sp = spots[i];
@@ -710,7 +709,7 @@ namespace PokiClash
             var ct = cfg.cave.tiers[cur];
             var sb = new StringBuilder();
             if (elem is Elem z)
-                foreach (var en in Potential.CaveStage(d, z, cur).enemies)
+                foreach (var en in Potential.CaveStage(d, z, cur, S).enemies)
                     sb.AppendLine(Loc.F("{0}: {1}, cấp {2}", en.boss ? Loc.T("Boss") : Loc.T("Phụ"), d.Hero(en.hero)?.name ?? en.hero, en.level));
             else sb.AppendLine(Loc.T("Cuối tuần: chọn hệ boss ở hàng dưới."));
             if (!Potential.CaveUnlocked(s, cfg, cur)) sb.AppendLine(Loc.F("Chưa mở: qua tầng {0} trước.", cur));

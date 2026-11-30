@@ -1,0 +1,24 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\mau\sau_dat_1_game.png: our HERO exactly as it looks in the game, 820x1024, white background, standing full body. This is the design to keep: a bigger sand worm bursting from jagged dark brown rocks with orange cracks: thick orange-amber armour rings over the head and back, an ochre body with brown bands and a cream ringed belly, many pink worm-like legs, five brown antennae with jagged orange crystal tips, tan striped blade-like side spikes, a small angry yellow eye, a round mouth full of sharp cream teeth with dark red inside, two cream tusks.
+image 2 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the game's drawing style (a hand-drawn world map, 1024x1536). Use it only for the line and colouring style (ink outline, coloured-pencil and crayon hatching); do not copy its objects, colours or layout.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\tai_ve\sau_dat_1_the.png
+If a file with that name already exists, save as sau_dat_1_the_2.png, sau_dat_1_the_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a collectible CARD ILLUSTRATION of our hero (image 1) for the hero card of a mobile monster-battler game. It must be a dramatic, creative CLOSE-UP with a big expression, NOT a copy of the standing pose of image 1 and NOT a full-body picture.
+
+THE SHOT: low-angle close-up as the worm lunges straight at the viewer to swallow them, the head filling the center of the card: the round mouth gapes wide toward the camera, the ring of sharp cream teeth big and foreshortened (inside one flat dark red, simple), the two tusks jutting forward. The small yellow eye above glares with ravenous fury, the armour rings stacked behind like a hood and the orange-tipped antennae fanned out. Pink legs writhe at the sides; jagged dark rocks with orange cracks frame the bottom edge, cutting the body.
+
+FRAMING:
+- Tight close-up: the face is the subject and fills a large part of the card (about half of the window height); the body is cut by the bottom edge of the card window, as if the hero leans into the camera. The whole silhouette of the head stays readable.
+- Dynamic camera: a slightly low angle, a small tilt, strong foreshortening on the part that reaches toward the viewer. That part may go past the left, right or bottom edge of the window; the top of the head, crest, ears or crown stay inside the window.
+- Big, readable, exaggerated cartoon expression with attitude, still cute; not a happy mascot, not scary or gory.
+- Keep the top-left and top-right corners of the window (about 22% of the width and 14% of the height each) free of the face and eyes: the game puts a badge and a ribbon there (flying bits may pass there).
+
+KEEP THE DESIGN: same hero as image 1: same shape of head and body, same face, eyes, mouth, ears, crest, colours, markings and accessories, same low level of detail, same number of limbs. Only the camera, the pose and the expression change. Do not add armour, jewellery, scars, extra horns, spikes, patterns, weapons, arms, mouths or anything that image 1 does not have.
+
+STYLE: hand-drawn on paper with an ink pen: a wobbly DARK-BROWN outline (about #3A2A1E, not pure black), bold on the silhouette, thin inside lines; every area coloured with coloured pencil and wax crayon so the crayon grain is clearly visible everywhere (not a clean vector look). Flat colouring: every area ONE even colour; the strokes are only grain texture. No shading, no shadows of any kind, no light, no highlights, no gloss, no shine on metal, no glow, no rim light, no gradients. Only a small white catchlight dot in each eye.
+
+BACKGROUND: one flat, muted pine green background (about #4A6E5A, a soft mid-tone colour) with diagonal coloured-pencil hatching in slightly lighter and darker tones of that same colour, drawn like image 2. It is a quiet colour that must stay clearly different in hue and brightness from the hero's own colours, so the hero pops out. Plus sand streams and small rock shards blasting up (small, ink outlined, flat colour) and a few short ink speed strokes to add motion. No scenery, no ground, no horizon, no halo or glow behind the hero, no light rays, no vignette.
+
+CANVAS: portrait 1024x1536. The card shows only the 4:5 window in the middle: the full width, from y=128 to y=1408. Compose the picture for that window; the strips above y=128 and below y=1408 get cut off (just continue the background and the body there). No frame, no border, no text, no logo, no card template.

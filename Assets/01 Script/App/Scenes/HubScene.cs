@@ -36,6 +36,9 @@ namespace PokiClash
             // ô thứ 4 (trước là Cây bi, dời vào Nhà 2026-11-23) giờ là Sổ Phép (2026-11-24, GD_Claude/28_SoPhep.md); icon "pencil" vá vào
             // prefab bằng menu "PokiClash/Prefab/Hộp thoại và màn/Sổ Phép"
             (Loc.T("Sổ Phép"), "pencil", Loc.F("Đạt cấp {0} để mở Sổ Phép", 50), -0.27f, 0.155f),
+            // ô thứ 5 (người dùng 2026-11-30): Sổ thẻ dời từ hàng nút đáy sang cột công trình (ô đó thành Đảo Đấu Trường, GD_Claude/40);
+            // hình Icons/san_so_the, thẻ the_Sổ thẻ thêm vào App.prefab bằng menu "PokiClash/Prefab/Đảo Đấu Trường/Sảnh: nút Đấu trường, Sổ thẻ"
+            (Loc.T("Sổ thẻ"), "cards", "", 0f, 0.275f),
         };
 
         [SerializeField] RectTransform[] clouds;
@@ -319,6 +322,8 @@ namespace PokiClash
                 {
                     Render();
                     if (u.id == "h_sophep") Guide.Force("h_sophep2", "hub.sophep", Loc.T("Chạm Sổ Phép để vẽ nét đầu tiên."), null, true);
+                    // Đảo Đấu Trường (GD_Claude/40 mục 8): ép chạm nút Đấu trường ở hàng đáy, ra đảo thì gà MC dẫn tiếp (ArenaGuide)
+                    if (u.id == "h_arena") Guide.Force(Tutorial.ArenaGo, "hub.arena", Loc.T("Chạm Đấu trường để ra đảo."), null, true);
                     if (u.id != "g1") return;
                     Guide.Force("g2", "hub.home", Loc.T("Chạm nút Nhà để về Nhà."));
                 }, false, s.starter);

@@ -42,6 +42,7 @@ namespace PokiClash.EditorTools
             heroes.minions = d.Minions;
             heroes.starters = d.Starters;
             heroes.legendMilestoneHero = d.LegendMilestoneHero;
+            heroes.Sealed = null; // blob chỉ có trong lúc build (SecureBuild); sót lại thì Editor sẽ đọc số cũ
             EditorUtility.SetDirty(heroes);
 
             var cards = LoadOrCreate<CardDb>("CardDb");
@@ -49,12 +50,14 @@ namespace PokiClash.EditorTools
             cards.innate = d.Innate;
             cards.minions = d.MinionCards;
             cards.traits = d.Traits;
+            cards.Sealed = null;
             EditorUtility.SetDirty(cards);
 
             var zones = LoadOrCreate<ZoneDb>("ZoneDb");
             zones.zones = d.Zones;
             zones.stages = d.Stages;
             zones.village = d.Village;
+            zones.Sealed = null;
             EditorUtility.SetDirty(zones);
 
             var bal = LoadOrCreate<BalanceConfigAsset>("BalanceConfig");

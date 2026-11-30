@@ -1,0 +1,16 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\M_R5.png: the OLD PIECE, 1536x1024, white background: one piece (or two) of our first-form character, drawn alone at its exact place and size on the canvas: this gives the PLACE and the SIZE.
+image 2 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\L1_duyet.png: the FIRST FORM of our character, 1536x1024, white background, at the same place and scale as image 1: shows where the piece belongs on the body (a small slate iron beast facing right).
+image 3 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\L1_duyet.png: the EVOLVED form of our character (approved design), drawn at a slightly different place and scale: take ONLY the new LOOK of the piece from it (shape changes, colours, saw-tooth edges, hand-drawn style), not its position.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\M_R5.png
+If a file with that name already exists, save as M_R5_2.png, M_R5_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw ONLY the ONE piece described below, in its NEW look, on a pure-white canvas at the place of the old piece of image 1 (if your picture were laid over image 2, the piece must sit on its old place). Nothing else: no body, no other pieces. ONE CLOSED SHAPE with the ink outline all the way round; the parts hidden behind other things on the body are drawn too.
+
+THE PIECE:
+the IRON ORE on the head. New look as in image 3: THREE big iron INGOT-like hexagonal columns as ONE piece (a short one on the left, the tallest in the middle, a medium one on the right in front), gunmetal faces #4A4E56 with slightly lighter and darker faces, and flat red-hot orange #E0662B top faces (flat colour, no glow). Their bases sit where the bases of the old columns are in image 1; the columns are clearly THICKER and about 1.4 times TALLER than the old ones, complete down to their bases.
+
+STYLE: exactly the style of image 3: wobbly dark-brown ink outline (#2B2118, about 7 px), thin ink lines for the few inner lines, every area ONE flat colour with visible crayon hatching. No shading, no highlights, no gradients, no glow, no shadows. Simple: no rivets, cracks, scratches or extra spikes.
+
+CANVAS: landscape 1536x1024, pure-white background (#FFFFFF), no ground line, no labels, no frame, nothing added.

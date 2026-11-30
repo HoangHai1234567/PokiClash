@@ -714,6 +714,8 @@ namespace PokiClash.EditorTools
                 }
 
                 so.ApplyModifiedPropertiesWithoutUndo();
+                // tủ hải trình: hàng thanh dưới (phần tô khớp rãnh, thanh mốc quà cao bằng thanh đếm, ô quà to; 2026-11-30)
+                if (duoi != null) MachineBottomRowMenu.Apply(contents);
                 PrefabUtility.SaveAsPrefabAsset(contents, MachinePath);
                 Debug.Log($"[Máy bi v2] Đã dựng bố cục bản 2: {bulbs.Count} bóng thân máy, bàn ×{lay.board_scale}"
                     + (dayBg ? ", bản hải trình: nền theo giờ + đèn lồng" : ""));

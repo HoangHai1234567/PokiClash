@@ -6,11 +6,15 @@ using UnityEngine;
 namespace PokiClash.Game
 {
     [CreateAssetMenu(menuName = "PokiClash/CardDb", fileName = "CardDb")]
-    public sealed class CardDb : ScriptableObject
+    public sealed class CardDb : ScriptableObject, ISealedDb
     {
         public List<CardDef> pool = new List<CardDef>();
         public List<CardDef> innate = new List<CardDef>();
         public List<CardDef> minions = new List<CardDef>(); // thẻ của lính
         public List<CardDef> traits = new List<CardDef>(); // bị động boss của ải
+
+        // bản build: số ở trên nằm trong blob mã hoá này, danh sách để rỗng (SecureDb, GD_Claude/30 Lớp 3); Editor để trống
+        [SerializeField, HideInInspector] byte[] enc;
+        public byte[] Sealed { get => enc; set => enc = value; }
     }
 }

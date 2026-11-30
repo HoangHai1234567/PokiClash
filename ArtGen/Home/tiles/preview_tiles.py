@@ -6,7 +6,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 T = os.path.join(ROOT, "Assets", "03 Art", "Home", "tiles")
-PRIO = ["water", "dirt", "sand", "stone", "grass"]
+PRIO = ["water", "dirt", "sand", "stone", "co", "tuyet", "grass"]
 AROUND = [(1, 0), (0, 1), (-1, 0), (0, -1), (1, 1), (-1, 1), (-1, -1), (1, -1)]
 CORNER_EDGES = [(0, 1, 4), (1, 2, 5), (2, 3, 6), (3, 0, 7)]  # góc k: hai mép kề, ô chéo (chỉ số trong AROUND)
 
@@ -63,11 +63,17 @@ for (x, y) in tiles:
         n = typ(x + dx, y + dy)
         if n != t and PRIO.index(n) > PRIO.index(t):
             put(f"lip_{n}_{e}", x, y)
+    # góc lồi: hai mép kề cùng một loại cao hơn chờm vào (cvx); góc lõm: ô chéo là loại cao hơn, hai ô kề đều thấp hơn nó (cor)
+    for k, (e1, e2, dg) in enumerate(CORNER_EDGES):
+        n1 = typ(x + AROUND[e1][0], y + AROUND[e1][1])
+        n2 = typ(x + AROUND[e2][0], y + AROUND[e2][1])
+        if n1 == n2 and n1 != t and PRIO.index(n1) > PRIO.index(t):
+            put(f"cvx_{n1}_{k}", x, y)
     for k, (e1, e2, dg) in enumerate(CORNER_EDGES):
         n1 = typ(x + AROUND[e1][0], y + AROUND[e1][1])
         n2 = typ(x + AROUND[e2][0], y + AROUND[e2][1])
         dd = typ(x + AROUND[dg][0], y + AROUND[dg][1])
-        if n1 == t and n2 == t and dd != t and PRIO.index(dd) > PRIO.index(t):
+        if dd != t and PRIO.index(dd) > PRIO.index(t) and PRIO.index(n1) < PRIO.index(dd) and PRIO.index(n2) < PRIO.index(dd):
             put(f"cor_{dd}_{k}", x, y)
 bg.save(os.path.join(HERE, "preview_tiles.png"))
 print("ok")

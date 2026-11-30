@@ -60,7 +60,7 @@ namespace PokiClash.Core
 
     public enum HomeErr
     {
-        Ok, NotFound, OutOfMap, Locked, Blocked, Overlap, NeedOre, NeedStream, HomeLevel, PlayerLevel, Count, Cost, Builder, Busy,
+        Ok, NotFound, OutOfMap, Locked, Blocked, Overlap, NeedOre, NeedWater, HomeLevel, PlayerLevel, Count, Cost, Builder, Busy,
         MaxLevel, NotAdjacent, Slot, HeroBusy, TotalSlots, BallSlots,
     }
 
@@ -350,9 +350,12 @@ namespace PokiClash.Core
                 if (TileBlocks(h, c, x, y)) return HomeErr.Blocked; // ô lát nước
                 if (At(h, d.Cfg, x, y, ignore) != null) return HomeErr.Overlap;
             }
-            if (df.need == "stream" && !NextToStream(c, gx, gy, n)) return HomeErr.NeedStream;
+            if (NeedsWater(df) && !NextToWater(h, c, gx, gy, n)) return HomeErr.NeedWater;
             return HomeErr.Ok;
         }
+
+        // công trình phải sát nước (Cối nước). "stream" là tên cũ: suối đã bỏ khỏi bản đồ (người dùng 2026-11-30), số liệu cũ vẫn hiểu
+        public static bool NeedsWater(HomeBuildingDef df) => df != null && (df.need == "water" || df.need == "stream");
 
         // quái đi được (màn Nhà cho tướng rảnh đi lang thang): ô rừng đã mở, không công trình, không hồ, suối, đá, không ô lát nước
         public static bool Walkable(HomeState h, BalanceConfig cfg, int gx, int gy)
@@ -361,13 +364,17 @@ namespace PokiClash.Core
             return InMap(c, gx, gy) && LotOpenAt(h, c, gx, gy) && !Blocks(FeatureAt(c, gx, gy)) && !TileBlocks(h, c, gx, gy) && At(h, cfg, gx, gy) == null;
         }
 
-        static bool NextToStream(HomeConfig c, int gx, int gy, int n)
+        // sát nước: một ô vòng ngoài chân thoi là hồ (hay suối của số liệu cũ) hoặc thuộc ô lát nước (người chơi tự lát được)
+        static bool NextToWater(HomeState h, HomeConfig c, int gx, int gy, int n)
         {
+            int t = Math.Max(1, c.tile);
             for (int x = gx - 1; x <= gx + n; x++)
             for (int y = gy - 1; y <= gy + n; y++)
             {
                 bool inside = x >= gx && x < gx + n && y >= gy && y < gy + n;
-                if (!inside && FeatureAt(c, x, y)?.kind == "stream") return true;
+                if (inside || !InMap(c, x, y)) continue;
+                var k = FeatureAt(c, x, y)?.kind;
+                if (k == "lake" || k == "stream" || TileAt(h, c, x / t, y / t) == "water") return true;
             }
             return false;
         }

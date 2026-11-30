@@ -103,6 +103,7 @@ Chặng A–C là chuỗi bắt buộc của phiên đầu. Từ D trở đi là
 | Thu phục bằng mảnh, lên sao | lần đầu đủ mảnh | F9–F10 |
 | Nhà (phần còn lại) | sau chuỗi bắt buộc (G1–G2 đã dời vào C20–C21) | G4–G10 |
 | Tiềm năng, tiến hóa, Hang, cây bi 2–5, Đền, ô đội 2 và đổi tướng | theo điều kiện mở | H |
+| Đảo Đấu Trường (vé, cúp, tìm trận, đồng xu, đồng hồ lượt, quầy, bảng vàng, mùa, sân tập) | cấp 15, gà MC dẫn trên đảo (2026-11-30) | `40` mục 8 |
 
 ## 4. Kịch bản
 
@@ -640,3 +641,13 @@ Trước đó người chơi chỉ gặp khắc hệ qua câu chữ: khoanh đ�
   - câu chiến thuật hai dòng lòi ra dưới tờ giấy khi không có nút "Hiểu rồi!": tính lại cao tờ (1326 / 1472) và thu vòng (bán kính 245);
   - tên hệ đặt phía ngoài vòng theo hướng từ tâm ra, không còn bị mũi tên đè (Hỏa, Thổ);
   - người chơi tự chạm nút vòng 5 chấm là coi như đã học: D11, D13 và bài học C12a đánh dấu xong, không dẫn mở lại.
+
+## 13. Đảo Đấu Trường (2026-11-30)
+
+Người dùng dặn: "làm ftue thật kĩ cho phần đấu trường". Kịch bản, chỗ khoanh, code ở `40_DaoDauTruong_PvP.md` mục 8. Tóm tắt:
+- sảnh: sau khoảnh khắc "Đảo Đấu Trường đã mở!" ép chạm nút Đấu trường (`h_arena2`);
+- trên đảo người dẫn là gà trống MC Gà Cồ (như Lão Mực ở đảo Casino), cờ riêng `ArenaState.guide` nên bản lưu cũ cũng được dẫn;
+- ép làm hai việc lần đầu (vào Đấu trường, bấm Tìm trận); còn lại là lời có khoanh, mỗi lúc một thứ (ghép trận, đồng xu, đồng hồ lượt,
+  kết trận, mốc thắng ngày, thua, hết vé, quầy, bảng vàng, bục, sân tập, quà mùa);
+- trận xếp hạng đầu đối thủ thấp hơn ít nhất 5 cấp; đồng hồ lượt đứng khi lớp hướng dẫn chặn chạm;
+- trang Cách chơi "Đấu trường", mẹo màn tải.

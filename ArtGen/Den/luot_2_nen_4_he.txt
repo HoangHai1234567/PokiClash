@@ -1,0 +1,34 @@
+Lượt 2: bốn đền còn lại (Hỏa, Kim, Mộc, Thổ), gen trực tiếp qua Magnific (GPT 2.6, 1k high, 9:16), mỗi đền một lệnh, cùng khung prompt dưới đây.
+Ảnh mẫu: image 1 = C:\Atomik\PokiWar\ArtGen\Den\nen_thuy_1k.png (đền Thủy lượt 1: khoá bố cục), image 2 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png.
+Lưu: C:\Atomik\PokiWar\ArtGen\Den\nen_<hệ>_1k.png.
+
+KHUNG PROMPT (chữ <...> thay theo hệ, xem mục THEO HỆ)
+
+REFERENCE IMAGES
+image 1: the WATER SHRINE background already made for this same game screen. It fixes EVERYTHING except the theme: the exact layout and proportions (roof band at the top, blank sign board under it, big round socket in the wall with its empty dark disc, a pillar on each side, a decoration on each outer edge, the big pale round platform with two steps, calm dark foreground), the drawing technique (flat colour areas with coloured-pencil / wax-crayon hatching, dark brown slightly wobbly ink outlines, no lighting), the line weight and the level of detail. Keep every element at the same position and size as in image 1.
+image 2: the world map of the same game, second reference for the hand-drawn pen-and-crayon look.
+
+CANVAS
+One portrait picture, aspect ratio 9:16, fills the whole canvas edge to edge (no border, no paper margin, no vignette).
+
+WHAT IT IS
+The <HỆ> SHRINE of the Badge Temple, the sister of the water shrine of image 1. Redraw image 1 with the same layout, only change the theme to <hệ>. Mood: proud, ceremonial, adventurous, friendly, never scary. It is an EMPTY STAGE: game characters and the user interface are added later. The platform, the round socket and the sign board stay EMPTY.
+
+THEME CHANGES (same positions and sizes as image 1)
+<7 dòng theo hệ>
+
+COLOURS
+<theo hệ>. The platform and the sign board stay pale warm sand beige, the brightest large areas of the picture. Limited vintage palette.
+
+RULES (strict)
+- Flat colours only: every area one even colour with crayon hatching as texture. NO lighting: no shadows, no cast shadows, no light rays, no glow or halo (also none around flames, lava or metal), no gradients, no shiny highlights, no fog, no smoke clouds, no sparkles, no reflections.
+- Dark brown ink outlines, slightly wobbly, same weight as image 1.
+- NO text, letters, numbers, runes or readable signs anywhere. The sign board stays blank.
+- No characters, no creatures, no animals, no statues of creatures anywhere. The platform is empty. The round socket is empty.
+- Do not draw any user interface, frame or logo.
+
+THEO HỆ: xem từng lệnh trong lịch sử Magnific (project PokiWar, tên nen_<hệ>); nội dung chính:
+- Hỏa: mái ngói đỏ cam, nóc hình lưỡi lửa; tường đá bazan nâu đỏ; vành hốc đá kem hoa văn lưỡi lửa, lòng đỏ mận sẫm; cột bazan có vệt dung nham cam phẳng; mép ngoài là hai lò lửa đá có ngọn lửa cam phẳng; đá trang trí hình than; quanh sân là đá đen với rãnh dung nham cam phẳng; tiền cảnh đá than tối.
+- Kim: mái ngói kim loại vàng đất, nóc răng cưa bánh răng; tường tấm thép xám nhạt có đinh tán; vành hốc đồng thau hoa văn răng bánh răng, lòng xanh xám đá phiến sẫm; cột đồng thau gắn bánh răng lớn; mép ngoài treo chuông đồng; quanh sân sàn kim loại lát tấm; tiền cảnh đe, bánh răng tối.
+- Mộc: mái lợp lá to xanh, nóc gỗ hình lá; tường thân cây và ván gỗ; vành hốc gỗ sáng hoa văn dây lá, lòng xanh rừng sẫm; cột là thân cây quấn dây leo, hoa; mép ngoài là cây nấm to và đèn lồng giấy (không sáng); quanh sân cỏ và hoa; tiền cảnh bụi cây, rễ tối.
+- Thổ: mái ngói đất nung, nóc bậc thang; tường đá sa thạch vàng đất chạm khối; vành hốc đá kem hoa văn răng cưa núi, lòng nâu đất sẫm; cột sa thạch xếp đá; mép ngoài là cột đá chồng và tinh thể hổ phách; quanh sân đất đỏ, sỏi; tiền cảnh tảng đá nâu tối.

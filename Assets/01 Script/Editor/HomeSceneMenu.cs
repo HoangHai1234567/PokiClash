@@ -214,7 +214,7 @@ namespace PokiClash.EditorTools
         }
 
         // ô lát: Assets/03 Art/Home/tiles/*.png (ArtGen/Home/tiles/make_tiles.py)
-        static HomeScene.NamedSprite[] TileArt()
+        internal static HomeScene.NamedSprite[] TileArt()
         {
             var dir = ArtDir + "tiles/";
             if (!Directory.Exists(dir)) return new HomeScene.NamedSprite[0];

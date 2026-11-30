@@ -97,6 +97,7 @@ namespace PokiClash.EditorTools
             ui.plain = MakeMaterial("UIPlain", 0);
             ui.sticker = MakeShaderMaterial("Sticker", "PokiClash/StickerOutline");
             ui.petPart = MakeShaderMaterial("PetPart", "PokiClash/PetPart");
+            ui.footShadow = MakeShaderMaterial("FootShadow", "PokiClash/UIFootShadow");
             EditorUtility.SetDirty(ui);
 
             // phông mặc định của TMP: Pangolin (LiberationSans không có dấu tiếng Việt)

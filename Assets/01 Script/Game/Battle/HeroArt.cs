@@ -17,14 +17,14 @@ namespace PokiClash
 
         // ---------- dùng trong UI ----------
 
-        // Dạng của tướng trong dòng tiến hóa: star > 0 là sao đã biết (tướng trên sân, địch: Teams.EnemyStar); không thì sao của
-        // người chơi nếu đã có tướng, chưa có thì dạng 1.
+        // Dạng của tướng trong dòng tiến hóa: star > 0 là sao đã biết (tướng trên sân, địch: Teams.EnemyStar); không thì sao để vẽ
+        // của người chơi nếu đã có tướng (dạng hiển thị đã chọn, StarTier.ShowStar; chưa chọn là sao thật), chưa có thì dạng 1.
         public static HeroForm FormOf(HeroDef h, int star = 0)
         {
             if (star <= 0)
             {
                 var p = App.Save?.Data?.Hero(h.id);
-                star = p != null && p.owned ? p.star : 1;
+                star = p != null && p.owned ? StarTier.ShowStar(App.Data?.Cfg, h, p) : 1;
             }
             return App.Data != null ? App.Data.Cfg.FormOf(h, star) : h.Form(new int[0], star);
         }
@@ -43,6 +43,24 @@ namespace PokiClash
         {
             var aola = FormOf(h, star).aola;
             return string.IsNullOrEmpty(aola) ? null : PokiArt.LoadSprite("HeroFaces/mat_" + aola);
+        }
+
+        // Ảnh thẻ tướng vẽ tay (gói ArtGen/Heroes/the_tuong, người dùng 2026-11-30: cận mặt, biểu cảm): Resources/HeroCards/<aola>.png
+        // 384 x 480 (4:5) theo dạng (star như FormOf); dạng chưa có ảnh thì null (HeroTile dùng chân dung như cũ). Nhớ cả lần không có
+        // để lưới Tướng 50 thẻ không gọi Resources.Load hỏng lặp lại.
+        static readonly System.Collections.Generic.Dictionary<string, Sprite> cards = new System.Collections.Generic.Dictionary<string, Sprite>();
+
+        // vào Play không nạp lại domain (Enter Play Mode Options): xoá cả lần "không có" của lượt trước, ảnh thẻ mới thêm mới hiện
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetCards() => cards.Clear();
+
+        public static Sprite Card(HeroDef h, int star = 0)
+        {
+            var aola = FormOf(h, star).aola;
+            if (string.IsNullOrEmpty(aola)) return null;
+            if (!cards.TryGetValue(aola, out var sp) || (sp == null && !ReferenceEquals(sp, null)))
+                cards[aola] = sp = PokiArt.LoadSprite("HeroCards/" + aola);
+            return sp;
         }
 
         // Chân dung thay mặt trong ô cỡ box (prefab kit ChanDung, con của ô, gốc ở giữa ô): phóng sao cho phần trên của hình (đầu, ~62%

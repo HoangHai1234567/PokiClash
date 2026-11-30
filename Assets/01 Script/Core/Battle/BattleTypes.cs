@@ -42,6 +42,7 @@ namespace PokiClash.Core
         public bool boss;
         public bool evo; // boss ải 8: có thẻ Tiến Hóa (dòng 1 dạng thì không tiến hóa được)
         public int form; // dạng đang hiện trong dòng tiến hóa (tướng thường theo sao, boss tiến hóa từ 0)
+        public int look; // sao để vẽ (Member.look, dạng hiển thị người chơi chọn), 0 = theo star; chỉ phần vẽ dùng (Teams.LookStar)
         public bool partner; // tướng đồng hành: không chịu thiệt khi khắc hệ (Battle.ElemMult)
         // tên hiện trên sân (web fighterName): boss tiến hóa theo dạng đang có, tướng khác theo tên dòng
         public string Name => evo && form < hero.forms.Length ? hero.forms[form].name : hero.name;

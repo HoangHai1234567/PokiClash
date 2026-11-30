@@ -1,0 +1,15 @@
+Bảng mùa quanh 1000 cúp (thứ Tư 10 giờ): hạng 1 1347, hạng 10 1190, hạng 25 1000, hạng 49 683; bạn hạng 25
+Cuối mùa: hạng 1 1456, hạng 3 1418, hạng 10 1322, hạng 25 1024, hạng 49 558
+  Ghép: HeoCon 1011 cúp, cấp 79, đội Thôn Kình sao 7 thẻ 5, Thiết Tinh sao 7 thẻ 5, lực chiến 28480 / đội mình 27391 (thắng +31, thua −24)
+  Ghép: HeoCon 1018 cúp, cấp 80, đội Thôn Kình sao 7 thẻ 5, Thiết Tinh sao 7 thẻ 5, lực chiến 29339 / đội mình 27391 (thắng +32, thua −23)
+  Ghép: Bé Na 2k9 1027 cúp, cấp 80, đội Sơn Viên sao 7 thẻ 5, Nhật Vương sao 7 thẻ 5, lực chiến 36017 / đội mình 27391 (thắng +33, thua −22)
+Core.dll OK 
+﻿﻿Từ 0 cúp, đánh hết vé mỗi ngày, thắng / thua bằng trận máy thật + 10 %:
+  cấp  15: T1: 91 cúp (Đồng), hạng 25, thắng 48%, xu 374+30 | T2: 77 cúp (Đồng), hạng 25, thắng 42%, xu 375+30 | T3: 103 cúp (Đồng), hạng 28, thắng 45%, xu 347+30
+  cấp  30: T1: 356 cúp (Bạc), hạng 2, thắng 71%, xu 584+140 | T2: 402 cúp (Bạc), hạng 23, thắng 45%, xu 375+60 | T3: 341 cúp (Bạc), hạng 34, thắng 40%, xu 342+60
+  cấp  60: T1: 769 cúp (Vàng), hạng 1, thắng 88%, xu 782+250 | T2: 761 cúp (Vàng), hạng 25, thắng 42%, xu 410+100 | T3: 774 cúp (Vàng), hạng 29, thắng 45%, xu 463+100
+  cấp  60 +QC: T1: 790 cúp (Vàng), hạng 1, thắng 78%, xu 1040+250 | T2: 810 cúp (Vàng), hạng 24, thắng 46%, xu 746+100 | T3: 782 cúp (Vàng), hạng 31, thắng 42%, xu 701+100
+  cấp 100 +QC: T1: 1444 cúp (Kim Cương), hạng 1, thắng 94%, xu 1295+370 | T2: 1410 cúp (Kim Cương), hạng 30, thắng 44%, xu 821+220 | T3: 1392 cúp (Bạch Kim), hạng 31, thắng 44%, xu 818+150
+  cấp 150 +QC: T1: 1672 cúp (Kim Cương), hạng 1, thắng 100%, xu 1355+370 | T2: 2327 cúp (Cao Thủ), hạng 1, thắng 73%, xu 1433+450 | T3: 2308 cúp (Cao Thủ), hạng 22, thắng 48%, xu 1012+300
+  cấp 200 +QC: T1: 1672 cúp (Kim Cương), hạng 1, thắng 100%, xu 1355+370 | T2: 3178 cúp (Huyền Thoại), hạng 1, thắng 94%, xu 1790+550 | T3: 3483 cúp (Huyền Thoại), hạng 1, thắng 76%, xu 1624+550
+Core.dll OK 

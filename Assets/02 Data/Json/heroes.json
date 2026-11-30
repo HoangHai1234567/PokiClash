@@ -125,13 +125,13 @@
    "size": 0.86,
    "forms": [
     {
-     "name": "Thiết Cưa",
+     "name": "Thiết Cưa Nhi",
      "aola": "cua_xich_1",
      "size": 0.86
     },
     {
      "name": "Thiết Cưa",
-     "aola": "cua_xich_1",
+     "aola": "cua_xich_2",
      "size": 1.11
     }
    ]

@@ -17,6 +17,7 @@ namespace PokiClash.UI
         public Material plain; // _Encoded = 0, cho ảnh thường (icon, ảnh gen)
         public Material sticker; // shader PokiClash/StickerOutline: viền sticker cho tướng aola (bản dev)
         public Material petPart; // shader PokiClash/PetPart của hình bộ phận tướng aola; có material thì shader vào bản build
+        public Material footShadow; // shader PokiClash/UIFootShadow: bóng dưới chân tướng (UI/FootShadow, 2026-11-30)
 
         [Header("Prefab tướng (menu PokiClash/Tướng/Nhập hình tướng aola)")]
         public PokiClash.Game.HeroModels heroes;

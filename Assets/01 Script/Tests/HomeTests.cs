@@ -84,9 +84,11 @@ namespace PokiClash.Tests
             Assert.AreEqual(HomeErr.Blocked, Home.CanPlace(s, d, "well", 28, 64), "mạch quặng để dành cho Mỏ");
             s.home.lots.Add(Home.LotIndex(d.Cfg.home, 1, 2));
             s.home.lots.Add(Home.LotIndex(d.Cfg.home, 2, 2));
-            Assert.AreEqual(HomeErr.Ok, Home.CanPlace(s, d, "waterwheel", 17, 24), "cối nước sát suối (cột gx 16)");
-            Assert.AreEqual(HomeErr.Blocked, Home.CanPlace(s, d, "waterwheel", 14, 24), "suối chặn");
-            Assert.AreEqual(HomeErr.NeedStream, Home.CanPlace(s, d, "waterwheel", 19, 24));
+            // Cối nước phải sát nước: hồ dưới thác (gx 13..19, gy 12..20) hoặc ô lát nước (suối đã bỏ 2026-11-30)
+            Assert.AreEqual(HomeErr.Ok, Home.CanPlace(s, d, "waterwheel", 14, 21), "cối nước sát bờ dưới hồ (hàng gy 20)");
+            Assert.AreEqual(HomeErr.NeedWater, Home.CanPlace(s, d, "waterwheel", 18, 26), "xa hồ, chưa có ô nước");
+            Assert.AreEqual(HomeErr.Ok, Home.Paint(s, d, 8, 13, "water"), "chỗ suối cũ lát được");
+            Assert.AreEqual(HomeErr.Ok, Home.CanPlace(s, d, "waterwheel", 18, 26), "cối nước sát ô lát nước (cột gx 17)");
             // dời Nhà chính về chỗ cũ của nó vẫn được (bỏ qua chính nó)
             Assert.AreEqual(HomeErr.Ok, Home.CanPlace(s, d, "main", main.gx, main.gy, main.id));
         }
@@ -468,9 +470,11 @@ namespace PokiClash.Tests
             Assert.AreEqual(0, h.wood, "xoá về cỏ");
             Assert.IsNull(Home.TileAt(h, c, 22, 27));
             Assert.AreEqual(HomeErr.Ok, Home.CanPlace(s, d, "well", 44, 54));
-            // không lát lên suối, hồ, mạch quặng
+            // không lát lên hồ, mạch quặng; chỗ suối cũ lát được (suối đã bỏ 2026-11-30)
+            h.lots.Add(Home.LotIndex(c, 1, 1));
             h.lots.Add(Home.LotIndex(c, 1, 2));
-            Assert.AreEqual(HomeErr.Blocked, Home.CanPaint(s, d, 8, 13, "sand"), "ô lát (8,13) chứa suối cột gx 16");
+            Assert.AreEqual(HomeErr.Blocked, Home.CanPaint(s, d, 7, 7, "sand"), "ô lát (7,7) nằm trong hồ dưới thác");
+            Assert.AreEqual(HomeErr.Ok, Home.CanPaint(s, d, 8, 13, "sand"), "ô lát (8,13): chỗ suối cũ");
             // mép: hàng xóm cùng loại
             h.wood = 20;
             Home.Paint(s, d, 22, 27, "dirt");

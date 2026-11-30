@@ -16,6 +16,8 @@
 //   (người dùng dặn 2026-11-19: tách rõ lên sao với tiến hóa; tướng có bao nhiêu hình thì bấy nhiêu bậc, StarTier.Stops);
 // - nút hack tiến hóa ở góc trái sân khấu, trên hàng nút clip, để thử đổi dạng; hiện cả ở bản build (thử trên máy, người dùng
 //   dặn 2026-11-06), nhớ tắt trước khi phát hành.
+// - chạm chân dung mốc trên thanh tiến hóa: chọn dạng hiển thị (người dùng dặn 2026-11-30, PickLook): tướng đã tiến hóa vẫn hiện
+//   hình bậc trước ở mọi nơi nếu người chơi thích; mốc chưa tới là bóng sẫm, chạm thì báo cần tiến hóa.
 // - nút tròn icon vòng 5 chấm cạnh nhãn hệ (menu "PokiClash/Prefab/Hộp thoại và màn/Tương khắc: hộp và icon ô tướng", 2026-11-27): mở hộp
 //   Tương khắc của hệ tướng này.
 // Mọi phần có sẵn trong prefab, Render bật tắt và gán dữ liệu.
@@ -466,8 +468,9 @@ namespace PokiClash
             HeroVoice.Play(App.Data.Hero(id), 0, 0.3f); // thoại tướng khi mở chi tiết (sau tiếng mở hộp)
         }
 
-        // dựng lại ô xem theo sao hiện tại (lên sao qua mốc tiến hóa thì đổi dạng)
-        void BindViewer() => p.viewer.Bind(App.Data.Hero(id), viewSize, !App.Save.Data.Hero(id).owned);
+        // dựng lại ô xem theo sao hiện tại (lên sao qua mốc tiến hóa thì đổi dạng; dạng hiển thị đã chọn thì theo nó); evolveClip: đổi
+        // dạng thì phát clip tiến hóa của dạng cũ trước
+        void BindViewer(bool evolveClip = true) => p.viewer.Bind(App.Data.Hero(id), viewSize, !App.Save.Data.Hero(id).owned, evolveClip);
 
         // hack thử: chưa có thì nhận tướng 1 sao; có rồi thì lên 1 sao hiện (qua cả mốc tiến hóa), bỏ qua điều kiện; tối đa thì về 1 sao
         void HackStar()
@@ -481,7 +484,12 @@ namespace PokiClash
                 Progress.UnlockHero(s, id);
                 hp.star = 1;
             }
-            else hp.star = hp.star < StarTier.MaxStar ? StarTier.NextStop(App.Data.Cfg, hero, hp.star) : 1;
+            else
+            {
+                int tier0 = StarTier.TierOf(App.Data.Cfg, hero, hp.star);
+                hp.star = hp.star < StarTier.MaxStar ? StarTier.NextStop(App.Data.Cfg, hero, hp.star) : 1;
+                if (StarTier.TierOf(App.Data.Cfg, hero, hp.star) != tier0) hp.look = 0; // qua bậc như tiến hóa: về dạng hiển thị mặc định
+            }
             App.Save.Save();
             App.Toasts.Show($"Hack: {hero.name} {StarTier.Label(App.Data.Cfg, hero, hp.star)} ({HeroArt.FormOf(hero).name})", Icon("star"));
             onChange?.Invoke();
@@ -541,7 +549,11 @@ namespace PokiClash
             if (p.power) p.power.text = NumFmt.Short(HeroStats.Power(cfg, stats, s.level));
             p.statNote.text = Loc.F("Ở cấp {0}", s.level) + (hp.owned ? $", {tierText}" : "") +
                               (badge > 0 ? Loc.F(", huy hiệu {0} +{1:0}%", Badges.TierName(cfg, badge), Badges.Bonus(cfg, badge) * 100) : "");
-            if (p.evolution) p.evolution.Bind(hero, hp.star, hp.owned, cfg);
+            if (p.evolution)
+            {
+                p.evolution.Bind(hero, hp.star, hp.owned, cfg);
+                p.evolution.ShowLook(hp.owned ? StarTier.ShownTier(cfg, hero, hp) : -1, PickLook); // dạng hiển thị: chạm chân dung mốc
+            }
             if (p.hackStar)
             {
                 p.hackStar.gameObject.SetActive(true); // hiện cả ở bản build để thử trên máy (người dùng dặn 2026-11-06)
@@ -750,6 +762,36 @@ namespace PokiClash
             onChange?.Invoke();
             BindViewer(); // qua bậc là đổi dạng
             Render(HeroViewer.Skill);
+        }
+
+        // dạng hiển thị (người dùng dặn 2026-11-30): chạm chân dung mốc tier trên thanh tiến hóa. Mốc đã tới thì tướng hiện hình đó ở
+        // mọi nơi (ô xem, ô tướng, ảnh thẻ, đội, Nhà, trận), chỉ số vẫn theo sao thật; mốc chưa tới (bóng sẫm) thì báo cần tiến hóa.
+        // Tiến hóa lên bậc mới thì về hình mới (Progress.Evolve), chọn lại được. true khi chọn được (kể cả chạm mốc đang hiện).
+        bool PickLook(int tier)
+        {
+            var s = App.Save.Data;
+            var d = App.Data;
+            var hero = d.Hero(id);
+            var hp = s.Hero(id);
+            if (!hp.owned) return false;
+            if (tier > StarTier.TierOf(d.Cfg, hero, hp.star))
+            {
+                App.Audio.Play("error");
+                App.Toasts.Show(Loc.F("Tiến hóa lên {0} để mở dạng này", StarTier.Name(tier)), Icon("lock"));
+                return false;
+            }
+            if (tier == StarTier.ShownTier(d.Cfg, hero, hp)) return true; // đang hiện rồi
+            if (!Progress.SetLook(s, d, id, tier)) return false;
+            App.Save.Save();
+            App.Audio.Play("pick");
+            App.Toasts.Show(Loc.F("Hiện dạng {0}", HeroArt.FormOf(hero).name), Icon("eye"));
+            onChange?.Invoke();
+            BindViewer(false); // đổi hình ngay, không phát clip tiến hóa (về dạng nhỏ hơn)
+            Render(null);
+            HeroVoice.Play(hero, 0, 0.15f);
+            lastShow = null;
+            showAt = Time.unscaledTime + 1.2f; // dạng mới diễn một đòn sớm
+            return true;
         }
 
         // thanh mảnh của lần lên sao kế (prefab chưa dựng thanh thì bỏ qua)

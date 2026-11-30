@@ -23,11 +23,14 @@ namespace PokiClash
         public const string CasinoBlackjack = "CasinoBlackjack"; // lều Đêm Bài (Blackjack), chỉ mở theo lịch sự kiện
         public const string CasinoRoulette = "CasinoRoulette"; // lều Vòng Xoay Ngũ Hành (Roulette)
         public const string CasinoSlot = "CasinoSlot"; // lều Hội Máy Quả (máy quả 3×3)
+        public const string Arena = "Arena"; // Đảo Đấu Trường (2026-11-30, GD_Claude/40_DaoDauTruong_PvP.md)
+        public const string ArenaFight = "ArenaFight"; // sân đấu xếp hạng của Đảo Đấu Trường (tìm trận theo cúp)
+        public const string ArenaTraining = "ArenaTraining"; // sân tập của Đảo Đấu Trường (màn riêng, nền bãi tập)
 
         public static readonly string[] Features =
         {
             Hub, Zone, Battle, Machine, Heroes, Cards, Notebook, Badges, Cave, Farm, Home, Casino, CasinoFishing, CasinoRace, CasinoMarket,
-            CasinoUnderground, CasinoBlackjack, CasinoRoulette, CasinoSlot,
+            CasinoUnderground, CasinoBlackjack, CasinoRoulette, CasinoSlot, Arena, ArenaFight, ArenaTraining,
         };
     }
 }

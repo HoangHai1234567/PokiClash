@@ -18,7 +18,9 @@ namespace PokiClash
             var newCards = d.Pool.Where(c => c.unlock > from && c.unlock <= to).ToList();
             // nút cược máy bi mở theo số bi đang có, không theo cấp (BalanceConfig.xSteps); dòng thứ hai (trước là "mở nút ×N") nay ghi
             // mọi tướng mạnh lên bao nhiêu và tính năng vừa mở theo cấp (GD_Claude/25_FTUE.md bước C4, chặng H)
-            var dlg = App.Modals.Open<LevelUpDialog>(onClose);
+            // thẻ chung vừa vào bộ rút: hộp "Lên cấp!" đóng thì diễn màn mở thẻ mới (người dùng 2026-11-30: "khi unlock thẻ nào phải có pop up
+            // thông báo như kiểu unlock tướng"), onClose của chỗ gọi chạy sau màn đó
+            var dlg = App.Modals.Open<LevelUpDialog>(newCards.Count > 0 ? () => CardUnlockView.Play(newCards, onClose) : onClose);
             dlg.Show(to, Gains(d, from, to),
                 newCards.Count > 0 ? Loc.T("Thẻ mới vào bộ rút: ") + string.Join(", ", newCards.Select(c => c.name)) : null);
             return dlg.Modal;

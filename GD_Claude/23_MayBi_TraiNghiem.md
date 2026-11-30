@@ -175,3 +175,12 @@ duyệt kế hoạch ("làm đi") với các lựa chọn Claude đề xuất. N
     `v4/refs/duoi_do.json` (chữ đếm, phần đầy túi bi `tui_bi`, thanh mốc quà đặt vào lòng).
   - vệt bi: `MachineBoard.GhostTrail` thay dải `TrailGraphic` bằng 5 bản sao mờ của chính viên bi (mẫu cách 0,06 giây trong 0,3 giây, mờ
     0,42 → 0 theo bình phương tuổi, nhỏ dần 30 %), sinh từ prefab bi, nằm đầu lớp bi.
+- 2026-11-30: **hàng thanh dưới tủ hải trình** (người dùng gửi ảnh: "thanh fill hồng đang lỗi bị stretch không match"; "số bóng bên phải
+  lỗi bị to quá, làm thanh to lên căn chỉnh vào giữa"; "phần thưởng nhìn không rõ, làm to hơn rõ ràng hơn"). Menu
+  "PokiClash/Prefab/Máy bi: hàng thanh dưới (hải trình)" (`Editor/MachineBottomRowMenu.cs`, bố cục bản 2 và thanh túi bi gọi lại ở cuối):
+  - phần tô túi bi là viên thuốc `pk_lap_thanh` (`v4/ve_thanh_duoi.py`; trước là sk_Pill viền 36 nhét vào lòng cao 29 nên méo) trong lòng
+    rãnh xanh than cách mép 3, đầu trái chui dưới vòng lỗ bi (`pk_v2_dem_bi` đè lên), lộ ra từ vành lỗ (`p.bagFill0`); hết bi thì ẩn;
+  - thanh mốc quà cao bằng thanh đếm (khung `pk_khung_qua` 9 mảnh, trước 200×46 kéo méo, lòng 20 mà chữ 33), phần tô cùng viên thuốc,
+    chữ kem viền mực vừa lòng rãnh, giữa phần rãnh lộ ra (cả chữ đếm túi bi);
+  - ô quà đĩa 86 (trước 66), icon quà 60% đĩa, số "+120" viền mực đè mép dưới đĩa; MachineScene nhún ô quà quanh cỡ gốc prefab (trước
+    nhún xong trả về cỡ 1 = 124, to gấp đôi bản dựng).

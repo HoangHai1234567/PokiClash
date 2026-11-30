@@ -1,4 +1,4 @@
-// Gom 4 asset dữ liệu thành GameData của phần lõi (GameData.Current) lúc khởi động.
+// Gom 4 asset dữ liệu thành GameData của phần lõi (GameData.Current) lúc khởi động. Bản build mang số dạng mã hoá (SecureDb, BalanceConfigAsset).
 using System.Collections.Generic;
 using PokiClash.Core;
 using UnityEngine;
@@ -11,6 +11,10 @@ namespace PokiClash.Game
 
         public static GameData Build(HeroDb heroes, CardDb cards, ZoneDb zones, BalanceConfigAsset balance)
         {
+            // bản build: số tướng, thẻ, ải nằm trong blob mã hoá, giải vào asset trước khi đọc (Editor không có blob, bỏ qua)
+            SecureDb.Open(heroes);
+            SecureDb.Open(cards);
+            SecureDb.Open(zones);
             // tên theo ngôn ngữ đang dùng (LocService.Init chạy trước): tiếng Việt dùng thẳng đối tượng của asset, ngôn ngữ khác dùng bản sao đã dịch
             var d = new GameData
             {

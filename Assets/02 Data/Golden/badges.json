@@ -9,7 +9,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "ti_tach",
+     "ca_den",
      67,
      true,
      0.03
@@ -25,16 +25,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hai_long",
+     "ha_ba",
      68,
      true,
-     -0.36
+     0.03
     ],
     [
-     "han_ngac",
+     "so_ngoc",
      68,
      false,
-     -0.18
+     -0.08
     ]
    ]
   },
@@ -47,10 +47,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "han_ngac",
+     "so_ngoc",
      69,
      true,
-     -0.18
+     -0.08
     ]
    ]
   },
@@ -63,16 +63,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ha_ba",
+     "ti_tach",
      70,
      true,
      0.03
     ],
     [
-     "so_ngoc",
+     "thach_giai",
      70,
      false,
-     -0.08
+     0.13
     ]
    ]
   },
@@ -85,22 +85,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
-     71,
-     true,
-     -0.32
-    ],
-    [
      "so_ngoc",
      71,
-     false,
+     true,
      -0.03
     ],
     [
-     "giong_bao",
+     "ca_den",
      71,
      false,
-     -0.03
+     0.08
+    ],
+    [
+     "ha_ba",
+     71,
+     false,
+     0.08
     ]
    ]
   },
@@ -113,10 +113,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hai_long",
+     "ha_ba",
      81,
      true,
-     -0.34
+     0.06
     ]
    ]
   },
@@ -129,13 +129,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "han_ngac",
+     "so_ngoc",
      82,
      true,
-     -0.16
+     -0.05
     ],
     [
-     "ha_ba",
+     "ti_tach",
      82,
      false,
      0.06
@@ -151,7 +151,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "ha_ba",
+     "ti_tach",
      83,
      true,
      0.06
@@ -167,16 +167,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "so_ngoc",
+     "thach_giai",
      84,
      true,
-     -0.05
+     0.17
     ],
     [
-     "giong_bao",
+     "ca_den",
      84,
      false,
-     -0.05
+     0.06
     ]
    ]
   },
@@ -189,22 +189,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
+     "so_ngoc",
      85,
      true,
-     -0.31
-    ],
-    [
-     "giong_bao",
-     85,
-     false,
      -0.01
     ],
     [
-     "uyen_xa",
+     "ha_ba",
      85,
      false,
-     -0.12
+     0.11
+    ],
+    [
+     "ti_tach",
+     85,
+     false,
+     0.11
     ]
    ]
   },
@@ -217,10 +217,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "han_ngac",
+     "so_ngoc",
      95,
      true,
-     -0.13
+     -0.03
     ]
    ]
   },
@@ -233,16 +233,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ha_ba",
+     "giong_bao",
      96,
      true,
-     0.09
+     -0.03
     ],
     [
-     "so_ngoc",
+     "ti_tach",
      96,
      false,
-     -0.03
+     0.09
     ]
    ]
   },
@@ -255,10 +255,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "so_ngoc",
+     "ti_tach",
      97,
      true,
-     -0.03
+     0.09
     ]
    ]
   },
@@ -271,16 +271,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "giong_bao",
+     "thach_giai",
      98,
      true,
-     -0.03
+     0.2
     ],
     [
-     "uyen_xa",
+     "ca_den",
      98,
      false,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -293,10 +293,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "uyen_xa",
+     "ca_den",
      99,
      true,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -309,22 +309,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
+     "giong_bao",
      100,
      true,
-     -0.29
+     0.02
     ],
     [
-     "lien_kinh",
+     "so_ngoc",
      100,
      false,
-     -0.09
+     0.02
     ],
     [
-     "thach_giai",
+     "ti_tach",
      100,
      false,
-     0.25
+     0.14
     ]
    ]
   },
@@ -337,10 +337,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ha_ba",
+     "giong_bao",
      109,
      true,
-     0.12
+     0
     ]
    ]
   },
@@ -353,16 +353,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "so_ngoc",
+     "ti_tach",
      110,
      true,
-     0
+     0.12
     ],
     [
-     "giong_bao",
+     "thach_giai",
      110,
      false,
-     0
+     0.23
     ]
    ]
   },
@@ -375,10 +375,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giong_bao",
+     "thach_giai",
      111,
      true,
-     0
+     0.23
     ]
    ]
   },
@@ -391,16 +391,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "uyen_xa",
+     "ca_den",
      112,
      true,
-     -0.11
+     0.12
     ],
     [
-     "lien_kinh",
+     "ha_ba",
      112,
      false,
-     -0.11
+     0.12
     ]
    ]
   },
@@ -413,10 +413,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lien_kinh",
+     "ha_ba",
      113,
      true,
-     -0.11
+     0.12
     ]
    ]
   },
@@ -429,22 +429,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
+     "giong_bao",
      114,
      true,
-     -0.27
+     0.05
+    ],
+    [
+     "ti_tach",
+     114,
+     false,
+     0.17
     ],
     [
      "thach_giai",
      114,
      false,
      0.29
-    ],
-    [
-     "ca_den",
-     114,
-     false,
-     0.17
     ]
    ]
   },
@@ -457,10 +457,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "so_ngoc",
+     "lien_kinh",
      123,
      true,
-     0.03
+     -0.08
     ]
    ]
   },
@@ -473,16 +473,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "giong_bao",
+     "ti_tach",
      124,
      true,
-     0.03
+     0.15
     ],
     [
-     "uyen_xa",
+     "thach_giai",
      124,
      false,
-     -0.08
+     0.26
     ]
    ]
   },
@@ -495,10 +495,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "uyen_xa",
+     "thach_giai",
      125,
      true,
-     -0.08
+     0.26
     ]
    ]
   },
@@ -511,16 +511,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "lien_kinh",
+     "ca_den",
      126,
      true,
-     -0.08
+     0.15
     ],
     [
-     "thach_giai",
+     "ha_ba",
      126,
      false,
-     0.26
+     0.15
     ]
    ]
   },
@@ -533,10 +533,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_giai",
+     "ha_ba",
      127,
      true,
-     0.26
+     0.15
     ]
    ]
   },
@@ -549,16 +549,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ca_den",
+     "so_ngoc",
      128,
      true,
-     0.15
+     0.03
     ],
     [
-     "ti_tach",
+     "giong_bao",
      128,
      false,
-     0.15
+     0.03
     ]
    ]
   },
@@ -571,10 +571,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ti_tach",
+     "giong_bao",
      129,
      true,
-     0.15
+     0.03
     ]
    ]
   },
@@ -587,22 +587,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
+     "lien_kinh",
      130,
      true,
-     -0.25
-    ],
-    [
-     "hai_long",
-     130,
-     false,
-     -0.25
-    ],
-    [
-     "han_ngac",
-     130,
-     false,
      -0.04
+    ],
+    [
+     "thach_giai",
+     130,
+     false,
+     0.32
+    ],
+    [
+     "ca_den",
+     130,
+     false,
+     0.2
     ]
    ]
   },
@@ -615,10 +615,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giong_bao",
+     "ti_tach",
      137,
      true,
-     0.06
+     0.18
     ]
    ]
   },
@@ -631,16 +631,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "uyen_xa",
+     "thach_giai",
      138,
      true,
-     -0.06
+     0.3
     ],
     [
-     "lien_kinh",
+     "ca_den",
      138,
      false,
-     -0.06
+     0.18
     ]
    ]
   },
@@ -653,10 +653,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lien_kinh",
+     "ca_den",
      139,
      true,
-     -0.06
+     0.18
     ]
    ]
   },
@@ -669,16 +669,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_giai",
+     "ha_ba",
      140,
      true,
-     0.3
+     0.18
     ],
     [
-     "ca_den",
+     "so_ngoc",
      140,
      false,
-     0.18
+     0.06
     ]
    ]
   },
@@ -691,7 +691,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "ca_den",
+     "ha_ba",
      141,
      true,
      0.18
@@ -707,16 +707,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ti_tach",
+     "so_ngoc",
      142,
      true,
-     0.18
+     0.06
     ],
     [
-     "hai_long",
+     "giong_bao",
      142,
      false,
-     -0.26
+     0.06
     ]
    ]
   },
@@ -729,10 +729,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hai_long",
+     "giong_bao",
      143,
      true,
-     -0.26
+     0.06
     ]
    ]
   },
@@ -745,22 +745,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
+     "uyen_xa",
      144,
      true,
-     -0.23
-    ],
-    [
-     "han_ngac",
-     144,
-     false,
      -0.02
     ],
     [
-     "ha_ba",
+     "ti_tach",
      144,
      false,
      0.23
+    ],
+    [
+     "thach_giai",
+     144,
+     false,
+     0.35
     ]
    ]
   },
@@ -773,10 +773,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "uyen_xa",
+     "ti_tach",
      151,
      true,
-     -0.04
+     0.21
     ]
    ]
   },
@@ -789,16 +789,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "lien_kinh",
-     152,
-     true,
-     -0.04
-    ],
-    [
      "thach_giai",
      152,
-     false,
+     true,
      0.33
+    ],
+    [
+     "ca_den",
+     152,
+     false,
+     0.21
     ]
    ]
   },
@@ -811,10 +811,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_giai",
+     "ca_den",
      153,
      true,
-     0.33
+     0.21
     ]
    ]
   },
@@ -827,16 +827,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ca_den",
+     "ha_ba",
      154,
      true,
      0.21
     ],
     [
-     "ti_tach",
+     "so_ngoc",
      154,
      false,
-     0.21
+     0.08
     ]
    ]
   },
@@ -849,10 +849,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ti_tach",
+     "so_ngoc",
      155,
      true,
-     0.21
+     0.08
     ]
    ]
   },
@@ -865,13 +865,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "hai_long",
+     "giong_bao",
      156,
      true,
-     -0.24
+     0.08
     ],
     [
-     "han_ngac",
+     "lien_kinh",
      156,
      false,
      -0.04
@@ -887,7 +887,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "han_ngac",
+     "lien_kinh",
      157,
      true,
      -0.04
@@ -903,22 +903,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
+     "uyen_xa",
      158,
      true,
-     -0.21
+     0
     ],
     [
-     "ha_ba",
+     "thach_giai",
+     158,
+     false,
+     0.39
+    ],
+    [
+     "ca_den",
      158,
      false,
      0.26
-    ],
-    [
-     "so_ngoc",
-     158,
-     false,
-     0.13
     ]
    ]
   },
@@ -931,10 +931,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lien_kinh",
+     "thach_giai",
      165,
      true,
-     -0.01
+     0.36
     ]
    ]
   },
@@ -985,16 +985,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ti_tach",
+     "ha_ba",
      168,
      true,
      0.24
     ],
     [
-     "hai_long",
+     "so_ngoc",
      168,
      false,
-     -0.22
+     0.11
     ]
    ]
   },
@@ -1007,10 +1007,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hai_long",
+     "so_ngoc",
      169,
      true,
-     -0.22
+     0.11
     ]
    ]
   },
@@ -1023,16 +1023,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "han_ngac",
+     "giong_bao",
      170,
      true,
-     -0.01
+     0.11
     ],
     [
-     "ha_ba",
+     "lien_kinh",
      170,
      false,
-     0.24
+     -0.01
     ]
    ]
   },
@@ -1045,10 +1045,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ha_ba",
+     "lien_kinh",
      171,
      true,
-     0.24
+     -0.01
     ]
    ]
   },
@@ -1061,16 +1061,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "so_ngoc",
+     "uyen_xa",
      172,
      true,
-     0.11
+     -0.01
     ],
     [
-     "giong_bao",
+     "han_ngac",
      172,
      false,
-     0.11
+     -0.01
     ]
    ]
   },
@@ -1083,10 +1083,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giong_bao",
+     "han_ngac",
      173,
      true,
-     0.11
+     -0.01
     ]
    ]
   },
@@ -1099,22 +1099,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
+     "han_ngac",
      174,
      true,
-     -0.19
-    ],
-    [
-     "uyen_xa",
-     174,
-     false,
      0.03
     ],
     [
-     "lien_kinh",
+     "ca_den",
      174,
      false,
-     0.03
+     0.29
+    ],
+    [
+     "ha_ba",
+     174,
+     false,
+     0.29
     ]
    ]
   },
@@ -1149,7 +1149,7 @@
      0.27
     ],
     [
-     "ti_tach",
+     "ha_ba",
      180,
      false,
      0.27
@@ -1165,7 +1165,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "ti_tach",
+     "ha_ba",
      181,
      true,
      0.27
@@ -1181,16 +1181,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hai_long",
+     "so_ngoc",
      182,
      true,
-     -0.21
+     0.14
     ],
     [
-     "han_ngac",
+     "giong_bao",
      182,
      false,
-     0.01
+     0.14
     ]
    ]
   },
@@ -1203,10 +1203,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "han_ngac",
+     "giong_bao",
      183,
      true,
-     0.01
+     0.14
     ]
    ]
   },
@@ -1219,16 +1219,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ha_ba",
+     "lien_kinh",
      184,
      true,
-     0.27
+     0.01
     ],
     [
-     "so_ngoc",
+     "uyen_xa",
      184,
      false,
-     0.14
+     0.01
     ]
    ]
   },
@@ -1241,10 +1241,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "so_ngoc",
+     "uyen_xa",
      185,
      true,
-     0.14
+     0.01
     ]
    ]
   },
@@ -1257,16 +1257,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "giong_bao",
+     "han_ngac",
      186,
      true,
-     0.14
+     0.01
     ],
     [
-     "uyen_xa",
+     "ti_tach",
      186,
      false,
-     0.01
+     0.27
     ]
    ]
   },
@@ -1279,10 +1279,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "uyen_xa",
+     "ti_tach",
      187,
      true,
-     0.01
+     0.27
     ]
    ]
   },
@@ -1295,22 +1295,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "hai_long",
+     "han_ngac",
      188,
      true,
-     -0.17
-    ],
-    [
-     "lien_kinh",
-     188,
-     false,
      0.05
     ],
     [
-     "thach_giai",
+     "ha_ba",
      188,
      false,
-     0.45
+     0.32
+    ],
+    [
+     "so_ngoc",
+     188,
+     false,
+     0.18
     ]
    ]
   },
@@ -1323,10 +1323,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ca_den",
+     "thach_giai",
      193,
      true,
-     0.3
+     0.43
     ]
    ]
   },
@@ -1339,16 +1339,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ti_tach",
+     "ca_den",
      194,
      true,
      0.3
     ],
     [
-     "hai_long",
+     "ha_ba",
      194,
      false,
-     -0.19
+     0.3
     ]
    ]
   },
@@ -1361,10 +1361,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hai_long",
+     "ha_ba",
      195,
      true,
-     -0.19
+     0.3
     ]
    ]
   },
@@ -1377,16 +1377,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "han_ngac",
+     "so_ngoc",
      196,
      true,
-     0.04
+     0.16
     ],
     [
-     "ha_ba",
+     "giong_bao",
      196,
      false,
-     0.3
+     0.16
     ]
    ]
   },
@@ -1399,10 +1399,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ha_ba",
+     "giong_bao",
      197,
      true,
-     0.3
+     0.16
     ]
    ]
   },
@@ -1415,16 +1415,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "so_ngoc",
+     "lien_kinh",
      198,
      true,
-     0.16
+     0.04
     ],
     [
-     "giong_bao",
+     "uyen_xa",
      198,
      false,
-     0.16
+     0.04
     ]
    ]
   },
@@ -1437,10 +1437,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giong_bao",
+     "uyen_xa",
      199,
      true,
-     0.16
+     0.04
     ]
    ]
   },
@@ -1453,16 +1453,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "uyen_xa",
+     "han_ngac",
      200,
      true,
      0.04
     ],
     [
-     "lien_kinh",
+     "hai_long",
      200,
      false,
-     0.04
+     -0.19
     ]
    ]
   },
@@ -1475,10 +1475,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lien_kinh",
+     "hai_long",
      201,
      true,
-     0.04
+     -0.19
     ]
    ]
   },
@@ -1491,16 +1491,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_giai",
+     "ti_tach",
      202,
      true,
-     0.43
+     0.3
     ],
     [
-     "ca_den",
+     "thach_giai",
      202,
      false,
-     0.3
+     0.43
     ]
    ]
   },
@@ -1513,10 +1513,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ca_den",
+     "thach_giai",
      203,
      true,
-     0.3
+     0.43
     ]
    ]
   },
@@ -1535,16 +1535,16 @@
      -0.16
     ],
     [
-     "ti_tach",
+     "so_ngoc",
      204,
      false,
-     0.35
+     0.21
     ],
     [
-     "hai_long",
+     "giong_bao",
      204,
      false,
-     -0.16
+     0.21
     ]
    ]
   },
@@ -1579,7 +1579,7 @@
      0.03
     ],
     [
-     "hong_lien",
+     "nguu_quyen",
      69,
      false,
      -0.08
@@ -1595,7 +1595,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "hong_lien",
+     "nguu_quyen",
      70,
      true,
      -0.08
@@ -1611,16 +1611,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_long",
+     "su_tu_lua",
      71,
      true,
-     -0.18
+     0.03
     ],
     [
-     "huyen_viem",
+     "hoa_nhan",
      71,
      false,
-     -0.18
+     0.13
     ]
    ]
   },
@@ -1633,22 +1633,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
+     "nguu_quyen",
      72,
      true,
-     -0.32
+     -0.03
     ],
     [
-     "huyen_viem",
+     "kim_su",
      72,
      false,
-     -0.14
+     0.08
     ],
     [
-     "hoa_tinh",
+     "nham_than",
      72,
      false,
-     -0.14
+     0.08
     ]
    ]
   },
@@ -1677,16 +1677,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hong_lien",
+     "nguu_quyen",
      83,
      true,
      -0.05
     ],
     [
-     "giap_long",
+     "su_tu_lua",
      83,
      false,
-     -0.16
+     0.06
     ]
    ]
   },
@@ -1699,10 +1699,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_long",
+     "su_tu_lua",
      84,
      true,
-     -0.16
+     0.06
     ]
    ]
   },
@@ -1715,16 +1715,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "huyen_viem",
+     "hoa_nhan",
      85,
      true,
-     -0.16
+     0.17
     ],
     [
-     "hoa_tinh",
+     "kim_su",
      85,
      false,
-     -0.16
+     0.06
     ]
    ]
   },
@@ -1737,22 +1737,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
+     "nguu_quyen",
      86,
      true,
-     -0.31
+     -0.01
     ],
     [
-     "hoa_tinh",
+     "nham_than",
      86,
      false,
-     -0.12
+     0.11
     ],
     [
-     "lan_hoa",
+     "su_tu_lua",
      86,
      false,
-     -0.31
+     0.11
     ]
    ]
   },
@@ -1765,7 +1765,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "hong_lien",
+     "nguu_quyen",
      96,
      true,
      -0.03
@@ -1781,16 +1781,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_long",
+     "hong_lien",
      97,
      true,
-     -0.13
+     -0.03
     ],
     [
-     "huyen_viem",
+     "su_tu_lua",
      97,
      false,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -1803,10 +1803,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "huyen_viem",
+     "su_tu_lua",
      98,
      true,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -1819,16 +1819,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_tinh",
+     "hoa_nhan",
      99,
      true,
-     -0.13
+     0.2
     ],
     [
-     "lan_hoa",
+     "kim_su",
      99,
      false,
-     -0.32
+     0.09
     ]
    ]
   },
@@ -1841,10 +1841,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lan_hoa",
+     "kim_su",
      100,
      true,
-     -0.32
+     0.09
     ]
    ]
   },
@@ -1857,10 +1857,10 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
+     "hong_lien",
      101,
      true,
-     -0.29
+     0.02
     ],
     [
      "nguu_quyen",
@@ -1885,10 +1885,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_long",
+     "hong_lien",
      110,
      true,
-     -0.11
+     0
     ]
    ]
   },
@@ -1901,16 +1901,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "huyen_viem",
+     "su_tu_lua",
      111,
      true,
-     -0.11
+     0.12
     ],
     [
-     "hoa_tinh",
+     "hoa_nhan",
      111,
      false,
-     -0.11
+     0.23
     ]
    ]
   },
@@ -1923,10 +1923,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_tinh",
+     "hoa_nhan",
      112,
      true,
-     -0.11
+     0.23
     ]
    ]
   },
@@ -1939,16 +1939,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "lan_hoa",
+     "kim_su",
      113,
      true,
-     -0.3
+     0.12
     ],
     [
-     "nguu_quyen",
+     "nham_than",
      113,
      false,
-     0
+     0.12
     ]
    ]
   },
@@ -1961,10 +1961,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "nguu_quyen",
+     "nham_than",
      114,
      true,
-     0
+     0.12
     ]
    ]
   },
@@ -1977,10 +1977,10 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
+     "hong_lien",
      115,
      true,
-     -0.27
+     0.05
     ],
     [
      "su_tu_lua",
@@ -2005,7 +2005,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "huyen_viem",
+     "giap_long",
      124,
      true,
      -0.08
@@ -2021,16 +2021,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_tinh",
+     "su_tu_lua",
      125,
      true,
-     -0.08
+     0.15
     ],
     [
-     "lan_hoa",
+     "hoa_nhan",
      125,
      false,
-     -0.28
+     0.26
     ]
    ]
   },
@@ -2043,10 +2043,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lan_hoa",
+     "hoa_nhan",
      126,
      true,
-     -0.28
+     0.26
     ]
    ]
   },
@@ -2059,13 +2059,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "nguu_quyen",
+     "kim_su",
      127,
      true,
-     0.03
+     0.15
     ],
     [
-     "su_tu_lua",
+     "nham_than",
      127,
      false,
      0.15
@@ -2081,7 +2081,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "su_tu_lua",
+     "nham_than",
      128,
      true,
      0.15
@@ -2097,16 +2097,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_nhan",
+     "nguu_quyen",
      129,
      true,
-     0.26
+     0.03
     ],
     [
-     "kim_su",
+     "hong_lien",
      129,
      false,
-     0.15
+     0.03
     ]
    ]
   },
@@ -2119,10 +2119,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_su",
+     "hong_lien",
      130,
      true,
-     0.15
+     0.03
     ]
    ]
   },
@@ -2135,22 +2135,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
+     "giap_long",
      131,
      true,
-     -0.25
+     -0.04
     ],
     [
-     "nham_than",
+     "hoa_nhan",
+     131,
+     false,
+     0.32
+    ],
+    [
+     "kim_su",
      131,
      false,
      0.2
-    ],
-    [
-     "hong_lien",
-     131,
-     false,
-     0.07
     ]
    ]
   },
@@ -2163,10 +2163,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_tinh",
+     "su_tu_lua",
      138,
      true,
-     -0.06
+     0.18
     ]
    ]
   },
@@ -2179,16 +2179,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "lan_hoa",
+     "hoa_nhan",
      139,
      true,
-     -0.26
+     0.3
     ],
     [
-     "nguu_quyen",
+     "kim_su",
      139,
      false,
-     0.06
+     0.18
     ]
    ]
   },
@@ -2201,10 +2201,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "nguu_quyen",
+     "kim_su",
      140,
      true,
-     0.06
+     0.18
     ]
    ]
   },
@@ -2217,16 +2217,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "su_tu_lua",
+     "nham_than",
      141,
      true,
      0.18
     ],
     [
-     "hoa_nhan",
+     "nguu_quyen",
      141,
      false,
-     0.3
+     0.06
     ]
    ]
   },
@@ -2239,10 +2239,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_nhan",
+     "nguu_quyen",
      142,
      true,
-     0.3
+     0.06
     ]
    ]
   },
@@ -2255,16 +2255,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_su",
+     "nguu_quyen",
      143,
      true,
-     0.18
+     0.06
     ],
     [
-     "nham_than",
+     "hong_lien",
      143,
      false,
-     0.18
+     0.06
     ]
    ]
   },
@@ -2277,10 +2277,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "nham_than",
+     "hong_lien",
      144,
      true,
-     0.18
+     0.06
     ]
    ]
   },
@@ -2293,22 +2293,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
+     "huyen_viem",
      145,
      true,
-     -0.23
-    ],
-    [
-     "hong_lien",
-     145,
-     false,
-     0.1
-    ],
-    [
-     "giap_long",
-     145,
-     false,
      -0.02
+    ],
+    [
+     "su_tu_lua",
+     145,
+     false,
+     0.23
+    ],
+    [
+     "hoa_nhan",
+     145,
+     false,
+     0.35
     ]
    ]
   },
@@ -2321,10 +2321,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lan_hoa",
+     "su_tu_lua",
      152,
      true,
-     -0.24
+     0.21
     ]
    ]
   },
@@ -2337,13 +2337,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "nguu_quyen",
+     "hoa_nhan",
      153,
      true,
-     0.08
+     0.33
     ],
     [
-     "su_tu_lua",
+     "kim_su",
      153,
      false,
      0.21
@@ -2359,7 +2359,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "su_tu_lua",
+     "kim_su",
      154,
      true,
      0.21
@@ -2375,16 +2375,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_nhan",
+     "nham_than",
      155,
      true,
-     0.33
+     0.21
     ],
     [
-     "kim_su",
+     "nguu_quyen",
      155,
      false,
-     0.21
+     0.08
     ]
    ]
   },
@@ -2397,10 +2397,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_su",
+     "nguu_quyen",
      156,
      true,
-     0.21
+     0.08
     ]
    ]
   },
@@ -2413,16 +2413,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "nham_than",
-     157,
-     true,
-     0.21
-    ],
-    [
      "hong_lien",
      157,
-     false,
+     true,
      0.08
+    ],
+    [
+     "giap_long",
+     157,
+     false,
+     -0.04
     ]
    ]
   },
@@ -2435,10 +2435,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hong_lien",
+     "giap_long",
      158,
      true,
-     0.08
+     -0.04
     ]
    ]
   },
@@ -2451,22 +2451,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
-     159,
-     true,
-     -0.21
-    ],
-    [
-     "giap_long",
-     159,
-     false,
-     0
-    ],
-    [
      "huyen_viem",
      159,
-     false,
+     true,
      0
+    ],
+    [
+     "hoa_nhan",
+     159,
+     false,
+     0.39
+    ],
+    [
+     "kim_su",
+     159,
+     false,
+     0.26
     ]
    ]
   },
@@ -2479,10 +2479,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "nguu_quyen",
+     "hoa_nhan",
      166,
      true,
-     0.11
+     0.36
     ]
    ]
   },
@@ -2495,16 +2495,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "su_tu_lua",
+     "kim_su",
      167,
      true,
      0.24
     ],
     [
-     "hoa_nhan",
+     "nham_than",
      167,
      false,
-     0.36
+     0.24
     ]
    ]
   },
@@ -2517,10 +2517,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_nhan",
+     "kim_su",
      168,
      true,
-     0.36
+     0.24
     ]
    ]
   },
@@ -2533,16 +2533,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_su",
+     "nham_than",
      169,
      true,
      0.24
     ],
     [
-     "nham_than",
+     "nguu_quyen",
      169,
      false,
-     0.24
+     0.11
     ]
    ]
   },
@@ -2555,10 +2555,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "nham_than",
+     "nguu_quyen",
      170,
      true,
-     0.24
+     0.11
     ]
    ]
   },
@@ -2647,22 +2647,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
+     "hoa_tinh",
      175,
      true,
-     -0.19
+     0.03
     ],
     [
-     "lan_hoa",
+     "kim_su",
      175,
      false,
-     -0.19
+     0.29
     ],
     [
-     "nguu_quyen",
+     "nham_than",
      175,
      false,
-     0.15
+     0.29
     ]
    ]
   },
@@ -2675,10 +2675,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "su_tu_lua",
+     "hoa_nhan",
      180,
      true,
-     0.27
+     0.4
     ]
    ]
   },
@@ -2691,13 +2691,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_nhan",
+     "kim_su",
      181,
      true,
-     0.4
+     0.27
     ],
     [
-     "kim_su",
+     "nham_than",
      181,
      false,
      0.27
@@ -2713,7 +2713,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_su",
+     "nham_than",
      182,
      true,
      0.27
@@ -2729,10 +2729,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "nham_than",
+     "nguu_quyen",
      183,
      true,
-     0.27
+     0.14
     ],
     [
      "hong_lien",
@@ -2811,10 +2811,10 @@
      0.01
     ],
     [
-     "lan_hoa",
+     "su_tu_lua",
      187,
      false,
-     -0.21
+     0.27
     ]
    ]
   },
@@ -2827,10 +2827,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lan_hoa",
+     "su_tu_lua",
      188,
      true,
-     -0.21
+     0.27
     ]
    ]
   },
@@ -2843,22 +2843,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "lan_hoa",
+     "hoa_tinh",
      189,
      true,
-     -0.17
+     0.05
+    ],
+    [
+     "nham_than",
+     189,
+     false,
+     0.32
     ],
     [
      "nguu_quyen",
      189,
      false,
      0.18
-    ],
-    [
-     "su_tu_lua",
-     189,
-     false,
-     0.32
     ]
    ]
   },
@@ -2925,16 +2925,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hong_lien",
+     "nguu_quyen",
      197,
      true,
      0.16
     ],
     [
-     "giap_long",
+     "hong_lien",
      197,
      false,
-     0.04
+     0.16
     ]
    ]
   },
@@ -2947,10 +2947,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_long",
+     "hong_lien",
      198,
      true,
-     0.04
+     0.16
     ]
    ]
   },
@@ -2963,13 +2963,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "huyen_viem",
+     "giap_long",
      199,
      true,
      0.04
     ],
     [
-     "hoa_tinh",
+     "huyen_viem",
      199,
      false,
      0.04
@@ -2985,7 +2985,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "hoa_tinh",
+     "huyen_viem",
      200,
      true,
      0.04
@@ -3001,16 +3001,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "lan_hoa",
+     "hoa_tinh",
      201,
      true,
-     -0.19
+     0.04
     ],
     [
-     "nguu_quyen",
+     "lan_hoa",
      201,
      false,
-     0.16
+     -0.19
     ]
    ]
   },
@@ -3023,10 +3023,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "nguu_quyen",
+     "lan_hoa",
      202,
      true,
-     0.16
+     -0.19
     ]
    ]
   },
@@ -3083,16 +3083,16 @@
      -0.16
     ],
     [
-     "kim_su",
+     "nguu_quyen",
      205,
      false,
-     0.35
+     0.21
     ],
     [
-     "nham_than",
+     "hong_lien",
      205,
      false,
-     0.35
+     0.21
     ]
    ]
   },
@@ -3105,10 +3105,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "doc_giac",
+     "bo_ngua",
      66,
      true,
-     0.13
+     0.03
     ]
    ]
   },
@@ -3159,16 +3159,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "chien_than",
+     "bo_cap",
      69,
      true,
-     -0.08
+     0.03
     ],
     [
-     "thiet_phu",
+     "doc_giac",
      69,
      false,
-     -0.18
+     0.13
     ]
    ]
   },
@@ -3181,22 +3181,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
+     "khien_bac",
      70,
      true,
-     -0.32
+     -0.03
     ],
     [
-     "thiet_phu",
+     "bo_ngua",
      70,
      false,
-     -0.14
+     0.08
     ],
     [
-     "tam_kiem",
+     "phi_thuong",
      70,
      false,
-     -0.14
+     0.08
     ]
    ]
   },
@@ -3231,10 +3231,10 @@
      -0.05
     ],
     [
-     "chien_than",
+     "bo_cap",
      81,
      false,
-     -0.05
+     0.06
     ]
    ]
   },
@@ -3247,10 +3247,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "chien_than",
+     "bo_cap",
      82,
      true,
-     -0.05
+     0.06
     ]
    ]
   },
@@ -3263,16 +3263,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "thiet_phu",
+     "doc_giac",
      83,
      true,
-     -0.16
+     0.17
     ],
     [
-     "tam_kiem",
+     "bo_ngua",
      83,
      false,
-     -0.16
+     0.06
     ]
    ]
   },
@@ -3285,22 +3285,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
+     "khien_bac",
      84,
      true,
-     -0.31
+     -0.01
     ],
     [
-     "tam_kiem",
+     "phi_thuong",
      84,
      false,
-     -0.12
+     0.11
     ],
     [
-     "ung_thep",
+     "bo_cap",
      84,
      false,
-     -0.12
+     0.11
     ]
    ]
   },
@@ -3335,10 +3335,10 @@
      -0.03
     ],
     [
-     "thiet_phu",
+     "bo_cap",
      95,
      false,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -3351,10 +3351,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "thiet_phu",
+     "bo_cap",
      96,
      true,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -3367,16 +3367,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "tam_kiem",
+     "doc_giac",
      97,
      true,
-     -0.13
+     0.2
     ],
     [
-     "ung_thep",
+     "bo_ngua",
      97,
      false,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -3389,10 +3389,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ung_thep",
+     "bo_ngua",
      98,
      true,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -3405,16 +3405,16 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
+     "chien_than",
      99,
      true,
-     -0.29
+     0.02
     ],
     [
-     "kim_nghe",
+     "khien_bac",
      99,
      false,
-     -0.29
+     0.02
     ],
     [
      "bo_cap",
@@ -3449,16 +3449,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "thiet_phu",
+     "bo_cap",
      109,
      true,
-     -0.11
+     0.12
     ],
     [
-     "tam_kiem",
+     "doc_giac",
      109,
      false,
-     -0.11
+     0.23
     ]
    ]
   },
@@ -3471,10 +3471,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "tam_kiem",
+     "doc_giac",
      110,
      true,
-     -0.11
+     0.23
     ]
    ]
   },
@@ -3487,16 +3487,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ung_thep",
+     "bo_ngua",
      111,
      true,
-     -0.11
+     0.12
     ],
     [
-     "kim_nghe",
+     "phi_thuong",
      111,
      false,
-     -0.3
+     0.12
     ]
    ]
   },
@@ -3509,10 +3509,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_nghe",
+     "phi_thuong",
      112,
      true,
-     -0.3
+     0.12
     ]
    ]
   },
@@ -3525,10 +3525,10 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
+     "chien_than",
      113,
      true,
-     -0.27
+     0.05
     ],
     [
      "bo_cap",
@@ -3537,10 +3537,10 @@
      0.17
     ],
     [
-     "bo_ngua",
+     "doc_giac",
      113,
      false,
-     0.17
+     0.29
     ]
    ]
   },
@@ -3569,16 +3569,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "tam_kiem",
+     "bo_cap",
      123,
      true,
-     -0.08
+     0.15
     ],
     [
-     "ung_thep",
+     "doc_giac",
      123,
      false,
-     -0.08
+     0.26
     ]
    ]
   },
@@ -3591,10 +3591,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ung_thep",
+     "doc_giac",
      124,
      true,
-     -0.08
+     0.26
     ]
    ]
   },
@@ -3607,13 +3607,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_nghe",
+     "bo_ngua",
      125,
      true,
-     -0.28
+     0.15
     ],
     [
-     "bo_cap",
+     "phi_thuong",
      125,
      false,
      0.15
@@ -3629,7 +3629,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_cap",
+     "phi_thuong",
      126,
      true,
      0.15
@@ -3645,16 +3645,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_ngua",
+     "khien_bac",
      127,
      true,
-     0.15
+     0.03
     ],
     [
-     "doc_giac",
+     "chien_than",
      127,
      false,
-     0.26
+     0.03
     ]
    ]
   },
@@ -3667,10 +3667,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "doc_giac",
+     "chien_than",
      128,
      true,
-     0.26
+     0.03
     ]
    ]
   },
@@ -3683,22 +3683,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
+     "thiet_phu",
      129,
      true,
-     -0.25
+     -0.04
     ],
     [
-     "phi_thuong",
+     "doc_giac",
+     129,
+     false,
+     0.32
+    ],
+    [
+     "bo_ngua",
      129,
      false,
      0.2
-    ],
-    [
-     "khien_bac",
-     129,
-     false,
-     0.07
     ]
    ]
   },
@@ -3711,10 +3711,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "tam_kiem",
+     "bo_cap",
      136,
      true,
-     -0.06
+     0.18
     ]
    ]
   },
@@ -3727,16 +3727,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ung_thep",
+     "doc_giac",
      137,
      true,
-     -0.06
+     0.3
     ],
     [
-     "kim_nghe",
+     "bo_ngua",
      137,
      false,
-     -0.26
+     0.18
     ]
    ]
   },
@@ -3749,10 +3749,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_nghe",
+     "bo_ngua",
      138,
      true,
-     -0.26
+     0.18
     ]
    ]
   },
@@ -3765,16 +3765,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_cap",
+     "phi_thuong",
      139,
      true,
      0.18
     ],
     [
-     "bo_ngua",
+     "khien_bac",
      139,
      false,
-     0.18
+     0.06
     ]
    ]
   },
@@ -3787,7 +3787,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_ngua",
+     "phi_thuong",
      140,
      true,
      0.18
@@ -3803,16 +3803,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "doc_giac",
+     "khien_bac",
      141,
      true,
-     0.3
+     0.06
     ],
     [
-     "phi_thuong",
+     "chien_than",
      141,
      false,
-     0.18
+     0.06
     ]
    ]
   },
@@ -3825,10 +3825,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "phi_thuong",
+     "chien_than",
      142,
      true,
-     0.18
+     0.06
     ]
    ]
   },
@@ -3841,22 +3841,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
+     "tam_kiem",
      143,
      true,
-     -0.23
+     -0.02
     ],
     [
-     "khien_bac",
+     "bo_cap",
      143,
      false,
-     0.1
+     0.23
     ],
     [
-     "chien_than",
+     "doc_giac",
      143,
      false,
-     0.1
+     0.35
     ]
    ]
   },
@@ -3869,10 +3869,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ung_thep",
+     "bo_cap",
      150,
      true,
-     -0.04
+     0.21
     ]
    ]
   },
@@ -3885,13 +3885,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_nghe",
+     "doc_giac",
      151,
      true,
-     -0.24
+     0.33
     ],
     [
-     "bo_cap",
+     "bo_ngua",
      151,
      false,
      0.21
@@ -3907,7 +3907,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_cap",
+     "bo_ngua",
      152,
      true,
      0.21
@@ -3923,16 +3923,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_ngua",
+     "phi_thuong",
      153,
      true,
      0.21
     ],
     [
-     "doc_giac",
+     "khien_bac",
      153,
      false,
-     0.33
+     0.08
     ]
    ]
   },
@@ -3945,10 +3945,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "doc_giac",
+     "khien_bac",
      154,
      true,
-     0.33
+     0.08
     ]
    ]
   },
@@ -3961,16 +3961,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "phi_thuong",
+     "chien_than",
      155,
      true,
-     0.21
+     0.08
     ],
     [
-     "khien_bac",
+     "thiet_phu",
      155,
      false,
-     0.08
+     -0.04
     ]
    ]
   },
@@ -3983,10 +3983,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "khien_bac",
+     "thiet_phu",
      156,
      true,
-     0.08
+     -0.04
     ]
    ]
   },
@@ -3999,22 +3999,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
+     "tam_kiem",
      157,
      true,
-     -0.21
-    ],
-    [
-     "chien_than",
-     157,
-     false,
-     0.13
-    ],
-    [
-     "thiet_phu",
-     157,
-     false,
      0
+    ],
+    [
+     "doc_giac",
+     157,
+     false,
+     0.39
+    ],
+    [
+     "bo_ngua",
+     157,
+     false,
+     0.26
     ]
    ]
   },
@@ -4027,10 +4027,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "kim_nghe",
+     "bo_cap",
      164,
      true,
-     -0.22
+     0.24
     ]
    ]
   },
@@ -4043,10 +4043,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_cap",
+     "doc_giac",
      165,
      true,
-     0.24
+     0.36
     ],
     [
      "bo_ngua",
@@ -4081,16 +4081,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "doc_giac",
-     167,
-     true,
-     0.36
-    ],
-    [
      "phi_thuong",
      167,
-     false,
+     true,
      0.24
+    ],
+    [
+     "khien_bac",
+     167,
+     false,
+     0.11
     ]
    ]
   },
@@ -4103,10 +4103,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "phi_thuong",
+     "khien_bac",
      168,
      true,
-     0.24
+     0.11
     ]
    ]
   },
@@ -4119,16 +4119,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "khien_bac",
+     "chien_than",
      169,
      true,
      0.11
     ],
     [
-     "chien_than",
+     "thiet_phu",
      169,
      false,
-     0.11
+     -0.01
     ]
    ]
   },
@@ -4141,10 +4141,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "chien_than",
+     "thiet_phu",
      170,
      true,
-     0.11
+     -0.01
     ]
    ]
   },
@@ -4157,13 +4157,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "thiet_phu",
+     "tam_kiem",
      171,
      true,
      -0.01
     ],
     [
-     "tam_kiem",
+     "ung_thep",
      171,
      false,
      -0.01
@@ -4179,7 +4179,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "tam_kiem",
+     "ung_thep",
      172,
      true,
      -0.01
@@ -4195,22 +4195,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
-     173,
-     true,
-     -0.19
-    ],
-    [
      "ung_thep",
      173,
-     false,
+     true,
      0.03
     ],
     [
-     "kim_nghe",
+     "bo_ngua",
      173,
      false,
-     -0.19
+     0.29
+    ],
+    [
+     "phi_thuong",
+     173,
+     false,
+     0.29
     ]
    ]
   },
@@ -4223,10 +4223,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_cap",
+     "doc_giac",
      178,
      true,
-     0.27
+     0.4
     ]
    ]
   },
@@ -4245,10 +4245,10 @@
      0.27
     ],
     [
-     "doc_giac",
+     "phi_thuong",
      179,
      false,
-     0.4
+     0.27
     ]
    ]
   },
@@ -4261,10 +4261,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "doc_giac",
+     "phi_thuong",
      180,
      true,
-     0.4
+     0.27
     ]
    ]
   },
@@ -4277,13 +4277,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "phi_thuong",
+     "khien_bac",
      181,
      true,
-     0.27
+     0.14
     ],
     [
-     "khien_bac",
+     "chien_than",
      181,
      false,
      0.14
@@ -4299,7 +4299,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "khien_bac",
+     "chien_than",
      182,
      true,
      0.14
@@ -4315,13 +4315,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "chien_than",
+     "thiet_phu",
      183,
      true,
-     0.14
+     0.01
     ],
     [
-     "thiet_phu",
+     "tam_kiem",
      183,
      false,
      0.01
@@ -4337,7 +4337,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "thiet_phu",
+     "tam_kiem",
      184,
      true,
      0.01
@@ -4353,16 +4353,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "tam_kiem",
+     "ung_thep",
      185,
      true,
      0.01
     ],
     [
-     "ung_thep",
+     "bo_cap",
      185,
      false,
-     0.01
+     0.27
     ]
    ]
   },
@@ -4375,10 +4375,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ung_thep",
+     "bo_cap",
      186,
      true,
-     0.01
+     0.27
     ]
    ]
   },
@@ -4391,22 +4391,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "kim_nghe",
+     "ung_thep",
      187,
      true,
-     -0.17
+     0.05
     ],
     [
-     "kim_nghe",
-     187,
-     false,
-     -0.17
-    ],
-    [
-     "bo_cap",
+     "phi_thuong",
      187,
      false,
      0.32
+    ],
+    [
+     "khien_bac",
+     187,
+     false,
+     0.18
     ]
    ]
   },
@@ -4419,10 +4419,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_ngua",
+     "doc_giac",
      192,
      true,
-     0.3
+     0.43
     ]
    ]
   },
@@ -4435,10 +4435,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "doc_giac",
+     "bo_ngua",
      193,
      true,
-     0.43
+     0.3
     ],
     [
      "phi_thuong",
@@ -4593,10 +4593,10 @@
      0.3
     ],
     [
-     "bo_ngua",
+     "doc_giac",
      201,
      false,
-     0.3
+     0.43
     ]
    ]
   },
@@ -4609,10 +4609,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "bo_ngua",
+     "doc_giac",
      202,
      true,
-     0.3
+     0.43
     ]
    ]
   },
@@ -4631,16 +4631,16 @@
      -0.16
     ],
     [
-     "doc_giac",
+     "khien_bac",
      203,
      false,
-     0.49
+     0.21
     ],
     [
-     "phi_thuong",
+     "chien_than",
      203,
      false,
-     0.35
+     0.21
     ]
    ]
   },
@@ -4707,16 +4707,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "gio_loc",
+     "tien_la",
      68,
      true,
-     -0.08
+     0.03
     ],
     [
-     "long_vuot",
+     "mam_u",
      68,
      false,
-     -0.18
+     0.13
     ]
    ]
   },
@@ -4729,22 +4729,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "thanh_long",
+     "phong_linh",
      69,
      true,
-     -0.32
+     -0.03
     ],
     [
-     "long_vuot",
+     "gac_da",
      69,
      false,
-     -0.14
+     0.08
     ],
     [
-     "tho_hoang",
+     "bom_la",
      69,
      false,
-     -0.14
+     0.08
     ]
    ]
   },
@@ -4779,10 +4779,10 @@
      -0.05
     ],
     [
-     "gio_loc",
+     "tien_la",
      80,
      false,
-     -0.05
+     0.06
     ]
    ]
   },
@@ -4795,10 +4795,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "gio_loc",
+     "tien_la",
      81,
      true,
-     -0.05
+     0.06
     ]
    ]
   },
@@ -4811,16 +4811,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "long_vuot",
+     "mam_u",
      82,
      true,
-     -0.16
+     0.17
     ],
     [
-     "tho_hoang",
+     "gac_da",
      82,
      false,
-     -0.16
+     0.06
     ]
    ]
   },
@@ -4833,22 +4833,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "thanh_long",
+     "phong_linh",
      83,
      true,
-     -0.31
+     -0.01
     ],
     [
-     "tho_hoang",
+     "bom_la",
      83,
      false,
-     -0.12
+     0.11
     ],
     [
-     "moc_tinh",
+     "tien_la",
      83,
      false,
-     -0.12
+     0.11
     ]
    ]
   },
@@ -4883,10 +4883,10 @@
      -0.03
     ],
     [
-     "long_vuot",
+     "tien_la",
      94,
      false,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -4899,10 +4899,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "long_vuot",
+     "tien_la",
      95,
      true,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -4915,16 +4915,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "tho_hoang",
+     "mam_u",
      96,
      true,
-     -0.13
+     0.2
     ],
     [
-     "moc_tinh",
+     "gac_da",
      96,
      false,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -4937,10 +4937,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "moc_tinh",
+     "gac_da",
      97,
      true,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -4953,16 +4953,16 @@
    "kind": "boss",
    "enemies": [
     [
-     "thanh_long",
+     "gio_loc",
      98,
      true,
-     -0.29
+     0.02
     ],
     [
-     "thanh_long",
+     "phong_linh",
      98,
      false,
-     -0.29
+     0.02
     ],
     [
      "tien_la",
@@ -4997,16 +4997,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "long_vuot",
+     "tien_la",
      108,
      true,
-     -0.11
+     0.12
     ],
     [
-     "tho_hoang",
+     "mam_u",
      108,
      false,
-     -0.11
+     0.23
     ]
    ]
   },
@@ -5019,10 +5019,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "tho_hoang",
+     "mam_u",
      109,
      true,
-     -0.11
+     0.23
     ]
    ]
   },
@@ -5035,16 +5035,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "moc_tinh",
+     "gac_da",
      110,
      true,
-     -0.11
+     0.12
     ],
     [
-     "thanh_long",
+     "bom_la",
      110,
      false,
-     -0.3
+     0.12
     ]
    ]
   },
@@ -5057,10 +5057,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "thanh_long",
+     "bom_la",
      111,
      true,
-     -0.3
+     0.12
     ]
    ]
   },
@@ -5073,22 +5073,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "thanh_long",
+     "long_vuot",
      112,
      true,
-     -0.27
+     -0.07
     ],
     [
-     "tien_la",
+     "phong_linh",
      112,
      false,
-     0.17
+     0.05
     ],
     [
-     "mam_u",
+     "gio_loc",
      112,
      false,
-     0.29
+     0.05
     ]
    ]
   },
@@ -5117,16 +5117,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "tho_hoang",
+     "tien_la",
      122,
      true,
-     -0.08
+     0.15
     ],
     [
-     "moc_tinh",
+     "mam_u",
      122,
      false,
-     -0.08
+     0.26
     ]
    ]
   },
@@ -5139,10 +5139,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "moc_tinh",
+     "mam_u",
      123,
      true,
-     -0.08
+     0.26
     ]
    ]
   },
@@ -5155,13 +5155,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "thanh_long",
+     "gac_da",
      124,
      true,
-     -0.28
+     0.15
     ],
     [
-     "tien_la",
+     "bom_la",
      124,
      false,
      0.15
@@ -5177,7 +5177,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "tien_la",
+     "bom_la",
      125,
      true,
      0.15
@@ -5193,16 +5193,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "mam_u",
+     "phong_linh",
      126,
      true,
-     0.26
+     0.03
     ],
     [
-     "gac_da",
+     "gio_loc",
      126,
      false,
-     0.15
+     0.03
     ]
    ]
   },
@@ -5215,10 +5215,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "gac_da",
+     "gio_loc",
      127,
      true,
-     0.15
+     0.03
     ]
    ]
   },
@@ -5231,22 +5231,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "thanh_long",
+     "long_vuot",
      128,
      true,
-     -0.25
+     -0.04
     ],
     [
-     "bom_la",
+     "mam_u",
+     128,
+     false,
+     0.32
+    ],
+    [
+     "gac_da",
      128,
      false,
      0.2
-    ],
-    [
-     "phong_linh",
-     128,
-     false,
-     0.07
     ]
    ]
   },
@@ -5259,10 +5259,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "tho_hoang",
+     "tien_la",
      135,
      true,
-     -0.06
+     0.18
     ]
    ]
   },
@@ -5275,16 +5275,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "moc_tinh",
+     "mam_u",
      136,
      true,
-     -0.06
+     0.3
     ],
     [
-     "thanh_long",
+     "gac_da",
      136,
      false,
-     -0.26
+     0.18
     ]
    ]
   },
@@ -5297,10 +5297,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "thanh_long",
+     "mam_u",
      137,
      true,
-     -0.26
+     0.3
     ]
    ]
   },
@@ -5313,16 +5313,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "tien_la",
+     "gac_da",
      138,
      true,
      0.18
     ],
     [
-     "mam_u",
+     "bom_la",
      138,
      false,
-     0.3
+     0.18
     ]
    ]
   },
@@ -5335,10 +5335,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "mam_u",
+     "bom_la",
      139,
      true,
-     0.3
+     0.18
     ]
    ]
   },
@@ -5351,16 +5351,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "gac_da",
+     "phong_linh",
      140,
      true,
-     0.18
+     0.06
     ],
     [
-     "bom_la",
+     "gio_loc",
      140,
      false,
-     0.18
+     0.06
     ]
    ]
   },
@@ -5373,10 +5373,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "bom_la",
+     "gio_loc",
      141,
      true,
-     0.18
+     0.06
     ]
    ]
   },
@@ -5389,22 +5389,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "thanh_long",
+     "tho_hoang",
      142,
      true,
-     -0.23
+     -0.02
     ],
     [
-     "phong_linh",
+     "tien_la",
      142,
      false,
-     0.1
+     0.23
     ],
     [
-     "gio_loc",
+     "mam_u",
      142,
      false,
-     0.1
+     0.35
     ]
    ]
   },
@@ -5417,10 +5417,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "moc_tinh",
+     "tien_la",
      149,
      true,
-     -0.04
+     0.21
     ]
    ]
   },
@@ -5433,13 +5433,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "thanh_long",
+     "mam_u",
      150,
      true,
-     -0.24
+     0.33
     ],
     [
-     "tien_la",
+     "gac_da",
      150,
      false,
      0.21
@@ -5455,7 +5455,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "tien_la",
+     "gac_da",
      151,
      true,
      0.21
@@ -5471,16 +5471,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "mam_u",
+     "bom_la",
      152,
      true,
-     0.33
+     0.21
     ],
     [
-     "gac_da",
+     "phong_linh",
      152,
      false,
-     0.21
+     0.08
     ]
    ]
   },
@@ -5493,10 +5493,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "gac_da",
+     "phong_linh",
      153,
      true,
-     0.21
+     0.08
     ]
    ]
   },
@@ -5509,16 +5509,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "bom_la",
+     "gio_loc",
      154,
      true,
-     0.21
+     0.08
     ],
     [
-     "phong_linh",
+     "long_vuot",
      154,
      false,
-     0.08
+     -0.04
     ]
    ]
   },
@@ -5531,10 +5531,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "phong_linh",
+     "long_vuot",
      155,
      true,
-     0.08
+     -0.04
     ]
    ]
   },
@@ -5547,22 +5547,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "thanh_long",
+     "tho_hoang",
      156,
      true,
-     -0.21
-    ],
-    [
-     "gio_loc",
-     156,
-     false,
-     0.13
-    ],
-    [
-     "long_vuot",
-     156,
-     false,
      0
+    ],
+    [
+     "mam_u",
+     156,
+     false,
+     0.39
+    ],
+    [
+     "gac_da",
+     156,
+     false,
+     0.26
     ]
    ]
   },
@@ -5575,10 +5575,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "thanh_long",
+     "tien_la",
      163,
      true,
-     -0.22
+     0.24
     ]
    ]
   },
@@ -5591,16 +5591,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "tien_la",
-     164,
-     true,
-     0.24
-    ],
-    [
      "mam_u",
      164,
-     false,
+     true,
      0.36
+    ],
+    [
+     "gac_da",
+     164,
+     false,
+     0.24
     ]
    ]
   },
@@ -5613,10 +5613,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "mam_u",
+     "gac_da",
      165,
      true,
-     0.36
+     0.24
     ]
    ]
   },
@@ -5629,16 +5629,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "gac_da",
+     "bom_la",
      166,
      true,
      0.24
     ],
     [
-     "bom_la",
+     "phong_linh",
      166,
      false,
-     0.24
+     0.11
     ]
    ]
   },
@@ -5651,10 +5651,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "bom_la",
+     "phong_linh",
      167,
      true,
-     0.24
+     0.11
     ]
    ]
   },
@@ -5667,16 +5667,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "phong_linh",
+     "gio_loc",
      168,
      true,
      0.11
     ],
     [
-     "gio_loc",
+     "long_vuot",
      168,
      false,
-     0.11
+     -0.01
     ]
    ]
   },
@@ -5689,10 +5689,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "gio_loc",
+     "long_vuot",
      169,
      true,
-     0.11
+     -0.01
     ]
    ]
   },
@@ -5705,13 +5705,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "long_vuot",
+     "tho_hoang",
      170,
      true,
      -0.01
     ],
     [
-     "tho_hoang",
+     "moc_tinh",
      170,
      false,
      -0.01
@@ -5727,7 +5727,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "tho_hoang",
+     "moc_tinh",
      171,
      true,
      -0.01
@@ -5743,22 +5743,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "thanh_long",
-     172,
-     true,
-     -0.19
-    ],
-    [
      "moc_tinh",
      172,
-     false,
+     true,
      0.03
     ],
     [
-     "thanh_long",
+     "gac_da",
      172,
      false,
-     -0.19
+     0.29
+    ],
+    [
+     "bom_la",
+     172,
+     false,
+     0.29
     ]
    ]
   },
@@ -5771,10 +5771,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "tien_la",
+     "mam_u",
      177,
      true,
-     0.27
+     0.4
     ]
    ]
   },
@@ -5787,13 +5787,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "mam_u",
+     "gac_da",
      178,
      true,
-     0.4
+     0.27
     ],
     [
-     "gac_da",
+     "bom_la",
      178,
      false,
      0.27
@@ -5809,7 +5809,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "gac_da",
+     "bom_la",
      179,
      true,
      0.27
@@ -5825,13 +5825,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "bom_la",
+     "phong_linh",
      180,
      true,
-     0.27
+     0.14
     ],
     [
-     "phong_linh",
+     "gio_loc",
      180,
      false,
      0.14
@@ -5847,7 +5847,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "phong_linh",
+     "gio_loc",
      181,
      true,
      0.14
@@ -5863,13 +5863,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "gio_loc",
+     "long_vuot",
      182,
      true,
-     0.14
+     0.01
     ],
     [
-     "long_vuot",
+     "tho_hoang",
      182,
      false,
      0.01
@@ -5885,7 +5885,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "long_vuot",
+     "tho_hoang",
      183,
      true,
      0.01
@@ -5901,16 +5901,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "tho_hoang",
+     "moc_tinh",
      184,
      true,
      0.01
     ],
     [
-     "moc_tinh",
+     "tien_la",
      184,
      false,
-     0.01
+     0.27
     ]
    ]
   },
@@ -5945,13 +5945,13 @@
      -0.17
     ],
     [
-     "thanh_long",
+     "mam_u",
      186,
      false,
-     -0.17
+     0.45
     ],
     [
-     "tien_la",
+     "gac_da",
      186,
      false,
      0.32
@@ -6179,16 +6179,16 @@
      -0.16
     ],
     [
-     "gac_da",
+     "phong_linh",
      202,
      false,
-     0.35
+     0.21
     ],
     [
-     "bom_la",
+     "gio_loc",
      202,
      false,
-     0.35
+     0.21
     ]
    ]
   },
@@ -6255,16 +6255,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "hat_de",
+     "thach_nhan",
      70,
      true,
-     -0.08
+     0.03
     ],
     [
-     "rua_nui",
+     "lung_vuong",
      70,
      false,
-     -0.18
+     0.13
     ]
    ]
   },
@@ -6277,22 +6277,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
+     "phu_van",
      71,
      true,
-     -0.32
+     -0.03
     ],
     [
-     "rua_nui",
+     "cao_da",
      71,
      false,
-     -0.14
+     0.08
     ],
     [
-     "ho_kim_cuong",
+     "ho_khoan",
      71,
      false,
-     -0.14
+     0.08
     ]
    ]
   },
@@ -6327,10 +6327,10 @@
      -0.05
     ],
     [
-     "hat_de",
+     "thach_nhan",
      82,
      false,
-     -0.05
+     0.06
     ]
    ]
   },
@@ -6343,10 +6343,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hat_de",
+     "thach_nhan",
      83,
      true,
-     -0.05
+     0.06
     ]
    ]
   },
@@ -6359,16 +6359,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "rua_nui",
+     "lung_vuong",
      84,
      true,
-     -0.16
+     0.17
     ],
     [
-     "ho_kim_cuong",
+     "cao_da",
      84,
      false,
-     -0.16
+     0.06
     ]
    ]
   },
@@ -6381,22 +6381,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
+     "phu_van",
      85,
      true,
-     -0.31
+     -0.01
     ],
     [
-     "ho_kim_cuong",
+     "ho_khoan",
      85,
      false,
-     -0.12
+     0.11
     ],
     [
-     "cu_phu",
+     "thach_nhan",
      85,
      false,
-     -0.12
+     0.11
     ]
    ]
   },
@@ -6431,10 +6431,10 @@
      -0.03
     ],
     [
-     "rua_nui",
+     "thach_nhan",
      96,
      false,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -6447,10 +6447,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "rua_nui",
+     "thach_nhan",
      97,
      true,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -6463,16 +6463,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_kim_cuong",
+     "lung_vuong",
      98,
      true,
-     -0.13
+     0.2
     ],
     [
-     "cu_phu",
+     "cao_da",
      98,
      false,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -6485,10 +6485,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "cu_phu",
+     "cao_da",
      99,
      true,
-     -0.13
+     0.09
     ]
    ]
   },
@@ -6501,16 +6501,16 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
+     "hat_de",
      100,
      true,
-     -0.29
+     0.02
     ],
     [
-     "giap_nham",
+     "phu_van",
      100,
      false,
-     -0.29
+     0.02
     ],
     [
      "thach_nhan",
@@ -6545,16 +6545,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "rua_nui",
+     "thach_nhan",
      110,
      true,
-     -0.11
+     0.12
     ],
     [
-     "ho_kim_cuong",
+     "lung_vuong",
      110,
      false,
-     -0.11
+     0.23
     ]
    ]
   },
@@ -6567,10 +6567,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_kim_cuong",
+     "lung_vuong",
      111,
      true,
-     -0.11
+     0.23
     ]
    ]
   },
@@ -6583,16 +6583,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "cu_phu",
+     "cao_da",
      112,
      true,
-     -0.11
+     0.12
     ],
     [
-     "giap_nham",
+     "ho_khoan",
      112,
      false,
-     -0.3
+     0.12
     ]
    ]
   },
@@ -6605,10 +6605,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_nham",
+     "ho_khoan",
      113,
      true,
-     -0.3
+     0.12
     ]
    ]
   },
@@ -6621,10 +6621,10 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
+     "hat_de",
      114,
      true,
-     -0.27
+     0.05
     ],
     [
      "thach_nhan",
@@ -6665,16 +6665,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_kim_cuong",
+     "thach_nhan",
      124,
      true,
-     -0.08
+     0.15
     ],
     [
-     "cu_phu",
+     "lung_vuong",
      124,
      false,
-     -0.08
+     0.26
     ]
    ]
   },
@@ -6687,10 +6687,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "cu_phu",
+     "lung_vuong",
      125,
      true,
-     -0.08
+     0.26
     ]
    ]
   },
@@ -6703,13 +6703,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_nham",
+     "cao_da",
      126,
      true,
-     -0.28
+     0.15
     ],
     [
-     "thach_nhan",
+     "ho_khoan",
      126,
      false,
      0.15
@@ -6725,7 +6725,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_nhan",
+     "ho_khoan",
      127,
      true,
      0.15
@@ -6741,16 +6741,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "lung_vuong",
+     "phu_van",
      128,
      true,
-     0.26
+     0.03
     ],
     [
-     "cao_da",
+     "hat_de",
      128,
      false,
-     0.15
+     0.03
     ]
    ]
   },
@@ -6763,10 +6763,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "cao_da",
+     "hat_de",
      129,
      true,
-     0.15
+     0.03
     ]
    ]
   },
@@ -6779,22 +6779,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
+     "rua_nui",
      130,
      true,
-     -0.25
+     -0.04
     ],
     [
-     "ho_khoan",
+     "lung_vuong",
+     130,
+     false,
+     0.32
+    ],
+    [
+     "cao_da",
      130,
      false,
      0.2
-    ],
-    [
-     "phu_van",
-     130,
-     false,
-     0.07
     ]
    ]
   },
@@ -6807,10 +6807,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_kim_cuong",
+     "thach_nhan",
      137,
      true,
-     -0.06
+     0.18
     ]
    ]
   },
@@ -6823,16 +6823,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "cu_phu",
+     "lung_vuong",
      138,
      true,
-     -0.06
+     0.3
     ],
     [
-     "giap_nham",
+     "cao_da",
      138,
      false,
-     -0.26
+     0.18
     ]
    ]
   },
@@ -6845,10 +6845,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_nham",
+     "cao_da",
      139,
      true,
-     -0.26
+     0.18
     ]
    ]
   },
@@ -6861,16 +6861,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_nhan",
+     "ho_khoan",
      140,
      true,
      0.18
     ],
     [
-     "lung_vuong",
+     "phu_van",
      140,
      false,
-     0.3
+     0.06
     ]
    ]
   },
@@ -6883,10 +6883,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lung_vuong",
+     "phu_van",
      141,
      true,
-     0.3
+     0.06
     ]
    ]
   },
@@ -6899,16 +6899,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "cao_da",
+     "phu_van",
      142,
      true,
-     0.18
+     0.06
     ],
     [
-     "ho_khoan",
+     "hat_de",
      142,
      false,
-     0.18
+     0.06
     ]
    ]
   },
@@ -6921,10 +6921,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_khoan",
+     "hat_de",
      143,
      true,
-     0.18
+     0.06
     ]
    ]
   },
@@ -6937,22 +6937,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
+     "ho_kim_cuong",
      144,
      true,
-     -0.23
+     -0.02
     ],
     [
-     "phu_van",
+     "thach_nhan",
      144,
      false,
-     0.1
+     0.23
     ],
     [
-     "hat_de",
+     "lung_vuong",
      144,
      false,
-     0.1
+     0.35
     ]
    ]
   },
@@ -6965,10 +6965,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "cu_phu",
+     "thach_nhan",
      151,
      true,
-     -0.04
+     0.21
     ]
    ]
   },
@@ -6981,13 +6981,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_nham",
+     "lung_vuong",
      152,
      true,
-     -0.24
+     0.33
     ],
     [
-     "thach_nhan",
+     "cao_da",
      152,
      false,
      0.21
@@ -7003,7 +7003,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_nhan",
+     "cao_da",
      153,
      true,
      0.21
@@ -7019,16 +7019,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "lung_vuong",
+     "ho_khoan",
      154,
      true,
-     0.33
+     0.21
     ],
     [
-     "cao_da",
+     "phu_van",
      154,
      false,
-     0.21
+     0.08
     ]
    ]
   },
@@ -7041,10 +7041,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "cao_da",
+     "phu_van",
      155,
      true,
-     0.21
+     0.08
     ]
    ]
   },
@@ -7057,16 +7057,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_khoan",
+     "hat_de",
      156,
      true,
-     0.21
+     0.08
     ],
     [
-     "phu_van",
+     "rua_nui",
      156,
      false,
-     0.08
+     -0.04
     ]
    ]
   },
@@ -7079,10 +7079,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "phu_van",
+     "rua_nui",
      157,
      true,
-     0.08
+     -0.04
     ]
    ]
   },
@@ -7095,22 +7095,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
+     "ho_kim_cuong",
      158,
      true,
-     -0.21
-    ],
-    [
-     "hat_de",
-     158,
-     false,
-     0.13
-    ],
-    [
-     "rua_nui",
-     158,
-     false,
      0
+    ],
+    [
+     "lung_vuong",
+     158,
+     false,
+     0.39
+    ],
+    [
+     "cao_da",
+     158,
+     false,
+     0.26
     ]
    ]
   },
@@ -7123,10 +7123,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "giap_nham",
+     "lung_vuong",
      165,
      true,
-     -0.22
+     0.36
     ]
    ]
   },
@@ -7139,16 +7139,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_nhan",
+     "cao_da",
      166,
      true,
      0.24
     ],
     [
-     "lung_vuong",
+     "ho_khoan",
      166,
      false,
-     0.36
+     0.24
     ]
    ]
   },
@@ -7161,10 +7161,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "lung_vuong",
+     "cao_da",
      167,
      true,
-     0.36
+     0.24
     ]
    ]
   },
@@ -7177,16 +7177,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "cao_da",
+     "ho_khoan",
      168,
      true,
      0.24
     ],
     [
-     "ho_khoan",
+     "phu_van",
      168,
      false,
-     0.24
+     0.11
     ]
    ]
   },
@@ -7199,10 +7199,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_khoan",
+     "phu_van",
      169,
      true,
-     0.24
+     0.11
     ]
    ]
   },
@@ -7215,16 +7215,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "phu_van",
+     "hat_de",
      170,
      true,
      0.11
     ],
     [
-     "hat_de",
+     "rua_nui",
      170,
      false,
-     0.11
+     -0.01
     ]
    ]
   },
@@ -7237,10 +7237,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "hat_de",
+     "rua_nui",
      171,
      true,
-     0.11
+     -0.01
     ]
    ]
   },
@@ -7253,13 +7253,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "rua_nui",
+     "ho_kim_cuong",
      172,
      true,
      -0.01
     ],
     [
-     "ho_kim_cuong",
+     "cu_phu",
      172,
      false,
      -0.01
@@ -7275,7 +7275,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_kim_cuong",
+     "cu_phu",
      173,
      true,
      -0.01
@@ -7291,22 +7291,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
-     174,
-     true,
-     -0.19
-    ],
-    [
      "cu_phu",
      174,
-     false,
+     true,
      0.03
     ],
     [
-     "giap_nham",
+     "cao_da",
      174,
      false,
-     -0.19
+     0.29
+    ],
+    [
+     "ho_khoan",
+     174,
+     false,
+     0.29
     ]
    ]
   },
@@ -7319,10 +7319,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "thach_nhan",
+     "lung_vuong",
      179,
      true,
-     0.27
+     0.4
     ]
    ]
   },
@@ -7335,13 +7335,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "lung_vuong",
+     "cao_da",
      180,
      true,
-     0.4
+     0.27
     ],
     [
-     "cao_da",
+     "ho_khoan",
      180,
      false,
      0.27
@@ -7357,7 +7357,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "cao_da",
+     "ho_khoan",
      181,
      true,
      0.27
@@ -7373,13 +7373,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_khoan",
+     "phu_van",
      182,
      true,
-     0.27
+     0.14
     ],
     [
-     "phu_van",
+     "hat_de",
      182,
      false,
      0.14
@@ -7395,7 +7395,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "phu_van",
+     "hat_de",
      183,
      true,
      0.14
@@ -7411,13 +7411,13 @@
    "kind": "mini",
    "enemies": [
     [
-     "hat_de",
+     "rua_nui",
      184,
      true,
-     0.14
+     0.01
     ],
     [
-     "rua_nui",
+     "ho_kim_cuong",
      184,
      false,
      0.01
@@ -7433,7 +7433,7 @@
    "kind": "mini",
    "enemies": [
     [
-     "rua_nui",
+     "ho_kim_cuong",
      185,
      true,
      0.01
@@ -7449,16 +7449,16 @@
    "kind": "mini",
    "enemies": [
     [
-     "ho_kim_cuong",
+     "cu_phu",
      186,
      true,
      0.01
     ],
     [
-     "cu_phu",
+     "thach_nhan",
      186,
      false,
-     0.01
+     0.27
     ]
    ]
   },
@@ -7471,10 +7471,10 @@
    "kind": "mini",
    "enemies": [
     [
-     "cu_phu",
+     "thach_nhan",
      187,
      true,
-     0.01
+     0.27
     ]
    ]
   },
@@ -7487,22 +7487,22 @@
    "kind": "boss",
    "enemies": [
     [
-     "giap_nham",
+     "cu_phu",
      188,
      true,
-     -0.17
+     0.05
     ],
     [
-     "giap_nham",
-     188,
-     false,
-     -0.17
-    ],
-    [
-     "thach_nhan",
+     "ho_khoan",
      188,
      false,
      0.32
+    ],
+    [
+     "phu_van",
+     188,
+     false,
+     0.18
     ]
    ]
   },
@@ -7727,16 +7727,16 @@
      -0.16
     ],
     [
-     "cao_da",
+     "phu_van",
      204,
      false,
-     0.35
+     0.21
     ],
     [
-     "ho_khoan",
+     "hat_de",
      204,
      false,
-     0.35
+     0.21
     ]
    ]
   }
@@ -7803,19 +7803,19 @@
    "i": 1,
    "foeLevel": 4,
    "winner": 0,
-   "round": 5
+   "round": 4
   },
   {
    "i": 2,
    "foeLevel": 7,
    "winner": 0,
-   "round": 6
+   "round": 8
   },
   {
    "i": 3,
    "foeLevel": 10,
    "winner": 0,
-   "round": 3
+   "round": 4
   },
   {
    "i": 4,

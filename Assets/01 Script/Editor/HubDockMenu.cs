@@ -27,8 +27,8 @@ namespace PokiClash.EditorTools
         const string TapePath = UiRefreshMenu.TapePath; // băng keo trắng gạch chéo, tô màu được
 
         const float WoodH = 196, Bleed = 160, Card = 176, Big = 236;
-        static readonly string[] Names = { "Cửa hàng", "Tướng", "Máy Bi", "Sổ thẻ", "Nhà" };
-        static readonly string[] IconNames = { "shop", "team", null, "cards", "house" }; // Assets/03 Art/Fallback/Icons/<tên>.png
+        static readonly string[] Names = { "Cửa hàng", "Tướng", "Máy Bi", "Đấu trường", "Nhà" }; // ô 4: Đảo Đấu Trường thay Sổ thẻ (2026-11-30)
+        static readonly string[] IconNames = { "shop", "team", null, "arena", "house" }; // Assets/03 Art/Fallback/Icons/<tên>.png
         const string IconDir = "Assets/03 Art/Fallback/Icons/";
         static readonly float[] X = { -412, -214, 0, 214, 412 };
         static readonly float[] Tilt = { 3f, -2f, 0, 2f, -3f };

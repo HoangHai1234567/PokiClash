@@ -98,7 +98,7 @@ namespace PokiClash
         bool CanShow()
         {
             if (!App.I || App.Booting || App.Covered || App.Modals.Count > 0 || App.Router == null || App.Router.Busy) return false;
-            if (!Guide.Idle || StoryIntro.Current != null || EggHatchView.Playing || HeroUnlockView.Playing || DailyGiftView.Playing ||
+            if (!Guide.Idle || StoryIntro.Current != null || EggHatchView.Playing || HeroUnlockView.Playing || CardUnlockView.Playing || DailyGiftView.Playing ||
                 Time.unscaledTime - enteredAt < 0.8f) return false;
             string cur = App.Router.Current;
             if (cur == SceneIds.Battle) return false;

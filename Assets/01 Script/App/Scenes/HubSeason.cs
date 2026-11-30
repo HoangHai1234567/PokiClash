@@ -335,7 +335,7 @@ namespace PokiClash
         static void OnEntered(SceneRoot root)
         {
             if (root is HubScene h) Attach(h);
-            else if (root is HomeScene || root is CasinoScene)
+            else if (root is HomeScene || root is CasinoScene || root is ArenaScene) // đảo Đấu Trường: tuyết rơi + tuyết phủ (2026-11-30)
             {
                 var m = root.GetComponent<MapSeason>();
                 if (!m) root.gameObject.AddComponent<MapSeason>();

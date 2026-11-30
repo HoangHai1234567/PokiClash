@@ -1,0 +1,496 @@
+{
+ "giap_long": {
+  "name": "petrol blue",
+  "hex": "#3F6F7A",
+  "hero_hues": [
+   15,
+   25,
+   45
+  ],
+  "colorful": 0.4
+ },
+ "hoa_nhan": {
+  "name": "dusty teal",
+  "hex": "#5E8C8A",
+  "hero_hues": [
+   5,
+   15,
+   35
+  ],
+  "colorful": 0.76
+ },
+ "hoa_tinh": {
+  "name": "slate blue",
+  "hex": "#5B6E8F",
+  "hero_hues": [
+   15,
+   25,
+   35
+  ],
+  "colorful": 0.33
+ },
+ "hong_lien": {
+  "name": "faded denim",
+  "hex": "#6F87A6",
+  "hero_hues": [
+   45,
+   15,
+   25
+  ],
+  "colorful": 0.44
+ },
+ "huyen_viem": {
+  "name": "muted indigo",
+  "hex": "#535C86",
+  "hero_hues": [
+   15,
+   25,
+   35
+  ],
+  "colorful": 0.85
+ },
+ "kim_su": {
+  "name": "dusty violet",
+  "hex": "#6E5E99",
+  "hero_hues": [
+   15,
+   25,
+   35
+  ],
+  "colorful": 0.57
+ },
+ "lan_hoa": {
+  "name": "stone grey",
+  "hex": "#7D8087",
+  "hero_hues": [
+   25,
+   35,
+   45
+  ],
+  "colorful": 0.36
+ },
+ "nguu_quyen": {
+  "name": "muted plum",
+  "hex": "#7A5C7E",
+  "hero_hues": [
+   25,
+   15,
+   45
+  ],
+  "colorful": 0.26
+ },
+ "nham_than": {
+  "name": "seafoam grey",
+  "hex": "#7FA39A",
+  "hero_hues": [
+   25,
+   15,
+   45
+  ],
+  "colorful": 0.25
+ },
+ "su_tu_lua": {
+  "name": "pine green",
+  "hex": "#4A6E5A",
+  "hero_hues": [
+   5,
+   25,
+   15
+  ],
+  "colorful": 0.71
+ },
+ "bo_cap": {
+  "name": "muted mustard",
+  "hex": "#B0974F",
+  "hero_hues": [
+   225,
+   255,
+   245
+  ],
+  "colorful": 0.45
+ },
+ "bo_ngua": {
+  "name": "petrol blue",
+  "hex": "#3F6F7A",
+  "hero_hues": [
+   5,
+   15,
+   25
+  ],
+  "colorful": 0.22
+ },
+ "chien_than": {
+  "name": "slate blue",
+  "hex": "#5B6E8F",
+  "hero_hues": [
+   25,
+   35,
+   15
+  ],
+  "colorful": 0.27
+ },
+ "doc_giac": {
+  "name": "dusty teal",
+  "hex": "#5E8C8A",
+  "hero_hues": [
+   5,
+   355
+  ],
+  "colorful": 0.23
+ },
+ "khien_bac": {
+  "name": "faded denim",
+  "hex": "#6F87A6",
+  "hero_hues": [
+   5,
+   15,
+   25
+  ],
+  "colorful": 0.54
+ },
+ "kim_nghe": {
+  "name": "muted indigo",
+  "hex": "#535C86",
+  "hero_hues": [
+   45,
+   35,
+   5
+  ],
+  "colorful": 0.54
+ },
+ "phi_thuong": {
+  "name": "dusty violet",
+  "hex": "#6E5E99",
+  "hero_hues": [
+   25,
+   15,
+   35
+  ],
+  "colorful": 0.22
+ },
+ "tam_kiem": {
+  "name": "lavender grey",
+  "hex": "#8E89A8",
+  "hero_hues": [
+   35,
+   355,
+   25
+  ],
+  "colorful": 0.47
+ },
+ "thiet_phu": {
+  "name": "pine green",
+  "hex": "#4A6E5A",
+  "hero_hues": [
+   25,
+   35,
+   15
+  ],
+  "colorful": 0.12
+ },
+ "ung_thep": {
+  "name": "muted burgundy",
+  "hex": "#80485A",
+  "hero_hues": [
+   35,
+   45
+  ],
+  "colorful": 0.28,
+  "sua_tay": "2026-11-30: xám đá trên tướng bạc kém nổi"
+ },
+ "bom_la": {
+  "name": "petrol blue",
+  "hex": "#3F6F7A",
+  "hero_hues": [
+   35,
+   15,
+   25
+  ],
+  "colorful": 0.8
+ },
+ "gac_da": {
+  "name": "muted indigo",
+  "hex": "#535C86",
+  "hero_hues": [
+   35,
+   85,
+   45
+  ],
+  "colorful": 0.52
+ },
+ "gio_loc": {
+  "name": "dusty violet",
+  "hex": "#6E5E99",
+  "hero_hues": [
+   25,
+   85,
+   95
+  ],
+  "colorful": 0.72
+ },
+ "long_vuot": {
+  "name": "lavender grey",
+  "hex": "#8E89A8",
+  "hero_hues": [
+   85,
+   25,
+   35
+  ],
+  "colorful": 0.89
+ },
+ "mam_u": {
+  "name": "muted plum",
+  "hex": "#7A5C7E",
+  "hero_hues": [
+   75,
+   85,
+   125
+  ],
+  "colorful": 0.93
+ },
+ "moc_tinh": {
+  "name": "slate blue",
+  "hex": "#5B6E8F",
+  "hero_hues": [
+   25,
+   35,
+   85
+  ],
+  "colorful": 0.95
+ },
+ "phong_linh": {
+  "name": "mauve",
+  "hex": "#9A7690",
+  "hero_hues": [
+   135,
+   95,
+   75
+  ],
+  "colorful": 0.75
+ },
+ "thanh_long": {
+  "name": "muted burgundy",
+  "hex": "#80485A",
+  "hero_hues": [
+   45,
+   145,
+   125
+  ],
+  "colorful": 0.59
+ },
+ "tho_hoang": {
+  "name": "faded denim",
+  "hex": "#6F87A6",
+  "hero_hues": [
+   35,
+   25,
+   75
+  ],
+  "colorful": 0.64
+ },
+ "tien_la": {
+  "name": "stone grey",
+  "hex": "#7D8087",
+  "hero_hues": [
+   145,
+   135,
+   345
+  ],
+  "colorful": 0.91
+ },
+ "cao_da": {
+  "name": "petrol blue",
+  "hex": "#3F6F7A",
+  "hero_hues": [
+   15,
+   35,
+   25
+  ],
+  "colorful": 0.9
+ },
+ "cu_phu": {
+  "name": "muted plum",
+  "hex": "#7A5C7E",
+  "hero_hues": [
+   35,
+   175,
+   25
+  ],
+  "colorful": 0.33
+ },
+ "giap_nham": {
+  "name": "slate blue",
+  "hex": "#5B6E8F",
+  "hero_hues": [
+   15,
+   35,
+   25
+  ],
+  "colorful": 0.22
+ },
+ "hat_de": {
+  "name": "muted indigo",
+  "hex": "#535C86",
+  "hero_hues": [
+   25,
+   85,
+   35
+  ],
+  "colorful": 0.29
+ },
+ "ho_khoan": {
+  "name": "faded denim",
+  "hex": "#6F87A6",
+  "hero_hues": [
+   25,
+   35
+  ],
+  "colorful": 0.9
+ },
+ "ho_kim_cuong": {
+  "name": "dusty teal",
+  "hex": "#5E8C8A",
+  "hero_hues": [
+   25,
+   15,
+   35
+  ],
+  "colorful": 0.86
+ },
+ "lung_vuong": {
+  "name": "seafoam grey",
+  "hex": "#7FA39A",
+  "hero_hues": [
+   35,
+   25,
+   15
+  ],
+  "colorful": 0.9
+ },
+ "phu_van": {
+  "name": "dusty violet",
+  "hex": "#6E5E99",
+  "hero_hues": [
+   25,
+   35
+  ],
+  "colorful": 0.89
+ },
+ "rua_nui": {
+  "name": "pine green",
+  "hex": "#4A6E5A",
+  "hero_hues": [
+   35,
+   25,
+   15
+  ],
+  "colorful": 0.97
+ },
+ "thach_nhan": {
+  "name": "lavender grey",
+  "hex": "#8E89A8",
+  "hero_hues": [
+   35,
+   25,
+   45
+  ],
+  "colorful": 0.96
+ },
+ "ca_den": {
+  "name": "mauve",
+  "hex": "#9A7690",
+  "hero_hues": [
+   235,
+   225,
+   45
+  ],
+  "colorful": 0.59
+ },
+ "giong_bao": {
+  "name": "sage green",
+  "hex": "#8FA387",
+  "hero_hues": [
+   235,
+   185,
+   25
+  ],
+  "colorful": 0.64
+ },
+ "ha_ba": {
+  "name": "olive moss",
+  "hex": "#7C8452",
+  "hero_hues": [
+   185,
+   15,
+   215
+  ],
+  "colorful": 0.64
+ },
+ "hai_long": {
+  "name": "dusty violet",
+  "hex": "#6E5E99",
+  "hero_hues": [
+   165,
+   15,
+   155
+  ],
+  "colorful": 0.78
+ },
+ "han_ngac": {
+  "name": "muted mustard",
+  "hex": "#B0974F",
+  "hero_hues": [
+   235,
+   225,
+   195
+  ],
+  "colorful": 0.61
+ },
+ "lien_kinh": {
+  "name": "clay brown",
+  "hex": "#8A6A52",
+  "hero_hues": [
+   205,
+   215,
+   335
+  ],
+  "colorful": 0.59
+ },
+ "so_ngoc": {
+  "name": "petrol blue",
+  "hex": "#3F6F7A",
+  "hero_hues": [
+   5,
+   15
+  ],
+  "colorful": 0.88
+ },
+ "thach_giai": {
+  "name": "muted indigo",
+  "hex": "#535C86",
+  "hero_hues": [
+   95,
+   105,
+   5
+  ],
+  "colorful": 0.65
+ },
+ "ti_tach": {
+  "name": "muted terracotta",
+  "hex": "#A0695A",
+  "hero_hues": [
+   185
+  ],
+  "colorful": 0.9
+ },
+ "uyen_xa": {
+  "name": "warm taupe",
+  "hex": "#8C7B6B",
+  "hero_hues": [
+   215,
+   225,
+   195
+  ],
+  "colorful": 0.47
+ }
+}

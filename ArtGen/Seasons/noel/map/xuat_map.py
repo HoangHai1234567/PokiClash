@@ -18,7 +18,7 @@ for f in os.listdir(os.path.join(HERE, "to")):
         for it in json.load(open(os.path.join(HERE, "to", f), encoding="utf-8"))["items"]:
             orig[os.path.splitext(os.path.basename(it["src"]))[0]] = os.path.join(ART, it["src"])
 # viền cỏ ô lát (tuyet_o_lat.py)
-for k in ("lip", "cor"):
+for k in ("lip", "cor", "cvx"):
     for i in range(4):
         orig[f"{k}_grass_{i}"] = os.path.join(ART, "Home", "tiles", f"{k}_grass_{i}.png")
 os.makedirs(DST, exist_ok=True)

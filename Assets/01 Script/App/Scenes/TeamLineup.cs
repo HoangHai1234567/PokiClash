@@ -100,6 +100,7 @@ namespace PokiClash
                 sp.portrait.gameObject.SetActive(false);
                 sp.plate.gameObject.SetActive(filled);
                 sp.shadow.gameObject.SetActive(filled);
+                FootShadow.Apply(sp.shadow); // bóng shader dưới chân (2026-11-30); sticker không gắn bóng riêng
                 // lực chiến là viên riêng dưới dải tên (2026-11-23); prefab cũ thì viên nằm trong bảng tên, bật tắt theo bảng
                 if (sp.power && sp.power.transform.parent != sp.plate.transform) sp.power.transform.parent.gameObject.SetActive(filled);
                 if (sp.crown) sp.crown.SetActive(false);
@@ -232,6 +233,7 @@ namespace PokiClash
                 var h = App.Data.Hero(ids[i]);
                 var sp = p.spots[i];
                 anim[i] = AolaSticker.TryCreate(sp.body, h, waitForm[i], HeroH, false);
+                anim[i]?.HideShadow();
                 animKey[i] = anim[i] != null ? h.id + "|" + waitForm[i] : null;
                 if (anim[i] != null) sp.portrait.gameObject.SetActive(false);
                 waitForm[i] = null;

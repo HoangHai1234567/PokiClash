@@ -78,7 +78,8 @@ namespace PokiClash
             if (!win || Badges.Stars(s, cfg, badge.zone, badge.tier, badge.i) < 3)
                 m.Button(Loc.T("Đánh lại"), win ? BtnColor.Paper : BtnColor.Green, 220,
                     () => App.Router.Go(SceneIds.Battle, new BattleArgs { stageId = stage.id, team = team, badge = badge }));
-            m.Button(Loc.T("Về Đền"), BtnColor.Paper, 220, () => App.Router.Go(SceneIds.Badges, badge.zone));
+            m.Button(Loc.T("Về Đền"), BtnColor.Paper, 220, () => App.Router.Go(SceneIds.Badges, new BadgeBack
+                { zone = badge.zone, tier = badge.tier, i = badge.i, won = win, replay = rw?.replay ?? false, tierDone = rw?.tierDone ?? 0 }));
             yield return new WaitForSecondsRealtime(0.12f);
             App.Audio.Play("stamp");
             Haptics.Play(Haptic.Stamp);

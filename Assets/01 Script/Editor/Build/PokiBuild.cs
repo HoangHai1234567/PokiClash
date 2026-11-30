@@ -7,6 +7,8 @@
 // cài đặt riêng của kiểu build chỉ áp trong lúc build rồi trả lại (ProjectSettings không đổi sau build), xong ghi báo cáo dung lượng
 // (BuildSizeReport: theo nhóm, so lần trước, ngân sách). Nút Build của cửa sổ Build Profiles cũng chạy phần bỏ + báo cáo (BuildLz4HC).
 // Nền đang chọn phải đúng nền của kiểu build: đổi nền làm Unity nhập lại mọi ảnh (lâu), nên không tự đổi, tự chuyển trong Build Profiles.
+// Bảo mật (GD_Claude/30): mọi bản không debug, kể cả APK thử (bản thử cũng rời máy, và nghiệm thu phải đục đúng thứ sẽ ship), đều mã hoá
+// số (SecureBuild), ảnh hero (ArtEncryptStrip, tắt được ở menu Bảo mật) và global-metadata (MetadataCrypt). Từ 2026-11-30.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -100,30 +102,40 @@ namespace PokiClash.EditorTools
                 Debug.LogWarning($"[Build] Mã ứng dụng vẫn là mã của template ({PlayerSettings.applicationIdentifier}): đổi trước khi đưa lên cửa hàng.");
 
             var undo = ApplySettings(kind);
+            bool secure = (opts.options & BuildOptions.Development) == 0;
             List<BuildExclude.Item> excluded = null;
-            SecureBuild.Token secBalance = null;
+            SecureBuild.Token secData = null;
+            MetadataCrypt.Session secMeta = null;
             BuildReport report = null;
             try
             {
                 excluded = BuildExclude.Plan(opts.scenes);
                 BuildExclude.Apply(excluded);
-                if (kind == Kind.AndroidRelease || kind == Kind.IOS)
+                if (secure)
                 {
-                    secBalance = SecureBuild.StripBalance();
-                    ArtEncryptStrip.StripForBuild(opts.scenes); // tự no-op nếu chưa bật (menu Bảo mật)
+                    secData = SecureBuild.Strip();
+                    ArtEncryptStrip.StripForBuild(opts.scenes); // tự no-op nếu tắt (menu Bảo mật)
+                    secMeta = MetadataCrypt.Begin(target);
                 }
+                // các bước trên gọi AssetDatabase.Refresh: atlas có ảnh vừa đổi (phiên khác đang sửa) bị nhập lại giữa chừng và hỏng
+                // tạm (dao_hinh_roi 2026-11-30, AtlasGuard chặn ở OnPreprocessBuild) → soát lại ngay trước khi build
+                if (!AtlasGuard.Ensure()) throw new BuildFailedException("Sprite atlas vẫn hỏng sau khi nhập lại (xem log [Build]).");
                 report = BuildPipeline.BuildPlayer(opts);
             }
             finally
             {
+                MetadataCrypt.End(secMeta);
                 ArtEncryptStrip.Restore();
-                SecureBuild.Restore(secBalance);
+                SecureBuild.Restore(secData);
                 BuildExclude.Restore();
                 undo();
                 try { FontBuildRestore.Restore(); }
                 catch (Exception e) { Debug.LogWarning("[Build] Chép lại phông: " + e.Message); }
             }
             BuildSizeReport.Write(report, excluded, KindName(kind));
+            if (secure)
+                Debug.Log($"[Bảo mật] {KindName(kind)}: số {(secData?.Summary ?? "lỗi")}; ảnh hero {(ArtEncryptStrip.Enabled ? "bật" : "TẮT")}; " +
+                          $"global-metadata {secMeta?.result ?? "thô (không dựng được il2cpp vá)"}.");
             if (report != null && report.summary.result != BuildResult.Succeeded)
                 Debug.LogError($"[Build] {KindName(kind)}: {report.summary.result}, {report.summary.totalErrors} lỗi (xem Console).");
             return report;

@@ -24,7 +24,13 @@
 //   sáng ấm phập phồng + vầng tia xoay sau hình gói, quầng hồng + tia xoay ngược sau huy hiệu giá trị, lấp lánh (UI/Kit/Twinkle.cs); ngày 3
 //   có quầng + tia riêng. Gói theo ngày 3 ngày xếp tam giác: ngày 1 dưới trái → ngày 2 trên giữa → ngày 3 dưới phải (ô to nhất), mũi tên
 //   cong vẽ tay nối (mui_ten.png).
-// - Popup khác (Chuỗi Quà, giới thiệu thẻ / quỹ, quà hôm nay) vẫn dùng tờ ShopSheet.
+// - Chuỗi Quà (ShowChain, người dùng 2026-11-30 chê tờ danh sách cũ: "xấu quá, không rõ phần thưởng"): nền tối như nhóm chọn một; đầu là
+//   hình ba hộp quà xích nối + băng tên chuỗi + viên đỏ đồng hồ + dòng luật; 8 ô nối thành đường rắn 3 cột (hàng chẵn trái → phải, hàng lẻ
+//   phải → trái) bằng mũi tên vẽ tay (mui_ten_thang.png), như lưới ô nối mũi tên của gói chuỗi Critters. Ô miễn phí lá + nhãn "MIỄN PHÍ",
+//   ô trả tiền màu nóng dần theo giá + ruy băng "Giá trị ×N", ô cuối chiếm hết phần còn lại của hàng (vàng, "QUÀ LỚN", quầng + tia). Món
+//   to, chạm món hiện tên. Ô tới lượt: viền vàng + quầng thở, nút nhận / giá thở, mũi tên kế nhích; ô đã nhận mờ + dấu tích; ô chưa mở giữ
+//   màu (món vẫn rõ) + ổ khoá + giá trong dải đáy. Nhận xong ô nào thì vẽ lại tại chỗ: dấu tích đập xuống, ô kế bật lên.
+// - Popup khác (giới thiệu thẻ / quỹ, quà hôm nay) vẫn dùng tờ ShopSheet.
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -96,7 +102,8 @@ namespace PokiClash
         public static bool Available => Theme.Prefabs && Theme.Prefabs.dialogs.Any(d => d is OfferPopup);
 
         // popup bán (offer, comeback, refill) kiểu mới; closed(đã mua, tích "Hôm nay không hiện nữa")
-        public static bool Handles(Popup pop) => Available && (pop.kind == "offer" || pop.kind == "comeback" || pop.kind == "refill" || pop.kind == "piggy");
+        public static bool Handles(Popup pop) => Available &&
+            (pop.kind == "offer" || pop.kind == "comeback" || pop.kind == "refill" || pop.kind == "piggy" || pop.kind == "chain");
 
         public static OfferPopup Open(Popup pop, Action<bool, bool> closed)
         {
@@ -119,6 +126,11 @@ namespace PokiClash
             if (pop.kind == "piggy")
             {
                 ShowPiggy(pop);
+                return;
+            }
+            if (pop.kind == "chain")
+            {
+                ShowChain(pop, true, -1);
                 return;
             }
             var o = Shop.FindOffer(S, pop.id);
@@ -892,6 +904,277 @@ namespace PokiClash
             App.Router.Go(SceneIds.Home);
         }
 
+        // ---------- Chuỗi Quà ----------
+
+        Popup chainPop;
+        readonly List<RectTransform> chainNodes = new List<RectTransform>();
+        RectTransform chainNode, chainGlow, chainBtn, chainNudge; // ô tới lượt, quầng, nút, mũi tên ra khỏi ô đó
+        Image chainRim; // khung vàng của ô tới lượt (nhấp nháy sáng)
+        Vector2 chainNudgeBase, chainNudgeDir;
+        static readonly Color ChainGold = Theme.Hex("#ffd84a"), ChainGoldLit = Theme.Hex("#fff3b8"), ArrowOff = new Color(0.6f, 0.58f, 0.72f, 0.75f);
+        // khung ô (vien_o_chuoi, người dùng 2026-11-30 "outline chưa đẹp và chưa nổi bật"): dải giấy sáng chìa ra ngoài ô, màu nhạt theo ô;
+        // ô tới lượt vàng, ô đã nhận xám
+        static readonly Color RimDone = new Color(0.58f, 0.6f, 0.66f);
+        const float RimOut = 8;
+        // ô trả tiền nóng dần theo giá (bậc 1 trời, 2 nho, 3 cam, 4 dung nham), miễn phí lá, ô cuối vàng
+        static readonly ShopHue[] PaidHue = { ShopHue.Sky, ShopHue.Grape, ShopHue.Sunset, ShopHue.Lava };
+
+        // mở Chuỗi Quà từ cửa hàng / sảnh (không có nút "Hôm nay không hiện nữa"); closed chạy khi đóng
+        public static void OpenChain(Action closed) => Open(new Popup { kind = "chain", key = "chain", free = true }, (_, __) => closed?.Invoke());
+
+        // intro: lần mở đầu (các ô bật lần lượt); justDone: ô vừa nhận (vẽ lại tại chỗ, dấu tích đập xuống), -1 nếu không
+        void ShowChain(Popup pop, bool intro, int justDone)
+        {
+            chainPop = pop;
+            var def = Shop.ChainNow(S, C);
+            var st = Shop.Of(S);
+            if (def == null || def.steps.Count == 0)
+            {
+                Close();
+                return;
+            }
+            EnterGroupLook();
+            p.bannerTitle.text = def.Name;
+            Theme.SetSprite(p.packArt, ShopUi.TplArt("chain") ?? ShopUi.Balls(3));
+            p.packArt.preserveAspect = true;
+            bool live = Shop.ChainLive(S, Now);
+            int step = st.chainStep, n = def.steps.Count;
+            until = live && step < n ? st.chainUntil : 0;
+            p.bigTimer.gameObject.SetActive(until > 0);
+            p.bigTimer.anchoredPosition = new Vector2(130, -236);
+            p.bigTimer.sizeDelta = new Vector2(480, 84);
+            UpdateTimer();
+            p.sub.text = step >= n ? Loc.T("Đã nhận hết Chuỗi Quà!") : !live ? Loc.T("Chuỗi Quà đã hết giờ.") : Loc.T("Nhận ô đang sáng để mở ô kế tiếp!");
+            float h = ChainGrid(def, step, live);
+            Mute(!pop.free);
+            LayoutGroup(h, true);
+            // dòng luật ngay dưới viên đồng hồ (còn chỗ trong vùng đầu), nhường chiều cao cho lưới ô
+            var sr = (RectTransform)p.sub.transform;
+            sr.anchoredPosition = new Vector2(130, -316);
+            sr.sizeDelta = new Vector2(660, 52);
+            p.sub.fontSizeMax = 30;
+            HeadFx();
+            alive = true;
+            if (intro) StartCoroutine(Intro());
+            else if (justDone >= 0) StartCoroutine(ChainStamp(justDone));
+        }
+
+        // các ô nối thành đường rắn 3 cột, ô cuối chiếm phần còn lại của hàng; trả cao vùng nội dung
+        float ChainGrid(ChainDef def, int step, bool live)
+        {
+            UseRow(0);
+            p.row.enabled = false; // đặt tay
+            chainNodes.Clear();
+            chainNode = chainGlow = chainBtn = chainNudge = null;
+            chainRim = null;
+            var rimS = App.Art.HasArt("vien_o_chuoi") ? App.Art.Get("vien_o_chuoi") : null;
+            int n = def.steps.Count;
+            const int cols = 3;
+            const float gapX = 47, gapY = 62, topPad = 30, pad = 18, cellGap = 10;
+            float cw = GroupW - 40;
+            float w = Mathf.Floor((cw - (cols - 1) * gapX) / cols);
+            int rows = Mathf.CeilToInt(n / (float)cols);
+            // cao ô theo cao màn: đầu 340 + nút tắt + lề chiếm ~650
+            float budget = Mathf.Clamp(ScreenH - 650, 980, 1400);
+            float nh = Mathf.Clamp(Mathf.Floor((budget - topPad - 12 - (rows - 1) * gapY) / rows), 290, 400);
+            float ColX(int c) => -cw / 2 + w / 2 + c * (w + gapX);
+            float RowY(int r) => topPad + r * (nh + gapY); // mép trên hàng, tính từ đỉnh vùng nội dung
+            var top = new Vector2(0.5f, 1);
+            int paid = 0;
+            for (int i = 0; i < n; i++)
+            {
+                var cs = def.steps[i];
+                int r = i / cols, k = i % cols;
+                bool rtl = r % 2 == 1, free = cs.price <= 0, last = i == n - 1 && n > 1;
+                int c0 = rtl ? cols - 1 - k : k, c1 = c0;
+                if (last)
+                {
+                    if (rtl) c0 = 0;
+                    else c1 = cols - 1;
+                }
+                float x = (ColX(c0) + ColX(c1)) / 2, nw = (c1 - c0) * (w + gapX) + w, y = RowY(r);
+                bool wide = c1 > c0;
+                var hue = last ? ShopHue.Gold : free ? ShopHue.Mint : PaidHue[Mathf.Min(paid, PaidHue.Length - 1)];
+                if (!free) paid++;
+                bool done = i < step, cur = i == step && live;
+                var shown = done ? hue.Dim() : cur ? hue : Darker(hue);
+                string head = last && wide ? Loc.T("QUÀ LỚN") : "";
+                var col = Ui.Spawn(columnPrefab, p.row.transform).Set(head, shown, new Vector2(nw, nh));
+                var rt = col.Rect;
+                rt.anchorMin = rt.anchorMax = top;
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.anchoredPosition = new Vector2(x, -(y + nh / 2));
+                col.Plain();
+                if (rimS)
+                {
+                    var rim = col.Frame(rimS, done ? RimDone : cur ? ChainGold : Color.Lerp(hue.fill, Color.white, 0.5f), RimOut);
+                    if (cur) chainRim = rim;
+                }
+                var items = Shop.Resolve(S, D, cs.items, true, null);
+                int m = Mathf.Max(1, items.Count);
+                float itTop = head.Length > 0 ? OfferPopColumn.HeadH : 46, itBottom = OfferPopColumn.FootH + 6;
+                float cell = Mathf.Min(m == 1 ? 176 : 200, (nw - 2 * pad - (m - 1) * cellGap) / m, nh - itTop - itBottom - 6);
+                col.Pad(pad).Fill(itemPrefab, items, m, new Vector2(cell, cell), itTop, itBottom, true);
+                Tappable(col, items);
+                if (!done && !free) col.ValueAt(Shop.Mult(C, D, items, cs.price), 18, 196);
+                if (!done && free) col.Tag(Loc.T("MIỄN PHÍ"), Theme.GreenD);
+                if (done)
+                {
+                    col.Done(free ? Loc.T("Đã nhận") : Loc.T("Đã mua"));
+                    col.ItemsRect.gameObject.AddComponent<CanvasGroup>().alpha = 0.45f;
+                    float s = Mathf.Min(150, nh * 0.42f);
+                    AddImage(rt, App.Art.Icon("check"), Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, (itBottom - itTop) / 2), new Vector2(s, s), -10, "dau_tich");
+                }
+                else if (cur)
+                {
+                    int idx = i;
+                    col.Button(free ? Loc.T("Nhận miễn phí") : ShopService.Price(cs.price), () => TakeChain(idx));
+                    chainNode = rt;
+                    chainBtn = col.Buy.Rect;
+                }
+                else
+                {
+                    string t = free ? Loc.T("Miễn phí") : ShopService.Price(cs.price);
+                    col.Foot(t, new Color(1, 1, 1, 0.92f));
+                    float tw = Mathf.Min(col.FootText.GetPreferredValues(t).x, nw - 110);
+                    AddImage(rt, App.Art.Icon("lock"), Color.white, new Vector2(0.5f, 0.5f), new Vector2(-tw / 2 - 30, -nh / 2 + 50), new Vector2(46, 46), 0, "khoa");
+                }
+                chainNodes.Add(rt);
+                // ô cuối chưa nhận: quầng + tia + lấp lánh sau ô (cụm của ngày 3)
+                if (last && p.fxDay)
+                {
+                    p.fxDay.gameObject.SetActive(!done);
+                    p.fxDay.anchoredPosition = rt.anchoredPosition;
+                    p.fxDay.localScale = Vector3.one * (nh * 1.1f / 330f);
+                }
+            }
+
+            // ô tới lượt: quầng ấm sau ô (Update cho thở theo cỡ ô); khung vàng nằm trong ô (chainRim)
+            if (chainNode && App.Art.HasArt("quang"))
+            {
+                var sz = chainNode.sizeDelta;
+                chainGlow = AddImage(p.row.transform, App.Art.Get("quang"), new Color(1, 0.86f, 0.4f, 0.55f), top, chainNode.anchoredPosition,
+                    new Vector2(sz.x * 1.55f, sz.y * 1.4f), 0, "quang_luot");
+                chainGlow.SetSiblingIndex(0);
+            }
+
+            // mũi tên nối ô i → i + 1: trong hàng thì ngang (giữa khe hai cột), hết hàng thì xuống (giữa khe hai hàng, ở cột cuối hàng)
+            var arrowS = App.Art.HasArt("mui_ten_thang") ? App.Art.Get("mui_ten_thang") : App.Art.Icon("play");
+            var arrows = new RectTransform[Mathf.Max(0, n - 1)];
+            for (int i = 0; i < n - 1; i++)
+            {
+                int r = i / cols, k = i % cols;
+                bool rtl = r % 2 == 1, down = (i + 1) % cols == 0;
+                int c = rtl ? cols - 1 - k : k;
+                Vector2 pos, dir;
+                if (down)
+                {
+                    // lệch khỏi mép trên ô dưới có vật chìa: ô trả tiền có ruy băng góc phải → mũi tên sang trái; ô miễn phí có nhãn góc trái
+                    // → sang phải
+                    bool nextFree = def.steps[i + 1].price <= 0;
+                    pos = new Vector2(ColX(c) + (nextFree ? 0.26f : -0.3f) * w, -(RowY(r) + nh + gapY / 2));
+                    dir = Vector2.down;
+                }
+                else
+                {
+                    pos = new Vector2(ColX(c) + (rtl ? -1 : 1) * (w + gapX) / 2, -(RowY(r) + nh / 2));
+                    dir = rtl ? Vector2.left : Vector2.right;
+                }
+                float rot = down ? -90 : rtl ? 180 : 0;
+                bool on = i < step || i == step && live;
+                var a = AddImage(p.row.transform, arrowS, on ? Color.white : ArrowOff, top, pos, new Vector2(74, 59), rot, "mui_ten_" + (i + 1));
+                arrows[i] = a;
+                if (i == step && live)
+                {
+                    chainNudge = a;
+                    chainNudgeBase = pos;
+                    chainNudgeDir = dir;
+                }
+            }
+            for (int i = 0; i < n; i++)
+            {
+                pops.Add(chainNodes[i]);
+                if (i < arrows.Length) pops.Add(arrows[i]);
+            }
+            return RowY(rows - 1) + nh + 12;
+        }
+
+        // ô chưa mở: tối hơn một chút, vẫn đủ màu để món nhìn rõ
+        static ShopHue Darker(ShopHue h) =>
+            new ShopHue(Color.Lerp(h.fill, Color.black, 0.3f), Color.Lerp(h.panel, Color.black, 0.3f), h.rays);
+
+        // ảnh phụ (dấu tích, ổ khoá, mũi tên, viền / quầng ô tới lượt) dựng lúc chạy, không nhận chạm
+        static RectTransform AddImage(Transform parent, Sprite s, Color c, Vector2 anchor, Vector2 pos, Vector2 size, float rot, string name)
+        {
+            var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            var img = go.GetComponent<Image>();
+            Theme.SetSprite(img, s);
+            img.color = c;
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            var r = img.rectTransform;
+            r.SetParent(parent, false);
+            r.anchorMin = r.anchorMax = anchor;
+            r.pivot = new Vector2(0.5f, 0.5f);
+            r.sizeDelta = size;
+            r.anchoredPosition = pos;
+            r.localEulerAngles = new Vector3(0, 0, rot);
+            return r;
+        }
+
+        // chạm món: hiện tên + số (ô chỉ có hình + số, người dùng muốn ít chữ)
+        static void Tappable(OfferPopColumn col, List<ShopItem> items)
+        {
+            var t = col.ItemsRect;
+            for (int i = 0; i < t.childCount && i < items.Count; i++)
+            {
+                var cell = t.GetChild(i);
+                var img = cell.GetComponent<Image>();
+                if (img) img.raycastTarget = true;
+                var it = items[i];
+                cell.gameObject.AddComponent<ClickCatcher>().OnClick = () =>
+                {
+                    var l = ShopUi.Look(it);
+                    App.Toasts.Show(Loc.F("{0} ×{1}", ShopUi.ItemName(it), NumFmt.Short(Shop.Norm(it).n)), l.hero != null ? HeroArt.Face(l.hero) : l.icon);
+                    App.Audio.Play("pick", 0.5f);
+                };
+            }
+        }
+
+        void TakeChain(int step)
+        {
+            var def = Shop.ChainNow(S, C);
+            bool paid = def != null && step < def.steps.Count && def.steps[step].price > 0;
+            ShopService.ChainTake(step, ok =>
+            {
+                if (!ok || !this) return;
+                if (paid) bought = true;
+                ShowChain(chainPop, false, step);
+            });
+        }
+
+        // vẽ lại sau khi nhận: dấu tích ô vừa nhận đập xuống, ô kế bật lên
+        IEnumerator ChainStamp(int k)
+        {
+            var node = k >= 0 && k < chainNodes.Count ? chainNodes[k] : null;
+            var stamp = node ? node.Find("dau_tich") as RectTransform : null;
+            if (chainNode) chainNode.localScale = Vector3.zero;
+            if (stamp)
+            {
+                for (float t = 0; t < 0.18f; t += Time.unscaledDeltaTime)
+                {
+                    if (!stamp) yield break;
+                    stamp.localScale = Vector3.one * Mathf.Lerp(2.4f, 1, 1 - Mathf.Pow(1 - t / 0.18f, 2));
+                    yield return null;
+                }
+                if (stamp) stamp.localScale = Vector3.one;
+            }
+            App.Audio.Play("stamp", 0.8f);
+            Haptics.Play(Haptic.UiTap);
+            yield return Wait(0.08f);
+            if (chainNode) yield return Pop(chainNode, 1.12f, 0.3f);
+        }
+
         // ---------- nút ----------
 
         void SetMute()
@@ -980,6 +1263,16 @@ namespace PokiClash
                 float b = 0.5f - 0.5f * Mathf.Cos(tt * Mathf.PI * 2 / 1.2f);
                 p.buyWrap.localScale = Vector3.one * (1 + 0.06f * b);
             }
+            // Chuỗi Quà: khung vàng ô tới lượt sáng lên theo nhịp thở, quầng thở theo cỡ ô (bật lên cùng ô), nút thở, mũi tên ra khỏi ô nhích theo hướng
+            if (chainNode)
+            {
+                float b = 0.5f - 0.5f * Mathf.Cos(tt * Mathf.PI * 2 / 1.2f), s = chainNode.localScale.x;
+                if (chainRim) chainRim.color = Color.Lerp(ChainGold, ChainGoldLit, b);
+                if (chainGlow) chainGlow.localScale = Vector3.one * (s * (1 + 0.08f * b));
+                if (chainBtn && s > 0.99f) chainBtn.localScale = Vector3.one * (1 + 0.06f * b);
+            }
+            if (chainNudge && chainNudge.localScale.x > 0.99f)
+                chainNudge.anchoredPosition = chainNudgeBase + chainNudgeDir * (6 * Mathf.Max(0, Mathf.Sin(tt * 4.5f)));
             // đồng hồ to của nhóm chọn một: dưới 1 giờ thì phập phồng
             if (grouped && p.bigTimer && p.bigTimer.gameObject.activeSelf)
             {

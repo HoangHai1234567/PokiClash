@@ -3,6 +3,8 @@
 // vẽ của ảnh nút lùi vào trong khung). Sáng nhất ngay mép, tắt dần ra ngoài; lấn vài px vào dưới mép nút để mép vẽ tay không hở.
 // Một vệt sáng hơn chạy chậm quanh viền (_Sweep, 0 = tắt). Cộng sáng (SrcAlpha, One) như UIAdditive; màu = _Color × màu Image (alpha
 // của Image để code cho thở). Code đặt _Box, _Size, _Width theo cỡ nút thật (DailyGiftView.FitGlow).
+// _SrcBlend / _DstBlend (2026-11-30, quầng màu khung thẻ màn Tướng trên nền giấy sáng): mặc định cộng sáng (SrcAlpha, One); thẻ đặt
+// _DstBlend = OneMinusSrcAlpha để phủ màu thường (cộng sáng lên nền gần trắng thì gần như không thấy).
 Shader "PokiClash/UIEdgeGlow"
 {
     Properties
@@ -18,6 +20,8 @@ Shader "PokiClash/UIEdgeGlow"
         _Sweep ("Vệt sáng chạy quanh viền", Range(0, 1)) = 0.45
         _SweepLen ("Dài vệt (px)", Float) = 110
         _Speed ("Vòng mỗi giây", Float) = 0.28
+        [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Trộn nguồn", Float) = 5
+        [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Trộn đích (One = cộng sáng, OneMinusSrcAlpha = phủ thường)", Float) = 1
 
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
@@ -42,7 +46,7 @@ Shader "PokiClash/UIEdgeGlow"
         Lighting Off
         ZWrite Off
         ZTest [unity_GUIZTestMode]
-        Blend SrcAlpha One
+        Blend [_SrcBlend] [_DstBlend]
         ColorMask [_ColorMask]
 
         Pass

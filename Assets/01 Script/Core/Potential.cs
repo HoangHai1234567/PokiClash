@@ -279,14 +279,18 @@ namespace PokiClash.Core
         public static bool CaveCanEnter(SaveData s, BalanceConfig cfg, int day, int tier) =>
             CaveUnlocked(s, cfg, tier) && (CaveLeft(s, cfg, day) > 0 || CaveFirst(s, tier));
 
-        // trận của tầng: 1 boss và 1 tướng phụ cùng hệ (tướng theo vòng trong danh sách tướng của hệ). Địch quy về sức tướng Khá như
-        // đảo 70 ải (buff = hệ số độ hiếm × (1 + buff của tầng) − 1), để độ khó các tầng không lệch theo tướng hiếm của hệ
-        public static StageDef CaveStage(GameData d, Elem z, int tier)
+        // trận của tầng: 1 boss và 1 tướng phụ cùng hệ, theo tiến trình đảo như Đền (Badges.Pool, 2026-11-30): boss là tướng mới nhất
+        // trong nhóm tướng ra mắt ở ải có cấp không quá cấp tầng (có bản lưu: người chơi đã gặp), tướng phụ là tướng mới thứ hai (tầng lẻ)
+        // hoặc thứ ba (tầng chẵn) để hai tầng liền nhau cùng boss vẫn khác đôi.
+        // Địch quy về sức tướng Khá như đảo 70 ải (buff = hệ số độ hiếm × (1 + buff của tầng) − 1), để độ khó các tầng không lệch theo
+        // tướng hiếm của hệ. s null (golden, công cụ): chỉ theo cấp
+        public static StageDef CaveStage(GameData d, Elem z, int tier, SaveData s = null)
         {
             var t = d.Cfg.cave.tiers[tier];
-            var hs = d.Heroes.Where(h => h.elem == z).ToList();
+            var hs = Badges.Pool(d, z, t.level, s);
             var st = new StageDef { id = 2000 + d.Zone(z).order * 10 + tier, zone = z, idx = tier + 1, name = Loc.F("Hang {0}", t.Name), kind = StageKind.Boss };
-            string boss = hs[tier % hs.Count].id, mate = hs[(tier + 1) % hs.Count].id;
+            int rest = hs.Count - 1;
+            string boss = hs[rest].id, mate = rest <= 0 ? boss : hs[rest - 1 - (rest >= 2 ? tier % 2 : 0)].id;
             st.enemies.Add(new StageEnemy { hero = boss, level = t.level, boss = true, buff = Badges.NormBuff(d, boss, t.buff) });
             st.enemies.Add(new StageEnemy { hero = mate, level = Math.Max(1, t.level - 2), boss = false, buff = Badges.NormBuff(d, mate, t.buff) });
             return st;

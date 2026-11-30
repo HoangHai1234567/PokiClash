@@ -1,0 +1,9 @@
+﻿﻿Từ 0 cúp, đánh hết vé mỗi ngày, thắng / thua bằng trận máy thật + 10 %:
+  cấp  15: T1: 12 cúp (Đồng), hạng 28, thắng 34%, xu 279+30 | T2: 63 cúp (Đồng), hạng 24, thắng 45%, xu 357+30 | T3: 73 cúp (Đồng), hạng 29, thắng 45%, xu 347+30
+  cấp  30: T1: 253 cúp (Bạc), hạng 12, thắng 60%, xu 435+60 | T2: 303 cúp (Bạc), hạng 23, thắng 48%, xu 399+60 | T3: 265 cúp (Bạc), hạng 31, thắng 42%, xu 363+60
+  cấp  60: T1: 818 cúp (Vàng), hạng 1, thắng 91%, xu 815+250 | T2: 851 cúp (Vàng), hạng 24, thắng 48%, xu 476+100 | T3: 729 cúp (Vàng), hạng 37, thắng 37%, xu 384+100
+  cấp  60 +QC: T1: 812 cúp (Vàng), hạng 1, thắng 80%, xu 1077+250 | T2: 811 cúp (Vàng), hạng 24, thắng 44%, xu 713+100 | T3: 731 cúp (Vàng), hạng 34, thắng 42%, xu 700+100
+  cấp 100 +QC: T1: 1365 cúp (Bạch Kim), hạng 1, thắng 92%, xu 1264+300 | T2: 1383 cúp (Bạch Kim), hạng 26, thắng 46%, xu 867+150 | T3: 1417 cúp (Kim Cương), hạng 27, thắng 44%, xu 777+220
+  cấp 150 +QC: T1: 1672 cúp (Kim Cương), hạng 1, thắng 100%, xu 1355+370 | T2: 2241 cúp (Cao Thủ), hạng 4, thắng 66%, xu 1315+340 | T3: 2111 cúp (Cao Thủ), hạng 30, thắng 42%, xu 916+300
+  cấp 200 +QC: T1: 1672 cúp (Kim Cương), hạng 1, thắng 100%, xu 1355+370 | T2: 3035 cúp (Huyền Thoại), hạng 1, thắng 91%, xu 1710+550 | T3: 3186 cúp (Huyền Thoại), hạng 4, thắng 69%, xu 1488+440
+Core.dll OK 

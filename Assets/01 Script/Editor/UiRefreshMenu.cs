@@ -20,7 +20,7 @@ namespace PokiClash.EditorTools
         const string AppPath = "Assets/04 Prefabs/App/App.prefab";
         const string WoodPath = "Assets/03 Art/Boot/boot_ban_go.png";
         public const string TapePath = "Assets/03 Art/Kit/ui_bang_keo_ten.png";
-        static readonly string[] PageScreens = { "Heroes", "Cards", "Notebook", "Badges" }; // Trang trại, Hang Tiềm Năng (CaveStageMenu, 2026-11-27) là cảnh thật, không có trang giấy
+        static readonly string[] PageScreens = { "Heroes", "Cards", "Notebook" }; // Trang trại, Hang Tiềm Năng (CaveStageMenu, 2026-11-27), Đền Huy Hiệu (BadgeTempleMenu, 2026-11-30) là cảnh thật, không có trang giấy
         static readonly string[] DeskScreens = { "Machine" };
 
         // trang giấy: cách mép khung 12, đỉnh ngay dưới thanh trên, đáy tràn xuống quá mép màn
@@ -41,6 +41,7 @@ namespace PokiClash.EditorTools
                 return;
             }
             foreach (var s in PageScreens) PatchScreen(s, wood, true);
+            CardsDarkMenu.Apply(); // Sổ thẻ nền tối kiểu cửa hàng (2026-11-30): đè lại trang giấy vừa dựng
             foreach (var s in DeskScreens) PatchScreen(s, wood, false);
             PatchTopBar(tape);
             AssetDatabase.SaveAssets();

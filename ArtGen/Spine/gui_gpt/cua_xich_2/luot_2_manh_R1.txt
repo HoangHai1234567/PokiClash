@@ -1,0 +1,16 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\M_R1.png: the OLD PIECE, 1536x1024, white background: one piece (or two) of our first-form character, drawn alone at its exact place and size on the canvas: this gives the PLACE and the SIZE.
+image 2 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\L1_duyet.png: the FIRST FORM of our character, 1536x1024, white background, at the same place and scale as image 1: shows where the piece belongs on the body (a small slate iron beast facing right).
+image 3 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\L1_duyet.png: the EVOLVED form of our character (approved design), drawn at a slightly different place and scale: take ONLY the new LOOK of the piece from it (shape changes, colours, saw-tooth edges, hand-drawn style), not its position.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\M_R1.png
+If a file with that name already exists, save as M_R1_2.png, M_R1_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw ONLY the ONE piece described below, in its NEW look, on a pure-white canvas at the place of the old piece of image 1 (if your picture were laid over image 2, the piece must sit on its old place). Nothing else: no body, no other pieces. ONE CLOSED SHAPE with the ink outline all the way round; the parts hidden behind other things on the body are drawn too.
+
+THE PIECE:
+the FRONT PART OF THE HEAD SHELL (the middle armour band and the front armour band together as ONE piece). New look as in image 3: dark gunmetal #3A3D44; the back (left) edge of each of the two bands is a row of SHARP light-grey saw teeth #A9A5A1 leaning backward; the front band's lower edge is a very heavy scowling BROW with a deep V-shaped notch pointing down, at the same place as the small notch in image 1 (it sits right above the eye and cuts across the top half of the eye), and the shell ends at the cheek in a short edge above the snout as in image 1. Same place and about the same size as the old piece in image 1. Draw it complete as one closed shape; its left edge, where it lies over the back band and the horn, is a band edge with saw teeth.
+
+STYLE: exactly the style of image 3: wobbly dark-brown ink outline (#2B2118, about 7 px), thin ink lines for the few inner lines, every area ONE flat colour with visible crayon hatching. No shading, no highlights, no gradients, no glow, no shadows. Simple: no rivets, cracks, scratches or extra spikes.
+
+CANVAS: landscape 1536x1024, pure-white background (#FFFFFF), no ground line, no labels, no frame, nothing added.

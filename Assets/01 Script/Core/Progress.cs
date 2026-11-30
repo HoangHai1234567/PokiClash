@@ -223,6 +223,20 @@ namespace PokiClash.Core
             if (!CanEvolve(s, d, hero)) return false;
             s.evoStones -= EvolveCost(s, d, hero).stones;
             s.Hero(hero).star++;
+            s.Hero(hero).look = 0; // dạng hiển thị: tiến hóa thì hiện hình mới (chọn lại hình cũ ở thanh tiến hóa)
+            return true;
+        }
+
+        // dạng hiển thị (người dùng dặn 2026-11-30, StarTier.ShowStar): hiện hình của bậc tier (0..bậc đang ở) thay hình bậc đang ở;
+        // chọn đúng bậc đang ở là về mặc định (theo sao). false nếu chưa có tướng hoặc bậc chưa tới.
+        public static bool SetLook(SaveData s, GameData d, string hero, int tier)
+        {
+            var p = s.Hero(hero);
+            var h = d.Hero(hero);
+            if (p == null || h == null || !p.owned || tier < 0) return false;
+            int cur = StarTier.TierOf(d.Cfg, h, p.star);
+            if (tier > cur) return false;
+            p.look = tier == cur ? 0 : tier + 1;
             return true;
         }
 

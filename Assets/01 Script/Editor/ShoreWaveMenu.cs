@@ -51,7 +51,7 @@ namespace PokiClash.EditorTools
 
         // parentName: khung ảnh đảo (mặt nạ phủ khung này nới Pad); seaName: lớp biển lát của màn (con của parent); below: con đặt lớp
         // sóng ngay trước (null: ngay sau lớp biển)
-        static void Patch(string prefab, string name, string parentName, string seaName, string below)
+        internal static void Patch(string prefab, string name, string parentName, string seaName, string below)
         {
             var mask = DataTex(Dir + name + ".png", false, 2048);
             var flow = DataTex("Assets/03 Art/Baked/Home/home_sea_flow.png", true, 256);

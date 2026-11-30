@@ -21,6 +21,7 @@ namespace PokiClash
         public BadgeRef badge; // trận thử thách của Đền Huy Hiệu (null = ải thường)
         public CaveRef cave; // trận Hang Tiềm Năng
         public UgRef ug; // trận Đấu trường ngầm của đảo Casino (GD_Claude/29_DaoCasino.md mục 6.5)
+        public ArenaRef arena; // trận Đảo Đấu Trường, xếp hạng hoặc sân tập (Core/Arena, GD_Claude/40_DaoDauTruong_PvP.md)
         public double boost; // Tiếp sức (quảng cáo battle_retry, GD_Claude/26 mục 7.3): + phần trăm công và máu cả đội ta trong trận này
     }
 
@@ -59,6 +60,9 @@ namespace PokiClash
         BadgeRef badge;
         CaveRef cave;
         UgRef ug;
+        ArenaRef arena;
+        ArenaBattleHud hud; // trận xếp hạng Đảo Đấu Trường: đồng hồ lượt, đồng xu (ArenaBattleHud)
+        float foeLeft; // giây còn lại trong lượt của đối thủ đấu trường
         UgEntry ugEntry;
         // nhịp trận (người dùng 2026-11-03: đánh và animation nhanh như lúc chạy thử, ×3 cũ). 2026-11-04 bỏ nấc tốc độ ×2, ×3: lúc ra
         // đòn sân tự chậm lại cho rõ animation (StageView), ngoài lúc đó chạy nhịp này. 2026-11-09: animation tướng về tốc độ gốc, nhịp này
@@ -90,9 +94,11 @@ namespace PokiClash
             ug = args.ug;
             ugEntry = ug != null ? Underground.EntryAt(d, ug.tier, ug.day) : null;
             if (ug != null && ugEntry == null) ug = null; // dữ liệu đổi: đánh như ải thường
-            stage = ug != null ? Underground.Stage(d, ugEntry, ug.tier)
-                : cave != null ? Potential.CaveStage(d, cave.zone, cave.tier)
-                : badge != null ? Badges.Stage(d, badge.zone, badge.tier, badge.i) : d.Stage(args.stageId) ?? d.Stage(1);
+            arena = args.arena?.foe != null && args.arena.foe.team.Count > 0 ? args.arena : null;
+            stage = arena != null ? Arena.Stage(d, arena.foe)
+                : ug != null ? Underground.Stage(d, ugEntry, ug.tier)
+                : cave != null ? Potential.CaveStage(d, cave.zone, cave.tier, save)
+                : badge != null ? Badges.Stage(d, badge.zone, badge.tier, badge.i, save) : d.Stage(args.stageId) ?? d.Stage(1);
             zone = d.Zone(stage.zone);
             int slots = Progress.TeamSlots(save);
             if (ug != null) slots = Math.Min(slots, Underground.TeamLimit(ugEntry)); // luật ngày "mỗi bên một tướng"
@@ -108,13 +114,22 @@ namespace PokiClash
                     mb.mods = new StatMods { hpPct = (o?.hpPct ?? 0) + args.boost, atkPct = (o?.atkPct ?? 0) + args.boost, defPct = o?.defPct ?? 0, spd = o?.spd ?? 0 };
                 }
             if (ug != null) Underground.ApplyRule(d, ugEntry.rule, mine, false);
-            var foe = ug != null ? Underground.Enemy(d, ugEntry) : Teams.Enemy(stage, d);
+            var foe = arena != null ? Arena.Enemy(d, arena.foe) : ug != null ? Underground.Enemy(d, ugEntry) : Teams.Enemy(stage, d);
             b = Battle.Create(d, mine, foe, seed, unlock, Math.Max(unlock, stage.enemies[0].level));
             if (args.boost > 0) App.Toasts.Show(Loc.F("Tiếp sức: +{0}% công và máu", Math.Round(args.boost * 100)), App.Art.Icon("fist"));
             // trận hướng dẫn người mới (trận gương, trận 2 ở đảo mình khắc): thẻ rút sẵn, khoá thua ngầm (GD_Claude/25_FTUE.md)
-            if (badge == null && cave == null && ug == null) b.script = Tutorial.BattleFor(save, d, stage);
-            view.Init(b, zone, badge == null && cave == null && ug == null ? stage : null);
+            if (badge == null && cave == null && ug == null && arena == null) b.script = Tutorial.BattleFor(save, d, stage);
+            view.Init(b, zone, badge == null && cave == null && ug == null && arena == null ? stage : null);
             view.Stage.speed = Pace;
+            // đấu trường xếp hạng như PvP thật (2026-11-30): tung đồng xu chọn bên đi trước, bù lượt đầu cho bên đi sau, đồng hồ lượt
+            if (arena != null && !arena.practice)
+            {
+                var ac = Arena.C(d);
+                if (ac.randomFirst) b.first = new Rng(seed ^ 0x9E3779B9u).Chance(0.5) ? 1 : 0;
+                b.openPicks = ac.openPicks;
+                hud = ArenaBattleHud.Spawn(view.Overlay);
+                if (hud) Guide.Mark(ArenaGuide.KTimer, hud.Timer);
+            }
             view.Stage.Epic = EpicOf();
             FastForward(1);
             view.AutoBtn.SetOnClick(ToggleAuto);
@@ -163,6 +178,7 @@ namespace PokiClash
         float EpicOf()
         {
             var d = App.Data;
+            if (arena != null) return Mathf.Clamp01(0.4f + 0.12f * arena.slot);
             if (ug != null) return Mathf.Clamp01(0.35f + 0.13f * ug.tier);
             if (cave != null)
                 return Mathf.Clamp01(0.25f + 0.75f * cave.tier / Mathf.Max(1f, d.Cfg.cave.tiers.Count - 1));
@@ -226,6 +242,18 @@ namespace PokiClash
             float te = Time.realtimeSinceStartup;
             while (alive && (view.Stage.IsEntering(0) || view.Stage.IsEntering(1)) && Time.realtimeSinceStartup - te < 2.4f / fast) yield return null;
             if (!alive) yield break;
+            // đấu trường xếp hạng: tung đồng xu, đối thủ chào
+            if (hud)
+            {
+                yield return hud.Coin(b.first, b.openPicks);
+                if (!alive) yield break;
+                // trận xếp hạng đầu: gà MC nói luật đi trước (chờ nghe xong rồi mới chia bài)
+                if (ArenaGuide.CoinTip(b.first, b.openPicks))
+                    while (alive && Guide.Pending(ArenaGuide.Coin)) yield return null;
+                if (!alive) yield break;
+                string hi = ArenaBattleHud.Greeting();
+                if (hi != null) view.Stage.Text(1, hi, "#fff2c4", 24);
+            }
             startedAt = Time.realtimeSinceStartup;
             yield return player.PlayAll(b.StartBattle());
             while (alive && b.phase != Phase.Over)
@@ -280,9 +308,12 @@ namespace PokiClash
         {
             if (!view.Intro || !view.Intro.Ready) yield break;
             var d = b.Data;
-            int foePower = TeamPower.Of(d.Cfg, d, Teams.Enemy(stage, d));
+            int foePower = arena != null ? Arena.Power(d, arena.foe) : TeamPower.Of(d.Cfg, d, Teams.Enemy(stage, d));
             int minePower = TeamPower.Of(d.Cfg, d, Teams.Player(App.Save.Data, team, d));
-            yield return view.Intro.Play(Loc.F("{0} · Ải {1}", zone.name, stage.idx), stage.name, Members(0), Members(1), minePower, foePower);
+            string head = arena == null ? Loc.F("{0} · Ải {1}", zone.name, stage.idx)
+                : arena.practice ? Loc.T("Sân tập")
+                : Loc.F("Đấu trường · {0} · {1} cúp", Arena.Tier(d, arena.foe.pts).Name, NumFmt.Short(arena.foe.pts));
+            yield return view.Intro.Play(head, stage.name, Members(0), Members(1), minePower, foePower);
         }
 
         // tướng một phe cho màn VS (dạng theo sao như trên sân)
@@ -339,17 +370,41 @@ namespace PokiClash
             view.RenderOffer(auto);
             view.RenderBottom(auto);
             TutorTurn();
+            // đấu trường xếp hạng: đồng hồ lượt (chỉ chạy lúc bấm được), hết giờ thì máy chọn nốt lượt
+            float left = hud ? Arena.C(App.Data).turnSeconds : 0;
+            if (hud)
+            {
+                hud.TurnStart(0, left);
+                ArenaGuide.TimerTip(); // lượt đầu của trận xếp hạng đầu: khoanh đồng hồ
+            }
             while (alive && waitingPick)
             {
                 // bật tự chơi giữa lúc chiêu đang chiếu (hoặc thẻ còn đang bay vào hàng) thì chờ xong
                 if (auto && !busy && view.Flying == 0)
                 {
                     waitingPick = false;
+                    if (hud) hud.TurnEnd();
                     yield return AiPicking();
                     yield break;
                 }
+                // lớp phủ hướng dẫn đang chặn chạm (lời gà MC, bước ép): đồng hồ đứng
+                if (hud && WaitingPlayer && !Guide.Blocking)
+                {
+                    left -= Time.unscaledDeltaTime * fast;
+                    hud.TurnTick(left);
+                    if (left <= 0)
+                    {
+                        hud.TimeUp();
+                        view.Stage.Text(0, Loc.T("Hết giờ! Máy chọn nốt lượt này"), "#ff8a7a", 22);
+                        waitingPick = false;
+                        yield return AiPicking();
+                        hud.TurnEnd();
+                        yield break;
+                    }
+                }
                 yield return null;
             }
+            if (hud) hud.TurnEnd();
         }
 
         // Chọn thẻ (GameFeel 1.14, 2.4, 6.5; 2026-11-16): logic chạy ngay lúc chạm (Battle.Pick), hình đuổi theo (BattleView.FlyToSlot).
@@ -455,11 +510,23 @@ namespace PokiClash
             view.RenderBottom(auto);
             if (side == 1) view.RenderFoeThinking();
             else view.RenderOffer(true);
+            // đối thủ đấu trường xếp hạng "suy nghĩ" như người (đồng hồ lượt của nó chạy)
+            bool think = side == 1 && hud;
+            if (think)
+            {
+                foeLeft = Arena.C(App.Data).turnSeconds;
+                hud.TurnStart(1, foeLeft);
+                yield return FoeThink(true);
+            }
             yield return W(420);
             int sw = BattleAi.SwapChoice(b);
             if (sw >= 0) yield return player.PlayAll(b.Swap(sw));
+            bool firstAct = true;
             while (alive && b.phase == Phase.Picking)
             {
+                if (think && !firstAct) yield return FoeThink(false);
+                firstAct = false;
+                if (!alive || b.phase != Phase.Picking) break;
                 var inn = BattleAi.Innate(b);
                 if (inn.HasValue)
                 {
@@ -527,6 +594,25 @@ namespace PokiClash
             }
             // lá cuối còn bay vào hàng: chờ chạm rồi mới ra đòn
             while (alive && view.Flying > 0) yield return null;
+            if (think) hud.TurnEnd();
+        }
+
+        // đối thủ đấu trường nghĩ: đầu lượt thinkMin..thinkMax giây (thỉnh thoảng slowMin..slowMax), mỗi lần chọn pickMin..pickMax; không
+        // bao giờ để hết giờ. Thời gian chỉ là nhịp màn hình (UnityEngine.Random), không đụng hạt giống trận.
+        IEnumerator FoeThink(bool start)
+        {
+            var c = Arena.C(App.Data);
+            float sec = start
+                ? (UnityEngine.Random.value < c.slowChance ? UnityEngine.Random.Range((float)c.slowMin, (float)c.slowMax)
+                    : UnityEngine.Random.Range((float)c.thinkMin, (float)c.thinkMax))
+                : UnityEngine.Random.Range((float)c.pickMin, (float)c.pickMax);
+            sec = Mathf.Min(sec, foeLeft - 2);
+            for (float u = 0; u < sec && alive; u += Time.unscaledDeltaTime * fast)
+            {
+                foeLeft -= Time.unscaledDeltaTime * fast;
+                if (hud) hud.TurnTick(foeLeft);
+                yield return null;
+            }
         }
 
         // ---------- hướng dẫn người mới (GD_Claude/25_FTUE.md chặng B, C, D) ----------
@@ -610,15 +696,20 @@ namespace PokiClash
         public void Menu()
         {
             var dlg = App.Modals.Open(pausePrefab);
-            dlg.Show(Loc.F("{0} · Ải {1}: {2}", zone.name, stage.idx, stage.name), () =>
+            // đấu trường: tên đối thủ; trận xếp hạng ghi rõ bỏ trận là thua (cúp bị trừ, vé đã dùng)
+            string title = arena == null ? Loc.F("{0} · Ải {1}: {2}", zone.name, stage.idx, stage.name)
+                : arena.practice ? Loc.F("Sân tập: {0}", arena.foe.name)
+                : Loc.F("Đấu trường: {0} · bỏ trận là thua", arena.foe.name);
+            dlg.Show(title, () =>
             {
                 Stop();
                 LogBattle("bo");
                 App.Save.Data.stats.battles++;
                 App.Save.Save();
-                if (badge != null) App.Router.Go(SceneIds.Badges, badge.zone);
+                if (badge != null) App.Router.Go(SceneIds.Badges, new BadgeBack { zone = badge.zone, tier = badge.tier, i = badge.i });
                 else if (cave != null) App.Router.Go(SceneIds.Cave);
                 else if (ug != null) App.Router.Go(SceneIds.CasinoUnderground);
+                else if (arena != null) ArenaResult.Forfeit(arena); // bỏ trận xếp hạng tính thua, về sân đấu
                 else App.Router.Go(SceneIds.Zone, stage.zone);
             });
         }
@@ -651,6 +742,11 @@ namespace PokiClash
             if (cave != null)
             {
                 yield return CaveFinish(win);
+                yield break;
+            }
+            if (arena != null)
+            {
+                yield return ArenaResult.Run(b, arena, stage, team, resultPrefab);
                 yield break;
             }
             if (ug != null)

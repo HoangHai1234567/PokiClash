@@ -154,8 +154,10 @@ namespace PokiClash.Tests
             Assert.AreEqual(3, StarTier.Tiers(d.Hero("hai_long")));
             Assert.AreEqual(new[] { 11, 13, 16, 18, 20 }, StarTier.Stops(cfg, d.Hero("hai_long")).Skip(10).ToArray());
             Assert.AreEqual(2, StarTier.Tiers(d.Hero("ho_kim_cuong")), "Bùn Ngoạm: hai dạng từ 2026-11-28 (trước đó mẫu dòng 1 dạng)");
-            Assert.AreEqual(1, StarTier.Tiers(d.Hero("phi_thuong")), "Thiết Cưa: hai dạng cùng hình, chờ vẽ dạng 2");
-            Assert.AreEqual(new[] { 1, 6, 11, 15, 20 }, StarTier.Stops(cfg, d.Hero("phi_thuong")), "dòng 1 bậc: Đồng 1–5 trải sao tổng 1..20");
+            Assert.AreEqual(2, StarTier.Tiers(d.Hero("phi_thuong")), "Thiết Cưa: hai dạng từ 2026-11-30 (rig cua_xich_2; trước đó mẫu dòng 1 dạng)");
+            Assert.AreEqual(new[] { 1, 2, 3, 4, 5, 6, 10, 13, 17, 20 }, StarTier.Stops(cfg, d.Hero("phi_thuong")));
+            Assert.AreEqual(1, StarTier.Tiers(d.Hero("phu_van")), "Sơn Viên: hai dạng cùng hình (quy_nui_1)");
+            Assert.AreEqual(new[] { 1, 6, 11, 15, 20 }, StarTier.Stops(cfg, d.Hero("phu_van")), "dòng 1 bậc: Đồng 1–5 trải sao tổng 1..20");
         }
 
         // tướng đứng trên nút ải ở màn đảo: boss, không thì địch cấp cao nhất, bằng cấp thì độ hiếm; boss tiến hóa hiện dạng 1

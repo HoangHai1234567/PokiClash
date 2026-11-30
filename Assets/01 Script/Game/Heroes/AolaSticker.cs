@@ -7,6 +7,10 @@
 // Lava đâm giáo): camera bám xương move của rig (AolaActor.Follow), ảnh dời ngược lại đúng chừng đó nên trên màn không đổi gì; clip vươn
 // xa hơn khung (AtomikAsset.fit) thì camera lùi ra trong lúc clip chạy, viền giấy chia lại cho dày như cũ. Rect là khung ngoài cho nơi
 // gọi đặt chỗ, đổi tỉ lệ, bật tắt; ảnh là con của nó, sticker tự dời.
+// Bóng dưới chân (người dùng 2026-11-30): ô bóng shader PokiClash/UIFootShadow (UI/FootShadow) là con đầu của Rect, nằm sau ảnh, tâm ở chân;
+// rộng theo thân ở dáng đứng (đo một lần lúc dựng), đi theo thân trên mặt đất (xương move), co và nhạt khi thân rời đất. Bóng vẽ sẵn
+// trong rig (hình aola) luôn tắt để không có hai bóng và bóng không bị viền giấy. Nơi có bóng riêng (sân đấu, đội hình, thú ở Nhà) hoặc
+// không muốn bóng (màn boot, màn mở khoá, màn VS) gọi HideShadow.
 using System.Collections.Generic;
 using PokiClash.Core;
 using PokiClash.Game;
@@ -64,6 +68,11 @@ namespace PokiClash
         float stageHeight; // chiều cao dáng đứng trên sân (đơn vị web)
         int seenVersion = -1, lastShot = -1000; // AolaActor.Version lúc chụp gần nhất, khung (Time.frameCount) chụp gần nhất
         bool camDirty = true; // khung camera vừa dời: chụp lại
+        // bóng dưới chân: ô bóng, đã tắt chưa, rộng (theo chiều cao dáng đứng) và độ lệch ngang khỏi chân của thân ở dáng đứng
+        Image shadow;
+        bool shadowOff;
+        float shadowW = ShadowDefW, shadowX;
+        const float ShadowDefW = 0.85f, ShadowMinW = 0.45f, ShadowMaxW = 1.5f, ShadowK = 0.85f, ShadowMaxX = 0.25f;
 
         // clip đi bộ của rig .atomik (màn Nhà: tướng đi lại; dạng chưa có clip này thì nơi gọi dùng dáng đứng)
         public const string Walk = "walk";
@@ -90,6 +99,7 @@ namespace PokiClash
             go.name = "aola_" + hero.id;
             actor.Manual = true;
             actor.SplitFx = true;
+            actor.HideShadow = true; // bóng vẽ trong rig (hình aola): thay bằng ô bóng shader dưới chân
             if (!actor.LoadForm(form, 1f, flip, 0))
             {
                 Object.Destroy(go);
@@ -124,6 +134,7 @@ namespace PokiClash
             s.Rect.anchorMin = s.Rect.anchorMax = new Vector2(0.5f, 0);
             s.Rect.pivot = new Vector2(0.5f, FootV);
             s.Rect.sizeDelta = new Vector2(uiHeight * span, uiHeight * span);
+            s.MakeShadow(); // con đầu: nằm sau ảnh
             s.img = new GameObject("anh", typeof(RectTransform)).AddComponent<RawImage>();
             var ir = s.img.rectTransform;
             ir.SetParent(s.Rect, false);
@@ -143,6 +154,39 @@ namespace PokiClash
             if (actor.HasPlainFx) s.MakeFxLayer(px, baseMat);
             return s;
         }
+
+        // ô bóng dưới chân (con đầu của Rect, tâm ở chân). Rộng theo thân ở dáng đứng: dựng một khung idle để đo hình vẽ (rig .atomik);
+        // thân lệch khỏi chân (đuôi dài một bên) thì bóng lệch theo một nửa chừng đó. Hình aola: rộng mặc định.
+        void MakeShadow()
+        {
+            shadow = FootShadow.Create(Rect, new Vector2(0.5f, FootV));
+            if (!shadow) return;
+            if (actor.IsAtomik)
+            {
+                actor.ShowTime(AolaActor.Idle, 0, true);
+                if (actor.Drawn(out var lo, out var hi) && hi.y < AolaActor.FxLift * 0.5f)
+                {
+                    shadowW = Mathf.Clamp((hi.x - lo.x) * ShadowK, ShadowMinW, ShadowMaxW);
+                    shadowX = Mathf.Clamp(((lo.x + hi.x) / 2 - actor.Follow.x) * 0.5f, -ShadowMaxX, ShadowMaxX);
+                }
+            }
+            PlaceShadow(1);
+        }
+
+        // bóng nằm trên mặt đất dưới thân (theo xương move như ảnh, cùng giới hạn MaxFollowX); thân rời đất thì co và nhạt
+        void PlaceShadow(float alpha)
+        {
+            if (!shadow || shadowOff) return;
+            float lift = follow.y;
+            float w = shadowW * uiHeight * FootShadow.Shrink(lift);
+            var r = shadow.rectTransform;
+            r.sizeDelta = new Vector2(w, w * FootShadow.Flat);
+            r.anchoredPosition = new Vector2((Mathf.Clamp(follow.x, -MaxFollowX, MaxFollowX) + shadowX) * uiHeight, 0);
+            shadow.color = FootShadow.Tint(alpha * FootShadow.Fade(lift));
+        }
+
+        // độ cao thân rời đất do chính clip của rig (xương move nhấc lên), theo chiều cao dáng đứng: sân đấu cộng vào cú nhảy của sân
+        public float RigLift => follow.y;
 
         void MakeFxLayer(int px, Material baseMat)
         {
@@ -484,6 +528,7 @@ namespace PokiClash
             Fit(actor.HasClip(shown) ? shown : AolaActor.Idle, t);
             Frame();
             SyncCamera();
+            PlaceShadow(alpha);
             img.color = new Color(Tint, Tint, Tint, alpha);
             if (mat)
             {
@@ -502,8 +547,13 @@ namespace PokiClash
             }
         }
 
-        // bỏ bóng dưới chân (màn boot)
-        public void HideShadow() => actor.HideShadow = true;
+        // bỏ bóng dưới chân: nơi có bóng riêng (sân đấu, đội hình, thú ở Nhà) hoặc không vẽ bóng (màn boot, màn mở khoá, màn VS)
+        public void HideShadow()
+        {
+            actor.HideShadow = true;
+            shadowOff = true;
+            if (shadow) shadow.gameObject.SetActive(false);
+        }
 
         // khung bao của clip đo lúc nhập (AolaActor.Extent): |x| lớn nhất, đỉnh, đáy theo chiều cao dáng đứng, gốc ở chân; false: hình aola
         // hoặc rig chưa có số đo. Màn mở khoá tướng dùng để chọn clip bật ra không tràn trang.

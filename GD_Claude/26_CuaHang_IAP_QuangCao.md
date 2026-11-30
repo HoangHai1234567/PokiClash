@@ -1044,3 +1044,21 @@ Lượt sửa cùng ngày (người dùng xem ảnh popup chọn gói):
   hai ô cạnh nhau: "QUÀ ĐÃ NHẬN" (lá, nhãn "Miễn phí", quà vừa vào túi) và Gói Trở Lại (hồng); dưới: "Quà trở lại đã vào túi!" + nút giá.
   Mọi popup bán của OfferPopup giờ đều nền tối toàn màn; khung bản 3 chỉ còn là đường lui. Tour `OfferGroupTour` chụp thêm Lọ Bi,
   Hết bi lần đầu, quà trở lại.
+
+### Popup Chuỗi Quà đường rắn (2026-11-30)
+
+Người dùng chê tờ danh sách cũ ("xấu quá, không rõ phần thưởng": icon nhỏ góc trái, mảng màu trống, chữ "Ô 1"). Chuỗi Quà chuyển sang
+`OfferPopup.ShowChain` (cùng prefab `Dialogs/PopUuDai`, nền tối như popup chọn một gói); `ShopSheet.OpenChain` và popup `chain` (sảnh, hàng
+popup) đều mở bản này, tờ cũ chỉ còn làm đường lui.
+- Đầu: hình ba hộp quà xích nối (`uu2_chain`), băng tên chuỗi, viên đỏ đồng hồ, dòng luật "Nhận ô đang sáng để mở ô kế tiếp!".
+- 8 ô nối thành đường rắn 3 cột (hàng chẵn trái → phải, hàng lẻ phải → trái) bằng mũi tên thẳng vẽ tay `Shop/v3/mui_ten_thang.png`
+  (`ArtGen/Shop/v3/ve_fx_pop.py arrow_straight`), học lưới ô nối mũi tên gói chuỗi Critters (mục 1.7). Ô cuối chiếm phần còn lại của hàng:
+  vàng, "QUÀ LỚN", quầng + tia (cụm `fx_ngay3`).
+- Màu ô: miễn phí lá + nhãn "MIỄN PHÍ"; trả tiền nóng dần theo bậc giá (trời → nho → cam → dung nham) + ruy băng "Giá trị ×N" chìa mép trên.
+- Món to (một món 176, hai món cạnh nhau ~132, ô cuối ~178), chạm món hiện tên + số (toast).
+- Trạng thái: ô tới lượt viền vàng + quầng thở, nút "Nhận miễn phí" / giá thở, mũi tên ra khỏi ô nhích; ô đã nhận mờ + dấu tích, dải đáy
+  "Đã nhận" / "Đã mua"; ô chưa mở giữ màu (tối 30%, món vẫn rõ) + ổ khoá + giá trong dải đáy. Nhận xong vẽ lại tại chỗ: dấu tích đập
+  xuống, ô kế bật lên (không đóng popup).
+- Khung ô (người dùng chê "outline chưa đẹp và chưa nổi bật"): khung 9 mảnh `Shop/v3/vien_o_chuoi.png` (`ArtGen/Shop/v3/ve_o_tron.py
+  vien_o_chuoi`) đè lên ô, chìa ra ngoài 8 px: viền mực tay + dải giấy sáng dày 14 + nét mực mảnh trong. Màu dải: ô chưa mở nhạt theo màu
+  ô (pha trắng 50%), ô tới lượt vàng sáng lên theo nhịp thở (thay viền vàng sau ô cũ), ô đã nhận xám. Lề món 18 cho khỏi đè khung.

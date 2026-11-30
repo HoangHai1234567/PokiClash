@@ -1,0 +1,620 @@
+{
+ "thach_giai_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 91,
+  "t": "18:08:04"
+ },
+ "thach_giai_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 79,
+  "t": "18:09:23"
+ },
+ "ca_den_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 91,
+  "t": "18:10:54"
+ },
+ "ca_den_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 141,
+  "t": "18:13:15"
+ },
+ "ti_tach_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 82,
+  "t": "18:14:36"
+ },
+ "ti_tach_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 183,
+  "t": "18:17:39"
+ },
+ "hai_long_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 88,
+  "t": "18:19:07"
+ },
+ "hai_long_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 102,
+  "t": "18:20:49"
+ },
+ "hai_long_3": {
+  "ok": true,
+  "engine": "codex",
+  "s": 95,
+  "t": "18:22:24"
+ },
+ "han_ngac_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 81,
+  "t": "18:23:44"
+ },
+ "han_ngac_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 78,
+  "t": "18:25:03"
+ },
+ "ha_ba_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 159,
+  "t": "18:27:41"
+ },
+ "ha_ba_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 110,
+  "t": "18:29:31"
+ },
+ "so_ngoc_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 109,
+  "t": "18:31:20"
+ },
+ "so_ngoc_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 101,
+  "t": "18:33:01"
+ },
+ "giong_bao_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 107,
+  "t": "18:34:48"
+ },
+ "giong_bao_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 80,
+  "t": "18:36:08"
+ },
+ "uyen_xa_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 91,
+  "t": "18:37:39"
+ },
+ "uyen_xa_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 86,
+  "t": "18:39:05"
+ },
+ "lien_kinh_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 163,
+  "t": "18:41:48"
+ },
+ "lien_kinh_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 111,
+  "t": "18:43:39"
+ },
+ "tien_la_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 102,
+  "t": "18:45:21"
+ },
+ "tien_la_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 80,
+  "t": "18:46:42"
+ },
+ "mam_u_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 93,
+  "t": "18:48:15"
+ },
+ "quy_lava_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 83,
+  "t": "18:50:43"
+ },
+ "quy_lava_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 79,
+  "t": "18:50:59"
+ },
+ "hoa_nhan_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 97,
+  "t": "18:51:37"
+ },
+ "kim_su_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 86,
+  "t": "18:52:25"
+ },
+ "hoa_nhan_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 110,
+  "t": "18:52:33"
+ },
+ "nham_than_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 86,
+  "t": "18:53:51"
+ },
+ "thach_de_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 86,
+  "t": "18:54:31"
+ },
+ "kim_su_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 176,
+  "t": "18:54:32"
+ },
+ "nham_than_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 134,
+  "t": "18:54:47"
+ },
+ "thach_de_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 96,
+  "t": "18:54:56"
+ },
+ "phap_lua_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 75,
+  "t": "18:55:48"
+ },
+ "tinh_hach_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 90,
+  "t": "18:56:01"
+ },
+ "quy_dao_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 137,
+  "t": "18:56:09"
+ },
+ "tinh_hach_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 107,
+  "t": "18:56:43"
+ },
+ "quy_dao_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 92,
+  "t": "18:57:20"
+ },
+ "sau_dat_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 103,
+  "t": "18:57:44"
+ },
+ "phap_lua_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 182,
+  "t": "18:57:49"
+ },
+ "dat_nung_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 104,
+  "t": "18:57:52"
+ },
+ "quai_bun_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 104,
+  "t": "18:58:28"
+ },
+ "dat_nung_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 88,
+  "t": "18:59:17"
+ },
+ "nui_lua_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 89,
+  "t": "18:59:21"
+ },
+ "hoa_ho_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 156,
+  "t": "18:59:56"
+ },
+ "hat_de_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 142,
+  "t": "19:00:06"
+ },
+ "quai_bun_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 138,
+  "t": "19:00:45"
+ },
+ "rua_lua_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 102,
+  "t": "19:01:03"
+ },
+ "rong_cat_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 135,
+  "t": "19:06:01"
+ },
+ "mam_u_3": {
+  "ok": true,
+  "engine": "codex",
+  "s": 146,
+  "t": "19:16:46"
+ },
+ "sau_dat_non": {
+  "ok": true,
+  "engine": "codex",
+  "s": 162,
+  "t": "19:06:08"
+ },
+ "nui_lua_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 102,
+  "t": "19:16:34"
+ },
+ "bom_la_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 184,
+  "t": "19:15:45"
+ },
+ "rua_lua_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 80,
+  "t": "19:16:10"
+ },
+ "phong_linh_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 145,
+  "t": "19:14:52"
+ },
+ "gac_da_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 105,
+  "t": "19:15:15"
+ },
+ "rong_cat_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 125,
+  "t": "19:05:46"
+ },
+ "hat_de_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 138,
+  "t": "19:05:49"
+ },
+ "than_lan_cat_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 136,
+  "t": "19:06:17"
+ },
+ "thu_da_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 147,
+  "t": "19:06:23"
+ },
+ "than_lan_cat_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 145,
+  "t": "19:06:30"
+ },
+ "quy_nui_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 176,
+  "t": "19:06:32"
+ },
+ "so_thach_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 161,
+  "t": "19:06:52"
+ },
+ "thu_da_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 194,
+  "t": "19:07:05"
+ },
+ "so_thach_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 91,
+  "t": "19:07:17"
+ },
+ "vua_may_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 92,
+  "t": "19:07:21"
+ },
+ "thu_phao_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 110,
+  "t": "19:15:01"
+ },
+ "vua_may_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 112,
+  "t": "19:07:53"
+ },
+ "ky_nguyen_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 83,
+  "t": "19:07:54"
+ },
+ "thu_phao_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 133,
+  "t": "19:15:26"
+ },
+ "ky_nguyen_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 148,
+  "t": "19:08:51"
+ },
+ "soi_giap_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 98,
+  "t": "19:08:55"
+ },
+ "soi_giap_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 118,
+  "t": "19:09:03"
+ },
+ "robot_co_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 153,
+  "t": "19:09:04"
+ },
+ "quy_xich_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 106,
+  "t": "19:09:07"
+ },
+ "cua_xich_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 81,
+  "t": "19:09:13"
+ },
+ "robot_co_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 179,
+  "t": "19:09:50"
+ },
+ "chien_sat_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 98,
+  "t": "19:09:56"
+ },
+ "quang_sat_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 81,
+  "t": "19:10:15"
+ },
+ "quy_xich_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 169,
+  "t": "19:10:37"
+ },
+ "moc_vuong_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 89,
+  "t": "19:10:42"
+ },
+ "tinh_sat_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 106,
+  "t": "19:10:50"
+ },
+ "quang_sat_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 113,
+  "t": "19:10:56"
+ },
+ "cua_xich_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 187,
+  "t": "19:11:01"
+ },
+ "chien_sat_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 178,
+  "t": "19:11:48"
+ },
+ "tinh_sat_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 200,
+  "t": "19:12:26"
+ },
+ "moc_vuong_d2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 156,
+  "t": "19:12:27"
+ },
+ "tho_hoang_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 104,
+  "t": "19:12:27"
+ },
+ "tho_hoang_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 99,
+  "t": "19:12:30"
+ },
+ "giac_moc_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 145,
+  "t": "19:12:41"
+ },
+ "long_vuot_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 106,
+  "t": "19:12:42"
+ },
+ "moc_vuong_d1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 195,
+  "t": "19:13:11"
+ },
+ "long_vuot_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 132,
+  "t": "19:13:13"
+ },
+ "gio_loc_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 102,
+  "t": "19:13:30"
+ },
+ "giac_moc_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 223,
+  "t": "19:14:21"
+ },
+ "gio_loc_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 136,
+  "t": "19:14:43"
+ },
+ "bom_la_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 140,
+  "t": "19:14:50"
+ },
+ "phong_linh_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 145,
+  "t": "19:14:52"
+ },
+ "gac_da_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 153,
+  "t": "19:15:15"
+ },
+ "mam_u_2": {
+  "ok": true,
+  "engine": "codex",
+  "s": 131,
+  "t": "19:16:54"
+ },
+ "hoa_ho_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 143,
+  "t": "19:17:24"
+ },
+ "nui_lua_1": {
+  "ok": true,
+  "engine": "codex",
+  "s": 162,
+  "t": "19:17:34"
+ }
+}

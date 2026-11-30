@@ -127,33 +127,9 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 276812156030455376, guid: 743b3a41c9da9954b81aff459d06be5c, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 276812156030455376, guid: 743b3a41c9da9954b81aff459d06be5c, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 276812156030455376, guid: 743b3a41c9da9954b81aff459d06be5c, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 700130905061248705, guid: 743b3a41c9da9954b81aff459d06be5c, type: 3}
       propertyPath: m_Name
       value: Badges
-      objectReference: {fileID: 0}
-    - target: {fileID: 1848251503590205486, guid: 743b3a41c9da9954b81aff459d06be5c, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1848251503590205486, guid: 743b3a41c9da9954b81aff459d06be5c, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1848251503590205486, guid: 743b3a41c9da9954b81aff459d06be5c, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5446203451701705374, guid: 743b3a41c9da9954b81aff459d06be5c, type: 3}
       propertyPath: m_LocalPosition.x

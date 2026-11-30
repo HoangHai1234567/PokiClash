@@ -1,5 +1,6 @@
 // Máy bi và thanh trên (2026-11-27, người dùng: "chưa thấy có max số bi người chơi có thể có 1 lúc, thanh fill giống trong clash of critters";
 // "ô level để nhất quán 1 kiểu ô tròn level ở màn đảo chính thôi"). Menu "PokiClash/Prefab/Máy bi: thanh túi bi, ô cấp tròn" (chạy lại được):
+// - Tủ hải trình: chạy xong gọi MachineBottomRowMenu.Apply (phần tô viên thuốc khớp lòng rãnh, 2026-11-30).
 // - Screens/Machine: "tui_bi" (vùng chữ đếm trong khung_dem, thu vào cho vừa lòng thanh) + "lap" (ảnh bo tròn, neo phải = bi / trần túi, đặt
 //   lúc chạy) nằm trên khung_dem, dưới chữ đếm; gán MachineScene.p.bagFill / bagFillImg. Học thanh "10/30" dưới nút thả của Critters.
 // - Screens/Machine: thanh kinh nghiệm to hơn (người dùng 2026-11-27: "bỏ nút ra đảo đi, làm thanh kinh nghiệm kia to lên"): rãnh khung_thanh
@@ -94,6 +95,8 @@ namespace PokiClash.EditorTools
                 so.FindProperty("p.bagFill").objectReferenceValue = fill;
                 so.FindProperty("p.bagFillImg").objectReferenceValue = img;
                 so.ApplyModifiedPropertiesWithoutUndo();
+                // tủ hải trình (có khung mốc quà): đặt lại phần tô vào lòng rãnh như menu hàng thanh dưới
+                if (parent.Find("khung_qua")) MachineBottomRowMenu.Apply(root);
                 PrefabUtility.SaveAsPrefabAsset(root, MachinePath);
                 return true;
             }

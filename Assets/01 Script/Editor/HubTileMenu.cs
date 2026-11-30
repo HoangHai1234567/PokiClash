@@ -31,6 +31,7 @@ namespace PokiClash.EditorTools
         static readonly (string icon, string sprite, Color hue)[] Cards =
         {
             ("crown", "san_den", ShopHue.Sky.fill), ("rock", "san_hang", ShopHue.Grape.fill), ("pencil", "san_so_phep", ShopHue.Mint.fill),
+            ("cards", "san_so_the", ShopHue.Gold.fill), // Sổ thẻ dời từ hàng nút đáy (2026-11-30, GD_Claude/40)
         };
 
         static string Flag => Path.GetFullPath(Path.Combine(Application.dataPath, "../Temp/hub_tile_build.flag"));

@@ -1,0 +1,31 @@
+REFERENCE IMAGES (open them in this order)
+image 1 = C:\Atomik\PokiWar\ArtGen\Cave\nen_hang_1k.png: a screen background already made for the same game (a crystal cave with a fighting platform). It fixes the DRAWING TECHNIQUE: flat colour areas filled with visible coloured-pencil / wax-crayon diagonal hatching, dark brown slightly wobbly ink outlines, no lighting at all. It also shows the stage idea: a blank stone sign high up, a big empty platform in the middle, a calm dark band at the bottom. Copy the technique, line weight and stage idea, not the cave.
+image 2 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the world map of the same game. Second reference for the hand-drawn pen-and-crayon look on paper.
+
+SAVE
+Save the finished picture as C:\Atomik\PokiWar\ArtGen\Den\nen_thuy_1k.png (if that name exists, add _2, _3 ...). Do not edit, move or delete any other file.
+
+CANVAS
+One portrait picture, aspect ratio 9:16, fills the whole canvas edge to edge (no border, no paper margin, no vignette).
+
+WHAT IT IS
+The background of a game screen: the WATER SHRINE of the Badge Temple. Pets climb to this sea temple to fight its guardian and win a big element badge. Mood: proud, ceremonial, adventurous, friendly, never scary. Drawn with the technique of image 1 (flat crayon hatching + brown ink line).
+
+The picture is an EMPTY STAGE: game characters and the user interface are added later by the game. The platform must be EMPTY, the round socket and the sign must be EMPTY.
+
+LAYOUT (y measured from the top of the picture, 0 % = top edge, 100 % = bottom edge; the picture is symmetric left / right)
+1. 0 %-18 %: the shrine roof seen from below: the wide curved eaves of a temple roof made of rounded blue-teal tiles, with a simple wave-shaped ridge, against a pale sea-blue sky. LOW DETAIL, because a game progress bar is drawn on top of this band.
+2. 19 %-26 %: centred under the eaves, a BLANK horizontal sign board fixed to the shrine wall: pale sand-beige stone with rounded ends and a thin carved border, about 54 % of the picture width wide and 6 % of its height tall, completely empty (the game writes on it).
+3. 27 %-50 %: the shrine wall (pale aqua stone blocks). In the centre, a BIG ROUND SOCKET carved into the wall like a round moon window: a thick carved ring of pale sand-beige stone decorated only with a simple repeating wave pattern, and inside the ring a perfectly round, flat, EMPTY disc of one even deep navy-teal colour (no pattern, no object inside). The whole socket (ring included) is about 44 % of the picture width wide, its centre at about 38 % from the top. Left and right of the socket: two big round pillars of blue-green stone wrapped with pink coral and green seaweed; on each outer side a small waterfall pours from a simple carved stone spout down into a pool, drawn as flat white-and-aqua stripes. A few scallop shells and starfish on the wall.
+4. 50 %-76 %: THE PLATFORM. A big round flat stone fighting platform seen from a slightly raised front view, an ellipse about 86 % of the picture width, its top surface centred at about 62 %. Pale warm sand-beige colour (the brightest large area of the picture, so the pets standing on it read clearly), clean and EMPTY, with only one simple carved ring of little wave notches near its rim. It stands in calm shallow water with a few round lily pads around its edge. Its front edge is a thick rounded stone side with two low wide steps going down toward the viewer.
+5. 76 %-100 %: foreground, calm and dark because game buttons sit on top of it: deep blue water with a few flat wave lines, big dark rounded sea rocks with a little seaweed at the left and right edges. Keep this band simple and low in detail, mostly one dark navy colour toward the bottom edge.
+
+COLOURS
+Shrine: aqua, teal and blue-green stone, blue-teal roof tiles. Accents: coral pink, seaweed green, shell cream. Socket inside: deep navy-teal. Platform and sign: pale warm sand beige. Water: aqua near the shrine, deep navy in the foreground. Limited vintage palette, strong contrast between the pale platform and the darker surroundings.
+
+RULES (strict)
+- Flat colours only: every area one even colour with crayon hatching as texture. NO lighting: no shadows, no cast shadows, no light rays, no glow or halo, no gradients, no shiny highlights, no fog, no sparkles, no reflections.
+- Dark brown ink outlines, slightly wobbly, same weight as image 1.
+- NO text, letters, numbers, runes or readable signs anywhere. The sign board stays blank.
+- No characters, no creatures, no animals, no statues of creatures, no fish anywhere. The platform is empty. The round socket is empty.
+- Do not draw any user interface, frame or logo.

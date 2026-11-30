@@ -90,3 +90,29 @@ Bối cảnh: người dùng nhờ đóng vai "một dev khác muốn đục gam
 - Build qua file lệnh: ghi `build_android` vào `Library/PokiBuild/lenh.txt` (Unity đọc trong ~1 giây), hoặc menu `PokiClash/Build/Android thử (APK)`.
 - **Bẫy:** build có Addressables bật hộp thoại modal "Build Addressables content on Player Build?" — chặn luồng, không ghi log. Phải có người ngồi cạnh bấm; hoặc đặt Addressables "Build With Player" cho khỏi hỏi.
 - Đục: script `ArtGen` (bản dùng trong phiên để ở thư mục tạm, chưa đưa vào repo) — bung APK, quét UnityPy, thử giải texture + xuất mẫu, dò `global-metadata`, đọc MonoBehaviour balance/DB, đếm `AtomikAsset`.
+
+---
+
+## 5. Đã làm sau nghiệm thu (chiều 30/11)
+
+Làm theo mục 3 "Bảo mật" (chi tiết ở [30_BaoMat_MaHoaBuild.md](30_BaoMat_MaHoaBuild.md)):
+
+| Việc | Kết quả |
+|---|---|
+| 1. Lớp 2 — che `global-metadata` | ✅ Mã hoá tệp lúc build + libil2cpp vá giải lúc nạp (il2cpp riêng ở `Library/PokiIl2cpp`, không đụng bản cài Unity). Không dùng Obfuz. |
+| 2. Mã hoá HeroDb / CardDb / ZoneDb | ✅ Blob mã hoá, tự kiểm từng trường trước khi strip |
+| 3. Bật lớp 1a | ✅ Bật mặc định, 128 ảnh hero; blob đệm nên build sau không nhập lại ảnh |
+| — BalanceConfig còn giá trị mặc định của code | ✅ strip thành bản trắng |
+| — Lớp bảo mật chỉ chạy ở bản phát hành | ✅ Giờ chạy ở mọi bản không debug, kể cả APK thử |
+| 4. Đục bản AAB release | ⬜ Vẫn cần keystore; APK thử giờ đã mang đủ lớp nên đục APK là đủ đại diện |
+
+**Đục lại** bằng `py -3 -I ArtGen/BaoMat/duc_thu.py` (script đã đưa vào repo):
+
+| Bản | LỘ |
+|---|---|
+| `PokiWar_0.5.5_26112721.apk` (27/11) | 6/6: metadata, HeroDb, CardDb, ZoneDb, BalanceConfig, 272 ảnh hero |
+| `PokiWar_0.1.0_26113011_2.apk` (30/11) | **1/6**: còn 20 atlas `goc_*` trong gói tải sau |
+
+**Cần người dùng:** cài `Build/PokiWar_0.1.0_26113011_2.apk` lên máy Android, mở game, vào trận, xem đảo/ải/thẻ/rương. Đây là lần đầu bản vá libil2cpp và dữ liệu mã hoá chạy trên máy thật (hỏng Lớp 2 thì văng ngay màn đầu).
+
+Build qua `PokiClash/Build` giờ lâu hơn vài giây (dựng il2cpp riêng một lần ~2 s, strip/trả dữ liệu); lần đầu sau khi đổi bản Unity, il2cpp biên dịch lại toàn bộ.

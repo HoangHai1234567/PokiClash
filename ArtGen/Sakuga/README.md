@@ -69,5 +69,16 @@ Người dùng: "làm các hiệu ứng này sang theme của mình, làm lại 
   lật kickflip) + đáp đầu thanh + lấp lánh. Dựng vào ChuyenTau + BootTitle bằng `SakugaKitMenu.SurfInto`; menu "Sakuga: thanh tải
   lướt sóng (ChuyenTau + BootTitle)" hoặc cờ `Temp/sakuga_song.flag` (nội dung `xem`: chỉ chụp) → `xem/tai_song.png`,
   `xem/tai_song_zoom.png`. Thanh mới dày 76 (cũ 56): khung y 50, chữ % y -17, mẹo y -76 trên giấy ghi chú.
+- Thanh tải 4 hệ còn lại (2026-11-30, người dùng: "thanh loading này có thể làm tiếp cho 4 hệ còn lại"): cùng khung thanh, cùng cách
+  chạy, tướng khởi đầu của hệ cưỡi trên mép trước: Tiểu Quỷ Lava cưỡi khiên trên sóng dung nham (Hỏa), Cầu Gai cưỡi lá trên sóng lá
+  (Mộc), Thiết Tinh cưỡi phiến tinh thể trên sóng tinh thể (Kim), Sọ Thạch cưỡi phiến đá trên sóng cát (Thổ). Làm như bản Thủy: dải 5
+  khung chính mỗi hệ (`he/<hệ>/khung_chinh/strip_1.png`, ảnh mẫu strip_B + chân dung tướng), rồi 3 tờ nền trong (mép trước 6 khung,
+  bùng nổ cuối thanh 6 khung, 6 dáng; ảnh mẫu là tờ cùng loại của bản Thủy) → `he/<hệ>/gen/`; Magnific project PokiWar, GPT 2.6 1k high,
+  16 ảnh × 95 = 1520 credit; prompt sinh bằng `he/viet_prompt.py`. `he/cat_he.py` cắt (gọi lại hàm của `song/cat_song.py`, bộ dò nét
+  mực chặt hơn vì đỏ dung nham / xanh lá đậm / nâu đất không phải mực): viền, nền kem, mặt nạ lòng dùng chung của LuotSong; lòng thanh
+  lấy khung 5 của dải hệ căn khít khung thanh Thủy, vá chỗ ván đè mép trên; dáng co theo chiều cao tướng ngồi ở khung 5 →
+  `Baked/Sakuga/Luot<Hệ>/` + `he/<hệ>/meta.json` (cả màu hạt toé), tờ soi `he/<hệ>/xem/ghep_thu.png`. `SakugaProgress` giữ 5 bộ (cây
+  "thanh", "thanh_<hệ>"), mỗi lần mở game chọn ngẫu nhiên một hệ khác hệ lần trước (PlayerPrefs `sakuga_thanh_tai_he`), cả phiên dùng
+  chung; giọt, bọt, bụi của lớp hiệu ứng theo màu chất liệu. Menu / cờ `Temp/sakuga_song.flag` như trên, tờ xem `xem/tai_song_<hệ>.png`.
 - Chỗ nên đem dùng tiếp (repo có sẵn mẫu): thông báo (trượt vào, bụi + SKID!), thanh tải (mây giông + RUMBLE, xong thì BAM!), nút xác
   nhận lớn (lõm, sao sau nút, BAM!), tooltip (CLICK!), sao đánh giá (POP!).

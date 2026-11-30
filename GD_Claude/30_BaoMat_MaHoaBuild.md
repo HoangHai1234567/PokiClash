@@ -16,13 +16,16 @@ Bắt đầu 2026-11-25. Mục tiêu: đối thủ có APK cũng khó "đục" (
 |---|---|---|
 | Lõi | PokiCrypt (AES+HMAC) | ✅ xong, test pass |
 | **4** | Mã hoá + ký **save** (chống sửa coin/gem) | ✅ xong; 11-25 vá cửa hậu JSON thô (bản phát hành chỉ nhận bản mã hoá) |
-| **3** | Mã hoá **chỉ số balance** | ✅ xong + **đã bật** (`bal.enc` đã sinh) |
-| **1a** | Mã hoá **ảnh hero dạng aola** (chân dung + atlas aola, giữ ASTC) | ✅ cơ chế xác nhận trọn 183 ảnh; strip **đang TẮT** |
+| **3** | Mã hoá **chỉ số balance** | ✅ xong; 11-30: cfg strip thành bản **trắng** (trước còn giá trị mặc định của code) |
+| **3+** | Mã hoá **HeroDb / CardDb / ZoneDb** (chỉ số tướng, thẻ, ải) | ✅ 11-30, đục thử APK: không còn đọc được |
+| **1a** | Mã hoá **ảnh hero dạng aola** trong Resources (chân dung + atlas, giữ ASTC) | ✅ 11-30 **BẬT mặc định**, 128 ảnh; còn 20 atlas `goc_*` trong gói tải sau chưa phủ |
 | **1b** | Mã hoá **atlas tướng .atomik** (135 dạng tự vẽ) | ✅ 11-25: AtomikImporter bản 9, luôn bật (cả Editor) |
-| **2** | Che **code / tên hàm** (global-metadata + chuỗi) | ⬜ cần tool Obfuz + cấu hình |
+| **2** | Che **global-metadata** (tên lớp / hàm / chuỗi) | ✅ 11-30: mã hoá tệp + libil2cpp vá giải lúc nạp; **cần thử trên máy thật** |
 | **5** | Chống **repack** (kiểm chữ ký APK) | ⬜ cần keystore phát hành |
 
-**Mọi thứ đã làm đều an toàn ngược** — chưa bật gì thì game chạy y như cũ.
+**Từ 2026-11-30 mọi bản build không debug qua menu `PokiClash/Build`** (cả APK thử) đều chạy đủ các lớp trên — bản thử cũng rời máy, và nghiệm thu phải đục đúng thứ sẽ ship. Nút Build của cửa sổ Build Profiles không chạy (không mã hoá).
+
+**Nghiệm thu:** `py -3 -I ArtGen/BaoMat/duc_thu.py [apk]` (mặc định bản mới nhất trong `Build/`) đục thử như kẻ tấn công dùng UnityPy. Bản 27/11: 6/6 mục LỘ; bản 30/11 cuối (`Build/PokiWar_0.1.0_26113011_2.apk`): **1/6** — metadata, HeroDb, CardDb, ZoneDb, BalanceConfig GIỮ; 128 ảnh hero thành blob; còn 20 atlas `goc_*` trong gói tải sau (mục D).
 
 ---
 
@@ -39,15 +42,36 @@ Bắt đầu 2026-11-25. Mục tiêu: đối thủ có APK cũng khó "đục" (
 
 ### Lớp 3 — Chỉ số balance
 - `BalanceConfigAsset` thêm `byte[] enc` + `Resolve()` (ưu tiên enc). `GameDb.Build` dùng `Resolve()`. `DataImporter` sinh enc khi chạy **`PokiClash/Nhập dữ liệu`**.
-- Build phát hành: `Editor/Build/SecureBuild.cs` strip `cfg` thô (verify enc giải được trước khi strip). Hook trong `PokiBuild` (chỉ AndroidRelease/IOS).
-- **Kiểm:** đã chạy "Nhập dữ liệu" → `bal.enc` đã có. Mở `BalanceConfig.asset` bằng AssetStudio ở bản ship: `cfg` rỗng, chỉ còn blob.
+- Lúc build: `Editor/Build/SecureBuild.cs` strip `cfg` thô (verify enc giải được trước khi strip). Hook trong `PokiBuild` (từ 11-30: mọi bản không debug).
+- 11-30: `cfg` strip thành bản **trắng** đệ quy (số 0, chuỗi rỗng, danh sách rỗng, cả lớp con). Trước dùng `new BalanceConfig()` nên giá trị mặc định trong code (danh sách rương `chest_gold`…) vẫn vào bản build — đục thử thấy.
+- `App/Dev/NotebookDev.cs` (bảng chỉnh số) đọc `balance.Resolve()` thay cho `balance.cfg` (bản build cfg trắng thì bảng chỉnh số về 0).
+- **Kiểm:** `ArtGen/BaoMat/duc_thu.py` → mục `Lớp 3 BalanceConfig` phải GIỮ.
+
+### Lớp 3+ — HeroDb / CardDb / ZoneDb (2026-11-30)
+- Đục thử 30/11 (GD_Claude/39) đọc trơn id, tên tướng, thẻ, ải, tỉ lệ rơi. Giờ ba asset mang thêm `enc` (`ISealedDb`), Editor để trống.
+- Lúc build (`SecureBuild.Strip`): chép nguyên tệp `.asset` (cả BalanceConfig) vào `Library/PokiBuild/data_backup` → chụp asset thành JSON (`PreciseJson`, luật serialize của Unity) → `PokiCrypt` nhãn `gamedb` (ràng theo tên lớp) → xoá danh sách. Build xong chép trả tệp + nhập lại; Editor tắt ngang thì lần nạp code sau tự trả (nhật ký `data_strip.txt`).
+- **Tự kiểm trước khi xoá:** giải blob bằng đúng hàm lúc chạy (`SecureDb.Open`) vào bản mới rồi so sâu từng trường với asset thô, số thực so tuyệt đối theo bit; lệch thì KHÔNG strip asset đó (log `[Bảo mật] … lệch asset`).
+- Lúc chạy: `GameDb.Build` gọi `SecureDb.Open` → giải blob, `JsonUtility.FromJsonOverwrite` vào chính asset trong bộ nhớ, vá số thực.
+- **Bẫy số thực:** JsonUtility ghi lẫn đọc chỉ đúng ~15 chữ số; stages.json có `0.44999999999999996`, `0.30000000000000004`, `0.22499999999999998` (50 chỗ, sinh từ phép nhân). Số ghi gọn ≤15 chữ số mà vẫn đúng bit thì nằm thẳng trong JSON; số còn lại kèm bảng vá `đường dẫn<TAB>bit` sau ký tự NUL, `SecureDb.Fix` đè đúng bit (chỉ đè khi giá trị đọc ra lệch ≤1e-12).
+- Sự cố lần build đầu (đã sửa): bản sao lưu bằng `Object.Instantiate` bị Unity dọn giữa build → HeroDb/CardDb kẹt trạng thái đã strip; đã dựng lại bằng "Nhập dữ liệu". Từ đó sao lưu bằng tệp. "Nhập dữ liệu" cũng xoá `enc` sót (blob chỉ có trong lúc build); Editor gặp asset còn blob thì cảnh báo.
 
 ### Lớp 1 — Ảnh hero
 - `Core/Security/TexBlob.cs`: codec raw-texture (giữ đúng format, kể cả ASTC).
 - `Game/Content/PokiArt.cs`: `LoadTexture/LoadSprite(key)` ưu tiên blob `Resources/enc/<key>.bytes`; không có thì lùi về `Resources.Load`. Đã swap: `AolaAnim.LoadAtlas/LoadPortrait`, `HeroArt.Face`.
-- `Editor/Build/ArtEncryptStrip.cs`: bước build sinh blob + dời ảnh gốc ra ngoài Resources (theo khuôn `BuildExclude`: journal + tự khôi phục khi crash; verify từng ảnh giải được trước khi dời; bỏ qua ảnh còn bị GUID tham chiếu). **Mặc định TẮT.**
+- `Editor/Build/ArtEncryptStrip.cs`: bước build sinh blob + dời ảnh gốc ra ngoài Resources (theo khuôn `BuildExclude`: journal + tự khôi phục khi crash; verify từng ảnh giải được trước khi dời; bỏ qua ảnh còn bị GUID tham chiếu). **Từ 11-30 BẬT mặc định** (menu `PokiClash/Bảo mật/Mã hoá ảnh hero khi build (bật tắt)`, lưu theo máy).
+- 11-30: blob đệm ở `Library/PokiBuild/art_cache` theo băm phụ thuộc của ảnh + nền build → build sau chỉ nhập lại ảnh mới đổi (lần đầu 128 ảnh, lần sau 0). Sửa lỗi E2 (trả ảnh khi chưa kịp dời) và dọn hẳn thư mục `enc/` rỗng sau build.
+- **Đã chạy thật 11-30:** dời 128 ảnh (số ảnh đích hiện có), build xong trả đủ, git sạch.
 - **Đã kiểm (session assets-3e, Unity thật):** menu `Bảo mật/Thử mã hoá toàn bộ ảnh hero` → **183 ĐẠT / 0 LỖI**, format `ASTC_5x5×168 + ASTC_8x8×15` (**giữ ASTC**), raw 13.3 MB → blob 13.3 MB (không phình).
-- 183 ảnh này chỉ là dạng **aola** (chân dung `*_portrait` + atlas aola `*_atlas` dưới `Heroes/Resources`). Atlas aola nằm trong gói Addressables (`ContentPacks`) thì strip Resources không phủ — xem lại khi bật strip.
+- Ảnh đích chỉ là dạng **aola** (chân dung `*_portrait` + atlas aola `*_atlas` dưới `Heroes/Resources`). **Còn hở:** 20 atlas `goc_*_atlas` của `Heroes/Forms/goc_*` nằm trong gói tải sau Addressables (`ContentPacks`, nhóm `noi_dung_*`), strip Resources không phủ (đục thử 30/11 vẫn rip được).
+
+### Lớp 2 — global-metadata (2026-11-30)
+- `Editor/Build/MetadataCrypt.cs`. Bản cài Unity (Program Files) không ghi được, nên Unity được trỏ sang bản il2cpp riêng qua biến môi trường `UNITY_IL2CPP_PATH` (PokiBuild đặt trong lúc build, trả lại sau):
+  - `Library/PokiIl2cpp/<bản Unity>/il2cpp` = bản chép il2cpp của Editor, `libil2cpp/vm/MetadataLoader.cpp` thay bằng bản biết giải mã (tệp thô vẫn nạp như cũ). Chỉ thay khi tệp gốc đúng băm SHA-256 đã soát (6000.0.73f1); đổi bản Unity mà tệp khác thì bỏ qua, log cảnh báo, metadata để thô.
+  - Có biến môi trường, Unity 6 coi thư mục là **cây mã nguồn il2cpp**: tìm `<gốc>/<công cụ>/bin/*/*/<công cụ>.exe` (il2cpp, UnityLinker, il2cpp-compile, Analytics), `<gốc>/<thư viện>/bin/**/<tfm>/<thư viện>.dll` (6 thư viện Bee), `<gốc>/build/tests/BCLExtensions/net471` (đọc từ IL của `IL2CPPUtils`). Dựng bằng hard link tới `build/deploy` (~2450 link, 2 giây, không tốn chỗ), một lần mỗi bản Unity (`poki_layout.txt`).
+- Sau khi Unity sinh project Gradle (`IPostGenerateGradleAndroidProject`): chỉ mã hoá khi mọi `libil2cpp.so` trong `jniLibs` mang dấu bản vá (`Il2CppMetaLdr/2`); mã hoá xong giải lại so từng byte. iOS: kiểm mã nguồn `MetadataLoader.cpp` trong project Xcode rồi mới mã hoá (chưa build thử iOS).
+- Định dạng: `PKM1` | nonce 8 | độ dài 4 | dữ liệu XOR dòng khoá splitmix64. Không phải mã mạnh (khoá nằm trong libil2cpp.so): chặn công cụ kéo-thả (Il2CppDumper, AssetStudio); muốn moi phải mổ .so hoặc dump bộ nhớ trên máy root.
+- **Test ngoài Unity:** `py -3 -I ArtGen/BaoMat/test_metadata.py` — dựng đoạn C++ giải mã (DLL không CRT bằng MSVC), mã hoá global-metadata thật bằng C#, giải bằng C++ so từng byte + 40 ca độ dài lẻ + tệp cụt; soát bản vá biên dịch với header libil2cpp thật bằng clang NDK (arm64, armv7). ĐẠT.
+- **Đã chạy thật 11-30:** build xong, log `Đã mã hoá global-metadata (9.7 MB, 1 libil2cpp.so đã vá)`; đục thử: metadata `PKM1`. **Chưa cài lên máy thật** — cần người dùng cài thử: game mở được là bản vá chạy đúng (hỏng thì văng ngay màn đầu).
 
 ### Lớp 1b — Atlas tướng .atomik (2026-11-25)
 - Trước: atlas là `Texture2D` con của file `.atomik` (sub-asset của `AtomikImporter`) → vào bản build/gói Addressables nguyên, AssetStudio rip thẳng 135 dạng tướng tự vẽ.
@@ -61,41 +85,30 @@ Bắt đầu 2026-11-25. Mục tiêu: đối thủ có APK cũng khó "đục" (
 
 ---
 
-## ✅ VIỆC CÒN LẠI (bạn làm tiếp)
+## ✅ VIỆC CÒN LẠI
 
-### A. Chốt Lớp 1 — bật strip + build thử (ưu tiên 1, nhanh)
-1. Menu **`PokiClash/Bảo mật/Mã hoá ảnh hero khi build (bật tắt)`** → bật (có dấu ✓).
-2. Build 1 bản **AndroidRelease** thử.
-3. Kiểm: (a) build chạy xong không lỗi; (b) sau build, 183 ảnh gốc đã được **trả lại** vào Resources (git status sạch phần đó); (c) cài APK, vào trận xem **tướng hiện hình đúng** (atlas + chân dung).
-4. Nếu đúng: mở APK bằng AssetStudio → không còn thấy ảnh atlas/portrait tướng (chỉ còn blob `enc/*.bytes` là rác mã hoá). Xong Lớp 1.
-> Phần duy nhất chưa test là lúc **dời 183 file thật trong build**. Code theo đúng khuôn `BuildExclude` của mình nên rủi ro thấp, nhưng phải build thử 1 lần để chắc. Nếu hỏng giữa chừng: lần nạp code sau `ArtEncryptStrip` tự trả ảnh về (như `BuildExclude`).
+### A. Cài APK thử lên máy Android thật (ưu tiên 1)
+Bản 30/11 chạy đủ lớp 1a, 2, 3, 3+ nhưng chưa ai mở trên máy. Kiểm: (a) game mở qua màn đầu (Lớp 2: libil2cpp vá giải được metadata); (b) vào trận, tướng hiện đúng hình + chân dung (1a, 1b); (c) màn đảo, ải, thẻ, rơi mảnh đúng như Editor (3+); (d) kinh tế, rương, máy bi đúng số (3). Hỏng chỗ nào thì gửi log `adb logcat -s Unity`.
 
-### B. Lớp 2 — Che code / tên hàm (quan trọng nhất còn lại)
-Android đã IL2CPP (C# → native, không decompile thẳng). Chỗ còn hở: **`global-metadata.dat`** → Il2CppDumper đọc ra tên class/hàm/field + chuỗi. Giải: dùng obfuscator mã nguồn mở cho IL2CPP (ví dụ **Obfuz**).
-1. Cài Obfuz (UPM git URL hoặc package).
-2. Bật, theo thứ tự ưu tiên: **(a) mã hoá global-metadata** (giấu tên hàm — thứ quan trọng nhất trên IL2CPP), **(b) mã hoá chuỗi + hằng số** (giấu khoá, resource key).
-3. **Đổi tên (rename) làm DÈ DẶT** — whitelist:
-   - Mọi field `[Serializable]` / `ScriptableObject` (serialize theo tên field vào `.asset`/prefab → đổi tên là vỡ): `HeroDef`, `CardDef`, `ZoneDef`, `BalanceConfig`, `AolaAnim`, `AtomikAsset`...
-   - Save dùng MiniJson theo **chuỗi khoá cứng** (không theo tên field C#) nên đổi tên field C# KHÔNG ảnh hưởng khoá save — an tâm phần này.
-   - Các key `Resources.Load("...")` là chuỗi, không phải tên type → đổi tên type không sao, nhưng **đừng để Obfuz đổi/ăn chuỗi** của chúng (hoặc whitelist).
-4. Test KỸ sau khi bật (vào trận, lưu/đọc save, nhập liệu, mọi Resources.Load).
-> Gọi mình khi bạn ở Unity, mình dựng cấu hình Obfuz + whitelist cùng bạn (dễ sai nếu làm một mình).
-
-### C. Lớp 5 — Chống repack
+### B. Lớp 5 — Chống repack
 1. **Tạo keystore phát hành trước** (hiện `AndroidKeystoreName` trống): Player Settings > Publishing Settings. Bắt buộc cho Google Play dù sao.
 2. Implement kiểm chữ ký APK lúc chạy: lấy SHA-256 cert của app (PackageManager) so với hash cert phát hành; lệch → APK bị ký lại (đục) → từ chối chạy / gắn cờ. Cần device để test.
-> Chưa làm vì phụ thuộc keystore của bạn. Gọi mình khi có keystore.
+> Chưa làm vì phụ thuộc keystore của bạn.
 
-### D. (Tuỳ) Mở rộng Lớp 3 sang chỉ số khác
-`HeroDb`/`CardDb`/`ZoneDb` (chỉ số tướng, thẻ, ải) vẫn đọc được bằng AssetStudio. Mã hoá được theo đúng cách balance, nhưng là refactor boot path (đang đọc list typed, phải chuyển sang giải mã JSON → FromJson) nên cần làm cẩn thận + test. Chưa làm.
+### C. Đổi tên lớp / hàm (bổ sung cho Lớp 2)
+Lớp 2 chặn đọc tĩnh; công cụ dump lúc chạy (Zygisk-Il2CppDumper trên máy root) vẫn lấy được tên. Muốn giấu cả khi dump thì đổi tên (Obfuz…), nhưng rủi ro cao: field `[Serializable]` / ScriptableObject / JsonUtility (cả SecureDb) đổi tên là vỡ; `NotebookDev` và `SecureDb.Fix` tra field theo tên bằng reflection. Chỉ làm khi có whitelist kỹ + test trên máy.
 
-### E. Hai lỗi nhỏ đã thấy khi soát (2026-11-25, chưa sửa — chờ người dùng chọn)
-1. **Lớp 3 lệch Editor:** `Resolve()` ưu tiên `enc` cả trong Editor → nút "Ghi số lần chạm nấm vào asset BalanceConfig" (`BalanceWindow.WriteRingHits`) ghi `cfg` nhưng game không dùng (im lặng). Mỗi lần "Nhập dữ liệu" `enc` đổi (IV ngẫu nhiên) → diff git. Hướng sửa: Editor dùng `cfg`; `enc` sinh lúc build từ chính `cfg` (JsonUtility), kiểm khớp rồi strip, build xong xoá.
-2. **`ArtEncryptStrip.Restore`:** điều kiện "chưa kịp dời" dùng `&&` (thư mục giữ tạm còn mà file chưa dời → `MoveAsset` lỗi, nhật ký giữ lại, mỗi lần nạp code báo lỗi). Sửa: chỉ cần `!File.Exists(<file giữ tạm>)`.
+### D. 20 atlas `goc_*` trong gói tải sau
+`Heroes/Forms/goc_*/goc_*_atlas.png` nằm trong nhóm Addressables `noi_dung_*`, `AolaAnim.LoadAtlas` lấy qua `ContentPacks`. Muốn che phải mã hoá kiểu 1b (blob trong asset `AolaAnim`, bỏ texture khỏi nhóm). Ảnh aola gốc của quái, giá trị thấp nhất.
+
+### E. Lỗi cũ còn lại
+- **Lớp 3 lệch Editor** (E1 cũ): `Resolve()` ưu tiên `enc` cả trong Editor → `BalanceWindow.WriteRingHits` ghi `cfg` nhưng game không dùng; mỗi lần "Nhập dữ liệu" `enc` đổi (IV ngẫu nhiên) → diff git. Chưa sửa (đổi đường đọc số trong Editor, ảnh hưởng mọi phiên).
+- ~~E2 `ArtEncryptStrip.Restore`~~: đã sửa 11-30.
 
 ---
 
 ## Lưu ý
-- Khoá đối xứng trong app luôn recover được bởi cao thủ. **Lớp 2 (mã hoá metadata) mới là thứ giấu được chỗ xử lý khoá** của Lớp 1/3/4 → nên làm Lớp 2 để các lớp kia "cứng" hơn.
+- Khoá đối xứng trong app luôn recover được bởi cao thủ. Lớp 2 (đã làm 11-30) giấu chỗ xử lý khoá của Lớp 1/3/4 khỏi công cụ đọc tĩnh.
+- Lớp 2 phụ thuộc cách Unity 6 tìm il2cpp (`IL2CPPUtils`); đổi bản Unity thì chạy lại `ArtGen/BaoMat/test_metadata.py` và soát log build (`[Bảo mật] Android thử: … global-metadata …`).
 - Tiến độ/quyết định chi tiết: memory `bao-mat-mahoa-build` của Claude.
 - Lệnh test lõi crypto ngoài Unity: xem đầu doc.

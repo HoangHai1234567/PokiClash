@@ -14,13 +14,17 @@ namespace PokiClash
         public enum Mode { Force, Hint, Note, Say }
 
         static readonly Dictionary<string, RectTransform> targets = new Dictionary<string, RectTransform>();
+        // chỗ cần khoanh gồm nhiều mảnh rời (vd. năm chip hệ ở sân tập): lỗ khoét bao hết các mảnh đang hiện (MarkGroup)
+        static readonly Dictionary<string, RectTransform[]> groups = new Dictionary<string, RectTransform[]>();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
             targets.Clear();
+            groups.Clear();
             Tutorial.Off = false;
             MucActor = null;
+            GaActor = null;
         }
 
         static SaveData S => App.Save?.Data;
@@ -29,12 +33,34 @@ namespace PokiClash
         public static void Mark(string key, Component c)
         {
             if (string.IsNullOrEmpty(key)) return;
+            groups.Remove(key);
             if (c) targets[key] = c.transform as RectTransform;
             else targets.Remove(key);
         }
 
+        // chỗ cần khoanh gồm nhiều mảnh (cùng một màn); mảnh đầu dùng để xét thấy được / bị hộp thoại che
+        public static void MarkGroup(string key, params Component[] parts)
+        {
+            if (string.IsNullOrEmpty(key)) return;
+            var list = new List<RectTransform>();
+            if (parts != null)
+                foreach (var c in parts)
+                    if (c && c.transform is RectTransform rt)
+                        list.Add(rt);
+            if (list.Count == 0)
+            {
+                targets.Remove(key);
+                groups.Remove(key);
+                return;
+            }
+            targets[key] = list[0];
+            groups[key] = list.ToArray();
+        }
+
         public static RectTransform Target(string key) =>
             key != null && targets.TryGetValue(key, out var r) && r ? r : null;
+
+        public static RectTransform[] Group(string key) => key != null && groups.TryGetValue(key, out var g) ? g : null;
 
         public static bool Done(string id) => S == null || Tutorial.Done(S, id);
 
@@ -103,6 +129,25 @@ namespace PokiClash
             return GuideOverlay.I.Enqueue(new GuideOverlay.Req
                 { id = id, mode = Mode.Note, key = key, text = text, repeat = true, hero = Muc, secs = secs, clip = clip });
         }
+
+        // gà trống MC, người dẫn trận Đảo Đấu Trường (App/Scenes/Arena/ArenaGuide, GD_Claude/40 mục 8): sân đấu có ông đứng sẵn trên ban
+        // công (GaActor, ArenaFightScene đặt khi vào, trả null khi ra) thì chính ông nói, đổi tư thế, nhún theo lời; màn khác (đảo, sân tập,
+        // trận) ông trồi lên góc dưới màn (ảnh 4 tư thế trong Kit/HuongDan, menu GuideGaMcMenu). pose: "idle", "shout", "point", "cheer".
+        // Cờ "đã xong" là cờ riêng của đảo (ArenaState.guide), không theo cờ FTUE chung, nên luôn gọi với repeat (bản lưu cũ cũng được dẫn);
+        // vẫn theo công tắc "Gợi ý" (mã "dt_…" không thuộc chuỗi bắt buộc)
+        public const string Ga = "@ga_mc";
+        public static ArenaAnnouncer GaActor;
+
+        public static bool SayGa(string id, string text, string pose = null, Action done = null) =>
+            Show(id, Mode.Say, null, text, done, true, Ga, 0, pose);
+
+        // như SayGa, khoanh sáng một chỗ (chạm đâu cũng qua, không bấm xuống chỗ đó)
+        public static bool SayGaAt(string id, string key, string text, string pose = null, Action done = null) =>
+            Show(id, Mode.Say, key, text, done, true, Ga, 0, pose);
+
+        // ép chạm đúng chỗ, gà MC nói lời dẫn
+        public static bool ForceGa(string id, string key, string text, string pose = null, Action done = null) =>
+            Show(id, Mode.Force, key, text, done, true, Ga, 0, pose);
 
         // đang hiện hoặc đang chờ hiện bước id
         public static bool Pending(string id) => GuideOverlay.I && GuideOverlay.I.Has(id);

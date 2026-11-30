@@ -9,6 +9,9 @@
 // 2026-11-17 (tăng dày nội dung, GD_Claude/20_TangDayNoiDung.md): 10 bậc, số trận 5/5/6/6/8/8/8/10/10/12, cấp địch +14 mỗi bậc, địch
 // quy về sức tướng Khá; "stages" dựng lại đủ mọi trận bằng menu "Tính lại golden theo danh sách tướng" (IslandGenMenu), "stats",
 // "steps" bằng GoldenFixtureMenu, "fights" bằng IslandGenMenu.
+// 2026-11-30 (người dùng: Đền, Hang mở theo mốc sức mạnh thì tướng cũng theo tiến trình, không lộ tướng chưa chơi tới): địch lấy từ
+// Badges.Pool (tướng ra mắt ở ải có cấp ≤ cấp trận + PoolSlack, có bản lưu thì chỉ tướng đã gặp); "stages", "fights" của badges.json và
+// "caveStages" của potential.json tính lại bằng đúng mã của IslandGenMenu chạy ngoài Unity.
 using System.Collections.Generic;
 using System.Linq;
 using NUnit.Framework;
@@ -283,6 +286,59 @@ namespace PokiClash.Tests
             Assert.AreEqual(team, Badges.TeamBonus(s, cfg), 1e-12);
             Assert.AreEqual(Badges.Bonus(cfg, Badges.MaxTier(cfg)) + team, Teams.MemberOf(s, "cao_da", d).mods.hpPct, 1e-12);
             Assert.IsNull(Badges.Current(s, cfg, Elem.Thuy), "xong bậc cuối thì không còn trận");
+        }
+
+        [Test]
+        public void TuongTheoTienTrinh_KhongLoTuongChuaGap()
+        {
+            var d = TestData.Load();
+            var cfg = d.Cfg;
+
+            // không bản lưu: tướng ra mắt ở ải cấp ≤ cấp trận + PoolSlack; trận cuối bậc boss là tướng mới nhất của nhóm; Hang cũng vậy
+            foreach (var z in Elements.All)
+            {
+                for (int tier = 1; tier <= Badges.MaxTier(cfg); tier++)
+                    for (int i = 1; i <= Badges.Count(cfg, tier); i++)
+                    {
+                        var st = Badges.Stage(d, z, tier, i);
+                        foreach (var e in st.enemies)
+                            Assert.LessOrEqual(Badges.IntroAt(d, e.hero).level, e.level + Badges.PoolSlack, $"{z} bậc {tier} trận {i}: {e.hero}");
+                        if (i == Badges.Count(cfg, tier))
+                            Assert.AreEqual(Badges.Pool(d, z, st.enemies[0].level).Last().id, st.enemies[0].hero, $"{z} bậc {tier}: boss là tướng mới nhất");
+                    }
+                for (int t = 0; t < cfg.cave.tiers.Count; t++)
+                {
+                    var st = Potential.CaveStage(d, z, t);
+                    Assert.AreEqual(Badges.Pool(d, z, cfg.cave.tiers[t].level).Last().id, st.enemies[0].hero, $"Hang {z} tầng {t + 1}: boss mới nhất");
+                    foreach (var e in st.enemies) Assert.LessOrEqual(Badges.IntroAt(d, e.hero).level, cfg.cave.tiers[t].level + Badges.PoolSlack);
+                }
+                // tầng cuối Hang và trận cuối bậc cuối Đền: tướng ra mắt ở ải cuối đảo
+                Assert.AreEqual(Islands.Size(z), Badges.IntroAt(d, Potential.CaveStage(d, z, cfg.cave.tiers.Count - 1).enemies[0].hero).idx, $"Hang {z}");
+                int mt = Badges.MaxTier(cfg);
+                Assert.AreEqual(Islands.Size(z), Badges.IntroAt(d, Badges.Stage(d, z, mt, Badges.Count(cfg, mt)).enemies[0].hero).idx, $"Đền {z}");
+            }
+
+            // bản lưu: Đảo Thủy qua ải 25 (mở ải 26), đảo khác chưa đánh (mở ải 1): mọi địch đều là tướng đã gặp
+            var s = SaveData.New(d, 0);
+            s.zones[(int)Elem.Thuy] = 25;
+            foreach (var z in Elements.All)
+            {
+                for (int tier = 1; tier <= Badges.MaxTier(cfg); tier++)
+                    for (int i = 1; i <= Badges.Count(cfg, tier); i++)
+                        foreach (var e in Badges.Stage(d, z, tier, i, s).enemies)
+                            Assert.IsTrue(Badges.Met(s, d, d.Hero(e.hero)), $"{z} bậc {tier} trận {i}: {e.hero} chưa gặp");
+                for (int t = 0; t < cfg.cave.tiers.Count; t++)
+                    foreach (var e in Potential.CaveStage(d, z, t, s).enemies)
+                        Assert.IsTrue(Badges.Met(s, d, d.Hero(e.hero)), $"Hang {z} tầng {t + 1}: {e.hero} chưa gặp");
+            }
+            Assert.IsFalse(Badges.Met(s, d, d.Hero("giong_bao")), "Giông Bão ra mắt ải 30 Đảo Thủy: chưa gặp");
+            Assert.IsTrue(Badges.Stage(d, Elem.Thuy, 10, Badges.Count(cfg, 10), s).enemies.All(e => Badges.IntroAt(d, e.hero).idx <= 26));
+            // đảo chưa đánh: chỉ tướng ải 1 (tướng khởi đầu của hệ, ai cũng thấy lúc chọn tướng)
+            Assert.IsTrue(Potential.CaveStage(d, Elem.Kim, 9, s).enemies.All(e => Badges.IntroAt(d, e.hero).idx == 1), "Kim chưa đánh");
+            // có tướng (mảnh rơi, rương) thì tính là đã gặp dù chưa tới ải ra mắt
+            s.Hero("hai_long").owned = true;
+            Assert.IsTrue(Badges.Met(s, d, d.Hero("hai_long")));
+            Assert.AreEqual("hai_long", Potential.CaveStage(d, Elem.Thuy, 9, s).enemies[0].hero, "tướng đã có, tới cấp tầng thì ra làm boss");
         }
     }
 }

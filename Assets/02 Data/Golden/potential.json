@@ -3001,7 +3001,7 @@
      -0.23
     ],
     [
-     "ca_den",
+     "ti_tach",
      27,
      false,
      -0.3
@@ -3033,16 +3033,16 @@
    "id": 2002,
    "enemies": [
     [
-     "ti_tach",
+     "so_ngoc",
      62,
      true,
-     0
+     -0.11
     ],
     [
-     "hai_long",
+     "ha_ba",
      60,
      false,
-     -0.38
+     0
     ]
    ]
   },
@@ -3052,16 +3052,16 @@
    "id": 2003,
    "enemies": [
     [
-     "hai_long",
+     "so_ngoc",
      80,
      true,
-     -0.34
+     -0.06
     ],
     [
-     "han_ngac",
+     "ca_den",
      78,
      false,
-     -0.16
+     0.05
     ]
    ]
   },
@@ -3071,16 +3071,16 @@
    "id": 2004,
    "enemies": [
     [
-     "han_ngac",
+     "giong_bao",
      98,
      true,
-     -0.12
+     -0.02
     ],
     [
-     "ha_ba",
+     "so_ngoc",
      96,
      false,
-     0.1
+     -0.02
     ]
    ]
   },
@@ -3090,10 +3090,10 @@
    "id": 2005,
    "enemies": [
     [
-     "ha_ba",
+     "lien_kinh",
      116,
      true,
-     0.12
+     -0.11
     ],
     [
      "so_ngoc",
@@ -3109,10 +3109,10 @@
    "id": 2006,
    "enemies": [
     [
-     "so_ngoc",
+     "lien_kinh",
      134,
      true,
-     0.02
+     -0.09
     ],
     [
      "giong_bao",
@@ -3128,16 +3128,16 @@
    "id": 2007,
    "enemies": [
     [
-     "giong_bao",
+     "uyen_xa",
      152,
      true,
-     0.04
+     -0.08
     ],
     [
-     "uyen_xa",
+     "giong_bao",
      150,
      false,
-     -0.08
+     0.04
     ]
    ]
   },
@@ -3147,13 +3147,13 @@
    "id": 2008,
    "enemies": [
     [
-     "uyen_xa",
+     "han_ngac",
      172,
      true,
      -0.06
     ],
     [
-     "lien_kinh",
+     "uyen_xa",
      170,
      false,
      -0.06
@@ -3166,16 +3166,16 @@
    "id": 2009,
    "enemies": [
     [
-     "lien_kinh",
+     "hai_long",
      195,
      true,
-     -0.04
+     -0.25
     ],
     [
-     "thach_giai",
+     "uyen_xa",
      193,
      false,
-     0.32
+     -0.04
     ]
    ]
   },
@@ -3185,16 +3185,16 @@
    "id": 2010,
    "enemies": [
     [
-     "su_tu_lua",
+     "hoa_nhan",
      29,
      true,
-     -0.3
+     -0.23
     ],
     [
-     "hoa_nhan",
+     "su_tu_lua",
      27,
      false,
-     -0.23
+     -0.3
     ]
    ]
   },
@@ -3204,13 +3204,13 @@
    "id": 2011,
    "enemies": [
     [
-     "hoa_nhan",
+     "kim_su",
      45,
      true,
-     -0.17
+     -0.25
     ],
     [
-     "kim_su",
+     "su_tu_lua",
      43,
      false,
      -0.25
@@ -3223,10 +3223,10 @@
    "id": 2012,
    "enemies": [
     [
-     "kim_su",
+     "nguu_quyen",
      62,
      true,
-     0
+     -0.11
     ],
     [
      "nham_than",
@@ -3242,16 +3242,16 @@
    "id": 2013,
    "enemies": [
     [
-     "nham_than",
+     "nguu_quyen",
      80,
      true,
-     0.05
+     -0.06
     ],
     [
-     "hong_lien",
+     "kim_su",
      78,
      false,
-     -0.06
+     0.05
     ]
    ]
   },
@@ -3267,10 +3267,10 @@
      -0.02
     ],
     [
-     "giap_long",
+     "nguu_quyen",
      96,
      false,
-     -0.12
+     -0.02
     ]
    ]
   },
@@ -3280,16 +3280,16 @@
    "id": 2015,
    "enemies": [
     [
-     "giap_long",
+     "hong_lien",
      116,
      true,
-     -0.11
+     0
     ],
     [
-     "huyen_viem",
+     "nham_than",
      114,
      false,
-     -0.11
+     0.12
     ]
    ]
   },
@@ -3299,16 +3299,16 @@
    "id": 2016,
    "enemies": [
     [
-     "huyen_viem",
+     "giap_long",
      134,
      true,
      -0.09
     ],
     [
-     "hoa_tinh",
+     "hong_lien",
      132,
      false,
-     -0.09
+     0.02
     ]
    ]
   },
@@ -3318,16 +3318,16 @@
    "id": 2017,
    "enemies": [
     [
-     "hoa_tinh",
+     "huyen_viem",
      152,
      true,
      -0.08
     ],
     [
-     "lan_hoa",
+     "hong_lien",
      150,
      false,
-     -0.28
+     0.04
     ]
    ]
   },
@@ -3337,16 +3337,16 @@
    "id": 2018,
    "enemies": [
     [
-     "lan_hoa",
+     "hoa_tinh",
      172,
      true,
-     -0.26
+     -0.06
     ],
     [
-     "nguu_quyen",
+     "huyen_viem",
      170,
      false,
-     0.06
+     -0.06
     ]
    ]
   },
@@ -3356,16 +3356,16 @@
    "id": 2019,
    "enemies": [
     [
-     "nguu_quyen",
+     "lan_hoa",
      195,
      true,
-     0.07
+     -0.25
     ],
     [
-     "su_tu_lua",
+     "huyen_viem",
      193,
      false,
-     0.2
+     -0.04
     ]
    ]
   },
@@ -3375,13 +3375,13 @@
    "id": 2020,
    "enemies": [
     [
-     "bo_cap",
+     "doc_giac",
      29,
      true,
-     -0.3
+     -0.23
     ],
     [
-     "bo_ngua",
+     "bo_cap",
      27,
      false,
      -0.3
@@ -3394,7 +3394,7 @@
    "id": 2021,
    "enemies": [
     [
-     "bo_ngua",
+     "phi_thuong",
      45,
      true,
      -0.25
@@ -3413,10 +3413,10 @@
    "id": 2022,
    "enemies": [
     [
-     "doc_giac",
+     "khien_bac",
      62,
      true,
-     0.1
+     -0.11
     ],
     [
      "phi_thuong",
@@ -3432,16 +3432,16 @@
    "id": 2023,
    "enemies": [
     [
-     "phi_thuong",
+     "khien_bac",
      80,
      true,
-     0.05
+     -0.06
     ],
     [
-     "khien_bac",
+     "bo_ngua",
      78,
      false,
-     -0.06
+     0.05
     ]
    ]
   },
@@ -3451,13 +3451,13 @@
    "id": 2024,
    "enemies": [
     [
-     "khien_bac",
+     "chien_than",
      98,
      true,
      -0.02
     ],
     [
-     "chien_than",
+     "khien_bac",
      96,
      false,
      -0.02
@@ -3470,16 +3470,16 @@
    "id": 2025,
    "enemies": [
     [
-     "chien_than",
+     "thiet_phu",
      116,
      true,
-     0
+     -0.11
     ],
     [
-     "thiet_phu",
+     "khien_bac",
      114,
      false,
-     -0.11
+     0
     ]
    ]
   },
@@ -3495,10 +3495,10 @@
      -0.09
     ],
     [
-     "tam_kiem",
+     "chien_than",
      132,
      false,
-     -0.09
+     0.02
     ]
    ]
   },
@@ -3514,10 +3514,10 @@
      -0.08
     ],
     [
-     "ung_thep",
+     "chien_than",
      150,
      false,
-     -0.08
+     0.04
     ]
    ]
   },
@@ -3533,10 +3533,10 @@
      -0.06
     ],
     [
-     "kim_nghe",
+     "tam_kiem",
      170,
      false,
-     -0.26
+     -0.06
     ]
    ]
   },
@@ -3552,10 +3552,10 @@
      -0.25
     ],
     [
-     "bo_cap",
+     "tam_kiem",
      193,
      false,
-     0.2
+     -0.04
     ]
    ]
   },
@@ -3565,7 +3565,7 @@
    "id": 2030,
    "enemies": [
     [
-     "tien_la",
+     "gac_da",
      29,
      true,
      -0.3
@@ -3584,16 +3584,16 @@
    "id": 2031,
    "enemies": [
     [
-     "mam_u",
+     "bom_la",
      45,
      true,
-     -0.17
+     -0.25
     ],
     [
-     "gac_da",
+     "mam_u",
      43,
      false,
-     -0.25
+     -0.17
     ]
    ]
   },
@@ -3603,10 +3603,10 @@
    "id": 2032,
    "enemies": [
     [
-     "gac_da",
+     "phong_linh",
      62,
      true,
-     0
+     -0.11
     ],
     [
      "bom_la",
@@ -3622,16 +3622,16 @@
    "id": 2033,
    "enemies": [
     [
-     "bom_la",
+     "phong_linh",
      80,
      true,
-     0.05
+     -0.06
     ],
     [
-     "phong_linh",
+     "gac_da",
      78,
      false,
-     -0.06
+     0.05
     ]
    ]
   },
@@ -3641,13 +3641,13 @@
    "id": 2034,
    "enemies": [
     [
-     "phong_linh",
+     "gio_loc",
      98,
      true,
      -0.02
     ],
     [
-     "gio_loc",
+     "phong_linh",
      96,
      false,
      -0.02
@@ -3660,16 +3660,16 @@
    "id": 2035,
    "enemies": [
     [
-     "gio_loc",
+     "long_vuot",
      116,
      true,
-     0
+     -0.11
     ],
     [
-     "long_vuot",
+     "phong_linh",
      114,
      false,
-     -0.11
+     0
     ]
    ]
   },
@@ -3685,10 +3685,10 @@
      -0.09
     ],
     [
-     "tho_hoang",
+     "gio_loc",
      132,
      false,
-     -0.09
+     0.02
     ]
    ]
   },
@@ -3704,10 +3704,10 @@
      -0.08
     ],
     [
-     "moc_tinh",
+     "gio_loc",
      150,
      false,
-     -0.08
+     0.04
     ]
    ]
   },
@@ -3723,10 +3723,10 @@
      -0.06
     ],
     [
-     "thanh_long",
+     "tho_hoang",
      170,
      false,
-     -0.26
+     -0.06
     ]
    ]
   },
@@ -3742,10 +3742,10 @@
      -0.25
     ],
     [
-     "tien_la",
+     "tho_hoang",
      193,
      false,
-     0.2
+     -0.04
     ]
    ]
   },
@@ -3755,16 +3755,16 @@
    "id": 2040,
    "enemies": [
     [
-     "thach_nhan",
+     "lung_vuong",
      29,
      true,
-     -0.3
+     -0.23
     ],
     [
-     "lung_vuong",
+     "thach_nhan",
      27,
      false,
-     -0.23
+     -0.3
     ]
    ]
   },
@@ -3774,13 +3774,13 @@
    "id": 2041,
    "enemies": [
     [
-     "lung_vuong",
+     "cao_da",
      45,
      true,
-     -0.17
+     -0.25
     ],
     [
-     "cao_da",
+     "thach_nhan",
      43,
      false,
      -0.25
@@ -3793,10 +3793,10 @@
    "id": 2042,
    "enemies": [
     [
-     "cao_da",
+     "phu_van",
      62,
      true,
-     0
+     -0.11
     ],
     [
      "ho_khoan",
@@ -3812,16 +3812,16 @@
    "id": 2043,
    "enemies": [
     [
-     "ho_khoan",
+     "phu_van",
      80,
      true,
-     0.05
+     -0.06
     ],
     [
-     "phu_van",
+     "cao_da",
      78,
      false,
-     -0.06
+     0.05
     ]
    ]
   },
@@ -3831,13 +3831,13 @@
    "id": 2044,
    "enemies": [
     [
-     "phu_van",
+     "hat_de",
      98,
      true,
      -0.02
     ],
     [
-     "hat_de",
+     "phu_van",
      96,
      false,
      -0.02
@@ -3850,16 +3850,16 @@
    "id": 2045,
    "enemies": [
     [
-     "hat_de",
+     "rua_nui",
      116,
      true,
-     0
+     -0.11
     ],
     [
-     "rua_nui",
+     "phu_van",
      114,
      false,
-     -0.11
+     0
     ]
    ]
   },
@@ -3875,10 +3875,10 @@
      -0.09
     ],
     [
-     "ho_kim_cuong",
+     "hat_de",
      132,
      false,
-     -0.09
+     0.02
     ]
    ]
   },
@@ -3894,10 +3894,10 @@
      -0.08
     ],
     [
-     "cu_phu",
+     "hat_de",
      150,
      false,
-     -0.08
+     0.04
     ]
    ]
   },
@@ -3913,10 +3913,10 @@
      -0.06
     ],
     [
-     "giap_nham",
+     "ho_kim_cuong",
      170,
      false,
-     -0.26
+     -0.06
     ]
    ]
   },
@@ -3932,10 +3932,10 @@
      -0.25
     ],
     [
-     "thach_nhan",
+     "ho_kim_cuong",
      193,
      false,
-     0.2
+     -0.04
     ]
    ]
   }

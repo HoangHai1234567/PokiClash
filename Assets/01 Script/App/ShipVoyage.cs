@@ -14,7 +14,10 @@
 //   màn; mây ở mép màn cũ khép từ hai bên khi tàu rời bến, mây ở mép màn mới dạt ra khi camera tới nơi; giữa dải mây toả quanh tàu và
 //   khép sau đuôi. Dải mây nằm giữa hai đảo (bắt đầu ngoài mép màn), không đè lên đảo.
 // - Ảnh màn gồm cả phần đảo ngoài khung (người dùng 2026-11-27 "khi tàu rời bến thì phần đảo nằm ngoài cam bị cắt đi"): ngoài ô chính,
-//   chụp thêm các ô kề cỡ màn mà camera sẽ quét qua (dời lớp kéo của bản đồ, SeaAnchor.Map), nửa độ phân giải; xem Capture. Tàu đậu xong thì lớp này tắt (màn thật y như ảnh), tàu của màn hiện đúng chỗ đậu (PierShip.DockedFrom), giao diện
+//   chụp thêm các ô kề cỡ màn mà camera sẽ quét qua (dời lớp kéo của bản đồ, SeaAnchor.Map), nửa độ phân giải; xem Capture.
+// - Ảnh chính màn mới chụp lại MỖI KHUNG khi nó đang hiện trên màn (LateUpdate; người dùng 2026-11-30 "từ boot vào ... shader nước và thác
+//   nước chưa chảy, thuyền dừng 1 lúc chúng mới chảy"): nước, thác, bọt, mây vành, tướng của màn mới chạy suốt lúc tàu cập bến, không đứng
+//   hình tới khi lớp này tắt. Ô kề vẫn là ảnh tĩnh (chỉ thấy lúc camera đang trượt, phần lớn dưới mây). Tàu đậu xong thì lớp này tắt (màn thật y như ảnh), tàu của màn hiện đúng chỗ đậu (PierShip.DockedFrom), giao diện
 //   cố định hiện lại. Không chuyền tàu qua lại giữa màn và lớp này giữa đường như bản cũ.
 // - Hướng đi trên màn (người dùng 2026-11-27): sảnh → Nhà thẳng lên (về thẳng xuống), Nhà → đảo Casino sang trái (về sang phải),
 //   sảnh → Casino chéo lên trái, Casino → sảnh chéo xuống phải; màn tải đi lên. Dải thế giới nằm dọc theo hướng đi ax (đi chéo: bề
@@ -68,6 +71,7 @@ namespace PokiClash
             "Ải đã qua tự đánh ra bi khi bạn vắng mặt.",
             "Cấp người chơi cũng là cấp của mọi tướng.",
             "Nút Nhà ở hàng dưới sảnh đưa bạn về Nhà.",
+            "Đấu trường: cúp càng cao, đối thủ càng mạnh. Thua thì đổi đội khắc hệ rồi đấu lại.",
         };
 
         [SerializeField] PokiCanvas view;
@@ -100,6 +104,7 @@ namespace PokiClash
 
         Vector2 ax = Vector2.up; // hướng đi trên màn hình (vector đơn vị)
         static readonly Vector2 UpLeft = new Vector2(-1, 1).normalized;
+        static readonly Vector2 UpRight = new Vector2(1, 1).normalized; // Đảo Đấu Trường (GD_Claude/40)
         // toạ độ dải thế giới: x ngang (theo Lat, vuông góc hướng đi), q dọc theo hướng đi; màn hình = Lat * x + ax * (q - qc)
         Vector2 Lat => new Vector2(ax.y, -ax.x);
         float qc; // camera (VoyageSeason đọc tên trường này)
@@ -136,6 +141,9 @@ namespace PokiClash
         Color[] kTone;
         int kCount, kArr;
         CloudRing ringNew, ringOld;
+        // chụp lại ảnh màn mới mỗi khung (LateUpdate): gốc biển của màn mới, các đám mây vành đã mang sang dải (giữ tắt trong màn tới HandBack)
+        SeaAnchor liveAnchor;
+        readonly List<int> liveKeep = new List<int>();
         // màn cũ (huỷ chuyến khi màn mới không nạp được: SceneRouter mở lại màn cũ)
         SceneRoot oldRoot;
         PierShip fromPier;
@@ -251,6 +259,11 @@ namespace PokiClash
             // Nhà → Casino sang trái, về sang phải
             else if (from == SceneIds.Home && to == SceneIds.Casino) ax = Vector2.left;
             else if (from == SceneIds.Casino && to == SceneIds.Home) ax = Vector2.right;
+            // Đảo Đấu Trường (GD_Claude/40, 2026-11-30): từ sảnh chéo lên phải, từ Nhà / đảo Casino sang phải; về thì ngược lại
+            else if (from == SceneIds.Hub && to == SceneIds.Arena) ax = UpRight;
+            else if (from == SceneIds.Arena && to == SceneIds.Hub) ax = -UpRight;
+            else if ((from == SceneIds.Home || from == SceneIds.Casino) && to == SceneIds.Arena) ax = Vector2.right;
+            else if (from == SceneIds.Arena && (to == SceneIds.Home || to == SceneIds.Casino)) ax = Vector2.left;
             else return false;
             return true;
         }
@@ -274,6 +287,7 @@ namespace PokiClash
             Closed = false;
             follow = trip = tripDone = false;
             SeaWorld.Held = false;
+            RestoreRing();
             if (look) look.Show(false);
             if (bootUi) bootUi.alpha = 0;
             Release();
@@ -312,6 +326,7 @@ namespace PokiClash
             seaOn = false;
             kCount = 0;
             followX = 0;
+            RestoreRing();
             ringNew = ringOld = null;
             oldRoot = null;
             fromPier = null;
@@ -485,6 +500,7 @@ namespace PokiClash
             }
             // chụp màn mới và phần đảo ngoài khung phía camera tới (ngược hướng đi)
             rtNew = Capture(anchor, ringNew, qNew, true, -ax);
+            liveAnchor = anchor;
             ApplySea();
             Restack(false); // đầu chuyến ảnh màn cũ nằm trên (ô kề màn mới vừa chèn vào dưới ảnh màn cũ)
             if (newShot) newShot.texture = rtNew;
@@ -635,7 +651,7 @@ namespace PokiClash
             return "Thắng ải lấy bi, thả bi vào máy để mạnh lên.";
         }
 
-        // thứ tự như Tips: khắc hệ ×2, lượt đánh, chiêu và tuyệt kỹ, AFK, cấp chung, tàu về Nhà
+        // thứ tự như Tips: khắc hệ ×2, lượt đánh, chiêu và tuyệt kỹ, AFK, cấp chung, tàu về Nhà, đấu trường (đã ra đảo)
         static bool TipOpen(SaveData s, int i)
         {
             switch (i)
@@ -647,6 +663,7 @@ namespace PokiClash
                 case 4: return Tutorial.Done(s, Tutorial.AfkBtn);
                 case 5: return Tutorial.Done(s, Tutorial.Exp);
                 case 6: return Home.Open(s, GameData.Current.Cfg);
+                case 7: return s.arena?.intro == true;
                 default: return true;
             }
         }
@@ -1203,8 +1220,31 @@ namespace PokiClash
                 carry[k].gameObject.SetActive(false);
             }
             kCount = 0;
+            RestoreRing();
             if (ringNew) ringNew.Show(true);
             ringNew = null;
+        }
+
+        // bật lại trong màn mới các đám mây vành đã mang sang dải (Capture giữ chúng tắt cho LateUpdate); thôi chụp lại
+        void RestoreRing()
+        {
+            if (ringNew)
+                foreach (int i in liveKeep)
+                    if (i >= 0 && i < ringNew.Count && ringNew.Cloud(i))
+                        ringNew.Cloud(i).enabled = true;
+            liveKeep.Clear();
+            liveAnchor = null;
+        }
+
+        // chụp lại ảnh chính màn mới (cùng ảnh, cùng chỗ) khi nó đang hiện trên màn: nước, thác, mây, tướng của màn mới chạy suốt lúc tàu cập
+        // bến (người dùng 2026-11-30). Sau Update của màn (vị trí hạt, mây đã đổi khung này). Biển: gốc biển của màn mới (đã Match) chỉ đặt
+        // trong lúc chụp, xong trả gốc biển của dải. Ô kề không chụp lại (chỉ thấy lúc camera đang trượt)
+        void LateUpdate()
+        {
+            if (!running || !trip || !rtNew || !newShot || !newShot.gameObject.activeSelf) return;
+            if (liveAnchor) liveAnchor.Apply();
+            Render(rtNew);
+            ApplySea();
         }
 
         bool shotsNewTop;
@@ -1303,8 +1343,18 @@ namespace PokiClash
             }
             if (ring)
             {
-                foreach (int i in keep) ring.Cloud(i).enabled = true;
-                ring.Show(false);
+                if (arrival)
+                {
+                    // màn mới: giữ nguyên như lúc chụp (vành hiện, đám đã mang tắt) để LateUpdate chụp lại mỗi khung không phải bật / tắt mây
+                    // (mỗi lần bật tắt là dựng lại lô vẽ của cả canvas bản đồ). Màn thật nằm dưới lớp biển của chuyến nên không lộ; HandBack trả lại
+                    liveKeep.Clear();
+                    liveKeep.AddRange(keep);
+                }
+                else
+                {
+                    foreach (int i in keep) ring.Cloud(i).enabled = true;
+                    ring.Show(false);
+                }
             }
             return main;
         }
@@ -1398,13 +1448,17 @@ namespace PokiClash
         {
             var cam = PokiCanvas.UiCamera;
             if (!cam || !rt) return;
+            // cập nhật canvas TRƯỚC khi tắt canvas lớp này / thanh trên (người dùng 2026-11-30: kệ gỗ hàng nút đáy lúc hiện lúc tắt khi đi
+            // tàu, lúc boot nháy một phát). Canvas đang tắt thì Graphic.canvas = null, MaskableGraphic tính khung của mình theo toạ độ thế giới
+            // so với khung cắt toạ độ canvas của RectMask2D (ke_go) nên tự cắt bỏ (cull); bật canvas lại RectMask2D chỉ cắt lại hình có
+            // hasMoved, kệ đứng yên nên kẹt ẩn. Không chạy lượt cắt nào lúc hai canvas tắt thì trạng thái cắt giữ nguyên
+            Canvas.ForceUpdateCanvases();
             var own = view ? view.Canvas : null;
             bool ownOn = own && own.enabled;
             if (own) own.enabled = false;
             var bars = App.Bars ? App.Bars.GetComponentInParent<Canvas>() : null;
             bool barsOn = bars && bars.enabled;
             if (bars) bars.enabled = false;
-            Canvas.ForceUpdateCanvases();
             var req = new RenderPipeline.StandardRequest { destination = rt };
             if (RenderPipeline.SupportsRenderRequest(cam, req)) RenderPipeline.SubmitRenderRequest(cam, req);
             else

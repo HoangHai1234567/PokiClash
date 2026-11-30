@@ -39,15 +39,22 @@ W1, H1 = 1024, 1796
 
 # Bản đảo rời ít chi tiết (2026-11-29, ArtGen/Islands/sanh_moi/dao_rieng): world_map.png là ảnh ghép 5 đảo rời chồng lớp; mỗi đảo chỉ
 # nhận nước ở phần nhìn thấy (đảo sau trong hub_map.json "islands" đè đảo trước). Toạ độ cũ (tranh liền) xem git trước 2026-11-29.
-# vùng được có nước chảy (chữ nhật x0, y0, x1, y1), trừ EXCLUDE; hai thác băng đảo Kim (x 520–615) nằm ngoài vùng: là băng, để yên
+# vùng được có nước chảy (chữ nhật x0, y0, x1, y1), trừ EXCLUDE; thác khoanh bằng đa giác (FALLS) tự được phép
 REGIONS = [(125, 400, 455, 1075), (625, 1278, 720, 1410)]
 EXCLUDE = [(392, 470, 540, 556), (403, 556, 540, 568)]  # khe biển giữa Hỏa, Kim, Mộc (bị vây kín, không phải suối)
-# thác: trong ô này nước chảy thẳng xuống (vệt trôi nhanh); chân thác (x, y) có bọt cuộn và vòng gợn
+# thác: trong ô này nước chảy thẳng xuống (vệt trôi nhanh); chân thác (x, y) có bọt cuộn và vòng gợn. Ô là chữ nhật (x0, y0, x1, y1)
+# lọc điểm ngả lam / trắng, hoặc đa giác [(x, y), ...] lọc điểm xanh ngọc / trắng (đá đảo Kim xám ngả tím: chữ nhật lọc lam ăn cả đá
+# lẫn tuyết, nên khoanh giữa hai nét mực bờ thác). Chân thác None: khuất sau đảo khác, không bọt. Phần tử thứ tư (nếu có): món đặt ở
+# chân thác, mặc định bọt + vòng gợn
 FALLS = [
     ((136, 414, 166, 440), (151, 442), 0.7),     # Hỏa, thác nhỏ sườn trái núi lửa
     ((360, 572, 402, 650), (381, 654), 0.9),     # Mộc trên, dòng từ góc trên phải
     ((126, 978, 170, 1052), (148, 1058), 0.95),  # Mộc dưới, đổ ra biển
     ((662, 1295, 714, 1395), (686, 1402), 0.95),  # đảo Thủy
+    # đảo Kim (người dùng 2026-11-30 "thêm nước chảy vào đoạn này ở đảo kim"; trước để yên vì tưởng là thác băng): thác trên đổ
+    # xuống gờ tuyết (bọt, không vòng gợn: không có vũng); thác dưới chân khuất sau đảo Thổ
+    ([(531, 407), (551, 407), (551, 455), (524, 455)], (538, 456), 0.8, ("splash",)),
+    ([(593, 472), (618, 472), (605, 522), (580, 522)], None, 0.9),
 ]
 SOURCES = [(395, 566), (222, 946)]  # đầu nguồn: dòng trên đảo Mộc (đỉnh thác trên), dòng dưới cây thần; cụm khác lấy điểm cao nhất
 RIVER_SPEED = 13.0  # px ảnh nới / giây (vệt bọt sông trôi)
@@ -55,6 +62,27 @@ FALL_SPEED = 42.0   # px ảnh nới / giây (vệt thác trôi xuống)
 PERIOD = 15.0       # px ảnh nới giữa hai dải bọt sông (pha ghi vào trường)
 # lấp lánh mặt biển (KR5 WaterSparks): vũng gần đảo, ven bờ
 GLINTS = [(150, 150), (1005, 330), (230, 1190), (590, 1585), (975, 1400), (260, 1575), (860, 1555), (60, 1150), (1000, 1170)]
+
+
+def is_poly(spec):
+    return isinstance(spec[0], (tuple, list))
+
+
+def fall_area(spec, shape):
+    """Ô thác (chữ nhật hoặc đa giác, toạ độ ảnh nới) -> mặt nạ bool cỡ ảnh nới."""
+    if not is_poly(spec):
+        x0, y0, x1, y1 = spec
+        m = np.zeros(shape, bool)
+        m[y0:y1, x0:x1] = True
+        return m
+    im = Image.new("L", (shape[1], shape[0]), 0)
+    ImageDraw.Draw(im).polygon([tuple(p) for p in spec], fill=255)
+    return np.asarray(im) > 0
+
+
+def fall_width(spec):
+    xs = [p[0] for p in spec] if is_poly(spec) else [spec[0], spec[2]]
+    return max(xs) - min(xs)
 
 
 def water_mask(src):
@@ -65,9 +93,13 @@ def water_mask(src):
     white = (mn > 200) & (mx - mn < 45)
     land = tach_dao.land_mask(src)
     inner = ndimage.binary_erosion(land, iterations=3)
+    areas = [fall_area(f[0], blue.shape) for f in FALLS]
     allowed = np.zeros(blue.shape, bool)
     for x0, y0, x1, y1 in REGIONS:
         allowed[y0:y1, x0:x1] = True
+    for f, area in zip(FALLS, areas):
+        if is_poly(f[0]):
+            allowed |= area
     for x0, y0, x1, y1 in EXCLUDE:
         allowed[y0:y1, x0:x1] = False
     w = blue & inner & allowed
@@ -75,21 +107,21 @@ def water_mask(src):
     lab, n = ndimage.label(ndimage.binary_dilation(w, iterations=2))
     sizes = ndimage.sum(w, lab, range(1, n + 1))
     w &= np.isin(lab, np.where(sizes >= 40)[0] + 1)
-    # thác: mọi điểm ngả lam hoặc trắng trong ô thác (trừ nét mực, đá xám, rêu)
+    # thác: mọi điểm ngả lam hoặc trắng trong ô chữ nhật (trừ nét mực, đá xám, rêu); đa giác: điểm xanh ngọc hoặc trắng (đá ngả tím có G ≈ R)
     fall = np.zeros_like(w)
-    for (x0, y0, x1, y1), _, _ in FALLS:
-        sub = a[y0:y1, x0:x1]
-        sb, sr = sub[..., 2], sub[..., 0]
-        smn, smx = sub.min(2), sub.max(2)
-        fall[y0:y1, x0:x1] = ((sb > sr + 30) & (sb > 150)) | ((smn > 190) & (smx - smn < 55))
+    whitish = (mn > 190) & (mx - mn < 55)
+    bluish = ((b > r + 30) & (b > 150)) | whitish
+    cyan = ((g - r) > 20) | whitish
+    for f, area in zip(FALLS, areas):
+        fall |= area & (cyan if is_poly(f[0]) else bluish)
     fall = ndimage.binary_closing(fall, iterations=1) & ~(mx < 90)
     w |= fall
     # vệt trắng (bọt vẽ sẵn) nằm trong lòng sông
     w |= white & allowed & inner & ndimage.binary_dilation(w, iterations=2)
     w = ndimage.binary_closing(w, iterations=1) & allowed & (mx > 90)
     falls = np.zeros(w.shape, np.float32)
-    for (x0, y0, x1, y1), _, _ in FALLS:
-        falls[y0:y1, x0:x1] = 1
+    for area in areas:
+        falls[area] = 1
     falls *= w
     return w, falls
 
@@ -410,11 +442,17 @@ def apply(entry, flows=None):
     entry["flows"] = flows
     items = [it for it in entry.get("items", []) if it.get("k") not in OWN]
     P = lambda x, y: (round(x / W1, 4), round(y / H1, 4))
-    for (x0, y0, x1, y1), (bx, by), k in FALLS:
-        u, v = P(bx, by)
-        wdt = (x1 - x0) * k
-        items.append({"k": "splash", "x": u, "y": v, "s": round(wdt * 0.5 / W1, 4)})
-        items.append({"k": "rings", "x": u, "y": round(v + 3 / H1, 4), "s": round(wdt * 1.15 / W1, 4)})
+    for f in FALLS:
+        spec, foot, k = f[:3]
+        if foot is None:
+            continue
+        kinds = f[3] if len(f) > 3 else ("splash", "rings")
+        u, v = P(*foot)
+        wdt = fall_width(spec) * k
+        if "splash" in kinds:
+            items.append({"k": "splash", "x": u, "y": v, "s": round(wdt * 0.5 / W1, 4)})
+        if "rings" in kinds:
+            items.append({"k": "rings", "x": u, "y": round(v + 3 / H1, 4), "s": round(wdt * 1.15 / W1, 4)})
     for x, y in GLINTS:
         u, v = P(x, y)
         items.append({"k": "glint", "x": u, "y": v, "s": round(26 / W1, 4)})

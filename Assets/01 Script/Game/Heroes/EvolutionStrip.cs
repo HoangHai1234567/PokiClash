@@ -6,12 +6,16 @@
 // chưa có) là bóng sẫm.
 // Nút Tiến hóa (xanh lá) nằm trên thanh giữa mốc đang ở và mốc kế, dòng giá ngay dưới; hộp chi tiết gọi ShowEvolve. Lên sao (mảnh) ở
 // hàng nút dưới của hộp, tách hẳn khỏi tiến hóa (đá, đổi hình).
+// Chọn dạng hiển thị (người dùng dặn 2026-11-30, menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: chọn dạng hiển thị"):
+// chạm chân dung một mốc đã tới thì tướng hiện hình đó ở mọi nơi dù đã tiến hóa cao hơn (chỉ số không đổi); mốc đang hiện có huy hiệu
+// mắt ở góc chân dung; mốc chưa tới vẫn là bóng sẫm, chạm thì lắc và hộp báo cần tiến hóa.
 // Mọi phần có sẵn trong prefab, Bind chỉ bật tắt và gán.
 using System;
 using PokiClash.Core;
 using PokiClash.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PokiClash
 {
@@ -24,6 +28,11 @@ namespace PokiClash
             public HeroPortrait portrait;
             public UiStars stars;
             public TextMeshProUGUI name;
+            // dạng hiển thị: vùng chạm trên chân dung, huy hiệu mắt "đang hiện" ở góc chân dung và icon trong nó; prefab chưa dựng
+            // thì null (mốc không chạm được như cũ)
+            public ClickCatcher hit;
+            public GameObject shownBadge;
+            public Image shownIcon;
         }
 
         [SerializeField] UiBar bar;
@@ -99,6 +108,33 @@ namespace PokiClash
                 note.text = Loc.T("Dòng 1 dạng: không tiến hóa, lên sao bằng mảnh");
             }
             ShowEvolve(-1, "", false, false, null);
+        }
+
+        // Dạng hiển thị: gọi sau Bind. shownTier: bậc có hình đang hiện (StarTier.ShownTier), < 0 khi chưa có tướng (không chạm được).
+        // onPick(bậc) trả true khi chọn được (chân dung nảy), false khi không (mốc chưa tới: lắc). Dòng 1 dạng không có gì để chọn.
+        public void ShowLook(int shownTier, Func<int, bool> onPick)
+        {
+            bool can = shownTier >= 0 && shown > 1 && onPick != null;
+            for (int i = 0; i < nodes.Length; i++)
+            {
+                var n = nodes[i];
+                bool on = can && i < shown;
+                if (n.hit)
+                {
+                    n.hit.gameObject.SetActive(on);
+                    var view = n.portrait;
+                    int tier = i;
+                    n.hit.OnClick = () =>
+                    {
+                        var m = UiMotion.Of(view);
+                        if (onPick(tier)) m.Punch();
+                        else m.Shake();
+                    };
+                }
+                if (!n.shownBadge) continue;
+                n.shownBadge.SetActive(on && i == shownTier);
+                if (n.shownIcon && App.Art) Theme.SetSprite(n.shownIcon, App.Art.Icon("eye"));
+            }
         }
 
         // Nút Tiến hóa sang bậc toTier (1..số mốc − 1): đặt giữa mốc toTier − 1 và mốc toTier; toTier ngoài khoảng đó thì ẩn.

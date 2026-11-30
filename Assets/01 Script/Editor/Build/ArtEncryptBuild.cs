@@ -25,6 +25,10 @@ namespace PokiClash.EditorTools
             public bool sprite;  // chân dung = Sprite; atlas = Texture2D
         }
 
+        // ảnh thẻ tướng (HeroArt.Card, ArtGen/Heroes/the_tuong, 2026-11-30): sprite, khoá HeroCards/<dạng>; blob vẫn vào HeroRes/enc
+        // nên PokiArt.LoadSprite("HeroCards/<dạng>") tìm thấy enc/HeroCards/<dạng>
+        public const string CardRes = "Assets/03 Art/HeroCards/Resources";
+
         public static List<Target> Collect()
         {
             var res = new List<Target>();
@@ -40,6 +44,14 @@ namespace PokiClash.EditorTools
                 key = key.Substring(0, key.Length - Path.GetExtension(key).Length);
                 res.Add(new Target { path = p, key = key, sprite = portrait });
             }
+            if (AssetDatabase.IsValidFolder(CardRes))
+                foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { CardRes }))
+                {
+                    string p = AssetDatabase.GUIDToAssetPath(guid);
+                    string key = p.Substring(CardRes.Length + 1);
+                    key = key.Substring(0, key.Length - Path.GetExtension(key).Length);
+                    res.Add(new Target { path = p, key = key, sprite = true });
+                }
             return res;
         }
 

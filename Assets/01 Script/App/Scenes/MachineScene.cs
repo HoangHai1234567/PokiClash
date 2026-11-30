@@ -84,6 +84,9 @@ namespace PokiClash
             // Critters): phần tô trong khung đếm, neo phải = bi / trần túi (BallBag); chữ đếm ghi "bi/trần"
             public RectTransform bagFill;
             public UnityEngine.UI.Image bagFillImg;
+            // tủ hải trình (menu "PokiClash/Prefab/Máy bi: hàng thanh dưới (hải trình)", 2026-11-30): vùng tô bắt đầu dưới vòng lỗ bi, phần
+            // tô lộ ra từ tỉ lệ này của vùng (0 = cả vùng như bản cũ)
+            public float bagFill0;
         }
 
         [SerializeField] Parts p;
@@ -110,6 +113,7 @@ namespace PokiClash
         float slowT; // còn bao lâu chạy chậm (rương vàng)
         int giftBusy; // quà mốc đang nhận: thanh giữ đầy, ô quà chưa đổi sang quà kế
         float giftPopT = -1, giftPunchT = -1, counterPopT = -1;
+        float giftScale; // cỡ gốc của ô quà trong prefab (bản hải trình thu nhỏ ô); nhún quanh cỡ này
         string giftShown; // quà đang hiện ở ô quà (đổi thì nhún vào)
         int maxX; // mức cược cao nhất đang mở, để báo khi có đủ bi mở thêm mức
         float ringT, bulbStep, partyT; // vòng giữ nút; bước chạy đèn vòm; còn bao lâu cả dãy đèn nháy (trúng két)
@@ -583,7 +587,12 @@ namespace PokiClash
             // thanh túi bi: bi đang có / trần túi (BallBag); vượt trần (quà, gói nạp) thì thanh đầy, đổi màu cam
             int cap = BallBag.Cap(s, D.Cfg, Game.SaveService.Now());
             p.counter.text = V2 ? $"{s.balls}/{cap}" : session > 0 ? Loc.F("Đợt này: {0}/{1}", session, max) : Loc.F("{0} bi · tốn {1}/lần", s.balls, x);
-            if (p.bagFill) p.bagFill.anchorMax = new Vector2(Mathf.Clamp01(s.balls / (float)Mathf.Max(1, cap)), 1);
+            if (p.bagFill)
+            {
+                float f = Mathf.Clamp01(s.balls / (float)Mathf.Max(1, cap));
+                p.bagFill.anchorMax = new Vector2(p.bagFill0 + f * (1 - p.bagFill0), 1);
+                p.bagFill.gameObject.SetActive(s.balls > 0);
+            }
             if (p.bagFillImg) p.bagFillImg.color = s.balls >= cap ? BagFull : BagFill;
             p.auto.SetText(V2 ? Loc.F("Liền ×{0}", max) : p.autoDome ? Loc.F("Thả liền\n{0}", max) : Loc.F("Thả liền {0}", max)); // bản 2: chú thích dưới nút
             if (p.dropDome) p.drop.SetColor(Clear);
@@ -1241,9 +1250,10 @@ namespace PokiClash
         {
             if (giftPopT >= 0 && p.giftBadge)
             {
+                if (giftScale <= 0) giftScale = p.giftBadge.localScale.x;
                 giftPopT += dt;
                 float end = GiftPop[GiftPop.Length - 2];
-                p.giftBadge.localScale = Vector3.one * (giftPopT >= end ? 1 : MachineFx.Curve(GiftPop, giftPopT));
+                p.giftBadge.localScale = Vector3.one * (giftScale * (giftPopT >= end ? 1 : MachineFx.Curve(GiftPop, giftPopT)));
                 if (giftPopT >= end) giftPopT = -1;
             }
             if (giftPunchT >= 0)

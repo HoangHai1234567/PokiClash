@@ -258,3 +258,42 @@ không đổi (TI_LE rỗng). Chưa có da dạng 2 thì dựng bằng da dạng
   20,5 đơn vị); bố cục mới `mau/bo_cuc.png`, chiều cao game 402 (dạng 1: 372). Hướng `B2` (`cua_xich_da2.py concept B2`): như B + sừng thú
   húc to chĩa tới, mày khấc chữ V, hai nanh to, thỏi quặng cao to, mép mai răng cưa sắc, thân hai đốt giáp răng cưa, vuốt dài. Codex hết
   hạn mức tới 19:01: tác vụ nền tự gen B2 hai lần lúc 19:02 (`tai_ve/L1_B2.png`, `L1_B2_2.png`).
+
+### 8b. Làm nốt dạng 2 (2026-11-30, người dùng: "dạng 2 của con này đâu" → "làm nốt đi")
+
+Bản B2 hôm 16/11 chưa từng gen được (tác vụ nền 19:02 không ra ảnh). Từ nay gen qua Magnific (project PokiWar, GPT 2.6 1k high, 95 credit / ảnh).
+- **Concept**: `L1_B2.png`, `L1_B2_2.png` (prompt `gui_gpt/cua_xich_2/luot_1_concept_B2.txt`); Claude chọn `L1_B2.png` (sừng bò húc lưỡi liềm to,
+  mày khấc chữ V, mắt nheo, hai nanh, mép đốt giáp răng cưa xám nhạt, thân hai đốt giáp; phần dưới khớp bố cục 0,905) → `tai_ve/L1_duyet.png`.
+  So: `mau/_so_B2.png`.
+- **Mảnh** (`cua_xich_da2.py manh` / `cat`): dạng 2 dùng CÙNG xương / lưới / clip, rig nhân tỉ lệ ở xương và gắn mảnh trong bộ xương KHÔNG đổi tỉ
+  lệ → mảnh vẽ đúng KHUNG mảnh dạng 1: tờ `D_K1` (ảnh mẫu = D_K1 dạng 1 + concept B2; viền ghi px từng mảnh bù tỉ lệ xương: đuôi 5,5, thân 7,
+  chân 7,5) và 6 tờ R (ảnh mẫu = M_R* dạng 1 cho chỗ + concept dạng 1 + B2 cho dáng): mai trước, mai sau, sừng, mặt (hai nanh, KHÔNG mắt),
+  quặng (ba thỏi), tay trái. Cắt bằng chính `cua_xich_manh.cat_k / cat_r` vào `inbox/cua_xich_2/manh/` (mắt, vòng, dây, vệt quay đĩa chép của
+  dạng 1). Tờ K1 IoU 0,87–0,97. Sừng lượt đầu ra chữ S vắt ngang đầu → gen lại có toạ độ (`M_R3_2.png`, lưỡi liềm).
+- Sửa bằng mã: sừng GPT vẽ gốc thấp ~100 px và cao ~1,4 lần → `DOI2` dời (−20, −100) + co 0,85 quanh gốc (710, 530) ngay trong moi.json (so
+  0,72 / 0,85); tai xa dạng 2 = lật (mai sau + sừng) như dạng 1 nhưng CHỈ lấp bao lồi của mai sau (`tai_xa2`; lấp cả sừng to ra một mảng sẫm
+  to sau đầu); `va_lo_day`: xoá mẩu dây cam GPT vẽ thò dưới lỗ bụng. Rig: `CHINH_R` dạng 2 quặng (−50, −35, co 0,85), tai xa (+90, −60).
+- **Rig** `CX_DANG=2 cua_xich_rig.py` → `inbox/cua_xich_2/rig/cua_xich_2.atomik`: 33 xương, 23 slot, 4 696 đỉnh, 400 KB, chiều cao khai 430,
+  span 5,02; mọi clip nối idle 0 px. Ghép khung 0 idle với concept B2: IoU 0,903 (`rig/ghep.png`, script scratchpad `ghep2.py`: cùng box +
+  scale của `mau/bo_cuc.json`). Soi: idle cúi đầu 1,8 / 2,2 s, appear giật dây, attack, cast, skill quay người (`rig/soi_*.png`): liền mảnh.
+- **Vào game** (`quai/doi_cua_xich.py lam`, khuôn `doi_quai_bun.py`): dạng "Thiết Cưa Nhi" (cua_xich_1, 0,86) → "Thiết Cưa" (cua_xich_2, 1,11);
+  dạng 1 = bản gộp tiến hoá `cua_xich_1_th.atomik` (543 KB, clip evolve, `rig/khung_evolve.png`). Cỡ đo lại kiểu `co_tuong.py`: dạng 1 M 117,4
+  = 0,78 × 150, dạng 2 ở 1,11 M 152,2 → giữ. Tên dạng theo lệ "<tên> Nhi" của đảo Kim (Claude tạm đặt).
+- **Hiệu ứng** `HatCua.cs`: `n_cua_quat2` / `n_cua_lien2` (StageView.KimFx theo dạng, HatKiem.CastLao): chỗ đĩa dạng 2 = số dạng 1 × tỉ lệ đo
+  bone25 dạng 2 / dạng 1 (đứng (−0,417, 0,572), quật (0,708, 0,182), ghì (0,721, 0,119)), bán kính vòng hút 0,148; quật nặng hơn chút.
+
+### 8c. Sửa đầu cả hai dạng (2026-11-30, người dùng kèm ảnh màn chi tiết dạng 2: "đầu lỗi, tai bên kia cũng không hợp lý, dạng 1 cũng vậy, nên
+sửa cho cả 2 dạng, cần thì bỏ khối đá ở giữa của cả 2 dạng đi")
+
+Vẽ lại khung idle nền be + viền trắng kiểu sticker, đếm lỗ kín (scratchpad `dau_to.py`): tai xa (lật mai sau + sừng, lấp bao lồi) là mảng
+sẫm hình cung ôm sau quặng, kẹp với cột quặng giữa thành khe kín (viền sticker tô trắng, đúng tam giác trắng trong ảnh người dùng); tai xa
+bám lưới tai bone9 nên lúc cúi đầu (1,6–2,3 s) văng xuống ngang mõm như cái móc; dạng 2 nửa dưới sừng gần lòi ra mép trái đầu.
+Sửa (`cua_xich_dau.py`, bản trước ở `manh/_truoc_1130/`):
+- Bỏ cột quặng GIỮA cả hai dạng: gen lại tờ R5 (`tai_ve/M_R5_2.png` mỗi dạng, Magnific; ảnh mẫu = M_R5 của dạng đó), cắt như cũ.
+- Tai xa = CHỈ sừng gần lật ngang (tối 0,9), gắn theo lưới MẶT to_01 (cua_xich_rig.py `DOI[TAI] = "to_01"`, đè `CX_TAI_GAN`) → đi cứng theo đầu.
+  CHINH_R tai_xa: dạng 1 (+20, −20, co 0,9 quanh (1040, 500)), dạng 2 (0, 0). So a/b/c và đếm lỗ ở idle 0 / 0,8 / 1,9 / 2,2 / 3,9 / 5,5 s.
+- Dạng 2 sừng gần (`cua_xich_da2.DOI2`, thêm xoay): gốc (700, 470), co 0,75, xoay 12° ngược kim: hai sừng mở như sừng bò, mũi không chạm nhau
+  (bản co 0,85 không xoay: mũi hai sừng gặp nhau khép vòng kín trên đầu). So v1–v3.
+- Đỉnh hình tụt (dạng 1 334 → 289, dạng 2 430 → 402) nhưng CHIỀU CAO KHAI giữ như bản trong game (334,34 / 430,32; `CX_CAO_THAT=1` để khai
+  thật): cỡ hiển thị thân, HatCua.cs, cỡ tướng không đổi. Độ to M (co_tuong) tụt 117 → 107 / 152 → 141 do mất cột quặng; giữ size 0,86 / 1,11.
+- Còn lại: khe mảnh giữa vỏ cưa và gáy ở idle 2,2 / 5,5 s (có từ bản cũ, ngoài đầu).

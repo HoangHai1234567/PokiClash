@@ -12,6 +12,11 @@
 // - Lớp hiệu ứng (SakugaFx, có thì dùng): giọt toé khỏi môi sóng, vạch tốc độ sau lưng, bọt vụn, chữ; không có lớp (BootTitle) thì chỉ
 //   phần vẽ.
 // Hai chế độ: ShipVoyage gọi Set(v); BootTitle (external) tự đọc fillAmount của Image "loi" cũ.
+// Năm hệ (người dùng 2026-11-30 "làm tiếp cho 4 hệ còn lại"): ngoài Tí Tách (Thủy, art) còn 4 bộ tranh cùng khung thanh, cùng cách chạy
+// (others): Tiểu Quỷ Lava cưỡi khiên trên sóng dung nham (Hỏa), Cầu Gai cưỡi lá trên sóng lá (Mộc), Thiết Tinh cưỡi phiến tinh thể trên
+// sóng tinh thể (Kim), Sọ Thạch cưỡi phiến đá trên sóng cát (Thổ); tranh ArtGen/Sakuga/he (cat_he.py → Baked/Sakuga/Luot<Hệ>). Mỗi
+// lần mở game chọn một hệ khác hệ lần trước (PlayerPrefs), cả phiên dùng chung (BootTitle, ChuyenTau cùng một hệ); hạt toé (giọt, bọt,
+// bụi) theo màu chất liệu của hệ (tint).
 // Dựng / gắn lại: SakugaKitMenu.SurfInto (menu "Sakuga: thanh tải lướt sóng", ShipBuild, BootTitleMenu gọi). Số đo ở thang master của
 // tranh (thanh dày T = 96 px), k = đơn vị UI trên 1 px master.
 using System;
@@ -37,9 +42,13 @@ namespace PokiClash.UI
             public float[] faceMax; // mép phải nhất của mặt sóng so với neo, từng khung
             public float k = 0.79f, w, h, T = 96, innerL, innerR, innerT, outerT, outerL, outerR;
             public float crestReach = 300; // sườn sóng (phần trên) dài bao nhiêu px master về bên trái neo, ở cỡ 1
+            public string id = "thuy"; // hệ
+            public bool tint; // hạt toé theo màu chất liệu (drop, foam, puff); tắt: màu nước của lớp hiệu ứng (bản Thủy)
+            public Color drop, foam, puff;
         }
 
         [SerializeField] SurfArt art = new SurfArt();
+        [SerializeField] SurfArt[] others = new SurfArt[0]; // 4 hệ còn lại; art đổi sang bộ được chọn lúc chạy (UseVariant)
         [SerializeField] Image fill; // Image "loi" cũ (tắt): ghi tiến độ cho ai còn đọc; BootTitle ghi vào đây
         [SerializeField] TextMeshProUGUI pct;
         [SerializeField] bool external; // BootTitle: đọc tiến độ từ fill.fillAmount
@@ -65,13 +74,72 @@ namespace PokiClash.UI
         public SurfArt Art => art;
 
         // Dùng khi nướng prefab (Editor).
-        public void Setup(SurfArt a, Image fillImage, TextMeshProUGUI pctText, bool readFill)
+        public void Setup(SurfArt a, Image fillImage, TextMeshProUGUI pctText, bool readFill, SurfArt[] extra = null)
         {
             art = a;
+            others = extra ?? new SurfArt[0];
+            all = null;
             fill = fillImage;
             pct = pctText;
             external = readFill;
         }
+
+        // ---------- năm hệ ----------
+
+        SurfArt[] all; // [Thủy, các hệ khác], chụp trước lần đổi art đầu tiên
+        static int pick = -1; // hệ của phiên chơi
+        const string PickKey = "sakuga_thanh_tai_he";
+
+        // Editor của dự án tắt tải lại domain khi vào Play (Enter Play Mode Options): biến tĩnh giữ qua các lần Play, nên mỗi lần vào
+        // Play ra mãi một hệ (người dùng 2026-11-30 "vào mấy lần thấy mỗi hệ mộc"); đặt lại lúc bắt đầu mỗi phiên chạy
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetPick() => pick = -1;
+
+        SurfArt[] All()
+        {
+            if (all != null) return all;
+            var l = new System.Collections.Generic.List<SurfArt> { art };
+            if (others != null)
+                foreach (var o in others)
+                    if (o != null && o.root)
+                        l.Add(o);
+            return all = l.ToArray();
+        }
+
+        public int VariantCount => All().Length;
+        public string VariantId => art != null ? art.id : "";
+
+        // bật bộ tranh i (0 = Thủy), tắt các bộ khác
+        public void UseVariant(int i)
+        {
+            var a = All();
+            i = Mathf.Clamp(i, 0, a.Length - 1);
+            for (int j = 0; j < a.Length; j++)
+                if (a[j].root)
+                    a[j].root.gameObject.SetActive(j == i);
+            art = a[i];
+        }
+
+        void Awake()
+        {
+            int n = VariantCount;
+            if (n < 2) return;
+            if (pick < 0 || pick >= n)
+            {
+                int last = -1;
+                try { last = PlayerPrefs.GetInt(PickKey, -1); }
+                catch (Exception) { }
+                pick = Random.Range(0, last >= 0 && last < n ? n - 1 : n);
+                if (last >= 0 && last < n && pick >= last) pick++; // khác hệ lần mở game trước
+                try { PlayerPrefs.SetInt(PickKey, pick); }
+                catch (Exception) { }
+            }
+            UseVariant(pick);
+        }
+
+        Color DropCol => art.tint ? art.drop : fx.water;
+        Color FoamCol => art.tint ? art.foam : fx.fill;
+        Color PuffCol => art.tint ? art.puff : fx.water;
 
         // tiến độ đích 0..1; lùi lại thì xoá trạng thái xong
         public void Set(float n)
@@ -224,7 +292,7 @@ namespace PokiClash.UI
             while (accDrop > 1)
             {
                 accDrop -= 1;
-                fx.Drops(ToFx(lip), Random.Range(1, 3), Mathf.PI * 0.62f, 0.4f, (90 + spd * 140) * Kp, Random.Range(1.8f, 2.8f) * Kp, 0.38f);
+                fx.Drops(ToFx(lip), Random.Range(1, 3), Mathf.PI * 0.62f, 0.4f, (90 + spd * 140) * Kp, Random.Range(1.8f, 2.8f) * Kp, 0.38f, DropCol, FoamCol);
             }
             if (pose == Ride && spd > 0.05f)
             {
@@ -236,7 +304,7 @@ namespace PokiClash.UI
                     fx.Lines(ToFx(back), 1, Mathf.PI, (26 + spd * 140) * Kp, 3 * Kp, 0.28f);
                     if (Random.value < 0.35f)
                         fx.Puff(ToFx(new Vector2(FrontX - (1.2f + Random.value) * art.T * S, art.innerT - 0.15f * art.T)), 2,
-                            Random.Range(2.5f, 4f) * Kp, new Vector2(-Random.Range(30f, 60f), Random.Range(4f, 14f)) * Kp, 0.5f, 1, fx.water);
+                            Random.Range(2.5f, 4f) * Kp, new Vector2(-Random.Range(30f, 60f), Random.Range(4f, 14f)) * Kp, 0.5f, 1, PuffCol);
                 }
                 if (!said && p > 0.25f && p < 0.85f)
                 {
@@ -267,7 +335,7 @@ namespace PokiClash.UI
                 var end = ToFx(new Vector2(art.outerR - 0.5f * art.T, art.innerT - 0.4f * art.T));
                 fx.Word(SkWord.Bam, ToFx(new Vector2(art.outerR - 3.2f * art.T, art.outerT - 1.3f * art.T)), 150 * Kp, -0.12f, 1.05f);
                 fx.Ticks(end, 3, 26 * Kp, 10 * Kp, 0.9f, 0.45f);
-                fx.Drops(end, 6, Mathf.PI * 0.5f, 0.9f, 190 * Kp, 3 * Kp, 0.6f);
+                fx.Drops(end, 6, Mathf.PI * 0.5f, 0.9f, 190 * Kp, 3 * Kp, 0.6f, DropCol, FoamCol);
             }
             tag.x = 1.5f;
             OnDone?.Invoke();
@@ -301,8 +369,8 @@ namespace PokiClash.UI
                     if (fx && !dismissed)
                     {
                         var foot = ToFx(land);
-                        fx.Puff(foot + new Vector2(-30, 0) * Scale, 3, 5 * Kp, new Vector2(-30, 8) * Kp, 0.5f, 1, fx.water);
-                        fx.Puff(foot + new Vector2(30, 0) * Scale, 3, 5 * Kp, new Vector2(30, 8) * Kp, 0.5f, 1, fx.water);
+                        fx.Puff(foot + new Vector2(-30, 0) * Scale, 3, 5 * Kp, new Vector2(-30, 8) * Kp, 0.5f, 1, PuffCol);
+                        fx.Puff(foot + new Vector2(30, 0) * Scale, 3, 5 * Kp, new Vector2(30, 8) * Kp, 0.5f, 1, PuffCol);
                     }
                 }
             }

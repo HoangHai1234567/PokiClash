@@ -4,6 +4,9 @@
 // dưới nút. Chạy lại thì dựng lại hàng đó.
 // Menu "Hộp chi tiết tướng: nhãn bậc sao + thanh mảnh, đá" (2026-11-17): nhãn "Bạc 3 sao" cạnh hàng sao và một hàng thanh (icon mảnh / đá
 // tiến hóa + thanh kit) ngay trên dòng điều kiện tiến hóa. Chạy lại thì dựng lại hai phần đó.
+// Menu "Hộp chi tiết tướng: chọn dạng hiển thị" (2026-11-30): thêm vào mỗi mốc của thanh đang có (không dựng lại thanh) vùng chạm trong
+// suốt phủ chân dung (ClickCatcher) và huy hiệu mắt "đang hiện" (kit nút tròn, lõi xanh lá, không nhận chạm) ở góc trên phải chân
+// dung. Chạy lại thì dựng lại hai phần đó. Menu dựng thanh ở trên cũng tự thêm.
 // Sau khi dựng, chỉnh vị trí và cỡ trong Editor như mọi prefab khác.
 // Menu thử (đang Play): đặt tạm sao của vài tướng trong bộ nhớ (không ghi bản lưu), mở hộp chi tiết, chụp vào Temp/PokiShots/evo_*.png,
 // rồi nạp lại bản lưu từ đĩa.
@@ -103,7 +106,11 @@ namespace PokiClash.EditorTools
                     var name = Label(lineLabel, node, "ten");
                     name.rectTransform.sizeDelta = new Vector2(1.6f * Pad + 20, 34);
                     name.rectTransform.anchoredPosition = new Vector2(0, TrackY - NameY);
-                    nodes[i] = new EvolutionStrip.Node { root = node, portrait = portrait, stars = stars, name = name };
+                    var look = AddLook(kit, node, portrait);
+                    nodes[i] = new EvolutionStrip.Node
+                    {
+                        root = node, portrait = portrait, stars = stars, name = name, hit = look.hit, shownBadge = look.badge, shownIcon = look.icon,
+                    };
                 }
 
                 var note = Label(lineLabel, root.transform, "ghi_chu");
@@ -141,6 +148,107 @@ namespace PokiClash.EditorTools
                 so.ApplyModifiedPropertiesWithoutUndo();
                 PrefabUtility.SaveAsPrefabAsset(contents, DialogPath);
                 Debug.Log($"[Tiến hóa] Đã dựng thanh mốc tiến hóa vào {DialogPath} (cao {Height}, dưới hàng \"{row.name}\").");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(contents);
+            }
+        }
+
+        const string LookHit = "cham_chon_dang", LookBadge = "dang_hien";
+        const float LookBadgeSize = 50;
+
+        // vùng chạm phủ chân dung (cùng chỗ, cùng gốc, rộng thêm 16) và huy hiệu mắt ở góc trên phải chân dung; xoá bản cũ nếu có
+        static (ClickCatcher hit, GameObject badge, Image icon) AddLook(UiKit kit, RectTransform node, HeroPortrait portrait)
+        {
+            for (int c = node.childCount - 1; c >= 0; c--)
+            {
+                var ch = node.GetChild(c);
+                if (ch.name == LookHit || ch.name == LookBadge) Object.DestroyImmediate(ch.gameObject);
+            }
+            foreach (var g in portrait.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+            var prt = portrait.Rect;
+
+            var hitImg = new GameObject(LookHit, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            hitImg.transform.SetParent(node, false);
+            hitImg.color = new Color(1, 1, 1, 0);
+            hitImg.raycastTarget = true;
+            var hrt = hitImg.rectTransform;
+            hrt.anchorMin = prt.anchorMin;
+            hrt.anchorMax = prt.anchorMax;
+            hrt.pivot = prt.pivot;
+            hrt.sizeDelta = prt.sizeDelta + new Vector2(16, 0);
+            hrt.anchoredPosition = prt.anchoredPosition;
+            hitImg.transform.SetSiblingIndex(prt.GetSiblingIndex() + 1);
+            var hit = hitImg.gameObject.AddComponent<ClickCatcher>();
+            hitImg.gameObject.SetActive(false); // EvolutionStrip.ShowLook bật khi có dạng để chọn
+
+            var badge = ((GameObject)PrefabUtility.InstantiatePrefab(kit.buttonRound.gameObject, node)).GetComponent<SketchButton>();
+            badge.name = LookBadge;
+            badge.SetRole(BtnColor.Green);
+            badge.NoMotion = true;
+            if (badge.Label) badge.Label.text = "";
+            foreach (var g in badge.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+            var brt = badge.Rect;
+            brt.anchorMin = brt.anchorMax = prt.anchorMin;
+            brt.pivot = new Vector2(0.5f, 0.5f);
+            brt.sizeDelta = new Vector2(LookBadgeSize, LookBadgeSize);
+            // góc trên phải khung chân dung (gốc chân dung ở chân, pivot theo prefab)
+            var size = prt.sizeDelta;
+            brt.anchoredPosition = prt.anchoredPosition + new Vector2((1 - prt.pivot.x) * size.x - LookBadgeSize * 0.3f, (1 - prt.pivot.y) * size.y - LookBadgeSize * 0.45f);
+            var icon = new GameObject("mat", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+            icon.transform.SetParent(badge.transform, false);
+            icon.raycastTarget = false;
+            icon.preserveAspect = true;
+            icon.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/03 Art/Fallback/Icons/eye.png");
+            var irt = icon.rectTransform;
+            irt.anchorMin = irt.anchorMax = new Vector2(0.5f, 0.5f);
+            irt.sizeDelta = new Vector2(LookBadgeSize * 0.62f, LookBadgeSize * 0.62f);
+            irt.anchoredPosition = Vector2.zero;
+            badge.gameObject.SetActive(false); // EvolutionStrip.ShowLook bật ở mốc đang hiện
+            return (hit, badge.gameObject, icon);
+        }
+
+        // Chọn dạng hiển thị (EvolutionStrip.ShowLook, người dùng dặn 2026-11-30): thêm vùng chạm + huy hiệu mắt vào mỗi mốc của thanh
+        // tiến hóa đang có trong ChiTietTuong (giữ nguyên chỗ, cỡ mọi phần khác). Chạy lại thì dựng lại hai phần đó.
+        [MenuItem("PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: chọn dạng hiển thị", priority = 63)]
+        public static void BuildLook()
+        {
+            var kitGuids = AssetDatabase.FindAssets("t:UiKit");
+            if (kitGuids.Length == 0)
+            {
+                Debug.LogError("[Tiến hóa] Không thấy asset UiKit.");
+                return;
+            }
+            var kit = AssetDatabase.LoadAssetAtPath<UiKit>(AssetDatabase.GUIDToAssetPath(kitGuids[0]));
+            var contents = PrefabUtility.LoadPrefabContents(DialogPath);
+            try
+            {
+                var dlg = contents.GetComponentInChildren<HeroDetailDialog>(true);
+                var strip = (EvolutionStrip)new SerializedObject(dlg).FindProperty("p.evolution").objectReferenceValue;
+                if (!strip)
+                {
+                    Debug.LogError("[Tiến hóa] ChiTietTuong chưa có thanh tiến hóa: chạy menu Thêm thanh tiến hóa vào ChiTietTuong.");
+                    return;
+                }
+                var so = new SerializedObject(strip);
+                var arr = so.FindProperty("nodes");
+                int done = 0;
+                for (int i = 0; i < arr.arraySize; i++)
+                {
+                    var el = arr.GetArrayElementAtIndex(i);
+                    var node = (RectTransform)el.FindPropertyRelative("root").objectReferenceValue;
+                    var portrait = (HeroPortrait)el.FindPropertyRelative("portrait").objectReferenceValue;
+                    if (!node || !portrait) continue;
+                    var look = AddLook(kit, node, portrait);
+                    el.FindPropertyRelative("hit").objectReferenceValue = look.hit;
+                    el.FindPropertyRelative("shownBadge").objectReferenceValue = look.badge;
+                    el.FindPropertyRelative("shownIcon").objectReferenceValue = look.icon;
+                    done++;
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(contents, DialogPath);
+                Debug.Log($"[Tiến hóa] Đã thêm chọn dạng hiển thị (vùng chạm + huy hiệu mắt) vào {done} mốc của thanh tiến hóa trong {DialogPath}.");
             }
             finally
             {

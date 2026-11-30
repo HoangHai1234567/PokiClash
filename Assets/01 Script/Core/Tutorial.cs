@@ -73,6 +73,10 @@ namespace PokiClash.Core
         // G9: lần đầu vào chế độ xây, tab Trang trí, chế độ lát ô
         public const string MainUp = "g7", MainTap = "g7a", MainRing = "g7b", Lot = "g8", BuildMode = "g9", DecoTab = "g9d", PaintMode = "g9l";
         // trạng thái: "d2_<id>" mỗi loại một lần (StatusTip)
+        // Đảo Đấu Trường (GD_Claude/40 mục 8): sau khoảnh khắc "Đảo Đấu Trường đã mở!" (h_arena) ép chạm nút Đấu trường ở hàng đáy. Phần
+        // trên đảo do gà MC dẫn, cờ riêng trong bản lưu đảo (ArenaState.guide, App/Scenes/Arena/ArenaGuide). Trang Cách chơi "Đấu trường"
+        // mở khi đã ra đảo (ArenaPage)
+        public const string ArenaGo = "h_arena2", ArenaPage = "dt";
 
         // ---------- cờ ----------
 
@@ -290,6 +294,9 @@ namespace PokiClash.Core
                 var id = s.heroes.First(kv => kv.Value.owned && Progress.CanEvolve(s, d, kv.Key)).Key;
                 u = U("h_evo", Loc.F("{0} tiến hóa được!", d.Hero(id).name), Loc.T("Đổi dạng, mạnh hơn hẳn: nút Tiến hóa trên thanh tiến hóa ở màn Tướng."), "up");
             }
+            if (u == null && Arena.Open(s, d))
+                u = U("h_arena", Loc.T("Đảo Đấu Trường đã mở!"),
+                    Loc.T("Đấu xếp hạng với các nhà thám hiểm khác, leo bậc mỗi tuần, đổi xu lấy đá tiến hóa và mảnh tướng. Chạm nút Đấu trường ở hàng dưới."), "arena");
             if (u == null && Progress.BadgesOpen(s))
                 u = U("h_temple", Loc.T("Đền Huy Hiệu"), Loc.T("Thắng chuỗi trận boss theo hệ, tướng cùng hệ mạnh thêm."), "crown");
             if (u == null && Progress.TeamSlots(s) >= 2)
@@ -328,7 +335,21 @@ namespace PokiClash.Core
             P(DecoTab, Loc.T("Trang trí"), BeautyText(cfg)),
             P("h_stone", Loc.T("Tiềm năng"), Loc.T("Đá tiềm năng mở thêm dòng chỉ số. Hang Tiềm Năng ra đá.")),
             P("h_temple", Loc.T("Đền Huy Hiệu"), Loc.T("Thắng chuỗi trận boss theo hệ: tướng cùng hệ mạnh thêm.")),
+            P(ArenaPage, Loc.T("Đấu trường"), ArenaText(cfg)),
         };
+
+        // trang "Đấu trường" của Cách chơi (số lấy từ khối arena của balance.json)
+        public static string ArenaText(BalanceConfig cfg)
+        {
+            var a = cfg.arena;
+            return Loc.F("Mỗi ngày {0} vé miễn phí (xem quảng cáo thêm tối đa {1} vé). Bấm Tìm trận để ghép với người cùng mức cúp: thắng cộng cúp, thua trừ cúp; cúp càng cao đối thủ càng mạnh.",
+                       a.tickets, a.adTickets) + " " +
+                   Loc.F("Mỗi lượt {0} giây, hết giờ máy chọn nốt. Đồng xu chọn bên đi trước; bên đi trước lượt đầu chỉ chọn {1} thẻ.", a.turnSeconds, a.openPicks) + " " +
+                   Loc.F("Thắng {0} trận trong ngày có quà thêm. Xu Đấu Trường đổi ở Quầy đổi xu, hàng mới mỗi thứ Hai.",
+                       string.Join(", ", a.daily.Select(g => g.wins))) + " " +
+                   Loc.F("Mùa dài một tuần, hết vào thứ Hai: nhận quà theo bậc cuối mùa, top 3 bảng vàng có quà thêm; trên {0} cúp thì mùa sau giữ một nửa phần dư.", a.resetFrom) + " " +
+                   Loc.T("Sân tập: đánh thử với đội tập theo hệ, không mất vé, không tính cúp.");
+        }
 
         static Page P(string step, string title, string text) => new Page { step = step, title = title, text = text };
 
@@ -370,7 +391,7 @@ namespace PokiClash.Core
                     return Loc.F("Tướng nghỉ nhanh hơn {0}% (cấp tối đa {1}%). Không cần tướng làm.", ((l0?.bonus ?? 0) * 100).ToString("0"), ((lN?.bonus ?? 0) * 100).ToString("0"));
                 if ((l0?.radius ?? 0) > 0)
                     return Loc.F("Ruộng, vườn trong vòng xanh (bán kính {0} ô) ra thêm {1}%. Không cần tướng làm.", (l0?.radius ?? 0).ToString("0"), ((l0?.bonus ?? 0) * 100).ToString("0")) +
-                           (df.need == "stream" ? Loc.T(" Phải đặt sát suối.") : "");
+                           (Home.NeedsWater(df) ? Loc.T(" Phải đặt sát hồ hoặc ô lát nước.") : "");
             }
             if (df.kind == "deco" || df.kind == "road")
                 return Loc.F("Trang trí: +{0} điểm đẹp. Qua mốc điểm đẹp thì nhận quà và tướng nghỉ nhanh hơn.", df.beauty);
@@ -387,7 +408,8 @@ namespace PokiClash.Core
 
         // trang đã mở: bước của trang đã chạy (trang "Hiệu ứng" mở khi đã gặp một hiệu ứng bất kỳ)
         public static bool PageOpen(SaveData s, Page p) =>
-            p.step == "d2" ? Done(s, StatusTip(StatusId.Burn)) || Done(s, StatusTip(StatusId.Poison)) || Done(s, StatusTip(StatusId.Stun)) ||
+            p.step == ArenaPage ? s.arena?.intro == true || IsLegacy(s)
+            : p.step == "d2" ? Done(s, StatusTip(StatusId.Burn)) || Done(s, StatusTip(StatusId.Poison)) || Done(s, StatusTip(StatusId.Stun)) ||
                              Done(s, StatusTip(StatusId.Regen)) || Done(s, StatusTip(StatusId.Evade)) || IsLegacy(s)
             : Done(s, p.step);
 

@@ -12,7 +12,8 @@
 //    mọi hình sakuga trong Sổ tay dùng material Kit + bảng texel sk_Sakuga (Baked/Sketch);
 // 5) thanh tải màn mở game (ChuyenTau, PatchVoyage: lớp hiệu ứng + SakugaProgress trên thanh; ShipBuild gọi lại khi dựng lại bến tàu)
 //    và thông báo (App.prefab "Thong bao", PatchToasts: lớp hiệu ứng cho ToastService);
-//    thanh tải "Tí Tách lướt sóng" cho ChuyenTau + BootTitle (SurfInto: tranh Baked/Sakuga/LuotSong + ArtGen/Sakuga/song/song_meta.json;
+//    thanh tải "Tí Tách lướt sóng" cho ChuyenTau + BootTitle (SurfInto: tranh Baked/Sakuga/LuotSong + ArtGen/Sakuga/song/song_meta.json,
+//    cùng 4 hệ kia Baked/Sakuga/Luot<Hệ> + ArtGen/Sakuga/he/<hệ>/meta.json, mỗi hệ một cây "thanh_<hệ>", lúc chạy bật một hệ;
 //    menu riêng "Sakuga: thanh tải lướt sóng", cờ Temp/sakuga_song.flag, nội dung "xem" thì chỉ chụp ArtGen/Sakuga/xem/tai_song.png);
 // 6) tờ xem trước trong cảnh preview (không Play): ArtGen/Sakuga/xem/sakuga_xem.png.
 using System;
@@ -517,10 +518,18 @@ namespace PokiClash.EditorTools
         static string SurfMetaPath => Path.GetFullPath(Path.Combine(Application.dataPath, "../ArtGen/Sakuga/song/song_meta.json"));
         public const float SurfThick = 76; // bề dày ngoài của thanh trong game (đơn vị UI); tranh dày T px master
 
+        // 4 hệ còn lại (người dùng 2026-11-30 "làm tiếp cho 4 hệ còn lại"): tranh ArtGen/Sakuga/he/cat_he.py → Baked/Sakuga/Luot<Hệ>,
+        // số đo he/<hệ>/meta.json; viền, nền, mặt nạ lòng dùng chung của LuotSong
+        static readonly (string id, string dir)[] SurfHe =
+            { ("hoa", "Assets/03 Art/Baked/Sakuga/LuotHoa/"), ("moc", "Assets/03 Art/Baked/Sakuga/LuotMoc/"),
+              ("kim", "Assets/03 Art/Baked/Sakuga/LuotKim/"), ("tho", "Assets/03 Art/Baked/Sakuga/LuotTho/") };
+        static string HeMetaPath(string id) => Path.GetFullPath(Path.Combine(Application.dataPath, "../ArtGen/Sakuga/he/" + id + "/meta.json"));
+
         // nhập tranh: Sprite đơn, không mipmap, kẹp mép, ASTC 6x6 trên điện thoại, tối đa 1024
         static void SurfImport()
         {
-            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { SurfDir.TrimEnd('/') }))
+            var dirs = new[] { SurfDir.TrimEnd('/') }.Concat(SurfHe.Select(h => h.dir.TrimEnd('/')).Where(AssetDatabase.IsValidFolder)).ToArray();
+            foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", dirs))
             {
                 var path = AssetDatabase.GUIDToAssetPath(guid);
                 if (!(AssetImporter.GetAtPath(path) is TextureImporter ti)) continue;
@@ -546,10 +555,12 @@ namespace PokiClash.EditorTools
             }
         }
 
-        static Sprite SurfSpr(string name)
+        static Sprite SurfSpr(string name) => SurfSpr(SurfDir, name);
+
+        static Sprite SurfSpr(string dir, string name)
         {
-            var s = AssetDatabase.LoadAssetAtPath<Sprite>(SurfDir + name + ".png");
-            if (!s) Debug.LogError("[Sakuga] Thiếu tranh " + SurfDir + name + ".png (chạy ArtGen/Sakuga/song/cat_song.py)");
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>(dir + name + ".png");
+            if (!s) Debug.LogError("[Sakuga] Thiếu tranh " + dir + name + ".png (chạy ArtGen/Sakuga/song/cat_song.py hoặc he/cat_he.py)");
             return s;
         }
 
@@ -561,14 +572,8 @@ namespace PokiClash.EditorTools
             SurfImport();
             var m = J.Obj(MiniJson.Parse(File.ReadAllText(SurfMetaPath)));
             var bar = J.Obj(J.Get(m, "bar"));
-            var crest = J.Obj(J.Get(m, "crest"));
-            var crTop = J.Obj(J.Get(crest, "top"));
-            var crIn = J.Obj(J.Get(crest, "inside"));
-            var spl = J.Obj(J.Get(m, "splash"));
-            var pose = J.Obj(J.Get(m, "poses"));
             float F(Dictionary<string, object> o, string key) => (float)J.Num(o, key);
             float T = F(m, "T"), k = SurfThick / T, W = F(bar, "w"), H = F(bar, "h");
-            Vector2 P(float mx, float my) => new Vector2((mx - W * 0.5f) * k, (H * 0.5f - my) * k);
 
             var frameImg = frame.GetComponent<Image>();
             if (frameImg) frameImg.enabled = false;
@@ -583,17 +588,58 @@ namespace PokiClash.EditorTools
             for (int i = fill.transform.childCount - 1; i >= 0; i--) Object.DestroyImmediate(fill.transform.GetChild(i).gameObject); // sóng vẽ bằng code cũ
             var pen = frame.Find("but");
             if (pen) pen.gameObject.SetActive(false);
-            var old = frame.Find("thanh");
-            if (old) Object.DestroyImmediate(old.gameObject);
+            for (int i = frame.childCount - 1; i >= 0; i--)
+                if (frame.GetChild(i).name == "thanh" || frame.GetChild(i).name.StartsWith("thanh_"))
+                    Object.DestroyImmediate(frame.GetChild(i).gameObject);
 
-            var root = Node("thanh", frame);
+            var a = SurfBuild(frame, "thanh", SurfDir, m, k);
+            var extra = new List<SakugaProgress.SurfArt>();
+            foreach (var (id, dir) in SurfHe)
+            {
+                if (!File.Exists(HeMetaPath(id)) || !AssetDatabase.IsValidFolder(dir.TrimEnd('/'))) continue;
+                var mh = J.Obj(MiniJson.Parse(File.ReadAllText(HeMetaPath(id))));
+                var e = SurfBuild(frame, "thanh_" + id, dir, mh, k);
+                e.id = id;
+                e.tint = true;
+                var fxc = J.Obj(J.Get(mh, "fx"));
+                Color C3(string key)
+                {
+                    var l = J.Arr(fxc, key);
+                    return l.Count >= 3 ? new Color(Convert.ToSingle(l[0]) / 255f, Convert.ToSingle(l[1]) / 255f, Convert.ToSingle(l[2]) / 255f, 1) : Color.white;
+                }
+                e.drop = C3("drop");
+                e.foam = C3("foam");
+                e.puff = C3("puff");
+                e.root.gameObject.SetActive(false); // lúc chạy SakugaProgress.Awake bật bộ của hệ được chọn
+                extra.Add(e);
+            }
+            var prog = frame.GetComponent<SakugaProgress>() ?? frame.gameObject.AddComponent<SakugaProgress>();
+            prog.Setup(a, fill, pct, external, extra.ToArray());
+            return prog;
+        }
+
+        // một bộ tranh (cây "thanh" / "thanh_<hệ>") trong khung: viền, nền, mặt nạ lòng của LuotSong + lòng, sóng, vương miện, dáng của dir
+        static SakugaProgress.SurfArt SurfBuild(RectTransform frame, string nodeName, string dir, Dictionary<string, object> m, float k)
+        {
+            var bar = J.Obj(J.Get(m, "bar"));
+            var crest = J.Obj(J.Get(m, "crest"));
+            var crTop = J.Obj(J.Get(crest, "top"));
+            var crIn = J.Obj(J.Get(crest, "inside"));
+            var spl = J.Obj(J.Get(m, "splash"));
+            var pose = J.Obj(J.Get(m, "poses"));
+            float F(Dictionary<string, object> o, string key) => (float)J.Num(o, key);
+            float T = F(m, "T"), W = F(bar, "w"), H = F(bar, "h");
+            Vector2 P(float mx, float my) => new Vector2((mx - W * 0.5f) * k, (H * 0.5f - my) * k);
+
+            Sprite Spr(string name) => SurfSpr(name == "thanh_nen" || name == "thanh_long" || name == "thanh_vien" ? SurfDir : dir, name);
+            var root = Node(nodeName, frame);
             root.sizeDelta = new Vector2(W, H) * k;
             Image Full(string name, Transform parent, string spr)
             {
                 var rt = Node(name, parent, typeof(CanvasRenderer), typeof(Image));
                 Stretch(rt);
                 var im = rt.GetComponent<Image>();
-                im.sprite = SurfSpr(spr);
+                im.sprite = Spr(spr);
                 im.raycastTarget = false;
                 return im;
             }
@@ -603,7 +649,7 @@ namespace PokiClash.EditorTools
                 rt.sizeDelta = new Vector2(w, h) * k;
                 rt.pivot = pivot;
                 var im = rt.GetComponent<Image>();
-                im.sprite = SurfSpr(spr);
+                im.sprite = Spr(spr);
                 im.raycastTarget = false;
                 return im;
             }
@@ -640,18 +686,16 @@ namespace PokiClash.EditorTools
             var a = new SakugaProgress.SurfArt
             {
                 root = root, water = water, crestIn = crestIn, crestTop = crestTop, splash = splash, rider = rider, board = board,
-                crestInFrames = Enumerable.Range(0, n).Select(i => SurfSpr("song_trong_" + i)).ToArray(),
-                crestTopFrames = Enumerable.Range(0, n).Select(i => SurfSpr("song_tren_" + i)).ToArray(),
-                splashFrames = Enumerable.Range(0, ns).Select(i => SurfSpr("vuong_mien_" + i)).ToArray(),
-                poses = new[] { "ngoi", "cui", "luot", "nhay", "vui" }.Select(x => SurfSpr("tt_" + x)).ToArray(),
-                ride = J.Arr(crest, "ride").Select(o => J.Arr(o)).Select(l => new Vector2((float)(double)l[0], (float)(double)l[1])).ToArray(),
-                faceMax = J.Arr(crest, "faceMax").Select(o => (float)(double)o).ToArray(),
+                crestInFrames = Enumerable.Range(0, n).Select(i => Spr("song_trong_" + i)).ToArray(),
+                crestTopFrames = Enumerable.Range(0, n).Select(i => Spr("song_tren_" + i)).ToArray(),
+                splashFrames = Enumerable.Range(0, ns).Select(i => Spr("vuong_mien_" + i)).ToArray(),
+                poses = new[] { "ngoi", "cui", "luot", "nhay", "vui" }.Select(x => Spr("tt_" + x)).ToArray(),
+                ride = J.Arr(crest, "ride").Select(o => J.Arr(o)).Select(l => new Vector2(Convert.ToSingle(l[0]), Convert.ToSingle(l[1]))).ToArray(),
+                faceMax = J.Arr(crest, "faceMax").Select(o => Convert.ToSingle(o)).ToArray(),
                 k = k, w = W, h = H, T = T, innerL = F(bar, "innerL"), innerR = F(bar, "innerR"), innerT = F(bar, "innerT"),
                 outerT = F(bar, "outerT"), outerL = F(bar, "outerL"), outerR = F(bar, "outerR"), crestReach = F(crTop, "anchorX"),
             };
-            var prog = frame.GetComponent<SakugaProgress>() ?? frame.gameObject.AddComponent<SakugaProgress>();
-            prog.Setup(a, fill, pct, external);
-            return prog;
+            return a;
         }
 
         const string BootTitlePath = "Assets/04 Prefabs/Screens/BootTitle.prefab";
@@ -1122,10 +1166,18 @@ namespace PokiClash.EditorTools
 
         // tờ xem trước thanh lướt sóng (không Play): đúng bố cục màn tải ChuyenTau (giấy ghi chú 812 × 248, khung, chữ %, mẹo) trên nền biển,
         // dựng bằng SurfInto như prefab, đích tăng như màn tải (tới 0,9 trong 2,4 s rồi 1); ArtGen/Sakuga/xem/tai_song.png (16 khung) +
-        // tai_song_zoom.png (phóng 2× lúc đang lướt)
+        // tai_song_zoom.png (phóng 2× lúc đang lướt); 4 hệ kia: tai_song_<hệ>.png (+ _zoom)
         public static void PreviewSurf()
         {
+            int n = PreviewSurfOne(0);
+            for (int v = 1; v < n; v++) PreviewSurfOne(v);
+        }
+
+        static int PreviewSurfOne(int variant)
+        {
             Init();
+            string suffix = "";
+            int count = 1;
             const int W = 860, H = 480, C = 4;
             var scene = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
             var rtTex = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -1185,6 +1237,9 @@ namespace PokiClash.EditorTools
                 tip.textWrappingMode = TextWrappingModes.Normal;
                 tip.lineSpacing = -12;
                 var prog = SurfInto(frameRt, fillImg, pct, false);
+                count = prog.VariantCount;
+                prog.UseVariant(variant);
+                if (variant > 0) suffix = "_" + prog.VariantId;
                 var layer = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(LayerPath), crt)).GetComponent<SakugaFx>();
                 Stretch((RectTransform)layer.transform);
                 layer.transform.SetAsLastSibling();
@@ -1247,15 +1302,16 @@ namespace PokiClash.EditorTools
             sheet.SetPixels32(Enumerable.Repeat(new Color32(60, 50, 40, 255), sheet.width * sheet.height).ToArray());
             for (int i = 0; i < n; i++) sheet.SetPixels32(i % C * W, (rows - 1 - i / C) * H, W, H, frames[i]);
             sheet.Apply();
-            File.WriteAllBytes(Path.Combine(dir, "tai_song.png"), sheet.EncodeToPNG());
+            File.WriteAllBytes(Path.Combine(dir, "tai_song" + suffix + ".png"), sheet.EncodeToPNG());
             Object.DestroyImmediate(sheet);
             var zoom = new Texture2D(W, H, TextureFormat.RGBA32, false);
             zoom.SetPixels32(frames[n]);
             zoom.Apply();
-            File.WriteAllBytes(Path.Combine(dir, "tai_song_zoom.png"), zoom.EncodeToPNG());
+            File.WriteAllBytes(Path.Combine(dir, "tai_song" + suffix + "_zoom.png"), zoom.EncodeToPNG());
             Object.DestroyImmediate(zoom);
-            File.WriteAllText(Path.Combine(dir, "tai_song.txt"), string.Join("\n", labels.Select((l, i) => i + ": " + l)));
-            Debug.Log($"[Sakuga] Tờ thanh lướt sóng {n} khung: ArtGen/Sakuga/xem/tai_song.png (+ tai_song_zoom.png)");
+            File.WriteAllText(Path.Combine(dir, "tai_song" + suffix + ".txt"), string.Join("\n", labels.Select((l, i) => i + ": " + l)));
+            Debug.Log($"[Sakuga] Tờ thanh lướt sóng {n} khung: ArtGen/Sakuga/xem/tai_song{suffix}.png (+ tai_song{suffix}_zoom.png)");
+            return count;
         }
 
         static double nextPoll;

@@ -402,7 +402,13 @@ namespace PokiClash.EditorTools
             {
                 var scene = contents.GetComponentInChildren<BadgesScene>(true);
                 var so = new SerializedObject(scene);
-                var list = (RectTransform)so.FindProperty("list").objectReferenceValue;
+                var listProp = so.FindProperty("list");
+                if (listProp == null)
+                {
+                    Debug.Log("[Đền] Màn Đền đã là sân khấu (Editor/BadgeTempleMenu.cs, 2026-11-30): bỏ qua thanh mốc sao của bản cũ.");
+                    return;
+                }
+                var list = (RectTransform)listProp.objectReferenceValue;
                 var intro = list ? list.Find("gioi_thieu") : null;
                 if (!intro)
                 {

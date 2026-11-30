@@ -128,7 +128,8 @@ namespace PokiClash
                 case "bell": fx.Add(new Bell { host = this, at = p, size = s, img = NewImage("bell"), seed = seed }); break;
                 case "whirlpool":
                     fx.Add(new Spin { host = this, at = p, size = s, img = NewImage("whirlpool"), speed = -35 });
-                    fx.Add(new Bob { host = this, at = p, size = s * 0.42f, img = NewImage("trident") });
+                    // "t": 0 = xoáy không kèm đinh ba (xoáy biển ở sảnh; đinh ba chỉ thuộc hồ xoáy đảo Thủy)
+                    if (J.Num(it, "t", 1) > 0) fx.Add(new Bob { host = this, at = p, size = s * 0.42f, img = NewImage("trident") });
                     break;
                 case "foam": fx.Add(new Pulse { host = this, at = p, size = s, img = NewImage("foam"), seed = seed }); break;
                 case "ripple": fx.Add(new Pulse { host = this, at = p, size = s, img = NewImage("ripple"), seed = seed, slow = true }); break;

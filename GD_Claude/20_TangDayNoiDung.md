@@ -186,3 +186,11 @@ phần thưởng đặt trên thanh tiến độ bằng icon. Đã làm (luật 
   toàn, không phóng), tướng to hơn, đứng gần mép trước bệ.
 - Code: `App/Scenes/CaveScene.cs` (viết lại), `Editor/CaveStageMenu.cs` (menu dựng + tour, cờ `Temp/cave_stage_build.flag`,
   `Temp/cave_stage_tour.flag`, ảnh `Temp/PokiShots/hang/`); bỏ `CaveTierRow`, `Items/TangHang`, menu "hàng tầng gọn".
+
+### Đền, Hang chọn địch theo tiến trình đảo (người dùng dặn 2026-11-30)
+
+- Người dùng: Đền Huy Hiệu và Hang Tiềm Năng mở theo mốc sức mạnh thì tướng cũng mở theo tiến trình, cố gắng không lộ tướng người chơi chưa chơi tới. Bản cũ lấy theo vòng cả 10 tướng của hệ, trận cuối mỗi bậc Đền luôn là tướng hiếm nhất (Hải Long huyền thoại ải 70 ra ngay bậc Đồng cấp 68), Hang cũng xoay cả danh sách.
+- `Badges.Pool(d, hệ, cấp, bản lưu)`: tướng hệ X xếp theo ải đầu tiên nó ra trận trên Đảo X (1, 5, 10, 15, 20, 30 … 70); trận cấp L chỉ dùng tướng ra mắt ở ải có cấp ≤ L + `PoolSlack` (5). Có bản lưu thì chỉ tướng đã gặp (`Badges.Met`: đã có tướng, hoặc ra mắt ở ải đã qua / ải đang mở của đảo, như sân tập Đấu Trường). Nhóm rỗng thì dùng tướng ải 1 (tướng khởi đầu của hệ, ai cũng thấy lúc chọn tướng).
+- Đền: trận cuối bậc boss là tướng mới nhất của nhóm (bậc Đồng, Bạc: tướng ải 20; Vàng, Ngọc: ải 30; Kim Cương, Hồng Ngọc: ải 40; Lục Bảo: ải 50; Tử Tinh, Nhật Nguyệt: ải 60; Thần Thoại: ải 70). Hang: boss là tướng mới nhất (tầng 1 tướng ải 5 … tầng 10 tướng ải 70), tướng phụ là tướng mới thứ hai / thứ ba xen kẽ.
+- Màn Đền, Hang, hộp chuẩn bị, trận (`BattleController`) truyền bản lưu thật nên đội địch đổi theo tiến độ đảo của người chơi (đánh lại trận cũ có thể gặp đội khác). Golden và công cụ cân bằng (`Sim.BadgeTier`, `IslandGenMenu`) không truyền bản lưu, chỉ lọc theo cấp. Độ khó không đổi vì địch vẫn quy về sức tướng Khá.
+- Golden `badges.json` ("stages", "fights") và `potential.json` ("caveStages") tính lại bằng đúng mã của `IslandGenMenu` chạy ngoài Unity; test mới `BadgeTests.TuongTheoTienTrinh_KhongLoTuongChuaGap`.

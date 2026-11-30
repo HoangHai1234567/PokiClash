@@ -11,10 +11,10 @@ namespace PokiClash
         public static Modal Open(int id) => Open(App.Data.Stage(id), null);
 
         // trận i của bậc tier, dãy huy hiệu hệ z
-        public static Modal OpenBadge(Elem z, int tier, int i) => Open(Badges.Stage(App.Data, z, tier, i), new BadgeRef { zone = z, tier = tier, i = i });
+        public static Modal OpenBadge(Elem z, int tier, int i) => Open(Badges.Stage(App.Data, z, tier, i, App.Save.Data), new BadgeRef { zone = z, tier = tier, i = i });
 
         // tầng tier của Hang Tiềm Năng, boss hệ z, ngày day
-        public static Modal OpenCave(Elem z, int tier, int day) => Open(Potential.CaveStage(App.Data, z, tier), null, new CaveRef { zone = z, tier = tier, day = day });
+        public static Modal OpenCave(Elem z, int tier, int day) => Open(Potential.CaveStage(App.Data, z, tier, App.Save.Data), null, new CaveRef { zone = z, tier = tier, day = day });
 
         static Modal Open(StageDef st, BadgeRef badge, CaveRef cave = null)
         {

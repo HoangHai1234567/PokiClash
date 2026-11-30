@@ -180,7 +180,8 @@ namespace PokiClash
         }
 
         // size: cạnh ô vuông; silhouette: bóng sẫm (tướng chưa có), không dùng aola
-        public void Bind(HeroDef hero, float boxSize, bool isSilhouette)
+        // evolveClip: đổi sang dạng khác của cùng tướng thì phát clip tiến hóa của dạng cũ trước (false: đổi ngay, như chọn dạng hiển thị)
+        public void Bind(HeroDef hero, float boxSize, bool isSilhouette, bool evolveClip = true)
         {
             waitHero = null;
             bindFrame = Time.frameCount;
@@ -206,7 +207,7 @@ namespace PokiClash
                 waitForm = form;
                 Game.AolaActor.Ready(waitForm); // bắt đầu đọc trước nếu chưa
                 // cùng tướng lên dạng mới, dạng cũ có clip tiến hóa: phát trên sticker cũ trước khi đổi
-                if (aola != null && aolaKey != null && aolaKey.StartsWith(hero.id + "|") && aola.HasClip(Evolve))
+                if (evolveClip && aola != null && aolaKey != null && aolaKey.StartsWith(hero.id + "|") && aola.HasClip(Evolve))
                 {
                     evolving = true;
                     afterEvolve = null;

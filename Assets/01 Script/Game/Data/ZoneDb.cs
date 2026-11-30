@@ -8,10 +8,14 @@ using UnityEngine;
 namespace PokiClash.Game
 {
     [CreateAssetMenu(menuName = "PokiClash/ZoneDb", fileName = "ZoneDb")]
-    public sealed class ZoneDb : ScriptableObject
+    public sealed class ZoneDb : ScriptableObject, ISealedDb
     {
         public List<ZoneDef> zones = new List<ZoneDef>();
         public List<StageDef> stages = new List<StageDef>();
         public Pt village;
+
+        // bản build: số ở trên nằm trong blob mã hoá này, danh sách để rỗng (SecureDb, GD_Claude/30 Lớp 3); Editor để trống
+        [SerializeField, HideInInspector] byte[] enc;
+        public byte[] Sealed { get => enc; set => enc = value; }
     }
 }

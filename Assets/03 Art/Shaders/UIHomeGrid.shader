@@ -4,6 +4,8 @@
 // - chỉ trên ô rừng đã mở (_Lots, 1 = mở), mờ dần ra xa chỗ đang đặt (_Ghost) để mắt tập trung;
 // - chân thoi công trình đang đặt: phủ màu (xanh đặt được / đỏ không), viền chân thoi sáng, nhịp phập phồng;
 // - _Fade: hiện / ẩn dần khi vào, ra chế độ xây; _Spread: lan ra từ một ô lúc vào chế độ xây như Clash of Critters (GD_Claude/22 mục 3).
+// - Chế độ lát ô cũng hiện lưới (người dùng dặn 2026-11-30): _Step = cạnh ô lát (nét theo ô lát), chân thoi là ô lát vừa chạm,
+//   _FarDim cao hơn để lưới xa vẫn rõ.
 // Trộn premultiplied: nét, quầng cộng sáng (alpha 0), phủ chân thoi trộn thường.
 Shader "PokiClash/UIHomeGrid"
 {
@@ -23,6 +25,8 @@ Shader "PokiClash/UIHomeGrid"
         _Ghost ("Chân thoi đang đặt: gx, gy, cạnh, bật", Vector) = (0,0,0,0)
         _Fade ("Hiện", Range(0,1)) = 1
         _Spread ("Lan ra: gx, gy tâm, bán kính (ô)", Vector) = (0,0,1000,0)
+        _Step ("Nét lưới cách (ô)", Float) = 1
+        _FarDim ("Độ sáng lưới xa chân thoi", Float) = 0.14
 
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
@@ -93,7 +97,7 @@ Shader "PokiClash/UIHomeGrid"
 
             fixed4 _Color, _LineCol, _GlowCol, _GhostCol;
             float4 _ClipRect, _GridTop, _Cell, _Size, _Ghost, _Spread;
-            float _Grid, _Lot, _LotsSide, _Fade;
+            float _Grid, _Lot, _LotsSide, _Fade, _Step, _FarDim;
             float _Lots[64]; // ô rừng đã mở (i * cạnh + j), tối đa 8 x 8
 
             v2f vert(appdata_t v)
@@ -122,8 +126,10 @@ Shader "PokiClash/UIHomeGrid"
                 int li = (int)floor(min(g.x, _Grid - 0.001) / _Lot), lj = (int)floor(min(g.y, _Grid - 0.001) / _Lot);
                 float open = _Lots[li * (int)_LotsSide + lj];
 
-                // khoảng cách tới nét gần nhất, đổi ra px màn
-                float2 f = abs(frac(g + 0.5) - 0.5) / fw;
+                // khoảng cách tới nét gần nhất, đổi ra px màn; nét cách _Step ô (chế độ lát: một nét mỗi ô lát 2 x 2)
+                float st = max(_Step, 1.0);
+                float2 gl = g / st;
+                float2 f = abs(frac(gl + 0.5) - 0.5) / (fw / st);
                 float dl = min(f.x, f.y);
                 float core = 1.0 - smoothstep(0.55, 1.5, dl);
                 float halo = exp(-dl * 0.45);
@@ -141,7 +147,7 @@ Shader "PokiClash/UIHomeGrid"
                 // mờ dần ra xa chỗ đang đặt (vẫn thấy cả lưới đất đã mở)
                 float dist = on ? length(g - c) : 0;
                 float near = saturate(1.0 - (dist - n * 0.5 - 2.0) / 7.0);
-                float focus = on ? lerp(0.14, 1.0, near * near) : 0.45;
+                float focus = on ? lerp(_FarDim, 1.0, near * near) : 0.45;
 
                 // lan ra từ một ô khi vào chế độ xây (Critters: IsometricGridRenderer spreadSpeed 100 ô/giây): lưới hiện trong vòng bán kính
                 // _Spread.z, mép vòng có vệt nét sáng chạy ra

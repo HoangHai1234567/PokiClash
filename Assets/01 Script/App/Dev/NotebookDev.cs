@@ -109,7 +109,7 @@ namespace PokiClash
 
         static void BindTuning(NotebookDevPanel.Parts p, Action rebuild)
         {
-            var baseCfg = App.I.balance.cfg;
+            var baseCfg = App.I.balance.Resolve(); // bản build cfg thô bị strip, số thật trong enc
             foreach (var cell in p.tune)
             {
                 var c = cell;
@@ -138,7 +138,7 @@ namespace PokiClash
             }
             p.tuneReset.SetOnClick(() =>
             {
-                GameData.Current.Cfg = App.I.balance.cfg.Clone();
+                GameData.Current.Cfg = App.I.balance.Resolve().Clone();
                 rebuild();
             });
         }

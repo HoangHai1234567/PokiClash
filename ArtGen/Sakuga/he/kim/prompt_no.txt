@@ -1,0 +1,10 @@
+IMAGES (attached as references, in this order):
+image 1 = C:\Atomik\PokiWar\ArtGen\Sakuga\song\gen\vuong_mien.png: sprite sheet of the WATER version of a loading bar: six animation frames (3 rows x 2 columns) of the right end of the FULL bar (a bar segment from the left cell edge, cut off flat there, to its rounded right end; dark brown ink outline). The water splashes up at the right end like a crown: frame 1 a small start, frame 2 rising, frame 3 the biggest, frame 4 falling, frame 5 small leftovers, frame 6 the calm full bar. Copy EXACTLY this layout: the cell grid, the bar thickness, the bar position in each cell and the size of the burst.
+image 2 = C:\Atomik\PokiWar\ArtGen\Sakuga\he\kim\khung_chinh\strip_1.png: the approved METAL version of this loading bar (five frames; frame 4 shows the burst). Copy its fill, its burst, colors and drawing style.
+
+SAVE: save the image to C:\Atomik\PokiWar\ArtGen\Sakuga\he\kim\gen\no.png
+If a file with that name already exists, add _2, _3 ... to the name. Do not edit, move or delete any other file.
+
+TASK: draw the same six-frame sheet as image 1 (square, 3 rows x 2 columns, transparent background outside the bars) for the METAL version. The full bar is filled with a rolling mass of IRON CRYSTALS instead of water: steel-grey and lavender faceted crystals in crayon (flat facets outlined in brown ink), a wavy band of white-silver crystal chips in the same place as the white foam band of image 1, a deeper indigo-grey band along the bottom. At the right end crystals burst up at the right end of the bar like a splash crown: sharp periwinkle and white crystal shards spike up and scatter, with small four-point sparkles: frame 1 a small start, frame 2 rising, frame 3 the biggest, frame 4 falling, frame 5 small leftovers, frame 6 the calm full bar. No creature, no board.
+
+STYLE RULES: hand-drawn with a dark brown ink pen (slightly wobbly outline), colored pencil and wax crayon texture, flat coloring: each area one even color, the crayon strokes are only texture. No drop shadows, no cast shadows, no glow, no halo, no glossy shading. No text, letters or numbers.

@@ -218,7 +218,7 @@ namespace PokiClash
             { "bo_cap", (new[] { "n_sat_ban1", "n_sat_ban2" }, new[] { "n_sat_vuong1", "n_sat_vuong" }) }, // suất này nay là Thiết Tinh, tinh linh tinh thể sắt (HatSat.cs): tinh thể của rig xếp vòng cung trên đầu rồi lần lượt găm vào đối thủ (8 / 10 viên); chiêu cuối "Vương Miện Kiếm Tinh" (pose K1 người dùng chọn 2026-11-29 tối; rig bỏ skill_land, đứng tại chỗ): bánh xe tinh thể quay sau lưng, mưa kiếm, tinh thể khổng lồ cắm xuống
             { "bo_ngua", (new[] { "n_khoang_ban1", "n_khoang_ban2" }, new[] { "n_khoang_dao1", "n_khoang_dao" }) }, // suất này nay là Thiết Khoáng, tinh linh quặng sắt chui đất (2026-11-16, rig quang_sat_<k>, HatKhoang.cs): hai tay quặng (dạng 2 thêm năm gai) bay găm vào đối thủ (mảnh của rig, xương fly_*, game lái): mỗi mảnh găm một cú nổ dăm quặng; chiêu cuối đất toé lúc cắm hố, đất hất sau gò chạy ngầm (rig khai lunge), đất nổ lúc trồi, húc từ dưới: chớp + vòng cột tinh thể (dạng 2 trồi húc hai lần)
             { "doc_giac", (new[] { "n_giao_nem1", "n_giao_nem" }, new[] { "n_kim_sat1", "n_kim_sat" }) }, // suất này nay là Thiết Vệ, chiến binh sắt khiên giáo (2026-11-16, HatGiao.cs): ném giáo (cây giáo là mảnh của rig, xương fly_0, game lái) rồi giáo mọc lại trong tay; chiêu cuối giơ giáo gọi kim sắt thành vòng cung trên đầu, dậm giáo xuống đất, kim lao găm vào đối thủ (7 / 11 kim)
-            { "phi_thuong", (new[] { "n_cua_quat" }, new[] { "n_cua_lien" }) }, // suất này nay là Thiết Cưa, tinh linh đuôi máy cưa (2026-11-16, HatCua.cs): rig tự lao tới quật đuôi cưa (tia lửa cưa toé lúc trúng, không bắn tia nữa); chiêu cuối giật dây ba lần (khói, máy nổ), hút khí vào đĩa cưa, ghì cưa 11 nhát tia lửa
+            { "phi_thuong", (new[] { "n_cua_quat", "n_cua_quat2" }, new[] { "n_cua_lien", "n_cua_lien2" }) }, // suất này nay là Thiết Cưa, tinh linh đuôi máy cưa (2026-11-16, HatCua.cs): rig tự lao tới quật đuôi cưa (tia lửa cưa toé lúc trúng, không bắn tia nữa); chiêu cuối giật dây ba lần (khói, máy nổ), hút khí vào đĩa cưa, ghì cưa 11 nhát tia lửa
             { "tam_kiem", (new[] { "n_hon_goi1", "n_hon_goi" }, new[] { "n_hon_kiem1", "n_hon_kiem" }) }, // suất này nay là Vong Kỵ, kỵ sĩ cổ đại bị nguyền (2026-11-16, rig ky_nguyen_<k>, HatHon.cs): giơ kiếm lên trời gọi hồn đồng đội (hình mũ hồn xanh) lao tới đánh (3 / 5 hồn); chiêu cuối tay vuốt dọc lưỡi, phần vá hồn hiện theo tay (mặt nạ cắt của rig), khí hồn hút vào mép vá, giơ kiếm aura bùng, bổ: vệt lửa hồn theo mũi kiếm, nổ hồn lớn
             { "khien_bac", (new[] { "n_xich_nem1", "n_xich_nem" }, new[] { "n_xich_lua1", "n_xich_lua" }) }, // suất này nay là Quỷ Xích, quỷ béo móc xích (2026-11-16, HatXich.cs): quay xích qua đầu, ném móc (móc + xích là mảnh của rig, xương fly_*, game lái) găm rồi giật về; chiêu cuối xích bốc lửa quay để lại vệt lửa + khói, ném trói đối thủ (vòng xích), cột lửa rất to thiêu
             { "chien_than", (new[] { "n_soi_nem1", "n_soi_nem" }, new[] { "n_soi_huc1", "n_soi_huc" }) }, // suất này nay là Sói Giáp, sói chiến binh khiên búa (2026-11-16, rig soi_giap_<k>, HatSoi.cs): ném búa xoáy (búa là mảnh của rig, xương fly_0, game lái) trúng rồi bay về tay; chiêu cuối che khiên tụ gió, lao xé gió (rig khai lunge), húc
@@ -703,6 +703,7 @@ namespace PokiClash
             a.shadow = v.Shadow.rectTransform;
             a.shadow.sizeDelta = new Vector2(92 * (float)a.size * (side == 0 ? 1.15f : 1) * K, 22 * (float)a.size * K);
             a.shadow.anchoredPosition = new Vector2(0, 2 * K);
+            FootShadow.Apply(v.Shadow); // bóng shader PokiClash/UIFootShadow thay chấm vẽ tay (2026-11-30)
 
             float h = a.H * K;
             a.aola = AolaSticker.TryCreate(a.rt, hero, form.aola, h, side == 0);
@@ -723,6 +724,7 @@ namespace PokiClash
             else
             {
                 a.body = a.aola.Rect;
+                a.aola.HideShadow(); // sân có bóng riêng (v.Shadow) đứng yên trên đất khi lao
                 // ảnh aola nằm ngay trên bóng, dưới dấu trạng thái (như thứ tự dựng cũ)
                 a.aola.Rect.SetSiblingIndex(v.Shadow.transform.GetSiblingIndex() + 1);
             }
@@ -1767,9 +1769,12 @@ namespace PokiClash
                 a.emblem.color = gray;
                 a.flashImg.color = new Color(1, 1, 1, Mathf.Min(1, a.flash * 5) * 0.65f * alpha);
             }
+            // bóng đứng yên ở chân khi lao; rời đất (rơi xuống lúc ra sân, nhảy đè, rig tự nhấc thân) thì co và nhạt theo độ cao
+            float lift = Mathf.Max(0, p.y - y - oy) / Mathf.Max(1f, a.H) + (a.aola != null ? a.aola.RigLift : 0);
             var sc = a.view.Shadow;
-            sc.color = new Color(Theme.Ink.r, Theme.Ink.g, Theme.Ink.b, 0.35f * alpha);
-            // bóng đứng yên ở chân khi lao
+            sc.color = FootShadow.Mat ? FootShadow.Tint(alpha * FootShadow.Fade(lift)) : new Color(Theme.Ink.r, Theme.Ink.g, Theme.Ink.b, 0.35f * alpha);
+            float ss = FootShadow.Mat ? FootShadow.Shrink(lift) : 1;
+            a.shadow.localScale = new Vector3(ss, ss, 1);
             a.shadow.anchoredPosition = new Vector2(-ox * K, (y + oy - p.y - 2) * K);
         }
     }

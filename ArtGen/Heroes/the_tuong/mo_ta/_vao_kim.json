@@ -1,0 +1,462 @@
+[
+ {
+  "form": "tinh_sat_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiết Tinh Nhi",
+  "hero_id": "bo_cap",
+  "hero_name": "Thiết Tinh",
+  "title": "Tinh linh tinh thể sắt",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Mưa Tinh Thể",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Thiết Tinh Dập",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Tinh Thể",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tinh_sat_1_game.png"
+ },
+ {
+  "form": "tinh_sat_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiết Tinh",
+  "hero_id": "bo_cap",
+  "hero_name": "Thiết Tinh",
+  "title": "Tinh linh tinh thể sắt",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Mưa Tinh Thể",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Thiết Tinh Dập",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Tinh Thể",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tinh_sat_2_game.png"
+ },
+ {
+  "form": "quang_sat_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiết Khoáng Nhi",
+  "hero_id": "bo_ngua",
+  "hero_name": "Thiết Khoáng",
+  "title": "Tinh linh quặng sắt chui đất",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Song Quyền Quặng",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Độn Thổ Húc",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mắt Dò Mạch",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quang_sat_1_game.png"
+ },
+ {
+  "form": "quang_sat_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiết Khoáng",
+  "hero_id": "bo_ngua",
+  "hero_name": "Thiết Khoáng",
+  "title": "Tinh linh quặng sắt chui đất",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Song Quyền Quặng",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Độn Thổ Húc",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mắt Dò Mạch",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quang_sat_2_game.png"
+ },
+ {
+  "form": "chien_sat_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiết Vệ Nhi",
+  "hero_id": "doc_giac",
+  "hero_name": "Thiết Vệ",
+  "title": "Chiến binh sắt khiên giáo",
+  "rarity": "common",
+  "skill": {
+   "name": "Phóng Giáo",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Vạn Kim Sắt",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Khiên Thép",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\chien_sat_1_game.png"
+ },
+ {
+  "form": "chien_sat_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiết Vệ",
+  "hero_id": "doc_giac",
+  "hero_name": "Thiết Vệ",
+  "title": "Chiến binh sắt khiên giáo",
+  "rarity": "common",
+  "skill": {
+   "name": "Phóng Giáo",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Vạn Kim Sắt",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Khiên Thép",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\chien_sat_2_game.png"
+ },
+ {
+  "form": "cua_xich_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiết Cưa Nhi",
+  "hero_id": "phi_thuong",
+  "hero_name": "Thiết Cưa",
+  "title": "Tinh linh đuôi máy cưa",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Quật Cưa",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Cưa Liên Hồi",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mai Quặng",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\cua_xich_1_game.png"
+ },
+ {
+  "form": "cua_xich_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiết Cưa",
+  "hero_id": "phi_thuong",
+  "hero_name": "Thiết Cưa",
+  "title": "Tinh linh đuôi máy cưa",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Quật Cưa",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Cưa Liên Hồi",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mai Quặng",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\cua_xich_2_game.png"
+ },
+ {
+  "form": "quy_xich_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Quỷ Xích Nhi",
+  "hero_id": "khien_bac",
+  "hero_name": "Quỷ Xích",
+  "title": "Quỷ béo móc xích lửa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Ném Móc Xích",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Xích Lửa Thiêu",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Bụng Thép",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_xich_1_game.png"
+ },
+ {
+  "form": "quy_xich_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Quỷ Xích",
+  "hero_id": "khien_bac",
+  "hero_name": "Quỷ Xích",
+  "title": "Quỷ béo móc xích lửa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Ném Móc Xích",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Xích Lửa Thiêu",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Bụng Thép",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_xich_2_game.png"
+ },
+ {
+  "form": "soi_giap_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Sói Giáp Con",
+  "hero_id": "chien_than",
+  "hero_name": "Sói Giáp",
+  "title": "Sói chiến binh khiên búa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Ném Búa Sắt",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Khiên Xé Gió",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Sắt",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\soi_giap_1_game.png"
+ },
+ {
+  "form": "soi_giap_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Sói Giáp",
+  "hero_id": "chien_than",
+  "hero_name": "Sói Giáp",
+  "title": "Sói chiến binh khiên búa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Ném Búa Sắt",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Khiên Xé Gió",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Sắt",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\soi_giap_2_game.png"
+ },
+ {
+  "form": "robot_co_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thần Cơ Nhi",
+  "hero_id": "thiet_phu",
+  "hero_name": "Thần Cơ",
+  "title": "Cỗ máy hủy diệt cổ đại",
+  "rarity": "epic",
+  "skill": {
+   "name": "Thiên Cầu Giáng",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Hỏa Tiễn Liên Hoàn",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Thép Cổ",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\robot_co_1_game.png"
+ },
+ {
+  "form": "robot_co_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thần Cơ",
+  "hero_id": "thiet_phu",
+  "hero_name": "Thần Cơ",
+  "title": "Cỗ máy hủy diệt cổ đại",
+  "rarity": "epic",
+  "skill": {
+   "name": "Thiên Cầu Giáng",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Hỏa Tiễn Liên Hoàn",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Thép Cổ",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\robot_co_2_game.png"
+ },
+ {
+  "form": "ky_nguyen_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Vong Kỵ Nhi",
+  "hero_id": "tam_kiem",
+  "hero_name": "Vong Kỵ",
+  "title": "Kỵ sĩ cổ đại bị nguyền",
+  "rarity": "epic",
+  "skill": {
+   "name": "Hồn Binh Cổ Chiến",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Kiếm Hồn Phục Sinh",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Bất Tử Nguyền",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ky_nguyen_1_game.png"
+ },
+ {
+  "form": "ky_nguyen_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Vong Kỵ",
+  "hero_id": "tam_kiem",
+  "hero_name": "Vong Kỵ",
+  "title": "Kỵ sĩ cổ đại bị nguyền",
+  "rarity": "epic",
+  "skill": {
+   "name": "Hồn Binh Cổ Chiến",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Kiếm Hồn Phục Sinh",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Bất Tử Nguyền",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ky_nguyen_2_game.png"
+ },
+ {
+  "form": "thu_phao_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Pháo Giáp Nhi",
+  "hero_id": "ung_thep",
+  "hero_name": "Pháo Giáp",
+  "title": "Thú giáp pháo công thành",
+  "rarity": "epic",
+  "skill": {
+   "name": "Pháo Tán Hỏa Tiễn",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Lôi Pháo Đại Cầu",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Hiệp Sĩ",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thu_phao_1_game.png"
+ },
+ {
+  "form": "thu_phao_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Pháo Giáp",
+  "hero_id": "ung_thep",
+  "hero_name": "Pháo Giáp",
+  "title": "Thú giáp pháo công thành",
+  "rarity": "epic",
+  "skill": {
+   "name": "Pháo Tán Hỏa Tiễn",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Lôi Pháo Đại Cầu",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Hiệp Sĩ",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thu_phao_2_game.png"
+ },
+ {
+  "form": "vua_may_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Nhật Hoàng Tử",
+  "hero_id": "kim_nghe",
+  "hero_name": "Nhật Vương",
+  "title": "Vua robot quyền trượng Mặt Trời",
+  "rarity": "legend",
+  "skill": {
+   "name": "Tam Tinh Quang Pháo",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Nhật Thực Thiên Giáng",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Hào Quang Hộ Thể",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\vua_may_1_game.png"
+ },
+ {
+  "form": "vua_may_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Nhật Vương",
+  "hero_id": "kim_nghe",
+  "hero_name": "Nhật Vương",
+  "title": "Vua robot quyền trượng Mặt Trời",
+  "rarity": "legend",
+  "skill": {
+   "name": "Tam Tinh Quang Pháo",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Nhật Thực Thiên Giáng",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Hào Quang Hộ Thể",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\vua_may_2_game.png"
+ }
+]

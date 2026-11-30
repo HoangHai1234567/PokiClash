@@ -1,0 +1,485 @@
+[
+ {
+  "form": "quy_lava_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Tiểu Quỷ Lava",
+  "hero_id": "su_tu_lua",
+  "hero_name": "Tiểu Quỷ Lava",
+  "title": "Quỷ lửa cầm khiên",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Giáo Phun Lửa",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Giáo Nham Giáng Thế",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Khiên Than Hồng",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_lava_1_game.png"
+ },
+ {
+  "form": "quy_lava_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Hiệp Sĩ Dung Nham",
+  "hero_id": "su_tu_lua",
+  "hero_name": "Tiểu Quỷ Lava",
+  "title": "Quỷ lửa cầm khiên",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Giáo Phun Lửa",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Giáo Nham Giáng Thế",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Khiên Than Hồng",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_lava_2_game.png"
+ },
+ {
+  "form": "hoa_nhan_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Nhãn Than",
+  "hero_id": "hoa_nhan",
+  "hero_name": "Hỏa Nhãn",
+  "title": "Mắt lửa giáp nham",
+  "rarity": "common",
+  "skill": {
+   "name": "Hỏa Nhãn Xạ",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Quyền Chong Chóng",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Nham",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hoa_nhan_1_game.png"
+ },
+ {
+  "form": "hoa_nhan_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Hỏa Nhãn",
+  "hero_id": "hoa_nhan",
+  "hero_name": "Hỏa Nhãn",
+  "title": "Mắt lửa giáp nham",
+  "rarity": "common",
+  "skill": {
+   "name": "Hỏa Nhãn Xạ",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Quyền Chong Chóng",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Nham",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hoa_nhan_2_game.png"
+ },
+ {
+  "form": "kim_su_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Hỏa Cung Nhi",
+  "hero_id": "kim_su",
+  "hero_name": "Hỏa Cung",
+  "title": "Quỷ lửa bắn cung",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Tam Tiễn",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Hỏa Tiễn Phá Không",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mắt Lửa",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\kim_su_1_game.png"
+ },
+ {
+  "form": "kim_su_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Hỏa Cung",
+  "hero_id": "kim_su",
+  "hero_name": "Hỏa Cung",
+  "title": "Quỷ lửa bắn cung",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Tam Tiễn",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Hỏa Tiễn Phá Không",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mắt Lửa",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\kim_su_2_game.png"
+ },
+ {
+  "form": "nham_than_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Nham Con",
+  "hero_id": "nham_than",
+  "hero_name": "Nham Thần",
+  "title": "Chúa tể dung nham",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Phun Nham",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Cầu Lửa Lăn",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Thân Nham",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nham_than_1_game.png"
+ },
+ {
+  "form": "nham_than_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Nham Thần",
+  "hero_id": "nham_than",
+  "hero_name": "Nham Thần",
+  "title": "Chúa tể dung nham",
+  "rarity": "uncommon",
+  "skill": {
+   "name": "Phun Nham",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Cầu Lửa Lăn",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Thân Nham",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nham_than_2_game.png"
+ },
+ {
+  "form": "phap_lua_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Viêm Đồng",
+  "hero_id": "hong_lien",
+  "hero_name": "Viêm Sư",
+  "title": "Pháp sư gọi cầu lửa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Hỏa Châm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Đại Hỏa Cầu",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Thân Khói",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\phap_lua_non_game.png"
+ },
+ {
+  "form": "phap_lua_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Viêm Sư",
+  "hero_id": "hong_lien",
+  "hero_name": "Viêm Sư",
+  "title": "Pháp sư gọi cầu lửa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Hỏa Châm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Đại Hỏa Cầu",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Thân Khói",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\phap_lua_1_game.png"
+ },
+ {
+  "form": "quy_dao_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Viêm Đao Nhi",
+  "hero_id": "giap_long",
+  "hero_name": "Viêm Đao",
+  "title": "Quỷ lửa vác đại đao",
+  "rarity": "epic",
+  "skill": {
+   "name": "Địa Hỏa Trảm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Liên Hoàn Đao",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Vai Sắt",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_dao_non_game.png"
+ },
+ {
+  "form": "quy_dao_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Viêm Đao",
+  "hero_id": "giap_long",
+  "hero_name": "Viêm Đao",
+  "title": "Quỷ lửa vác đại đao",
+  "rarity": "epic",
+  "skill": {
+   "name": "Địa Hỏa Trảm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Liên Hoàn Đao",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Giáp Vai Sắt",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_dao_1_game.png"
+ },
+ {
+  "form": "dat_nung_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Viêm Dũng Nhi",
+  "hero_id": "huyen_viem",
+  "hero_name": "Viêm Dũng",
+  "title": "Tượng binh đất nung lõi dung nham",
+  "rarity": "epic",
+  "skill": {
+   "name": "Xuyên Tâm Liên Trảm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Ngũ Kiếm Tề Phi",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Lõi Nham Bùng Cháy",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\dat_nung_non_game.png"
+ },
+ {
+  "form": "dat_nung_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Viêm Dũng",
+  "hero_id": "huyen_viem",
+  "hero_name": "Viêm Dũng",
+  "title": "Tượng binh đất nung lõi dung nham",
+  "rarity": "epic",
+  "skill": {
+   "name": "Xuyên Tâm Liên Trảm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Ngũ Kiếm Tề Phi",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Lõi Nham Bùng Cháy",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\dat_nung_1_game.png"
+ },
+ {
+  "form": "hoa_ho_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Viêm Hổ Nhi",
+  "hero_id": "hoa_tinh",
+  "hero_name": "Bạch Viêm Hổ",
+  "title": "Bạch hổ cưỡi mây lửa",
+  "rarity": "epic",
+  "skill": {
+   "name": "Hổ Gầm Chấn Viêm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Ảnh Trảo Liên Hoàn",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mây Lửa Hộ Thân",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hoa_ho_non_game.png"
+ },
+ {
+  "form": "hoa_ho_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Bạch Viêm Hổ",
+  "hero_id": "hoa_tinh",
+  "hero_name": "Bạch Viêm Hổ",
+  "title": "Bạch hổ cưỡi mây lửa",
+  "rarity": "epic",
+  "skill": {
+   "name": "Hổ Gầm Chấn Viêm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Ảnh Trảo Liên Hoàn",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mây Lửa Hộ Thân",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hoa_ho_1_game.png"
+ },
+ {
+  "form": "nui_lua_non",
+  "form_index": 1,
+  "form_count": 3,
+  "form_name": "Hỏa Sơn Nhi",
+  "hero_id": "lan_hoa",
+  "hero_name": "Hỏa Sơn Long",
+  "title": "Khủng long núi lửa hai sừng",
+  "rarity": "legend",
+  "skill": {
+   "name": "Hỏa Cầu Phún Viêm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Vạn Viêm Truy Kích",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Lõi Dung Nham",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nui_lua_non_game.png"
+ },
+ {
+  "form": "nui_lua_2",
+  "form_index": 2,
+  "form_count": 3,
+  "form_name": "Hỏa Sơn Thú",
+  "hero_id": "lan_hoa",
+  "hero_name": "Hỏa Sơn Long",
+  "title": "Khủng long núi lửa hai sừng",
+  "rarity": "legend",
+  "skill": {
+   "name": "Hỏa Cầu Phún Viêm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Vạn Viêm Truy Kích",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Lõi Dung Nham",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nui_lua_2_game.png"
+ },
+ {
+  "form": "nui_lua_1",
+  "form_index": 3,
+  "form_count": 3,
+  "form_name": "Hỏa Sơn Long",
+  "hero_id": "lan_hoa",
+  "hero_name": "Hỏa Sơn Long",
+  "title": "Khủng long núi lửa hai sừng",
+  "rarity": "legend",
+  "skill": {
+   "name": "Hỏa Cầu Phún Viêm",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Vạn Viêm Truy Kích",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Lõi Dung Nham",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nui_lua_1_game.png"
+ },
+ {
+  "form": "rua_lua_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Hỏa Quy Con",
+  "hero_id": "nguu_quyen",
+  "hero_name": "Hỏa Quy",
+  "title": "Rùa đá cõng lửa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Hỏa Cầu",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Sừng Tụ Hỏa Cầu",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mai Nung Đỏ",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\rua_lua_non_game.png"
+ },
+ {
+  "form": "rua_lua_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Hỏa Quy",
+  "hero_id": "nguu_quyen",
+  "hero_name": "Hỏa Quy",
+  "title": "Rùa đá cõng lửa",
+  "rarity": "rare",
+  "skill": {
+   "name": "Hỏa Cầu",
+   "flavor": ""
+  },
+  "ult": {
+   "name": "Sừng Tụ Hỏa Cầu",
+   "flavor": ""
+  },
+  "passive": {
+   "name": "Mai Nung Đỏ",
+   "flavor": ""
+  },
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\rua_lua_1_game.png"
+ }
+]

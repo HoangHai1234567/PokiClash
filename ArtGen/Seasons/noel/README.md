@@ -66,3 +66,11 @@ nhưng bản thu của người khác vẫn có chủ. Bài ở đây do Lyria s
 Đảo sảnh vẽ lại thành 5 đảo rời ít chi tiết (`ArtGen/Islands/sanh_moi/dao_rieng`): lớp tuyết 4 đảo (Hỏa, Mộc, Thổ, Thủy) gen lại bằng
 `dao_rieng/tuyet_moi.py` (đệm `gen/dem_<hệ>.png`, ghi `gen/pad_meta.json`, prompt trong script, GPT 2.6 1k high) → `tach_tuyet.py hoa moc tho thuy`
 → `xuat_noel.py`. Lớp tuyết cũ sao lưu ở `dao_rieng/cu/noel/`. Đảo Casino giữ nguyên.
+
+## Đảo Đấu Trường (2026-11-30)
+
+Người dùng: "làm luôn tuyết Noel cho đảo đấu trường". `ArtGen/Arena/dao_dong/tuyet_noel.py to` dựng tờ (ảnh đảo một lớp `arena_dao.png`
+thu 0,75 vừa khít 1536 x 1024, nền xanh của tờ Noel) → GPT 2.6 1k high (95 credit, prompt trong script; không tuyết trên lửa đuốc, cờ,
+băng rôn, nơ, cúp) → `tach` (dùng `map/tach_map.one`, nền đảo: không nhô ra ngoài đất) → `Resources/Seasons/noel/map/arena_dao.png` + 4
+miếng vá dưới đuốc `arena_va_<i>.png` (vá lại trên nền có tuyết). MapSeason gắn cả vào ArenaScene (`HubSeason.cs`): tuyết rơi + SeasonSkin.
+Ảnh lắc (cờ, dừa...) dùng chung mặt nạ với bản thường. Sửa `arena_dao.png` thì chạy lại `lam_dong.py` rồi `tuyet_noel.py to`, gen, `tach`.

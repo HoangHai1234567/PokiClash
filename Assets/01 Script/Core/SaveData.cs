@@ -19,6 +19,7 @@ namespace PokiClash.Core
         public bool owned;
         public int shards;
         public int star = 1;
+        public int look; // dạng hiển thị người chơi chọn (2026-11-30): bậc + 1 của hình muốn hiện, 0 = theo sao (StarTier.ShowStar)
         public CardProg skill = new CardProg();
         public CardProg ult = new CardProg();
         public CardProg passive = new CardProg();
@@ -98,6 +99,7 @@ namespace PokiClash.Core
         public Entitlements ent; // quyền lợi gói đã mua
         public ShopState shop; // cửa hàng, ưu đãi, Lọ Bi, thẻ, túi Rương Tướng (Shop.cs, 2026-11-23; null = chưa dùng)
         public CasinoState casino; // đảo Casino (Casino.cs, GD_Claude/29_DaoCasino.md; null = chưa ra đảo)
+        public ArenaState arena; // Đảo Đấu Trường (Core/Arena, GD_Claude/40_DaoDauTruong_PvP.md; null = chưa ra đảo)
         public BadgeProg[] badges = { new BadgeProg(), new BadgeProg(), new BadgeProg(), new BadgeProg(), new BadgeProg() }; // chỉ số theo Elem
         public Settings settings = new Settings();
         public SaveStats stats = new SaveStats();
@@ -467,7 +469,7 @@ namespace PokiClash.Core
         {
             "v", "level", "exp", "balls", "ballsSpent", "legendDone", "gift", "giftTier", "rings", "heroes", "team", "zones", "zoneChests", "clears",
             "afkSince", "afk", "badges", "potentialStones", "evoStones", "potentialCrystals", "caveFloor", "badgeGifts", "cave", "farm", "home", "trees", "ads", "ent", "settings", "stats", "intro", "starter", "chests",
-            "shop", "sophep", "casino",
+            "shop", "sophep", "casino", "arena",
         };
 
         public static int VersionOf(string json)
@@ -551,6 +553,7 @@ namespace PokiClash.Core
                         owned = J.Bool(h, "owned"),
                         shards = J.Int(h, "shards"),
                         star = J.Int(h, "star", 1),
+                        look = J.Int(h, "look"),
                         skill = Card(J.Obj(cards, "skill")),
                         ult = Card(J.Obj(cards, "ult")),
                         passive = Card(J.Obj(cards, "passive")),
@@ -636,6 +639,7 @@ namespace PokiClash.Core
             s.shop = Shop.Read(J.Obj(o, "shop"));
             s.sophep = SoPhepState.Read(J.Obj(o, "sophep"));
             s.casino = CasinoState.Read(J.Obj(o, "casino"));
+            s.arena = ArenaState.Read(J.Obj(o, "arena"));
             var bd = J.Obj(o, "badges");
             for (int i = 0; i < 5; i++)
             {
@@ -762,6 +766,9 @@ namespace PokiClash.Core
                 };
             foreach (var kv in s.heroes)
                 if (kv.Value.potentialNew != null) ((Dictionary<string, object>)heroes[kv.Key])["potentialNew"] = WriteLines(kv.Value.potentialNew);
+            // dạng hiển thị: chỉ ghi khi đã chọn hình khác (bản lưu chưa chọn giữ y như cũ)
+            foreach (var kv in s.heroes)
+                if (kv.Value.look > 0) ((Dictionary<string, object>)heroes[kv.Key])["look"] = kv.Value.look;
             var zones = new Dictionary<string, object>();
             var chests = new Dictionary<string, object>();
             for (int i = 0; i < 5; i++)
@@ -824,6 +831,7 @@ namespace PokiClash.Core
             if (s.shop != null) o["shop"] = Shop.Write(s.shop);
             if (s.sophep != null) o["sophep"] = s.sophep.Write();
             if (s.casino != null) o["casino"] = s.casino.Write();
+            if (s.arena != null) o["arena"] = s.arena.Write();
             if (s.farm != null)
                 o["farm"] = new Dictionary<string, object>
                 {

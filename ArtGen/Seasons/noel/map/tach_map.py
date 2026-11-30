@@ -2,7 +2,8 @@
 # 2026-11-27: "làm tuyết phủ lên đảo / cây cối / các building"). Cách tách như tach_tuyet.py của sảnh: mỗi ảnh trên tờ khớp ECC affine
 # về ảnh gốc (đã thu đúng cỡ trên tờ, đặt trên nền xanh của tờ), lấy điểm tuyết (sáng, ít màu, ảnh gốc chỗ đó chưa trắng), dọn đốm, thêm
 # viền mực nâu của chính đống tuyết; lớp tuyết phóng về cỡ ảnh gốc rồi phủ lên ảnh gốc. Mũ tuyết được nhô ra ngoài hình một chút (mái,
-# lều) nhưng không ra khỏi khung ảnh; nền đảo không phủ tuyết lên nước (biển, hồ, suối, thác).
+# lều) nhưng không ra khỏi khung ảnh; nền đảo không phủ tuyết lên nước (biển, hồ, suối, thác). Nền Nhà: búi cỏ, ụ hoa nhỏ GPT vẽ
+# giữa đồng tuyết bị nhòe khi phóng nên tuyết phủ kín (xoa_do_nho, 2026-11-30); suối đã bỏ (bo_suoi của ArtGen/Home/base).
 # Ra out/noel/<tên>.png (ảnh gốc + tuyết, đúng cỡ ảnh gốc; cây: ghép lại thành atlas home_trees.png đúng bố cục atlas gốc) và
 # out/xem_<tờ>.jpg (tờ gốc | tờ ghép tuyết | ảnh GPT).
 # py -3 -I tach_map.py [tờ ...]
@@ -10,6 +11,9 @@ import json, os, sys
 import cv2
 import numpy as np
 from PIL import Image
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "Home", "base"))
+from bo_suoi import bo_suoi  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
@@ -73,6 +77,84 @@ def unpremul_resize(rgba, size):
     al = pre[..., 3:4] / 255
     rgb = np.where(al > 1e-3, pre[..., :3] / np.maximum(al, 1e-3), 0)
     return np.concatenate([np.clip(rgb, 0, 255), pre[..., 3:4]], -1).astype(np.uint8)
+
+
+# Búi cỏ, ụ hoa nhỏ giữa đồng tuyết của nền Nhà (người dùng 2026-11-30: "vài chi tiết trên đất nhìn bị mờ quá như lỗi"): GPT vẽ ở
+# ×0,695 cỡ nền, nền lại phóng ×3,16 trong game nên nhòe (×4,5 px bản đồ / px GPT). Tuyết phủ kín: mỗi món chép một mảng tuyết sạch
+# gần đó (chỗ khớp viền nhất), viền trộn mềm. Chỉ trong lưới đảo (72 x 72 ô), không đụng hồ, suối, mạch quặng; món là cụm không-tuyết
+# nhỏ (≤ 1500 px, rộng < 80, cao < 60) có viền quanh ≥ 85 % tuyết. Toạ độ ô → px nền: gridTop, ô 96 x 48 px bản đồ của Home.prefab.
+HOME_K = 6975 / 2210.0                     # px bản đồ / px nền
+HOME_GRID_TOP = (3487.5618, 189.36986)     # Home.prefab gridTop (px bản đồ)
+HOME_GRID = 72
+HOME_FEAT = [(13, 12, 7, 9), (7, 65, 4, 5), (27, 63, 6, 6), (51, 15, 6, 6)]  # hồ, quặng (balance.json home.features; suối đã bỏ 2026-11-30)
+
+
+def home_cell_px(gx, gy):
+    return ((HOME_GRID_TOP[0] + (gx - gy) * 48) / HOME_K, (HOME_GRID_TOP[1] + (gx + gy) * 24) / HOME_K)
+
+
+def xoa_do_nho(rgba):
+    rgb = rgba[..., :3].copy()
+    H, W = rgb.shape[:2]
+    snow = snow_of(rgb)
+    keep = np.zeros((H, W), np.uint8)
+    for gx, gy, w, d in HOME_FEAT:
+        pts = [home_cell_px(gx, gy), home_cell_px(gx + w, gy), home_cell_px(gx + w, gy + d), home_cell_px(gx, gy + d)]
+        cv2.fillPoly(keep, [np.array(pts, np.int32)], 1)
+    keep = cv2.dilate(keep, np.ones((5, 5), np.uint8))
+    grid = np.zeros((H, W), np.uint8)
+    g = HOME_GRID
+    cv2.fillPoly(grid, [np.array([home_cell_px(0, 0), home_cell_px(g, 0), home_cell_px(g, g), home_cell_px(0, g)], np.int32)], 1)
+    keep |= 1 - grid
+    n, lab, st, _ = cv2.connectedComponentsWithStats((~snow).astype(np.uint8), 8)
+    masks = np.zeros((H, W), np.uint8)
+    for i in range(1, n):
+        x, y, w, h, a = st[i]
+        if a > 1500 or w >= 80 or h >= 60 or a < 6:
+            continue
+        x0, y0, x1, y1 = max(0, x - 6), max(0, y - 6), min(W, x + w + 6), min(H, y + h + 6)
+        comp = (lab[y0:y1, x0:x1] == i).astype(np.uint8)
+        ring = cv2.dilate(comp, np.ones((9, 9), np.uint8)) & (1 - comp)
+        if ring.sum() == 0 or snow[y0:y1, x0:x1][ring > 0].mean() < 0.85 or keep[y0:y1, x0:x1][comp > 0].any():
+            continue
+        m = np.zeros_like(comp)
+        cv2.fillConvexPoly(m, cv2.convexHull(cv2.findNonZero(comp)), 1)
+        masks[y0:y1, x0:x1] |= cv2.dilate(m, np.ones((7, 7), np.uint8))
+    res = rgb.astype(np.float32)
+    busy = cv2.dilate(masks, np.ones((7, 7), np.uint8))
+    n2, lab2, st2, _ = cv2.connectedComponentsWithStats(masks, 8)
+    done = 0
+    for i in range(1, n2):
+        x, y, w, h, a = st2[i]
+        x0, y0, x1, y1 = x - 4, y - 4, x + w + 4, y + h + 4
+        if x0 < 0 or y0 < 0 or x1 > W or y1 > H:
+            continue
+        m = (lab2[y0:y1, x0:x1] == i).astype(np.uint8)
+        border = cv2.dilate(m, np.ones((5, 5), np.uint8)) & (1 - m)
+        tgt = rgb[y0:y1, x0:x1].astype(np.float32)
+        best, R = None, max(w, h)
+        for rr in (1.3, 1.8, 2.5, 3.5):
+            for k in range(16):
+                ang = k * np.pi / 8
+                sx0, sy0 = x0 + int(round(np.cos(ang) * R * rr)), y0 + int(round(np.sin(ang) * R * rr * 0.6))
+                sx1, sy1 = sx0 + (x1 - x0), sy0 + (y1 - y0)
+                if sx0 < 0 or sy0 < 0 or sx1 > W or sy1 > H or busy[sy0:sy1, sx0:sx1].any() or not snow[sy0:sy1, sx0:sx1].all():
+                    continue
+                src = rgb[sy0:sy1, sx0:sx1].astype(np.float32)
+                err = ((src - tgt) ** 2).sum(-1)[border > 0].mean()
+                if best is None or err < best[0]:
+                    best = (err, src)
+            if best is not None and rr >= 1.8:
+                break
+        if best is None:
+            continue
+        al = np.maximum(cv2.GaussianBlur(m.astype(np.float32), (5, 5), 0), m)[..., None]
+        res[y0:y1, x0:x1] = best[1] * al + res[y0:y1, x0:x1] * (1 - al)
+        done += 1
+    print(f"   tuyết phủ {done} / {n2 - 1} búi cỏ, ụ hoa nhỏ")
+    out = rgba.copy()
+    out[..., :3] = np.clip(res, 0, 255).astype(np.uint8)
+    return out
 
 
 def one(name, orig, dst, gpt, base):
@@ -146,6 +228,11 @@ def run(sheet):
         cx, cy, cw, ch = it["crop"]
         orig = np.array(im.crop((cx, cy, cx + cw, cy + ch)))
         out, pct, cc = one(it["name"], orig, it["dst"], gpt, base)
+        if it["name"] == "home_base":
+            # suối đã bỏ khỏi nền gốc (ArtGen/Home/base/bo_suoi.py, 2026-11-30) nhưng GPT vẽ suối ở đó (không phải tuyết) nên dải đó
+            # còn cỏ xanh: lấp lại bằng tuyết theo đúng cách bỏ suối của nền gốc
+            out = bo_suoi(out)
+            out = xoa_do_nho(out)
         results[it["name"]] = (it, out)
         print(f"  {it['name']:22s} ECC {cc:.3f}  tuyết {pct:4.0f}%")
         x, y, w, h = it["dst"]

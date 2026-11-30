@@ -192,7 +192,20 @@ namespace PokiClash
             }
         }
 
-        public static void OpenChain() => Sub(DrawChainOn);
+        // Chuỗi Quà: popup nền tối đường rắn (OfferPopup.ShowChain, 2026-11-30); tờ danh sách cũ chỉ còn làm đường lui khi chưa dựng prefab
+        public static void OpenChain()
+        {
+            if (OfferPopup.Available)
+            {
+                OfferPopup.OpenChain(() =>
+                {
+                    Current?.Redraw();
+                    ShopPage.Current?.Redraw();
+                });
+                return;
+            }
+            Sub(DrawChainOn);
+        }
 
         // dòng giới thiệu Gói Vượt Mốc: lực chiến tướng trong gói (sau khi dùng hết đồ của gói) cạnh tướng mạnh nhất đang có
         static string JumpLine(ActiveOffer o)

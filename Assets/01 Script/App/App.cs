@@ -147,6 +147,8 @@ namespace PokiClash
             Casino.TestAllBooths = true;
             GameDb.Build(heroDb, cardDb, zoneDb, balance);
             Theme.Init(uiAssets);
+            // tên bot nhiều nước trên bảng Đấu Trường: Pangolin (Kirin) + phông CJK của máy làm dự phòng chung (NameFonts)
+            if (uiAssets) NameFonts.Install(new[] { uiAssets.bold, uiAssets.title, uiAssets.body }, uiAssets.body);
             ArtLibrary.Current = artLibrary;
             LocService.Tree(gameObject);
 

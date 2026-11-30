@@ -47,7 +47,7 @@ namespace PokiClash
             bg.color = active ? Theme.Hex("#ffe9a0") : Theme.Hex("#e9f6e0");
             click.OnClick = onClick;
             for (int i = 0; i < tinted.Length; i++) tinted[i].color = baseColors[i];
-            portrait.Bind(f.hero, 108, false, f.star);
+            portrait.Bind(f.hero, 108, false, Teams.LookStar(App.Data.Cfg, f)); // dạng như trên sân (dạng hiển thị đã chọn)
             hpFill.anchorMax = new Vector2((float)Math.Max(0, f.hp / f.maxHp), 1);
             activeTag.SetActive(active);
             group.alpha = f.dead ? 0.5f : 1;

@@ -1,9 +1,11 @@
 // Lớp 1 (cách B) — bước build: sinh blob mã hoá cho ảnh hero rồi DỜI ảnh gốc ra ngoài Resources để bản ship không mang ảnh thô
 // (AssetStudio không rip được). Viết theo đúng khuôn BuildExclude (journal + tự khôi phục khi Editor tắt ngang). An toàn:
-//  - MẶC ĐỊNH TẮT (EditorPrefs): chỉ chạy khi bật qua menu, sau khi "Thử mã hoá toàn bộ ảnh hero" ĐẠT.
+//  - MẶC ĐỊNH BẬT từ 2026-11-30 (menu "Thử mã hoá toàn bộ ảnh hero" đã ĐẠT 183/183 ngày 25/11); tắt được ở menu Bảo mật (EditorPrefs).
+//  - Blob đã mã hoá được giữ ở Library/PokiBuild/art_cache theo băm phụ thuộc của ảnh (nguồn + cài đặt nhập) và nền build: build sau
+//    chỉ bật readable / nhập lại những ảnh mới đổi, không nhập lại cả 183 ảnh mỗi lần.
 //  - verify blob giải ra khớp TRƯỚC khi dời ảnh gốc; ảnh nào lỗi thì BỎ QUA (giữ ảnh thô, PokiArt tự lùi về Resources.Load).
 //  - ảnh nào còn bị prefab/scene tham chiếu bằng GUID thì BỎ QUA (dời sẽ vỡ tham chiếu); chỉ dời ảnh nạp thuần bằng chuỗi.
-// PokiBuild gọi StripForBuild (trong try) và Restore (trong finally) cho bản phát hành.
+// PokiBuild gọi StripForBuild (trong try) và Restore (trong finally) cho mọi bản không debug.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -20,10 +22,11 @@ namespace PokiClash.EditorTools
         const string EncFolder = ArtEncryptBuild.HeroRes + "/enc";
         const string Hold = "Assets/_PokiArtTam";
         static string Journal => Path.GetFullPath(Path.Combine(Application.dataPath, "../Library/PokiBuild/art_enc.txt"));
+        static string CacheDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../Library/PokiBuild/art_cache"));
 
         public static bool Enabled
         {
-            get => EditorPrefs.GetBool(Pref, false);
+            get => EditorPrefs.GetBool(Pref, true);
             set => EditorPrefs.SetBool(Pref, value);
         }
 
@@ -63,7 +66,13 @@ namespace PokiClash.EditorTools
             var lines = new List<string>();
             int done = 0, skipErr = 0;
 
-            var prev = ArtEncryptBuild.SetReadable(toProcess, true); // bật readable theo đợt (nhẹ hơn toggle từng ảnh)
+            // blob đệm theo băm phụ thuộc (tính TRƯỚC khi bật readable: readable đổi băm)
+            Directory.CreateDirectory(CacheDir);
+            var cacheFile = toProcess.ToDictionary(t => t.path, t => CachePath(t));
+            var miss = toProcess.Where(t => !File.Exists(cacheFile[t.path])).ToList();
+            int hit = toProcess.Count - miss.Count;
+
+            var prev = ArtEncryptBuild.SetReadable(miss, true); // chỉ ảnh chưa có blob đệm, theo đợt
             try
             {
                 try
@@ -71,12 +80,23 @@ namespace PokiClash.EditorTools
                     AssetDatabase.StartAssetEditing();
                     foreach (var t in toProcess)
                     {
-                        byte[] enc = ArtEncryptBuild.EncodeReadable(t, out _, out _, out string err);
+                        string err = null;
+                        byte[] enc = null;
+                        if (File.Exists(cacheFile[t.path]))
+                        {
+                            try { enc = File.ReadAllBytes(cacheFile[t.path]); } catch (System.Exception e) { err = "đọc blob đệm lỗi: " + e.Message; }
+                        }
+                        else
+                        {
+                            enc = ArtEncryptBuild.EncodeReadable(t, out _, out _, out err);
+                            if (enc != null) { try { File.WriteAllBytes(cacheFile[t.path], enc); } catch { } }
+                        }
                         if (enc == null) { skipErr++; Debug.LogWarning($"[Bảo mật] Bỏ qua {t.key}: {err}"); continue; }
                         // verify giải ra được + đúng gói trước khi dời ảnh gốc
                         var plain = PokiCrypt.TryDecrypt(enc, "texture");
                         if (plain == null || TexBlob.Unpack(plain) == null)
                         {
+                            try { File.Delete(cacheFile[t.path]); } catch { }
                             skipErr++; Debug.LogWarning($"[Bảo mật] Bỏ qua {t.key}: blob không giải lại được."); continue;
                         }
 
@@ -111,7 +131,16 @@ namespace PokiClash.EditorTools
                 }
                 done++;
             }
-            Debug.Log($"[Bảo mật] Mã hoá ảnh hero: dời {done} ảnh gốc ra ngoài build, giữ {skipRef} (còn bị tham chiếu), bỏ {skipErr} (lỗi). Trả lại sau build.");
+            Debug.Log($"[Bảo mật] Mã hoá ảnh hero: dời {done} ảnh gốc ra ngoài build ({hit} blob đệm, {miss.Count} mã hoá mới), " +
+                      $"giữ {skipRef} (còn bị tham chiếu), bỏ {skipErr} (lỗi). Trả lại sau build.");
+        }
+
+        // tệp blob đệm của một ảnh: đổi nguồn / cài đặt nhập / nền build là ra tên khác
+        static string CachePath(ArtEncryptBuild.Target t)
+        {
+            string hash = AssetDatabase.GetAssetDependencyHash(t.path).ToString();
+            string name = t.key.Replace('/', '~') + "_" + EditorUserBuildSettings.activeBuildTarget + "_" + hash + ".bytes";
+            return Path.Combine(CacheDir, name);
         }
 
         // Trả ảnh gốc về chỗ cũ, xoá blob. Gọi sau build và khi nạp code (nếu build tắt ngang).
@@ -126,8 +155,8 @@ namespace PokiClash.EditorTools
                 if (p.Length != 3) continue;
                 try { File.Delete(Path.GetFullPath(Path.Combine(Application.dataPath, "..", p[2]))); } catch { }
                 try { File.Delete(Path.GetFullPath(Path.Combine(Application.dataPath, "..", p[2] + ".meta"))); } catch { }
-                if (!AssetDatabase.IsValidFolder(Path.GetDirectoryName(p[1])) && !File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", p[1]))))
-                    continue; // chưa kịp dời
+                if (!File.Exists(Path.GetFullPath(Path.Combine(Application.dataPath, "..", p[1]))))
+                    continue; // chưa kịp dời (hoặc đã trả)
                 string err = AssetDatabase.MoveAsset(p[1], p[0]);
                 if (string.IsNullOrEmpty(err)) back++;
                 else { Debug.LogError($"[Bảo mật] Không trả lại được {p[1]} -> {p[0]}: {err}"); bad++; remain.Add(line); }
@@ -141,11 +170,12 @@ namespace PokiClash.EditorTools
             if (back > 0) Debug.Log($"[Bảo mật] Đã trả lại {back} ảnh hero gốc vào Resources.");
         }
 
+        // xoá thư mục sinh ra khi không còn tệp thật nào bên trong (chỉ còn thư mục con rỗng + .meta của chúng)
         static void TryDeleteIfEmpty(string folder)
         {
             if (!AssetDatabase.IsValidFolder(folder)) return;
             string full = Path.GetFullPath(Path.Combine(Application.dataPath, "..", folder));
-            if (Directory.Exists(full) && !Directory.EnumerateFileSystemEntries(full).Any())
+            if (Directory.Exists(full) && !Directory.EnumerateFiles(full, "*", SearchOption.AllDirectories).Any(f => !f.EndsWith(".meta")))
                 AssetDatabase.DeleteAsset(folder);
         }
 

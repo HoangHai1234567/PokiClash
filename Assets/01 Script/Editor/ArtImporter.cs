@@ -49,7 +49,8 @@ namespace PokiClash.EditorTools
             // Icons/: icon vẽ tay icon_<tên> thay icon SVG cùng tên (XP, bi, búa...; 2026-11-27), cùng chỗ hiện như Fallback/Icons.
             bool mip = assetPath.Contains("/Fallback/Icons/") || assetPath.StartsWith(ArtImporter.ArtDir + "/Icons/")
                 || assetPath.StartsWith(ArtImporter.ArtDir + "/Shop/")
-                || assetPath.Contains("/Pachinko/pk_ruong_") || assetPath.Contains("/Pachinko/pk_keo_");
+                || assetPath.Contains("/Pachinko/pk_ruong_") || assetPath.Contains("/Pachinko/pk_keo_")
+                || assetPath.Contains("/Den/den_huy_hieu_"); // huy hiệu 10 bậc (ArtGen/Den): ~300 px, hiện từ 60 px (ô hệ, thanh) tới 330 px (hốc đền)
             ti.mipmapEnabled = mip;
             if (mip)
             {
@@ -74,6 +75,10 @@ namespace PokiClash.EditorTools
                 || assetPath.Contains("/Casino/HamDau/hd_") // nền Hầm đấu + lớp quầy (GD_Claude/29 mục 6.5, 2026-11-26): 1144 x 2048, phủ cả màn
                 || assetPath.Contains("/Casino/Cho/cho_nen") // nền Chợ đen (GD_Claude/29 C8, ArtGen/Casino/cho_den, 2026-11-27): 1152 x 2048, phủ cả màn
                 || assetPath.Contains("/Cave/hang_nen") // nền Hang Tiềm Năng (ArtGen/Cave, 2026-11-27): 1144 x 2048, phủ cả màn
+                || assetPath.Contains("/Den/den_nen_") // 5 nền đền của Đền Huy Hiệu (ArtGen/Den, 2026-11-30): 1144 x 2048, phủ cả màn
+                || assetPath.Contains("/Arena/arena_san") || assetPath.Contains("/Arena/arena_tap") // sân đấu, bãi tập Đảo Đấu Trường (GD_Claude/40): 1146 x 2048, phủ cả màn
+                || assetPath.Contains("/Arena/arena_dao") // ảnh Đảo Đấu Trường một lớp 2048 x 1365, hiện 1:1 như đảo Casino (trước nhập 1024: mờ)
+                || assetPath.Contains("/Arena/lop/arena_kg_atlas") // atlas khán giả sân đấu 2048 x 512 (ArtGen/Arena/tach_lop.py)
                 || assetPath.Contains("/Kit/may_chuyen_"); // mây chuyển scene (ArtGen/UI/may_chuyen_scene, 2026-11-24): mỗi nửa phủ gần cả màn
             ti.maxTextureSize = big ? 2048 : 1024;
             if (assetPath.EndsWith("/Islands/world.png")) ti.maxTextureSize = 4096; // đảo lớn sảnh có lề cho kéo: 1480 x 2320
@@ -91,6 +96,8 @@ namespace PokiClash.EditorTools
             bool face = assetPath.Contains("/BattleIntro/Resources/HeroFaces/");
             if (face) ti.maxTextureSize = 512;
             var astc = face ? TextureImporterFormat.ASTC_8x8 : TextureImporterFormat.ASTC_6x6;
+            // sao nét mảnh của thẻ màn Tướng (128 px, ArtGen/Heroes/the_tuong/ve_sao.py, hiện ~85 px): 6x6 làm nét mực răng cưa
+            if (assetPath.EndsWith("/HeroCards/_sao.png")) astc = TextureImporterFormat.ASTC_4x4;
             // màn máy bi bản 2 (ArtGen/Pachinko/v2, GD_Claude/23): vân chì sáp mảnh bị ASTC 6x6 làm bết (người dùng chê mờ, vỡ 2026-11-20):
             // thân máy, bảng số, chữ số, nút, món nén 4x4; nền phòng phủ cả màn nén 5x5 cho nhẹ hơn
             string file = System.IO.Path.GetFileName(assetPath);

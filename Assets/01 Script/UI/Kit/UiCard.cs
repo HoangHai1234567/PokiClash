@@ -17,7 +17,10 @@ namespace PokiClash.UI
     {
         public static readonly Vector2 NormalSize = new Vector2(320, 464);
         public static readonly Vector2 MiniSize = new Vector2(200, 292);
-        const float LockDark = 0.3f; // hệ số nhân màu của thẻ khoá: giấy kem còn ~0,3, chữ mực gần như chìm
+        // thẻ khoá (người dùng 2026-11-30, Sổ thẻ nền tối: "thẻ nào chưa mở để tối hẳn đi nhưng vẫn thể hiện được rarity"): giấy, hình, chữ
+        // nhân LockDark (giấy kem còn ~0,1, gần đen; chữ mực chìm hẳn); tên LockName; dải đầu thẻ giữ màu độ hiếm hơi trầm (LockBand), dòng độ hiếm
+        // chữ màu độ hiếm sáng trên giấy tối
+        const float LockDark = 0.1f, LockName = 0.3f, LockBand = 0.6f; // lần 2 (2026-11-30 "chưa đủ tối"): 0,2 / 0,5 / 0,8 → tối thêm
 
         [Serializable]
         public struct Parts
@@ -33,6 +36,8 @@ namespace PokiClash.UI
 
         public CardDef Card { get; private set; }
         public bool Mini => mini;
+        // ô hình đang hiện: ô tranh 16:10 nếu thẻ có tranh, không thì ô tròn (lớp ánh kim của Sổ thẻ đặt đè lên, lấy A làm mặt nạ)
+        public Image ArtImage => p.tranh && p.tranh.gameObject.activeSelf ? p.tranh : p.art;
         [NonSerialized] public string ClickSound = "pick"; // null: chỗ dùng tự phát tiếng (trận leo cao độ theo lần chọn)
         [NonSerialized] public bool PressHaptic; // đè ngón thì rung một tích (thẻ chọn trong trận)
         Action onClick;
@@ -104,17 +109,27 @@ namespace PokiClash.UI
             p.shine.color = new Color(1, 1, 1, 0.45f);
             p.mask.enabled = legend;
 
-            // thẻ khoá tối hẳn (người dùng dặn 2026-11-28): mọi lớp kể cả giấy nhân cùng một hệ số tối, giữ độ đục; tắt vệt sáng.
-            // Nhãn khoá (giấy kem, chữ mực) không tối, nổi trên thẻ.
+            // thẻ khoá tối hẳn (người dùng dặn 2026-11-28, 2026-11-30): giấy, hình, mô tả nhân cùng một hệ số tối, giữ độ đục; tắt vệt sáng.
+            // Độ hiếm vẫn đọc được: dải đầu thẻ giữ màu độ hiếm (trầm một chút), dòng độ hiếm tô cả dòng màu độ hiếm. Nhãn khoá (giấy kem,
+            // chữ mực) không tối, nổi trên thẻ.
             bool isLocked = !string.IsNullOrEmpty(locked);
             if (isLocked)
             {
                 p.shine.gameObject.SetActive(false);
-                foreach (var g in new Graphic[] { p.frame, p.band, p.tape, p.name, p.art, p.icon, p.tranh, p.desc, p.rarity, p.cost, p.costText })
-                    if (g) g.color = new Color(g.color.r * LockDark, g.color.g * LockDark, g.color.b * LockDark, g.color.a);
+                foreach (var g in new Graphic[] { p.frame, p.tape, p.art, p.icon, p.tranh, p.desc, p.cost, p.costText })
+                    Dim(g, LockDark);
+                Dim(p.name, LockName);
+                p.band.color = new Color(rc.r * LockBand, rc.g * LockBand, rc.b * LockBand, 1);
+                p.rarity.text = "• " + rar.ToUpperInvariant();
+                p.rarity.color = Color.Lerp(rc, Color.white, 0.12f);
             }
             p.lockPanel.gameObject.SetActive(isLocked);
             if (isLocked) p.lockText.text = locked;
+        }
+
+        static void Dim(Graphic g, float k)
+        {
+            if (g) g.color = new Color(g.color.r * k, g.color.g * k, g.color.b * k, g.color.a);
         }
 
         void Update()

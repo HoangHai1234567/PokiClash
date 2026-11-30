@@ -79,7 +79,7 @@ namespace PokiClash
                 int idx = i, t = tier;
                 bool won = Badges.Won(s, cfg, zone, tier, i);
                 bool now = cur != null && cur.Value.tier == tier && cur.Value.i == i;
-                rows[i - 1].Bind(d, Badges.Stage(d, zone, tier, i), i, n, won, now, Badges.Stars(s, cfg, zone, tier, i), () =>
+                rows[i - 1].Bind(d, Badges.Stage(d, zone, tier, i, s), i, n, won, now, Badges.Stars(s, cfg, zone, tier, i), () =>
                 {
                     Close();
                     fight(t, idx);

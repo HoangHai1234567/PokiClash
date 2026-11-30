@@ -2260,6 +2260,8 @@ namespace PokiClash
                 case "n_cua_huc": return NCuaHuc(casterFeet, foeFeet, foeBody, tH, lead); // Thiết Cưa (HatCua.cs), đòn đánh thường: lao tới húc
                 case "n_cua_quat": return NCuaQuat(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Thiết Cưa: lao tới, quay người quật đuôi cưa, tia lửa cưa
                 case "n_cua_lien": return NCuaLien(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Thiết Cưa: chiêu cuối giật dây, hút khí, ghì cưa 11 nhát
+                case "n_cua_quat2": return NCuaQuat(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thiết Cưa dạng 2 (rig cua_xich_2): đĩa to, vươn xa, quật nặng
+                case "n_cua_lien2": return NCuaLien(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thiết Cưa dạng 2: chỗ đĩa / vòng hút theo rig dạng 2
                 case "n_hon_chem": return NHonChem(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Vong Kỵ (HatHon.cs), đòn đánh thường: lao tới, vung kiếm qua đầu bổ, vệt chém lửa hồn
                 case "n_hon_goi1": return NHonGoi(casterFeet, casterH, foeFeet, foeBody, tH, lead, 3, 0.85f); // Vong Kỵ Nhi: giơ kiếm gọi 3 hồn đồng đội lao tới
                 case "n_hon_goi": return NHonGoi(casterFeet, casterH, foeFeet, foeBody, tH, lead, 5, 1f); // Vong Kỵ: giơ kiếm gọi 5 hồn đồng đội lao tới

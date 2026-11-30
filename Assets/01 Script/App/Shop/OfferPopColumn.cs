@@ -5,6 +5,8 @@
 // Popup chọn một gói (bản 4, người dùng 2026-11-27 gửi popup nạp đầu Critters: "độ cao tăng dần, giá trị phải để thẳng trên đầu luôn làm nổi
 // bật, list từng thứ to và rõ ràng"): không tên bậc, không hình gói; huy hiệu sao nổ hồng (huy_hieu.png) đè giữa mép trên ghi "×N" to +
 // "GIÁ TRỊ", thở nhẹ; món xếp một cột ô to. Nền ô: màu trơn + hoa văn lát mờ (hoa_van.png, mảnh hình cột trái cửa hàng) thay sao nổ.
+// Ô Chuỗi Quà (2026-11-30): lề món hẹp (Pad), ruy băng giá trị chìa mép trên (ValueAt), chữ dải đáy đổi màu cho ô khoá (Foot), khung
+// giấy sáng chìa ra ngoài ô (Frame, vien_o_chuoi).
 using System;
 using System.Collections.Generic;
 using PokiClash.Core;
@@ -161,6 +163,61 @@ namespace PokiClash
             p.done.gameObject.SetActive(true);
             p.done.text = text;
             return this;
+        }
+
+        // ---------- ô Chuỗi Quà (OfferPopup.ShowChain, 2026-11-30) ----------
+
+        public RectTransform ItemsRect => p.items;
+        public TextMeshProUGUI FootText => p.done;
+        public Sprite BgSprite => p.bg.sprite;
+
+        // lề ngang vùng món (prefab 22): ô hẹp cần chỗ cho hai món cạnh nhau
+        public OfferPopColumn Pad(float x)
+        {
+            p.items.offsetMin = new Vector2(x, p.items.offsetMin.y);
+            p.items.offsetMax = new Vector2(-x, p.items.offsetMax.y);
+            return this;
+        }
+
+        // ruy băng "Giá trị ×N" chìa ra mép trên phải (y: mép trên ruy băng so với đỉnh ô), rộng w
+        public OfferPopColumn ValueAt(double mult, float y, float w)
+        {
+            Value(mult);
+            if (!p.valueBg.gameObject.activeSelf) return this;
+            p.valueText.text = ShopHue.ValueText(mult);
+            var r = p.valueBg.rectTransform;
+            r.anchoredPosition = new Vector2(r.anchoredPosition.x, y);
+            r.sizeDelta = new Vector2(w, r.sizeDelta.y);
+            return this;
+        }
+
+        // chữ trong dải đáy (không nút), màu riêng: ô khoá ghi giá / "Miễn phí"
+        public OfferPopColumn Foot(string text, Color c)
+        {
+            Done(text);
+            p.done.color = c;
+            return this;
+        }
+
+        // khung 9 mảnh (Shop/v3/vien_o_chuoi) đè lên ô, chìa ra ngoài out px mỗi phía (che viền mực của nền); trên nền + hoa văn, dưới
+        // món / nhãn / ruy băng / nút. Ô dựng mới mỗi lần vẽ (Set không xoá khung), nên chỉ gọi một lần cho mỗi ô.
+        public Image Frame(Sprite s, Color c, float out_)
+        {
+            var go = new GameObject("vien_o", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            var img = go.GetComponent<Image>();
+            Theme.SetSprite(img, s);
+            img.type = Image.Type.Sliced;
+            img.color = c;
+            img.raycastTarget = false;
+            var r = img.rectTransform;
+            r.SetParent(transform, false);
+            r.anchorMin = Vector2.zero;
+            r.anchorMax = Vector2.one;
+            r.pivot = new Vector2(0.5f, 0.5f);
+            r.offsetMin = new Vector2(-out_, -out_);
+            r.offsetMax = new Vector2(out_, out_);
+            r.SetSiblingIndex(p.pattern ? p.pattern.transform.GetSiblingIndex() + 1 : 0);
+            return img;
         }
     }
 }

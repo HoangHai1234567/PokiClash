@@ -118,6 +118,13 @@ MonoBehaviour:
       y: 0.15039062
       width: 0.8847656
       height: 0.69921875
+  - aola: cua_xich_2
+    box:
+      serializedVersion: 2
+      x: 0.06640625
+      y: 0.158203125
+      width: 0.87890625
+      height: 0.68359375
   - aola: dat_nung_1
     box:
       serializedVersion: 2

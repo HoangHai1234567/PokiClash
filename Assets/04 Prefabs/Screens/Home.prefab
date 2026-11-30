@@ -25499,6 +25499,14 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 738dd250628761d4f92ec03ac1cf3af8, type: 3}
   - id: bank_3
     sprite: {fileID: 21300000, guid: c33f33a297c115d46a902b0e70cae08f, type: 3}
+  - id: cor_co_0
+    sprite: {fileID: 21300000, guid: ac415fc183573ee48b25c06a05db7f0b, type: 3}
+  - id: cor_co_1
+    sprite: {fileID: 21300000, guid: a84539c714ca137448ff6e3a74d8e8f4, type: 3}
+  - id: cor_co_2
+    sprite: {fileID: 21300000, guid: 656331f83bb59fc4595e3c3417194341, type: 3}
+  - id: cor_co_3
+    sprite: {fileID: 21300000, guid: e194fe6fac219154791ae5310dc186da, type: 3}
   - id: cor_dirt_0
     sprite: {fileID: 21300000, guid: 3d3446b9daa9f83478fa67a4468ffcd2, type: 3}
   - id: cor_dirt_1
@@ -25531,14 +25539,82 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: b35e2d5132a2d954cb94f23b601be26e, type: 3}
   - id: cor_stone_3
     sprite: {fileID: 21300000, guid: cb6574db897f7564c81520e5a79fcb9a, type: 3}
+  - id: cor_tuyet_0
+    sprite: {fileID: 21300000, guid: 5e3d860f8822a6a41a47271bd9f6b87a, type: 3}
+  - id: cor_tuyet_1
+    sprite: {fileID: 21300000, guid: 2958f5bb73515d34cbed9071c95c35d8, type: 3}
+  - id: cor_tuyet_2
+    sprite: {fileID: 21300000, guid: ba197927b5655d642989d80be8d59db9, type: 3}
+  - id: cor_tuyet_3
+    sprite: {fileID: 21300000, guid: fee41fb081089644abf5198ae4d0fdfe, type: 3}
+  - id: cvx_co_0
+    sprite: {fileID: 21300000, guid: e8f2bd504ed2a80449e7ae2f509118c4, type: 3}
+  - id: cvx_co_1
+    sprite: {fileID: 21300000, guid: b2e35f64e0d09cb4cad40eb285aab858, type: 3}
+  - id: cvx_co_2
+    sprite: {fileID: 21300000, guid: de191846844ce2e43ab0ae213af6d914, type: 3}
+  - id: cvx_co_3
+    sprite: {fileID: 21300000, guid: 1930ff3820b1f57489e51342c62501bf, type: 3}
+  - id: cvx_dirt_0
+    sprite: {fileID: 21300000, guid: e7b168be018f7fd4cbbc39f4697a40bd, type: 3}
+  - id: cvx_dirt_1
+    sprite: {fileID: 21300000, guid: 3ea23f7d2d7ed4d41bae5208f5516f10, type: 3}
+  - id: cvx_dirt_2
+    sprite: {fileID: 21300000, guid: 90b7cdaf2567e73409dcfe56bca9db26, type: 3}
+  - id: cvx_dirt_3
+    sprite: {fileID: 21300000, guid: e0778a8c549e15448b157dd4e6b94a3b, type: 3}
+  - id: cvx_grass_0
+    sprite: {fileID: 21300000, guid: 2d8cd005a07b14649b6d0c8ce596f3d4, type: 3}
+  - id: cvx_grass_1
+    sprite: {fileID: 21300000, guid: 2d0540e17353fc745819e00cfc826181, type: 3}
+  - id: cvx_grass_2
+    sprite: {fileID: 21300000, guid: e32ce6e2625e85f4b8a4f0901e37fbf5, type: 3}
+  - id: cvx_grass_3
+    sprite: {fileID: 21300000, guid: 2304782b554a24f4abf5c4ab0aaf08d1, type: 3}
+  - id: cvx_sand_0
+    sprite: {fileID: 21300000, guid: 7644279a05c14ad4b8e630687cc4be1f, type: 3}
+  - id: cvx_sand_1
+    sprite: {fileID: 21300000, guid: 9979937f81f6c4b4aad7d20a7eac0cc7, type: 3}
+  - id: cvx_sand_2
+    sprite: {fileID: 21300000, guid: 9bd2d4d56a5db70489721bed89bc585a, type: 3}
+  - id: cvx_sand_3
+    sprite: {fileID: 21300000, guid: 9ec1f38a3b94bd64a817ef25895e15af, type: 3}
+  - id: cvx_stone_0
+    sprite: {fileID: 21300000, guid: a51ab2e7b2935aa438444bed0b092430, type: 3}
+  - id: cvx_stone_1
+    sprite: {fileID: 21300000, guid: 48fac45878df3c24484875b4fd9eeae8, type: 3}
+  - id: cvx_stone_2
+    sprite: {fileID: 21300000, guid: 91a32ac6990aa754ab759617f4aeabe6, type: 3}
+  - id: cvx_stone_3
+    sprite: {fileID: 21300000, guid: f7616524406de884ebfe411208c4ced0, type: 3}
+  - id: cvx_tuyet_0
+    sprite: {fileID: 21300000, guid: 51102d48d85145a4fa85100a34856b8f, type: 3}
+  - id: cvx_tuyet_1
+    sprite: {fileID: 21300000, guid: 0518476acd471e447b93d911dd7ba3bc, type: 3}
+  - id: cvx_tuyet_2
+    sprite: {fileID: 21300000, guid: 118c2a7c844ab1446950db0f3457dc4e, type: 3}
+  - id: cvx_tuyet_3
+    sprite: {fileID: 21300000, guid: 2eede61519b31e547a3b2cb6dead28f9, type: 3}
+  - id: fill_co
+    sprite: {fileID: 21300000, guid: 7fa8bbdc3a1e83f4d86b1de2b1089dd2, type: 3}
   - id: fill_dirt
     sprite: {fileID: 21300000, guid: 03e9db07dea08624e93ab03d28d2ae2c, type: 3}
   - id: fill_sand
     sprite: {fileID: 21300000, guid: 7917d7853f6cbca4599da0ff833ccd08, type: 3}
   - id: fill_stone
     sprite: {fileID: 21300000, guid: fc037f405f97c544393ccd92ec514890, type: 3}
+  - id: fill_tuyet
+    sprite: {fileID: 21300000, guid: 9cd79af914f00fb4b9067f9d084fbe17, type: 3}
   - id: fill_water
     sprite: {fileID: 21300000, guid: 79ec8126af719cb4b9bc86d3699c283a, type: 3}
+  - id: lip_co_0
+    sprite: {fileID: 21300000, guid: 1b2f99b81d0e7464ea946837ba547e4f, type: 3}
+  - id: lip_co_1
+    sprite: {fileID: 21300000, guid: 2c7818aa9d78488469b3e868399028c0, type: 3}
+  - id: lip_co_2
+    sprite: {fileID: 21300000, guid: 614ee4086d28e33419816d48a256b07f, type: 3}
+  - id: lip_co_3
+    sprite: {fileID: 21300000, guid: 2b7686c852526dc42bd76628241c71f0, type: 3}
   - id: lip_dirt_0
     sprite: {fileID: 21300000, guid: f4d3d7c9723389f4186fd33881640528, type: 3}
   - id: lip_dirt_1
@@ -25571,6 +25647,14 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 1ce416bdffeafce4c835c5b440b90c71, type: 3}
   - id: lip_stone_3
     sprite: {fileID: 21300000, guid: beafec7d339e6454b92a2324f541d08b, type: 3}
+  - id: lip_tuyet_0
+    sprite: {fileID: 21300000, guid: 9f2e77307e1a26a4dbb1aa32bb6835a0, type: 3}
+  - id: lip_tuyet_1
+    sprite: {fileID: 21300000, guid: b208902309bce3f42a69420322b735d3, type: 3}
+  - id: lip_tuyet_2
+    sprite: {fileID: 21300000, guid: a995ef6216d2e1f41b81563106c9b764, type: 3}
+  - id: lip_tuyet_3
+    sprite: {fileID: 21300000, guid: b56d80f5c136d8841b405e5ee28b93ce, type: 3}
   rimLayer: {fileID: 4074164651085804690}
   emitMat: {fileID: 2100000, guid: d132c28e391572441aa2671f4d25f393, type: 2}
   terraceH: 200

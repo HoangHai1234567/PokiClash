@@ -241,6 +241,7 @@ namespace PokiClash.Core
         public BattleStart start; // hiệu ứng đầu trận của tiềm năng (null = không có)
         public bool partner; // tướng đồng hành (tướng khởi đầu đã chọn): không chịu thiệt khi khắc hệ
         public string trait; // bị động boss của ải (StageEnemy.trait), null = không có
+        public int look; // sao để vẽ khác star (dạng hiển thị người chơi chọn, StarTier.ShowStar), 0 = vẽ theo star; không đổi chỉ số
     }
 
     public class TeamSetup

@@ -4,7 +4,9 @@
 # - lap_lanh.png 64: sao bốn cánh lõm, lõi trắng, mép mềm (Twinkle rải quanh hình gói / huy hiệu);
 # - vong_song.png 256: vòng sóng sáng mềm, trắng (chạm trúng ở minigame câu cá: vòng toả từ kim, 2026-11-27 "click chuẩn có ít fx bloom");
 # - mui_ten.png 220×200: mũi tên cong vẽ tay (vàng hai tông, viền mực rung), đi lên rồi rẽ phải; xoay -90° thành rẽ xuống.
-# Chạy: py -3 -I ArtGen/Shop/v3/ve_fx_pop.py [--assets]  → out/ hoặc Assets/03 Art/Shop/v3/.
+# - mui_ten_thang.png 150×120: mũi tên thẳng cùng nét, chĩa phải; xoay 180° / -90° thành trái / xuống (đường nối các ô Chuỗi Quà,
+#   người dùng 2026-11-30: popup chuỗi "xấu quá, không rõ phần thưởng").
+# Chạy: py -3 -I ArtGen/Shop/v3/ve_fx_pop.py [--assets] [tên hàm...]  → out/ hoặc Assets/03 Art/Shop/v3/ (không ghi tên thì vẽ hết).
 import math
 import os
 import sys
@@ -93,8 +95,38 @@ def arrow(w=220, h=200, band=38, line=5):
     v.finish(im, w, h, "mui_ten")
 
 
+def bevel(pts, d):
+    """Vạt mỗi góc một đoạn d điểm ảnh (góc nhọn khỏi hở nét mực)."""
+    out = []
+    n = len(pts)
+    for i in range(n):
+        (px, py), (cx, cy), (nx, ny) = pts[i - 1], pts[i], pts[(i + 1) % n]
+        for (ax, ay) in ((px, py), (nx, ny)):
+            L = math.hypot(ax - cx, ay - cy)
+            k = min(d, L / 3) / L if L else 0
+            out.append((cx + (ax - cx) * k, cy + (ay - cy) * k))
+    return out
+
+
+def arrow_straight(w=150, h=120, band=36, head=92, line=5):
+    cy = h / 2
+    x0, xn, xt = 14, 80, 138  # đuôi, gốc mũi, đỉnh mũi
+    pts = [(x0, cy - band / 2), (xn, cy - band / 2), (xn - 6, cy - head / 2), (xt, cy), (xn - 6, cy + head / 2), (xn, cy + band / 2),
+           (x0, cy + band / 2)]
+    pts = v.rough_poly(bevel(pts, 3.5), 411, amp=0.8, step=3.0)
+    ring, shape = v.hand_stroke(w, h, v.poly_path(pts, 1.5), line, 413, wob=0.6, inner_only=True)
+    m = v.vgrad(w, h, [(0, 255), (0.5, 255), (0.57, 0), (1, 0)])
+    rr, gg, bb = v.two_tone(w, h, m, v.hexc("#ffb21a"), v.hexc("#ffd84a"), 415, spacing=6)
+    body = Image.merge("RGBA", (rr, gg, bb, shape))
+    body.alpha_composite(v.ink_layer(ring))
+    rim = shape.filter(ImageFilter.MaxFilter(31))
+    im = Image.merge("RGBA", (Image.new("L", rim.size, 255),) * 3 + (rim,))
+    im.alpha_composite(body)
+    v.finish(im, w, h, "mui_ten_thang")
+
+
 if __name__ == "__main__":
-    glow()
-    ring()
-    sparkle()
-    arrow()
+    names = [a for a in sys.argv[1:] if not a.startswith("--")]
+    for f in (glow, ring, sparkle, arrow, arrow_straight):
+        if not names or f.__name__ in names:
+            f()

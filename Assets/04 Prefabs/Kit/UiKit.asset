@@ -34,6 +34,7 @@ MonoBehaviour:
   burst: {fileID: 2830136966903211876, guid: 2df2cfbe8f3f65e4e9af6aaf21f83e0f, type: 3}
   eggHatch: {fileID: 2095602879894478714, guid: c378cc441e626414ba6bbf108f4c69c7, type: 3}
   heroUnlock: {fileID: 9002587633221293271, guid: 24e0c8a63068de246b5ade93b111b610, type: 3}
+  cardUnlock: {fileID: 2798308084722782069, guid: 4ed52708ae7839b43bd9699f52cb5699, type: 3}
   dailyGift: {fileID: 7124147305940604241, guid: 3faa8eb60f80a234d85c7f3936b89cce, type: 3}
   canvas: {fileID: 3549858131936861955, guid: 21f593f94a0558045b08fa8e061be0ca, type: 3}
   dialogs:
@@ -56,3 +57,5 @@ MonoBehaviour:
   - {fileID: 1934487245696219779, guid: b32491d9a8241c840821b8e1e4021783, type: 3}
   - {fileID: 1470401166821365120, guid: 77f1ee40402760246a05548e962c5d88, type: 3}
   - {fileID: 5469725591243121964, guid: a1b95d46f1d1df048bdd5922420112af, type: 3}
+  - {fileID: 7194584286807416480, guid: 2b373f5135cac0b4fab2d10453e3e5e7, type: 3}
+  - {fileID: 6357082496531555658, guid: f346ba1e5d6ecd946b709c0aaa36b203, type: 3}

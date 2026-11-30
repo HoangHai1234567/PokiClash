@@ -298,7 +298,6 @@ namespace PokiClash
                 anim[i] = AolaSticker.TryCreate(spots[i].body, heroes[i], waitForm[i], heights[i], true);
                 if (anim[i] != null)
                 {
-                    anim[i].HideShadow();
                     spots[i].portrait.gameObject.SetActive(false);
                 }
                 waitForm[i] = null;

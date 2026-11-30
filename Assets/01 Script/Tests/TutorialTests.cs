@@ -220,6 +220,9 @@ namespace PokiClash.Tests
             var u = Tutorial.NextUnlock(s, D);
             Assert.AreEqual("h_cave", u.id, "cấp 30: Hang trước");
             Tutorial.Mark(s, u.id);
+            // Đảo Đấu Trường mở ở cấp arena.openLevel (15, GD_Claude/40): báo sau Hang
+            Assert.AreEqual("h_arena", Tutorial.NextUnlock(s, D)?.id, "rồi Đảo Đấu Trường");
+            Tutorial.Mark(s, "h_arena");
             Assert.IsNull(Tutorial.NextUnlock(s, D), "chưa có Nhà thì chưa có cây bi");
             TreesTests.OpenHome(s, D);
             Assert.AreEqual("g1", Tutorial.NextUnlock(s, D)?.id, "mở Nhà (cây bi đến cùng Nhà)");
