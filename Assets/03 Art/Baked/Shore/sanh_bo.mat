@@ -52,19 +52,19 @@ Material:
     - _Angle: 0.61
     - _ColorMask: 15
     - _Crisp: 1
-    - _EdgeCut: 0.45
+    - _EdgeCut: 0.62
     - _FlowScale: 1.4330634
-    - _FoamAlpha: 0.55
-    - _FoamCut: 0.72
-    - _FoamMove: 0.015265746
+    - _FoamAlpha: 0.5
+    - _FoamCut: 0.76
+    - _FoamMove: 0.005103224
     - _GStr: 0.3
     - _Grain: 0
-    - _Move: 0.083961606
+    - _Move: 0.013917884
     - _PaperLum: 0.522
     - _RiverFoam: 0
     - _RiverSpeed: 70
-    - _SpeedX: 1
-    - _SpeedY: 4
+    - _SpeedX: 0.8
+    - _SpeedY: 3.2
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
@@ -79,7 +79,7 @@ Material:
     - _CausticCol: {r: 0.059999965, g: 0.06999998, b: 0.06999998, a: 1}
     - _CausticST: {r: 5, g: 3, b: 0, a: 0}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _EdgeCol: {r: 0.624, g: 0.89, b: 0.949, a: 0.35}
+    - _EdgeCol: {r: 0.624, g: 0.89, b: 0.949, a: 0.32}
     - _FlowFine: {r: 2.5875268, g: 3.0807528, b: 0, a: 0}
     - _FoamCol: {r: 0.94899994, g: 0.9919999, b: 1, a: 1}
     - _TileST: {r: 2.9375, g: 4.209961, b: 0.71875, a: 0.71875}

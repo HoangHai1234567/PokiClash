@@ -5,7 +5,8 @@
 // - lớp "bien_bo" (Image không ảnh, vật liệu PokiClash/UIHomeSea kiểu biển lát) ngay trên lớp biển lát của màn, dưới các đảo: sảnh
 //   (Screens/Hub, trong "dao", trên bien_lat), Casino (Screens/Casino, trong anh_nen_casino, trên bien, dưới dat); khung = khung cha nới Pad;
 // - vật liệu Baked/Shore/<tên>.mat: ảnh biển lát lấy từ lớp biển của màn, số lặp và độ lệch ô (_TileST) tính theo vị trí thật của lớp
-//   biển để ô lát khớp liền; dải mép, vạch bọt mảnh, nhạt như Nhà (home_sea.mat); nhiễu lắc quy theo đơn vị màn cho cùng nhịp với Nhà.
+//   biển để ô lát khớp liền; dải mép, vạch bọt mảnh, nhạt như Nhà (home_sea.mat); nhiễu lắc quy theo đơn vị màn cho cùng nhịp với Nhà
+//   (Casino, Đấu trường); sảnh dùng bản êm (calm, 2026-12-01): dải mép hẹp ôm viền đảo, lắc nhỏ, trôi chậm.
 //   Đêm: shader tối biển xa bờ theo _PokiNight (cùng màu DayCycle.SeaNight như lớp biển lát tối qua DayNight.seaDark).
 // Chạy lại được.
 using System.IO;
@@ -22,6 +23,8 @@ namespace PokiClash.EditorTools
         const string Dir = "Assets/03 Art/Baked/Shore/";
         // Nhà: ảnh nền 6975 x 4198 đơn vị; nhiễu của home_sea.mat tính trên khung đó (quy ra đơn vị màn cho sảnh, Casino cùng nhịp)
         const float HomeW = 6975, HomeH = 4198;
+        // bản êm (sảnh): lắc dải mép, vạch bọt tối đa bấy nhiêu đơn vị màn, tốc trôi nhiễu (12-01: 13 / 5 / 0,5 x 2 rồi 22 / 8 / 0,7 x 2,8 vẫn nhẹ, tăng lên)
+        const float CalmSway = 30, CalmFoamSway = 11, CalmSpeedX = 0.8f, CalmSpeedY = 3.2f;
 
         static string Flag => Path.GetFullPath(Path.Combine(Application.dataPath, "../Temp/shore_wave.flag"));
         static double nextPoll;
@@ -42,7 +45,7 @@ namespace PokiClash.EditorTools
         [MenuItem("PokiClash/Prefab/Sảnh và đảo/Sóng bờ: sảnh, Casino")]
         static void Build()
         {
-            Patch("Assets/04 Prefabs/Screens/Hub.prefab", "sanh_bo", "dao", "bien_lat", null);
+            Patch("Assets/04 Prefabs/Screens/Hub.prefab", "sanh_bo", "dao", "bien_lat", null, calm: true);
             Patch("Assets/04 Prefabs/Screens/Casino.prefab", "casino_bo", "anh_nen_casino", "bien", "dat");
             AssetDatabase.SaveAssets();
             SeaWorldMenu.Apply("hub", "casino"); // biển chung: ô lát theo thế giới (_TileWorld), gốc biển của màn (2026-11-27)
@@ -51,7 +54,10 @@ namespace PokiClash.EditorTools
 
         // parentName: khung ảnh đảo (mặt nạ phủ khung này nới Pad); seaName: lớp biển lát của màn (con của parent); below: con đặt lớp
         // sóng ngay trước (null: ngay sau lớp biển)
-        internal static void Patch(string prefab, string name, string parentName, string seaName, string below)
+        // calm (sảnh, người dùng 2026-12-01: "nước loang hơi mạnh, chưa bám viền đảo, sóng nhẹ nhàng thôi"): nhịp lắc theo Nhà kéo dải mép
+        // đi tới 250–350 đơn vị màn thành mảng loang; bản êm lắc dải CalmSway, bọt CalmFoamSway đơn vị màn, dải mép hẹp, nhiễu trôi chậm
+        // hơn (CalmSpeedX, CalmSpeedY). Casino, Đấu trường giữ nhịp cũ.
+        internal static void Patch(string prefab, string name, string parentName, string seaName, string below, bool calm = false)
         {
             var mask = DataTex(Dir + name + ".png", false, 2048);
             var flow = DataTex("Assets/03 Art/Baked/Home/home_sea_flow.png", true, 256);
@@ -132,6 +138,19 @@ namespace PokiClash.EditorTools
                 mat.SetVector("_FlowFine", new Vector4(6 * box.x / HomeW, 3 * box.y / HomeH, 0, 0));
                 mat.SetFloat("_Move", 0.055f * k);
                 mat.SetFloat("_FoamMove", 0.01f * k);
+                if (calm)
+                {
+                    // nhiễu lệch tối đa ±0,5 * _Move theo uv: quy đơn vị màn theo cạnh dài khung
+                    float side = Mathf.Max(1, Mathf.Max(box.x, box.y));
+                    mat.SetFloat("_Move", 2 * CalmSway / side);
+                    mat.SetFloat("_FoamMove", 2 * CalmFoamSway / side);
+                    mat.SetFloat("_SpeedX", CalmSpeedX);
+                    mat.SetFloat("_SpeedY", CalmSpeedY);
+                    mat.SetFloat("_EdgeCut", 0.62f);
+                    mat.SetColor("_EdgeCol", new Color(0.624f, 0.89f, 0.949f, 0.32f));
+                    mat.SetFloat("_FoamCut", 0.76f);
+                    mat.SetFloat("_FoamAlpha", 0.5f);
+                }
                 EditorUtility.SetDirty(mat);
 
                 var img = rt.GetComponent<Image>();

@@ -12,6 +12,11 @@
 // Lời gà trống MC (Guide.SayGa / SayGaAt / ForceGa, Đảo Đấu Trường 2026-11-30): sân đấu có ông đứng sẵn trên ban công (Guide.GaActor) thì
 // chính ông đổi tư thế, nhún theo lời, ghi chú đặt cạnh đầu ông, không tối màn khi không khoanh chỗ nào; màn khác ông trồi lên góc dưới màn
 // (ảnh 4 tư thế, khung "ga_mc_goc" dựng bằng menu GuideGaMcMenu). Chỗ khoanh nhiều mảnh (Guide.MarkGroup): lỗ bao hết các mảnh đang hiện.
+// Dời cam tới chỗ khoanh (người dùng 2026-12-01: "khoanh 1 địa điểm để người chơi phải click vào hoặc để người chơi nhìn thấy thì phải move
+// cam ra đó"; mọi bước có khoá: ép, khoanh, ghi chú, lời có khoanh): chỗ nằm trên bản đồ kéo được thì bản đồ lướt cho chỗ đó vào giữa khung
+// (HubPan: sảnh, Casino, Đảo Đấu Trường, Nông trại; LandView: Nhà, đảo vùng đất); nằm trong danh sách cuộn (ScrollRect) mà bị khuất thì cuộn
+// tới. Lúc đang lướt: nền tối giữ, lỗ trôi theo bản đồ; vòng mực, bút chì, ghi chú, chân dung chờ tới nơi mới hiện; chạm chưa tính và không
+// lọt qua lỗ (vòng chặn chạm). Màn khỏi phải tự dời máy cho từng bước.
 using System;
 using System.Collections.Generic;
 using PokiClash.Core;
@@ -105,6 +110,17 @@ namespace PokiClash
         int gaPose;             // tư thế gà MC góc màn (ArenaAnnouncer.Pose)
         float gaEnd = -10, gaPopT = 1;
 
+        // dời cam tới chỗ khoanh (StartCam / CamTick)
+        const float CamMax = 1.2f, ScrollDur = 0.35f, LandDur = 0.45f;
+        HubPan camPan;
+        LandView camLand;
+        ScrollRect camScroll;
+        Vector2 scrollFrom, scrollTo;
+        bool scrollX, scrollY;
+        float camT;
+        bool camMoving;
+        bool pencilOn, noteOn, tapOn, faceOn, meOn, ringHit; // thứ đã bật lúc mở bước, tắt tạm trong lúc lướt
+
         readonly List<Req> queue = new List<Req>();
         Req cur;
         float shownT;
@@ -182,6 +198,10 @@ namespace PokiClash
         void HideAll()
         {
             visible = false;
+            camMoving = false;
+            camPan = null;
+            camLand = null;
+            camScroll = null;
             if (group)
             {
                 group.alpha = 0;
@@ -428,14 +448,16 @@ namespace PokiClash
                 }
                 return;
             }
-            if (!visible) Open(r);
-            shownT += Time.unscaledDeltaTime;
+            if (!visible) Open(r, t);
+            // bản đồ đang lướt tới chỗ khoanh: giờ của bước chưa chạy (vòng mực chưa vẽ, chạm chưa tính)
+            bool moving = CamTick();
+            if (!moving) shownT += Time.unscaledDeltaTime;
             Layout(r, t);
             Animate();
-            Check(r);
+            if (!moving) Check(r);
         }
 
-        void Open(Req r)
+        void Open(Req r, RectTransform t)
         {
             visible = true;
             shownT = 0;
@@ -471,6 +493,159 @@ namespace PokiClash
             OpenMuc(r);
             OpenGa(r);
             App.Audio?.Play("open", 0.5f);
+            if (!string.IsNullOrEmpty(r.key)) StartCam(r, t);
+            if (camMoving) HoldForCam();
+        }
+
+        // ---------- dời cam tới chỗ khoanh ----------
+
+        // tìm "máy" gần nhất chứa chỗ khoanh (bản đồ kéo được, danh sách cuộn) và cho lướt tới; chỗ nằm trên giao diện cố định thì thôi
+        void StartCam(Req r, RectTransform t)
+        {
+            camPan = null;
+            camLand = null;
+            camScroll = null;
+            camT = 0;
+            camMoving = false;
+            var list = PartsOf(r, t);
+            if (list.Count == 0 || !list[0]) return;
+            var a = list[0];
+            for (var p = a.parent; p; p = p.parent)
+            {
+                if (p.TryGetComponent<HubPan>(out var pan) && pan.isActiveAndEnabled && pan.Holds(a))
+                {
+                    if (CenterIn(p, list, out var wp) && pan.GlideToPoint(wp)) camPan = pan;
+                    break;
+                }
+                if (p.TryGetComponent<LandView>(out var land) && land.Holds(a))
+                {
+                    if (CenterIn(p, list, out var wl) && land.ShowWorld(wl, LandDur)) camLand = land;
+                    break;
+                }
+                if (p.TryGetComponent<ScrollRect>(out var sr) && sr.enabled && sr.content && a != sr.content && a.IsChildOf(sr.content))
+                {
+                    if (ScrollFor(sr, list)) camScroll = sr;
+                    break;
+                }
+            }
+            camMoving = camPan || camLand || camScroll;
+        }
+
+        // còn đang lướt không; tới nơi (hoặc quá CamMax giây, người chơi tự kéo bản đồ) thì hiện lại vòng, bút, ghi chú và bắt đầu giờ của bước
+        bool CamTick()
+        {
+            if (!camMoving) return false;
+            camT += Time.unscaledDeltaTime;
+            bool on = false;
+            if (camPan) on = camPan.GlideLeft > 12;
+            else if (camLand) on = camLand.Moving;
+            else if (camScroll)
+            {
+                float k = Mathf.Clamp01(camT / ScrollDur);
+                k = 1 - (1 - k) * (1 - k) * (1 - k);
+                if (scrollX) camScroll.horizontalNormalizedPosition = Mathf.Lerp(scrollFrom.x, scrollTo.x, k);
+                if (scrollY) camScroll.verticalNormalizedPosition = Mathf.Lerp(scrollFrom.y, scrollTo.y, k);
+                on = camT < ScrollDur;
+            }
+            if (on && camT < CamMax) return true;
+            camMoving = false;
+            camPan = null;
+            camLand = null;
+            camScroll = null;
+            ReleaseCam();
+            shownT = 0;
+            return false;
+        }
+
+        // lúc lướt: nền tối và lỗ vẫn theo chỗ khoanh, phần còn lại chờ tới nơi; vòng (khung đúng bằng lỗ) chặn chạm để cú chạm vào chỗ đang
+        // trôi không bấm xuống nút / công trình
+        void HoldForCam()
+        {
+            pencilOn = pencil.gameObject.activeSelf;
+            noteOn = note.gameObject.activeSelf;
+            tapOn = tapText.gameObject.activeSelf;
+            faceOn = face.gameObject.activeSelf;
+            meOn = me && me.gameObject.activeSelf;
+            ringHit = ring.raycastTarget;
+            pencil.gameObject.SetActive(false);
+            note.gameObject.SetActive(false);
+            tapText.gameObject.SetActive(false);
+            face.gameObject.SetActive(false);
+            if (me) me.gameObject.SetActive(false);
+            if (ring.gameObject.activeSelf) ring.raycastTarget = true;
+        }
+
+        void ReleaseCam()
+        {
+            pencil.gameObject.SetActive(pencilOn);
+            note.gameObject.SetActive(noteOn);
+            tapText.gameObject.SetActive(tapOn);
+            face.gameObject.SetActive(faceOn);
+            if (me) me.gameObject.SetActive(meOn);
+            ring.raycastTarget = ringHit;
+        }
+
+        // khung bao các mảnh theo toạ độ của space
+        static bool BoundsIn(Transform space, List<RectTransform> list, out Vector2 min, out Vector2 max)
+        {
+            min = new Vector2(float.MaxValue, float.MaxValue);
+            max = new Vector2(float.MinValue, float.MinValue);
+            foreach (var t in list)
+            {
+                if (!t) continue;
+                var lb = LocalBounds(t);
+                for (int i = 0; i < 4; i++)
+                {
+                    var w = t.TransformPoint(new Vector3(i < 2 ? lb.xMin : lb.xMax, i % 2 == 0 ? lb.yMin : lb.yMax));
+                    Vector2 l = space.InverseTransformPoint(w);
+                    min = Vector2.Min(min, l);
+                    max = Vector2.Max(max, l);
+                }
+            }
+            return min.x <= max.x;
+        }
+
+        // điểm giữa (thế giới) của các mảnh
+        static bool CenterIn(Transform space, List<RectTransform> list, out Vector3 world)
+        {
+            world = default;
+            if (!BoundsIn(space, list, out var lo, out var hi)) return false;
+            world = space.TransformPoint((lo + hi) * 0.5f);
+            return true;
+        }
+
+        // danh sách cuộn: trục nào chỗ khoanh bị khuất (một phần) thì tính chỗ cuộn để nó vào giữa khung; đã thấy trọn thì không cuộn.
+        // Cách tính như ScrollRect: vị trí chuẩn hoá = (mép dưới khung − mép dưới nội dung) / phần nội dung thừa ra
+        bool ScrollFor(ScrollRect sr, List<RectTransform> list)
+        {
+            var view = sr.viewport ? sr.viewport : (RectTransform)sr.transform;
+            if (!BoundsIn(view, list, out var tmin, out var tmax)) return false;
+            var cc = new Vector3[4];
+            sr.content.GetWorldCorners(cc);
+            Vector2 cmin = new Vector2(float.MaxValue, float.MaxValue), cmax = new Vector2(float.MinValue, float.MinValue);
+            foreach (var w in cc)
+            {
+                Vector2 l = view.InverseTransformPoint(w);
+                cmin = Vector2.Min(cmin, l);
+                cmax = Vector2.Max(cmax, l);
+            }
+            var vr = view.rect;
+            scrollFrom = scrollTo = new Vector2(sr.horizontalNormalizedPosition, sr.verticalNormalizedPosition);
+            scrollX = scrollY = false;
+            for (int ax = 0; ax < 2; ax++)
+            {
+                if (!(ax == 0 ? sr.horizontal : sr.vertical)) continue;
+                float hidden = cmax[ax] - cmin[ax] - vr.size[ax];
+                if (hidden <= 1) continue;
+                if (tmin[ax] >= vr.min[ax] - 1 && tmax[ax] <= vr.max[ax] + 1) continue;
+                float delta = vr.center[ax] - (tmin[ax] + tmax[ax]) * 0.5f;
+                scrollTo[ax] = Mathf.Clamp01((vr.min[ax] - cmin[ax] - delta) / hidden);
+                if (ax == 0) scrollX = true;
+                else scrollY = true;
+            }
+            if (!scrollX && !scrollY) return false;
+            sr.StopMovement();
+            return true;
         }
 
         // lỗ theo toạ độ giữa area (gốc ở tâm area) từ bốn góc của chỗ cần khoanh

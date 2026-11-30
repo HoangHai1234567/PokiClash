@@ -4,7 +4,8 @@
 // - Hai ngón chụm / mở (hoặc lăn chuột): zoom quanh điểm giữa hai ngón; zoom nhỏ nhất là vừa khít cả đảo trong khung nhìn (trừ khung
 //   trên, khung dưới), lớn nhất 1 (cỡ thật của chấm ải, tướng). Vào đảo dùng CoverZoom: bản đồ vừa phủ kín khung (máy dọc là vừa khít
 //   chiều cao đảo, kéo ngang xem hết); người dùng 2026-11-18: "được zoom ra như vậy nhưng khi vào thì không zoom ra nhiều như vậy".
-// - Show(điểm, zoom, giây): lướt tới; bản đồ nhỏ hơn khung thì canh giữa.
+// - Show(điểm, zoom, giây): lướt tới; bản đồ nhỏ hơn khung thì canh giữa. ShowWorld: theo điểm thế giới (hướng dẫn người mới khoanh
+//   chỗ nào trên bản đồ thì lớp phủ lướt tới đó, GuideOverlay).
 // - Mép cứng (hardEdge, màn Nhà; người dùng 2026-11-27 "kéo sang sát 2 bên vẫn có 1 phần màu xanh cắt nên bị cụt"): rừng rìa của ảnh nền
 //   cắt thẳng ở mép trái, phải, trên; khung nhìn luôn cách các mép đó chừng ấy đơn vị khung (lớn hơn MaxOver), nên kéo quá tay cũng chỉ
 //   thấy rừng, mây vành, không thấy đường cắt. Mép dưới là biển (biển chung nối dài ra ngoài ảnh) nên để 0.
@@ -158,6 +159,26 @@ namespace PokiClash
         }
 
         public void ShowAll(float dur) => Show(size * 0.5f, MinZoom, dur);
+
+        // t nằm trên lớp nội dung (dời theo bản đồ): chỗ hướng dẫn khoanh thì lớp phủ dời máy tới (GuideOverlay, người dùng 2026-12-01)
+        public bool Holds(Transform t) => On && content && t && t != content && t.IsChildOf(content);
+
+        // đang lướt (Show có thời gian)
+        public bool Moving => On && tween;
+
+        // lướt cho điểm thế giới w (trên lớp nội dung) vào giữa phần khung không bị che, giữ mức zoom (đang lướt thì giữ zoom đích của lượt
+        // đó, vd. màn Nhà tự lướt tới công trình ở zoom 1). Đích đã gần đúng chỗ thì không lướt lại. true = đang lướt tới
+        public bool ShowWorld(Vector3 w, float dur)
+        {
+            if (!On || !content) return false;
+            var lp = content.InverseTransformPoint(w); // lớp nội dung neo trên trái: y local âm đi xuống
+            var m = new Vector2(lp.x, -lp.y);
+            float z = tween ? z1 : zoom;
+            var from = tween ? p1 : pos;
+            if ((PosFor(m, z) - from).sqrMagnitude < 144) return tween;
+            Show(m, z, dur);
+            return true;
+        }
 
         // dời bản đồ một vectơ thế giới (điểm đang ở a sẽ hiện ở a + d), giữ trong mép: bến tàu màn Nhà đặt máy theo tàu lúc cập bến
         public void ShiftWorld(Vector3 d)

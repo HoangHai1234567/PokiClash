@@ -5,6 +5,7 @@
 // Phóng to thu nhỏ nhẹ (đảo Casino, người dùng 2026-11-27): zoomMin < zoomMax thì hai ngón chụm / mở (hoặc lăn chuột) phóng lớp kéo quanh
 // điểm giữa hai ngón; giới hạn kéo tính theo mức phóng (vùng nội dung = lớp kéo + lề kéo + kéo dư trên / dưới luôn phủ khung); chụm quá
 // mức thì nặng tay rồi bật về. Mặc định zoomMin = zoomMax = 1: không phóng, kéo như cũ (sảnh, Nhà nông).
+// Hướng dẫn người mới khoanh một chỗ trên lớp kéo thì lớp phủ lướt bản đồ tới đó trước (Holds, GlideToPoint; người dùng 2026-12-01).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -107,6 +108,24 @@ namespace PokiClash
             glide = Clamp(-local * zoom);
             velocity = Vector2.zero;
         }
+
+        // t nằm trên lớp kéo (dời theo bản đồ): chỗ hướng dẫn khoanh thì lớp phủ dời cam tới (GuideOverlay)
+        public bool Holds(Transform t) => target && t && t != target && t.IsChildOf(target);
+
+        // như GlideTo, theo một điểm thế giới (giữa chỗ khoanh); đã gần đúng chỗ thì không lướt. true = đang lướt tới
+        public bool GlideToPoint(Vector3 world)
+        {
+            if (!target) return false;
+            Vector2 local = target.InverseTransformPoint(world);
+            var g = Clamp(-local * zoom);
+            if ((g - offset).sqrMagnitude < 144) return false;
+            glide = g;
+            velocity = Vector2.zero;
+            return true;
+        }
+
+        // quãng còn phải lướt (đơn vị UI); lướt đuôi mũ chậm dần nên lớp phủ coi gần tới (dưới ~12) là tới nơi
+        public float GlideLeft => glide.HasValue ? (offset - glide.Value).magnitude : 0;
 
         // đặt ngay chỗ nhìn để điểm p (con của lớp kéo) hiện ở vị trí thế giới w, kẹp trong giới hạn (bến tàu: chuyến tàu qua mây)
         public void FrameAt(RectTransform p, Vector3 w)
