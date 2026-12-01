@@ -7803,13 +7803,13 @@
    "i": 1,
    "foeLevel": 4,
    "winner": 0,
-   "round": 4
+   "round": 3
   },
   {
    "i": 2,
    "foeLevel": 7,
-   "winner": 0,
-   "round": 8
+   "winner": 1,
+   "round": 6
   },
   {
    "i": 3,
@@ -7820,14 +7820,14 @@
   {
    "i": 4,
    "foeLevel": 13,
-   "winner": 0,
-   "round": 6
+   "winner": 1,
+   "round": 5
   },
   {
    "i": 5,
    "foeLevel": 16,
    "winner": 1,
-   "round": 4
+   "round": 3
   }
  ],
  "steps": [

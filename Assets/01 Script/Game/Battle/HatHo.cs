@@ -6,6 +6,9 @@
 // Đi đường "n_" (StageView.PreFx → PlayNuoc: phát từ đầu clip, biết `lead` = giờ tới khung trúng của clip). Màu theo Themes["hoa_tinh"].
 // Mốc clip (giây): attack vả 0,50. cast: gồng 0,20, gầm 0,70 (= lead), hết gầm 1,45. skill: bật 0,36, tan hẳn 0,533, lượt k hiện ở
 // 0,667 + 0,1 k (12 lượt; dạng 1: 6 lượt), hiện lại 0,633 + 0,1 n + 0,167, nổ sau đó 0,30 (= lead). Đổi clip thì sửa các hằng Ho*.
+// 2026-12-01 (người dùng thử ở màn thử chiêu: "chiêu cuối cho cái thời gian ÂM BẢN lao vào cào LÂU HƠN và NHIỀU HƠN, khi nổ EPIC hơn"): sân
+// CHẠY LẠI đoạn lượt lướt của clip (LapClip) nên số lượt gấp đôi (24 / 12), vòng sau cào ba vuốt; loạn trảo trước khi hiện lại; sẹo nổ dây
+// chuyền rồi VỤ NỔ KẾT khung Blender "no" to (như Nhật Vương, VmNo ở HatVua.cs) + bốn quả dây chuyền; giờ trả về = vụ nổ kết.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -21,6 +24,33 @@ namespace PokiClash
         const float HoBat = 0.36f, HoBien = 0.5333f, HoLuot0 = 0.6667f, HoBuoc = 0.1f;
         // độ dốc từng nhát chém của chiêu cuối (y xuống; x theo chiều lướt của lượt đó)
         static readonly float[] HoDoc = { -0.25f, 0.35f, -0.55f, 0.15f, 0.6f, -0.4f, 0.05f, -0.7f, 0.45f, -0.15f, 0.7f, -0.05f };
+
+        // LẶP LƯỢT LƯỚT (2026-12-01): số lượt nằm trong clip rig (mỗi lượt con hổ hiện một khung) nên sân chạy lại đoạn giờ clip
+        // [HoLapTu, HoLapTu + n · 0,1) thêm HoThem vòng (StageView.Update lặp a.t, LapClip). Hai đầu đoạn đều là khung ẩn (đo trên .atomik hai
+        // dạng: mọi mảnh độ đậm 0 ở 19/30 và 19/30 + n · 0,1) nên không lộ chỗ nối; n chẵn nên lượt chẵn / lẻ vẫn đổi chiều đều. Dạng 2: 12 → 24
+        // lượt (âm bản 1,5 → 2,7 s), dạng 1: 6 → 12 lượt (0,9 → 1,5 s). Ô xem tướng (hộp chi tiết) không lặp clip: hàm hạt nhận ra bằng
+        // XuongTuong == null (sân đặt nó quanh PlayNuoc, như lá Linh Điểu ở HatChim.cs) và giữ số lượt của clip.
+        const float HoLapTu = 19 / 30f;
+        const int HoThem2 = 1, HoThem1 = 1;
+        const float HoSeoGiu = 1.25f;  // sẹo lửa không nổ nằm trên đối thủ tối đa chừng này giây (24 sẹo nằm cùng lúc thì che kín đối thủ)
+        const float HoNoCach = 0.045f; // các sẹo nổ dây chuyền cách nhau
+        const float HoNoTo = 1.75f;    // vụ nổ kết trông cao chừng này thân đối thủ (dạng 1 × manh 0,8); chiêu cuối Nhật Vương 2,9, chiêu mana 1,45
+
+        static int HoThem(int n) => n <= 6 ? HoThem1 : HoThem2;
+
+        // đoạn giờ clip StageView chạy lại (lặp) thêm bao nhiêu vòng: trả số vòng (0 = không lặp) và [tu, den) theo giờ clip
+        public static int LapClip(string kind, float lead, out float tu, out float den)
+        {
+            int n = kind == "n_ho_anh" ? 12 : kind == "n_ho_anh1" ? 6 : 0;
+            if (n == 0)
+            {
+                tu = den = 0;
+                return 0;
+            }
+            tu = HoLapTu;
+            den = HoLapTu + n * HoBuoc;
+            return HoThem(n);
+        }
 
         static Color Dao(Color c) => new Color(1 - c.r, 1 - c.g, 1 - c.b, c.a);
 
@@ -240,7 +270,15 @@ namespace PokiClash
 
         // CHIÊU CUỐI: ẢNH TRẢO LIÊN HOÀN. Bật tới: bụi và tia lửa ở chân; tan biến: MÀN ÂM BẢN tới lúc hiện lại; mỗi lượt hổ lướt qua: một
         // vệt lướt mảnh xuyên ngang + một VỆT CHÉM chéo trên đối thủ (trong màn âm bản vẽ bằng màu đảo để hiện ra màu lửa), vệt để lại SẸO LỬA
-        // cháy âm ỉ; hiện lại ở chỗ cũ; rồi các sẹo NỔ lần lượt thành vụ nổ lớn. n: số lượt (12; dạng 1: 6). Trả giây tới vụ nổ đầu.
+        // cháy âm ỉ; hiện lại ở chỗ cũ; rồi các sẹo NỔ lần lượt thành vụ nổ lớn. n: số lượt của clip (12; dạng 1: 6).
+        // Bản 2 (2026-12-01, người dùng: "thời gian ÂM BẢN lao vào cào LÂU HƠN và NHIỀU HƠN, khi nổ EPIC hơn"):
+        //   - sân chạy lại đoạn lượt lướt của clip (LapClip): 24 lượt (dạng 1: 12), âm bản kéo dài theo; vòng sau mỗi lượt CÀO ba vuốt (vuốt giữa
+        //     để sẹo), to hơn, rung mạnh dần; mỗi nhát một tiếng chém (Nhip "chem");
+        //   - sẹo không nổ tan sau HoSeoGiu giây (đỡ che kín đối thủ); sẹo của các lượt cuối nằm lại tới lúc nổ;
+        //   - LOẠN TRẢO: trong khoảng ẩn trước khi hổ hiện lại, bốn nhát chém chéo thật nhanh (không thấy thân) thành hình sao trên đối thủ;
+        //   - sẹo nổ dây chuyền (6 / 4 vết, mỗi vết một tiếng nổ) rồi VỤ NỔ KẾT: quả nổ Blender "no" to (VmNo của HatVua.cs, trông cao HoNoTo
+        //     thân), lửa trúng tạt trên thân, hai vòng sóng đất, cột lửa ôm thân, vệt cháy, tia, bốn quả "no" dây chuyền quanh đối thủ, khói cụm
+        //     và tro. Giờ trả về = vụ nổ kết (cú trúng chính của StageView: khựng, bật lùi, chớp của rig, số sát thương).
         public float NHoAnh(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int n = 12, float manh = 1)
         {
             float tHien = HoLuot0 - 1 / 30f + n * HoBuoc + 5 / 30f, tNo = tHien + 0.30f;
@@ -249,6 +287,22 @@ namespace PokiClash
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
             var pc = Pal[Th.pal];
             Color kem = C(255, 246, 214);
+            // sân lặp đoạn lượt lướt (LapClip) → giờ hiện lại / nổ dời thêm ext; ô xem tướng không lặp (XuongTuong null)
+            int them = XuongTuong != null ? HoThem(n) : 0;
+            int M = n * (1 + them);
+            float ext = them * n * HoBuoc;
+            float tHienS = t00 + tHien + ext, LS = L + ext;
+
+            // giờ nổ của từng sẹo (âm: không nổ): các lượt cuối, cách hai lượt một; sẹo cũ nổ trước, sẹo mới nhất nổ sau cùng
+            int soNo = n <= 6 ? 4 : 6;
+            var noLuc = new float[M];
+            for (int i = 0; i < M; i++) noLuc[i] = -1;
+            for (int j = 0; j < soNo; j++)
+            {
+                int m = M - 1 - 2 * (soNo - 1 - j);
+                if (m >= 0) noLuc[m] = LS + HoNoCach * j;
+            }
+            float tLon = LS + HoNoCach * soNo + 0.05f;
 
             // bật tới
             At(Mathf.Max(0.02f, t00 + HoBat), () =>
@@ -261,96 +315,160 @@ namespace PokiClash
             });
             // màn âm bản từ lúc tan hẳn tới lúc hiện lại
             float tAm = Mathf.Max(0.03f, t00 + HoBien);
-            At(tAm, () => NegScreen?.Invoke(Mathf.Max(0.2f, t00 + tHien - tAm + 0.04f)));
+            At(tAm, () => NegScreen?.Invoke(Mathf.Max(0.2f, tHienS - tAm + 0.04f)));
 
-            // các lượt lướt
-            var tamSeo = new Vector2[n];
-            var huongSeo = new Vector2[n];
-            for (int i = 0; i < n; i++)
+            // các lượt lướt (vòng sau: cào ba vuốt)
+            var tamSeo = new Vector2[M];
+            var huongSeo = new Vector2[M];
+            for (int i = 0; i < M; i++)
             {
-                int k = i;
-                float tk = t00 + HoLuot0 + k * HoBuoc;
+                int m = i, k = i % n, vong = i / n;
+                float tk = t00 + HoLuot0 + m * HoBuoc;
                 float sg = (k & 1) == 0 ? dir : -dir;
-                huongSeo[k] = Unit(new Vector2(sg, HoDoc[k % HoDoc.Length]));
-                tamSeo[k] = foeBody + new Vector2(U(-0.1f, 0.1f), U(-0.16f, 0.12f)) * tH;
+                huongSeo[m] = Unit(new Vector2(sg, HoDoc[(k + 5 * vong) % HoDoc.Length]));
+                tamSeo[m] = foeBody + new Vector2(U(-0.1f, 0.1f), U(-0.16f, 0.12f)) * tH;
                 if (tk < 0.02f) continue;
+                float seoHet = noLuc[m] >= 0 ? noLuc[m] : Mathf.Min(tk + HoSeoGiu, LS + 0.08f); // sẹo nằm tới lúc nó nổ / tan
+                bool cao = vong > 0;
+                float to = (cao ? 1.12f : 1f) * manh;
                 At(tk, () =>
                 {
-                    Shake?.Invoke(0.3f);
-                    NuocPulse?.Invoke(0.35f);
-                    var c = tamSeo[k];
-                    var d = huongSeo[k];
+                    Nhip?.Invoke("chem", cao ? U(0.6f, 0.72f) : U(0.5f, 0.62f), U(0.94f, 1.1f)); // mỗi nhát một tiếng chém (bảng: chem=…)
+                    Shake?.Invoke(cao ? 0.2f : 0.15f); // vòng sau rung dồn dần lên (trauma cộng nhanh hơn tắt)
+                    NuocPulse?.Invoke(cao ? 0.45f : 0.35f);
+                    var c = tamSeo[m];
+                    var d = huongSeo[m];
                     var nn = new Vector2(-d.y, d.x);
                     // vệt lướt của thân hổ: mảnh, dài, ngang qua đối thủ
                     VetLua(new Vector2(c.x, foeBody.y - 0.05f * tH), new Vector2(sg, 0), 3.4f * tH, 0.05f * tH, 0.12f, 0, Dao(kem), Dao(pc[2]), Dao(kem), pc[1], Back);
-                    // nhát chém + sẹo lửa nằm lại tới lúc nổ
-                    VetLua(c, d, 1.5f * tH * manh, 0.12f * tH, 0.16f, L - tk - 0.16f, Dao(kem), Dao(pc[1]), Dao(pc[3]), pc[1]);
-                    for (int j = 0; j < 4; j++)
+                    // nhát chém + sẹo lửa nằm lại tới lúc nổ / tan
+                    VetLua(c, d, 1.5f * tH * to, 0.12f * tH, 0.16f, Mathf.Max(0, seoHet - tk - 0.16f), Dao(kem), Dao(pc[1]), Dao(pc[3]), pc[1]);
+                    if (cao) // CÀO: hai vuốt hai bên vuốt giữa, ngắn hơn, lùi chút, không để sẹo
+                        for (int s2 = -1; s2 <= 1; s2 += 2)
+                            VetLua(c + nn * (s2 * 0.15f * tH) - d * (0.07f * tH), d, 1.15f * tH * to, 0.085f * tH, 0.15f, 0, Dao(kem), Dao(pc[1]), Dao(pc[3]),
+                                pc[1]);
+                    for (int j = 0; j < (cao ? 5 : 4); j++)
                     {
                         float sd = (j & 1) == 0 ? 1 : -1;
                         var q = Spark(c + d * sd * U(0.1f, 0.5f) * tH, d * sd + nn * U(-0.4f, 0.4f), U(320, 560), U(0.14f, 0.24f), U(5, 7), 0, Front, 4);
                         q.col = Dao(Th.spark);
                     }
                 });
-                // lửa chữ S cháy dọc sẹo; khung vẽ sẵn (2026-11-19): một cụm lửa lặp nhỏ "lua_lap" cháy giữa mỗi sẹo tới lúc nổ (dạng 1 ít lượt: thêm
-                // một cụm lệch dọc sẹo)
+                // lửa cháy dọc sẹo tới lúc sẹo nổ / tan; khung vẽ sẵn (2026-11-19): một cụm lửa lặp nhỏ "lua_lap" giữa mỗi sẹo (dạng 1, vòng đầu: hai cụm)
                 if (HasFb("lua_lap"))
                 {
-                    float sTu = tk + 0.1f;
-                    if (L - sTu > 0.08f)
+                    float sTu = tk + 0.1f, song = Mathf.Min(seoHet - sTu + 0.05f, 1.05f);
+                    if (song > 0.08f)
                         At(sTu, () =>
                         {
-                            int nc = n <= 6 ? 2 : 1;
+                            int nc = n <= 6 && vong == 0 ? 2 : 1;
                             for (int c = 0; c < nc; c++)
-                                HoaFbLua(tamSeo[k] + huongSeo[k] * (nc == 1 ? U(-0.15f, 0.15f) : (c == 0 ? -0.3f : 0.3f)) * tH * manh, U(0.18f, 0.24f) * tH * manh,
-                                    L - sTu + 0.05f, Front, 24, 0.08f, 0.2f);
+                                HoaFbLua(tamSeo[m] + huongSeo[m] * (nc == 1 ? U(-0.15f, 0.15f) : (c == 0 ? -0.3f : 0.3f)) * tH * manh, U(0.18f, 0.24f) * tH * manh,
+                                    song, Front, 24, 0.08f, 0.2f);
                         });
                 }
                 else
-                    Every(tk + 0.1f, L, 6, x =>
+                    Every(tk + 0.1f, seoHet, 6, x =>
                     {
-                        var p = tamSeo[k] + huongSeo[k] * U(-0.55f, 0.55f) * tH * manh;
+                        var p = tamSeo[m] + huongSeo[m] * U(-0.55f, 0.55f) * tH * manh;
                         HoaLuoi(Flame(p, new Vector2(U(-20, 20), -U(50, 120)), U(0.28f, 0.42f), 5, U(8, 12), "tron", Th.pal, Front, 2, -220, 1.4f, 0, 0), 1, 0.5f,
                             0);
                     });
             }
+
+            // LOẠN TRẢO: khoảng ẩn 0,23 s giữa lượt cuối và lúc hiện lại: bốn nhát chém chéo thật nhanh thành hình sao, nhát sau to hơn; sẹo nằm tới vụ
+            // nổ kết
+            float tCuoi = t00 + HoLuot0 + (M - 1) * HoBuoc;
+            float[] ltT = { 0.06f, 0.09f, 0.12f, 0.155f }, ltDoc = { 0.7f, -0.7f, 0.12f, -1.7f }, ltDai = { 1.7f, 1.75f, 1.9f, 2.1f };
+            for (int i = 0; i < ltT.Length; i++)
+            {
+                int j = i;
+                float tj = tCuoi + ltT[j];
+                if (tj < 0.02f) continue;
+                At(tj, () =>
+                {
+                    Nhip?.Invoke("chem", 0.75f, U(1.08f, 1.2f));
+                    Shake?.Invoke(0.22f);
+                    NuocPulse?.Invoke(0.5f);
+                    var d = Unit(new Vector2((j & 1) == 0 ? dir : -dir, ltDoc[j]));
+                    var c = foeBody + new Vector2(U(-0.05f, 0.05f), U(-0.08f, 0.04f)) * tH;
+                    VetLua(c, d, ltDai[j] * tH * manh, (0.13f + 0.01f * j) * tH, 0.14f, Mathf.Max(0, tLon - tj - 0.14f), Dao(kem), Dao(pc[1]), Dao(pc[3]), pc[1]);
+                    for (int s = 0; s < 3; s++)
+                    {
+                        float sd = (s & 1) == 0 ? 1 : -1;
+                        var q = Spark(c + d * sd * U(0.2f, 0.7f) * tH, d * sd + U2(-0.3f, 0.3f), U(380, 620), U(0.14f, 0.22f), U(5, 7), 0, Front, 4);
+                        q.col = Dao(Th.spark);
+                    }
+                });
+            }
+
             // hiện lại ở chỗ cũ
-            At(Mathf.Max(0.05f, t00 + tHien), () =>
+            At(Mathf.Max(0.05f, tHienS), () =>
             {
                 HoaCung(casterFeet + new Vector2(0, 2), 0.08f * casterH, 0.55f * casterH, 0.4f, Th.ring);
                 for (int i = 0; i < 6; i++)
                     Bui(casterFeet + new Vector2(U(-0.2f, 0.2f) * casterH, U(-6, 2)), new Vector2(dir * U(40, 200), -U(10, 60)), U(0.35f, 0.6f), 3.5f, U(9, 14), Back);
             });
-            // các sẹo nổ lần lượt, rồi vụ nổ lớn
-            int buoc = Mathf.Max(1, n / 4);
-            int soNo = 0;
-            for (int i = 0; i < n; i += buoc)
+
+            // các sẹo nổ dây chuyền (lửa trúng "trung_lua" + vệt bùng dọc sẹo), mỗi vết một tiếng nổ
+            for (int i = 0; i < M; i++)
             {
+                if (noLuc[i] < 0) continue;
                 int k = i;
-                At(L + 0.05f * soNo, () =>
+                At(noLuc[k], () =>
                 {
-                    Shake?.Invoke(0.4f);
-                    HoaNo(tamSeo[k] + huongSeo[k] * U(-0.3f, 0.3f) * tH, U(0.5f, 0.7f) * manh, tH, null, Front, huongSeo[k].x >= 0 ? 1 : -1); // khung vẽ sẵn: lật theo sẹo
+                    Nhip?.Invoke("no", 0.62f, U(0.95f, 1.12f));
+                    Shake?.Invoke(0.35f);
+                    NuocPulse?.Invoke(0.45f);
+                    HoaNo(tamSeo[k] + huongSeo[k] * U(-0.3f, 0.3f) * tH, U(0.55f, 0.72f) * manh, tH, null, Front, huongSeo[k].x >= 0 ? 1 : -1); // lật theo sẹo
                     VetLua(tamSeo[k], huongSeo[k], 1.7f * tH * manh, 0.15f * tH, 0.2f, 0, Ink, pc[1], pc[3], pc[1]);
                 });
-                soNo++;
             }
-            float tLon = L + 0.05f * soNo + 0.04f;
+
+            // VỤ NỔ KẾT (cú trúng chính: StageView khựng, bật lùi, chớp theo rig đúng lúc này)
+            var dat = foeFeet + new Vector2(-dir * NoLech * tH, 0);
             At(tLon, () =>
             {
                 Shake?.Invoke(1f);
-                FlashScreen?.Invoke(new Color(1, 0.95f, 0.8f, 0.22f)); // rig đã khai chớp ở khung trúng: ở đây chỉ nháy nhẹ
-                NuocPulse?.Invoke(1f);
-                HoaCauNo(foeBody, foeFeet, tH, dir, 1.5f * manh);
+                FlashScreen?.Invoke(new Color(1, 0.95f, 0.8f, 0.2f)); // rig đã khai chớp ở cú trúng: ở đây chỉ nháy thêm nhẹ
+                VmNo(dat, 2.2f * HoNoTo * manh * tH, tH, dir, 30.6f); // khung "no" phủ ~0,45 h: trông cao HoNoTo thân (HatVua.cs)
+                if (HoaFbTrung(foeBody, 1.05f * manh * tH, new Vector2(dir, 0)) == null) HoaCauNo(foeBody, foeFeet, tH, dir, 1.5f * manh);
+                HoaCung(foeFeet + new Vector2(0, 2), 0.15f * tH, 1.55f * manh * tH, 0.5f, Th.ring);
+                HoaVetChay(foeFeet + new Vector2(0, 2), 1.1f * manh * tH);
+                if (HasFb("lua_lap")) // cột lửa ôm thân: hai cụm cao sau lưng hai bên, một cụm thấp trước chân
+                {
+                    HoaFbLua(foeFeet + new Vector2(-0.24f * tH, -1), 1.05f * manh * tH, 0.75f, Back, 26, 0.1f, 0.5f, 1.2f);
+                    HoaFbLua(foeFeet + new Vector2(0.26f * tH, -1), 0.9f * manh * tH, 0.7f, Back, 26, 0.12f, 0.5f, 1.2f);
+                    HoaFbLua(foeFeet + new Vector2(U(-0.08f, 0.08f) * tH, 4), 0.36f * manh * tH, 0.6f, Front, 26, 0.1f, 0.5f, 1.2f);
+                }
+                for (int i = 0; i < 10; i++)
+                {
+                    float a = 6.28f * (i + U(-0.3f, 0.3f)) / 10;
+                    Spark(foeBody, new Vector2(Mathf.Cos(a), Mathf.Sin(a) - 0.35f), U(520, 820), U(0.24f, 0.36f), U(6, 9), 520, Front, 8.5f);
+                }
+                HoaTan(foeBody, new Vector2(-dir * U(60, 160), -U(140, 240)), U(0.6f, 0.9f), 5);
+                HoaTan(foeBody, new Vector2(dir * U(60, 160), -U(140, 240)), U(0.6f, 0.9f), 4);
             });
-            At(tLon + 0.14f, () => HoaNo(foeBody + new Vector2(dir * U(4, 22), U(-30, 6)), 0.7f * manh, tH, null, Front, dir));
-            At(tLon + 0.4f, () =>
+            At(tLon + 0.1f, () => HoaCung(foeFeet + new Vector2(0, 2), 0.3f * tH, 2.2f * manh * tH, 0.55f, Th.ring2)); // vòng sóng thứ hai, rộng hơn
+            // bốn quả "no" dây chuyền quanh đối thủ, lệch nhịp; quả gần (dưới sân) xếp lớp trên quả xa
+            float[] xs = { -0.7f, 0.62f, -1.2f, 0.92f }, ys = { 0.05f, 0f, -0.07f, 0.12f }, ts = { 0.08f, 0.15f, 0.23f, 0.31f }, hs = { 1.05f, 0.95f, 0.9f, 0.8f };
+            for (int i = 0; i < xs.Length; i++)
             {
-                for (int i = 0; i < 3; i++)
-                    HoaKhoi(foeBody + new Vector2(U(-0.3f, 0.3f) * tH, -U(0.15f, 0.5f) * tH), U(0.13f, 0.17f) * tH, Back, null, 0, true, 0.5f);
-                for (int i = 0; i < 4; i++) Ash(foeBody + U2(-30, 30));
+                float x2 = xs[i] * dir, y2 = ys[i], h2 = hs[i];
+                At(tLon + ts[i], () =>
+                {
+                    Nhip?.Invoke("no", 0.55f, U(0.9f, 1.05f));
+                    Shake?.Invoke(0.3f * manh);
+                    VmNo(foeFeet + new Vector2(x2 * tH, y2 * tH + U(-3, 3)), U(0.94f, 1.06f) * 2.2f * h2 * manh * tH, tH, x2 >= 0 ? 1 : -1, 30 + y2);
+                });
+            }
+            At(tLon + 0.45f, () =>
+            {
+                for (int i = 0; i < 4; i++)
+                    HoaKhoi(foeBody + new Vector2(U(-0.4f, 0.4f) * tH, -U(0.15f, 0.55f) * tH), U(0.14f, 0.19f) * tH, Back, null, 0, true, 0.5f);
+                for (int i = 0; i < 5; i++) Ash(foeBody + U2(-34, 34));
             });
-            return L;
+            return tLon;
         }
     }
 }

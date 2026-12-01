@@ -48,7 +48,7 @@ MonoBehaviour:
   - {fileID: 0}
   - {fileID: 0}
   formKeys:
-  - quy_nui_1
+  - quy_nui_non
   - quy_nui_1
   pack: tho
   SplitFx: 0

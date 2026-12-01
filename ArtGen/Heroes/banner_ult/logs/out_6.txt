@@ -1,0 +1,17 @@
+[6] mam_u_2 codex ok
+[6] hoa_nhan_1 codex ok
+[6] ca_den_1 codex ok
+[6] hai_long_1 codex ok
+[6] han_ngac_1 codex ok
+[6] giong_bao_1 codex ok
+[6] gio_loc_1 codex ok
+[6] tho_hoang_2 codex KHÔNG RA ẢNH
+[6] tho_hoang_2 codex KHÔNG RA ẢNH
+[6] tho_hoang_2 codex KHÔNG RA ẢNH
+[6] chuyển sang Magnific
+[6] quang_sat_2 magnific ok
+[6] ky_nguyen_1 magnific ok
+[6] hai_long_3 magnific ok
+[6] than_lan_cat_2 magnific ok
+[6] quai_bun_non magnific ok
+[6] xong: 98/103 dạng có ảnh

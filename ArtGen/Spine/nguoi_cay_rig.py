@@ -317,6 +317,7 @@ def dung(nang=None):
     for e, m in (("trung", "khung đòn trúng (đấm / dây gai quật / cầu nện xuống)"), ("trieu", "tay giơ hết: gọi dây gai"),
                  ("moc", "một dây gai nhú khỏi đất ở chỗ đối thủ (chuỗi kèm: tên dây a / b / c)"), ("quat", "cú quật của dây thứ hai, thứ ba trúng"), ("troi", "dây gai quấn xong, siết"), ("nha", "dây gai nhả, rút xuống đất"),
                  ("tu", "bắt đầu tụ quả cầu (VFX lá, dây leo bị hút vào)"), ("day", "cầu đầy"), ("nhay", "rời đất"),
+                 ("vo", "hết khựng lúc nện: quả cầu vỡ tung (VFX)"),
                  ("nhu", "chồi nhú khỏi đất"), ("troi_len", "cả người đội đất vọt lên (VFX đất, lá văng)"), ("gam", "gồng, gầm"), ("nga", "đổ sụp")):
         sk.su_kien(e, m)
     tk = sk.tom_tat()
@@ -657,16 +658,29 @@ def lam_clip(sk, info):
     K_GIU = 2.36                 # bắt đầu đứng dậy
     N0, N1, N2, N3 = 0.72, 1.44, 1.69, CD["skill_02"][0]                       # skill_02 của họ: nhún sâu, chạm đất, giữ, hết
     K_XA = 0.80 * cao
+    # DẬP MẠNH HƠN (người dùng 2026-12-01: "cần động tác dập xuống mạnh hơn và đất đá bắn ra khi va chạm"; skill animation-petclash mục 5
+    # đòn có lực: lấy đà ngược chiều, dáng snap, nén giãn, khựng lúc chạm, quá đà rồi về):
+    # - lấy đà cao: nhảy cao thêm K_CAO trên xương all (game chỉ đo cú lao trên move nên quỹ đạo lao không bị xoay), tới đỉnh K_DINH hai tay
+    #   vung quả cầu ra SAU đầu, lưng ưỡn, treo một nhịp tới K_VUNG;
+    # - giáng: K_VUNG → K_DAP (0,14 s, nhanh dần): tay quất cầu từ sau đầu xuống trước, thân gập tới, thân giãn dọc khi rơi;
+    # - chạm K_DAP: cả con nén (1,14; 0,86) bám mặt đất, quả cầu bẹp bám đất, KHỰNG tới K_KHUNG (giữ dáng, run nhẹ), rồi nảy (0,97; 1,04),
+    #   đứng dậy; quả cầu vỡ ở K_KHUNG (vỡ tung là việc của VFX n_lv_nen).
+    K_DINH = 1.82                # đỉnh nhảy: cầu ra sau đầu, lưng ưỡn
+    K_VUNG = 1.88                # bắt đầu giáng (tới chạm 0,14 s, nhanh dần)
+    K_KHUNG = K_DAP + 0.10       # hết khựng lúc chạm
+    K_CAO = 0.28 * cao           # nhảy cao thêm
 
     def gio_nhay(t):
         """giờ trong skill_02 của họ ứng với giờ t của mình. Trước K_NHUN đứng yên ở dáng NHÚN SÂU (0,72 s) để pha dần từ thế thủ sang
-        (đoạn 0–0,72 s của họ là chạy lấy đà: pha thẳng vào giữa chừng thì chân giật)."""
+        (đoạn 0–0,72 s của họ là chạy lấy đà: pha thẳng vào giữa chừng thì chân giật). K_DAP → K_KHUNG đứng yên ở dáng chạm đất (khựng)."""
         if t < K_NHUN:
             return N0
         if t < K_DAP:
             return moc(t, [(K_NHUN, N0), (K_DAP, N1, "thang")])
+        if t < K_KHUNG:
+            return N1
         if t < K_GIU:
-            return moc(t, [(K_DAP, N1), (K_GIU, N2, "thang")])
+            return moc(t, [(K_KHUNG, N1), (K_GIU, N2, "thang")])
         return moc(t, [(K_GIU, N2), (K_DUR - 0.1, N3, "thang")])
 
     # dáng nhún của họ nằm cùng vòng với thế thủ: góc lệch quá nửa vòng thì bớt bội 360° (pha đi đường ngắn, không quay ngược cả vòng)
@@ -687,49 +701,67 @@ def lam_clip(sk, info):
             nen(P, "idle_01", 0.0, True, w=1 - wn)
         if wn > 0:
             nen(P, "skill_02", tn, w=wn, bo=BO_TAY, lech=LECH_N)
-        # tay: nền → giơ (vốc lên) → đập → về nền
+        # tay: nền → giơ (vốc lên) → vung ra sau đầu ở đỉnh nhảy → quất xuống (nhanh dần) → ấn thêm lúc chạm → về nền
         w_tay = moc(t, [(0, 0), (K_GIO, 1), (K_GIU + 0.1, 1), (K_GIU + 0.5, 0)])
-        u_dap = moc(t, [(K_DAP - 0.2, 0), (K_DAP, 1, "vao")])
+        cock = moc(t, [(K_NHUN + 0.08, 0), (K_DINH, 1.0, "ra"), (K_VUNG, 1.0)])
+        u_dap = moc(t, [(K_VUNG, 0), (K_DAP - 0.03, 1, "vao")])
+        de = moc(t, [(K_DAP - 0.03, 0), (K_DAP + 0.02, 1, "ra"), (K_KHUNG, 1), (K_KHUNG + 0.14, 0)])
         r = rung(t, K_GIO, K_DAY + 0.1, 13.0) * moc(t, [(K_GIO, 0.2), (K_DAY, 1.0, "thang")])
+        r2 = rung(t, K_DAP, K_KHUNG + 0.04, 21.0)                              # run lúc khựng
         # lúc giơ: hai cổ tay nhắm hai điểm cố định phía trên ĐẦU (giải hai khúc tay), nên thân nhún, chúi hay nhảy thì hai nắm tay vẫn
-        # ngang nhau cùng đỡ quả cầu (trước đây đặt góc cố định: thân chúi là một nắm tay tụt xuống, cầu như đỡ một tay)
+        # ngang nhau cùng đỡ quả cầu (trước đây đặt góc cố định: thân chúi là một nắm tay tụt xuống, cầu như đỡ một tay). Ở đỉnh nhảy hai
+        # điểm đó lùi ra SAU đầu và lên cao (lấy đà ngược chiều cú giáng).
         Wd = sk.the_gioi(P)
         dau_ = Wd["tou"][:2, 2]
         dang = (0.150 + 0.030 * moc(t, [(K_GIO, 0), (K_DAY, 1.0)])) * cao     # cầu lớn dần thì hai tay dang ra
         for ben, d in (("g", -1.0), ("x", 1.0)):
-            gb, gc = giai_tay(Wd, ben, dau_ + np.array([d * dang + 0.03 * cao, 0.34 * cao]), GIO_[ben])
-            b = gb + (DAP[ben][0] - gb) * u_dap
-            c = gc + (DAP[ben][1] - gc) * u_dap
-            tay(P, ben, b + 1.5 * r, c - 2.0 * r, w=w_tay)
-        # gồng lúc tụ: lún xuống, ngả dần ra sau, rung
-        ng = moc(t, [(0, 0), (0.2, -4.0), (K_GIO, 2.0), (K_DAY, 6.0), (K_NHUN, 0)])
+            gb, gc = giai_tay(Wd, ben, dau_ + np.array([d * dang + (0.03 - 0.24 * cock) * cao, (0.34 + 0.12 * cock) * cao]), GIO_[ben])
+            b = gb + (DAP[ben][0] - gb) * u_dap - 8.0 * de
+            c = gc + (DAP[ben][1] - gc) * u_dap - 12.0 * de
+            tay(P, ben, b + 1.5 * r + 1.2 * r2, c - 2.0 * r - 1.5 * r2, w=w_tay)
+        # gồng lúc tụ: lún xuống, ngả dần ra sau, rung; đỉnh nhảy ưỡn lưng; giáng: gập tới, giữ gập trong lúc khựng rồi đứng dậy
+        ng = moc(t, [(0, 0), (0.2, -4.0), (K_GIO, 2.0), (K_DAY, 6.0), (K_NHUN, 0), (K_DINH, 13.0, "ra"), (K_VUNG, 14.0), (K_DAP, -16.0, "vao"),
+                     (K_KHUNG, -15.0), (K_GIU, 0.0)])
         P.rot("bone4", 0.3 * ng)
-        P.rot("bone5", 0.7 * ng + 0.8 * r)
-        P.rot("tou", 0.9 * ng)
-        # lao: bay tới trong lúc nhảy, ở lại tới khi đứng dậy rồi nhảy lùi về
-        x = moc(t, [(K_NHUN, 0), (K_DAP, K_XA, "thang"), (K_GIU + 0.1, K_XA), (K_DUR - 0.12, 0)])
+        P.rot("bone5", 0.7 * ng + 0.8 * r + 1.4 * r2)
+        P.rot("tou", (0.9 if ng > 0 else 0.6) * ng)
+        # lao: bay tới trong lúc nhảy (chậm lúc lên, nhanh dần lúc giáng), ở lại tới khi đứng dậy rồi nhảy lùi về
+        x = moc(t, [(K_NHUN + 0.06, 0), (K_DINH, 0.56 * K_XA), (K_DAP, K_XA, "vao"), (K_GIU + 0.1, K_XA), (K_DUR - 0.12, 0)])
         y = 0.16 * cao * math.sin(math.pi * moc(t, [(K_GIU + 0.1, 0), (K_DUR - 0.12, 1, "thang")])) if t > K_GIU + 0.1 else 0.0
         P.move("move", x, y)
+        # nhảy cao thêm trên xương all (cú lao trên move không đổi), treo ở đỉnh, rơi nhanh dần; run ngang lúc khựng
+        P.move("all", 1.6 * r2, K_CAO * moc(t, [(K_NHUN + 0.1, 0), (K_DINH, 1.0, "ra"), (K_VUNG, 0.96), (K_DAP, 0.0, "vao")]))
+        # nén giãn cả con quanh gốc move (mặt đất): nén lấy đà, giãn lúc bật, giãn dọc lúc rơi, NÉN lúc chạm, khựng, nảy, về
+        sx_ = moc(t, [(K_DAY, 1.0), (K_NHUN, 1.05), (K_NHUN + 0.14, 0.95, "ra"), (K_DINH, 1.0), (K_DAP - 0.034, 0.94, "vao"), (K_DAP, 1.14, "thang"),
+                      (K_KHUNG, 1.11), (K_KHUNG + 0.08, 0.97, "ra"), (K_KHUNG + 0.2, 1.0)])
+        sy_ = moc(t, [(K_DAY, 1.0), (K_NHUN, 0.93), (K_NHUN + 0.14, 1.07, "ra"), (K_DINH, 1.0), (K_DAP - 0.034, 1.08, "vao"), (K_DAP, 0.86, "thang"),
+                      (K_KHUNG, 0.89), (K_KHUNG + 0.08, 1.04, "ra"), (K_KHUNG + 0.2, 1.0)])
+        P.scale("move", sx_, sy_)
         gio(P, t, 0.8 + 1.4 * moc(t, [(K_GIO, 0), (K_DAY, 1)]) * (1 if t < K_DAP else 0.3), 0.9)
         sau(P)
         for sl_ in GAI_SLOT:
             P.alpha[sl_] = 0.0
-        # quả cầu: nằm trên hai nắm tay, lớn dần; nện xuống thì bẹp rồi tan (nổ là việc của VFX)
-        lon = moc(t, [(K_GIO, 0.0), (K_DAY, 1.0, "ra"), (K_DAP, 1.0), (K_DAP + 0.1, 1.25), (K_DAP + 0.2, 0.0)])
-        P.alpha["cau"] = moc(t, [(K_GIO, 0), (K_GIO + 0.08, 1), (K_DAP + 0.08, 1), (K_DAP + 0.2, 0)])
+        # quả cầu: nằm trên hai nắm tay, lớn dần; nện xuống thì bẹp bám đất suốt lúc khựng rồi tan nhanh (vỡ tung là việc của VFX)
+        lon = moc(t, [(K_GIO, 0.0), (K_DAY, 1.0, "ra"), (K_KHUNG, 1.0), (K_KHUNG + 0.06, 1.22), (K_KHUNG + 0.12, 0.0)])
+        P.alpha["cau"] = moc(t, [(K_GIO, 0), (K_GIO + 0.08, 1), (K_KHUNG + 0.02, 1), (K_KHUNG + 0.1, 0)])
         W = sk.the_gioi(P)
         Wm = W["move"]
         tam = np.zeros(2)
         for ben in "gx":
             Wb = W[TAY[ben]["nam"]]
             tam += (Wb @ np.array([sk.bones[sk.bi[TAY[ben]["nam"]]]["length"] * 0.7, 0.0, 1.0]))[:2] / 2
-        nang = (0.06 + 0.30 * lon) * cao * (1 - 0.85 * u_dap)                   # cầu to thì nằm trên hai nắm tay
+        bep = moc(t, [(K_DAP - 0.02, 0), (K_DAP + 0.03, 1, "ra")])
+        nang = (0.06 + 0.30 * lon) * cao * (1 - 0.85 * u_dap)
         dich = tam + np.array([0.10 * cao * u_dap, nang])
+        # đáy cầu không lún xuống đất (y = 0): nửa chiều cao thật của cầu = bán kính × tỉ lệ dọc của chính nó × tỉ lệ dọc của move (cầu là
+        # con của move); cầu bẹp lúc chạm thì nằm DẸT trên mặt đất
+        dich[1] = max(float(dich[1]), 0.5 * DK_CAU * cao * max(0.02, lon) * (1 - 0.36 * bep) * sy_)
         loc = np.linalg.solve(Wm, np.array([dich[0], dich[1], 1.0]))[:2]
         P.move("cau", float(loc[0] - (cau0[0])), float(loc[1] - cau0[1]))
-        bep = moc(t, [(K_DAP, 0), (K_DAP + 0.1, 1)])
-        P.scale("cau", max(0.02, lon) * (1 + 0.25 * bep) * (1 + 0.03 * r), max(0.02, lon) * (1 - 0.35 * bep) * (1 - 0.03 * r))
-        P.rot("cau", 200.0 * moc(t, [(K_GIO, 0), (K_DAY, 1.0, "vao")]) - 120.0 * moc(t, [(K_NHUN, 0), (K_DAP, 1, "vao")]))
+        P.scale("cau", max(0.02, lon) * (1 + 0.26 * bep) * (1 + 0.03 * r), max(0.02, lon) * (1 - 0.36 * bep) * (1 - 0.03 * r))
+        # lăn: tụ thì quay thuận, giáng thì quay ngược 200° cho lúc chạm góc cầu về 0 (trục bẹp của cầu trùng trục ngang: bẹp DẸT xuống đất,
+        # không bẹp xiên / dựng đứng)
+        P.rot("cau", 200.0 * moc(t, [(K_GIO, 0), (K_DAY, 1.0, "vao")]) - 200.0 * moc(t, [(K_NHUN, 0), (K_DAP - 0.03, 1, "vao")]))
 
     # ---------------------------------------------------------------- appear: mào lá nhú khỏi đất như chồi, ngọ nguậy, rồi cả người đội đất vọt lên, gồng gầm
     P_DUR = 2.1
@@ -790,7 +822,7 @@ def lam_clip(sk, info):
             Clip("cast", C_DUR, cast, ev=[(C_TRIEU, "trieu", "")] + [(g["moc"], "moc", g["ten"]) for g in GAI] +
                  [(g["quat"], "trung" if g["quat"] == C_QUAT else "quat", g["ten"]) for g in GAI] + [(C_TROI, "troi", ""), (C_NHA, "nha", "")],
                  trung=C_QUAT, mem=mem),
-            Clip("skill", K_DUR, skill, ev=[(K_GIO, "tu", ""), (K_DAY, "day", ""), (K_NHUN + 0.12, "nhay", ""), (K_DAP, "trung", "")],
+            Clip("skill", K_DUR, skill, ev=[(K_GIO, "tu", ""), (K_DAY, "day", ""), (K_NHUN + 0.12, "nhay", ""), (K_DAP, "trung", ""), (K_KHUNG, "vo", "")],
                  trung=K_DAP, mem=mem),
             Clip("hit", CD["hit_01"][0], hit, mem=mem),
             Clip("die", D_DUR + TAN, die, ev=[(0.55, "nga", "")], mem=mem)]

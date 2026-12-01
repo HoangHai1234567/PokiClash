@@ -138,3 +138,16 @@ kiếm, biến mất, bốn ảo ảnh khỉ con lục, hiện lại, tra kiếm
 - Sửa: `py -3 -I ArtGen/Spine/quai/doi_kiem_si_non.py` (chỉ chép lại 2 file của `tho_hoang_1`, giữ .meta) → Unity refresh + "Gắn dạng .atomik":
   `tho_hoang_1: rig 136 xương, 9 clip (… evolve)`, `tho_hoang: prefab giữ 2 dạng`. Cần commit 3 file `Resources/tho_hoang_1/*` để HEAD không còn
   bản cũ.
+
+## 10. Chiêu cuối chém nhanh hơn (2026-12-01, máy ổ C)
+
+- Người dùng (màn thử chiêu SkillLab): "đoạn chém liên tục phải nhanh hơn", "mỗi nhát nổ phải có tiếng riêng". Sửa `kiem_si_clip.py` (dùng chung hai
+  dạng): bốn lượt ảo ảnh cách 0,24 s → TÁM lượt nhanh dần (`LUOT`: t0 1,10 / 1,23 / 1,35 / 1,46 / 1,56 / 1,655 / 1,745 / 1,83, mỗi lượt 0,20 s,
+  nhát chém ở t0 + 0,08), vẫn bốn ảnh ảo ảnh (không thêm atlas), mỗi ảnh lướt hai lượt, lượt hai lật ngang chém từ phía bên kia. Giờ biến mất,
+  hiện lại, khung trúng (chuôi chạm vỏ 2,64 s) giữ nguyên. Ảnh đang ẩn đứng sẵn ở điểm xuất phát lượt kế (hết bóng mờ ở khung 60/giây đầu lượt);
+  thân hiện lại trễ 0,03 s (hết dáng lưng chừng ở khung 2,167 s: bản cũ nhảy 162°). Sự kiện `chem` ×8, `vet` ×8 theo `HatKiem.AoNo`.
+- Dựng lại bằng `kiem_si_non.py lon2` + `rig` (thư viện quai/ đã đổi sau 13/11 nên clip cast cũng đổi nhẹ: bật / tắt slot thành bậc, tua vai hết
+  quay ngược 179°). Đo 60 khung/giây bằng runtime thật: chiêu cuối bước xoay lớn nhất 34° (tua), ảo ảnh dời ≤ 121 đơn vị / khung (đang lướt).
+- Vào game: chép `rig/kiem_si_non.atomik` → `Assets/03 Art/Heroes/Forms/tho_hoang_1/tho_hoang_1.atomik`, `rig_lon/kiem_si_1.atomik` →
+  `Forms/tho_hoang_2/tho_hoang_2.atomik` (giữ .meta; KHÔNG dùng `quai/doi_kiem_si_non.py`: nó còn chép vào Resources/, chỗ cũ). Chân dung không đổi.
+  Kèm `HatKiem.cs` (bảng AoGio / AoHuong / AoTam / AoNo tám lượt), tiếng ở `SkillSfx.cs` khoá `kiem_ao`.

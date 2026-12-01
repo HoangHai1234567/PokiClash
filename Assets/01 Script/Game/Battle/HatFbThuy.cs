@@ -112,6 +112,7 @@ namespace PokiClash
         {
             var art = FbArt(fx);
             if (art == null) return null;
+            TiengLoc("thuy", 0, life); // nền tiếng lốc suốt đời lốc (HatRong.cs; hai lớp của một lốc gộp chung một nền)
             var d = Fbs[fx];
             float fps = d.fps * Mathf.Max(0.05f, speed), ph0 = U(0, 6.28f);
             var p = new P { pos = chan(0), group = group, life = Mathf.Max(0.05f, life) };

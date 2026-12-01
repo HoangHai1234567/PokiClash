@@ -1,8 +1,9 @@
 // Vá bộ bài tráo vào Screens/Battle theo luật prefab (2026-11-27; trước đó DraftDeck tự dựng lớp, khung viền, material lúc chạy):
 // - material viền the_aura_Rare / _Epic / _Legend trong Assets/03 Art/Shaders: chép material gốc the_aura, thông số ở DraftDeck.StyleAura;
 // - prefab mục Items/VienHiemThe: Image không nhận chạm, cỡ DraftDeck.AuraSize (DraftDeck sinh từ pool, gán material theo độ hiếm);
-// - DraftDeck trên ô thẻ chọn (p.offer của BattleView); lớp "bo_bai" (con đầu) và "la_bay" (con cuối) trong ô thẻ chọn; lớp "vien_hiem_the"
-//   ngay trước hàng thẻ (p.qRow) trong cùng cha.
+// - DraftDeck trên ô thẻ chọn (p.offer của BattleView); lớp "la_bay" (con cuối) trong ô thẻ chọn; lớp "vien_hiem_the" ngay trước hàng thẻ
+//   (p.qRow) trong cùng cha; lớp "bo_bai" ngay trước "vien_hiem_the" (2026-12-01: viền thẻ đè lên bộ; trước đó bộ là con đầu ô thẻ chọn,
+//   chạy lại menu thì dời sang).
 // Chạy lại được nhiều lần: tìm lớp theo tên, ghi đè material và prefab mục (giữ GUID).
 using PokiClash.Core;
 using UnityEditor;
@@ -101,11 +102,6 @@ namespace PokiClash.EditorTools
                 var deck = offer.GetComponent<DraftDeck>();
                 if (!deck) deck = offer.gameObject.AddComponent<DraftDeck>();
 
-                var deckL = Layer(offer, "bo_bai");
-                deckL.anchorMin = deckL.anchorMax = new Vector2(0.5f, 1);
-                deckL.pivot = new Vector2(0.5f, 0.5f);
-                deckL.SetSiblingIndex(0);
-
                 var fly = Layer(offer, "la_bay");
                 Stretch(fly, offer.pivot);
                 fly.SetAsLastSibling();
@@ -114,6 +110,14 @@ namespace PokiClash.EditorTools
                 Stretch(auraL, host.pivot);
                 int qi = qRow.GetSiblingIndex();
                 auraL.SetSiblingIndex(auraL.GetSiblingIndex() < qi ? qi - 1 : qi);
+
+                // bộ bài ngay trước lớp viền (bản cũ nằm trong ô thẻ chọn thì dời sang); chỗ đặt do DraftDeck.Build tính lúc chạy
+                var deckL = offer.Find("bo_bai") is RectTransform oldDeck ? oldDeck : Layer(host, "bo_bai");
+                if (deckL.parent != host) deckL.SetParent(host, false);
+                deckL.anchorMin = deckL.anchorMax = new Vector2(0.5f, 1);
+                deckL.pivot = new Vector2(0.5f, 0.5f);
+                int ai = auraL.GetSiblingIndex();
+                deckL.SetSiblingIndex(deckL.GetSiblingIndex() < ai ? ai - 1 : ai);
 
                 var dso = new SerializedObject(deck);
                 dso.FindProperty("deckLayer").objectReferenceValue = deckL;

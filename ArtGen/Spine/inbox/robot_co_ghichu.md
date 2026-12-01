@@ -270,3 +270,17 @@ Người dùng: "**ok ổn rồi làm dạng 1 đi**" → như quỷ xích (lầ
 
 1. Người dùng xem trong game, đổi tên nếu muốn.
 2. (Tuỳ) chuyển da dạng 1 bằng GPT (N1–N4) cho số đinh / mép vải đúng concept A; chưa có hạt cho `lap` / `cham_dat` của appear.
+
+## 10. Chiêu cuối 3 loạt (2026-12-01; người dùng: "chiêu cuối con cogtitan làm epic hơn, nhiều tên lửa hơn bắn lâu hơn")
+
+- Rig (`robot_co_rig.py` mục CHIÊU CUỐI): 3 loạt × 7 quả, trong loạt cách 0,085 s (trước một loạt 7 quả cách 0,12), nghỉ nạp 0,22 s; giữa
+  hai loạt đầu đạn hiện lại từng ống theo thứ tự phóng (mờ vào 0,05 s), thân nhún tới + cúi một nhịp 0,18 s. Clip `skill` 2,62 → 3,87 s,
+  khung trúng giữ 1,17, khép ngực 2,94, sự kiện `dong_nguc` 3,30; các clip khác giữ y (so khoá từng clip với bản cũ). `kiem`: không xương
+  nào nhảy quá 40° / khung. Đã chạy lại dạng 2, `RC_DANG=non`, `quai/doi_robot_co.py th`, `robot_co_do_hat.py`; chép thẳng
+  `robot_co_non_th.atomik` → `Assets/03 Art/Heroes/Forms/robot_co_1/robot_co_1.atomik`, `robot_co.atomik` → `.../robot_co_2/robot_co_2.atomik`
+  (Resources cũ đã dời sang Forms, đừng dùng `doi_robot_co.py chep`).
+- VFX (`HatRobot.NRobotTen`): tự chia loạt theo khe giữa hai phát; phát mở loạt phụt to + chớp + bụi giật lùi dưới chân; nạp đạn: xì hơi hai
+  bên lõi, vòng nháy, tia; quả cuối mỗi loạt nhắm giữa thân và nổ to; vệt cháy loang dưới chân đối thủ sau loạt 1, 2; nổ kết to hơn (chớp
+  màn một lần, hai vòng sóng đất, 5 đá, 3 cụm khói). Vệt khói tên lửa thưa hơn (doi 0,8, tan 2,7) cho ~8 quả bay cùng lúc. Tiếng: thêm
+  `fx_ten_lua` mở loạt 2, 3 (`SkillSfx` "robot_ten").
+- Chưa xem trong game (người dùng tự test).

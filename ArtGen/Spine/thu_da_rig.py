@@ -13,9 +13,12 @@ inbox/thu_da_ghichu.md. Cách làm như quang_sat_rig.py (skill pokiclash-spine-
     walk   = run_01; hit = hit_01 (mắt nhắm như họ);
     attack = skill_01_1: chồm nửa thân trước, nhích tới, GIÁNG SỪNG / cằm xuống đất (trúng ~0,47 s);
     cast   = skill_02_1 kéo dài: há hàm, tụ (VFX hút đá vào miệng), PHUN TẢNG ĐÁ (sự kiện phun, đạn do VFX từ `mieng`), giật đầu;
-    skill  = cuộn tròn (skill_03 đầu) → QUẢ CẦU xoay tại chỗ gồng → lăn bật tới đối thủ (khai lao: game nắn quãng) NỆN → nảy về → bung ra
-             đáp đất (skill_03 đoạn cuối);
-    appear = quả cầu lăn vào từ phía sau, nảy một lần, bung ra đáp đất (skill_03 đoạn cuối);
+    skill  = cuộn tròn (skill_03 đầu) → QUẢ CẦU xoay tại chỗ gồng → lăn bật tới đối thủ (khai lao: game nắn quãng) NỆN → nảy về, chạm
+             đất BẸP → bung ra như appear (đổi bậc sang thân cuộn cùng chỗ cùng cỡ, duỗi về dáng đứng trong một cú bật, đáp, gầm ngắn;
+             sửa 2026-12-01, bản cũ dùng đoạn cuối skill_03: thân hiện lơ lửng trên quả cầu, chồng mờ 2 khung);
+    appear = quả cầu lăn vào từ phía sau, nảy một lần, nén lấy đà, đổi bậc sang thân cuộn (dáng co mình skill_03 0,29, cùng chỗ, cùng cỡ)
+             rồi BUNG duỗi thẳng về dáng đứng trong một cú bật nảy, chạm đất nhún, gầm, về idle (sửa 2026-12-01: bản cũ đổi sang thân bay
+             lơ lửng, nhỏ hơn, lệch chỗ ở đoạn cuối skill_03 nên quả cầu và dáng đứng "không liên quan");
     die    = die_01 đầu (giật, nhắm mắt) → LẬT NGỬA, pha lê rụng rơi xuống đất, bốn chân đạp vài cái → mờ.
 Xương, lưới và chuyển động gốc là của nhà phát hành game gốc; hình là của mình. Dùng nội bộ, không đăng công khai.
 
@@ -387,7 +390,8 @@ def dung():
                  ("phun", "cast: phun tảng đá (đạn do VFX từ xương mieng)"), ("cuon", "skill: cuộn tròn thành quả cầu"),
                  ("xoay", "skill: quả cầu xoay tại chỗ, bụi tóe sau"), ("lao", "skill: quả cầu lao đi"),
                  ("cham_dat", "chạm đất (bụi tròn)"), ("bung", "bung ra khỏi dạng cầu"), ("dam", "idle: dậm chân trước (bụi)"),
-                 ("khit", "idle: khịt hai luồng bụi ở mũi"), ("lat", "die: lật ngửa"), ("rung_pl", "die: pha lê rụng")):
+                 ("khit", "idle: khịt hai luồng bụi ở mũi"), ("lat", "die: lật ngửa"), ("rung_pl", "die: pha lê rụng"),
+                 ("gam", "appear: gầm (trận rung màn: StageViewShow.EnterBeats)")):
         sk.su_kien(e, m)
     print(f"{len(sk.bones)} xương, {len(sk.slots)} slot, {tong[0]} đỉnh, {tong[1]} tam giác; đáy y = {y_day:.1f}, tâm ({tam[0]:.1f}, "
           f"{tam[1]:.1f}); mieng ({x_m:.0f}, {y_m:.0f})")
@@ -426,7 +430,10 @@ D_ATTACK, T_GIANG = 1.15, 0.50
 D_CAST, T_TU, T_PHUN = 1.50, 0.12, 0.92
 T_CUON, T_LAO, T_NEN, T_VE, T_BUNG, D_SKILL = 0.32, 0.86, 1.20, 1.64, 1.70, 2.50
 LAO = 0.95                                             # đỉnh lao (× chiều cao) ở khung nện; game nắn quãng
-T_TOI, T_BUNG_A, D_APPEAR = 0.70, 0.86, 1.75
+# appear (sửa 2026-12-01, người dùng: "entrance từ quả bóng sang idle chưa liền nhau, kiểu không liên quan"): quả cầu lăn vào, nảy, chạm đất
+# T_TOI; NÉN lấy đà T_NEN_A → T_BUNG_A; đổi bậc sang THÂN CUỘN (dáng co mình skill_03 0,29 của họ, cùng chỗ, cùng cỡ quả cầu đang nén) rồi
+# BUNG: duỗi ngược đoạn co mình (skill_03 0,29 → 0) trong một cú bật nảy, chạm đất T_DAP_A, nhún, đứng lên, gầm, về idle.
+T_TOI, T_NEN_A, T_BUNG_A, T_DAP_A, D_APPEAR = 0.70, 0.80, 0.92, 1.14, 2.00
 T_LAT0, T_LAT1, T_RUNG, T_DAP0, T_DAP1 = 0.36, 0.78, 0.42, 0.82, 1.28
 D_DIE = 1.32 + TAN
 
@@ -568,7 +575,11 @@ def lam_clip(sk, info, cao=730.0):
             dat(P, "skill_03", t * (0.30 / T_CUON), chuan=True)
             return
         if t < T_BUNG:
-            dat(P, "skill_03", 0.30 if t < T_CUON + 1.5 / FPS else 1.00, chuan=True, mat=False)
+            if t >= T_VE:                                        # thân (đang ẩn) chờ sẵn ở dáng cuộn: lúc bung không xương nào nhảy
+                than_cuon(P, T_CO)
+                P.rot("tam", -6.0)
+            else:
+                dat(P, "skill_03", 0.30 if t < T_CUON + 1.5 / FPS else 1.00, chuan=True, mat=False)
             dang_cau(P, True)
             # độ cao tâm quả cầu so với tâm thân: quả cầu nằm chạm đất
             y0 = r_cau - h_tam
@@ -588,50 +599,116 @@ def lam_clip(sk, info, cao=730.0):
                 x = -0.03 + (LAO + 0.03) * ease(u, "in")
                 P.move("move", cao * x, 0.0)
                 P.move("bong", 0.0, y0 + 0.30 * cao * math.sin(math.pi * u))
-            else:                                                # nện → nảy vồng về chỗ cũ
-                u = (t - T_NEN) / (T_VE - T_NEN)
-                goc = -720.0 - 792.0 - 360.0 * 1.2 * ease(u, "out")
+            else:                                                # nện → nảy vồng về chỗ cũ → chạm đất T_VE, BẸP (lấy đà bung)
+                u = min(1.0, (t - T_NEN) / (T_VE - T_NEN))           # (bản cũ để u > 1 sau T_VE: quả cầu lún xuống đất tới 0,05 cao)
+                goc = -1512.0 - 288.0 * ease(u, "out")            # dừng đúng −1800° ≡ 0: sừng bên phải, pha lê trên lưng như thân cuộn
                 P.move("move", cao * LAO * (1 - ease(u, "io")), 0.0)
-                P.move("bong", 0.0, y0 + 0.42 * cao * math.sin(math.pi * u))
                 b = math.exp(-(t - T_NEN) / 0.05)
                 P.scale("day", 1 + 0.16 * b, 1 - 0.16 * b)
-                if t > T_VE - 0.02:
-                    b2 = math.exp(-(t - T_VE) / 0.05)
-                    P.scale("day", 1 + 0.12 * b2, 1 - 0.12 * b2)
+                # chạm đất: bẹp dọc, phình ngang trên chính quả cầu (xương bong, đáy giữ chạm đất), giữ tới lúc bung (như appear)
+                nen = hoat.cv(t, [(T_VE, 0.0), (T_BUNG - 0.01, 1.0, "out"), (T_BUNG, 1.0)])
+                sy, sx = 1.0 - 0.22 * nen, 1.0 + 0.07 * nen
+                P.move("bong", 0.0, r_cau * sy - h_tam + 0.42 * cao * math.sin(math.pi * u))
+                if nen > 1e-4:
+                    P.scale("bong", sx, sy)
             P.rot("bong", goc)
             return
-        # bung ra đáp đất: đoạn cuối skill_03 (thân xoay nốt vòng cuối trên không rồi đáp)
-        tau = 1.00 + (t - T_BUNG) / (D_SKILL - T_BUNG) * (D3 - 1.00)
-        dat(P, "skill_03", tau, chuan=True)
-        if t < T_BUNG + 0.06:                                    # quả cầu tan vào thân (2 khung)
-            P.alpha["xz"] = 1.0 - (t - T_BUNG) / 0.06
-            P.move("bong", 0.0, r_cau - h_tam)
+        # BUNG (sửa 2026-12-01, như appear): đổi bậc sang thân cuộn cùng chỗ, cùng cỡ quả cầu đang bẹp → duỗi về dáng đứng trong một cú bật,
+        # chạm đất T_BUNG + 0,26 (sự kiện cham_dat như cũ), gầm ngắn, về idle. Bản cũ: thân hiện lơ lửng trên quả cầu ở dáng skill_03 1,0,
+        # hai hình chồng mờ 2 khung rồi xoay nốt vòng cuối trên không.
+        bung(P, t, T_BUNG, T_BUNG + 0.26, 0.13, (T_BUNG + 0.38, 0.09, 0.20, 0.32))
 
-    # ------------------------------------------------ appear: quả cầu lăn vào, nảy, bung ra
+    # ------------------------------------------------ appear: quả cầu lăn vào, nảy, nén lấy đà, BUNG ra thành dáng đứng (liền một mạch)
+    T_CO = 0.29                                                 # dáng co mình của họ (skill_03) ngay trước khi thành quả cầu
+
+    def goc_luc(goc, tau, b):
+        """góc lệch (đã quy về ±180°) của xương b trong clip gốc `goc` ở giây tau."""
+        dur, R, n, _ = CD[goc]
+        if b not in R:
+            return 0.0
+        x = min(max(tau, 0.0), dur) * FPS
+        i0 = min(int(x), n - 1)
+        i1 = min(i0 + 1, n - 1)
+        r = float(R[b][i0][0] * (1 - (x - i0)) + R[b][i1][0] * (x - i0))
+        return r - 360.0 * round(r / 360.0)
+
+    def than_cuon(P, tau):
+        """dáng thân của đoạn co mình skill_03 ở giây tau (0,29 = cuộn chặt, 0 = đứng như khung 0 idle), KHÉP HÀM: họ há hàm lúc cuộn
+        (đầu bone12 ngửa so với cổ bone13, hàm dưới theo cổ); ở đây đầu giữ góc so với cổ như idle, phần ngửa đó dồn vào cổ nên đầu vẫn
+        đúng hướng như dáng của họ mà hàm dưới đi cùng đầu (trông như đang kêu thì không liền với quả cầu)."""
+        dat(P, "skill_03", tau, chuan=True, mat=False, bo=("bone12",))
+        dat(P, "idle_01", 0.0, mat=False, chi=("bone12",))
+        P.rot("bone13", goc_luc("skill_03", tau, "bone12") - goc_luc("idle_01", 0.0, "bone12"))
+
+    def bung(P, t, t0, t1, dinh, gam):
+        """BUNG (dùng chung appear và skill): thân cuộn (đổi bậc từ quả cầu đang nén ở t0) DUỖI thẳng về dáng đứng (pha đều mọi xương từ
+        dáng cuộn sang dáng đứng; không đi ngược đoạn co mình của họ vì dáng ngồi thụp ở giữa đoạn đó hở một khe ở ngực) trong một cú bật
+        nảy (đỉnh t0 + dinh; giãn dọc, ngửa nhẹ), chân với xuống đất, chạm đất t1 nhún (thân co lại một phần), đứng lên, gầm (cổ cúi + đầu
+        ngửa = há hàm, rung; gam = (giờ bắt đầu, lên tới, giữ tới, hết) tính từ giờ bắt đầu), về dáng đứng; khop_idle hoà 0,2 s cuối về khung
+        0 idle."""
+        T_DINH = t0 + dinh                                       # đỉnh cú bật
+        w = hoat.cv(t, [(t0, 0.0), (t0 + 0.14, 0.85, "io"), (t1, 1.04, "io"), (t1 + 0.08, 0.84, "out"), (t1 + 0.30, 1.0, "io")])
+        Pc, Pd = khung.Pose(), khung.Pose()
+        than_cuon(Pc, T_CO)
+        than_cuon(Pd, 0.0)
+        for b in set(Pc.t) | set(Pd.t):
+            a_, b_ = Pc.t.get(b, [0.0, 0.0, 0.0, 1.0, 1.0]), Pd.t.get(b, [0.0, 0.0, 0.0, 1.0, 1.0])
+            P.t[b] = [a_[q] + (b_[q] - a_[q]) * w for q in range(5)]
+        nhay = hoat.cv(t, [(t0, 0.0), (T_DINH, 1.0, "out"), (t1, 0.0, "in")])
+        P.move("move", 0.0, 0.11 * cao * nhay)
+        P.rot("tam", hoat.cv(t, [(t0, -6.0), (T_DINH, 5.0, "out"), (t1, 0.0, "in")]))
+        # đáy: còn bẹp như quả cầu đang nén lúc vừa đổi → giãn dọc khi bật → về 1; chạm đất bẹp rồi nảy tắt dần
+        gian = hoat.cv(t, [(t0, -1.0), (t0 + 0.06, 1.0, "out"), (t0 + 0.16, 0.0, "io")])
+        sxd, syd = 1.0 - 0.08 * gian, 1.0 + 0.10 * gian
+        if t >= t1:
+            b = math.exp(-(t - t1) / 0.07) * math.cos((t - t1) * 2 * math.pi / 0.20)
+            sxd, syd = sxd * (1 + 0.10 * b), syd * (1 - 0.11 * b)
+        P.scale("day", sxd, syd)
+        # quả cầu (đã ẩn) giữ NGUYÊN dáng nén trong thế giới (bù tỉ lệ đáy, cú bật): runtime nội suy xương giữa hai khoá 30 khung/giây,
+        # nhảy dáng thì lộ một khung méo ở 60 khung/giây ngay trước lúc ẩn
+        P.move("bong", 0.0, r_cau * 0.78 / syd - h_tam - 0.11 * cao * nhay / syd)
+        P.scale("bong", 1.07 / sxd, 0.78 / syd)
+        if t >= t1:
+            for k, bn in enumerate(("bone28", "bone27", "bone26", "bone32", "bone31", "bone29", "bone30")):   # pha lê rung trễ
+                dt_ = t - t1 - 0.025 * k
+                if dt_ > 0:
+                    P.rot(bn, 5.0 * math.exp(-dt_ / 0.13) * math.sin(dt_ * 2 * math.pi / 0.22))
+        if t < t0 + 0.09:                                        # mắt còn nhắm lúc vừa bung
+            P.alpha["eyes1"] = 1.0
+        tg, g_len, g_giu, g_het = gam                           # gầm
+        g = hoat.cv(t, [(tg, 0.0), (tg + g_len, 1.0, "out"), (tg + g_giu, 1.0), (tg + g_het, 0.0, "io")])
+        if g > 1e-4:
+            P.rot("bone13", -36.0 * g)
+            P.rot("bone12", 30.0 * g + 1.5 * hoat.rung(t, tg + g_len - 0.02, tg + g_giu, 2) * g)
+            P.rot("bone3", 5.0 * g)
+            P.scale("day", 1.0 - 0.02 * g, 1.0 + 0.03 * g)
+
     def f_appear(t, P):
         if t < T_BUNG_A:
-            dat(P, "skill_03", 1.00, chuan=True, mat=False)
+            than_cuon(P, T_CO)                                   # thân (đang ẩn) chờ sẵn ở dáng cuộn: lúc đổi không xương nào nhảy
+            P.rot("tam", -6.0)
             dang_cau(P, True)
             P.alpha["xz"] = min(1.0, t / 0.12)
             u = min(1.0, t / T_TOI)
             x = -0.85 * (1 - ease(u, "out"))
             P.move("move", cao * x, 0.0)
             goc = 360.0 * 0.85 * cao * (1 - ease(u, "out")) / (2 * math.pi * r_cau)    # lăn không trượt (lăn sang phải: quay ngược chiều kim)
-            y = r_cau - h_tam
+            # nén lấy đà trên chính quả cầu (xương bong, đáy giữ chạm đất): bẹp dọc, phình ngang, rung nhẹ lúc giữ
+            nen = hoat.cv(t, [(T_NEN_A, 0.0), (T_BUNG_A - 0.03, 1.0, "in"), (T_BUNG_A, 1.0)])
+            sy, sx = 1.0 - 0.22 * nen, 1.0 + 0.07 * nen
+            y = r_cau * sy - h_tam
             if t > T_TOI - 0.22:                                 # nảy một lần cuối đường lăn
                 v = (t - (T_TOI - 0.22)) / 0.22
                 y += 0.10 * cao * math.sin(math.pi * min(1.0, v))
             P.move("bong", 0.0, y)
-            P.rot("bong", goc)
+            P.rot("bong", goc + 2.0 * hoat.rung(t, T_BUNG_A - 0.07, T_BUNG_A, 1) * nen)
+            if nen > 1e-4:
+                P.scale("bong", sx, sy)
             if t > T_TOI:
                 b = math.exp(-(t - T_TOI) / 0.05) * math.cos((t - T_TOI) * 2 * math.pi / 0.16)
                 P.scale("day", 1 + 0.12 * b, 1 - 0.12 * b)
             return
-        tau = 1.00 + (t - T_BUNG_A) / (D_APPEAR - T_BUNG_A) * (D3 - 1.00)
-        dat(P, "skill_03", tau, chuan=True)
-        if t < T_BUNG_A + 0.06:
-            P.alpha["xz"] = 1.0 - (t - T_BUNG_A) / 0.06
-            P.move("bong", 0.0, r_cau - h_tam)
+        bung(P, t, T_BUNG_A, T_DAP_A, 0.12, (T_DAP_A + 0.30, 0.12, 0.34, 0.50))
 
     # ------------------------------------------------ die: giật, nhắm mắt → lật ngửa, pha lê rụng → đạp chân → mờ
     top = info["top"]
@@ -692,7 +769,8 @@ def lam_clip(sk, info, cao=730.0):
         dam(P, float(np.clip(1.0 - (t - (D_DIE - TAN)) / (TAN - 0.05), 0.0, 1.0)))
 
     clips = [
-        Clip("appear", D_APPEAR, f_appear, ev=[(T_TOI, "cham_dat", ""), (T_BUNG_A, "bung", ""), (T_BUNG_A + 0.24, "cham_dat", "")]),
+        Clip("appear", D_APPEAR, f_appear, ev=[(T_TOI, "cham_dat", ""), (T_BUNG_A, "bung", ""), (T_DAP_A, "cham_dat", ""),
+                                               (T_DAP_A + 0.40, "gam", "")]),
         Clip("idle", D_IDLE, f_idle, loop=True, ev=[(T_KHIT, "khit", "")]),
         Clip("walk", CD["run_01"][0], f_walk, loop=True),
         Clip("attack", D_ATTACK, f_attack, ev=[(T_GIANG, "trung", "")], trung=T_GIANG),

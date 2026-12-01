@@ -17,7 +17,11 @@
 //   rep:tiếng    mỗi cú trúng phụ sau lúc trúng     cast:tiếng  mỗi cú rung TRƯỚC lúc trúng (dậm, bắn pháo)
 //   big:tiếng    cú rung mạnh (≥ bigmin) sau lúc trúng, một lần (nổ kết)   min:x  ngưỡng rung tính là cú trúng (mặc định 0,05)
 //   bigmin:x     (mặc định 0,45)   win:s  sau lúc trúng còn nghe cú trúng phụ thêm s giây (mặc định 2)
+//   tên=tiếng    (2026-12-01) cú có tên do hàm hạt báo đúng lúc nó xảy ra (HatLua.Nhip: "set" mỗi tia sét giáng, "chem" / "no" mỗi nhát
+//                chém / vết nổ lại...): mỗi cú phát một tiếng, độ to và cao độ do hàm hạt đưa; không giới hạn RepGap / RepMax
 // "whoosh" là tiếng vụt tổng hợp sẵn (BakedArt), các tiếng khác là khoá fx_* trong AudioImportMenu.
+// LỐC XOÁY (2026-12-01) không khai trong bảng: hàm lốc vẽ sẵn của mọi hệ báo HatLua.Loc lúc lốc hiện, sân phát nền tiếng lốc suốt đời lốc
+// (StageViewTieng.LocSound); vì vậy các dòng có lốc bỏ mốc fx_loc một phát ở đầu chiêu.
 // Khoá bảng: mã bỏ "n_"; tra lần lượt "<id tướng>:<mã>", "<hệ>:<mã>", "<mã>", rồi mã bỏ số đuôi ("n_vua_tia1" → "vua_tia").
 using System.Collections.Generic;
 using System.Globalization;
@@ -39,6 +43,7 @@ namespace PokiClash
         {
             public readonly List<Mark> marks = new List<Mark>();
             public string rep, cast, big;
+            public Dictionary<string, string> nhip; // tên cú → tiếng (cú pháp "tên=tiếng")
             public float min = 0.05f, bigMin = 0.45f, win = 2f;
         }
 
@@ -54,36 +59,43 @@ namespace PokiClash
             ["thuy:cau"] = "fx_bong@0 fx_nuoc_lon@1",
             ["thuy:dan"] = "fx_bong@0 fx_nuoc@1",                                    // đạn nước (đòn thường pháp sư nước)
             ["thuy:thuong"] = "whoosh@0 fx_nuoc@1",
-            ["thuy:loc"] = "fx_loc@0 fx_nuoc@1 rep:fx_nuoc",                         // lốc xoáy nước lướt tới
-            ["thuy:voi"] = "fx_gam@0 fx_loc@.35 fx_nuoc_lon@1 rep:fx_nuoc",          // Hải Long gầm: vòi rồng
+            ["thuy:loc"] = "fx_nuoc@1 rep:fx_nuoc",                                  // lốc xoáy nước lướt tới (tiếng lốc: nền LocSound)
+            ["thuy:voi"] = "fx_gam@0 fx_nuoc_lon@1 rep:fx_nuoc",                     // Hải Long gầm: vòi rồng (tiếng lốc: nền LocSound)
             ["thuy:song"] = "fx_gam@0 fx_song@.5 fx_nuoc_lon@1",                     // Hải Long gầm: sóng thần
-            ["thuy:hl_bao"] = "fx_gam@0 fx_loc@.35 fx_set@1 fx_nuoc_lon@1 rep:fx_set win:1.2", // Hải Long dạng 1 gầm: lốc + sét, không sóng (2026-11-29)
+            ["thuy:hl_bao"] = "fx_gam@0 fx_set@1 fx_nuoc_lon@1 rep:fx_set win:1.2",  // Hải Long dạng 1 gầm: lốc + sét, không sóng (2026-11-29; lốc: nền LocSound)
+            // bão giông chiêu cuối Hải Long ba dạng (2026-12-01, HatHaiLongTia.HlGiong: mây đen, lốc phụ, sét): mỗi tia sét một Nhip "set"
+            ["hai_long:hl_bao"] = "fx_gam@0 fx_nuoc_lon@1 set=fx_set win:1.2",
+            ["hai_long:xoay"] = "fx_gam@0 fx_nuoc_lon@1 rep:fx_nuoc set=fx_set win:1.5",
+            ["hai_long:voi"] = "fx_gam@0 fx_nuoc_lon@1 rep:fx_nuoc set=fx_set win:1.5",
             ["thuy:mua"] = "fx_mua@.3 fx_nuoc@1 rep:fx_nuoc",
             ["thuy:xoay"] = "fx_gam@0 fx_loc@.4 fx_nuoc_lon@1 rep:fx_nuoc",          // Hải Long gầm: xoáy nước rồi mạch phun
             ["ngoc"] = "fx_bong@0 fx_nuoc_lon@1",                                    // sò phụt ngọc trai
             ["muc"] = "fx_bong@0 fx_bun@1 fx_nuoc@1",                                // bạch tuộc phụt bóng mực: toé nhớt
+            ["muc_bung"] = "fx_bun@0 fx_nuoc_lon@0 fx_no_nho@0 rep:fx_bun big:fx_no win:1.2", // chiêu cuối Bát Trảo (2026-12-01): mỗi bạch tuộc con một cú nổ mực, nổ mực lớn kết
             ["lien_dan"] = "fx_bong@0 fx_nuoc@1 rep:fx_nuoc",                        // 5 viên đạn nước liên tiếp
             ["bong_nay"] = "fx_bong@0 fx_nuoc@1 rep:fx_bong",                        // 3 bong bóng nảy
             ["cau_nhot"] = "fx_bong@0 fx_nuoc_lon@1 rep:fx_nuoc_lon",               // cầu nước bọc đối thủ rồi vỡ
             ["bom"] = "fx_bong@0 fx_no_nho@1 fx_nuoc_lon@1",                         // bom nước bay vồng nổ cột nước
             ["cau_xoay"] = "fx_tu@0 fx_loc@.6 fx_nuoc_lon@1",                        // cầu xoáy từ đầu trượng
-            ["mua_giong"] = "fx_loc@0 fx_mua@.35 fx_set@1 fx_nuoc_lon@1 rep:fx_nuoc big:fx_set win:3", // mây giông, mưa trút, thác dội, sét
+            ["mua_giong"] = "fx_loc@0 fx_mua@.35 fx_nuoc_lon@1 rep:fx_nuoc set=fx_set win:3", // mây giông, mưa trút, thác dội, năm tia sét (Nhip "set", 2026-12-01)
             ["song_than"] = "fx_song@0 fx_nuoc_lon@1",
             ["tach_mua"] = "fx_mua@0 fx_nuoc_lon@1 rep:fx_nuoc_lon win:1.2",     // Tí Tách dạng 1: mây mưa tụ, rơi đè thành cột nước, thác dội
             ["tach_song"] = "fx_mua@0 fx_nuoc_lon@1 rep:fx_nuoc_lon big:fx_nuoc_lon win:1.6", // Tí Tách dạng 2 "Bão Tách": mưa bão, cột nước, bốn mạch phun, lốc trùm (bỏ sóng 2026-11-29)
             ["cau_ma"] = "fx_tu@0 fx_phep@.5 fx_nuoc_lon@1 fx_no@1",                 // cầu ma thủy hiện ở thân đối thủ rồi nổ
             ["thuy_xa"] = "fx_tia_nuoc@0 fx_dop@1 fx_nuoc_lon@1",                    // rắn nước trườn tới ngoạm
             ["xa_chem"] = "fx_chem@0 fx_nuoc_lon@1 rep:fx_chem2",                    // ba nhát chém nước
-            ["bao_xoay"] = "fx_loc@0 fx_gio@.5 fx_nuoc_lon@1 rep:fx_pha_le",        // siêu bão xoáy, mảnh băng bay vòng
+            ["bao_xoay"] = "fx_gio@.5 fx_nuoc_lon@1 rep:fx_pha_le",                 // siêu bão xoáy, mảnh băng bay vòng (lốc: nền LocSound)
+            ["han_ngac:bao_xoay"] = "fx_gio@.5 fx_nuoc_lon@1 rep:fx_nuoc big:fx_nuoc_lon win:2.6", // + cầu nước từ cánh trúng lần lượt, nổ kết lúc vòi sụp (2026-12-01)
             ["loat_cau"] = "fx_bong@0 fx_nuoc@1 rep:fx_nuoc",
             ["loat_tia"] = "fx_tu@0 fx_tia_nuoc@.8 fx_nuoc_lon@1 rep:fx_nha_tia",   // mỗi đầu rồng bắn một tia laser nước
 
             // ---------------------------------------------------------------- HỎA (FireFx, HoaUltDang, HoaAtk)
             ["hoa:cau"] = "fx_tu@0 fx_lua_bay@.6 fx_no@1",                           // cầu lửa mặc định
             ["tia_mat"] = "fx_nha_tia@0 fx_phun_lua@0 fx_no@1",                      // tia lửa từ con ngươi / mũi giáo
-            ["quyen_xoay"] = "fx_loc@0 fx_lua_bay@0 fx_no_nho@1 rep:fx_no_nho big:fx_no", // lửa xoáy + chuỗi nổ theo nhịp đấm
+            ["quyen_xoay"] = "fx_lua_bay@0 fx_no_nho@1 rep:fx_no_nho big:fx_no",    // lửa xoáy + chuỗi nổ theo nhịp đấm (lốc lửa: nền LocSound)
             ["phun"] = "fx_phun_lua@0 fx_no_nho@1",
-            ["cau_lan"] = "fx_lua_bay@0 fx_dong_dat@.4 fx_no@1 fx_huc@1",            // cuộn thành cầu lửa lăn tông
+            ["cau_lan"] = "fx_lua_bay@0 fx_dong_dat@.4 fx_no_lon@1 fx_huc@1",        // cuộn thành cầu lửa lăn tông (2026-12-01: nổ to hơn → fx_no_lon)
+            ["nham_phun"] = "fx_tu@0 fx_phun_lua@.7 fx_no_nho@1 big:fx_no bigmin:.35", // Nham Thần (2026-12-01): tụ cầu lửa trong họng, phun lửa hai lớp, nổ kết lúc luồng đứt
             ["ten"] = "whoosh@0 fx_no_nho@1 rep:fx_no_nho",                          // ba mũi tên lửa
             ["no_lon"] = "fx_tu@0 whoosh@.5 fx_no_lon@1 rep:fx_no",                  // kiếm bay tới / nổ lớn, nổ phụ
             ["phun_nham"] = "fx_dong_dat@0 fx_nham@1 fx_no@1 rep:fx_nham",          // dung nham phun dưới chân đối thủ
@@ -92,25 +104,41 @@ namespace PokiClash
             ["lava_giang"] = "fx_da_lon@0 fx_no_lon@0 fx_nham+.05 rep:fx_nham big:fx_no_nam", // Tiểu Quỷ Lava: cắm giáo, cột dung nham, hai cột phụ, nổ kết
             ["lava_nui"] = "fx_da_lon@.14 fx_tu@.3 fx_lua_bay@.8 fx_no_lon@.88 fx_nham@.92 fx_nham@.96 fx_no_lon@1 rep:fx_nham big:fx_no_nam", // Tiểu Quỷ Lava "Giáo Núi Lửa": tụ giáo dung nham, chém, nứt đất, núi lửa trào
             ["cau_phap"] = "fx_tu@0 fx_lua_bay@.7 fx_no_lon@1",                      // cầu lửa phình to lao tới, nổ lớn
-            ["dat_trao"] = "fx_huc@0 fx_dong_dat@0 fx_nham@1 fx_no_nho@1",           // bổ đao cắm đất, dung nham trào
-            ["dao_lien"] = "fx_het@0 fx_chem@.6 fx_chem2@1 rep:fx_chem big:fx_no_lon", // lao tới chém liên hoàn, nổ lớn ở nhát bổ
-            ["dat_dam"] = "fx_het@0 fx_chem2@1 rep:fx_chem big:fx_nham",             // đâm, chém liên hoàn, dung nham trào ở nhát kết
+            ["dat_trao"] = "fx_huc@0 fx_dong_dat@0 fx_nham@1 fx_no_nho@1",           // bổ đao cắm đất, dung nham trào (mã cũ, không tướng nào dùng nữa)
+            // Viêm Đao, chiêu mana (2026-12-01, HatDao.NDaoTrao): gồng tụ lửa, bổ cắm đất, đất nứt chạy tới, dung nham trào; mỗi cú báo Nhip đúng lúc
+            ["dao_trao"] = "tu=fx_tu dap=fx_da_lon nut=fx_dong_dat trao=fx_nham no=fx_no_lon rep:fx_nham win:1.6",
+            // Viêm Đao, chiêu cuối (2026-12-01): mỗi nhát chém một tiếng (Nhip "chem", cao dần), gồng trên không, bổ kết nổ lớn + đất rung, cột dung nham
+            ["dao_lien"] = "fx_het@0 fx_dong_dat@1 chem=fx_chem tu=fx_tu no=fx_no_lon trao=fx_nham rep:fx_nham win:1.6",
+            // Viêm Dũng, chiêu mana (2026-12-01): đâm xuyên, hai nhát chém, gồng, bổ kết, dung nham trào (Nhip từng cú)
+            ["dat_dam"] = "fx_het@0 dam=fx_chem2 chem=fx_chem tu=fx_tu ket=fx_no trao=fx_nham rep:fx_nham win:1.6",
+            // Viêm Dũng, chiêu cuối (2026-12-01): năm kiếm xoay mũi (tu), mỗi kiếm phóng một tiếng vụt, mỗi kiếm chạm một tiếng nổ, nổ lớn kết
+            ["dat_kiem"] = "tu=fx_tu ban=whoosh no=fx_no ket=fx_no_lon trao=fx_nham rep:fx_nham win:1.6",
             ["ho_gam"] = "fx_gam_thu@0 fx_song_am@.45 fx_phun_lua@.6 fx_no_nho@1",   // hổ gầm: sóng xung kích + sóng nhiệt
-            ["ho_anh"] = "fx_bien_mat@0 fx_chem@1 rep:fx_chem big:fx_no_lon win:3",  // tan biến, lướt chém nhiều lượt, sẹo lửa nổ
+            // tan biến, 24 / 12 lượt lướt chém (mỗi nhát một tiếng "chem"), sẹo nổ dây chuyền (mỗi vết "no"), vụ nổ kết = lúc trúng (HatHo.cs, 2026-12-01;
+            // trước: "fx_bien_mat@0 fx_chem@1 rep:fx_chem big:fx_no_lon win:3", lượt chém không có tiếng)
+            ["ho_anh"] = "fx_bien_mat@0 fx_no_lon@1 chem=fx_chem no=fx_no rep:fx_no win:1.5",
             ["nui_cau"] = "fx_tu@0 fx_lua_bay@.75 fx_no@1",                          // há mồm tụ cầu lửa rồi bắn
-            ["nui_ten"] = "fx_dong_dat@0 fx_ten_lua@.3 fx_ten_lua@.55 fx_no_nho@1 rep:fx_no_nho big:fx_no win:3", // đạn tầm nhiệt từ ống núi lửa
+            // đạn tầm nhiệt từ ống núi lửa: dộng bẻ ống "be", phóng "ban", trúng thân "trung", cắm đất nổ "no", vụ nổ kết = lúc trúng (HatNuiLua.cs,
+            // 2026-12-01; trước: "fx_dong_dat@0 fx_ten_lua@.3 fx_ten_lua@.55 fx_no_nho@1 rep:fx_no_nho big:fx_no win:3")
+            ["nui_ten"] = "fx_dong_dat@0 fx_no_lon@1 be=fx_da_lon ban=fx_ten_lua trung=fx_no_nho no=fx_no rep:fx_no win:1.5",
             ["cau_rua"] = "fx_tu@0 fx_lua_bay@.75 fx_no@1",                          // rùa tụ cầu lửa ở mõm rồi bắn
             ["cau_sung"] = "fx_tu@0 fx_lua_bay@.8 fx_no_lon@1",                      // lửa trên lưng hút vào cầu trên sừng, phóng
             ["nham_va"] = "fx_da_vo@1 fx_no_nho@1",                                  // đòn thường: vả từ trên xuống, dăm đá tro
             ["ho_va"] = "fx_chem2@1 fx_no_nho@1",                                    // đòn thường: vả, ba vệt vuốt lửa
             ["nui_huc"] = "fx_da_vo@1 fx_nham@1",                                    // đòn thường: húc, dăm bazan, giọt dung nham
+            // Hỏa Cung (2026-12-01, HatCung.cs): mỗi lần buông một tiếng vụt ("ban"), mỗi mũi tên găm một tiếng nổ ("no"); chiêu cuối thêm tiếng tụ
+            // lửa ("tu"), tiếng mũi tên lửa rời cung ("ban_to"), nổ lớn lúc xuyên thân ("no_lon"); tiếng do hàm hạt báo đúng lúc (HatLua.Nhip)
+            ["cung_ban"] = "ban=whoosh no=fx_no_nho",
+            ["cung_tam"] = "ban=whoosh no=fx_no_nho",
+            ["cung_hoa"] = "ban=whoosh no=fx_no_nho tu=fx_tu ban_to=fx_lua_bay no_lon=fx_no_lon win:3",
 
             // ---------------------------------------------------------------- MỘC (MocFx, MocAtk)
             ["la"] = "fx_la@0 fx_chem2@1 rep:fx_la",                                 // phun lá
             ["la_va"] = "fx_huc@1 fx_la@1",                                          // húc: lá vỡ tung lúc chạm
             ["gai"] = "fx_dong_dat@0 fx_da_vo@1 rep:fx_da_vo",                       // gai trồi từ đất tới chân đối thủ
             ["gai_va"] = "whoosh@0 fx_huc@1 fx_da_vo@1",                             // quả cầu gai xoay tông vào
-            ["long_vuot:gai_va"] = "fx_la@0 fx_roi@1 rep:fx_roi",                    // người cây: dây gai quật rồi trói
+            ["day_quat"] = "fx_la@0 fx_roi@1 rep:fx_roi win:1.6",                   // Long Vuốt (2026-12-01): nhiều dây leo gai quật liên tục kiểu xúc tu
+            ["lv_nen"] = "fx_la@0 whoosh-.14 fx_da_lon@1 fx_dong_dat@1 rep:fx_da_vo win:0.8", // Long Vuốt: nhảy cao nện quả cầu dây leo, đất đá bắn ra
             ["da_va"] = "whoosh@0 fx_da_lon@1 rep:fx_da_vo",                         // hai tảng tay bay tới nện
             ["cau_la"] = "fx_tu@0 fx_gio@.4 fx_no_nho@1 fx_la@1",                    // tụ cầu gió + lá rồi ném
             ["voi_phun"] = "fx_gio@0 fx_la@.3 fx_chem2@1 rep:fx_la",                 // vòi phụt hạt cây + lá
@@ -120,13 +148,16 @@ namespace PokiClash
             ["la_gam"] = "fx_gio@0 fx_la@.4 fx_chem2@1 rep:fx_chem2",                // quạt cánh, lá cánh GĂM vào đối thủ (không phải "gầm")
             ["thach_roi"] = "fx_gio@0 fx_thien_thach_roi-0.72 fx_da_lon@1 fx_dong_dat@1", // gọi tảng đá rơi từ trời
             ["rong_gam"] = "fx_gam@0 fx_song_am@.5 fx_huc@1 rep:fx_huc",             // rồng trúc gầm: các đợt sóng âm
-            ["rong_van"] = "fx_gio@0 fx_la@.3 fx_chem2@1 rep:fx_chem2 big:fx_set bigmin:0.4 win:3.5", // Vạn Diệp: bão lá chém, măng đâm, sét kết
+            // Vạn Diệp: bão lá chém, măng đâm, sét kết; MỖI tia sét một tiếng "set" (12 tia, 2026-12-01; trước: big:fx_set chỉ một lần), lốc: nền LocSound
+            ["rong_van"] = "fx_gio@0 fx_la@.3 fx_chem2@1 rep:fx_chem2 set=fx_set win:3.5",
             ["giac_tia"] = "fx_tu@0 fx_nha_tia@.85 fx_no_nho@1",                     // tụ cầu ở đỉnh sừng, cúi đầu bắn tia
             ["giac_tim"] = "fx_tu@0 fx_nha_tia@.9 fx_no_lon@1",                      // mở ngực, tim bắn tia lớn
             ["kiem_rut"] = "fx_gio@0 fx_chem@.8 fx_chem2@1 rep:fx_chem2",            // lướt tới rút kiếm chém, bổ nhát hai
-            ["kiem_ao"] = "fx_bien_mat@0 fx_chem@1 rep:fx_chem big:fx_no win:3",     // biến mất, ảo ảnh chém, tra kiếm vết nổ lại
+            // biến mất, tám ảo ảnh chém, tra kiếm "cạch", tám vết nổ lại, chốt: mỗi cú một tiếng đúng lúc (HatKiem.NKiemAo báo Nhip; 2026-12-01,
+            // trước: "fx_bien_mat@0 fx_chem@1 rep:fx_chem big:fx_no", lượt chém không có tiếng, vết nổ cách 0,07 s bị RepGap 0,1 s nuốt mất nửa)
+            ["kiem_ao"] = "rut=fx_kim bien=fx_bien_mat chem=fx_chem dong=fx_kim no=fx_chem chot=fx_no",
             ["hat_nga"] = "fx_huc@1 fx_la@1",                                        // đòn thường voi: nện + hất ngà
-            ["rong_dam"] = "fx_dong_dat@0 fx_set@1",                                 // đòn thường rồng: dậm, địa chấn, sét giáng
+            ["rong_dam"] = "fx_dong_dat-0.24 set=fx_set",                            // đòn thường rồng: dậm (lead − 0,22), địa chấn, sét giáng (Nhip "set")
             ["giac_dam"] = "fx_dong_dat@0 fx_da_vo@1",                               // đòn thường: dậm, đất nứt chạy tới
             ["mo_dam"] = "fx_chem2@1",                                               // đòn thường chim: lao tới đâm mỏ
 
@@ -136,7 +167,7 @@ namespace PokiClash
             ["sat_vuong"] = "fx_phep@.2 cast:fx_pha_le fx_da_lon@1 fx_pha_le@1 rep:fx_pha_le big:fx_kim", // Thiết Tinh "Vương Miện Kiếm Tinh": bánh xe tinh thể, mưa kiếm, tinh thể khổng lồ cắm
             ["khoang_ban"] = "whoosh@.5 fx_da_vo@1 rep:fx_da_vo",                    // tay quặng bay găm, nổ dăm quặng
             ["khoang_dao"] = "fx_dong_dat@0 fx_da_lon@1 fx_huc@1 rep:fx_pha_le",     // ĐÀO đất chạy ngầm, trồi húc (không phải "đao")
-            ["giao_nem"] = "fx_chem@.5 fx_kim@1 fx_no_nho@1",                        // ném giáo, giáo găm nổ
+            ["giao_nem"] = "fx_chem@.35 whoosh@.78 fx_kim@1 fx_no_nho@1 rep:fx_kim win:0.5", // triệu hồi giáo mini (2026-12-01): tiếng vung lúc giơ giáo, vút lúc phóng, mỗi giáo găm một tiếng kim
             ["kim_sat"] = "fx_phep@0 cast:fx_bua fx_kim@1 rep:fx_kim",               // gọi kim sắt, dậm giáo, kim lao găm
             ["cua_quat"] = "fx_cua@.45 fx_kim@1",                                    // lao tới quật đuôi cưa máy
             ["cua_lien"] = "fx_may_no@0 fx_cua@.75 fx_kim@1 fx_cua+0.6 rep:fx_kim win:3", // giật dây máy nổ, ghì cưa nhiều nhát
@@ -147,8 +178,10 @@ namespace PokiClash
             ["soi_nem"] = "whoosh@.5 fx_bua@1 whoosh+0.3",                           // ném búa xoáy, trúng, bay về tay
             ["soi_huc"] = "fx_het@0 fx_gio@.45 fx_huc@1 fx_bua@1",                   // che khiên tụ gió, lao xé gió, húc
             ["robot_cau"] = "fx_tu@0 fx_dien@.6 fx_no_nam@1",                        // cầu năng lượng to ném xuống, nổ rất lớn
-            ["robot_ten"] = "fx_ten_lua@.2 fx_ten_lua@.4 fx_no@1 rep:fx_no_nho big:fx_no_lon win:3", // 7 tên lửa tầm nhiệt
-            ["phao_mua"] = "cast:fx_phao fx_ten_lua@.6 fx_no_nho@1 rep:fx_no_nho big:fx_no win:3",    // 5 quả lên trời, tách tên lửa nhỏ
+            // 3 loạt × 7 tên lửa (2026-12-01): tiếng phóng mở loạt 2 (1,35 s = trúng + 0,18) và loạt 3 (2,08 s = trúng + 0,91)
+            ["robot_ten"] = "fx_ten_lua@.2 fx_ten_lua@.4 fx_ten_lua+.18 fx_ten_lua+.91 fx_no@1 rep:fx_no_nho big:fx_no_lon win:3",
+            // 5 quả bay vòng cung, nổ giữa trời (cú rung trước lúc trúng: tiếng pháo), tên lửa nở ra từ khối nổ (2026-12-01)
+            ["phao_mua"] = "cast:fx_phao fx_ten_lua@.6 fx_ten_lua@.85 fx_no_nho@1 rep:fx_no_nho big:fx_no win:3",
             ["phao_cau"] = "fx_tu@0 fx_phao@.95 fx_no_lon@1 fx_dien+0.2",            // gồng tụ cầu ở họng pháo, bắn, giật điện
             ["vua_tia"] = "fx_tu@0 fx_phep@.4 fx_tia_troi-0.88 fx_no+0.08",          // hành tinh xếp cột, tia Mặt Trời giáng xuống
             // nhật thực (2,0 / 3,2), ba thiên thạch nện ở 2,82 / 2,96 / 3,2 giây rig (lead 3,2): cú cuối nổ rất lớn
@@ -169,26 +202,27 @@ namespace PokiClash
             ["giap_soi2"] = "whoosh@.6 fx_pha_le@1 rep:fx_pha_le",                   // cụm pha lê găm
             ["giap_mua"] = "fx_phep@0 fx_pha_le@1 rep:fx_pha_le win:2.5",            // mưa pha lê hổ phách
             ["tich_phien"] = "whoosh@.5 fx_da_vo@1 rep:fx_da_vo",                    // phiến đất nung bay găm
-            ["tich_loc"] = "cast:fx_da_lon fx_loc@.3 fx_da_vo@1 rep:fx_da_vo",       // dậm, lốc cát trùm đối thủ
+            ["tich_loc"] = "cast:fx_da_lon fx_da_vo@1 rep:fx_da_vo",                // dậm, lốc cát trùm đối thủ (lốc: nền LocSound)
             ["thiem_phun"] = "fx_gio@0 whoosh@.8 fx_da_lon@1",                       // há hàm hút đá, phun tảng đá
             ["thiem_phun2"] = "fx_gam_thu@0 whoosh@.8 fx_da_lon@1",                  // ngả gầm, phun tảng đá lớn
             ["thiem_lan"] = "fx_dong_dat@0 fx_da_lon@1 fx_huc@1",                    // cuộn tròn lăn nện
             ["thiem_bo2"] = "fx_het@0 whoosh@.6 fx_da_lon@1 fx_pha_le@1 rep:fx_pha_le", // nhảy bổ khối pha lê, cột pha lê
             ["long_luoi"] = "fx_gio@0 fx_chem@.6 fx_chem2@1 rep:fx_chem2",           // lưỡi cát trăng khuyết
             ["long_cot"] = "cast:fx_da_lon fx_dong_dat@.3 fx_da_vo@1 rep:fx_da_lon", // nện đất, cột sa thạch trồi từng nhịp
-            ["vien_chan"] = "cast:fx_da_lon fx_dong_dat@.4 fx_da_vo@1 rep:fx_da_vo", // nện đất, sóng chấn gai đá
-            ["vien_tang"] = "fx_het@0 fx_dong_dat@.2 whoosh@.85 fx_da_lon@1 fx_no@1", // tụ tảng đá khổng lồ, bốn tay ném
-            ["re_troi"] = "cast:fx_da_lon fx_dong_dat@.3 fx_da_vo@1 fx_roi+0.15",    // rễ trồi dọc đất tới đối thủ rồi quấn
-            ["tru_giang"] = "fx_la@0 fx_gio@.5 fx_da_lon@1 fx_dong_dat@1 rep:fx_da_vo", // cột khổng lồ giáng xuống, rễ trồi
+            ["vien_chan"] = "cast:fx_da_lon fx_dong_dat@.4 fx_da_vo@1 rep:fx_da_vo gai=fx_da_vo", // nện đất, sóng chấn gai đá (mỗi cụm gai cách một: tiếng gai)
+            ["vien_tang"] = "fx_het@0 nen=fx_da_lon vut=whoosh fx_da_lon@1 fx_no@1 fx_dong_dat+.05 mua=fx_da_vo", // tụ tảng đá, hai cú nện xé đá (nen), vụt ném (vut), vỡ, mưa đá (mua)
+            ["re_troi"] = "dam=fx_dong_dat khoi=fx_da huc=fx_da_lon",                 // dậm, dãy khối đất bật lên (mỗi khối một tiếng), khối cuối húc, khối sau lưng (2026-12-01, Nhip)
+            ["tru_giang"] = "fx_la@0 fx_gio@.3 cot=fx_da fx_da_lon@1 fx_dong_dat@1 rep:fx_da_vo", // tám cột rơi liên tục (Nhip "cot"), cột khổng lồ giáng, sóng đất, cột vỡ
+            ["tru_giang1"] = "fx_la@0 cot=fx_da_lon fx_da_lon@1 fx_dong_dat@1 rep:fx_da_vo", // dạng 1: hai cột rơi nhanh + cột của rig, va mạnh
             ["trung_gai"] = "cast:fx_da_lon fx_da_vo@1 rep:fx_da_vo",                // giáng đầu, gai đá trồi
             ["trung_mieng"] = "fx_da_vo@0 fx_dong_dat@.2 fx_da_lon@1 fx_dop@1",      // lặn, chạy ngầm, trồi ngoạm
             ["bun_troi"] = "fx_bun@0 fx_dong_dat@.3 fx_bun@1 fx_huc@1",              // nắm đấm bùn khổng lồ trồi
             ["bun_ngoam"] = "fx_dop@1 fx_nuot+0.3 rep:fx_da_vo big:fx_bun win:4",    // ngoạm nuốt, gai đâm, nhổ
             ["tinh_gai"] = "fx_gam@0 whoosh@.7 fx_da_vo@1 rep:fx_da_vo",             // Thổ Tinh gầm, lưỡi trăng lưng phóng
             // Thổ Tinh: thiên thạch bay (0,36 / 3,48 giây rig), bám (1,0), ép (2,15), tia nhiệt (3,40), nổ nấm (3,48 = lúc trúng)
-            ["tinh_hang"] = "fx_gio@.1 fx_da_lon@.29 fx_dong_dat@.62 fx_tia_troi-0.96 fx_no_nam@1",
+            ["tinh_hang"] = "fx_gio@.1 fx_da_lon@.29 fx_dong_dat@.62 fx_tia_troi-0.96 fx_no_nam@1 no=fx_no", // + mỗi quả nổ dây chuyền một tiếng nổ (Nhip "no", 2026-12-01)
             ["thach_xoay"] = "fx_gio@.2 fx_lua_bay@.8 fx_thien_thach@1 rep:fx_da_vo", // thiên thạch quay nhanh rồi lao vào đối thủ
-            ["thach_cau"] = "fx_gio@.2 fx_thien_thach_roi-0.72 fx_thien_thach@1 fx_no_nam@1", // cuộn thành thiên thạch lao xuống, nổ rất lớn
+            ["thach_cau"] = "fx_gio@.2 fx_thien_thach_roi-0.72 fx_thien_thach@1 fx_no_nam@1 no=fx_no", // cuộn thành thiên thạch lao xuống, nổ rất lớn + dây chuyền quả nổ phụ (Nhip "no", 2026-12-01)
             ["giap_huc"] = "fx_huc@1 fx_da_vo@1",                                    // đòn thường: húc đầu
             ["quy_dam"] = "whoosh@.5 fx_huc@1 fx_da_vo@1",                          // Quỷ Đá: nắm đấm tên lửa
             ["quy_nen"] = "cast:fx_da_lon fx_dong_dat@.69 fx_da_vo@1 rep:fx_da_vo",  // Quỷ Đá: nện đất, sóng chấn gai đá
@@ -202,7 +236,7 @@ namespace PokiClash
             ["thiem_giang"] = "fx_huc@1 fx_da_vo@1",                                 // đòn thường: giáng sừng
             ["thiem_dam2"] = "fx_pha_le@1 fx_huc@1",                                 // đòn thường: đâm mũi khối pha lê
             ["tho:long_vuot"] = "fx_chem2@1",                                        // đòn thường Sa Long: chém vuốt
-            ["vien_dam"] = "fx_huc@1 rep:fx_huc",                                    // đòn thường: liên hoàn ba đấm
+            ["vien_dam"] = "dap=fx_dong_dat dam=fx_huc fx_huc@1 rep:fx_huc",         // đòn thường: nhảy tới (đáp: dap), hai cú đầu (dam), cú cuối
             ["vuong_huc"] = "fx_huc@1 fx_da_vo@1",
             ["tru_dap"] = "fx_da_lon@1",                                             // đòn thường: đập cột xuống đầu
             ["trung_dop"] = "fx_dop@1 rep:fx_dop",                                   // đòn thường: đớp nghiền hai nhịp
@@ -241,6 +275,12 @@ namespace PokiClash
             foreach (var tok in s.Split(' '))
             {
                 if (tok.Length == 0) continue;
+                int eq = tok.IndexOf('=');
+                if (eq > 0)
+                {
+                    (c.nhip ??= new Dictionary<string, string>())[tok.Substring(0, eq)] = tok.Substring(eq + 1);
+                    continue;
+                }
                 int colon = tok.IndexOf(':');
                 if (colon > 0)
                 {

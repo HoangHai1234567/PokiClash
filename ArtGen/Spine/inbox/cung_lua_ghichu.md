@@ -164,3 +164,31 @@ Clip của họ: `idle_01` 6,67 s; `run_01` 0,67 s; `skill_01` 1,0 s (rút tên,
 1. Người dùng xem, dặn sửa (sừng thêm vào vòm mũ là phần duy nhất không có ở con gốc: bỏ thì gen lại riêng mảnh `to_01`).
 2. VFX: vệt tên lửa, tụ lửa trên mũi tên nặng, nổ trúng mạnh, bụi lúc đáp đất.
 3. Người dùng chốt tên tướng, tên ba thẻ, số dạng (2 hay 3) của dòng.
+
+## 8. Sửa chiêu sau lượt thử ở màn thử chiêu (2026-12-01)
+
+Người dùng: "đánh thường, chiêu mana và chiêu cuối đều không ổn. Mũi tên bay quá chậm và quá tĩnh, khi đâm vào địch thì đứng im rồi biến mất
+(như lỗi), thêm trail lửa cho mũi tên và hiệu ứng nổ. Chiêu cuối mũi tên lửa chưa đủ cháy, chưa đủ epic... bắn hướng một chỗ nhưng tên bay lại
+chếch chéo, sửa bằng animation (xoay nhân vật / cung ngắm đúng hướng mục tiêu)".
+
+- **Mũi tên thôi bay trong rig.** Bỏ `fly_0..2` / `ten_0..2` / `bay_0..2` và đường bay của mũi tên lửa; `fly_3` đổi thành `ngam_q2` → `ngam_v2`
+  (giữ mũi tên lửa trên dây). Đúng khung buông mũi tên trên dây ẩn (như con gốc); lớp hạt `Assets/01 Script/Game/Battle/HatCung.cs` sinh lại
+  đúng ảnh mũi tên ở chỗ đó (đọc xương `bone38` / `ten_3` ở tư thế vừa vẽ) rồi lái bay: thẳng, 0,12 s (mũi tên lửa 0,133 s), áo lửa xoắn,
+  vệt lửa, bóng nhoè; tới nơi găm, rung, nổ, cháy sém rồi tan thành tàn. Ảnh mảnh cho lớp hạt: `cung_lua_tt.py` →
+  `cung_lua_1/vao_game/<dạng>/<dạng>_tt_ten.png`, `_tt_ten_lua.png`.
+- **Giờ:** buông đòn thường 0,4, chiêu mana 1,0, chiêu cuối ba phát 0,3 / 0,567 / 0,833 + mũi tên lửa 62/30. `hitTimes` 0,52 / 1,12 / 2,2:
+  bội của 1/25 s vì game làm tròn giờ trúng theo `game.fps` 25 (0,5 thành 0,48 là lớp hạt buông lệch rig 0,02 s).
+  Dây giữ căng đủ (khung 11 của họ) tới SÁT lúc buông ở cả ba clip: trước đây chiêu mana và ba phát nhanh chạy tới u 0,38–0,40 nên mũi tên trên
+  dây ẩn sớm ~0,04 s (hở) và dáng giữ tụ lửa là dây đã bật 40 %.
+- **Ngắm theo đối thủ thật** (`AolaActor.NgamAtomik`, game): clip vẫn ngắm ngang; xương chèn `ngam_q0` (trên bone2b), `ngam_q1` → `ngam_v1`
+  (trên bone30 = cung), `ngam_v3` / `ngam_v4` (trên hai vai), `ngam_q2` → `ngam_v2` (mũi tên lửa); tâm `ngam_tam` (eo), `ngam_vai` (giữa vai);
+  khoá `ngam_w` (x = 100 × độ ngắm, y = 100 × phần eo NGAM_K 0,55), `ngam_ra/rb/rp/rv` (trục mũi tên, eo, vai ở khung ngay trước lúc buông).
+  Game tính góc MỘT lần từ dáng mốc → thân xoay k·θ quanh eo, tay + cung (1 − k)·θ quanh vai; trục mũi tên đi qua đích. Đo: phe mình θ ≈ +20°
+  (đòn thường, mana), phe địch ≈ −45° (trên không ở chiêu cuối −58°); kẹp ±70°. Độ ngắm vào từ lúc giương, ra sau dư lực (`bao` trong rig).
+  Vẫn khai `far` cho attack / cast / skill để game báo chỗ đối thủ (farTarget); bỏ `farAim`.
+- **Soi:** `kbd_j/work/scr/kiem_ngam.py` (giả lập phép xoay của game, tờ khung ba đích), `soi_that.py` (runtime Spine thật: clip đã áp ngắm,
+  hai phía, cả hai dạng), `xem_tran.py` (hình học mũi tên trên sân), bước xoay ở 60 Hz lớn nhất 57° (cú bật dây của con gốc, không quay
+  ngược vòng). Mũi tên lửa (dài gần bằng quãng hai tướng khi phe mình nhảy ngang tầm đối thủ) XUYÊN thân, mũi lòi sau lưng 0,3 thân.
+- Còn mở: phe địch nhảy ở chiêu cuối thì đầu ra khỏi mép trên sân (có từ trước); thân ngả −58° lúc bắn từ trên không xuống (người dùng xem).
+- Vào game: chép `.atomik` sang `Assets/03 Art/Heroes/Forms/kim_su_<k>/kim_su_<k>.atomik` và hai ảnh `_tt_` sang cùng thư mục, chạy
+  "PokiClash/Tải sau/Gán gói tướng" (ảnh `_tt_` mới vào gói của hệ). KHÔNG chạy `quai/vao_game.py` (ghi vào Resources, chỗ cũ).

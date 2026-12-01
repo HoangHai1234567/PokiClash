@@ -1,0 +1,828 @@
+{
+ "gac_da_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 114,
+  "t": "15:19:07",
+  "luong": "8"
+ },
+ "mam_u_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 119,
+  "t": "15:19:08",
+  "luong": "6"
+ },
+ "tien_la_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 137,
+  "t": "15:19:22",
+  "luong": "4"
+ },
+ "mam_u_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 151,
+  "t": "15:19:38",
+  "luong": "5"
+ },
+ "mam_u_3": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 165,
+  "t": "15:19:56",
+  "luong": "7"
+ },
+ "bom_la_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 178,
+  "t": "15:20:16",
+  "luong": "1"
+ },
+ "gac_da_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 225,
+  "t": "15:21:00",
+  "luong": "9"
+ },
+ "nham_than_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 107,
+  "t": "15:22:47",
+  "luong": "9"
+ },
+ "phap_lua_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 95,
+  "t": "15:24:21",
+  "luong": "9"
+ },
+ "phap_lua_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 81,
+  "t": "15:25:42",
+  "luong": "9"
+ },
+ "quy_dao_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 103,
+  "t": "15:27:25",
+  "luong": "9"
+ },
+ "quy_dao_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 102,
+  "t": "15:29:08",
+  "luong": "9"
+ },
+ "kim_su_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 587,
+  "t": "15:29:43",
+  "luong": "7"
+ },
+ "phong_linh_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 743,
+  "t": "15:29:44",
+  "luong": "2"
+ },
+ "phong_linh_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 747,
+  "t": "15:29:50",
+  "luong": "3"
+ },
+ "bom_la_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 753,
+  "t": "15:29:50",
+  "luong": "10"
+ },
+ "hoa_nhan_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 652,
+  "t": "15:30:14",
+  "luong": "4"
+ },
+ "hoa_ho_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 188,
+  "t": "15:32:52",
+  "luong": "2"
+ },
+ "nui_lua_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 165,
+  "t": "15:32:59",
+  "luong": "4"
+ },
+ "hoa_ho_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 197,
+  "t": "15:33:07",
+  "luong": "3"
+ },
+ "dat_nung_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 240,
+  "t": "15:33:07",
+  "luong": "9"
+ },
+ "nui_lua_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 257,
+  "t": "15:34:07",
+  "luong": "10"
+ },
+ "hoa_nhan_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 1165,
+  "t": "15:38:34",
+  "luong": "6"
+ },
+ "nham_than_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 1105,
+  "t": "15:38:41",
+  "luong": "1"
+ },
+ "quy_lava_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 1186,
+  "t": "15:38:53",
+  "luong": "8"
+ },
+ "kim_su_1": {
+  "tries": 2,
+  "ok": true,
+  "engine": "codex",
+  "s": 91,
+  "t": "15:41:09",
+  "luong": "5"
+ },
+ "ca_den_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 87,
+  "t": "15:40:01",
+  "luong": "6"
+ },
+ "ti_tach_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 90,
+  "t": "15:40:23",
+  "luong": "8"
+ },
+ "hai_long_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 100,
+  "t": "15:41:40",
+  "luong": "6"
+ },
+ "ca_den_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 183,
+  "t": "15:41:44",
+  "luong": "1"
+ },
+ "rua_lua_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 583,
+  "t": "15:42:42",
+  "luong": "4"
+ },
+ "thach_giai_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 555,
+  "t": "15:43:23",
+  "luong": "10"
+ },
+ "nui_lua_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 643,
+  "t": "15:43:35",
+  "luong": "2"
+ },
+ "dat_nung_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 844,
+  "t": "15:43:48",
+  "luong": "7"
+ },
+ "han_ngac_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 136,
+  "t": "15:43:56",
+  "luong": "6"
+ },
+ "rua_lua_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 657,
+  "t": "15:44:04",
+  "luong": "3"
+ },
+ "han_ngac_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 172,
+  "t": "15:44:35",
+  "luong": "1"
+ },
+ "ha_ba_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 126,
+  "t": "15:44:48",
+  "luong": "4"
+ },
+ "ha_ba_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 147,
+  "t": "15:45:50",
+  "luong": "10"
+ },
+ "so_ngoc_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 148,
+  "t": "15:46:16",
+  "luong": "7"
+ },
+ "giong_bao_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 143,
+  "t": "15:46:20",
+  "luong": "6"
+ },
+ "so_ngoc_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 167,
+  "t": "15:46:22",
+  "luong": "2"
+ },
+ "giong_bao_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 166,
+  "t": "15:46:50",
+  "luong": "3"
+ },
+ "lien_kinh_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 133,
+  "t": "15:48:03",
+  "luong": "10"
+ },
+ "lien_kinh_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 140,
+  "t": "15:48:36",
+  "luong": "7"
+ },
+ "gio_loc_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 162,
+  "t": "15:49:02",
+  "luong": "6"
+ },
+ "gio_loc_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 169,
+  "t": "15:49:11",
+  "luong": "2"
+ },
+ "long_vuot_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 158,
+  "t": "15:49:27",
+  "luong": "3"
+ },
+ "uyen_xa_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "codex",
+  "s": 318,
+  "t": "15:50:06",
+  "luong": "4"
+ },
+ "hai_long_3": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 118,
+  "t": "16:04:39",
+  "luong": "6"
+ },
+ "uyen_xa_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 119,
+  "t": "16:16:56",
+  "luong": "3",
+  "note": "co chu (magnific), gen lai"
+ },
+ "hai_long_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 123,
+  "t": "16:16:57",
+  "luong": "2",
+  "note": "co chu (magnific), gen lai"
+ },
+ "tho_hoang_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 121,
+  "t": "16:17:05",
+  "luong": "5",
+  "note": "co chu (magnific), gen lai"
+ },
+ "tho_hoang_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 129,
+  "t": "16:05:02",
+  "luong": "3"
+ },
+ "thach_giai_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 112,
+  "t": "16:16:43",
+  "luong": "1",
+  "note": "co chu (magnific), gen lai"
+ },
+ "giac_moc_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 116,
+  "t": "16:17:03",
+  "luong": "6",
+  "note": "co chu (magnific), gen lai"
+ },
+ "giac_moc_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 119,
+  "t": "16:17:08",
+  "luong": "7",
+  "note": "co chu (magnific), gen lai"
+ },
+ "moc_vuong_d1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:17:14",
+  "luong": "8",
+  "note": "co chu (magnific), gen lai"
+ },
+ "long_vuot_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:17:02",
+  "luong": "4",
+  "note": "co chu (magnific), gen lai"
+ },
+ "moc_vuong_d2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 138,
+  "t": "15:58:25",
+  "luong": "5"
+ },
+ "moc_vuong_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 130,
+  "t": "16:17:25",
+  "luong": "9",
+  "note": "co chu (magnific), gen lai"
+ },
+ "tinh_sat_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 121,
+  "t": "16:17:19",
+  "luong": "10",
+  "note": "co chu (magnific), gen lai"
+ },
+ "quang_sat_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 119,
+  "t": "16:18:43",
+  "luong": "1",
+  "note": "co chu (magnific), gen lai"
+ },
+ "chien_sat_1": {
+  "tries": 0,
+  "ok": false,
+  "engine": "magnific",
+  "s": 124,
+  "t": "16:00:25",
+  "luong": "4",
+  "note": "co chu (magnific), gen lai"
+ },
+ "quang_sat_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 120,
+  "t": "16:18:56",
+  "luong": "3",
+  "note": "co chu (magnific), gen lai"
+ },
+ "chien_sat_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:18:59",
+  "luong": "2",
+  "note": "co chu (magnific), gen lai"
+ },
+ "cua_xich_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 116,
+  "t": "16:18:58",
+  "luong": "4",
+  "note": "co chu (magnific), gen lai"
+ },
+ "quy_xich_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 118,
+  "t": "16:19:00",
+  "luong": "6",
+  "note": "co chu (magnific), gen lai"
+ },
+ "cua_xich_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 132,
+  "t": "16:00:41",
+  "luong": "2"
+ },
+ "quy_xich_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 131,
+  "t": "16:00:43",
+  "luong": "9"
+ },
+ "soi_giap_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 121,
+  "t": "16:19:06",
+  "luong": "5",
+  "note": "co chu (magnific), gen lai"
+ },
+ "robot_co_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 121,
+  "t": "16:19:15",
+  "luong": "8",
+  "note": "co chu (magnific), gen lai"
+ },
+ "ky_nguyen_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:19:27",
+  "luong": "9",
+  "note": "co chu (magnific), gen lai"
+ },
+ "robot_co_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 130,
+  "t": "16:19:29",
+  "luong": "10",
+  "note": "co chu (magnific), gen lai"
+ },
+ "thu_phao_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 131,
+  "t": "16:21:07",
+  "luong": "3",
+  "note": "co chu (magnific), gen lai"
+ },
+ "thu_phao_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 123,
+  "t": "16:21:01",
+  "luong": "4",
+  "note": "co chu (magnific), gen lai"
+ },
+ "ky_nguyen_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 121,
+  "t": "16:20:44",
+  "luong": "1",
+  "note": "co chu (magnific), gen lai"
+ },
+ "vua_may_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 124,
+  "t": "16:21:03",
+  "luong": "2",
+  "note": "co chu (magnific), gen lai"
+ },
+ "vua_may_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 129,
+  "t": "16:21:10",
+  "luong": "6",
+  "note": "co chu (magnific), gen lai"
+ },
+ "soi_giap_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 115,
+  "t": "16:19:03",
+  "luong": "7",
+  "note": "co chu (magnific), gen lai"
+ },
+ "so_thach_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 128,
+  "t": "16:05:17",
+  "luong": "1"
+ },
+ "than_lan_cat_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 126,
+  "t": "16:21:10",
+  "luong": "7",
+  "note": "co chu (magnific), gen lai"
+ },
+ "than_lan_cat_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:21:07",
+  "luong": "5",
+  "note": "co chu (magnific), gen lai"
+ },
+ "thu_da_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:21:18",
+  "luong": "8",
+  "note": "co chu (magnific), gen lai"
+ },
+ "rong_cat_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 127,
+  "t": "16:21:36",
+  "luong": "10",
+  "note": "co chu (magnific), gen lai"
+ },
+ "thu_da_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 113,
+  "t": "16:21:20",
+  "luong": "9",
+  "note": "co chu (magnific), gen lai"
+ },
+ "rong_cat_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 127,
+  "t": "16:07:06",
+  "luong": "7"
+ },
+ "hat_de_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 120,
+  "t": "16:23:01",
+  "luong": "4",
+  "note": "co chu (magnific), gen lai"
+ },
+ "quy_nui_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 119,
+  "t": "16:22:43",
+  "luong": "1",
+  "note": "co chu (magnific), gen lai"
+ },
+ "hat_de_2": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 116,
+  "t": "16:22:58",
+  "luong": "2",
+  "note": "co chu (magnific), gen lai"
+ },
+ "sau_dat_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 129,
+  "t": "16:23:16",
+  "luong": "3",
+  "note": "co chu (magnific), gen lai"
+ },
+ "thach_de_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 130,
+  "t": "16:24:53",
+  "luong": "1",
+  "note": "co chu (magnific), gen lai"
+ },
+ "sau_dat_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:23:10",
+  "luong": "5",
+  "note": "co chu (magnific), gen lai"
+ },
+ "quai_bun_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 118,
+  "t": "16:23:08",
+  "luong": "7",
+  "note": "co chu (magnific), gen lai"
+ },
+ "quai_bun_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:23:12",
+  "luong": "6",
+  "note": "co chu (magnific), gen lai"
+ },
+ "tinh_hach_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 120,
+  "t": "16:23:18",
+  "luong": "8",
+  "note": "co chu (magnific), gen lai"
+ },
+ "tinh_hach_1": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 122,
+  "t": "16:23:22",
+  "luong": "9",
+  "note": "co chu (magnific), gen lai"
+ },
+ "thach_de_non": {
+  "tries": 1,
+  "ok": true,
+  "engine": "magnific",
+  "s": 124,
+  "t": "16:23:40",
+  "luong": "10",
+  "note": "co chu (magnific), gen lai"
+ }
+}

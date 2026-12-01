@@ -13865,13 +13865,13 @@ MonoBehaviour:
       level: 102
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 1.06
       trait: 
     - hero: linh_cua
       level: 102
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 1.06
       trait: 
     drops:
     - hero: so_ngoc
@@ -13893,19 +13893,19 @@ MonoBehaviour:
       level: 105
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     - hero: linh_ngu
       level: 105
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     - hero: linh_noc
       level: 105
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     drops: []
   - id: 35
@@ -13920,13 +13920,13 @@ MonoBehaviour:
       level: 107
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     - hero: ha_ba
       level: 107
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops:
     - hero: giong_bao
@@ -13955,7 +13955,7 @@ MonoBehaviour:
       level: 110
       boss: 0
       evo: 0
-      buff: 0.85
+      buff: 1.31
       trait: 
     drops:
     - hero: giong_bao
@@ -13977,13 +13977,13 @@ MonoBehaviour:
       level: 113
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.41
       trait: 
     - hero: linh_noc2
       level: 113
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops: []
   - id: 38
@@ -13998,19 +13998,19 @@ MonoBehaviour:
       level: 115
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     - hero: linh_ngu2
       level: 115
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     - hero: linh_cua2
       level: 115
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     drops:
     - hero: giong_bao
@@ -14032,13 +14032,13 @@ MonoBehaviour:
       level: 118
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.21
       trait: 
     - hero: so_ngoc
       level: 118
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.21
       trait: 
     drops:
     - hero: giong_bao
@@ -14067,7 +14067,7 @@ MonoBehaviour:
       level: 120
       boss: 1
       evo: 1
-      buff: 0.35
+      buff: 0.81
       trait: lien_kinh_boss
     drops:
     - hero: lien_kinh
@@ -14089,13 +14089,13 @@ MonoBehaviour:
       level: 123
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     - hero: linh_cua2
       level: 123
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops: []
   - id: 42
@@ -14110,7 +14110,7 @@ MonoBehaviour:
       level: 126
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.18
       trait: 
     drops:
     - hero: lien_kinh
@@ -14132,13 +14132,13 @@ MonoBehaviour:
       level: 128
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 1.06
       trait: 
     - hero: linh_noc2
       level: 128
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 1.06
       trait: 
     drops:
     - hero: giong_bao
@@ -14160,19 +14160,19 @@ MonoBehaviour:
       level: 131
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     - hero: linh_cua2
       level: 131
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     - hero: linh_ngu2
       level: 131
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     drops: []
   - id: 45
@@ -14187,13 +14187,13 @@ MonoBehaviour:
       level: 133
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     - hero: so_ngoc
       level: 133
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops:
     - hero: lien_kinh
@@ -14222,7 +14222,7 @@ MonoBehaviour:
       level: 136
       boss: 0
       evo: 0
-      buff: 0.85
+      buff: 1.31
       trait: 
     drops:
     - hero: lien_kinh
@@ -14244,13 +14244,13 @@ MonoBehaviour:
       level: 138
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.41
       trait: 
     - hero: linh_ngu2
       level: 138
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops: []
   - id: 48
@@ -14265,19 +14265,19 @@ MonoBehaviour:
       level: 141
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     - hero: linh_cua2
       level: 141
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     - hero: linh_noc2
       level: 141
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     drops:
     - hero: lien_kinh
@@ -14299,13 +14299,13 @@ MonoBehaviour:
       level: 144
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.21
       trait: 
     - hero: giong_bao
       level: 144
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.21
       trait: 
     drops:
     - hero: lien_kinh
@@ -14334,7 +14334,7 @@ MonoBehaviour:
       level: 146
       boss: 1
       evo: 1
-      buff: 0.5
+      buff: 0.96
       trait: 
     drops:
     - hero: uyen_xa
@@ -14356,13 +14356,13 @@ MonoBehaviour:
       level: 149
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     - hero: linh_noc2
       level: 149
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops: []
   - id: 52
@@ -14377,7 +14377,7 @@ MonoBehaviour:
       level: 151
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.18
       trait: 
     drops:
     - hero: uyen_xa
@@ -14399,13 +14399,13 @@ MonoBehaviour:
       level: 154
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 1.06
       trait: 
     - hero: linh_ngu2
       level: 154
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 1.06
       trait: 
     drops:
     - hero: lien_kinh
@@ -14427,19 +14427,19 @@ MonoBehaviour:
       level: 156
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     - hero: linh_noc2
       level: 156
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     - hero: linh_cua2
       level: 156
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     drops: []
   - id: 55
@@ -14454,13 +14454,13 @@ MonoBehaviour:
       level: 159
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     - hero: giong_bao
       level: 159
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops:
     - hero: uyen_xa
@@ -14489,7 +14489,7 @@ MonoBehaviour:
       level: 161
       boss: 0
       evo: 0
-      buff: 0.85
+      buff: 1.31
       trait: 
     drops:
     - hero: uyen_xa
@@ -14511,13 +14511,13 @@ MonoBehaviour:
       level: 163
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.41
       trait: 
     - hero: linh_cua2
       level: 163
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops: []
   - id: 58
@@ -14532,19 +14532,19 @@ MonoBehaviour:
       level: 166
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     - hero: linh_noc2
       level: 166
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     - hero: linh_ngu2
       level: 166
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     drops:
     - hero: uyen_xa
@@ -14566,13 +14566,13 @@ MonoBehaviour:
       level: 168
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.21
       trait: 
     - hero: lien_kinh
       level: 168
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.21
       trait: 
     drops:
     - hero: uyen_xa
@@ -14601,7 +14601,7 @@ MonoBehaviour:
       level: 171
       boss: 1
       evo: 1
-      buff: 0.4
+      buff: 0.86
       trait: han_ngac_boss
     drops:
     - hero: han_ngac
@@ -14623,13 +14623,13 @@ MonoBehaviour:
       level: 173
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     - hero: linh_ngu2
       level: 173
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops: []
   - id: 62
@@ -14644,7 +14644,7 @@ MonoBehaviour:
       level: 176
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.18
       trait: 
     drops:
     - hero: han_ngac
@@ -14666,13 +14666,13 @@ MonoBehaviour:
       level: 178
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 1.06
       trait: 
     - hero: linh_cua2
       level: 178
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 1.06
       trait: 
     drops:
     - hero: uyen_xa
@@ -14694,19 +14694,19 @@ MonoBehaviour:
       level: 181
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     - hero: linh_ngu2
       level: 181
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     - hero: linh_noc2
       level: 181
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.56
       trait: 
     drops: []
   - id: 65
@@ -14721,13 +14721,13 @@ MonoBehaviour:
       level: 183
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     - hero: lien_kinh
       level: 183
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops:
     - hero: han_ngac
@@ -14756,7 +14756,7 @@ MonoBehaviour:
       level: 185
       boss: 0
       evo: 0
-      buff: 0.85
+      buff: 1.31
       trait: 
     drops:
     - hero: han_ngac
@@ -14778,13 +14778,13 @@ MonoBehaviour:
       level: 188
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.41
       trait: 
     - hero: linh_noc2
       level: 188
       boss: 0
       evo: 0
-      buff: 0.55
+      buff: 1.01
       trait: 
     drops: []
   - id: 68
@@ -14799,19 +14799,19 @@ MonoBehaviour:
       level: 190
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     - hero: linh_ngu2
       level: 190
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     - hero: linh_cua2
       level: 190
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.61
       trait: 
     drops:
     - hero: han_ngac
@@ -14833,13 +14833,13 @@ MonoBehaviour:
       level: 193
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.21
       trait: 
     - hero: uyen_xa
       level: 193
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.21
       trait: 
     drops:
     - hero: han_ngac
@@ -14868,7 +14868,7 @@ MonoBehaviour:
       level: 195
       boss: 1
       evo: 1
-      buff: 0.85
+      buff: 1.35
       trait: hai_long_boss
     drops:
     - hero: hai_long
@@ -15662,7 +15662,7 @@ MonoBehaviour:
       level: 101
       boss: 0
       evo: 0
-      buff: 0.82
+      buff: 1.25
       trait: 
     drops:
     - hero: hong_lien
@@ -15684,13 +15684,13 @@ MonoBehaviour:
       level: 104
       boss: 0
       evo: 0
-      buff: 0.65
+      buff: 1.01
       trait: 
     - hero: linh_lo
       level: 104
       boss: 0
       evo: 0
-      buff: 0.65
+      buff: 1.01
       trait: 
     drops:
     - hero: nguu_quyen
@@ -15712,19 +15712,19 @@ MonoBehaviour:
       level: 106
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_khi
       level: 106
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_nam
       level: 106
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     drops: []
   - id: 105
@@ -15739,13 +15739,13 @@ MonoBehaviour:
       level: 109
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     - hero: nham_than
       level: 109
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops:
     - hero: hong_lien
@@ -15774,7 +15774,7 @@ MonoBehaviour:
       level: 112
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.38
       trait: 
     drops:
     - hero: hong_lien
@@ -15796,13 +15796,13 @@ MonoBehaviour:
       level: 114
       boss: 0
       evo: 0
-      buff: 1
+      buff: 1.36
       trait: 
     - hero: linh_nam2
       level: 114
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops: []
   - id: 108
@@ -15817,19 +15817,19 @@ MonoBehaviour:
       level: 117
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     - hero: linh_khi2
       level: 117
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     - hero: linh_lo2
       level: 117
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     drops:
     - hero: hong_lien
@@ -15851,13 +15851,13 @@ MonoBehaviour:
       level: 120
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.16
       trait: 
     - hero: nguu_quyen
       level: 120
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.16
       trait: 
     drops:
     - hero: hong_lien
@@ -15886,7 +15886,7 @@ MonoBehaviour:
       level: 122
       boss: 1
       evo: 1
-      buff: 0.75
+      buff: 1.1
       trait: 
     drops:
     - hero: giap_long
@@ -15908,13 +15908,13 @@ MonoBehaviour:
       level: 125
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     - hero: linh_lo2
       level: 125
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops: []
   - id: 112
@@ -15929,7 +15929,7 @@ MonoBehaviour:
       level: 128
       boss: 0
       evo: 0
-      buff: 0.82
+      buff: 1.25
       trait: 
     drops:
     - hero: giap_long
@@ -15951,13 +15951,13 @@ MonoBehaviour:
       level: 130
       boss: 0
       evo: 0
-      buff: 0.65
+      buff: 1.01
       trait: 
     - hero: linh_nam2
       level: 130
       boss: 0
       evo: 0
-      buff: 0.65
+      buff: 1.01
       trait: 
     drops:
     - hero: hong_lien
@@ -15979,19 +15979,19 @@ MonoBehaviour:
       level: 133
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_lo2
       level: 133
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_khi2
       level: 133
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     drops: []
   - id: 115
@@ -16006,13 +16006,13 @@ MonoBehaviour:
       level: 135
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     - hero: nguu_quyen
       level: 135
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops:
     - hero: giap_long
@@ -16041,7 +16041,7 @@ MonoBehaviour:
       level: 138
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.38
       trait: 
     drops:
     - hero: giap_long
@@ -16063,13 +16063,13 @@ MonoBehaviour:
       level: 141
       boss: 0
       evo: 0
-      buff: 1
+      buff: 1.36
       trait: 
     - hero: linh_khi2
       level: 141
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops: []
   - id: 118
@@ -16084,19 +16084,19 @@ MonoBehaviour:
       level: 143
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     - hero: linh_lo2
       level: 143
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     - hero: linh_nam2
       level: 143
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     drops:
     - hero: giap_long
@@ -16118,13 +16118,13 @@ MonoBehaviour:
       level: 146
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.16
       trait: 
     - hero: hong_lien
       level: 146
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.16
       trait: 
     drops:
     - hero: giap_long
@@ -16153,7 +16153,7 @@ MonoBehaviour:
       level: 148
       boss: 1
       evo: 1
-      buff: 0.65
+      buff: 1
       trait: huyen_viem_boss
     drops:
     - hero: huyen_viem
@@ -16175,13 +16175,13 @@ MonoBehaviour:
       level: 151
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     - hero: linh_nam2
       level: 151
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops: []
   - id: 122
@@ -16196,7 +16196,7 @@ MonoBehaviour:
       level: 153
       boss: 0
       evo: 0
-      buff: 0.82
+      buff: 1.25
       trait: 
     drops:
     - hero: huyen_viem
@@ -16218,13 +16218,13 @@ MonoBehaviour:
       level: 156
       boss: 0
       evo: 0
-      buff: 0.65
+      buff: 1.01
       trait: 
     - hero: linh_khi2
       level: 156
       boss: 0
       evo: 0
-      buff: 0.65
+      buff: 1.01
       trait: 
     drops:
     - hero: giap_long
@@ -16246,19 +16246,19 @@ MonoBehaviour:
       level: 158
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_nam2
       level: 158
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_lo2
       level: 158
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     drops: []
   - id: 125
@@ -16273,13 +16273,13 @@ MonoBehaviour:
       level: 161
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     - hero: hong_lien
       level: 161
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops:
     - hero: huyen_viem
@@ -16308,7 +16308,7 @@ MonoBehaviour:
       level: 163
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.38
       trait: 
     drops:
     - hero: huyen_viem
@@ -16330,13 +16330,13 @@ MonoBehaviour:
       level: 166
       boss: 0
       evo: 0
-      buff: 1
+      buff: 1.36
       trait: 
     - hero: linh_lo2
       level: 166
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops: []
   - id: 128
@@ -16351,19 +16351,19 @@ MonoBehaviour:
       level: 168
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     - hero: linh_nam2
       level: 168
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     - hero: linh_khi2
       level: 168
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     drops:
     - hero: huyen_viem
@@ -16385,13 +16385,13 @@ MonoBehaviour:
       level: 171
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.16
       trait: 
     - hero: giap_long
       level: 171
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.16
       trait: 
     drops:
     - hero: huyen_viem
@@ -16420,7 +16420,7 @@ MonoBehaviour:
       level: 173
       boss: 1
       evo: 1
-      buff: 0.75
+      buff: 1.1
       trait: 
     drops:
     - hero: hoa_tinh
@@ -16442,13 +16442,13 @@ MonoBehaviour:
       level: 176
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     - hero: linh_khi2
       level: 176
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops: []
   - id: 132
@@ -16463,7 +16463,7 @@ MonoBehaviour:
       level: 178
       boss: 0
       evo: 0
-      buff: 0.82
+      buff: 1.25
       trait: 
     drops:
     - hero: hoa_tinh
@@ -16485,13 +16485,13 @@ MonoBehaviour:
       level: 181
       boss: 0
       evo: 0
-      buff: 0.65
+      buff: 1.01
       trait: 
     - hero: linh_lo2
       level: 181
       boss: 0
       evo: 0
-      buff: 0.65
+      buff: 1.01
       trait: 
     drops:
     - hero: huyen_viem
@@ -16513,19 +16513,19 @@ MonoBehaviour:
       level: 183
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_khi2
       level: 183
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_nam2
       level: 183
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     drops: []
   - id: 135
@@ -16540,13 +16540,13 @@ MonoBehaviour:
       level: 186
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     - hero: giap_long
       level: 186
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops:
     - hero: hoa_tinh
@@ -16575,7 +16575,7 @@ MonoBehaviour:
       level: 188
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.38
       trait: 
     drops:
     - hero: hoa_tinh
@@ -16597,13 +16597,13 @@ MonoBehaviour:
       level: 191
       boss: 0
       evo: 0
-      buff: 1
+      buff: 1.36
       trait: 
     - hero: linh_nam2
       level: 191
       boss: 0
       evo: 0
-      buff: 0.6
+      buff: 0.96
       trait: 
     drops: []
   - id: 138
@@ -16618,19 +16618,19 @@ MonoBehaviour:
       level: 193
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     - hero: linh_khi2
       level: 193
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     - hero: linh_lo2
       level: 193
       boss: 0
       evo: 0
-      buff: 0.3
+      buff: 0.65
       trait: 
     drops:
     - hero: hoa_tinh
@@ -16652,13 +16652,13 @@ MonoBehaviour:
       level: 196
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.16
       trait: 
     - hero: huyen_viem
       level: 196
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.16
       trait: 
     drops:
     - hero: hoa_tinh
@@ -16687,7 +16687,7 @@ MonoBehaviour:
       level: 198
       boss: 1
       evo: 1
-      buff: 0.95
+      buff: 1.48
       trait: lan_hoa_boss
     drops:
     - hero: lan_hoa
@@ -17503,13 +17503,13 @@ MonoBehaviour:
       level: 101
       boss: 0
       evo: 0
-      buff: 0.62
+      buff: 1.02
       trait: 
     - hero: linh_giap
       level: 101
       boss: 0
       evo: 0
-      buff: 0.62
+      buff: 1.02
       trait: 
     drops:
     - hero: khien_bac
@@ -17531,19 +17531,19 @@ MonoBehaviour:
       level: 104
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     - hero: linh_may
       level: 104
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     - hero: linh_khien
       level: 104
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     drops: []
   - id: 175
@@ -17558,13 +17558,13 @@ MonoBehaviour:
       level: 106
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     - hero: phi_thuong
       level: 106
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops:
     - hero: chien_than
@@ -17593,7 +17593,7 @@ MonoBehaviour:
       level: 109
       boss: 0
       evo: 0
-      buff: 1.13
+      buff: 1.71
       trait: 
     drops:
     - hero: chien_than
@@ -17615,13 +17615,13 @@ MonoBehaviour:
       level: 111
       boss: 0
       evo: 0
-      buff: 0.97
+      buff: 1.37
       trait: 
     - hero: linh_khien2
       level: 111
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops: []
   - id: 178
@@ -17636,19 +17636,19 @@ MonoBehaviour:
       level: 114
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     - hero: linh_may2
       level: 114
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     - hero: linh_giap2
       level: 114
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     drops:
     - hero: chien_than
@@ -17670,13 +17670,13 @@ MonoBehaviour:
       level: 117
       boss: 0
       evo: 0
-      buff: 0.77
+      buff: 1.17
       trait: 
     - hero: khien_bac
       level: 117
       boss: 0
       evo: 0
-      buff: 0.77
+      buff: 1.17
       trait: 
     drops:
     - hero: chien_than
@@ -17705,7 +17705,7 @@ MonoBehaviour:
       level: 119
       boss: 1
       evo: 1
-      buff: 0.87
+      buff: 1.26
       trait: 
     drops:
     - hero: thiet_phu
@@ -17727,13 +17727,13 @@ MonoBehaviour:
       level: 122
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     - hero: linh_giap2
       level: 122
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops: []
   - id: 182
@@ -17748,7 +17748,7 @@ MonoBehaviour:
       level: 124
       boss: 0
       evo: 0
-      buff: 1
+      buff: 1.58
       trait: 
     drops:
     - hero: thiet_phu
@@ -17770,13 +17770,13 @@ MonoBehaviour:
       level: 127
       boss: 0
       evo: 0
-      buff: 0.62
+      buff: 1.02
       trait: 
     - hero: linh_khien2
       level: 127
       boss: 0
       evo: 0
-      buff: 0.62
+      buff: 1.02
       trait: 
     drops:
     - hero: chien_than
@@ -17798,19 +17798,19 @@ MonoBehaviour:
       level: 129
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     - hero: linh_giap2
       level: 129
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     - hero: linh_may2
       level: 129
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     drops: []
   - id: 185
@@ -17825,13 +17825,13 @@ MonoBehaviour:
       level: 132
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     - hero: khien_bac
       level: 132
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops:
     - hero: thiet_phu
@@ -17860,7 +17860,7 @@ MonoBehaviour:
       level: 135
       boss: 0
       evo: 0
-      buff: 1.13
+      buff: 1.71
       trait: 
     drops:
     - hero: thiet_phu
@@ -17882,13 +17882,13 @@ MonoBehaviour:
       level: 137
       boss: 0
       evo: 0
-      buff: 0.97
+      buff: 1.37
       trait: 
     - hero: linh_may2
       level: 137
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops: []
   - id: 188
@@ -17903,19 +17903,19 @@ MonoBehaviour:
       level: 140
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     - hero: linh_giap2
       level: 140
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     - hero: linh_khien2
       level: 140
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     drops:
     - hero: thiet_phu
@@ -17937,13 +17937,13 @@ MonoBehaviour:
       level: 142
       boss: 0
       evo: 0
-      buff: 0.77
+      buff: 1.17
       trait: 
     - hero: chien_than
       level: 142
       boss: 0
       evo: 0
-      buff: 0.77
+      buff: 1.17
       trait: 
     drops:
     - hero: thiet_phu
@@ -17972,7 +17972,7 @@ MonoBehaviour:
       level: 145
       boss: 1
       evo: 1
-      buff: 0.67
+      buff: 1.06
       trait: tam_kiem_boss
     drops:
     - hero: tam_kiem
@@ -17994,13 +17994,13 @@ MonoBehaviour:
       level: 147
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     - hero: linh_khien2
       level: 147
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops: []
   - id: 192
@@ -18015,7 +18015,7 @@ MonoBehaviour:
       level: 149
       boss: 0
       evo: 0
-      buff: 1
+      buff: 1.58
       trait: 
     drops:
     - hero: tam_kiem
@@ -18037,13 +18037,13 @@ MonoBehaviour:
       level: 152
       boss: 0
       evo: 0
-      buff: 0.62
+      buff: 1.02
       trait: 
     - hero: linh_may2
       level: 152
       boss: 0
       evo: 0
-      buff: 0.62
+      buff: 1.02
       trait: 
     drops:
     - hero: thiet_phu
@@ -18065,19 +18065,19 @@ MonoBehaviour:
       level: 154
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     - hero: linh_khien2
       level: 154
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     - hero: linh_giap2
       level: 154
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     drops: []
   - id: 195
@@ -18092,13 +18092,13 @@ MonoBehaviour:
       level: 157
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     - hero: chien_than
       level: 157
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops:
     - hero: tam_kiem
@@ -18127,7 +18127,7 @@ MonoBehaviour:
       level: 159
       boss: 0
       evo: 0
-      buff: 1.13
+      buff: 1.71
       trait: 
     drops:
     - hero: tam_kiem
@@ -18149,13 +18149,13 @@ MonoBehaviour:
       level: 162
       boss: 0
       evo: 0
-      buff: 0.97
+      buff: 1.37
       trait: 
     - hero: linh_giap2
       level: 162
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops: []
   - id: 198
@@ -18170,19 +18170,19 @@ MonoBehaviour:
       level: 164
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     - hero: linh_khien2
       level: 164
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     - hero: linh_may2
       level: 164
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     drops:
     - hero: tam_kiem
@@ -18204,13 +18204,13 @@ MonoBehaviour:
       level: 167
       boss: 0
       evo: 0
-      buff: 0.77
+      buff: 1.17
       trait: 
     - hero: thiet_phu
       level: 167
       boss: 0
       evo: 0
-      buff: 0.77
+      buff: 1.17
       trait: 
     drops:
     - hero: tam_kiem
@@ -18239,7 +18239,7 @@ MonoBehaviour:
       level: 169
       boss: 1
       evo: 1
-      buff: 0.97
+      buff: 1.36
       trait: 
     drops:
     - hero: ung_thep
@@ -18261,13 +18261,13 @@ MonoBehaviour:
       level: 171
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     - hero: linh_may2
       level: 171
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops: []
   - id: 202
@@ -18282,7 +18282,7 @@ MonoBehaviour:
       level: 174
       boss: 0
       evo: 0
-      buff: 1
+      buff: 1.58
       trait: 
     drops:
     - hero: ung_thep
@@ -18304,13 +18304,13 @@ MonoBehaviour:
       level: 176
       boss: 0
       evo: 0
-      buff: 0.62
+      buff: 1.02
       trait: 
     - hero: linh_giap2
       level: 176
       boss: 0
       evo: 0
-      buff: 0.62
+      buff: 1.02
       trait: 
     drops:
     - hero: tam_kiem
@@ -18332,19 +18332,19 @@ MonoBehaviour:
       level: 179
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     - hero: linh_may2
       level: 179
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     - hero: linh_khien2
       level: 179
       boss: 0
       evo: 0
-      buff: 0.24
+      buff: 0.68
       trait: 
     drops: []
   - id: 205
@@ -18359,13 +18359,13 @@ MonoBehaviour:
       level: 181
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     - hero: thiet_phu
       level: 181
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops:
     - hero: ung_thep
@@ -18394,7 +18394,7 @@ MonoBehaviour:
       level: 183
       boss: 0
       evo: 0
-      buff: 1.13
+      buff: 1.71
       trait: 
     drops:
     - hero: ung_thep
@@ -18416,13 +18416,13 @@ MonoBehaviour:
       level: 186
       boss: 0
       evo: 0
-      buff: 0.97
+      buff: 1.37
       trait: 
     - hero: linh_khien2
       level: 186
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.97
       trait: 
     drops: []
   - id: 208
@@ -18437,19 +18437,19 @@ MonoBehaviour:
       level: 188
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     - hero: linh_may2
       level: 188
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     - hero: linh_giap2
       level: 188
       boss: 0
       evo: 0
-      buff: 0.29
+      buff: 0.73
       trait: 
     drops:
     - hero: ung_thep
@@ -18471,13 +18471,13 @@ MonoBehaviour:
       level: 191
       boss: 0
       evo: 0
-      buff: 0.77
+      buff: 1.17
       trait: 
     - hero: tam_kiem
       level: 191
       boss: 0
       evo: 0
-      buff: 0.77
+      buff: 1.17
       trait: 
     drops:
     - hero: ung_thep
@@ -18506,7 +18506,7 @@ MonoBehaviour:
       level: 193
       boss: 1
       evo: 1
-      buff: 0.8
+      buff: 1.29
       trait: kim_nghe_boss
     drops:
     - hero: kim_nghe
@@ -19350,19 +19350,19 @@ MonoBehaviour:
       level: 102
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     - hero: linh_chim
       level: 102
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     - hero: linh_ran
       level: 102
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     drops: []
   - id: 245
@@ -19377,13 +19377,13 @@ MonoBehaviour:
       level: 105
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     - hero: bom_la
       level: 105
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops:
     - hero: gio_loc
@@ -19412,7 +19412,7 @@ MonoBehaviour:
       level: 107
       boss: 0
       evo: 0
-      buff: 1.3
+      buff: 1.77
       trait: 
     drops:
     - hero: gio_loc
@@ -19434,13 +19434,13 @@ MonoBehaviour:
       level: 110
       boss: 0
       evo: 0
-      buff: 1.15
+      buff: 1.68
       trait: 
     - hero: linh_ran2
       level: 110
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops: []
   - id: 248
@@ -19455,19 +19455,19 @@ MonoBehaviour:
       level: 112
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     - hero: linh_chim2
       level: 112
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     - hero: linh_bo2
       level: 112
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     drops:
     - hero: gio_loc
@@ -19489,13 +19489,13 @@ MonoBehaviour:
       level: 115
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.48
       trait: 
     - hero: phong_linh
       level: 115
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.48
       trait: 
     drops:
     - hero: gio_loc
@@ -19524,7 +19524,7 @@ MonoBehaviour:
       level: 117
       boss: 1
       evo: 1
-      buff: 1.1
+      buff: 1.59
       trait: 
     drops:
     - hero: long_vuot
@@ -19546,13 +19546,13 @@ MonoBehaviour:
       level: 120
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     - hero: linh_bo2
       level: 120
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops: []
   - id: 252
@@ -19567,7 +19567,7 @@ MonoBehaviour:
       level: 122
       boss: 0
       evo: 0
-      buff: 1.17
+      buff: 1.64
       trait: 
     drops:
     - hero: long_vuot
@@ -19589,13 +19589,13 @@ MonoBehaviour:
       level: 125
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.33
       trait: 
     - hero: linh_ran2
       level: 125
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.33
       trait: 
     drops:
     - hero: gio_loc
@@ -19617,19 +19617,19 @@ MonoBehaviour:
       level: 127
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     - hero: linh_bo2
       level: 127
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     - hero: linh_chim2
       level: 127
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     drops: []
   - id: 255
@@ -19644,13 +19644,13 @@ MonoBehaviour:
       level: 130
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     - hero: phong_linh
       level: 130
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops:
     - hero: long_vuot
@@ -19679,7 +19679,7 @@ MonoBehaviour:
       level: 132
       boss: 0
       evo: 0
-      buff: 1.3
+      buff: 1.77
       trait: 
     drops:
     - hero: long_vuot
@@ -19701,13 +19701,13 @@ MonoBehaviour:
       level: 135
       boss: 0
       evo: 0
-      buff: 1.15
+      buff: 1.68
       trait: 
     - hero: linh_chim2
       level: 135
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops: []
   - id: 258
@@ -19722,19 +19722,19 @@ MonoBehaviour:
       level: 137
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     - hero: linh_bo2
       level: 137
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     - hero: linh_ran2
       level: 137
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     drops:
     - hero: long_vuot
@@ -19756,13 +19756,13 @@ MonoBehaviour:
       level: 140
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.48
       trait: 
     - hero: gio_loc
       level: 140
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.48
       trait: 
     drops:
     - hero: long_vuot
@@ -19791,7 +19791,7 @@ MonoBehaviour:
       level: 142
       boss: 1
       evo: 1
-      buff: 1
+      buff: 1.49
       trait: tho_hoang_boss
     drops:
     - hero: tho_hoang
@@ -19813,13 +19813,13 @@ MonoBehaviour:
       level: 145
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     - hero: linh_ran2
       level: 145
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops: []
   - id: 262
@@ -19834,7 +19834,7 @@ MonoBehaviour:
       level: 147
       boss: 0
       evo: 0
-      buff: 1.17
+      buff: 1.64
       trait: 
     drops:
     - hero: tho_hoang
@@ -19856,13 +19856,13 @@ MonoBehaviour:
       level: 150
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.33
       trait: 
     - hero: linh_chim2
       level: 150
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.33
       trait: 
     drops:
     - hero: long_vuot
@@ -19884,19 +19884,19 @@ MonoBehaviour:
       level: 152
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     - hero: linh_ran2
       level: 152
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     - hero: linh_bo2
       level: 152
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     drops: []
   - id: 265
@@ -19911,13 +19911,13 @@ MonoBehaviour:
       level: 154
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     - hero: gio_loc
       level: 154
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops:
     - hero: tho_hoang
@@ -19946,7 +19946,7 @@ MonoBehaviour:
       level: 157
       boss: 0
       evo: 0
-      buff: 1.3
+      buff: 1.77
       trait: 
     drops:
     - hero: tho_hoang
@@ -19968,13 +19968,13 @@ MonoBehaviour:
       level: 159
       boss: 0
       evo: 0
-      buff: 1.15
+      buff: 1.68
       trait: 
     - hero: linh_bo2
       level: 159
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops: []
   - id: 268
@@ -19989,19 +19989,19 @@ MonoBehaviour:
       level: 162
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     - hero: linh_ran2
       level: 162
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     - hero: linh_chim2
       level: 162
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     drops:
     - hero: tho_hoang
@@ -20023,13 +20023,13 @@ MonoBehaviour:
       level: 164
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.48
       trait: 
     - hero: long_vuot
       level: 164
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.48
       trait: 
     drops:
     - hero: tho_hoang
@@ -20058,7 +20058,7 @@ MonoBehaviour:
       level: 166
       boss: 1
       evo: 1
-      buff: 1.1
+      buff: 1.59
       trait: 
     drops:
     - hero: moc_tinh
@@ -20080,13 +20080,13 @@ MonoBehaviour:
       level: 169
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     - hero: linh_chim2
       level: 169
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops: []
   - id: 272
@@ -20101,7 +20101,7 @@ MonoBehaviour:
       level: 171
       boss: 0
       evo: 0
-      buff: 1.17
+      buff: 1.64
       trait: 
     drops:
     - hero: moc_tinh
@@ -20123,13 +20123,13 @@ MonoBehaviour:
       level: 174
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.33
       trait: 
     - hero: linh_bo2
       level: 174
       boss: 0
       evo: 0
-      buff: 0.8
+      buff: 1.33
       trait: 
     drops:
     - hero: tho_hoang
@@ -20151,19 +20151,19 @@ MonoBehaviour:
       level: 176
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     - hero: linh_chim2
       level: 176
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     - hero: linh_ran2
       level: 176
       boss: 0
       evo: 0
-      buff: 0.35
+      buff: 0.74
       trait: 
     drops: []
   - id: 275
@@ -20178,13 +20178,13 @@ MonoBehaviour:
       level: 178
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     - hero: long_vuot
       level: 178
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops:
     - hero: moc_tinh
@@ -20213,7 +20213,7 @@ MonoBehaviour:
       level: 181
       boss: 0
       evo: 0
-      buff: 1.3
+      buff: 1.77
       trait: 
     drops:
     - hero: moc_tinh
@@ -20235,13 +20235,13 @@ MonoBehaviour:
       level: 183
       boss: 0
       evo: 0
-      buff: 1.15
+      buff: 1.68
       trait: 
     - hero: linh_ran2
       level: 183
       boss: 0
       evo: 0
-      buff: 0.75
+      buff: 1.28
       trait: 
     drops: []
   - id: 278
@@ -20256,19 +20256,19 @@ MonoBehaviour:
       level: 185
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     - hero: linh_chim2
       level: 185
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     - hero: linh_bo2
       level: 185
       boss: 0
       evo: 0
-      buff: 0.4
+      buff: 0.79
       trait: 
     drops:
     - hero: moc_tinh
@@ -20290,13 +20290,13 @@ MonoBehaviour:
       level: 188
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.48
       trait: 
     - hero: tho_hoang
       level: 188
       boss: 0
       evo: 0
-      buff: 0.95
+      buff: 1.48
       trait: 
     drops:
     - hero: moc_tinh
@@ -20325,7 +20325,7 @@ MonoBehaviour:
       level: 190
       boss: 1
       evo: 1
-      buff: 0.95
+      buff: 1.3
       trait: thanh_long_boss
     drops:
     - hero: thanh_long
@@ -21119,7 +21119,7 @@ MonoBehaviour:
       level: 100
       boss: 0
       evo: 0
-      buff: 0.92
+      buff: 1.31
       trait: 
     drops:
     - hero: hat_de
@@ -21141,13 +21141,13 @@ MonoBehaviour:
       level: 102
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.93
       trait: 
     - hero: linh_khoan
       level: 102
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.93
       trait: 
     drops:
     - hero: phu_van
@@ -21169,19 +21169,19 @@ MonoBehaviour:
       level: 105
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     - hero: linh_ngua
       level: 105
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     - hero: linh_da
       level: 105
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     drops: []
   - id: 315
@@ -21196,13 +21196,13 @@ MonoBehaviour:
       level: 108
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     - hero: ho_khoan
       level: 108
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops:
     - hero: hat_de
@@ -21231,7 +21231,7 @@ MonoBehaviour:
       level: 111
       boss: 0
       evo: 0
-      buff: 1.05
+      buff: 1.44
       trait: 
     drops:
     - hero: hat_de
@@ -21253,13 +21253,13 @@ MonoBehaviour:
       level: 113
       boss: 0
       evo: 0
-      buff: 0.92
+      buff: 1.28
       trait: 
     - hero: linh_da2
       level: 113
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops: []
   - id: 318
@@ -21274,19 +21274,19 @@ MonoBehaviour:
       level: 116
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_ngua2
       level: 116
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_khoan2
       level: 116
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     drops:
     - hero: hat_de
@@ -21308,13 +21308,13 @@ MonoBehaviour:
       level: 118
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.08
       trait: 
     - hero: phu_van
       level: 118
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.08
       trait: 
     drops:
     - hero: hat_de
@@ -21343,7 +21343,7 @@ MonoBehaviour:
       level: 121
       boss: 1
       evo: 1
-      buff: 0.9
+      buff: 1.34
       trait: 
     drops:
     - hero: rua_nui
@@ -21365,13 +21365,13 @@ MonoBehaviour:
       level: 124
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     - hero: linh_khoan2
       level: 124
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops: []
   - id: 322
@@ -21386,7 +21386,7 @@ MonoBehaviour:
       level: 126
       boss: 0
       evo: 0
-      buff: 0.92
+      buff: 1.31
       trait: 
     drops:
     - hero: rua_nui
@@ -21408,13 +21408,13 @@ MonoBehaviour:
       level: 129
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.93
       trait: 
     - hero: linh_da2
       level: 129
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.93
       trait: 
     drops:
     - hero: hat_de
@@ -21436,19 +21436,19 @@ MonoBehaviour:
       level: 131
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     - hero: linh_khoan2
       level: 131
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     - hero: linh_ngua2
       level: 131
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     drops: []
   - id: 325
@@ -21463,13 +21463,13 @@ MonoBehaviour:
       level: 134
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     - hero: phu_van
       level: 134
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops:
     - hero: rua_nui
@@ -21498,7 +21498,7 @@ MonoBehaviour:
       level: 137
       boss: 0
       evo: 0
-      buff: 1.05
+      buff: 1.44
       trait: 
     drops:
     - hero: rua_nui
@@ -21520,13 +21520,13 @@ MonoBehaviour:
       level: 139
       boss: 0
       evo: 0
-      buff: 0.92
+      buff: 1.28
       trait: 
     - hero: linh_ngua2
       level: 139
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops: []
   - id: 328
@@ -21541,19 +21541,19 @@ MonoBehaviour:
       level: 142
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_khoan2
       level: 142
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_da2
       level: 142
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     drops:
     - hero: rua_nui
@@ -21575,13 +21575,13 @@ MonoBehaviour:
       level: 144
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.08
       trait: 
     - hero: hat_de
       level: 144
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.08
       trait: 
     drops:
     - hero: rua_nui
@@ -21610,7 +21610,7 @@ MonoBehaviour:
       level: 147
       boss: 1
       evo: 1
-      buff: 0.4
+      buff: 0.84
       trait: ho_kim_cuong_boss
     drops:
     - hero: ho_kim_cuong
@@ -21632,13 +21632,13 @@ MonoBehaviour:
       level: 149
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     - hero: linh_da2
       level: 149
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops: []
   - id: 332
@@ -21653,7 +21653,7 @@ MonoBehaviour:
       level: 152
       boss: 0
       evo: 0
-      buff: 0.92
+      buff: 1.31
       trait: 
     drops:
     - hero: ho_kim_cuong
@@ -21675,13 +21675,13 @@ MonoBehaviour:
       level: 154
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.93
       trait: 
     - hero: linh_ngua2
       level: 154
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.93
       trait: 
     drops:
     - hero: rua_nui
@@ -21703,19 +21703,19 @@ MonoBehaviour:
       level: 157
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     - hero: linh_da2
       level: 157
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     - hero: linh_khoan2
       level: 157
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     drops: []
   - id: 335
@@ -21730,13 +21730,13 @@ MonoBehaviour:
       level: 159
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     - hero: hat_de
       level: 159
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops:
     - hero: ho_kim_cuong
@@ -21765,7 +21765,7 @@ MonoBehaviour:
       level: 162
       boss: 0
       evo: 0
-      buff: 1.05
+      buff: 1.44
       trait: 
     drops:
     - hero: ho_kim_cuong
@@ -21787,13 +21787,13 @@ MonoBehaviour:
       level: 164
       boss: 0
       evo: 0
-      buff: 0.92
+      buff: 1.28
       trait: 
     - hero: linh_khoan2
       level: 164
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops: []
   - id: 338
@@ -21808,19 +21808,19 @@ MonoBehaviour:
       level: 167
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_da2
       level: 167
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_ngua2
       level: 167
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     drops:
     - hero: ho_kim_cuong
@@ -21842,13 +21842,13 @@ MonoBehaviour:
       level: 169
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.08
       trait: 
     - hero: rua_nui
       level: 169
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.08
       trait: 
     drops:
     - hero: ho_kim_cuong
@@ -21877,7 +21877,7 @@ MonoBehaviour:
       level: 172
       boss: 1
       evo: 1
-      buff: 1.1
+      buff: 1.54
       trait: 
     drops:
     - hero: cu_phu
@@ -21899,13 +21899,13 @@ MonoBehaviour:
       level: 174
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     - hero: linh_ngua2
       level: 174
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops: []
   - id: 342
@@ -21920,7 +21920,7 @@ MonoBehaviour:
       level: 177
       boss: 0
       evo: 0
-      buff: 0.92
+      buff: 1.31
       trait: 
     drops:
     - hero: cu_phu
@@ -21942,13 +21942,13 @@ MonoBehaviour:
       level: 179
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.93
       trait: 
     - hero: linh_khoan2
       level: 179
       boss: 0
       evo: 0
-      buff: 0.57
+      buff: 0.93
       trait: 
     drops:
     - hero: ho_kim_cuong
@@ -21970,19 +21970,19 @@ MonoBehaviour:
       level: 181
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     - hero: linh_ngua2
       level: 181
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     - hero: linh_da2
       level: 181
       boss: 0
       evo: 0
-      buff: 0.2
+      buff: 0.55
       trait: 
     drops: []
   - id: 345
@@ -21997,13 +21997,13 @@ MonoBehaviour:
       level: 184
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     - hero: rua_nui
       level: 184
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops:
     - hero: cu_phu
@@ -22032,7 +22032,7 @@ MonoBehaviour:
       level: 186
       boss: 0
       evo: 0
-      buff: 1.05
+      buff: 1.44
       trait: 
     drops:
     - hero: cu_phu
@@ -22054,13 +22054,13 @@ MonoBehaviour:
       level: 189
       boss: 0
       evo: 0
-      buff: 0.92
+      buff: 1.28
       trait: 
     - hero: linh_da2
       level: 189
       boss: 0
       evo: 0
-      buff: 0.52
+      buff: 0.88
       trait: 
     drops: []
   - id: 348
@@ -22075,19 +22075,19 @@ MonoBehaviour:
       level: 191
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_ngua2
       level: 191
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     - hero: linh_khoan2
       level: 191
       boss: 0
       evo: 0
-      buff: 0.25
+      buff: 0.6
       trait: 
     drops:
     - hero: cu_phu
@@ -22109,13 +22109,13 @@ MonoBehaviour:
       level: 194
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.08
       trait: 
     - hero: ho_kim_cuong
       level: 194
       boss: 0
       evo: 0
-      buff: 0.72
+      buff: 1.08
       trait: 
     drops:
     - hero: cu_phu
@@ -22144,7 +22144,7 @@ MonoBehaviour:
       level: 196
       boss: 1
       evo: 1
-      buff: 0.55
+      buff: 1.05
       trait: giap_nham_boss
     drops:
     - hero: giap_nham

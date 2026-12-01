@@ -91,12 +91,15 @@ namespace PokiClash
         //  - Dissolve: tia mảnh lại, vỡ khúc (tan theo nhiễu), mảnh xoắn rơi, toé + nền đất đọng lại.
         // Ở đây: cùng hợp đồng giờ của NTiaShader / TiaFb (đầu tia vươn tVuon từ tTu, giữ tBan, đuôi rời miệng chạy tới đích với vChay);
         // gyGoc / gyDich: mặt đất dưới người bắn / dưới đối thủ (vệt nước trượt nằm trên đường đất nối hai chân).
-        void NLaser(Func<Vector2> goc, Func<Vector2> dich, float day, float tTu, float tBan, int g, float nongK, float trungK, float gyGoc, float gyDich)
+        // tVuonEp > 0 (2026-12-01, Thủy Pháo Hải Đăng có quả cầu đi đầu tia): đầu tia vươn đúng chừng này giây theo headFn(x) (x = 0..1 của
+        // thời gian vươn; null = EaseOut), bỏ mũ lưỡi liềm ở đầu (quả cầu thay chỗ đó). Mặc định 0: như cũ.
+        void NLaser(Func<Vector2> goc, Func<Vector2> dich, float day, float tTu, float tBan, int g, float nongK, float trungK, float gyGoc, float gyDich,
+            float tVuonEp = 0, Func<float, float> headFn = null)
         {
             var g0 = goc();
             var h0 = dich();
             float dai = Mathf.Max(20, (h0 - g0).magnitude);
-            float tVuon = Mathf.Clamp(dai / 2600f, 0.07f, 0.14f);
+            float tVuon = tVuonEp > 0 ? tVuonEp : Mathf.Clamp(dai / 2600f, 0.07f, 0.14f);
             float tHitL = tTu + tVuon, tEnd = tHitL + tBan;
             float vChay = Mathf.Max(380, dai / 0.32f), tDuoi = dai / vChay;
             float sd = NSeed();
@@ -110,7 +113,8 @@ namespace PokiClash
                 float L = Mathf.Max(1, dv.magnitude);
                 var u = dv / L;
                 var n = new Vector2(-u.y, u.x);
-                float head = a < tTu ? 0 : Mathf.Min(1, EaseOut((a - tTu) / tVuon));
+                float xv = Mathf.Clamp01((a - tTu) / tVuon);
+                float head = a < tTu ? 0 : Mathf.Min(1, headFn != null ? headFn(xv) : EaseOut(xv));
                 float tail = a < tEnd ? 0 : Mathf.Clamp01((a - tEnd) / tDuoi);
                 if (head <= tail + 0.002f) return;
                 float sw;
@@ -137,7 +141,7 @@ namespace PokiClash
                 NTube(g, 4.0f, 0, 1f, 1.7f, cut, sd + 3);                           // vỏ ngoài
                 NTube(g, 4.12f, 1, 0.56f, 2.3f, cut, sd + 7);                       // lõi sáng
                 NTube(g, 4.2f, 2, 0.78f, 2.9f, cut, sd + 11);                       // vệt bọt trôi
-                if (a >= tTu && a < tHitL) // mũ lưỡi liềm ở đầu tia đang phóng (Cast: TwirlingWater trên mũ)
+                if (a >= tTu && a < tHitL && tVuonEp <= 0) // mũ lưỡi liềm ở đầu tia đang phóng (Cast: TwirlingWater trên mũ)
                 {
                     var hp = o + u * (s1 * L);
                     float k = (a - tTu) / tVuon;
@@ -352,24 +356,25 @@ namespace PokiClash
         static Vector2 NHuong(float angUi) => new Vector2(Mathf.Cos(angUi * Mathf.Deg2Rad), -Mathf.Sin(angUi * Mathf.Deg2Rad));
 
         // toé lớn ở thân (NSplash): R = 0,62 tH × sc; back = về phía đòn tới
-        void GSplash(Vector2 c, float sc, float ground, float tH, int g, Vector2? dir)
+        // pal (2026-12-01): bảng màu shader cho mọi mảnh (0 nước lam như cũ; HatNuocFx.PalMuc mực tím của Bát Trảo)
+        void GSplash(Vector2 c, float sc, float ground, float tH, int g, Vector2? dir, int pal = 0)
         {
             float d = dir.HasValue && Mathf.Abs(dir.Value.x) > 0.01f ? Mathf.Sign(dir.Value.x) : U(0, 1) < 0.5f ? -1 : 1;
             var back = new Vector2(-d, -0.8f).normalized;
             float R = 0.62f * tH * sc, ab = NAng(back);
-            NFbPhat(g, 6.2f, c, Vector2.zero, 0.13f, NFb.ChopTron, 0.9f * R, 1.4f * R, U(0, 360), 0.3f, 0.2f);
-            NFbPhat(g, 5.2f, c + Len * (0.15f * R), Vector2.zero, 0.5f, NFb.ToeGiua, 1.5f * R, 1.9f * R, 0, 0.3f, 0.02f, 0, d > 0);
+            NFbPhat(g, 6.2f, c, Vector2.zero, 0.13f, NFb.ChopTron, 0.9f * R, 1.4f * R, U(0, 360), 0.3f, 0.2f, 0, false, 0, 0, 0, 0, null, 0.8f, pal);
+            NFbPhat(g, 5.2f, c + Len * (0.15f * R), Vector2.zero, 0.5f, NFb.ToeGiua, 1.5f * R, 1.9f * R, 0, 0.3f, 0.02f, 0, d > 0, 0, 0, 0, 0, null, 0.8f, pal);
             for (int i = 0; i < 2; i++)
             {
                 float an = ab + (i == 0 ? 1 : -1) * U(10, 35);
                 var h = NHuong(an);
                 NFbPhat(g, 5.6f, c + h * (0.5f * R), h * U(60, 140), U(0.28f, 0.36f), i == 0 ? NFb.ToeNgangA : NFb.ToeNgangB, 1.3f * R, 1.7f * R, an,
-                    0.3f, 0.04f);
+                    0.3f, 0.04f, 0, false, 0, 0, 0, 0, null, 0.8f, pal);
             }
             for (int i = 0; i < 3; i++)
             {
                 var v = new Vector2(-d * U(80, 280), -U(120, 320));
-                NFbPhat(g, 5.4f, c + U2(-0.2f, 0.2f) * R, v, U(0.5f, 0.62f), NFb.Toe, 0.35f * R, 0.75f * R, U(0, 360), 0.3f, 0, 0, false, 700, 1.5f);
+                NFbPhat(g, 5.4f, c + U2(-0.2f, 0.2f) * R, v, U(0.5f, 0.62f), NFb.Toe, 0.35f * R, 0.75f * R, U(0, 360), 0.3f, 0, 0, false, 700, 1.5f, 0, 0, null, 0.8f, pal);
             }
             float sq = Mathf.Sqrt(Mathf.Max(0.2f, sc));
             for (int i = 0; i < 14; i++)
@@ -377,39 +382,42 @@ namespace PokiClash
                 float an = ab + U(-70, 70);
                 var v = NHuong(an) * (U(220, 480) * sq);
                 float r = U(2.6f, 4.6f) * sq;
-                NFbPhat(g, 5.9f, c + U2(-6, 6), v, U(0.42f, 0.62f), NFb.Giot, r * 1.8f, r, NAng(v), 0.35f, 0.1f, 0, false, 900, 0, 0, 0.6f);
+                NFbPhat(g, 5.9f, c + U2(-6, 6), v, U(0.42f, 0.62f), NFb.Giot, r * 1.8f, r, NAng(v), 0.35f, 0.1f, 0, false, 900, 0, 0, 0.6f, null, 0.8f, pal);
             }
             var gp = new Vector2(c.x, ground);
-            NFbPhat(Front, 3.3f, gp + Len * (0.32f * R), Vector2.zero, 0.55f, NFb.ToeDat, 1.5f * R, 1.8f * R, 0, 0.3f, 0, 0, d < 0);
-            NFbPhat(Floor, 2.1f, gp, Vector2.zero, 0.75f, NFb.ChamDat, 0.6f * R, 1.6f * R, 0, 0.3f, 0, 1, false, 0, 0, 0, 0.32f);
+            NFbPhat(Front, 3.3f, gp + Len * (0.32f * R), Vector2.zero, 0.55f, NFb.ToeDat, 1.5f * R, 1.8f * R, 0, 0.3f, 0, 0, d < 0, 0, 0, 0, 0, null, 0.8f, pal);
+            NFbPhat(Floor, 2.1f, gp, Vector2.zero, 0.75f, NFb.ChamDat, 0.6f * R, 1.6f * R, 0, 0.3f, 0, 1, false, 0, 0, 0, 0.32f, null, 0.8f, pal);
         }
 
         // trúng nhỏ ở thân (NTrung): toé trúng flipbook + toé ngang ngược hướng tới + giọt
-        P GTrung(Vector2 c, float h, Vector2? dir, int g)
+        // pal (2026-12-01): bảng màu shader (0 nước lam như cũ; HatNuocFx.PalMuc mực tím)
+        P GTrung(Vector2 c, float h, Vector2? dir, int g, int pal = 0)
         {
             float d = dir.HasValue && Mathf.Abs(dir.Value.x) > 0.01f ? Mathf.Sign(dir.Value.x) : U(0, 1) < 0.5f ? -1 : 1;
             var back = new Vector2(-d, -0.85f).normalized;
             float R = 0.55f * h, ab = NAng(back);
-            var p = NFbPhat(g, 5.3f, c + back * (0.1f * R), Vector2.zero, 0.42f, NFb.ToeTrung, 1.3f * R, 1.7f * R, 0, 0.3f, 0.02f, 0, d > 0); // texture toé chéo lên phải
-            NFbPhat(g, 6.1f, c, Vector2.zero, 0.11f, NFb.ChopTron, 0.7f * R, 1.1f * R, U(0, 360), 0.3f, 0.2f);
+            var p = NFbPhat(g, 5.3f, c + back * (0.1f * R), Vector2.zero, 0.42f, NFb.ToeTrung, 1.3f * R, 1.7f * R, 0, 0.3f, 0.02f, 0, d > 0, 0, 0, 0, 0, null, 0.8f, pal); // texture toé chéo lên phải
+            NFbPhat(g, 6.1f, c, Vector2.zero, 0.11f, NFb.ChopTron, 0.7f * R, 1.1f * R, U(0, 360), 0.3f, 0.2f, 0, false, 0, 0, 0, 0, null, 0.8f, pal);
             float an0 = ab + U(-15, 15);
             var h0 = NHuong(an0);
-            NFbPhat(g, 5.5f, c + h0 * (0.4f * R), h0 * U(50, 110), 0.3f, NFb.ToeNgangC, 1.1f * R, 1.5f * R, an0 + 180, 0.3f, 0.03f); // ToeNgangC toé về −x
+            NFbPhat(g, 5.5f, c + h0 * (0.4f * R), h0 * U(50, 110), 0.3f, NFb.ToeNgangC, 1.1f * R, 1.5f * R, an0 + 180, 0.3f, 0.03f, 0, false, 0, 0, 0, 0, null, 0.8f, pal); // ToeNgangC toé về −x
             for (int i = 0; i < 8; i++)
             {
                 float an = ab + U(-60, 60);
                 var v = NHuong(an) * U(180, 380);
                 float r = U(2.2f, 3.6f);
-                NFbPhat(g, 5.9f, c + U2(-4, 4), v, U(0.35f, 0.55f), NFb.Giot, r * 1.7f, r, NAng(v), 0.35f, 0.1f, 0, false, 900, 0, 0, 0.6f);
+                NFbPhat(g, 5.9f, c + U2(-4, 4), v, U(0.35f, 0.55f), NFb.Giot, r * 1.7f, r, NAng(v), 0.35f, 0.1f, 0, false, 900, 0, 0, 0.6f, null, 0.8f, pal);
             }
             return p;
         }
 
         // vương miện nước toé từ đất (NToe): toé đất lớn (GroundSplash 5x5) + vòng gợn chấm; trả hạt toé
-        P GToe(Vector2 feet, float h, int g)
+        // pal (2026-12-01): bảng màu shader (0 nước lam như cũ; HatNuocFx.PalMuc mực tím)
+        P GToe(Vector2 feet, float h, int g, int pal = 0)
         {
-            var p = NFbPhat(g, 3.3f, feet + Len * (0.4f * h), Vector2.zero, 0.6f, NFb.ToeDatLon, 1.1f * h, 1.35f * h, 0, 0.3f, 0.02f, 0, U(0, 1) < 0.5f);
-            NFbPhat(Floor, 2.1f, feet, Vector2.zero, 0.7f, NFb.ChamDat, 0.4f * h, 1.1f * h, 0, 0.3f, 0, 1, false, 0, 0, 0, 0.32f);
+            var p = NFbPhat(g, 3.3f, feet + Len * (0.4f * h), Vector2.zero, 0.6f, NFb.ToeDatLon, 1.1f * h, 1.35f * h, 0, 0.3f, 0.02f, 0, U(0, 1) < 0.5f, 0, 0,
+                0, 0, null, 0.8f, pal);
+            NFbPhat(Floor, 2.1f, feet, Vector2.zero, 0.7f, NFb.ChamDat, 0.4f * h, 1.1f * h, 0, 0.3f, 0, 1, false, 0, 0, 0, 0.32f, null, 0.8f, pal);
             return p;
         }
 
@@ -501,20 +509,22 @@ namespace PokiClash
 
         // cột nước mạch phun (thêm vào NXoayShader lúc phụt): 2–3 cột nước dựng flipbook (VerticalSplash 4x4) quanh cột shader, toé đất lớn
         // ở chân, toé thường bay từ đỉnh
-        void GCotPhun(Vector2 Cc, float tH)
+        // pal (2026-12-01): bảng màu shader (0 nước lam như cũ; HatNuocFx.PalMuc cột mực tím)
+        void GCotPhun(Vector2 Cc, float tH, int pal = 0)
         {
             for (int i = 0; i < 3; i++)
             {
                 float w = (i == 0 ? 0.75f : U(0.45f, 0.6f)) * tH;
                 var p = Cc + new Vector2(i == 0 ? 0 : (i == 1 ? -1 : 1) * U(0.18f, 0.3f) * tH, 0);
                 NFbPhat(i == 0 ? Front : Back, 3.15f, p + Len * (0.8f * w), Vector2.zero, U(0.55f, 0.7f), NFb.CotDung, w, w * 1.05f, 0, 0.3f, 0.04f, 0,
-                    U(0, 1) < 0.5f);
+                    U(0, 1) < 0.5f, 0, 0, 0, 0, null, 0.8f, pal);
             }
-            NFbPhat(Front, 3.3f, Cc + Len * (0.38f * tH), Vector2.zero, 0.6f, NFb.ToeDatLon, 1.0f * tH, 1.25f * tH, 0, 0.3f, 0.02f, 0, U(0, 1) < 0.5f);
+            NFbPhat(Front, 3.3f, Cc + Len * (0.38f * tH), Vector2.zero, 0.6f, NFb.ToeDatLon, 1.0f * tH, 1.25f * tH, 0, 0.3f, 0.02f, 0, U(0, 1) < 0.5f, 0, 0, 0, 0,
+                null, 0.8f, pal);
             for (int i = 0; i < 4; i++)
             {
                 var v = new Vector2(U(-200, 200), -U(250, 420));
-                NFbPhat(Front, 5.4f, Cc + Len * (1.3f * tH), v, U(0.55f, 0.7f), NFb.Toe, 0.2f * tH, 0.42f * tH, U(0, 360), 0.3f, 0, 0, false, 800, 1);
+                NFbPhat(Front, 5.4f, Cc + Len * (1.3f * tH), v, U(0.55f, 0.7f), NFb.Toe, 0.2f * tH, 0.42f * tH, U(0, 360), 0.3f, 0, 0, false, 800, 1, 0, 0, null, 0.8f, pal);
             }
         }
 

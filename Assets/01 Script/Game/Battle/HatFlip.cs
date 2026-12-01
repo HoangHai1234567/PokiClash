@@ -53,6 +53,7 @@ namespace PokiClash
             { "phun", new FbDef(47, 512, 295, 0.024f, 0.425f, false) },    // phun lửa: mép đầu vươn từ miệng (0,75 s), giữ, đứt khỏi miệng 1,27 s, vỡ mảnh; neo miệng, phun sang PHẢI
             { "kim_lua", new FbDef(12, 298, 54, 0.691f, 0.5f, true) },     // kim lửa xoắn (lặp), mũi về +x
             { "duoi_lua", new FbDef(27, 228, 240, 0.5f, 0.31f, false, 24, 1, 0) }, // hạt vệt đuôi cầu lửa: cụm lửa đậm → khói; neo tâm cụm lúc sinh
+            { "trung_trang", new FbDef(24, 240, 252, 0.5f, 0.5f, false) }, // bông toé trắng lúc trúng đòn (StageView.NhunTrung, game juice 2026-11-19): khung có sẵn từ lâu nhưng thiếu dòng này nên chưa từng hiện; người dùng bật 2026-12-01 cho mọi tướng
             { "nuoc_toe", new FbDef(24, 272, 226, 0.5f, 0.01f, false) },    // vương miện nước toé từ đất
             { "song_nuoc", new FbDef(24, 248, 205, 0.5f, 0.01f, false) },   // sóng dâng, cuộn, đổ sang PHẢI
             { "trung_nuoc", new FbDef(24, 256, 274, 0.525f, 0.47f, false) },// nước trúng đích: tia tới từ TRÁI

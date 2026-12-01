@@ -8,9 +8,9 @@
 - Giáo: slot `wuqi_01` trên xương gốc `wuqi_01` (con của `bone`, IK của họ đã nướng). Clip tự dựng đặt giáo THEO TAY (`giao_theo_tay`):
   điểm nắm trong hệ bàn tay ↔ điểm đó trong hệ giáo lấy ở khung nguồn, góc giáo đặt theo thế giới → giáo không tuột khỏi tay.
 - Clip: idle (idle_01 + mào lông lay thêm), walk (run_01), hit (hit_01), die (die_01 + mờ dần) = của họ. attack = skill_01_1 + lao tới
-  (đỉnh lao đúng khung đâm). cast = ném giáo: lấy đà, phóng; giáo bay `giao_bay` trên `ten_0` con của `fly_0` (game dời `far`, co quãng,
-  xoay theo hướng bay); giáo mọc lại trong tay. skill = giơ giáo (skill_01_2) gọi kim sắt, dậm giáo xuống đất (skill_02); kim sắt do code.
-  appear = nhảy từ ngoài vào sàn, lộn trên không (open_01), đáp.
+  (đỉnh lao đúng khung đâm). cast = TRIỆU HỒI giáo mini (2026-12-01, thay bản ném giáo): giơ giáo (skill_01_2) rồi chỉ giáo về đối thủ
+  (dáng đâm của skill_01_1, không lao), giáo LUÔN trong tay; giáo mini + vệt bay do code (HatGiao.cs). skill = giơ giáo (skill_01_2) gọi
+  kim sắt, dậm giáo xuống đất (skill_02); kim sắt do code. appear = nhảy từ ngoài vào sàn, lộn trên không (open_01), đáp.
 
     chien_sat_rig.py                         dựng, xuất inbox/chien_sat_1/rig/
     chien_sat_rig.py soi <clip> <giây,..> [tỉ lệ]   khung lớn nền xám → rig/soi_<clip>.png
@@ -58,10 +58,20 @@ FPS = 30.0
 TAY = ("xiaobi_r_02", "xiaobi_r_01", "sizhi_01", "damz_01")      # slot bàn tay có bản _t (trước mặt nạ) cho open_01
 WG = {b["name"]: np.array([[b["a"], b["b"], b["x"]], [b["c"], b["d"], b["y"]], [0, 0, 1.0]]) for b in AG["bones"]}
 L0 = S["idle_01"]["frames"][0]["l"]
-GIU_DICH = 0.4                # sau khi tới đích, xương giáo bay ở lại đích (đã ẩn) chừng này giây
-TRE_TRUNG = 0.012             # khung trúng đặt SAU khung giáo tắt hẳn (game giữ dáng ở khung trúng; xem cung_lua_rig.py)
 NANG_VAI = 26.0              # dạng 2: đỉnh giáp vai gần nhô quá mép trên khiên chừng này đơn vị (như concept B)
-NEO_BAY = 0.62                # giáo bay: điểm neo (đi tới tâm đối thủ) ở 62 % thân giáo tính từ chuôi → mũi cắm sâu qua tâm
+# CHIÊU MANA "triệu hồi giáo mini" (cast): mốc (giây từ đầu clip). Code HatGiao.cs (NGiaoNem) dùng CÙNG các số này (GiaoLead, GiaoTrieu,
+# GiaoChi, GiaoPhong, GiaoBay, GiaoCach), co theo giờ trúng của clip: đổi ở đây thì sửa bên đó.
+N_MINI = 3 if DANG == 1 else 5    # số giáo mini (dạng 2 nhiều hơn)
+C_VUNG = 0.22                 # vung giáo tới, thụp người lấy đà xong (skill_01_2 0 → 0,20, chậm hơn họ chút)
+C_DUNG = 0.38                 # bật lên, giáo dựng cao xong (họ trôi 0,20 → 0,40 rồi nhảy bậc sang 0,467 trong một khung: thay bằng pha 0,16 s)
+C_TRIEU = 0.31                # giáo mini bắt đầu hiện (mũi giáo đang dựng lên)
+C_CHI0, C_CHI1 = 0.58, 0.71   # bổ giáo xuống CHỈ về đối thủ (nhanh, 4 khung)
+C_PHONG = 0.69                # giáo mini đầu rời đội hình (đúng lúc giáo chỉ tới)
+C_BAY = 0.20                  # giây bay của mỗi giáo mini
+C_CACH = 0.07                 # cách nhau giữa hai giáo phóng
+C_TRUNG = C_PHONG + C_BAY     # giáo mini đầu găm (khung trúng của clip)
+C_HET = C_PHONG + (N_MINI - 1) * C_CACH + 0.18   # giữ thế chỉ tới đây (giáo cuối đã rời đội hình)
+D_CAST = C_HET + 0.48
 
 
 # ---------------------------------------------------------------- chuyển động của họ (mẫu khung, đã áp ràng buộc)
@@ -307,46 +317,19 @@ def dung():
                 gan(s_ + "_t", by[s_], an=True)
     if MOI:
         lm = np.linalg.solve(Wi["wuqi_03"], np.array([*MOI["_giao"]["mui_w"], 1.0]))[:2]       # mũi giáo mới (dài hơn)
-    sk.xuong("mui_giao", "wuqi_03", float(lm[0]), float(lm[1]))                        # mũi giáo gắn tay: chỗ VFX bám (gọi kim, chỗ dậm)
-
-    # ---- giáo bay (cast): ảnh giáo nằm theo +x (chuôi → mũi), neo ở NEO_BAY thân giáo
+    sk.xuong("mui_giao", "wuqi_03", float(lm[0]), float(lm[1]))                        # mũi giáo gắn tay: chỗ VFX bám (gọi kim, chỗ dậm;
+    #                                                                                    cast: game.muzzle = mũi giáo ở khung trúng, chỗ "ra lệnh")
+    # 2026-12-01: bỏ giáo bay của bản ném giáo (xương far / fly_0 / ten_0, slot giao_bay): giáo luôn trong tay, giáo mini do code vẽ
     cao = float(max(sk.atts["guan_01"]["guan_01"]["V"][:, 1].max(), sk.atts["hujing_01"]["hujing_01"]["V"][:, 1].max()))
-    sk.xuong("far", "root", 0.9 * cao + 140.0, 0.45 * cao)
-    sk.xuong("fly_0", "root", 0.0, 0.0)
-    sk.xuong("ten_0", "fly_0", 0.0, 0.0)
-    if MOI:                                                                             # dạng 2: ảnh giáo mới
-        gq = MOI["_giao"]
-        wr, hr = gq["wh"]
-        imw = anh_cua("giao")
-        goc_px = np.array([[0, 0], [wr, 0], [wr, hr], [0, hr]], float)
-        neo_q = gq["c2"] + NEO_BAY * (gq["m2"] - gq["c2"])
-        Vb = np.array([[np.dot(np.array([p[0], -p[1]]) - neo_q, gq["aq"]) * gq["s"], np.dot(np.array([p[0], -p[1]]) - neo_q, gq["nq"]) * gq["s"]]
-                       for p in goc_px])
-        ten_bay = "giao"
-        kg = gq["s"]
-        neo, chuoi_px, u = neo_q, gq["c2"], gq["aq"]
-    else:
-        imw = anh_cua("wuqi_01")
-        wr, hr = imgs_ho["wuqi_01"].size
-        kg = float(np.hypot(*Mg[0]))                                                    # đơn vị thế giới cho mỗi px ảnh vùng
-        u = (mui_px - chuoi_px) / np.hypot(*(mui_px - chuoi_px))
-        n_ = np.array([-u[1], u[0]])
-        neo = chuoi_px + NEO_BAY * (mui_px - chuoi_px)
-        goc_px = np.array([[0, 0], [wr, 0], [wr, hr], [0, hr]], float)
-        Vb = np.array([[np.dot(p - neo, u) * kg, -np.dot(p - neo, n_) * kg] for p in goc_px])
-        ten_bay = "wuqi_01"
-    sk.slot("giao_bay", "ten_0", ten_bay, an=True)
-    sk.atts["giao_bay"][ten_bay] = {"type": "mesh", "path": ten_bay, "uv": goc_px / np.array([wr, hr], float),
-                                    "tris": np.array([[0, 1, 2], [0, 2, 3]]), "hull": 4, "V": Vb,
-                                    "verts": [[("ten_0", float(v[0]), float(v[1]), 1.0)] for v in Vb], "width": imw.width, "height": imw.height}
-    for e, m in (("dam", "mũi giáo đâm tới"), ("trung", "khung trúng"), ("nem", "giáo rời tay (ném)"), ("moc", "giáo mọc lại trong tay"),
-                 ("giuong", "giơ giáo lên"), ("trieu_hoi", "bắt đầu gọi kim sắt (VFX sinh kim trên đầu)"), ("dam_dat", "giáo dậm xuống đất"),
-                 ("phong_kim", "kim sắt lao vào đối thủ (code lái)"), ("dap_dat", "chạm đất"), ("nga", "ngã gục")):
+    for e, m in (("dam", "mũi giáo đâm tới"), ("trung", "khung trúng"),
+                 ("giuong", "giơ giáo lên"), ("trieu_hoi", "chiêu mana: giáo mini bắt đầu hiện / chiêu cuối: bắt đầu gọi kim sắt"),
+                 ("chi", "chiêu mana: bổ giáo xuống chỉ về đối thủ"), ("phong", "chiêu mana: giáo mini đầu rời đội hình (code lái)"),
+                 ("dam_dat", "giáo dậm xuống đất"), ("phong_kim", "kim sắt lao vào đối thủ (code lái)"), ("dap_dat", "chạm đất"), ("nga", "ngã gục")):
         sk.su_kien(e, m)
     tk = sk.tom_tat()
     print(f"{tk['xuong']} xương, {tk['slot']} slot, {tk['dinh']} đỉnh; chiều cao game {cao:.0f}")
     dai_giao = float(np.hypot(*(lm - lc)))
-    return sk, dict(cao=cao, lm=lm, lc=lc, dai=dai_giao, neo_s=float(np.dot(neo - chuoi_px, u) * kg), kg=kg)
+    return sk, dict(cao=cao, lm=lm, lc=lc, dai=dai_giao)
 
 
 # ---------------------------------------------------------------- tiện ích
@@ -359,24 +342,6 @@ def dat_tg(sk, P, b, Mdes, W=None):
     goc = math.degrees(math.atan2(Lp[1, 0], Lp[0, 0])) - bb["rot"]
     goc -= 360.0 * round((goc - g[2]) / 360.0)
     g[0], g[1], g[2] = float(Lp[0, 2] - bb["x"]), float(Lp[1, 2] - bb["y"]), goc
-
-
-def bay(sk, P, A, lech, q, goc0=None):
-    """giáo bay ở quãng q (0..1) từ điểm A (thế giới, chỗ rời tay) tới far + lech; goc0: góc lúc rời tay (xoay dần sang hướng bay)."""
-    far = sk.W0["far"][:2, 2]
-    d = far + np.array(lech) - A
-    an = not (0.0 <= q < 1.0 - 1e-6)
-    q = min(max(q, 0.0), 1.0)
-    Pd = A + q * d + np.array([0.0, 1.0]) * 22.0 * math.sin(math.pi * q)
-    fly = q * far
-    g = math.degrees(math.atan2(d[1], d[0]))
-    if goc0 is not None:
-        g0 = goc0 - 360.0 * round((goc0 - g) / 360.0)
-        g = g0 + (g - g0) * em(q / 0.35)
-    P.move("fly_0", float(fly[0]), float(fly[1]))
-    P.move("ten_0", float(Pd[0] - fly[0]), float(Pd[1] - fly[1]))
-    P.rot("ten_0", g)
-    P.alpha["giao_bay"] = 0.0 if an else 1.0
 
 
 def lam_clip(sk, info):
@@ -461,54 +426,55 @@ def lam_clip(sk, info):
         P.move("move", lao_x(t), 0.0)
     out.append(Clip("attack", CD["skill_01_1"][0], attack, ev=[(T_DAM - 0.03, "dam", ""), (T_DAM, "trung", "")], trung=T_DAM))
 
-    # ---- CHIÊU MANA: NÉM GIÁO. Lấy đà chậm (dáng thu giáo của skill_01_1, ngả ra sau, nâng giáo chĩa chếch lên), giữ, phóng nhanh,
-    # giáo rời tay đúng lúc tay vươn tới; tay không theo đà rồi về; giáo mọc lại trong tay.
-    T_NEM, BAY_N, T_MOC, D_CAST = 27 / FPS, 6 / FPS, 1.22, 1.6
-    U = [(0.0, 0.0), (0.38, 0.11), (0.80, 0.13), (T_NEM, T_DAM), (1.05, 0.44), (1.40, 0.80), (D_CAST, 1.0)]
-
-    def tq(t, bang):
-        for (a_, x), (b_, y) in zip(bang, bang[1:]):
-            if t <= b_:
-                return x + (y - x) * (t - a_) / (b_ - a_)
-        return bang[-1][1]
-
-    def cast_than(t, P):
-        u = tq(t, U)
-        dat(P, mau("skill_01_1", u))
-        hien_theo_ho(P, "skill_01_1", u)
-        nga = em(t / 0.38) * (1 - em((t - 0.80) / (T_NEM - 0.80)))                  # ngả ra sau lúc lấy đà
-        toi = em((t - 0.80) / (T_NEM - 0.80)) * (1 - em((t - 1.05) / 0.4))          # chúi tới lúc phóng
-        P.rot("st_02", 12.0 * nga - 7.0 * toi)
-        P.rot("dabi_r_01", 48.0 * nga - 6.0 * toi)                                 # tay nâng cao ra sau
-        P.rot("xiaobi_r_02", 18.0 * nga)
-        xoay_giao(P, 22.0, nga)                                                     # mũi giáo vẫn chĩa tới, chếch lên
-        run = em((t - 0.42) / 0.15) * (1 - em((t - 0.78) / 0.04))
-        P.rot("st_03", 1.2 * run * math.sin(2 * math.pi * 12 * t))
-        P.move("move", -10.0 * nga + 14.0 * toi, 0.0)
-        return u, nga
-
-    def giao_tg(W):
-        """(điểm neo giáo bay, góc giáo) của giáo gắn tay ở tư thế W."""
-        Wg = W["wuqi_03"]
-        A = (Wg @ np.array([*(info["lc"] + (info["lm"] - info["lc"]) * NEO_BAY), 1.0]))[:2]
-        d = Wg[:2, :2] @ (info["lm"] - info["lc"])
-        return A, math.degrees(math.atan2(d[1], d[0]))
-
-    P_ = Pose()
-    cast_than(T_NEM, P_)
-    A_N, g_rel = giao_tg(sk.the_gioi(P_))
+    # ---- CHIÊU MANA: TRIỆU HỒI GIÁO MINI (2026-12-01). Người dùng chê bản ném giáo: "hold giáo rung rung xong giáo lại lao vào kẻ địch, không
+    # có động tác ném"; muốn "động tác triệu hồi (giơ giáo / chỉ giáo về phía đối thủ, giáo vẫn trong tay), các thanh giáo mini hiện ra rồi
+    # bay vào kẻ địch". Giáo mini, vệt bay do code (HatGiao.cs NGiaoNem, cùng mốc C_*). Hai nhịp, giáo LUÔN trong tay (wuqi_02 gắn nắm tay):
+    #  1. GIƠ: skill_01_2 của họ (vung giáo tới rồi dựng cao) dồn vào C_DUNG; ngả người lấy đà rồi nhón lên khi giáo dựng; giữ dáng giơ KHÔNG
+    #     run (chỉ mào lay trễ, thân lún nhẹ); giáo mini hiện quanh mũi giáo từ C_TRIEU.
+    #  2. CHỈ: bổ giáo xuống trong 3 khung sang dáng đâm duỗi của skill_01_1 (không lao), mũi giáo chếch lên về phía đối thủ; người chồm tới
+    #     quá đà rồi lùi về nửa chừng, mào quật; giáo mini phóng lần lượt từ C_PHONG; giữ thế chỉ có trôi (tay đẩy dần tới) tới C_HET; về.
+    T_THUP = 0.20           # giây của skill_01_2 ở dáng thụp người, giáo vung chếch tới (hết đoạn thụp của họ)
+    T_GIO = 0.467           # giây của skill_01_2 ở dáng giáo dựng cao (họ nhảy từ 0,40 sang đây trong MỘT khung: giãn ra 4 khung)
+    T_CHI = 0.50            # giây của skill_01_1 ở dáng đâm duỗi
+    GOC_CHI = 20.0          # góc THẾ GIỚI của giáo lúc chỉ (đối thủ đứng cao hơn trên sân)
 
     def cast(t, P):
-        u, nga = cast_than(t, P)
-        if t >= T_NEM:                                                              # tay không sau khi ném; giáo mọc lại trong tay
-            k = em((t - T_MOC) / 0.16)
-            P.alpha["wuqi_02"] = 1.0 if k > 0 else 0.0
-            if k > 0:
-                P.scale("wuqi_03", k * (1 + 0.12 * math.sin(math.pi * k)))
-        if T_NEM <= t < T_NEM + BAY_N + GIU_DICH:
-            bay(sk, P, A_N, (0.0, 0.0), (t - T_NEM) / BAY_N, goc0=g_rel)
-    out.append(Clip("cast", D_CAST, cast, ev=[(T_NEM, "nem", ""), (T_NEM + BAY_N + TRE_TRUNG, "trung", ""), (T_MOC, "moc", "")],
-                    trung=T_NEM + BAY_N + TRE_TRUNG))
+        if t < C_VUNG:      # vung tới (họ 0 → 0,07) rồi thụp (0,07 → 0,20)
+            u = float(np.interp(t, [0.0, 0.075, C_VUNG], [0.0, 0.07, T_THUP]))
+            d_, hs = mau("skill_01_2", u), ("skill_01_2", u)
+        elif t < C_DUNG:
+            w = em((t - C_VUNG) / (C_DUNG - C_VUNG))
+            d_ = pha(mau("skill_01_2", T_THUP), mau("skill_01_2", T_GIO), w)
+            hs = ("skill_01_2", T_THUP if w < 0.5 else T_GIO)
+        elif t < C_CHI0:
+            d_, hs = mau("skill_01_2", T_GIO), ("skill_01_2", T_GIO)
+        elif t < C_CHI1:
+            w = em((t - C_CHI0) / (C_CHI1 - C_CHI0))
+            d_ = pha(mau("skill_01_2", T_GIO), mau("skill_01_1", T_CHI), w)
+            hs = ("skill_01_2", T_GIO) if w < 0.5 else ("skill_01_1", T_CHI)
+        else:
+            u = T_CHI + 0.16 * em((t - C_CHI1) / (C_HET - C_CHI1))                  # trôi: dáng đâm của họ đẩy dần tới (0,50 → 0,66)
+            d_, hs = mau("skill_01_1", u), ("skill_01_1", u)
+            if t > C_HET:                                                           # về
+                d_ = pha(d_, mau("idle_01", 0.0), em((t - C_HET) / (D_CAST - C_HET)))
+        dat(P, d_)
+        hien_theo_ho(P, *hs)
+        ve_ = 1 - em((t - C_HET) / (D_CAST - C_HET - 0.08))                         # 1 tới lúc về, nhả dần về 0
+        # thân: ngả ra sau lấy đà lúc vung giáo lên, nhón khi giáo dựng; chồm tới quá đà lúc chỉ rồi lùi về nửa chừng
+        nga = em(t / 0.16) * (1 - em((t - C_VUNG) / (C_DUNG - C_VUNG)))
+        nhon = em((t - C_VUNG) / (C_DUNG - C_VUNG)) * (1 - em((t - C_CHI0) / 0.05))
+        lun = em((t - C_DUNG) / 0.16) * (1 - em((t - C_CHI0) / 0.05))              # giữ giơ: lún nhẹ dần (không run)
+        chom = em((t - C_CHI0) / (C_CHI1 - C_CHI0)) * (1 - 0.5 * em((t - C_CHI1) / 0.16)) * ve_
+        P.rot("st_02", 8.0 * nga - 2.0 * nhon - 7.0 * chom)
+        P.move("bone", -7.0 * nga + 16.0 * chom, 9.0 * nhon - 2.5 * lun - 5.0 * chom)
+        # mào lông: trễ thân (ngả theo khi vung lên, quật ra sau khi bổ giáo xuống, lắc tắt dần)
+        tq_ = t - C_CHI0
+        quat = (8.0 * math.exp(-tq_ / 0.2) * math.sin(2 * math.pi * 4.2 * tq_)) if tq_ > 0 else 0.0
+        P.rot("guan_01", -4.0 * nga + 3.0 * nhon + quat)
+        # mũi giáo chếch lên về phía đối thủ lúc chỉ (trộn theo nhịp bổ xuống); đặt SAU cùng (sau độ chồm của thân) cho đúng góc thế giới
+        xoay_giao(P, GOC_CHI, em((t - C_CHI0) / (C_CHI1 - C_CHI0)) * ve_)
+    out.append(Clip("cast", D_CAST, cast, ev=[(0.03, "giuong", ""), (C_TRIEU, "trieu_hoi", ""), (C_CHI0, "chi", ""), (C_PHONG, "phong", ""),
+                                             (C_TRUNG, "trung", "")], trung=C_TRUNG))
 
     # ---- CHIÊU CUỐI: giơ giáo lên trời (skill_01_2) gọi kim sắt, giữ, nhón lên lấy đà, DẬM giáo xuống đất (skill_02), giữ, về.
     T_GIO = 0.44                    # giây của skill_01_2 ở dáng giáo dựng cao
@@ -704,7 +670,7 @@ def main(a):
     # 0,2 s cuối hiện hai cây giáo mờ chồng nhau.
     frames = {c.ten: hoat.nuong(M, c) for c in clips}
     idle0 = frames["idle"][0]
-    GIAO = ("wuqi_01", "wuqi_02", "wuqi_03", "giao_bay")
+    GIAO = ("wuqi_01", "wuqi_02", "wuqi_03")
     for c in clips:
         if c.loop or c.ten in ("die", "evolve"):
             continue
@@ -722,11 +688,11 @@ def main(a):
             aA = 1 - hoat.ease((t_ - 1.05) / 0.30)
             aB = hoat.ease((t_ - 1.12) / 0.33)
             cuoi = i_ == len(fr) - 1
-            P.alpha.update({"wuqi_01": 0.0, "wuqi_02": aA if t_ > 0 else 0.0, "wuqi_03": 0.0, "giao_bay": 0.0,
-                            "n_wuqi_01": 1.0 if cuoi else 0.0, "n_wuqi_02": 0.0 if cuoi else aB, "n_wuqi_03": 0.0, "n_giao_bay": 0.0})
+            P.alpha.update({"wuqi_01": 0.0, "wuqi_02": aA if t_ > 0 else 0.0, "wuqi_03": 0.0,
+                            "n_wuqi_01": 1.0 if cuoi else 0.0, "n_wuqi_02": 0.0 if cuoi else aB, "n_wuqi_03": 0.0})
         fr[0].alpha.update({"wuqi_01": 1.0, "wuqi_02": 0.0})                 # khung 0 = khung 0 idle dạng 1 (giáo dựng đất)
     xuat.xuat_het(M, clips, RA, TEN, f"Chiến binh sắt dạng {DANG} ({TEN}): tướng 2 đảo Kim" + (" — DA GỐC, chỉ để soi clip" if GOC else ""),
-                  frames=frames, dang=DANG, so_dang=2, noi_them=noi, dung_yen=("cast", "skill"), lao=(), far=("cast",), far_aim=("cast",),
+                  frames=frames, dang=DANG, so_dang=2, noi_them=noi, dung_yen=("cast", "skill"), lao=(), far=(), mieng="mui_giao",
                   cao=info["cao"], ma_goc=None, tol={"rotate": 0.05, "translate": 0.12, "scale": 0.001}, khop_idle=0,
                   impact={"attack": (0.05, 0.25, 0.07), "skill": (0.22, 1.0, 0.18, "#e8eef666")} if DANG == 1 else
                   {"attack": (0.06, 0.32, 0.08), "skill": (0.26, 1.25, 0.2, "#f2f4f888")})

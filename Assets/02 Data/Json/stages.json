@@ -843,12 +843,12 @@
     {
      "hero": "so_ngoc",
      "level": 102,
-     "buff": 0.6
+     "buff": 1.06
     },
     {
      "hero": "linh_cua",
      "level": 102,
-     "buff": 0.6
+     "buff": 1.06
     }
    ],
    "drops": [
@@ -872,17 +872,17 @@
     {
      "hero": "linh_noc",
      "level": 105,
-     "buff": 0.2
+     "buff": 0.56
     },
     {
      "hero": "linh_ngu",
      "level": 105,
-     "buff": 0.2
+     "buff": 0.56
     },
     {
      "hero": "linh_noc",
      "level": 105,
-     "buff": 0.2
+     "buff": 0.56
     }
    ],
    "drops": [],
@@ -899,12 +899,12 @@
     {
      "hero": "giong_bao",
      "level": 107,
-     "buff": 0.55
+     "buff": 1.01
     },
     {
      "hero": "ha_ba",
      "level": 107,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [
@@ -934,7 +934,7 @@
     {
      "hero": "giong_bao",
      "level": 110,
-     "buff": 0.85
+     "buff": 1.31
     }
    ],
    "drops": [
@@ -958,12 +958,12 @@
     {
      "hero": "linh_ngu2",
      "level": 113,
-     "buff": 0.95
+     "buff": 1.41
     },
     {
      "hero": "linh_noc2",
      "level": 113,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [],
@@ -980,17 +980,17 @@
     {
      "hero": "giong_bao",
      "level": 115,
-     "buff": 0.25
+     "buff": 0.61
     },
     {
      "hero": "linh_ngu2",
      "level": 115,
-     "buff": 0.25
+     "buff": 0.61
     },
     {
      "hero": "linh_cua2",
      "level": 115,
-     "buff": 0.25
+     "buff": 0.61
     }
    ],
    "drops": [
@@ -1014,12 +1014,12 @@
     {
      "hero": "giong_bao",
      "level": 118,
-     "buff": 0.75
+     "buff": 1.21
     },
     {
      "hero": "so_ngoc",
      "level": 118,
-     "buff": 0.75
+     "buff": 1.21
     }
    ],
    "drops": [
@@ -1051,7 +1051,7 @@
      "level": 120,
      "boss": true,
      "evo": true,
-     "buff": 0.35,
+     "buff": 0.81,
      "trait": "lien_kinh_boss"
     }
    ],
@@ -1076,12 +1076,12 @@
     {
      "hero": "linh_ngu2",
      "level": 123,
-     "buff": 0.55
+     "buff": 1.01
     },
     {
      "hero": "linh_cua2",
      "level": 123,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [],
@@ -1098,7 +1098,7 @@
     {
      "hero": "lien_kinh",
      "level": 126,
-     "buff": 0.72
+     "buff": 1.18
     }
    ],
    "drops": [
@@ -1122,12 +1122,12 @@
     {
      "hero": "giong_bao",
      "level": 128,
-     "buff": 0.6
+     "buff": 1.06
     },
     {
      "hero": "linh_noc2",
      "level": 128,
-     "buff": 0.6
+     "buff": 1.06
     }
    ],
    "drops": [
@@ -1151,17 +1151,17 @@
     {
      "hero": "linh_ngu2",
      "level": 131,
-     "buff": 0.2
+     "buff": 0.56
     },
     {
      "hero": "linh_cua2",
      "level": 131,
-     "buff": 0.2
+     "buff": 0.56
     },
     {
      "hero": "linh_ngu2",
      "level": 131,
-     "buff": 0.2
+     "buff": 0.56
     }
    ],
    "drops": [],
@@ -1178,12 +1178,12 @@
     {
      "hero": "lien_kinh",
      "level": 133,
-     "buff": 0.55
+     "buff": 1.01
     },
     {
      "hero": "so_ngoc",
      "level": 133,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [
@@ -1213,7 +1213,7 @@
     {
      "hero": "lien_kinh",
      "level": 136,
-     "buff": 0.85
+     "buff": 1.31
     }
    ],
    "drops": [
@@ -1237,12 +1237,12 @@
     {
      "hero": "linh_cua2",
      "level": 138,
-     "buff": 0.95
+     "buff": 1.41
     },
     {
      "hero": "linh_ngu2",
      "level": 138,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [],
@@ -1259,17 +1259,17 @@
     {
      "hero": "lien_kinh",
      "level": 141,
-     "buff": 0.25
+     "buff": 0.61
     },
     {
      "hero": "linh_cua2",
      "level": 141,
-     "buff": 0.25
+     "buff": 0.61
     },
     {
      "hero": "linh_noc2",
      "level": 141,
-     "buff": 0.25
+     "buff": 0.61
     }
    ],
    "drops": [
@@ -1293,12 +1293,12 @@
     {
      "hero": "lien_kinh",
      "level": 144,
-     "buff": 0.75
+     "buff": 1.21
     },
     {
      "hero": "giong_bao",
      "level": 144,
-     "buff": 0.75
+     "buff": 1.21
     }
    ],
    "drops": [
@@ -1330,7 +1330,7 @@
      "level": 146,
      "boss": true,
      "evo": true,
-     "buff": 0.5
+     "buff": 0.96
     }
    ],
    "drops": [
@@ -1354,12 +1354,12 @@
     {
      "hero": "linh_cua2",
      "level": 149,
-     "buff": 0.55
+     "buff": 1.01
     },
     {
      "hero": "linh_noc2",
      "level": 149,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [],
@@ -1376,7 +1376,7 @@
     {
      "hero": "uyen_xa",
      "level": 151,
-     "buff": 0.72
+     "buff": 1.18
     }
    ],
    "drops": [
@@ -1400,12 +1400,12 @@
     {
      "hero": "lien_kinh",
      "level": 154,
-     "buff": 0.6
+     "buff": 1.06
     },
     {
      "hero": "linh_ngu2",
      "level": 154,
-     "buff": 0.6
+     "buff": 1.06
     }
    ],
    "drops": [
@@ -1429,17 +1429,17 @@
     {
      "hero": "linh_cua2",
      "level": 156,
-     "buff": 0.2
+     "buff": 0.56
     },
     {
      "hero": "linh_noc2",
      "level": 156,
-     "buff": 0.2
+     "buff": 0.56
     },
     {
      "hero": "linh_cua2",
      "level": 156,
-     "buff": 0.2
+     "buff": 0.56
     }
    ],
    "drops": [],
@@ -1456,12 +1456,12 @@
     {
      "hero": "uyen_xa",
      "level": 159,
-     "buff": 0.55
+     "buff": 1.01
     },
     {
      "hero": "giong_bao",
      "level": 159,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [
@@ -1491,7 +1491,7 @@
     {
      "hero": "uyen_xa",
      "level": 161,
-     "buff": 0.85
+     "buff": 1.31
     }
    ],
    "drops": [
@@ -1515,12 +1515,12 @@
     {
      "hero": "linh_noc2",
      "level": 163,
-     "buff": 0.95
+     "buff": 1.41
     },
     {
      "hero": "linh_cua2",
      "level": 163,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [],
@@ -1537,17 +1537,17 @@
     {
      "hero": "uyen_xa",
      "level": 166,
-     "buff": 0.25
+     "buff": 0.61
     },
     {
      "hero": "linh_noc2",
      "level": 166,
-     "buff": 0.25
+     "buff": 0.61
     },
     {
      "hero": "linh_ngu2",
      "level": 166,
-     "buff": 0.25
+     "buff": 0.61
     }
    ],
    "drops": [
@@ -1571,12 +1571,12 @@
     {
      "hero": "uyen_xa",
      "level": 168,
-     "buff": 0.75
+     "buff": 1.21
     },
     {
      "hero": "lien_kinh",
      "level": 168,
-     "buff": 0.75
+     "buff": 1.21
     }
    ],
    "drops": [
@@ -1608,7 +1608,7 @@
      "level": 171,
      "boss": true,
      "evo": true,
-     "buff": 0.4,
+     "buff": 0.86,
      "trait": "han_ngac_boss"
     }
    ],
@@ -1633,12 +1633,12 @@
     {
      "hero": "linh_noc2",
      "level": 173,
-     "buff": 0.55
+     "buff": 1.01
     },
     {
      "hero": "linh_ngu2",
      "level": 173,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [],
@@ -1655,7 +1655,7 @@
     {
      "hero": "han_ngac",
      "level": 176,
-     "buff": 0.72
+     "buff": 1.18
     }
    ],
    "drops": [
@@ -1679,12 +1679,12 @@
     {
      "hero": "uyen_xa",
      "level": 178,
-     "buff": 0.6
+     "buff": 1.06
     },
     {
      "hero": "linh_cua2",
      "level": 178,
-     "buff": 0.6
+     "buff": 1.06
     }
    ],
    "drops": [
@@ -1708,17 +1708,17 @@
     {
      "hero": "linh_noc2",
      "level": 181,
-     "buff": 0.2
+     "buff": 0.56
     },
     {
      "hero": "linh_ngu2",
      "level": 181,
-     "buff": 0.2
+     "buff": 0.56
     },
     {
      "hero": "linh_noc2",
      "level": 181,
-     "buff": 0.2
+     "buff": 0.56
     }
    ],
    "drops": [],
@@ -1735,12 +1735,12 @@
     {
      "hero": "han_ngac",
      "level": 183,
-     "buff": 0.55
+     "buff": 1.01
     },
     {
      "hero": "lien_kinh",
      "level": 183,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [
@@ -1770,7 +1770,7 @@
     {
      "hero": "han_ngac",
      "level": 185,
-     "buff": 0.85
+     "buff": 1.31
     }
    ],
    "drops": [
@@ -1794,12 +1794,12 @@
     {
      "hero": "linh_ngu2",
      "level": 188,
-     "buff": 0.95
+     "buff": 1.41
     },
     {
      "hero": "linh_noc2",
      "level": 188,
-     "buff": 0.55
+     "buff": 1.01
     }
    ],
    "drops": [],
@@ -1816,17 +1816,17 @@
     {
      "hero": "han_ngac",
      "level": 190,
-     "buff": 0.25
+     "buff": 0.61
     },
     {
      "hero": "linh_ngu2",
      "level": 190,
-     "buff": 0.25
+     "buff": 0.61
     },
     {
      "hero": "linh_cua2",
      "level": 190,
-     "buff": 0.25
+     "buff": 0.61
     }
    ],
    "drops": [
@@ -1850,12 +1850,12 @@
     {
      "hero": "han_ngac",
      "level": 193,
-     "buff": 0.75
+     "buff": 1.21
     },
     {
      "hero": "uyen_xa",
      "level": 193,
-     "buff": 0.75
+     "buff": 1.21
     }
    ],
    "drops": [
@@ -1887,7 +1887,7 @@
      "level": 195,
      "boss": true,
      "evo": true,
-     "buff": 0.85,
+     "buff": 1.35,
      "trait": "hai_long_boss"
     }
    ],
@@ -2731,7 +2731,7 @@
     {
      "hero": "hong_lien",
      "level": 101,
-     "buff": 0.82
+     "buff": 1.25
     }
    ],
    "drops": [
@@ -2755,12 +2755,12 @@
     {
      "hero": "nguu_quyen",
      "level": 104,
-     "buff": 0.65
+     "buff": 1.01
     },
     {
      "hero": "linh_lo",
      "level": 104,
-     "buff": 0.65
+     "buff": 1.01
     }
    ],
    "drops": [
@@ -2784,17 +2784,17 @@
     {
      "hero": "linh_nam",
      "level": 106,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_khi",
      "level": 106,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_nam",
      "level": 106,
-     "buff": 0.25
+     "buff": 0.6
     }
    ],
    "drops": [],
@@ -2811,12 +2811,12 @@
     {
      "hero": "hong_lien",
      "level": 109,
-     "buff": 0.6
+     "buff": 0.96
     },
     {
      "hero": "nham_than",
      "level": 109,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [
@@ -2846,7 +2846,7 @@
     {
      "hero": "hong_lien",
      "level": 112,
-     "buff": 0.95
+     "buff": 1.38
     }
    ],
    "drops": [
@@ -2870,12 +2870,12 @@
     {
      "hero": "linh_khi2",
      "level": 114,
-     "buff": 1
+     "buff": 1.36
     },
     {
      "hero": "linh_nam2",
      "level": 114,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [],
@@ -2892,17 +2892,17 @@
     {
      "hero": "hong_lien",
      "level": 117,
-     "buff": 0.3
+     "buff": 0.65
     },
     {
      "hero": "linh_khi2",
      "level": 117,
-     "buff": 0.3
+     "buff": 0.65
     },
     {
      "hero": "linh_lo2",
      "level": 117,
-     "buff": 0.3
+     "buff": 0.65
     }
    ],
    "drops": [
@@ -2926,12 +2926,12 @@
     {
      "hero": "hong_lien",
      "level": 120,
-     "buff": 0.8
+     "buff": 1.16
     },
     {
      "hero": "nguu_quyen",
      "level": 120,
-     "buff": 0.8
+     "buff": 1.16
     }
    ],
    "drops": [
@@ -2963,7 +2963,7 @@
      "level": 122,
      "boss": true,
      "evo": true,
-     "buff": 0.75
+     "buff": 1.1
     }
    ],
    "drops": [
@@ -2987,12 +2987,12 @@
     {
      "hero": "linh_khi2",
      "level": 125,
-     "buff": 0.6
+     "buff": 0.96
     },
     {
      "hero": "linh_lo2",
      "level": 125,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [],
@@ -3009,7 +3009,7 @@
     {
      "hero": "giap_long",
      "level": 128,
-     "buff": 0.82
+     "buff": 1.25
     }
    ],
    "drops": [
@@ -3033,12 +3033,12 @@
     {
      "hero": "hong_lien",
      "level": 130,
-     "buff": 0.65
+     "buff": 1.01
     },
     {
      "hero": "linh_nam2",
      "level": 130,
-     "buff": 0.65
+     "buff": 1.01
     }
    ],
    "drops": [
@@ -3062,17 +3062,17 @@
     {
      "hero": "linh_khi2",
      "level": 133,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_lo2",
      "level": 133,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_khi2",
      "level": 133,
-     "buff": 0.25
+     "buff": 0.6
     }
    ],
    "drops": [],
@@ -3089,12 +3089,12 @@
     {
      "hero": "giap_long",
      "level": 135,
-     "buff": 0.6
+     "buff": 0.96
     },
     {
      "hero": "nguu_quyen",
      "level": 135,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [
@@ -3124,7 +3124,7 @@
     {
      "hero": "giap_long",
      "level": 138,
-     "buff": 0.95
+     "buff": 1.38
     }
    ],
    "drops": [
@@ -3148,12 +3148,12 @@
     {
      "hero": "linh_lo2",
      "level": 141,
-     "buff": 1
+     "buff": 1.36
     },
     {
      "hero": "linh_khi2",
      "level": 141,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [],
@@ -3170,17 +3170,17 @@
     {
      "hero": "giap_long",
      "level": 143,
-     "buff": 0.3
+     "buff": 0.65
     },
     {
      "hero": "linh_lo2",
      "level": 143,
-     "buff": 0.3
+     "buff": 0.65
     },
     {
      "hero": "linh_nam2",
      "level": 143,
-     "buff": 0.3
+     "buff": 0.65
     }
    ],
    "drops": [
@@ -3204,12 +3204,12 @@
     {
      "hero": "giap_long",
      "level": 146,
-     "buff": 0.8
+     "buff": 1.16
     },
     {
      "hero": "hong_lien",
      "level": 146,
-     "buff": 0.8
+     "buff": 1.16
     }
    ],
    "drops": [
@@ -3241,7 +3241,7 @@
      "level": 148,
      "boss": true,
      "evo": true,
-     "buff": 0.65,
+     "buff": 1,
      "trait": "huyen_viem_boss"
     }
    ],
@@ -3266,12 +3266,12 @@
     {
      "hero": "linh_lo2",
      "level": 151,
-     "buff": 0.6
+     "buff": 0.96
     },
     {
      "hero": "linh_nam2",
      "level": 151,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [],
@@ -3288,7 +3288,7 @@
     {
      "hero": "huyen_viem",
      "level": 153,
-     "buff": 0.82
+     "buff": 1.25
     }
    ],
    "drops": [
@@ -3312,12 +3312,12 @@
     {
      "hero": "giap_long",
      "level": 156,
-     "buff": 0.65
+     "buff": 1.01
     },
     {
      "hero": "linh_khi2",
      "level": 156,
-     "buff": 0.65
+     "buff": 1.01
     }
    ],
    "drops": [
@@ -3341,17 +3341,17 @@
     {
      "hero": "linh_lo2",
      "level": 158,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_nam2",
      "level": 158,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_lo2",
      "level": 158,
-     "buff": 0.25
+     "buff": 0.6
     }
    ],
    "drops": [],
@@ -3368,12 +3368,12 @@
     {
      "hero": "huyen_viem",
      "level": 161,
-     "buff": 0.6
+     "buff": 0.96
     },
     {
      "hero": "hong_lien",
      "level": 161,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [
@@ -3403,7 +3403,7 @@
     {
      "hero": "huyen_viem",
      "level": 163,
-     "buff": 0.95
+     "buff": 1.38
     }
    ],
    "drops": [
@@ -3427,12 +3427,12 @@
     {
      "hero": "linh_nam2",
      "level": 166,
-     "buff": 1
+     "buff": 1.36
     },
     {
      "hero": "linh_lo2",
      "level": 166,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [],
@@ -3449,17 +3449,17 @@
     {
      "hero": "huyen_viem",
      "level": 168,
-     "buff": 0.3
+     "buff": 0.65
     },
     {
      "hero": "linh_nam2",
      "level": 168,
-     "buff": 0.3
+     "buff": 0.65
     },
     {
      "hero": "linh_khi2",
      "level": 168,
-     "buff": 0.3
+     "buff": 0.65
     }
    ],
    "drops": [
@@ -3483,12 +3483,12 @@
     {
      "hero": "huyen_viem",
      "level": 171,
-     "buff": 0.8
+     "buff": 1.16
     },
     {
      "hero": "giap_long",
      "level": 171,
-     "buff": 0.8
+     "buff": 1.16
     }
    ],
    "drops": [
@@ -3520,7 +3520,7 @@
      "level": 173,
      "boss": true,
      "evo": true,
-     "buff": 0.75
+     "buff": 1.1
     }
    ],
    "drops": [
@@ -3544,12 +3544,12 @@
     {
      "hero": "linh_nam2",
      "level": 176,
-     "buff": 0.6
+     "buff": 0.96
     },
     {
      "hero": "linh_khi2",
      "level": 176,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [],
@@ -3566,7 +3566,7 @@
     {
      "hero": "hoa_tinh",
      "level": 178,
-     "buff": 0.82
+     "buff": 1.25
     }
    ],
    "drops": [
@@ -3590,12 +3590,12 @@
     {
      "hero": "huyen_viem",
      "level": 181,
-     "buff": 0.65
+     "buff": 1.01
     },
     {
      "hero": "linh_lo2",
      "level": 181,
-     "buff": 0.65
+     "buff": 1.01
     }
    ],
    "drops": [
@@ -3619,17 +3619,17 @@
     {
      "hero": "linh_nam2",
      "level": 183,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_khi2",
      "level": 183,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_nam2",
      "level": 183,
-     "buff": 0.25
+     "buff": 0.6
     }
    ],
    "drops": [],
@@ -3646,12 +3646,12 @@
     {
      "hero": "hoa_tinh",
      "level": 186,
-     "buff": 0.6
+     "buff": 0.96
     },
     {
      "hero": "giap_long",
      "level": 186,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [
@@ -3681,7 +3681,7 @@
     {
      "hero": "hoa_tinh",
      "level": 188,
-     "buff": 0.95
+     "buff": 1.38
     }
    ],
    "drops": [
@@ -3705,12 +3705,12 @@
     {
      "hero": "linh_khi2",
      "level": 191,
-     "buff": 1
+     "buff": 1.36
     },
     {
      "hero": "linh_nam2",
      "level": 191,
-     "buff": 0.6
+     "buff": 0.96
     }
    ],
    "drops": [],
@@ -3727,17 +3727,17 @@
     {
      "hero": "hoa_tinh",
      "level": 193,
-     "buff": 0.3
+     "buff": 0.65
     },
     {
      "hero": "linh_khi2",
      "level": 193,
-     "buff": 0.3
+     "buff": 0.65
     },
     {
      "hero": "linh_lo2",
      "level": 193,
-     "buff": 0.3
+     "buff": 0.65
     }
    ],
    "drops": [
@@ -3761,12 +3761,12 @@
     {
      "hero": "hoa_tinh",
      "level": 196,
-     "buff": 0.8
+     "buff": 1.16
     },
     {
      "hero": "huyen_viem",
      "level": 196,
-     "buff": 0.8
+     "buff": 1.16
     }
    ],
    "drops": [
@@ -3798,7 +3798,7 @@
      "level": 198,
      "boss": true,
      "evo": true,
-     "buff": 0.95,
+     "buff": 1.48,
      "trait": "lan_hoa_boss"
     }
    ],
@@ -4666,12 +4666,12 @@
     {
      "hero": "khien_bac",
      "level": 101,
-     "buff": 0.62
+     "buff": 1.02
     },
     {
      "hero": "linh_giap",
      "level": 101,
-     "buff": 0.62
+     "buff": 1.02
     }
    ],
    "drops": [
@@ -4695,17 +4695,17 @@
     {
      "hero": "linh_khien",
      "level": 104,
-     "buff": 0.24
+     "buff": 0.68
     },
     {
      "hero": "linh_may",
      "level": 104,
-     "buff": 0.24
+     "buff": 0.68
     },
     {
      "hero": "linh_khien",
      "level": 104,
-     "buff": 0.24
+     "buff": 0.68
     }
    ],
    "drops": [],
@@ -4722,12 +4722,12 @@
     {
      "hero": "chien_than",
      "level": 106,
-     "buff": 0.57
+     "buff": 0.97
     },
     {
      "hero": "phi_thuong",
      "level": 106,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [
@@ -4757,7 +4757,7 @@
     {
      "hero": "chien_than",
      "level": 109,
-     "buff": 1.13
+     "buff": 1.71
     }
    ],
    "drops": [
@@ -4781,12 +4781,12 @@
     {
      "hero": "linh_may2",
      "level": 111,
-     "buff": 0.97
+     "buff": 1.37
     },
     {
      "hero": "linh_khien2",
      "level": 111,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [],
@@ -4803,17 +4803,17 @@
     {
      "hero": "chien_than",
      "level": 114,
-     "buff": 0.29
+     "buff": 0.73
     },
     {
      "hero": "linh_may2",
      "level": 114,
-     "buff": 0.29
+     "buff": 0.73
     },
     {
      "hero": "linh_giap2",
      "level": 114,
-     "buff": 0.29
+     "buff": 0.73
     }
    ],
    "drops": [
@@ -4837,12 +4837,12 @@
     {
      "hero": "chien_than",
      "level": 117,
-     "buff": 0.77
+     "buff": 1.17
     },
     {
      "hero": "khien_bac",
      "level": 117,
-     "buff": 0.77
+     "buff": 1.17
     }
    ],
    "drops": [
@@ -4874,7 +4874,7 @@
      "level": 119,
      "boss": true,
      "evo": true,
-     "buff": 0.87
+     "buff": 1.26
     }
    ],
    "drops": [
@@ -4898,12 +4898,12 @@
     {
      "hero": "linh_may2",
      "level": 122,
-     "buff": 0.57
+     "buff": 0.97
     },
     {
      "hero": "linh_giap2",
      "level": 122,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [],
@@ -4920,7 +4920,7 @@
     {
      "hero": "thiet_phu",
      "level": 124,
-     "buff": 1
+     "buff": 1.58
     }
    ],
    "drops": [
@@ -4944,12 +4944,12 @@
     {
      "hero": "chien_than",
      "level": 127,
-     "buff": 0.62
+     "buff": 1.02
     },
     {
      "hero": "linh_khien2",
      "level": 127,
-     "buff": 0.62
+     "buff": 1.02
     }
    ],
    "drops": [
@@ -4973,17 +4973,17 @@
     {
      "hero": "linh_may2",
      "level": 129,
-     "buff": 0.24
+     "buff": 0.68
     },
     {
      "hero": "linh_giap2",
      "level": 129,
-     "buff": 0.24
+     "buff": 0.68
     },
     {
      "hero": "linh_may2",
      "level": 129,
-     "buff": 0.24
+     "buff": 0.68
     }
    ],
    "drops": [],
@@ -5000,12 +5000,12 @@
     {
      "hero": "thiet_phu",
      "level": 132,
-     "buff": 0.57
+     "buff": 0.97
     },
     {
      "hero": "khien_bac",
      "level": 132,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [
@@ -5035,7 +5035,7 @@
     {
      "hero": "thiet_phu",
      "level": 135,
-     "buff": 1.13
+     "buff": 1.71
     }
    ],
    "drops": [
@@ -5059,12 +5059,12 @@
     {
      "hero": "linh_giap2",
      "level": 137,
-     "buff": 0.97
+     "buff": 1.37
     },
     {
      "hero": "linh_may2",
      "level": 137,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [],
@@ -5081,17 +5081,17 @@
     {
      "hero": "thiet_phu",
      "level": 140,
-     "buff": 0.29
+     "buff": 0.73
     },
     {
      "hero": "linh_giap2",
      "level": 140,
-     "buff": 0.29
+     "buff": 0.73
     },
     {
      "hero": "linh_khien2",
      "level": 140,
-     "buff": 0.29
+     "buff": 0.73
     }
    ],
    "drops": [
@@ -5115,12 +5115,12 @@
     {
      "hero": "thiet_phu",
      "level": 142,
-     "buff": 0.77
+     "buff": 1.17
     },
     {
      "hero": "chien_than",
      "level": 142,
-     "buff": 0.77
+     "buff": 1.17
     }
    ],
    "drops": [
@@ -5152,7 +5152,7 @@
      "level": 145,
      "boss": true,
      "evo": true,
-     "buff": 0.67,
+     "buff": 1.06,
      "trait": "tam_kiem_boss"
     }
    ],
@@ -5177,12 +5177,12 @@
     {
      "hero": "linh_giap2",
      "level": 147,
-     "buff": 0.57
+     "buff": 0.97
     },
     {
      "hero": "linh_khien2",
      "level": 147,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [],
@@ -5199,7 +5199,7 @@
     {
      "hero": "tam_kiem",
      "level": 149,
-     "buff": 1
+     "buff": 1.58
     }
    ],
    "drops": [
@@ -5223,12 +5223,12 @@
     {
      "hero": "thiet_phu",
      "level": 152,
-     "buff": 0.62
+     "buff": 1.02
     },
     {
      "hero": "linh_may2",
      "level": 152,
-     "buff": 0.62
+     "buff": 1.02
     }
    ],
    "drops": [
@@ -5252,17 +5252,17 @@
     {
      "hero": "linh_giap2",
      "level": 154,
-     "buff": 0.24
+     "buff": 0.68
     },
     {
      "hero": "linh_khien2",
      "level": 154,
-     "buff": 0.24
+     "buff": 0.68
     },
     {
      "hero": "linh_giap2",
      "level": 154,
-     "buff": 0.24
+     "buff": 0.68
     }
    ],
    "drops": [],
@@ -5279,12 +5279,12 @@
     {
      "hero": "tam_kiem",
      "level": 157,
-     "buff": 0.57
+     "buff": 0.97
     },
     {
      "hero": "chien_than",
      "level": 157,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [
@@ -5314,7 +5314,7 @@
     {
      "hero": "tam_kiem",
      "level": 159,
-     "buff": 1.13
+     "buff": 1.71
     }
    ],
    "drops": [
@@ -5338,12 +5338,12 @@
     {
      "hero": "linh_khien2",
      "level": 162,
-     "buff": 0.97
+     "buff": 1.37
     },
     {
      "hero": "linh_giap2",
      "level": 162,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [],
@@ -5360,17 +5360,17 @@
     {
      "hero": "tam_kiem",
      "level": 164,
-     "buff": 0.29
+     "buff": 0.73
     },
     {
      "hero": "linh_khien2",
      "level": 164,
-     "buff": 0.29
+     "buff": 0.73
     },
     {
      "hero": "linh_may2",
      "level": 164,
-     "buff": 0.29
+     "buff": 0.73
     }
    ],
    "drops": [
@@ -5394,12 +5394,12 @@
     {
      "hero": "tam_kiem",
      "level": 167,
-     "buff": 0.77
+     "buff": 1.17
     },
     {
      "hero": "thiet_phu",
      "level": 167,
-     "buff": 0.77
+     "buff": 1.17
     }
    ],
    "drops": [
@@ -5431,7 +5431,7 @@
      "level": 169,
      "boss": true,
      "evo": true,
-     "buff": 0.97
+     "buff": 1.36
     }
    ],
    "drops": [
@@ -5455,12 +5455,12 @@
     {
      "hero": "linh_khien2",
      "level": 171,
-     "buff": 0.57
+     "buff": 0.97
     },
     {
      "hero": "linh_may2",
      "level": 171,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [],
@@ -5477,7 +5477,7 @@
     {
      "hero": "ung_thep",
      "level": 174,
-     "buff": 1
+     "buff": 1.58
     }
    ],
    "drops": [
@@ -5501,12 +5501,12 @@
     {
      "hero": "tam_kiem",
      "level": 176,
-     "buff": 0.62
+     "buff": 1.02
     },
     {
      "hero": "linh_giap2",
      "level": 176,
-     "buff": 0.62
+     "buff": 1.02
     }
    ],
    "drops": [
@@ -5530,17 +5530,17 @@
     {
      "hero": "linh_khien2",
      "level": 179,
-     "buff": 0.24
+     "buff": 0.68
     },
     {
      "hero": "linh_may2",
      "level": 179,
-     "buff": 0.24
+     "buff": 0.68
     },
     {
      "hero": "linh_khien2",
      "level": 179,
-     "buff": 0.24
+     "buff": 0.68
     }
    ],
    "drops": [],
@@ -5557,12 +5557,12 @@
     {
      "hero": "ung_thep",
      "level": 181,
-     "buff": 0.57
+     "buff": 0.97
     },
     {
      "hero": "thiet_phu",
      "level": 181,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [
@@ -5592,7 +5592,7 @@
     {
      "hero": "ung_thep",
      "level": 183,
-     "buff": 1.13
+     "buff": 1.71
     }
    ],
    "drops": [
@@ -5616,12 +5616,12 @@
     {
      "hero": "linh_may2",
      "level": 186,
-     "buff": 0.97
+     "buff": 1.37
     },
     {
      "hero": "linh_khien2",
      "level": 186,
-     "buff": 0.57
+     "buff": 0.97
     }
    ],
    "drops": [],
@@ -5638,17 +5638,17 @@
     {
      "hero": "ung_thep",
      "level": 188,
-     "buff": 0.29
+     "buff": 0.73
     },
     {
      "hero": "linh_may2",
      "level": 188,
-     "buff": 0.29
+     "buff": 0.73
     },
     {
      "hero": "linh_giap2",
      "level": 188,
-     "buff": 0.29
+     "buff": 0.73
     }
    ],
    "drops": [
@@ -5672,12 +5672,12 @@
     {
      "hero": "ung_thep",
      "level": 191,
-     "buff": 0.77
+     "buff": 1.17
     },
     {
      "hero": "tam_kiem",
      "level": 191,
-     "buff": 0.77
+     "buff": 1.17
     }
    ],
    "drops": [
@@ -5709,7 +5709,7 @@
      "level": 193,
      "boss": true,
      "evo": true,
-     "buff": 0.8,
+     "buff": 1.29,
      "trait": "kim_nghe_boss"
     }
    ],
@@ -6606,17 +6606,17 @@
     {
      "hero": "linh_ran",
      "level": 102,
-     "buff": 0.35
+     "buff": 0.74
     },
     {
      "hero": "linh_chim",
      "level": 102,
-     "buff": 0.35
+     "buff": 0.74
     },
     {
      "hero": "linh_ran",
      "level": 102,
-     "buff": 0.35
+     "buff": 0.74
     }
    ],
    "drops": [],
@@ -6633,12 +6633,12 @@
     {
      "hero": "gio_loc",
      "level": 105,
-     "buff": 0.75
+     "buff": 1.28
     },
     {
      "hero": "bom_la",
      "level": 105,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [
@@ -6668,7 +6668,7 @@
     {
      "hero": "gio_loc",
      "level": 107,
-     "buff": 1.3
+     "buff": 1.77
     }
    ],
    "drops": [
@@ -6692,12 +6692,12 @@
     {
      "hero": "linh_chim2",
      "level": 110,
-     "buff": 1.15
+     "buff": 1.68
     },
     {
      "hero": "linh_ran2",
      "level": 110,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [],
@@ -6714,17 +6714,17 @@
     {
      "hero": "gio_loc",
      "level": 112,
-     "buff": 0.4
+     "buff": 0.79
     },
     {
      "hero": "linh_chim2",
      "level": 112,
-     "buff": 0.4
+     "buff": 0.79
     },
     {
      "hero": "linh_bo2",
      "level": 112,
-     "buff": 0.4
+     "buff": 0.79
     }
    ],
    "drops": [
@@ -6748,12 +6748,12 @@
     {
      "hero": "gio_loc",
      "level": 115,
-     "buff": 0.95
+     "buff": 1.48
     },
     {
      "hero": "phong_linh",
      "level": 115,
-     "buff": 0.95
+     "buff": 1.48
     }
    ],
    "drops": [
@@ -6785,7 +6785,7 @@
      "level": 117,
      "boss": true,
      "evo": true,
-     "buff": 1.1
+     "buff": 1.59
     }
    ],
    "drops": [
@@ -6809,12 +6809,12 @@
     {
      "hero": "linh_chim2",
      "level": 120,
-     "buff": 0.75
+     "buff": 1.28
     },
     {
      "hero": "linh_bo2",
      "level": 120,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [],
@@ -6831,7 +6831,7 @@
     {
      "hero": "long_vuot",
      "level": 122,
-     "buff": 1.17
+     "buff": 1.64
     }
    ],
    "drops": [
@@ -6855,12 +6855,12 @@
     {
      "hero": "gio_loc",
      "level": 125,
-     "buff": 0.8
+     "buff": 1.33
     },
     {
      "hero": "linh_ran2",
      "level": 125,
-     "buff": 0.8
+     "buff": 1.33
     }
    ],
    "drops": [
@@ -6884,17 +6884,17 @@
     {
      "hero": "linh_chim2",
      "level": 127,
-     "buff": 0.35
+     "buff": 0.74
     },
     {
      "hero": "linh_bo2",
      "level": 127,
-     "buff": 0.35
+     "buff": 0.74
     },
     {
      "hero": "linh_chim2",
      "level": 127,
-     "buff": 0.35
+     "buff": 0.74
     }
    ],
    "drops": [],
@@ -6911,12 +6911,12 @@
     {
      "hero": "long_vuot",
      "level": 130,
-     "buff": 0.75
+     "buff": 1.28
     },
     {
      "hero": "phong_linh",
      "level": 130,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [
@@ -6946,7 +6946,7 @@
     {
      "hero": "long_vuot",
      "level": 132,
-     "buff": 1.3
+     "buff": 1.77
     }
    ],
    "drops": [
@@ -6970,12 +6970,12 @@
     {
      "hero": "linh_bo2",
      "level": 135,
-     "buff": 1.15
+     "buff": 1.68
     },
     {
      "hero": "linh_chim2",
      "level": 135,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [],
@@ -6992,17 +6992,17 @@
     {
      "hero": "long_vuot",
      "level": 137,
-     "buff": 0.4
+     "buff": 0.79
     },
     {
      "hero": "linh_bo2",
      "level": 137,
-     "buff": 0.4
+     "buff": 0.79
     },
     {
      "hero": "linh_ran2",
      "level": 137,
-     "buff": 0.4
+     "buff": 0.79
     }
    ],
    "drops": [
@@ -7026,12 +7026,12 @@
     {
      "hero": "long_vuot",
      "level": 140,
-     "buff": 0.95
+     "buff": 1.48
     },
     {
      "hero": "gio_loc",
      "level": 140,
-     "buff": 0.95
+     "buff": 1.48
     }
    ],
    "drops": [
@@ -7063,7 +7063,7 @@
      "level": 142,
      "boss": true,
      "evo": true,
-     "buff": 1,
+     "buff": 1.49,
      "trait": "tho_hoang_boss"
     }
    ],
@@ -7088,12 +7088,12 @@
     {
      "hero": "linh_bo2",
      "level": 145,
-     "buff": 0.75
+     "buff": 1.28
     },
     {
      "hero": "linh_ran2",
      "level": 145,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [],
@@ -7110,7 +7110,7 @@
     {
      "hero": "tho_hoang",
      "level": 147,
-     "buff": 1.17
+     "buff": 1.64
     }
    ],
    "drops": [
@@ -7134,12 +7134,12 @@
     {
      "hero": "long_vuot",
      "level": 150,
-     "buff": 0.8
+     "buff": 1.33
     },
     {
      "hero": "linh_chim2",
      "level": 150,
-     "buff": 0.8
+     "buff": 1.33
     }
    ],
    "drops": [
@@ -7163,17 +7163,17 @@
     {
      "hero": "linh_bo2",
      "level": 152,
-     "buff": 0.35
+     "buff": 0.74
     },
     {
      "hero": "linh_ran2",
      "level": 152,
-     "buff": 0.35
+     "buff": 0.74
     },
     {
      "hero": "linh_bo2",
      "level": 152,
-     "buff": 0.35
+     "buff": 0.74
     }
    ],
    "drops": [],
@@ -7190,12 +7190,12 @@
     {
      "hero": "tho_hoang",
      "level": 154,
-     "buff": 0.75
+     "buff": 1.28
     },
     {
      "hero": "gio_loc",
      "level": 154,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [
@@ -7225,7 +7225,7 @@
     {
      "hero": "tho_hoang",
      "level": 157,
-     "buff": 1.3
+     "buff": 1.77
     }
    ],
    "drops": [
@@ -7249,12 +7249,12 @@
     {
      "hero": "linh_ran2",
      "level": 159,
-     "buff": 1.15
+     "buff": 1.68
     },
     {
      "hero": "linh_bo2",
      "level": 159,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [],
@@ -7271,17 +7271,17 @@
     {
      "hero": "tho_hoang",
      "level": 162,
-     "buff": 0.4
+     "buff": 0.79
     },
     {
      "hero": "linh_ran2",
      "level": 162,
-     "buff": 0.4
+     "buff": 0.79
     },
     {
      "hero": "linh_chim2",
      "level": 162,
-     "buff": 0.4
+     "buff": 0.79
     }
    ],
    "drops": [
@@ -7305,12 +7305,12 @@
     {
      "hero": "tho_hoang",
      "level": 164,
-     "buff": 0.95
+     "buff": 1.48
     },
     {
      "hero": "long_vuot",
      "level": 164,
-     "buff": 0.95
+     "buff": 1.48
     }
    ],
    "drops": [
@@ -7342,7 +7342,7 @@
      "level": 166,
      "boss": true,
      "evo": true,
-     "buff": 1.1
+     "buff": 1.59
     }
    ],
    "drops": [
@@ -7366,12 +7366,12 @@
     {
      "hero": "linh_ran2",
      "level": 169,
-     "buff": 0.75
+     "buff": 1.28
     },
     {
      "hero": "linh_chim2",
      "level": 169,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [],
@@ -7388,7 +7388,7 @@
     {
      "hero": "moc_tinh",
      "level": 171,
-     "buff": 1.17
+     "buff": 1.64
     }
    ],
    "drops": [
@@ -7412,12 +7412,12 @@
     {
      "hero": "tho_hoang",
      "level": 174,
-     "buff": 0.8
+     "buff": 1.33
     },
     {
      "hero": "linh_bo2",
      "level": 174,
-     "buff": 0.8
+     "buff": 1.33
     }
    ],
    "drops": [
@@ -7441,17 +7441,17 @@
     {
      "hero": "linh_ran2",
      "level": 176,
-     "buff": 0.35
+     "buff": 0.74
     },
     {
      "hero": "linh_chim2",
      "level": 176,
-     "buff": 0.35
+     "buff": 0.74
     },
     {
      "hero": "linh_ran2",
      "level": 176,
-     "buff": 0.35
+     "buff": 0.74
     }
    ],
    "drops": [],
@@ -7468,12 +7468,12 @@
     {
      "hero": "moc_tinh",
      "level": 178,
-     "buff": 0.75
+     "buff": 1.28
     },
     {
      "hero": "long_vuot",
      "level": 178,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [
@@ -7503,7 +7503,7 @@
     {
      "hero": "moc_tinh",
      "level": 181,
-     "buff": 1.3
+     "buff": 1.77
     }
    ],
    "drops": [
@@ -7527,12 +7527,12 @@
     {
      "hero": "linh_chim2",
      "level": 183,
-     "buff": 1.15
+     "buff": 1.68
     },
     {
      "hero": "linh_ran2",
      "level": 183,
-     "buff": 0.75
+     "buff": 1.28
     }
    ],
    "drops": [],
@@ -7549,17 +7549,17 @@
     {
      "hero": "moc_tinh",
      "level": 185,
-     "buff": 0.4
+     "buff": 0.79
     },
     {
      "hero": "linh_chim2",
      "level": 185,
-     "buff": 0.4
+     "buff": 0.79
     },
     {
      "hero": "linh_bo2",
      "level": 185,
-     "buff": 0.4
+     "buff": 0.79
     }
    ],
    "drops": [
@@ -7583,12 +7583,12 @@
     {
      "hero": "moc_tinh",
      "level": 188,
-     "buff": 0.95
+     "buff": 1.48
     },
     {
      "hero": "tho_hoang",
      "level": 188,
-     "buff": 0.95
+     "buff": 1.48
     }
    ],
    "drops": [
@@ -7620,7 +7620,7 @@
      "level": 190,
      "boss": true,
      "evo": true,
-     "buff": 0.95,
+     "buff": 1.3,
      "trait": "thanh_long_boss"
     }
    ],
@@ -8464,7 +8464,7 @@
     {
      "hero": "hat_de",
      "level": 100,
-     "buff": 0.92
+     "buff": 1.31
     }
    ],
    "drops": [
@@ -8488,12 +8488,12 @@
     {
      "hero": "phu_van",
      "level": 102,
-     "buff": 0.57
+     "buff": 0.93
     },
     {
      "hero": "linh_khoan",
      "level": 102,
-     "buff": 0.57
+     "buff": 0.93
     }
    ],
    "drops": [
@@ -8517,17 +8517,17 @@
     {
      "hero": "linh_da",
      "level": 105,
-     "buff": 0.2
+     "buff": 0.55
     },
     {
      "hero": "linh_ngua",
      "level": 105,
-     "buff": 0.2
+     "buff": 0.55
     },
     {
      "hero": "linh_da",
      "level": 105,
-     "buff": 0.2
+     "buff": 0.55
     }
    ],
    "drops": [],
@@ -8544,12 +8544,12 @@
     {
      "hero": "hat_de",
      "level": 108,
-     "buff": 0.52
+     "buff": 0.88
     },
     {
      "hero": "ho_khoan",
      "level": 108,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [
@@ -8579,7 +8579,7 @@
     {
      "hero": "hat_de",
      "level": 111,
-     "buff": 1.05
+     "buff": 1.44
     }
    ],
    "drops": [
@@ -8603,12 +8603,12 @@
     {
      "hero": "linh_ngua2",
      "level": 113,
-     "buff": 0.92
+     "buff": 1.28
     },
     {
      "hero": "linh_da2",
      "level": 113,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [],
@@ -8625,17 +8625,17 @@
     {
      "hero": "hat_de",
      "level": 116,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_ngua2",
      "level": 116,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_khoan2",
      "level": 116,
-     "buff": 0.25
+     "buff": 0.6
     }
    ],
    "drops": [
@@ -8659,12 +8659,12 @@
     {
      "hero": "hat_de",
      "level": 118,
-     "buff": 0.72
+     "buff": 1.08
     },
     {
      "hero": "phu_van",
      "level": 118,
-     "buff": 0.72
+     "buff": 1.08
     }
    ],
    "drops": [
@@ -8696,7 +8696,7 @@
      "level": 121,
      "boss": true,
      "evo": true,
-     "buff": 0.9
+     "buff": 1.34
     }
    ],
    "drops": [
@@ -8720,12 +8720,12 @@
     {
      "hero": "linh_ngua2",
      "level": 124,
-     "buff": 0.52
+     "buff": 0.88
     },
     {
      "hero": "linh_khoan2",
      "level": 124,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [],
@@ -8742,7 +8742,7 @@
     {
      "hero": "rua_nui",
      "level": 126,
-     "buff": 0.92
+     "buff": 1.31
     }
    ],
    "drops": [
@@ -8766,12 +8766,12 @@
     {
      "hero": "hat_de",
      "level": 129,
-     "buff": 0.57
+     "buff": 0.93
     },
     {
      "hero": "linh_da2",
      "level": 129,
-     "buff": 0.57
+     "buff": 0.93
     }
    ],
    "drops": [
@@ -8795,17 +8795,17 @@
     {
      "hero": "linh_ngua2",
      "level": 131,
-     "buff": 0.2
+     "buff": 0.55
     },
     {
      "hero": "linh_khoan2",
      "level": 131,
-     "buff": 0.2
+     "buff": 0.55
     },
     {
      "hero": "linh_ngua2",
      "level": 131,
-     "buff": 0.2
+     "buff": 0.55
     }
    ],
    "drops": [],
@@ -8822,12 +8822,12 @@
     {
      "hero": "rua_nui",
      "level": 134,
-     "buff": 0.52
+     "buff": 0.88
     },
     {
      "hero": "phu_van",
      "level": 134,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [
@@ -8857,7 +8857,7 @@
     {
      "hero": "rua_nui",
      "level": 137,
-     "buff": 1.05
+     "buff": 1.44
     }
    ],
    "drops": [
@@ -8881,12 +8881,12 @@
     {
      "hero": "linh_khoan2",
      "level": 139,
-     "buff": 0.92
+     "buff": 1.28
     },
     {
      "hero": "linh_ngua2",
      "level": 139,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [],
@@ -8903,17 +8903,17 @@
     {
      "hero": "rua_nui",
      "level": 142,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_khoan2",
      "level": 142,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_da2",
      "level": 142,
-     "buff": 0.25
+     "buff": 0.6
     }
    ],
    "drops": [
@@ -8937,12 +8937,12 @@
     {
      "hero": "rua_nui",
      "level": 144,
-     "buff": 0.72
+     "buff": 1.08
     },
     {
      "hero": "hat_de",
      "level": 144,
-     "buff": 0.72
+     "buff": 1.08
     }
    ],
    "drops": [
@@ -8974,7 +8974,7 @@
      "level": 147,
      "boss": true,
      "evo": true,
-     "buff": 0.4,
+     "buff": 0.84,
      "trait": "ho_kim_cuong_boss"
     }
    ],
@@ -8999,12 +8999,12 @@
     {
      "hero": "linh_khoan2",
      "level": 149,
-     "buff": 0.52
+     "buff": 0.88
     },
     {
      "hero": "linh_da2",
      "level": 149,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [],
@@ -9021,7 +9021,7 @@
     {
      "hero": "ho_kim_cuong",
      "level": 152,
-     "buff": 0.92
+     "buff": 1.31
     }
    ],
    "drops": [
@@ -9045,12 +9045,12 @@
     {
      "hero": "rua_nui",
      "level": 154,
-     "buff": 0.57
+     "buff": 0.93
     },
     {
      "hero": "linh_ngua2",
      "level": 154,
-     "buff": 0.57
+     "buff": 0.93
     }
    ],
    "drops": [
@@ -9074,17 +9074,17 @@
     {
      "hero": "linh_khoan2",
      "level": 157,
-     "buff": 0.2
+     "buff": 0.55
     },
     {
      "hero": "linh_da2",
      "level": 157,
-     "buff": 0.2
+     "buff": 0.55
     },
     {
      "hero": "linh_khoan2",
      "level": 157,
-     "buff": 0.2
+     "buff": 0.55
     }
    ],
    "drops": [],
@@ -9101,12 +9101,12 @@
     {
      "hero": "ho_kim_cuong",
      "level": 159,
-     "buff": 0.52
+     "buff": 0.88
     },
     {
      "hero": "hat_de",
      "level": 159,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [
@@ -9136,7 +9136,7 @@
     {
      "hero": "ho_kim_cuong",
      "level": 162,
-     "buff": 1.05
+     "buff": 1.44
     }
    ],
    "drops": [
@@ -9160,12 +9160,12 @@
     {
      "hero": "linh_da2",
      "level": 164,
-     "buff": 0.92
+     "buff": 1.28
     },
     {
      "hero": "linh_khoan2",
      "level": 164,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [],
@@ -9182,17 +9182,17 @@
     {
      "hero": "ho_kim_cuong",
      "level": 167,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_da2",
      "level": 167,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_ngua2",
      "level": 167,
-     "buff": 0.25
+     "buff": 0.6
     }
    ],
    "drops": [
@@ -9216,12 +9216,12 @@
     {
      "hero": "ho_kim_cuong",
      "level": 169,
-     "buff": 0.72
+     "buff": 1.08
     },
     {
      "hero": "rua_nui",
      "level": 169,
-     "buff": 0.72
+     "buff": 1.08
     }
    ],
    "drops": [
@@ -9253,7 +9253,7 @@
      "level": 172,
      "boss": true,
      "evo": true,
-     "buff": 1.1
+     "buff": 1.54
     }
    ],
    "drops": [
@@ -9277,12 +9277,12 @@
     {
      "hero": "linh_da2",
      "level": 174,
-     "buff": 0.52
+     "buff": 0.88
     },
     {
      "hero": "linh_ngua2",
      "level": 174,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [],
@@ -9299,7 +9299,7 @@
     {
      "hero": "cu_phu",
      "level": 177,
-     "buff": 0.92
+     "buff": 1.31
     }
    ],
    "drops": [
@@ -9323,12 +9323,12 @@
     {
      "hero": "ho_kim_cuong",
      "level": 179,
-     "buff": 0.57
+     "buff": 0.93
     },
     {
      "hero": "linh_khoan2",
      "level": 179,
-     "buff": 0.57
+     "buff": 0.93
     }
    ],
    "drops": [
@@ -9352,17 +9352,17 @@
     {
      "hero": "linh_da2",
      "level": 181,
-     "buff": 0.2
+     "buff": 0.55
     },
     {
      "hero": "linh_ngua2",
      "level": 181,
-     "buff": 0.2
+     "buff": 0.55
     },
     {
      "hero": "linh_da2",
      "level": 181,
-     "buff": 0.2
+     "buff": 0.55
     }
    ],
    "drops": [],
@@ -9379,12 +9379,12 @@
     {
      "hero": "cu_phu",
      "level": 184,
-     "buff": 0.52
+     "buff": 0.88
     },
     {
      "hero": "rua_nui",
      "level": 184,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [
@@ -9414,7 +9414,7 @@
     {
      "hero": "cu_phu",
      "level": 186,
-     "buff": 1.05
+     "buff": 1.44
     }
    ],
    "drops": [
@@ -9438,12 +9438,12 @@
     {
      "hero": "linh_ngua2",
      "level": 189,
-     "buff": 0.92
+     "buff": 1.28
     },
     {
      "hero": "linh_da2",
      "level": 189,
-     "buff": 0.52
+     "buff": 0.88
     }
    ],
    "drops": [],
@@ -9460,17 +9460,17 @@
     {
      "hero": "cu_phu",
      "level": 191,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_ngua2",
      "level": 191,
-     "buff": 0.25
+     "buff": 0.6
     },
     {
      "hero": "linh_khoan2",
      "level": 191,
-     "buff": 0.25
+     "buff": 0.6
     }
    ],
    "drops": [
@@ -9494,12 +9494,12 @@
     {
      "hero": "cu_phu",
      "level": 194,
-     "buff": 0.72
+     "buff": 1.08
     },
     {
      "hero": "ho_kim_cuong",
      "level": 194,
-     "buff": 0.72
+     "buff": 1.08
     }
    ],
    "drops": [
@@ -9531,7 +9531,7 @@
      "level": 196,
      "boss": true,
      "evo": true,
-     "buff": 0.55,
+     "buff": 1.05,
      "trait": "giap_nham_boss"
     }
    ],

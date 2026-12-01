@@ -11,7 +11,9 @@
 // - Chọn xong: lá chọn bay vào hàng thẻ (BattleView.FlyToSlot); các lá còn lại lật úp giữa đường, nằm dần xuống về đỉnh bộ, bộ cắt lại
 //   rồi chia. Địch rút: lá trên đỉnh nhấc lên dựng đứng (Lift) rồi bay vào hàng thẻ của địch, lật giữa đường (BattleView.FoeDraw).
 // Viền độ hiếm (shader PokiClash/UICardAura, material the_aura_<độ hiếm>) nằm ở lớp riêng sau mọi thẻ (ngay trước hàng thẻ) và bám
-// theo thẻ mỗi khung, nên viền thẻ này không đè mặt thẻ bên cạnh hay ô hàng thẻ. Chỉ vẽ; BattleView quyết định khi nào chia, trả, rút.
+// theo thẻ mỗi khung, nên viền thẻ này không đè mặt thẻ bên cạnh hay ô hàng thẻ. Bộ bài nằm ngay sau lớp viền, cùng cha (người dùng
+// 2026-12-01: bộ đỏ ló ra khe giữa hai thẻ đè mất viền của thẻ bên trên): viền đè bộ, mặt thẻ đè cả hai. Chỉ vẽ; BattleView quyết định
+// khi nào chia, trả, rút.
 // Dựng sẵn (luật prefab, 2026-11-27): component này, ba lớp (bộ, viền, lá bay), khung viền (Items/VienHiemThe) và material viền theo độ
 // hiếm nằm trong Screens/Battle, do menu "PokiClash/Prefab/Trận/Bộ bài tráo: lớp + viền độ hiếm" (Editor/DraftDeckMenu.cs) vá vào.
 using System;
@@ -35,8 +37,8 @@ namespace PokiClash
         static readonly Vector2 CardSize = new Vector2(320, 464); // UiCard.NormalSize
         public static Vector2 AuraSize => CardSize + new Vector2(AuraPad, AuraPad) * 2; // khung viền (menu dựng material, prefab mục)
 
-        // dựng sẵn trong Screens/Battle: lớp bộ bài và lớp lá bay (con của ô thẻ chọn), lớp viền (ngay trước hàng thẻ), khung viền,
-        // material viền Hiếm / Sử thi / Huyền thoại
+        // dựng sẵn trong Screens/Battle: lớp lá bay (con của ô thẻ chọn), lớp viền (ngay trước hàng thẻ), lớp bộ bài (ngay trước lớp viền),
+        // khung viền, material viền Hiếm / Sử thi / Huyền thoại
         [SerializeField] RectTransform deckLayer, auraHost, flyHost;
         [SerializeField] Image auraPrefab;
         [SerializeField] Material[] auraMats = new Material[3];
@@ -97,22 +99,32 @@ namespace PokiClash
             if (deck) return;
             offer = o;
             backPrefab = back;
-            deck = deckLayer;
-            deck.anchorMin = deck.anchorMax = new Vector2(0.5f, 1);
-            deck.pivot = new Vector2(0.5f, 0.5f);
-            deck.sizeDelta = CardSize;
-            deck.anchoredPosition = center;
-            deck.SetSiblingIndex(0);
             auraLayer = auraHost;
             auraLayer.anchorMin = Vector2.zero;
             auraLayer.anchorMax = Vector2.one;
-            if (auraLayer.parent is RectTransform host) auraLayer.pivot = host.pivot;
+            var host = auraLayer.parent is RectTransform h ? h : offer;
+            auraLayer.pivot = host.pivot;
             auraLayer.offsetMin = auraLayer.offsetMax = Vector2.zero;
-            if (auraBehind && auraBehind.parent == auraLayer.parent)
+            if (auraBehind && auraBehind.parent == host)
             {
                 // ngay trước hàng thẻ (dời từ sau ra trước thì chỗ đích lùi một)
                 int i = auraBehind.GetSiblingIndex();
                 auraLayer.SetSiblingIndex(auraLayer.GetSiblingIndex() < i ? i - 1 : i);
+            }
+            // bộ bài ngay trước lớp viền, cùng cha: viền thẻ đè lên bộ (prefab vá trước 2026-12-01 để bộ trong ô thẻ chọn: dời sang)
+            deck = deckLayer;
+            if (deck.parent != host) deck.SetParent(host, false);
+            deck.anchorMin = deck.anchorMax = new Vector2(0.5f, 1);
+            deck.pivot = new Vector2(0.5f, 0.5f);
+            deck.sizeDelta = CardSize;
+            // center tính từ mép trên giữa ô thẻ chọn: đổi sang mép trên giữa của cha (ô neo mép trên cha, độ lệch không đổi theo màn)
+            Vector2 top = host.InverseTransformPoint(offer.TransformPoint(new Vector3(offer.rect.center.x, offer.rect.yMax, 0)));
+            deck.anchoredPosition = top - new Vector2(host.rect.center.x, host.rect.yMax) + center;
+            if (host == offer) deck.SetSiblingIndex(0);
+            else
+            {
+                int i = auraLayer.GetSiblingIndex();
+                deck.SetSiblingIndex(deck.GetSiblingIndex() < i ? i - 1 : i);
             }
             flyLayer = Stretch(flyHost);
             flyLayer.SetAsLastSibling();

@@ -1,0 +1,14 @@
+[2] phong_linh_1 codex ok
+[2] hoa_ho_non codex ok
+[2] nui_lua_1 codex ok
+[2] so_ngoc_1 codex ok
+[2] gio_loc_2 codex ok
+[2] giac_moc_1 codex KHÔNG RA ẢNH
+[2] giac_moc_1 codex KHÔNG RA ẢNH
+[2] giac_moc_1 codex KHÔNG RA ẢNH
+[2] chuyển sang Magnific
+[2] cua_xich_2 magnific ok
+[2] vua_may_1 magnific ok
+[2] giac_moc_2 magnific ok
+[2] hat_de_2 magnific ok
+[2] xong: 95/103 dạng có ảnh

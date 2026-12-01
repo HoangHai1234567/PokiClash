@@ -1,0 +1,252 @@
+{
+ "bo_cap": [
+  "deep rust brown",
+  "#5A2E22",
+  "lighter burnt orange-brown (about #8A4C34)"
+ ],
+ "tien_la": [
+  "deep wine red",
+  "#56203A",
+  "lighter muted raspberry (about #844060)"
+ ],
+ "ti_tach": [
+  "deep stormy violet",
+  "#3B2D5E",
+  "lighter dusty violet (about #5E4F8C)"
+ ],
+ "su_tu_lua": [
+  "deep dark teal",
+  "#1E4A48",
+  "lighter muted teal (about #3D7470)"
+ ],
+ "thach_nhan": [
+  "deep navy blue",
+  "#22345A",
+  "lighter slate blue (about #42577F)"
+ ],
+ "giap_long": [
+  "deep sapphire",
+  "#1D3466",
+  "lighter cornflower blue (about #3F5C9A)"
+ ],
+ "hoa_nhan": [
+  "deep petrol blue",
+  "#1F3F4F",
+  "lighter steel teal (about #3E6577)"
+ ],
+ "hoa_tinh": [
+  "deep navy blue",
+  "#22345A",
+  "lighter slate blue (about #42577F)"
+ ],
+ "hong_lien": [
+  "deep indigo",
+  "#2A2F63",
+  "lighter periwinkle (about #4D5592)"
+ ],
+ "huyen_viem": [
+  "deep pine",
+  "#1F3D36",
+  "lighter sage teal (about #3F6458)"
+ ],
+ "kim_su": [
+  "deep charcoal blue",
+  "#2B3340",
+  "lighter slate grey (about #4C5668)"
+ ],
+ "lan_hoa": [
+  "deep stormy violet",
+  "#3B2D5E",
+  "lighter dusty violet (about #5E4F8C)"
+ ],
+ "nguu_quyen": [
+  "deep forest green",
+  "#24432C",
+  "lighter moss green (about #46694C)"
+ ],
+ "nham_than": [
+  "deep magenta",
+  "#5A1F4F",
+  "lighter orchid (about #8A447C)"
+ ],
+ "bo_ngua": [
+  "deep sapphire",
+  "#1D3466",
+  "lighter cornflower blue (about #3F5C9A)"
+ ],
+ "chien_than": [
+  "deep petrol blue",
+  "#1F3F4F",
+  "lighter steel teal (about #3E6577)"
+ ],
+ "doc_giac": [
+  "deep dark teal",
+  "#1E4A48",
+  "lighter muted teal (about #3D7470)"
+ ],
+ "khien_bac": [
+  "deep navy blue",
+  "#22345A",
+  "lighter slate blue (about #42577F)"
+ ],
+ "kim_nghe": [
+  "deep indigo",
+  "#2A2F63",
+  "lighter periwinkle (about #4D5592)"
+ ],
+ "phi_thuong": [
+  "deep pine",
+  "#1F3D36",
+  "lighter sage teal (about #3F6458)"
+ ],
+ "tam_kiem": [
+  "deep charcoal blue",
+  "#2B3340",
+  "lighter slate grey (about #4C5668)"
+ ],
+ "thiet_phu": [
+  "deep magenta",
+  "#5A1F4F",
+  "lighter orchid (about #8A447C)"
+ ],
+ "ung_thep": [
+  "deep stormy violet",
+  "#3B2D5E",
+  "lighter dusty violet (about #5E4F8C)"
+ ],
+ "bom_la": [
+  "deep sapphire",
+  "#1D3466",
+  "lighter cornflower blue (about #3F5C9A)"
+ ],
+ "gac_da": [
+  "deep indigo",
+  "#2A2F63",
+  "lighter periwinkle (about #4D5592)"
+ ],
+ "gio_loc": [
+  "deep plum",
+  "#4A2448",
+  "lighter mauve (about #74466F)"
+ ],
+ "long_vuot": [
+  "deep stormy violet",
+  "#3B2D5E",
+  "lighter dusty violet (about #5E4F8C)"
+ ],
+ "mam_u": [
+  "deep magenta",
+  "#5A1F4F",
+  "lighter orchid (about #8A447C)"
+ ],
+ "moc_tinh": [
+  "deep petrol blue",
+  "#1F3F4F",
+  "lighter steel teal (about #3E6577)"
+ ],
+ "phong_linh": [
+  "deep navy blue",
+  "#22345A",
+  "lighter slate blue (about #42577F)"
+ ],
+ "thanh_long": [
+  "deep brick brown",
+  "#4B2626",
+  "lighter brick red (about #774240)"
+ ],
+ "tho_hoang": [
+  "deep charcoal blue",
+  "#2B3340",
+  "lighter slate grey (about #4C5668)"
+ ],
+ "cao_da": [
+  "deep sapphire",
+  "#1D3466",
+  "lighter cornflower blue (about #3F5C9A)"
+ ],
+ "cu_phu": [
+  "deep plum",
+  "#4A2448",
+  "lighter mauve (about #74466F)"
+ ],
+ "giap_nham": [
+  "deep petrol blue",
+  "#1F3F4F",
+  "lighter steel teal (about #3E6577)"
+ ],
+ "hat_de": [
+  "deep indigo",
+  "#2A2F63",
+  "lighter periwinkle (about #4D5592)"
+ ],
+ "ho_khoan": [
+  "deep dark teal",
+  "#1E4A48",
+  "lighter muted teal (about #3D7470)"
+ ],
+ "ho_kim_cuong": [
+  "deep pine",
+  "#1F3D36",
+  "lighter sage teal (about #3F6458)"
+ ],
+ "lung_vuong": [
+  "deep charcoal blue",
+  "#2B3340",
+  "lighter slate grey (about #4C5668)"
+ ],
+ "phu_van": [
+  "deep forest green",
+  "#24432C",
+  "lighter moss green (about #46694C)"
+ ],
+ "rua_nui": [
+  "deep stormy violet",
+  "#3B2D5E",
+  "lighter dusty violet (about #5E4F8C)"
+ ],
+ "ca_den": [
+  "deep wine red",
+  "#56203A",
+  "lighter muted raspberry (about #844060)"
+ ],
+ "giong_bao": [
+  "deep olive",
+  "#3E4220",
+  "lighter olive green (about #646A3A)"
+ ],
+ "ha_ba": [
+  "deep plum",
+  "#4A2448",
+  "lighter mauve (about #74466F)"
+ ],
+ "hai_long": [
+  "deep magenta",
+  "#5A1F4F",
+  "lighter orchid (about #8A447C)"
+ ],
+ "han_ngac": [
+  "deep ochre brown",
+  "#5A4220",
+  "lighter amber brown (about #8A6A3C)"
+ ],
+ "lien_kinh": [
+  "deep forest green",
+  "#24432C",
+  "lighter moss green (about #46694C)"
+ ],
+ "so_ngoc": [
+  "deep dark teal",
+  "#1E4A48",
+  "lighter muted teal (about #3D7470)"
+ ],
+ "thach_giai": [
+  "deep sapphire",
+  "#1D3466",
+  "lighter cornflower blue (about #3F5C9A)"
+ ],
+ "uyen_xa": [
+  "deep rust brown",
+  "#5A2E22",
+  "lighter burnt orange-brown (about #8A4C34)"
+ ]
+}

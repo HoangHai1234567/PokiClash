@@ -9,7 +9,9 @@
 //   một đường lửa sáng chạy dọc đất tới đối thủ; ấn nở dưới chân đối thủ (vòng, tia); trúng: chớp, cột năng lượng phụt lên, tia lửa, than.
 // - n_vua_tia1 / n_vua_tia (chiêu mana "Tam Tinh Quang Pháo"): Mặt Trời trên trượng hút năng lượng; ba hành tinh xếp cột trên đầu đối thủ (chớp
 //   nhỏ từng hành tinh); Mặt Trời lên đỉnh cột (chớp, tụ); TIA giáng thẳng xuống là tia của RIG (lớp này không vẽ tia từ 2026-11-25), rung +
-//   nhịp trúng theo tia, chớp màn; trúng: nổ mặt trời lớn, vòng sóng đất, bụi, tia, than, khói.
+//   nhịp trúng theo tia, chớp màn; trúng: nổ mặt trời lớn, vòng sóng đất, bụi, tia, than, khói. 2026-12-01 (người dùng thử ở màn thử chiêu:
+//   phóng to Mặt Trời, hành tinh trên đầu địch, tia to hơn, nổ to hơn): nổ VmNoMatTroi (khung "no" như chiêu cuối, trông 1,45 / 1,15 thân +
+//   hai quả phụ), đồ quanh cột × VmCotK; Mặt Trời / hành tinh / tia là mảnh rig, phóng to bằng bản vá .atomik ArtGen/Spine/vua_may_cot_to.py.
 // - n_vua_nhat1 / n_vua_nhat (chiêu cuối "Nhật Thực Thiên Giáng"): vỗ cánh bay lên (gió bụi); ba vệt quỹ đạo lấp lánh quanh vua; Mặt Trời
 //   hút năng lượng; NHẬT THỰC: màn tối ~1 s, vành nhật hoa trắng nháy, tia trắng; ba thiên thạch (rig vẽ) kéo đuôi lửa hạt, nện lần lượt. Nổ
 //   chỉ MỘT LOẠI là khung Blender "no" (VmNo, 2026-11-25): hai cú đầu một quả vừa, cú cuối (Trái Đất) một quả rất to + bốn quả dây chuyền
@@ -26,6 +28,9 @@ namespace PokiClash
         static readonly Color[] VmVang = { C(240, 112, 42), C(255, 164, 58), C(255, 217, 74), C(255, 246, 214) };
         static readonly Color VmTrang = C(255, 250, 236), VmToi = new Color(0.05f, 0.03f, 0.1f, 0.85f);
         static readonly Color VmFlash = new Color(1f, 0.97f, 0.8f, 0.24f);   // chớp màn kem nhẹ (alpha 0,4 làm cả màn bạc màu)
+        // chiêu mana bản to (2026-12-01): cỡ đồ quanh cột hành tinh theo bản vá rig (Mặt Trời × 1,3; ArtGen/Spine/vua_may_cot_to.py) và cỡ
+        // quả nổ mặt trời trông thấy (phần thân đối thủ) theo dạng; dạng 2 > dạng 1, cả hai < chiêu cuối (1,6–3 thân)
+        const float VmCotK = 1.3f, VmNoTo1 = 1.15f, VmNoTo2 = 1.45f;
         static readonly Theme VmLuaTh = new Theme
         {
             pal = "lua", spark = C(255, 214, 120), ember = C(248, 140, 44), ring = C(240, 110, 40), ring2 = C(252, 236, 180), extra = "giap",
@@ -110,6 +115,45 @@ namespace PokiClash
             KmVong(_ => tgt, 0.22f, 0.15f * tH, 0.5f * tH * sc, VmVang[3], 1, 0.6f);   // vòng va chạm nhỏ, nhạt (vòng 0,8 thân thành cái vòng vàng to trùm đối thủ)
             for (int i = 0; i < 2; i++)
                 KmDomCum(body + new Vector2(U(-0.25f, 0.25f) * tH, -U(0.1f, 0.45f) * tH), new Vector2(U(-50, 50), -U(80, 150)), VmVang[2 + (i & 1)]);
+        }
+
+        // NỔ MẶT TRỜI của chiêu mana, bản TO (2026-12-01, người dùng thử ở màn thử chiêu: "vụ nổ TO hơn"; trước VmNoVang sc 1,25 / 1,0: khung
+        // "no" trông chỉ ~0,56 / 0,49 thân). Cùng MỘT LOẠI nổ với chiêu cuối (khung Blender "no", VmNo, neo đáy ở đất, trước tướng, dời 0,15 thân
+        // về phía người ra chiêu), trông cao `to` thân (dạng 2 1,45, dạng 1 1,15; chiêu cuối 1,6–3 thân) + hai quả nổ phụ nhỏ hai bên lệch nhịp;
+        // lõi năng lượng vàng: chớp sao gai vàng kem, vòng va chạm, tia vàng bắn rồi khựng, cụm đốm, đá văng, vệt cháy trên đất. Chưa nhập khung
+        // "no" thì về VmNoVang hạt (cỡ to theo `to`). Đỉnh quả nổ chính ở 236 − 1,45 × 150 ≈ y 18 khi địch trúng (sân 0..464): không lẹm mép trên.
+        void VmNoMatTroi(Vector2 tgt, Vector2 feet, Vector2 body, float tH, float dir, float to)
+        {
+            if (!HasFb("no"))
+            {
+                VmNoVang(tgt, feet, body, tH, dir, 1.6f * to);
+                return;
+            }
+            var dat = feet + new Vector2(-dir * 0.15f * tH, 0);
+            VmNo(dat, 2.2f * to * tH, tH, dir, 30.5f);   // h ≈ 2,2 × cao trông thấy (xem VmNo)
+            KmChop(tgt, 0.55f * to * tH, 0.08f, KmNang);
+            KmVong(_ => tgt, 0.26f, 0.2f * tH, 0.62f * to * tH, VmVang[3], 1, 0.6f);
+            // hai quả phụ: quả sau lưng đối thủ (phía mép sân: đối thủ phe trên đứng ở x 158) gần hơn, quả phía người ra chiêu xa hơn, không lẹm mép
+            for (int i = 0; i < 2; i++)
+            {
+                float sd = i == 0 ? dir : -dir;
+                var p = feet + new Vector2(sd * (i == 0 ? U(0.36f, 0.44f) : U(0.55f, 0.65f)) * to * tH, U(-3, 4));
+                At(0.08f + 0.07f * i, () => VmNo(p, U(0.95f, 1.1f) * 0.55f * 2.2f * to * tH, tH, sd, 30.3f));
+            }
+            At(0.05f, () =>
+            {
+                for (int i = 0; i < 9; i++)
+                {
+                    float a = U(0, 6.28f);
+                    KmTiaLua(tgt, new Vector2(Mathf.Cos(a), Mathf.Sin(a) - 0.4f), U(560, 880) * Mathf.Sqrt(to), U(6, 9), VmVang[2 + (i & 1)]);
+                }
+                for (int i = 0; i < 3; i++)
+                    Rock(feet + new Vector2(dir * U(-0.1f, 0.3f) * tH, -8), new Vector2(dir * U(80, 340), -U(280, 520)), feet.y + U(-4, 6), U(10, 14));
+                for (int i = 0; i < 3; i++)
+                    KmDomCum(body + new Vector2(U(-0.35f, 0.35f) * tH, -U(0.1f, 0.6f) * tH), new Vector2(U(-60, 60), -U(90, 170)), VmVang[2 + (i & 1)]);
+                Extra(tgt, 3, 360, Front);
+            });
+            KmChay(feet + new Vector2(0, 3), 0.5f * to * tH, 1.1f, 0.9f);
         }
 
         // MỘT LOẠI NỔ cho chiêu cuối (2026-11-25, người dùng: "chọn 1 loại vụ nổ thôi, rồi spawn nhiều hoặc scale to lên"): khung nổ Blender
@@ -212,6 +256,11 @@ namespace PokiClash
             Vector2 Sun(float t) => San(VmMau(B.cmx, B.cmy, (t - T0) / k));
             Vector2 Cot(float c) => foeBody + new Vector2(0, -c * B.far * casterH);          // điểm trên cột (bội 1130 đơn vị rig trên far)
             float R = Mathf.Clamp(0.07f * casterH, 8, 18) * manh;
+            // 2026-12-01 (người dùng: "phóng to mặt trời và các hành tinh khi chúng ở trên đầu địch, tia năng lượng bắn xuống to hơn"): Mặt Trời,
+            // ba hành tinh và cột tia là mảnh của RIG (bản sao s_bay / p0..2 / tia0..13 trên xương far, fly_*): phóng to ở rig (bản vá .atomik
+            // ArtGen/Spine/vua_may_cot_to.py: Mặt Trời × 1,3, hành tinh × 1,4 khi đã lên cột, tia dày × 1,4). Đồ của lớp này quanh cột (chớp,
+            // vòng, tia, tụ ở đỉnh) to theo cùng tỉ lệ: Rc = R × VmCotK
+            float Rc = R * VmCotK;
             float tTu = VmCTu * k, tHang = VmCHang * k, tDinh = VmCDinh * k, tBan = VmCBan * k;
             var dinh = Cot(1.42f);
             float[] hanh = { 1.02f, 0.73f, 0.50f };                        // Trái Đất, Sao Hỏa, Sao Thủy (từ trên xuống)
@@ -228,18 +277,18 @@ namespace PokiClash
                 var p = Cot(hanh[i]);
                 At(tHang + 0.04f * k * (2 - i), () =>
                 {
-                    RbChop(p, 1.6f * R, Front, 0.1f);
-                    RbVong(p, 0.22f, 0.5f * R, 2.0f * R, VmVang[2]);
+                    RbChop(p, 1.6f * Rc, Front, 0.1f);
+                    RbVong(p, 0.22f, 0.5f * Rc, 2.0f * Rc, VmVang[2]);
                 });
             }
             // 3. Mặt Trời lên đỉnh cột: chớp, tụ
             At(tDinh, () =>
             {
-                RbChop(dinh, 2.6f * R, Front, 0.12f);
-                RbVong(dinh, 0.24f, 0.6f * R, 2.6f * R, VmVang[3]);
-                RbTia(dinh, R, 7, 140, 260, 40);
+                RbChop(dinh, 2.6f * Rc, Front, 0.12f);
+                RbVong(dinh, 0.24f, 0.6f * Rc, 2.6f * Rc, VmVang[3]);
+                RbTia(dinh, Rc, 7, 140, 260, 40);
             });
-            VmTu(_ => dinh, tDinh, tBan, 1.2f * R, manh);
+            VmTu(_ => dinh, tDinh, tBan, 1.2f * Rc, manh);
             // 4. TIA giáng xuống: cột tia là của RIG (đoạn tia + hành tinh xếp cột). 2026-11-25 (người dùng xem hộp chi tiết: "dư nhiều fx ...
             // cột năng lượng và vụ nổ ở dưới là đủ rồi, cần gì cái impact kia"; rồi "vẫn thấy 2 tia lao xuống, lấy tia bên phải, bỏ tia bên
             // trái"): lớp hạt KHÔNG vẽ tia nữa — bỏ tia vẽ sẵn TiaFb (cột vàng xoắn + cầu đầu nòng + bông va chạm, lệch khỏi cột của rig trong ô
@@ -263,36 +312,38 @@ namespace PokiClash
             {
                 Shake?.Invoke(0.2f * manh);
                 FlashScreen?.Invoke(VmFlash);
-                KmChop(dinh, 2.4f * R, 0.07f, KmNang);
-                KmVong(_ => dinh, 0.24f, R, 3.4f * R, VmVang[3], 1, 0.85f);
+                KmChop(dinh, 2.4f * Rc, 0.07f, KmNang);
+                KmVong(_ => dinh, 0.24f, Rc, 3.4f * Rc, VmVang[3], 1, 0.85f);
             });
             for (int i = 0; i < hanh.Length; i++)
             {
                 var p = Cot(hanh[i]);
                 At(tMoc + tVuon * fh[i], () =>      // lúc đầu tia giáng tới hành tinh này: chớp nhỏ, vòng bung, tia
                 {
-                    KmChop(p, 1.8f * R, 0.06f, KmNang);
-                    RbVong(p, 0.22f, R, 3f * R, VmVang[2]);
-                    RbTia(p, R, 5, 160, 300, 100);
+                    KmChop(p, 1.8f * Rc, 0.06f, KmNang);
+                    RbVong(p, 0.22f, Rc, 3f * Rc, VmVang[2]);
+                    RbTia(p, Rc, 5, 160, 300, 100);
                 });
             }
-            // 5. trúng: nổ mặt trời KR5 (lõi sau lưng đối thủ), vòng cung dẹt hai đợt, bụi, nứt đất, khói cụm
+            // 5. trúng: NỔ MẶT TRỜI TO (VmNoMatTroi, 2026-12-01: trông cao 1,45 / 1,15 thân, trước ~0,56 / 0,49), vòng cung dẹt hai đợt rộng hơn,
+            // bụi, nứt đất, khói cụm; rung mạnh hơn (0,55 → 0,7)
+            float to = dang == 1 ? VmNoTo1 : VmNoTo2;
             At(L0, () =>
             {
-                Shake?.Invoke(0.55f * manh);
+                Shake?.Invoke(0.7f * manh);
                 FlashScreen?.Invoke(VmFlash);
-                VmNoVang(foeBody + new Vector2(0, -0.1f * tH), foeFeet, foeBody, tH, dir, 1.25f * manh);
-                KmCung(foeFeet + new Vector2(0, 2), 0.15f * tH, 1.25f * tH * manh, 0.5f, VmVang[3], 0.3f, Floor, 30.6f, 0.85f);
-                BuiDap(foeFeet, tH, 1.2f * manh, 8);
-                RbNut(foeFeet + new Vector2(0, 2), tH * manh);
+                VmNoMatTroi(foeBody + new Vector2(0, -0.1f * tH), foeFeet, foeBody, tH, dir, to);
+                KmCung(foeFeet + new Vector2(0, 2), 0.15f * tH, 0.95f * to * tH, 0.5f, VmVang[3], 0.3f, Floor, 30.6f, 0.85f);
+                BuiDap(foeFeet, tH, 1.15f * to, 10);
+                RbNut(foeFeet + new Vector2(0, 2), 0.95f * to * tH);
             });
-            At(L0 + 0.12f, () => KmCung(foeFeet + new Vector2(0, 2), 0.3f * tH, 1.6f * tH * manh, 0.5f, VmVang[2], 0.3f, Floor, 30.6f, 0.7f));
+            At(L0 + 0.12f, () => KmCung(foeFeet + new Vector2(0, 2), 0.3f * tH, 1.2f * to * tH, 0.5f, VmVang[2], 0.3f, Floor, 30.6f, 0.7f));
             At(L0 + 0.35f, () =>
             {
-                for (int i = 0; i < 2; i++)
-                    KmKhoi(foeBody + new Vector2(U(-0.25f, 0.25f) * tH, -U(0.2f, 0.45f) * tH), new Vector2(U(-20, 20), -U(40, 70)), U(0.13f, 0.16f) * tH,
+                for (int i = 0; i < 3; i++)
+                    KmKhoi(foeBody + new Vector2(U(-0.35f, 0.35f) * tH, -U(0.2f, 0.55f) * tH), new Vector2(U(-20, 20), -U(40, 70)), U(0.14f, 0.18f) * tH,
                         U(1.0f, 1.3f), Back, 0, 2);
-                for (int i = 0; i < 4; i++) Ash(foeBody + U2(-26, 26));
+                for (int i = 0; i < 5; i++) Ash(foeBody + U2(-30, 30));
             });
             return L0;
         }

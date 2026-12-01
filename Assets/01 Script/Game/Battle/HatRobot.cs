@@ -10,12 +10,17 @@
 // - n_robot_ban1 / n_robot_ban (đòn thường): hạt năng lượng bị hút vào ổ nắm đấm, cầu năng lượng vàng lớn dần có hai cung điện quay, lưỡi
 //   năng lượng liếm quanh, đầy thì nháy vòng; bắn: chớp ở ổ, vòng, tia văng, hơi xì ở ổ lúc tay giật lùi; cầu bay có đuôi; trúng: chớp, nổ vàng.
 // - n_robot_cau1 / n_robot_cau (chiêu mana): cầu to giữa hai bàn tay giơ cao, xoáy năng lượng ở hai lòng bàn tay (bàn tay xoay) và dải hạt
-//   từ lòng bàn tay cuốn vào cầu, hạt hút từ xa, sỏi dưới chân bay lên, bụi xoáy, ba nhịp vòng nạp (nhịp cuối chớp + rung); vung đập: cầu vọt
-//   lên rồi cắm xuống đỉnh đầu đối thủ; nổ rất lớn: chớp, nổ vàng, cột năng lượng phụt lên, hai vòng sóng đất, nứt đất, đá văng, bụi, khói.
-// - n_robot_ten1 / n_robot_ten (chiêu cuối): giáp ngực mở xì hơi hai bên, lõi nóng (than vàng bốc lên, vòng nháy); 7 TÊN LỬA vẽ rõ hình (vỏ
+//   từ lòng bàn tay cuốn vào cầu, hạt hút từ xa, sỏi dưới chân bay lên, bụi xoáy, ba nhịp vòng nạp (nhịp cuối chớp + rung); vung đập: cầu
+//   tách khỏi tay, lơ lửng nén lực (hai tay nện đất: bụi), rồi PHÓNG THẲNG, NHANH vào thân đối thủ (2026-12-01, trước: vọt lên vòng cung rồi
+//   cắm xuống đầu); nổ rất lớn: chớp, nổ vàng, cột năng lượng phụt lên, hai vòng sóng đất, nứt đất, đá văng, bụi, khói.
+// - n_robot_ten1 / n_robot_ten (chiêu cuối): giáp ngực mở xì hơi hai bên, lõi nóng (than vàng bốc lên, vòng nháy); TÊN LỬA vẽ rõ hình (vỏ
 //   thép, mũi đỏ, đai sẫm, hai vây đuôi, lửa phụt đuôi, vệt khói xám) rời đúng ống, đúng giờ `phong` của clip, phụt lửa khói ở miệng ống, bay
 //   đường cong Bézier bậc ba NGẪU NHIÊN kiểu homing (điểm lái 1 theo hướng phóng, điểm lái 2 lệch quanh đích, lắc ngang tắt dần, tăng tốc lao
-//   vào) tới chỗ chạm riêng trên thân đối thủ; mỗi quả nổ lửa; sau quả cuối nổ rất lớn ba đợt, sóng đất, đá, khói; khép ngực xì hơi.
+//   vào) tới chỗ chạm riêng trên thân đối thủ; sau quả cuối nổ rất lớn; khép ngực xì hơi.
+//   2026-12-01: 3 loạt × 7 quả (trước 7), giữa hai loạt nạp đạn (xì hơi, vòng nháy ở lõi), vệt cháy loang sau mỗi loạt, nổ kết lớn hơn.
+//   2026-12-01 (bản khói toả, người dùng: nổ kiểu Nhật Vương, không sinh lửa khi va chạm): mọi cú nổ chỉ còn MỘT LOẠI là khung Blender "no"
+//   (khối khói phồng, RbNoKhoi) như VmNo của Nhật Vương: mỗi tên lửa một quả nhỏ ở chỗ chạm, nổ kết một quả rất to neo đất + dây chuyền hai
+//   bên; bỏ lửa trúng "trung_lua", tia lửa, vòng cung đất, cột khói, tro, bụi của bản cũ (giữ rung, chớp màn, nứt đất, đá văng).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -892,11 +897,13 @@ namespace PokiClash
         // 2026-11-18: đuôi là KHÓI CỤM LIỀN chia theo quãng bay (KR5), không còn chuỗi bóng; thua: bước giữa hai cụm khói (phần dài thân); doi: hệ
         // số đời khói (loạt tên lửa đông thì khói ngắn đời hơn cho đủ ngân sách hạt; 0: không khói, chỉ lửa phụt); to: hệ số cỡ cụm khói
         // khung vẽ sẵn (2026-11-19): có khung "khoi" thì doi nhân tần suất vệt khói (22 cụm/giây × doi), tan: tốc độ khung khói (cao = tan nhanh)
-        void RbTen(Vector2 from, Vector2 ax, Vector2 tgt, float D, float L, float thua = 0.7f, float doi = 1f, float to = 1f, float tan = 2.4f)
+        // vongK (2026-12-01): nhân tầm vòng; < 1 cho tên lửa NỞ RA gọn quanh chỗ tách (quả pháo nổ giữa trời của Pháo Giáp) rồi mới bẻ lái
+        void RbTen(Vector2 from, Vector2 ax, Vector2 tgt, float D, float L, float thua = 0.7f, float doi = 1f, float to = 1f, float tan = 2.4f,
+            float vongK = 1f)
         {
             float dist = Mathf.Max(60, (tgt - from).magnitude);
             // tầm vòng: không nhỏ hơn ~6 lần thân tên lửa, kể cả khi đối thủ đứng sát (vòng cung phải thấy rõ)
-            float vong = Mathf.Max(dist, 6.5f * L);
+            float vong = Mathf.Max(dist, 6.5f * L) * vongK;
             var p1 = from + ax * vong * U(0.55f, 0.95f);
             // điểm lái 2: lệch quanh đích, phần lớn phía trên (vòng lên rồi bổ xuống), đôi khi quặt ngang
             float a = U(0, 1) < 0.75f ? U(-2.8f, -0.35f) : U(-0.35f, 0.45f) + (U(0, 1) < 0.5f ? Mathf.PI : 0);
@@ -992,6 +999,39 @@ namespace PokiClash
             Th = th0;
         }
 
+        // ---------------------------------------------------------------- nổ khói toả (chiêu cuối Thần Cơ, 2026-12-01)
+
+        // NỔ KHÓI TOẢ (người dùng xem màn thử chiêu 2026-12-01: tên lửa trúng phải nổ kiểu khói toả như chiêu cuối Nhật Vương, KHÔNG sinh lửa khi
+        // va chạm): MỘT LOẠI nổ là khung Blender "no" (sao chớp → khối khói phồng nhiều múi → thủng lỗ → mảnh sẫm tan) như VmNo (HatVua.cs), không
+        // kèm lửa trúng "trung_lua", tia lửa, lưỡi liềm, vòng cung đất. Khung "no" vẽ cao 0,75 h (k), khối đầy chiếm ~0,5 h, tâm khối ~0,24 h trên
+        // điểm neo (đáy; đo trên khung 8–16). tam: TÂM khối; nhin: cỡ khối trông thấy (lần thân đối thủ) → h = 2 nhin tH; muốn neo đáy ở đất thì
+        // truyền tam = đất − (0; 0,48 nhin tH). Lật xen kẽ cho các quả chồng nhau khỏi thành bóng đôi; lop: quả gần (dưới sân) đè quả xa. Chưa nhập
+        // khung: nổ hạt KmNo lửa đỏ cam (như VmNo). datY: y mặt đất dưới tâm (cho bản hạt)
+        bool rbNoLat;
+
+        void RbNoKhoi(Vector2 tam, float nhin, float tH, float huong, float datY, float speed = 1, float lop = 30)
+        {
+            rbNoLat = !rbNoLat;
+            float h = 2 * nhin * tH;
+            if (Fb("no", tam + new Vector2(0, 0.24f * h), h, Front, lop, speed, 0, rbNoLat) != null) return;
+            var th0 = Th;
+            Th = RbLuaTh;
+            KmNo(tam, new Vector2(tam.x, datY), tH, Mathf.Pow(Mathf.Max(0.05f, nhin) / 0.68f, 1 / 0.6f), "luat", huong);
+            Th = th0;
+        }
+
+        // nổ của một tên lửa Thần Cơ ở chỗ chạm (bản khói toả; RbNoTen bản lửa giữ nguyên cho Pháo Giáp): một quả "no" nhỏ ở chỗ chạm, dời 0,08
+        // thân về phía người bắn (đỡ che mặt đối thủ), lệch nhẹ ngẫu nhiên; quả to (cứ ba quả một quả / quả chốt loạt) to hơn, rung mạnh hơn. Quả nhỏ
+        // chạy nhanh 1,3 lần (~0,83 s) cho bảy quả một loạt không trùm lâu
+        void RbNoTenKhoi(Vector2 tgt, Vector2 feet, float tH, int j, float manh, float huong)
+        {
+            bool to = j % 3 == 2;
+            if (j > 0) KmNhip(to ? 0.6f : 0.4f);   // quả đầu là cú trúng chính (StageView), các quả sau: nhịp phụ
+            Shake?.Invoke(to ? 0.24f : 0.13f);
+            var c = tgt + new Vector2((-huong * 0.08f + U(-0.04f, 0.04f)) * tH, U(-0.03f, 0.03f) * tH);
+            RbNoKhoi(c, (to ? 0.66f : 0.46f) * manh, tH, huong, feet.y, to ? 1.15f : 1.3f, 30 + 0.01f * (c.y - feet.y));
+        }
+
         // ---------------------------------------------------------------- ba đòn
 
         // ĐÒN THƯỜNG: tụ cầu năng lượng ở ổ nắm đấm tay phải hình rồi bắn. dang: 1 / 2. Trả giây tới lúc cầu chạm (= lead).
@@ -1058,7 +1098,13 @@ namespace PokiClash
             return L0;
         }
 
-        // CHIÊU MANA: tụ cầu to giữa hai bàn tay giơ cao (lòng bàn tay xoay), vung đập ném xuống đỉnh đầu đối thủ. Trả giây tới lúc chạm (= lead).
+        // CHIÊU MANA: tụ cầu to giữa hai bàn tay giơ cao (lòng bàn tay xoay), vung đập: cầu tách khỏi tay, lơ lửng nén lực, rồi phóng thẳng vào
+        // thân đối thủ. Trả giây tới lúc chạm (= lead).
+        // 2026-12-01 (người dùng xem màn thử chiêu: cầu phải phi NHANH, THẲNG vào mục tiêu, không vòng cung nữa; cả hai dạng): bỏ đường Bézier vọt
+        // lên 0,45 thân rồi cắm xuống đầu (bay ~0,53 s). Giờ chạm vẫn là khung trúng của clip (lead) nên cầu không rời đi sớm hơn được: cầu tách
+        // tay ở đầu cú vung (như cũ), LƠ LỬNG nén lực tại chỗ (lùi nhẹ khỏi hướng bắn, rung mạnh dần, lớn thêm 8 %, tia lách tách, vòng co; hai
+        // tay nện đất ở giây 1,70 của clip: bụi, đá, vòng đất), nén 1–2 khung rồi PHÓNG THẲNG trong ~0,15–0,22 s (1400 đơn vị sân / giây, tốc
+        // đầu cao rồi còn tăng thêm) vào giữa ngực đối thủ; đuôi lửa, vệt khói, vệt tốc độ bám đường thẳng.
         public float NRobotCau(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int dang)
         {
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
@@ -1071,27 +1117,46 @@ namespace PokiClash
             Vector2 Tay(float tc) => San(RbMau(B.tx, B.ty, tc));
             Vector2 TayT(float tc) => San(RbMau(B.ux, B.uy, tc));
             float R = Mathf.Clamp(0.21f * casterH, 18, 42) * manh;
-            const float tuC = 0.30f, dayC = 1.45f;
+            const float tuC = 0.30f, dayC = 1.45f, dapC = 1.70f;   // dapC: hai tay (giữ cầu) nện xuống chạm đất trong clip
             float roiC = RbCNem - 0.08f; // đầu cú vung đập (T_NEM của rig): cầu rời tay ở dáng cao nhất
             float Rt(float tc) => R * (0.15f + 0.85f * Mathf.Sqrt(Mathf.Clamp01((tc - tuC) / (dayC - tuC))));
             float tRoi = roiC * k, tNo = L0;
-            var dau = foeBody + new Vector2(-dir * 0.04f * tH, -0.3f * tH); // đỉnh đầu đối thủ
             var S0 = Giu(roiC);
-            var Cc = new Vector2(S0.x + (dau.x - S0.x) * 0.4f, Mathf.Min(S0.y, dau.y) - 0.45f * casterH);
+            var tgt = foeBody + new Vector2(-dir * 0.06f * tH, -0.1f * tH);   // giữa ngực đối thủ, lệch về phía mình
+            var d0 = Unit(tgt - S0);
+            var n0 = new Vector2(-d0.y, d0.x);
+            var S1 = S0 - d0 * (0.06f * casterH) + new Vector2(0, -0.03f * casterH);   // chỗ phóng: lùi khỏi hướng bắn, nhích lên (lấy đà)
+            float bay = Mathf.Clamp((tgt - S1).magnitude / 1400f, 0.15f, 0.22f);
+            float tBan = Mathf.Max(tRoi + 0.08f, tNo - bay);
+            float tDap = Mathf.Min(dapC * k, tBan - 0.02f);
 
-            Vector2 Bay(float t)
+            // lơ lửng nén lực (rel: giây kể từ lúc gọi, trong [tRoi, tBan]): lùi về S1 trong 45 % đầu, rung ngang mạnh dần, hết rung lúc phóng
+            Vector2 Treo(float rel)
             {
-                float x = Mathf.Clamp01((t - T0 - tRoi) / Mathf.Max(0.05f, tNo - tRoi));
-                float s = x * (0.4f + 0.6f * x), u = 1 - s;
-                return u * u * S0 + 2 * u * s * Cc + s * s * dau;
+                float u = Mathf.Clamp01((rel - tRoi) / Mathf.Max(0.05f, tBan - tRoi));
+                float rung = (0.6f + 3.4f * u * u) * Mathf.Sin(rel * 47) * (1 - SmoothStep(0.88f, 1, u));
+                return Vector2.Lerp(S0, S1, EaseOut(Mathf.Clamp01(u / 0.45f))) + n0 * rung;
             }
 
-            Vector2 TamCau(float t) => t - T0 < tRoi ? Giu(Tc(t)) : Bay(t);
-            float RCau(float t) => t - T0 < tRoi ? Rt(Tc(t)) * KmNen(t - T0, tRoi) : R;
+            // bay THẲNG S1 → tgt, tốc đầu cao (0,55) rồi còn tăng (cuối ~1,45 lần tốc trung bình)
+            Vector2 Bay(float t)
+            {
+                float x = Mathf.Clamp01((t - T0 - tBan) / Mathf.Max(0.05f, tNo - tBan));
+                return Vector2.Lerp(S1, tgt, x * (0.55f + 0.45f * x));
+            }
+
+            Vector2 TamCau(float t) => t - T0 < tRoi ? Giu(Tc(t)) : t - T0 < tBan ? Treo(t - T0) : Bay(t);
+            float RCau(float t)
+            {
+                float rel = t - T0;
+                if (rel < tRoi) return Rt(Tc(t));
+                if (rel < tBan) return R * (1 + 0.08f * SmoothStep(tRoi, tBan, rel)) * KmNen(rel, tBan);   // quá tải dần, nén 1–2 khung rồi phóng
+                return 1.08f * R;
+            }
             KmPal();
 
             // 1. tụ (2026-11-18): cầu nhiều múi lớn dần theo nhịp đập giữa hai bàn tay; vệt năng lượng XOẮN ỐC vào từ xa, nhanh dần, chạm vỏ cầu
-            // thì nhập (dày dần tới lúc ném); lưỡi năng lượng liếm quanh; vòng co về cầu ở từng nhịp nạp; nén 1–2 khung rồi chớp lúc rời tay
+            // thì nhập (dày dần tới lúc ném); lưỡi năng lượng liếm quanh; vòng co về cầu ở từng nhịp nạp; nén 1–2 khung rồi chớp lúc PHÓNG
             At(tuC * k, () => RbCau(TamCau, RCau, tNo - tuC * k));
             Every(tuC * k, tRoi - 0.05f * k, x => 14 + 40 * x, x => RbHutXa(TamCau, U(1.7f, 2.8f) * R, U(0.4f, 0.6f), U(7, 9), Front, RCau));
             Every((tuC + 0.15f) * k, tNo, x => 12 + 14 * x, x => RbLiem(TamCau(T), RCau(T)));
@@ -1129,36 +1194,65 @@ namespace PokiClash
                     }
                 });
             }
-            // 5. vung đập: cầu rời tay (vòng, tia), vọt lên rồi cắm xuống đầu đối thủ; đuôi năng lượng, tia
+            // 5. vung đập: cầu TÁCH khỏi tay ở dáng cao nhất (vòng, tia), không bay ngay mà lơ lửng nén lực tới lúc phóng (2026-12-01)
             At(tRoi, () =>
             {
-                Shake?.Invoke(0.2f);
-                KmChop(S0, 1.5f * R, 0.07f, KmNang);
-                RbVong(S0, 0.22f, R, 2.2f * R, RbNang[2]);
-                RbTia(S0, R, 8, 220, 380);
+                Shake?.Invoke(0.1f);
+                RbVong(S0, 0.2f, R, 1.9f * R, RbNang[2]);
+                RbTia(S0, R, 6, 160, 300);
             });
-            // đuôi năng lượng LIỀN chia theo quãng bay (KR5), tia bắn rồi khựng
-            At(tRoi, () => KmDuoi(Bay, tNo - tRoi, 0.4f * R, (pt, ud) =>
+            // lơ lửng: tia lách tách quanh cầu dày dần, vệt năng lượng vẫn xoắn vào, một vòng co về cầu giữa chừng
+            Every(tRoi + 0.03f * k, tBan, x => 14 + 26 * x, x =>
             {
-                var q = Flame(pt - ud * R * 0.3f + U2(-0.35f, 0.35f) * R, -ud * U(60, 140) + U2(-40, 40), U(0.18f, 0.28f), 0.7f * R, 0.8f * R, "tron", "vtuoi",
+                var c = TamCau(T);
+                float a = U(0, 6.28f), r = RCau(T);
+                var o = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                KmTiaLua(c + o * r * 0.8f, o, U(160, 300), U(4, 6), (rng.Next(2) == 0) ? KmNang[3] : KmNang[4]);
+            });
+            Every(tRoi, tBan - 0.04f, 16, x => RbHutXa(TamCau, U(1.6f, 2.4f) * R, U(0.22f, 0.32f), U(6, 8), Front, RCau));
+            At(tRoi + 0.5f * (tBan - tRoi), () => KmVong(TamCau, 0.2f, 2.6f * R, R, KmNang[4], 1, 0.8f));
+            // hai tay nện xuống đất (clip): bụi bung hai bên, đá vụn, vòng đất nhỏ, rung — cú nện là lực đẩy cầu đi
+            At(tDap, () =>
+            {
+                var g = new Vector2(Giu(dapC).x, casterFeet.y);
+                Shake?.Invoke(0.14f * manh);
+                KmCung(g + new Vector2(0, 2), 0.06f * casterH, 0.5f * casterH * manh, 0.3f, KmNang[4], 0.3f, Floor, 30.5f, 0.7f);
+                for (int i = 0; i < 6; i++)
+                {
+                    float sd = i % 2 == 0 ? -1 : 1;
+                    BuiTro(g + new Vector2(sd * U(0.02f, 0.25f) * casterH, U(-4, 2)), new Vector2(sd * U(80, 200), -U(10, 40)), U(0.45f, 0.7f), 4, U(9, 13),
+                        Back);
+                }
+                for (int i = 0; i < 2; i++) Rock(g + new Vector2(U(-12, 12), -4), new Vector2(U(-160, 160), -U(220, 360)), g.y + U(-3, 6), U(6, 9) * manh);
+            });
+            // 6. PHÓNG: chớp ở cầu, vòng bung, tia văng ngược hướng bắn, rung
+            At(tBan, () =>
+            {
+                Shake?.Invoke(0.22f * manh);
+                KmChop(S1, 1.5f * R, 0.07f, KmNang);
+                RbVong(S1, 0.2f, R, 2.4f * R, RbNang[2]);
+                RbTia(S1, R, 6, 220, 380);
+                for (int i = 0; i < 7; i++) KmTiaLua(S1, -d0 + n0 * U(-0.9f, 0.9f), U(360, 620), U(5, 8), KmNang[4]);
+            });
+            // bay thẳng: đuôi năng lượng LIỀN chia theo quãng bay (KR5), vệt tốc độ hẹp dọc đường bay (bắn rồi khựng)
+            At(tBan, () => KmDuoi(Bay, tNo - tBan, 0.4f * R, (pt, ud) =>
+            {
+                var q = Flame(pt - ud * R * 0.3f + U2(-0.3f, 0.3f) * R, -ud * U(80, 160) + U2(-30, 30), U(0.16f, 0.24f), 0.7f * R, 0.8f * R, "tron", "vtuoi",
                     Front, 3, -100, 1.4f, 0, 0);
                 q.sizeFn = (z, kk) => z.r1 * Mathf.Pow(1 - kk, 1.1f);
             }));
-            Every(tRoi, tNo, 26, x =>
-            {
-                var c = Bay(T);
-                KmTiaLua(c, -Unit(Bay(T + 0.02f) - c) + U2(-0.7f, 0.7f), U(240, 420), U(5, 7), KmNang[3]);
-            });
-            // khung vẽ sẵn (2026-11-19): vệt khói đuôi sau cầu to (KmDuoiKhoi), cụm tối đa 0,3 thân đối thủ
-            At(tRoi, () => KmDuoiKhoi(Bay, tNo - tRoi, Mathf.Min(1.4f * R, 0.3f * tH), 0.9f * R, 22));
-            // 6. chạm: chớp, nổ vàng rất lớn, cột năng lượng phụt lên, sóng đất hai đợt, nứt đất, đá văng, bụi, khói
+            Every(tBan, tNo, 40, x => KmTiaLua(Bay(T) + n0 * U(-0.7f, 0.7f) * R, -d0 + n0 * U(-0.25f, 0.25f), U(220, 420), U(5, 7),
+                (rng.Next(3) == 0) ? KmNang[4] : KmNang[3]));
+            // khung vẽ sẵn (2026-11-19): vệt khói đuôi sau cầu to (KmDuoiKhoi), cụm tối đa 0,3 thân đối thủ; bay nhanh nên nhả dày hơn (36 / giây)
+            At(tBan, () => KmDuoiKhoi(Bay, tNo - tBan, Mathf.Min(1.4f * R, 0.3f * tH), 0.9f * R, 36));
+            // 7. chạm: chớp, nổ vàng rất lớn, cột năng lượng phụt lên, sóng đất hai đợt, nứt đất, đá văng, bụi, khói
             var tam = foeBody + new Vector2(-dir * 0.04f * tH, -0.12f * tH);
-            // 2026-11-18: nổ KR5 (chớp 2 khung → lưỡi liềm vàng trong khối khói hai tông → khói tách cụm bay lên), lõi sau lưng đối thủ, bông va
-            // chạm ở đỉnh đầu theo hướng cầu cắm xuống; trước đây chớp 1,3 thân + cầu lửa CauNo trùm kín đối thủ
+            // 2026-11-18: nổ KR5 (chớp 2 khung → lưỡi liềm vàng trong khối khói hai tông → khói tách cụm bay lên), lõi sau lưng đối thủ; bông va
+            // chạm ở ngực, toé NGƯỢC hướng bay (2026-12-01: cầu bay thẳng; trước toé theo hướng cầu cắm xuống đỉnh đầu)
             At(tNo, () =>
             {
                 Shake?.Invoke(0.6f * manh);
-                KmBong(dau, Unit(dau - Cc), 0.5f * tH * manh, 0.14f, KmNang);
+                KmBong(tgt - d0 * (0.05f * tH), -d0, 0.5f * tH * manh, 0.14f, KmNang);
                 KmNo(tam, foeFeet, tH, 1.6f * manh, "vtuoi", dir);
                 RbCot(foeFeet, tH, 0.3f, manh);
                 KmCung(foeFeet + new Vector2(0, 2), 0.15f * tH, 1.3f * tH * manh, 0.5f, KmNang[3], 0.3f, Floor, 30.6f, 0.8f);
@@ -1184,7 +1278,14 @@ namespace PokiClash
             return L0;
         }
 
-        // CHIÊU CUỐI: mở giáp ngực, phóng 7 tên lửa tầm nhiệt từ lõi lục giác. Trả giây tới lúc quả đầu chạm đối thủ (= lead).
+        // CHIÊU CUỐI: mở giáp ngực, phóng tên lửa tầm nhiệt từ lõi lục giác. Trả giây tới lúc quả đầu chạm đối thủ (= lead).
+        // Bản 2 (2026-12-01, người dùng: "chiêu cuối con cogtitan làm epic hơn, nhiều tên lửa hơn bắn lâu hơn"): rig phóng 3 LOẠT × 7 quả (21,
+        // trước 7) trong ~2 s, giữa hai loạt NẠP ĐẠN (đầu đạn hiện lại, thân nhún). Lớp hạt: mỗi lần nạp lõi xì hơi hai bên + vòng nháy + tia,
+        // phát đầu mỗi loạt phụt to hơn và bụi giật lùi dưới chân; loạt sau dồn dập hơn (nổ to dày dần), vệt cháy loang dưới chân đối thủ sau
+        // mỗi loạt; nổ kết: chớp màn một lần, ba đợt nổ lửa rất lớn, hai vòng sóng đất, đá, cột khói.
+        // Bản 3 (2026-12-01, người dùng: vụ nổ phải KHÓI TOẢ như chiêu cuối Nhật Vương, không sinh lửa khi va chạm): giữ nguyên loạt phóng (3 × 7,
+        // giờ, đường bay, nạp đạn); mỗi tên lửa trúng là một quả khói "no" nhỏ (RbNoTenKhoi), nổ kết là quả "no" rất to neo đất + 4 quả dây
+        // chuyền (RbNoKhoi), chớp màn, nứt đất, đá; bỏ lửa trúng, tia lửa, vòng cung đất, cột khói, tro.
         public float NRobotTen(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int dang)
         {
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
@@ -1195,6 +1296,11 @@ namespace PokiClash
             Vector2 Loi(float tc) => San(RbMau(B.lx, B.ly, tc));
             float Lt = Mathf.Clamp(0.2f * casterH, 20, 40) * manh; // dài thân tên lửa
             int n = Mathf.Min(RbSPhong.Length, B.ox.Length);
+            // loạt của từng phát: chỗ hở giữa hai phát dài hơn 1,6 nhịp đầu là chỗ nạp đạn (rig cũ một loạt: mọi phát loạt 0)
+            var loat = new int[n];
+            float nhip0 = n > 1 ? RbSPhong[1] - RbSPhong[0] : 1;
+            for (int i = 1; i < n; i++) loat[i] = loat[i - 1] + (RbSPhong[i] - RbSPhong[i - 1] > 1.6f * nhip0 ? 1 : 0);
+            int soLoat = loat[n - 1] + 1;
 
             // 1. giáp ngực mở: hơi xì hai bên khe ngực; mở hết: vòng nháy ở lõi; lõi nóng: than vàng bốc lên tới hết loạt phóng
             At(Mathf.Max(0.02f, (RbSMo + 0.03f) * k), () =>
@@ -1218,68 +1324,106 @@ namespace PokiClash
 
             // 2. loạt phóng: mỗi quả rời đúng ống, đúng giờ `phong` của clip; quả đầu chạm đúng khung trúng
             float tCuoi = 0, bay0 = (RbSLead - RbSPhong[0]) * k;
+            // nhiều loạt: tên lửa bay cùng lúc ~8 quả → vệt khói thưa hơn, tan nhanh hơn chút cho đủ ngân sách hạt (một loạt: như cũ)
+            float doi = soLoat > 1 ? 0.8f : 1f, tan = soLoat > 1 ? 2.7f : 2.4f;
+            var tLoat = new float[soLoat];   // giờ nổ cuối của từng loạt (vệt cháy)
             for (int i = 0; i < n; i++)
             {
-                int j = i;
+                int j = i, v = loat[i];
+                bool dau = j == 0 || loat[j - 1] != v, cuoiLoat = j == n - 1 || loat[j + 1] != v;
                 float ts = RbSPhong[j] * k;
                 var o = new Vector2(B.ox[j], B.oy[j]);
                 var hh = new Vector2(B.hx[j], B.hy[j]);
                 // hướng phóng: chủ yếu lên trời, toả theo chỗ ống trên lõi, hơi về phía đối thủ (y sân đi xuống)
                 var ax = Unit(new Vector2(dir * (0.85f * hh.x + 0.3f), -(0.55f * hh.y + 1.1f)));
                 float D = j == 0 ? bay0 : bay0 + U(0.02f, 0.24f);
-                var tgt = j == n - 1 ? foeBody + new Vector2(-dir * 0.05f * tH, 0) : foeBody + new Vector2(-dir * U(0f, 0.16f) * tH, U(-0.3f, 0.2f) * tH);
+                // quả cuối mỗi loạt nhắm giữa thân (cú chốt loạt), còn lại rải khắp thân
+                var tgt = cuoiLoat ? foeBody + new Vector2(-dir * 0.05f * tH, 0) : foeBody + new Vector2(-dir * U(0f, 0.18f) * tH, U(-0.32f, 0.22f) * tH);
                 At(ts, () =>
                 {
                     var m = San(o);
-                    Shake?.Invoke(0.06f);
-                    RbPhut(m, ax, manh);
-                    RbTen(m, ax, tgt, D, Lt);
+                    Shake?.Invoke(dau ? 0.12f : 0.06f);
+                    RbPhut(m, ax, dau ? 1.35f * manh : manh);
+                    if (dau)
+                    {
+                        // phát mở loạt: chớp ở lõi, bụi giật lùi dưới chân
+                        RbChop(m, 0.09f * casterH * manh, Front, 0.08f);
+                        for (int s = 0; s < 4; s++)
+                            BuiTro(casterFeet + new Vector2(U(-0.35f, 0.35f) * casterH, U(-3, 2)), new Vector2(-dir * U(60, 160), -U(8, 30)), U(0.45f, 0.7f), 4,
+                                U(9, 13), Back);
+                    }
+                    RbTen(m, ax, tgt, D, Lt, 0.7f, doi, 1f, tan);
                 });
                 float tNo = ts + D;
                 tCuoi = Mathf.Max(tCuoi, tNo);
-                At(tNo, () => RbNoTen(tgt, foeFeet, tH, j, manh, dir));
+                tLoat[v] = Mathf.Max(tLoat[v], tNo);
+                // loạt sau dồn dập hơn: quả nổ to dày dần (loạt 1 cứ 3 quả một quả to như cũ; loạt 2, 3 thêm quả chốt loạt)
+                int jTo = cuoiLoat && v > 0 ? 3 * (j / 3) + 2 : j;
+                At(tNo, () => RbNoTenKhoi(tgt, foeFeet, tH, jTo, manh, dir));   // nổ khói toả, không lửa (2026-12-01)
+            }
+            // NẠP ĐẠN giữa hai loạt (rig: đầu đạn hiện lại sau phát cuối loạt trước 0,04 s): lõi xì hơi hai bên, vòng nháy, tia, rung nhẹ
+            for (int i = 1; i < n; i++)
+            {
+                if (loat[i] == loat[i - 1]) continue;
+                float tn = RbSPhong[i - 1] + 0.04f;
+                At(tn * k, () =>
+                {
+                    var c = Loi(tn);
+                    Shake?.Invoke(0.07f);
+                    for (int s = -1; s <= 1; s += 2)
+                        RbHoiXi(c + new Vector2(s * 0.07f * casterH, -0.02f * casterH), new Vector2(s, -0.35f).normalized, 0.85f * manh, 2);
+                    RbVong(c, 0.2f, 0.04f * casterH, 0.12f * casterH * manh, RbNang[2]);
+                    RbTia(c, 0.04f * casterH, 5, 120, 240, 120);
+                });
+            }
+            // vệt cháy loang dưới chân đối thủ sau mỗi loạt (trừ loạt cuối: nổ kết tự có), to dần. Bản khói toả (2026-12-01) bỏ vòng cung đất
+            // màu kem (Nhật Vương cũng bỏ), chỉ còn vệt sẫm trên đất
+            for (int v = 0; v < soLoat - 1; v++)
+            {
+                int vv = v;
+                At(tLoat[v] + 0.05f, () => KmChay(foeFeet + new Vector2(-dir * U(-0.1f, 0.15f) * tH, 3), (0.3f + 0.08f * vv) * tH * manh, 1.1f, 0.9f));
             }
 
-            // 3. sau quả cuối: nổ rất lớn ba đợt (lửa đỏ cam), sóng đất, bụi, đá, khói và tro
+            // 3. sau quả cuối: NỔ KẾT khói toả kiểu Nhật Vương (2026-12-01, người dùng: nổ khói toả như chiêu cuối Nhật Vương, không sinh lửa khi va
+            // chạm; cú lớn cuối vẫn lớn hơn): một quả "no" rất to neo ĐẤT dưới đối thủ (dời 0,2 thân về phía người bắn), rồi dây chuyền 4 quả (bản
+            // một loạt: 2) hai bên, lệch nhịp ~0,08 s, mỗi quả một nhịp rung; chớp màn một lần, nứt đất, đá văng. Bỏ ba đợt nổ lửa KR5, vòng cung đất,
+            // bụi, cột khói, tro của bản cũ. Quả chính trông cao ~1,8 thân (bản nhiều loạt; tâm 0,86 thân trên đất, đỉnh ~1,76 thân: phía trên đối
+            // thủ chỉ còn ~1,5 thân tới mép sân nên to hơn thì cụt đầu): to gấp ba quả của từng tên lửa (0,46–0,66), vẫn nhỏ hơn cú Trái Đất của
+            // Nhật Vương (~3 thân, boss cuối đảo)
             float tKet = tCuoi + 0.07f;
-            var giua = foeBody + new Vector2(-dir * 0.05f * tH, 0);
-            // 2026-11-18: ba đợt nổ KR5 lửa đỏ cam (lõi sau lưng đối thủ, khói hai tông tách cụm bay lên, vòng cung dẹt, vệt cháy)
+            bool lon = soLoat > 1;
+            var datKet = foeFeet + new Vector2(-dir * 0.2f * tH, 0);
             At(tKet, () =>
             {
-                var th0 = Th;
-                Th = RbLuaTh;
-                Shake?.Invoke(0.55f * manh);
+                Shake?.Invoke((lon ? 0.8f : 0.55f) * manh);
                 KmNhip(0.9f);
-                KmNo(giua, foeFeet, tH, 1.55f * manh, "luat", dir);
-                KmCung(foeFeet + new Vector2(0, 2), 0.2f * tH, 1.2f * tH * manh, 0.5f, KmLua[4], 0.3f, Floor, 30.6f, 0.75f);
-                BuiDap(foeFeet, tH, 1.2f * manh, 10);
-                for (int i = 0; i < 3; i++)
-                    Rock(foeFeet + new Vector2(U(-0.3f, 0.3f) * tH, -6), new Vector2(U(-260, 260), -U(300, 560)), foeFeet.y + U(-4, 6), U(9, 14) * manh);
-                Th = th0;
+                if (lon) FlashScreen?.Invoke(FlashSet);
+                float nhin = (lon ? 1.8f : 1.4f) * manh;
+                RbNoKhoi(datKet - new Vector2(0, 0.48f * nhin * tH), nhin, tH, dir, foeFeet.y, 1, 30.4f);
+                RbNut(foeFeet + new Vector2(0, 2), (lon ? 1.8f : 1.3f) * tH * manh, 1.6f);
+                for (int i = 0; i < (lon ? 6 : 3); i++)
+                {
+                    float sd = i % 2 == 0 ? -1 : 1;
+                    Rock(foeFeet + new Vector2(sd * U(0.05f, 0.3f) * tH, -8), new Vector2(sd * U(220, 460), -U(360, 620)), foeFeet.y + U(-4, 8), U(10, 16) * manh);
+                }
             });
-            At(tKet + 0.12f, () =>
+            // dây chuyền: vòng gần ±0,85 thân rồi vòng xa ±1,5 thân lùi sau (kẹp trong sân); quả gần (y dương = dưới sân) xếp lớp trên quả xa
+            float[] dcX = { -0.85f, 0.9f, -1.5f, 1.55f }, dcY = { 0.04f, 0f, -0.08f, -0.06f }, dcT = { 0.1f, 0.18f, 0.27f, 0.35f };
+            float[] dcN = { 1.35f, 1.25f, 1.4f, 1.3f }, dcR = { 0.4f, 0.36f, 0.32f, 0.28f };
+            for (int c2 = 0; c2 < (lon ? 4 : 2); c2++)
             {
-                var th0 = Th;
-                Th = RbLuaTh;
-                Shake?.Invoke(0.35f * manh);
-                KmNhip(0.4f);
-                KmNo(giua + new Vector2(dir * U(6, 22), U(-30, -6)), foeFeet, tH, 0.8f * manh, "luat", dir);
-                Th = th0;
-            });
-            At(tKet + 0.24f, () =>
-            {
-                var th0 = Th;
-                Th = RbLuaTh;
-                KmNo(giua + new Vector2(-dir * U(4, 18), U(4, 20)), foeFeet, tH, 0.6f * manh, "luat", dir);
-                Th = th0;
-            });
-            At(tKet + 0.4f, () =>
-            {
-                for (int i = 0; i < 2; i++)
-                    KmKhoi(foeBody + new Vector2(U(-0.25f, 0.25f) * tH, -U(0.2f, 0.5f) * tH), new Vector2(U(-20, 20), -U(40, 70)), U(0.14f, 0.18f) * tH,
-                        U(1.0f, 1.3f), Back, 0, 2);
-                for (int i = 0; i < 5; i++) Ash(foeBody + U2(-30, 30));
-            });
+                float x2 = dcX[c2] * dir, y2 = dcY[c2], n2 = dcN[c2] * manh, r2 = dcR[c2];
+                bool nhip = c2 == 0;
+                At(tKet + dcT[c2], () =>
+                {
+                    Shake?.Invoke(r2 * manh);
+                    if (nhip) KmNhip(0.5f);
+                    var d2 = foeFeet + new Vector2(x2 * tH, y2 * tH + U(-3, 3));
+                    d2.x = Mathf.Clamp(d2.x, 30, 510);
+                    float n3 = U(0.94f, 1.06f) * n2;
+                    RbNoKhoi(d2 - new Vector2(0, 0.48f * n3 * tH), n3, tH, x2 >= 0 ? 1 : -1, d2.y, 1.05f, 30 + y2);
+                });
+            }
 
             // 4. khép ngực: hơi xì
             At(RbSDong * k, () =>

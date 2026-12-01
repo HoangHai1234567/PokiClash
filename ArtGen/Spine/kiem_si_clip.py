@@ -5,8 +5,10 @@ thêm: gió trên lá / tua / áo tơi / đuôi, trò riêng lúc đứng (bật
 Người dùng 2026-11-12:
   attack  như skill_1 của họ: quật cả thanh kiếm còn trong vỏ (báng kiếm) vào đối thủ
   cast    như skill_2: cúi xuống GIỮ THẾ (trong lúc giữ lướt tới đối thủ), rút kiếm chém, tra kiếm
-  skill   skill_4 + skill_4_1..4: rút hai kiếm → biến mất cực nhanh → BỐN ảo ảnh chém đối thủ từ nhiều góc → về chỗ cũ → tra kiếm;
-          lúc tra kiếm "cạch" thì đối thủ bị chém liên tục từ các vết trước (sự kiện `vet`, việc của lớp VFX)
+  skill   skill_4 + skill_4_1..4: rút hai kiếm → biến mất cực nhanh → ảo ảnh chém đối thủ từ nhiều góc → về chỗ cũ → tra kiếm;
+          lúc tra kiếm "cạch" thì đối thủ bị chém liên tục từ các vết trước (sự kiện `vet`, việc của lớp VFX).
+          2026-12-01 (người dùng: "đoạn chém liên tục phải nhanh hơn"): TÁM lượt nhanh dần (bốn ảnh, mỗi ảnh hai lượt, lượt hai lật ngang)
+          thay bốn lượt cách 0,24 s; giờ chuôi chạm vỏ (khung trúng 2,64 s) và giờ biến mất / hiện lại giữ nguyên.
   idle, run, appear, die: tự làm
 """
 import math
@@ -261,11 +263,31 @@ def lam_clip(sk, info):
              (K_HIEN + CD["skill_4"][0] - G_HIEN, CD["skill_4"][0], "thang")]
     K_DUR = K_MOC[-1][0]
     K_DONG = K_HIEN + (2.70 - G_HIEN)                                      # "cạch": chuôi chạm miệng vỏ (thân họ nhún ở 2,70 s)
-    AO = [dict(ten="a", goc="skill_4_1", khung=9, t0=1.10, dau=(-1.25, 0.0), cuoi=(1.25, 0.0)),            # lướt ngang từ trái sang phải
-          dict(ten="b", goc="skill_4_3", khung=14, t0=1.34, dau=(-0.85, 1.05), cuoi=(0.85, -0.55)),        # chéo từ trên trái xuống
-          dict(ten="c", goc="skill_4_2", khung=9, t0=1.58, dau=(0.05, 1.35), cuoi=(0.05, -0.45)),          # bổ thẳng từ trên xuống
-          dict(ten="d", goc="skill_4_4", khung=14, t0=1.80, dau=(-0.95, -0.55), cuoi=(0.95, 1.05))]        # chéo từ dưới trái lên
-    AO_DAI = 0.26                                                          # mỗi ảo ảnh hiện chừng này giây
+    # bốn ẢNH ảo ảnh (dáng chém của skill_4_1..4); dau / cuoi: đường lướt gốc của ảnh (cho hướng xương vet_<k>)
+    AO = [dict(ten="a", goc="skill_4_1", khung=9, dau=(-1.25, 0.0), cuoi=(1.25, 0.0)),            # lướt ngang từ trái sang phải
+          dict(ten="b", goc="skill_4_3", khung=14, dau=(-0.85, 1.05), cuoi=(0.85, -0.55)),        # chéo từ trên trái xuống
+          dict(ten="c", goc="skill_4_2", khung=9, dau=(0.05, 1.35), cuoi=(0.05, -0.45)),          # bổ thẳng từ trên xuống
+          dict(ten="d", goc="skill_4_4", khung=14, dau=(-0.95, -0.55), cuoi=(0.95, 1.05))]        # chéo từ dưới trái lên
+    # TÁM LƯỢT CHÉM (người dùng 2026-12-01: "đoạn chém liên tục phải nhanh hơn, các nhát ảo ảnh chém dồn dập hơn"; bản trước: bốn lượt, t0 1,10 /
+    # 1,34 / 1,58 / 1,80, mỗi lượt 0,26 s): mỗi ảnh lướt HAI lượt, lượt thứ hai LẬT NGANG (lat) chém từ phía bên kia; lượt cách nhau 0,13 → 0,085 s
+    # (nhanh dần), mỗi lượt 0,20 s; cùng ảnh không bao giờ hiện chồng giờ (kiểm dưới). Nhát chém (sự kiện chem, VFX vệt chém) ở t0 + AO_CHEM.
+    # Thứ tự, hướng khớp HatKiem.AoHuong / AoGio (giây trước lead của nhát chém = K_DONG − t0 − AO_CHEM).
+    LUOT = [dict(ao="a", lat=False, t0=1.10, dau=(-1.25, 0.0), cuoi=(1.25, 0.0)),     # ngang →
+            dict(ao="b", lat=True, t0=1.23, dau=(0.85, 1.05), cuoi=(-0.85, -0.55)),   # chéo từ trên phải xuống trái
+            dict(ao="d", lat=False, t0=1.35, dau=(-0.95, -0.55), cuoi=(0.95, 1.05)),  # chéo từ dưới trái lên
+            dict(ao="c", lat=False, t0=1.46, dau=(0.05, 1.35), cuoi=(0.05, -0.45)),   # bổ thẳng xuống
+            dict(ao="a", lat=True, t0=1.56, dau=(1.25, 0.1), cuoi=(-1.25, 0.1)),      # ngang ←
+            dict(ao="b", lat=False, t0=1.655, dau=(-0.85, 1.05), cuoi=(0.85, -0.55)), # chéo từ trên trái xuống phải
+            dict(ao="d", lat=True, t0=1.745, dau=(0.95, -0.55), cuoi=(-0.95, 1.05)),  # chéo từ dưới phải lên trái
+            dict(ao="c", lat=True, t0=1.83, dau=(0.3, 1.35), cuoi=(-0.3, -0.45))]     # bổ xuống nghiêng
+    AO_DAI = 0.20                                                          # mỗi lượt ảo ảnh hiện chừng này giây
+    AO_CHEM = 0.08                                                         # nhát chém của lượt (u ≈ 0,4 đường lướt)
+    for g in LUOT:
+        g["huong"] = math.degrees(math.atan2(g["cuoi"][1] - g["dau"][1], g["cuoi"][0] - g["dau"][0]))
+    for i, g in enumerate(LUOT):
+        for h in LUOT[i + 1:]:
+            assert g["ao"] != h["ao"] or h["t0"] >= g["t0"] + AO_DAI + 0.03, ("ảo ảnh hiện chồng giờ", g, h)
+    assert LUOT[-1]["t0"] + AO_DAI < K_HIEN - 0.05
 
     def dang_ao(g):
         """dáng của mình ở khung chém của clip ảo ảnh (thân đứng tại chỗ)."""
@@ -318,30 +340,55 @@ def lam_clip(sk, info):
         else:
             kiem_hien(P, "skill_4", 1.30)
         # biến mất: kéo vệt về phía trước rồi tan; hiện lại: từ phía trước rút về, đậm dần
-        a = moc(t, [(K_RUT + 0.04, 1), (K_BIEN, 0, "vao"), (K_HIEN, 0), (K_HIEN + 0.10, 1, "ra")])
+        # hiện lại trễ 0,03 s sau K_HIEN: dáng nền nhảy cóc ở K_HIEN (skill_4 1,30 → 2,20 s), hiện ngay thì khung 60/giây giữa hai khoá lộ dáng lưng chừng
+        a = moc(t, [(K_RUT + 0.04, 1), (K_BIEN, 0, "vao"), (K_HIEN + 0.03, 0), (K_HIEN + 0.13, 1, "ra")])
         keo = moc(t, [(K_RUT, 0), (K_BIEN, 1, "vao")]) if t < K_BIEN + 0.01 else moc(t, [(K_HIEN, 1), (K_HIEN + 0.12, 0, "ra")])
         if K_RUT <= t <= K_HIEN + 0.13:
             P.move("move", 0.55 * cao * keo, 0.0)
             P.scale("move", 1 + 0.55 * keo, 1 - 0.16 * keo)
         mo_het(P, a)
-        # bốn ảo ảnh: mỗi cái lướt xuyên qua đối thủ theo một hướng, nhanh dần, nhạt dần
-        for g in AO:
-            u = (t - g["t0"]) / AO_DAI
-            sl = "ao_" + g["ten"]
-            if u < 0 or u > 1:
-                P.alpha[sl] = 0.0
+        # tám lượt ảo ảnh: mỗi lượt lướt xuyên qua đối thủ theo một hướng, nhanh dần, nhạt dần; lượt lật thì ảnh lật ngang (chém từ phía kia)
+        for sl in AO_SLOT:
+            P.alpha[sl] = 0.0
+        # ảnh đang ẩn: vừa hết lượt (≤ 0,05 s) thì đứng lại ở điểm cuối lượt đó, không thì đứng sẵn ở điểm xuất phát (và chiều lật) của lượt kế;
+        # không thì khung 60/giây ở đầu / cuối lượt (alpha đang lên / xuống) lộ bóng mờ trượt giữa hai chỗ
+        dang = {g["ao"] for g in LUOT if 0 <= (t - g["t0"]) / AO_DAI <= 1}
+        for g in reversed(LUOT):
+            het = g["t0"] + AO_DAI
+            if g["ao"] in dang or not (het <= t < het + 0.05):
                 continue
+            dang.add(g["ao"])
+            p = np.array(g["cuoi"]) * cao
+            c, s2 = math.cos(math.radians(g["huong"])), math.sin(math.radians(g["huong"]))
+            P.move("ao_" + g["ao"], float(p[0]), float(p[1]))
+            P.scale("ao_" + g["ao"], (-1.0 if g["lat"] else 1.0) * (1 + 0.35 * abs(c)), 1 + 0.35 * abs(s2))
+        for g in LUOT:
+            if g["ao"] in dang or g["t0"] < t:
+                continue
+            dang.add(g["ao"])
+            p = np.array(g["dau"]) * cao
+            P.move("ao_" + g["ao"], float(p[0]), float(p[1]))
+            if g["lat"]:
+                P.scale("ao_" + g["ao"], -1.0, 1.0)
+        for g in LUOT:
+            u = (t - g["t0"]) / AO_DAI
+            if u < 0 or u > 1:
+                continue
+            sl = "ao_" + g["ao"]
             s_ = vao(u, 1.7)
             d0, d1 = np.array(g["dau"]) * cao, np.array(g["cuoi"]) * cao
-            p = d0 + (d1 - d0) * s_ + g["lech"] * 0.0
+            p = d0 + (d1 - d0) * s_
             P.move(sl, float(p[0]), float(p[1]))
             P.alpha[sl] = 0.78 * moc(u, [(0, 0), (0.12, 1), (0.55, 1), (1.0, 0, "thang")])
             c, s2 = math.cos(math.radians(g["huong"])), math.sin(math.radians(g["huong"]))
             k = 1 + 0.35 * s_                                              # kéo dài theo hướng lướt
-            P.scale(sl, 1 + (k - 1) * abs(c), 1 + (k - 1) * abs(s2))
+            P.scale(sl, (-1.0 if g["lat"] else 1.0) * (1 + (k - 1) * abs(c)), 1 + (k - 1) * abs(s2))
 
-    K_EV = ([(0.42, "rut", ""), (K_RUT + 0.04, "bien", "")] + [(g["t0"] + 0.10, "chem", g["ten"]) for g in AO] + [(K_HIEN, "hien", ""),
-            (K_DONG, "trung", "dong_kiem")] + [(K_DONG + 0.05 + 0.07 * i, "vet", g["ten"]) for i, g in enumerate(AO + AO[:2])])
+    # sự kiện (game chưa đọc, ghi cho VFX): chem kèm ảnh + "_lat" nếu lật; tám vết nổ lại theo HatKiem.AoNo (giây sau lúc tra kiếm)
+    AO_NO = (0.05, 0.13, 0.19, 0.245, 0.30, 0.355, 0.405, 0.50)
+    K_EV = ([(0.42, "rut", ""), (K_RUT + 0.04, "bien", "")] + [(g["t0"] + AO_CHEM, "chem", g["ao"] + ("_lat" if g["lat"] else "")) for g in LUOT]
+            + [(K_HIEN, "hien", ""), (K_DONG, "trung", "dong_kiem")]
+            + [(min(K_DONG + AO_NO[i], K_DUR - 0.01), "vet", g["ao"] + ("_lat" if g["lat"] else "")) for i, g in enumerate(LUOT)])  # vết cuối (+0,50) quá cuối clip: ghi ở cuối clip
 
     # ---------------------------------------------------------------- appear: rơi từ tán cây xuống, đáp thụp, đứng dậy vào thế, bật chuôi "cạch"
     P_DUR = 1.75

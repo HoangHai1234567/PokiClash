@@ -236,3 +236,17 @@ Trang xem: `inbox/soi_giap_non_xem_concept.html`. CHỜ người dùng chọn.
   trúng mặt đối thủ, cung gió xoay quanh búa cả lượt về, chớp lúc bắt búa ở tay; húc đúng mép khiên chạm đối thủ. Lần đầu các vòng gió vẽ bằng
   `Ring` (có viền mực) thành vòng đen dày → đổi sang `SgVong` (vòng trắng không viền), vòng thép lúc húc thu còn 0,6 thân. Test EditMode 106/107
   (hỏng `PrefabOnlyTests` vì UI/Kit/NumberTicker.cs, UiMotion.cs: có từ trước, không thuộc phần này).
+
+## 8. Sửa chiều xoay tay búa ở attack + cast (2026-12-01)
+
+Người dùng: "đánh thường và chiêu mana tay của tướng bị xoay ngược, từ trái sang phải vòng lên, không đúng khớp; đánh thường phải từ phải
+sang trái, từ dưới lên giơ búa lên cao rồi đánh xuống" (trong game con lật ngang, quay mặt sang trái). Nguyên nhân: bản 16/11 ghi `ta` / `ba`
+GIẢM dần (theo chiều kim đồng hồ trong hệ rig nhìn phải) nên tay búa vung RA SAU lưng rồi vòng qua đầu: bắp tay so với ngực duỗi ngược −46° (0,17)
+→ −186° (0,40) ở attack, cả đòn tay quay trọn −360°; cast vung ra sau −140° (0,40), sau khi bắt búa thì hạ tay vòng ra SAU lưng (−162° → 0).
+Sửa (`soi_giap_rig.py`): tay búa có dãy khoá riêng `ATK_TAY` / `CAS_TAY` (chỉ ta, tk, ba; đè lên dãy thân ATK / CAS giữ nguyên, hàm `noi_tay`):
+nhấc búa QUA TRƯỚC NGỰC lên đỉnh trên đầu (bắp tay gập tới 0 → +186° attack, +218° cast; không lúc nào duỗi ra sau), nện / quăng xuống trước mặt,
+hạ tay về qua phía trước. Dáng từ khung trúng (attack) / khung ném (cast) trở đi trùng bản cũ (góc + 360°): khung trúng, lao, búa bay, sự kiện,
+game.json, atlas, các clip khác giữ nguyên từng byte (so .atomik: chỉ khác 3 timeline xoay P_shouR1 / P_shouR2 / P_shouR31 của attack, cast).
+Đo: runtime Spine thật 60 khung/giây không xương nào quay ngược vòng; bước xoay tay búa lúc nhấc ≤ 34° / khung 30 fps, cú nện như cũ. Bản cũ cất ở
+scratchpad phiên (kbd_d/work). Vào game: chép `.atomik` vào `Assets/03 Art/Heroes/Forms/soi_giap_{1,2}/` (`doi_soi_giap.py chep` còn ghi vào
+Resources/ cũ, đừng dùng).

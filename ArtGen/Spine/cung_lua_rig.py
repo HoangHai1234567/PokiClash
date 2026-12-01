@@ -10,7 +10,8 @@ Người dùng 2026-11-13: "xem con gốc tách như nào thì mình tách và g
   clip nên năm slot đó có thêm bản `_t` ở chỗ mới, bật theo thứ tự vẽ từng khung của họ.
 - Clip: idle, walk, hit = của họ. attack = skill_01 của họ + mũi tên bay. cast, skill, appear, die: theo lời tả của người dùng, dựng trên
   chính bộ xương này (nền là dáng lấy mẫu của skill_01 / idle / hit).
-- Mũi tên bay tới đối thủ: `bay_k` trên `ten_k` con của `fly_k` (game dời `far`, co quãng, xoay theo véc-tơ bay). Vệt lửa, tụ lửa, nổ: VFX.
+- Mũi tên bay: từ 2026-12-01 do lớp hạt của game lái (HatCung.cs; trước là mảnh rig bay_k trên fly_k). Rig chỉ diễn tới khung buông, để lại
+  các xương ngam_* cho game xoay thân trên + cung về phía đối thủ thật (AolaActor.NgamAtomik). Vệt lửa, tụ lửa, nổ: VFX.
 
     cung_lua_rig.py                          dựng, xuất inbox/cung_lua_1/rig/
     cung_lua_rig.py soi <clip> <giây,..> [tỉ lệ]   khung lớn nền xám → rig/soi_<clip>.png
@@ -60,7 +61,20 @@ TRE_TRUNG = 0.012             # khung "trúng" đặt SAU khung mũi tên tắt 
 #                               trúng rơi vào giữa hai khoá thì mũi tên hiện mờ lơ lửng trước mặt (thấy trong game 2026-11-13). Vì vậy
 #                               giờ buông và quãng bay đều là bội của 1 / FPS: khung tên tới đích trùng một khung mẫu.
 N_LUA = 5                     # số cặp lưỡi lửa (trên / dưới) dọc thân mũi tên lửa
-WG = {b["name"]: np.array([[b["a"], b["b"], b["x"]], [b["c"], b["d"], b["y"]], [0, 0, 1.0]]) for b in AG["bones"]}
+# 2026-12-01 (người dùng thử ở màn thử chiêu: "mũi tên bay quá chậm, quá tĩnh, đâm vào địch thì đứng im rồi biến mất", "bắn hướng một chỗ nhưng
+# tên bay chếch chéo, sửa bằng animation"): mũi tên KHÔNG bay trong rig nữa. Đúng khung buông, mũi tên trên dây ẩn; lớp hạt của game
+# (Assets/01 Script/Game/Battle/HatCung.cs) sinh lại mũi tên ở đúng chỗ đó và lái trọn đường bay (nhanh, vệt lửa, găm, nổ).
+# Clip vẫn ngắm NGANG như con gốc; game xoay thân trên + cung về phía đối thủ thật (phe mình bắn chéo lên, phe địch chéo xuống) theo các
+# xương "ngam_*" dưới đây (AolaActor.NgamAtomik): ngam_q* xoay quanh eo (ngam_tam) phần NGAM_K của góc, ngam_v* xoay quanh vai (ngam_vai)
+# phần còn lại; ngam_w: x = 100 × độ ngắm (0..1), y = 100 × NGAM_K; ngam_ra / ngam_rb: trục mũi tên, ngam_rp / ngam_rv: eo, vai ở khung
+# NGAY TRƯỚC lúc buông (thế giới rig) — game tính góc một lần từ dáng mốc này nên lùi đà, giật cung của clip vẫn giữ nguyên.
+BAY_TEN = 0.12                # giờ trúng = buông + chừng này (mũi tên thường; game lái bay đúng chừng ấy giây). Giờ trúng phải là bội của
+#                               1/25 s: game làm tròn hitTimes theo game.fps 25 (0,5 → khung 12,5 → 12 = 0,48); buông 0,4 / 1,0 → trúng 0,52 / 1,12
+BAY_LUA = 4 / FPS             # mũi tên lửa của chiêu cuối (buông 62/30 → trúng 2,2 = 55/25)
+NGAM_K = 0.55                 # phần góc ngắm do eo gánh (thân, đầu ngả theo); phần còn lại vai + cung
+NGAM_Q = {"bone2b": "ngam_q0", "bone30": "ngam_q1"}                     # xương chèn lên trên (xoay quanh eo)
+NGAM_V = {"bone2b2": "ngam_v3", "bone2b3": "ngam_v4", "bone30": "ngam_v1"}  # xương chèn lên trên (xoay quanh vai)
+WG ={b["name"]: np.array([[b["a"], b["b"], b["x"]], [b["c"], b["d"], b["y"]], [0, 0, 1.0]]) for b in AG["bones"]}
 L0 = S["idle_01"]["frames"][0]["l"]
 
 
@@ -161,7 +175,19 @@ def dung():
         cha = NB[b["parent"]]
         z = L0[i]
         k_ = TI_LE.get(b["name"], 1.0)
-        sk.xuong(b["name"], "move" if cha == "root" else cha, z[0], z[1], goc=z[2], dai=b["len"], sx=z[3] * k_, sy=z[4] * k_)
+        cha = "move" if cha == "root" else cha
+        x0, y0 = z[0], z[1]
+        # xương NGẮM chèn lên trên (2026-12-01): cùng chỗ, không xoay, không tỉ lệ so với cha cũ nên khoá dời / xoay của xương gốc giữ nguyên nghĩa
+        for bang in (NGAM_Q, NGAM_V):
+            if b["name"] in bang:
+                sk.xuong(bang[b["name"]], cha, x0, y0)
+                cha, x0, y0 = bang[b["name"]], 0.0, 0.0
+        sk.xuong(b["name"], cha, x0, y0, goc=z[2], dai=b["len"], sx=z[3] * k_, sy=z[4] * k_)
+    sk.xuong("ngam_tam", "bone2b", 0.0, 0.0)                                 # eo: tâm xoay thân
+    v3, v4 = sk.bones[sk.bi["ngam_v3"]], sk.bones[sk.bi["ngam_v4"]]
+    sk.xuong("ngam_vai", "bone2b", (v3["x"] + v4["x"]) / 2, (v3["y"] + v4["y"]) / 2)   # giữa hai vai: tâm xoay tay + cung
+    for nm in ("ngam_w", "ngam_ra", "ngam_rb", "ngam_rp", "ngam_rv"):
+        sk.xuong(nm, "root", 0.0, 0.0)
     Wi = sk.the_gioi()                        # dáng gốc của mình = khung 0 idle của họ
     G._C.pop("att", None)
     _, imgs_ho, _ = G.nap("att_goc.json")
@@ -264,8 +290,11 @@ def dung():
             # animation cho riêng nó, lửa cháy liên tục"): MỘT lưới 22 × 8 trên xương ten_3 (con của fly_3: lúc trên dây clip đặt nó theo đuôi
             # tên tì dây, lúc bay game lái tới đối thủ). Lõi thân bám cứng ten_3; mỗi lưỡi lửa trên / dưới thân bám một xương riêng gốc ở
             # thân tên (l_t*, l_d*), đuôi lửa bám l_duoi, đầu tên bám l_dau: clip cho các xương đó phập phồng, lay lệch pha → lửa cháy liên tục.
-            sk.xuong("fly_3", "root", 0.0, 0.0)
-            sk.xuong("ten_3", "fly_3", 0.0, 0.0)
+            # 2026-12-01: mũi tên lửa thôi bay trong rig (game lái), xương giữ nó trên dây đổi từ fly_3 thành ngam_q2 → ngam_v2 để game
+            # xoay cùng thân + cung lúc ngắm (gốc toạ độ, clip đặt ten_3 theo đuôi tên tì dây như cũ)
+            sk.xuong("ngam_q2", "root", 0.0, 0.0)
+            sk.xuong("ngam_v2", "ngam_q2", 0.0, 0.0)
+            sk.xuong("ten_3", "ngam_v2", 0.0, 0.0)
             mt = json.load(open(os.path.join(MANH, "ten_lua.json")))
             g = Image.open(os.path.join(MANH, "ten_lua.png")).convert("RGBA")
             dai = NANG_DAI * float(np.hypot(*(T4 - D4)))                           # đuôi tì dây → mũi (đơn vị thế giới)
@@ -340,49 +369,60 @@ def dung():
     tam_cung = Vc.mean(0)
     dau_cung = (Wi["bone31"][:2, 2].copy(), Wi["bone32"][:2, 2].copy())
 
-    # ---- chiều cao game, far, mũi tên bay (ảnh mũi tên của mình, trục đuôi → mũi nằm theo +x)
+    # ---- chiều cao game, far. 2026-12-01: bỏ ba mũi tên bay (fly_k / ten_k / bay_k): game lái mũi tên bằng lớp hạt. Vẫn giữ xương `far`
+    # và khai far cho attack / cast / skill để game báo chỗ đối thủ thật (farTarget) cho phần ngắm.
     cao = float(sk.atts["to_02"]["to_02"]["V"][:, 1].max())
     sk.xuong("far", "root", 0.9 * cao + 140.0, 0.45 * cao)
-    imj = anh_cua("jian")
-    wr, hr = imgs_ho["jian"].size
-    kj = float(np.hypot(*M4.T[:, 0]))                           # đơn vị thế giới cho mỗi px ảnh vùng
-    u = (mui_px - duoi_px) / np.hypot(*(mui_px - duoi_px))
-    n_ = np.array([-u[1], u[0]])
-    giua = (mui_px + duoi_px) / 2
-    goc_px = np.array([[0, 0], [wr, 0], [wr, hr], [0, hr]], float)
-    for k in range(3):
-        sk.xuong(f"fly_{k}", "root", 0.0, 0.0)
-        sk.xuong(f"ten_{k}", f"fly_{k}", 0.0, 0.0)
-        Vb = np.array([[np.dot(p - giua, u) * kj, -np.dot(p - giua, n_) * kj] for p in goc_px])
-        sk.slot(f"bay_{k}", f"ten_{k}", "jian", an=True)
-        sk.atts[f"bay_{k}"]["jian"] = {"type": "mesh", "path": "jian", "uv": goc_px / np.array([wr, hr], float), "tris": np.array([[0, 1, 2], [0, 2, 3]]),
-                                       "hull": 4, "V": Vb, "verts": [[(f"ten_{k}", float(v[0]), float(v[1]), 1.0)] for v in Vb],
-                                       "width": imj.width, "height": imj.height}
+    # mốc đo cho lớp hạt (bảng số trong HatCung.cs): trong hệ xương mũi tên đang kéo (bone38): đuôi tì dây, mũi; hai mũi tên xoè của chiêu
+    # mana: mũi (xoay ±XOE quanh đuôi ở dáng gốc, như lưới jian4a / jian4b)
+    lp_d = np.linalg.solve(WG[a4["bone"]], np.array([*D4, 1.0]))[:2]
+    lp_t = np.linalg.solve(WG[a4["bone"]], np.array([*T4, 1.0]))[:2]
+    xoe_t = []
+    for g in (XOE, -XOE):
+        c_, s_ = math.cos(math.radians(g)), math.sin(math.radians(g))
+        T_ = D4 + np.array([[c_, -s_], [s_, c_]]) @ (T4 - D4)
+        xoe_t.append(np.linalg.solve(WG[a4["bone"]], np.array([*T_, 1.0]))[:2])
     for e, m in (("ban", "buông một mũi tên"), ("ban3", "buông ba mũi tên cùng lúc"), ("tu", "bắt đầu tụ lửa vào mũi tên nặng"),
                  ("ban_to", "buông mũi tên lửa nặng"), ("trung", "khung trúng"), ("dap_dat", "chạm đất"), ("roi_cung", "cung rơi khỏi tay"),
                  ("nga", "ngã nằm xuống")):
         sk.su_kien(e, m)
     tk = sk.tom_tat()
     print(f"{tk['xuong']} xương, {tk['slot']} slot, {tk['dinh']} đỉnh; chiều cao game {cao:.0f}")
-    return sk, dict(cao=cao, tam_cung=tam_cung, dau_cung=dau_cung, duoi_ten=a4["bone"], nang=info_nang)
+    return sk, dict(cao=cao, tam_cung=tam_cung, dau_cung=dau_cung, duoi_ten=a4["bone"], nang=info_nang, lp_d=lp_d, lp_t=lp_t, xoe_t=xoe_t)
 
 
 # ---------------------------------------------------------------- clip
-def bay_ten(sk, P, k, A, lech, q, slot=None, goc0=None):
-    """mũi tên k ở quãng q (0..1) từ điểm A (thế giới, chỗ buông) tới far + lech. goc0: góc lúc còn trên dây (xoay dần sang hướng bay)."""
-    far = sk.W0["far"][:2, 2]
-    d = far + np.array(lech) - A
-    an = not (0.0 <= q < 1.0 - 1e-6)         # 1e-6: khung tới đích tính ra 0,99999… vì sai số chia
-    q = min(max(q, 0.0), 1.0)                # tới đích rồi thì xương Ở LẠI đích (đã ẩn), không chạy ngược về chỗ bắn
-    Pd = A + q * d + np.array([0.0, 1.0]) * 18.0 * math.sin(math.pi * q)
-    fly = q * far
-    g = math.degrees(math.atan2(d[1], d[0]))
-    if goc0 is not None:
-        g = goc0 + (g - goc0) * em(q / 0.3)
-    P.move(f"fly_{k}", float(fly[0]), float(fly[1]))
-    P.move(f"ten_{k}", float(Pd[0] - fly[0]), float(Pd[1] - fly[1]))
-    P.rot(f"ten_{k}", g)
-    P.alpha[slot or f"bay_{k}"] = 0.0 if an else 1.0
+def bao(t, t0, t1, t2, t3):
+    """độ ngắm theo giờ: 0 trước t0, lên êm tới 1 ở t1, giữ, xuống êm về 0 ở t3 (bắt đầu từ t2)."""
+    return em((t - t0) / max(1e-6, t1 - t0)) * (1.0 - em((t - t2) / max(1e-6, t3 - t2)))
+
+
+def dat_ngam(P, w, moc):
+    """khoá cho phần NGẮM của game (AolaActor.NgamAtomik): độ ngắm w, phần eo NGAM_K, dáng mốc (đuôi tên, mũi tên, eo, vai: thế giới rig)."""
+    A, B, Pe, Pv = moc
+    P.move("ngam_w", 100.0 * float(w), 100.0 * NGAM_K)
+    for nm, p in (("ngam_ra", A), ("ngam_rb", B), ("ngam_rp", Pe), ("ngam_rv", Pv)):
+        P.move(nm, float(p[0]), float(p[1]))
+
+
+def moc_ngam(sk, fn, t, ten_lua=False, info=None):
+    """dáng mốc để game tính góc ngắm: tư thế của clip fn ở giây t (khung ngay trước lúc buông, mũi tên còn trên dây): đuôi tì dây và mũi của
+    mũi tên đang kéo (mũi tên lửa: xương ten_3), eo (ngam_tam), vai (ngam_vai), thế giới rig."""
+    P0 = Pose()
+    fn(t, P0)
+    W = sk.the_gioi(P0)
+    if ten_lua:
+        A = W["ten_3"][:2, 2].copy()
+        B = (W["ten_3"] @ np.array([info["nang"]["dai"], 0.0, 1.0]))[:2]
+    else:
+        Wb = W[info["duoi_ten"]]
+        A = (Wb @ np.array([*info["lp_d"], 1.0]))[:2]
+        B = (Wb @ np.array([*info["lp_t"], 1.0]))[:2]
+    return A, B, W["ngam_tam"][:2, 2].copy(), W["ngam_vai"][:2, 2].copy()
+
+
+def tron_moc(a, b, w):
+    return tuple(x * (1 - w) + y * w for x, y in zip(a, b))
 
 
 def lua_chay(P, t, manh=1.0):
@@ -419,25 +459,21 @@ def lam_clip(sk, info):
         hien_theo_ho(P, "hit_01", t)
     out.append(Clip("hit", CD["hit_01"][0], hit))
 
-    # ---- đánh thường: skill_01 của họ (rút tên, giương, buông ở khung 12 = 0,40 s) + mũi tên bay tới đối thủ
-    T_BAN, BAY = 12 / FPS, 5 / FPS
+    # ---- đánh thường: skill_01 của họ (rút tên, giương, buông ở khung 12 = 0,40 s). 2026-12-01: mũi tên trên dây ẩn đúng khung buông
+    # (như con gốc), game sinh mũi tên bay ở chỗ đó; giờ trúng = buông + BAY_TEN. Thân trên + cung xoay về phía đối thủ (ngắm) từ lúc giương
+    # tới hết dư lực rồi trả về.
+    T_BAN = 12 / FPS
 
-    def cho_buong(them_y=0.0):
-        P0 = Pose()
-        dat(P0, mau("skill_01", T_BAN - 1 / FPS))
-        if them_y:
-            P0.move("move", 0.0, them_y)
-        return sk.the_gioi(P0)
-
-    W_b = cho_buong()
-    A0 = W_b[info["duoi_ten"]][:2, 2].copy()                      # chỗ mũi tên trên dây lúc buông
-
-    def attack(t, P):
+    def attack0(t, P):
         dat(P, mau("skill_01", t))
         hien_theo_ho(P, "skill_01", t)
-        if T_BAN <= t < T_BAN + BAY + GIU_DICH:
-            bay_ten(sk, P, 0, A0, (0.0, 0.0), (t - T_BAN) / BAY)
-    out.append(Clip("attack", CD["skill_01"][0], attack, ev=[(T_BAN, "ban", ""), (T_BAN + BAY + TRE_TRUNG, "trung", "")], trung=T_BAN + BAY + TRE_TRUNG))
+
+    MOC_A = moc_ngam(sk, attack0, T_BAN - 1 / FPS, info=info)
+
+    def attack(t, P):
+        attack0(t, P)
+        dat_ngam(P, bao(t, 0.02, 0.19, 0.60, 0.84), MOC_A)
+    out.append(Clip("attack", CD["skill_01"][0], attack, ev=[(T_BAN, "ban", ""), (T_BAN + BAY_TEN, "trung", "")], trung=T_BAN + BAY_TEN))
 
     # ---- tiện ích chân: hạ hông, bàn chân giữ chỗ của dáng hiện tại
     def mut(W, b):
@@ -476,10 +512,10 @@ def lam_clip(sk, info):
         P.rot(b, math.degrees(math.atan2(M[1, 0], M[0, 0])))
 
     # ---- CHIÊU MANA: ba mũi tên xoè, buông cùng lúc, ngắm NGANG (dáng giương của skill_01, giữ dây lâu hơn)
-    TC = [(0.0, 0.0), (0.30, 0.20), (0.55, 0.30), (0.95, 0.38), (1.00, 0.40), (1.65, 1.0)]
-    T_B3, BAY3 = 1.0, 5 / FPS
-    LECH3 = [(0.0, 0.0), (0.0, 0.09 * cao), (0.0, -0.09 * cao)]
-    A3 = [W_b[b_][:2, 2].copy() for b_ in (info["duoi_ten"], "xoe_a", "xoe_b")]
+    # 2026-12-01: giữ dây căng đủ (khung 11 của họ = 0,3667) tới SÁT lúc buông rồi bật ngay ở 1,0: trước đây u chạy qua 0,38 nên mũi tên trên
+    # dây đã ẩn từ 0,958 (làm tròn khung của họ) trong khi buông ở 1,0 → hở 0,04 s không có mũi tên; lớp hạt đọc mũi tên lúc dây còn căng
+    TC = [(0.0, 0.0), (0.30, 0.20), (0.55, 0.30), (0.95, 0.36), (0.998, 11 / FPS), (1.00, 0.40), (1.65, 1.0)]
+    T_B3 = 1.0
 
     def tq(t, bang):
         for (a_, x), (b_, y) in zip(bang, bang[1:]):
@@ -487,7 +523,7 @@ def lam_clip(sk, info):
                 return x + (y - x) * (t - a_) / (b_ - a_)
         return bang[-1][1]
 
-    def cast(t, P):
+    def cast0(t, P):
         u = tq(t, TC)
         dat(P, mau("skill_01", u))
         hien_theo_ho(P, "skill_01", u)
@@ -496,15 +532,19 @@ def lam_clip(sk, info):
         if P.alpha.get("jian4", 0) > 0.5:
             P.alpha["jian4a"] = P.alpha["jian4b"] = 1.0
         nhun(P, 6.0 * g)
-        if T_B3 <= t < T_B3 + BAY3 + GIU_DICH:
-            for k in range(3):
-                bay_ten(sk, P, k, A3[k], LECH3[k], (t - T_B3) / BAY3)
-    out.append(Clip("cast", 1.65, cast, ev=[(T_B3, "ban3", ""), (T_B3 + BAY3 + TRE_TRUNG, "trung", "")], trung=T_B3 + BAY3 + TRE_TRUNG))
+
+    MOC_C = moc_ngam(sk, cast0, T_B3 - 1 / FPS, info=info)        # dáng giữ dây căng ngay trước lúc buông
+
+    def cast(t, P):
+        cast0(t, P)
+        dat_ngam(P, bao(t, 0.12, 0.40, 1.20, 1.44), MOC_C)
+    # ba mũi tên do game lái (HatCung.cs: mỗi mũi một đường, trúng so le); giờ trúng = buông + BAY_TEN
+    out.append(Clip("cast", 1.65, cast, ev=[(T_B3, "ban3", ""), (T_B3 + BAY_TEN, "trung", "")], trung=T_B3 + BAY_TEN))
 
     # ---- CHIÊU CUỐI: ba phát nhanh → nhún, bật lên kéo mũi tên nặng → GIỮ tụ lửa → bắn, giật lùi → rơi, đáp đất
     SH = [(0.00, 9 / FPS), (9 / FPS, 17 / FPS), (17 / FPS, 25 / FPS)]          # buông đúng khung mẫu (xem TRE_TRUNG)
     T_NHUN, T_BAT, T_DINH, T_BAN2, T_DAT, D_SK = 0.98, 1.12, 1.36, 62 / FPS, 2.48, 3.05
-    BAY_N, CAO_N = 5 / FPS, 0.62 * cao
+    CAO_N = 0.62 * cao
     NG = info["nang"]
 
     def cho_ten_lua(W):
@@ -513,33 +553,35 @@ def lam_clip(sk, info):
         d_ = Wb[:2, :2] @ NG["u"]
         return (Wb @ np.array([*NG["lp"], 1.0]))[:2], math.degrees(math.atan2(d_[1], d_[0]))
 
-    A_N, G_N = cho_ten_lua(cho_buong(CAO_N))
-    d_n = sk.W0["far"][:2, 2] - A_N
-    LECH_N = tuple(-d_n / np.hypot(*d_n) * 0.6 * NG["dai"])                    # đuôi tên dừng trước đích 0,6 thân tên: mũi xuyên qua tâm đối thủ
-    SC_BAY = (1.26, 1.38)
     T_CUOI = SH[-1][1] + 0.16
 
     def u_sk(t):
         for i, (a_, b_) in enumerate(SH):
             if t < b_:
+                # 2026-12-01: tới khung dây căng đủ (T_BAN − 1 khung) ngay trước lúc buông, bật dây ở b_ (hoà từ dáng vừa buông của phát sau / u_sk
+                # sau phát cuối); trước đây u chạy tới T_BAN nên mũi tên trên dây ẩn sớm ~0,04 s, dáng mốc ngắm lấy nhầm lúc dây đã bật một nửa
                 u0 = 0.0 if i == 0 else 0.20
-                return u0 + (T_BAN - u0) * em((t - a_) / (b_ - a_)) ** 0.8, False
+                return u0 + (T_BAN - 1 / FPS - u0) * em((t - a_) / (b_ - a_)) ** 0.8, False
         if t < T_CUOI:
             return T_BAN + (t - SH[-1][1]) * 1.25, False
         if t < T_BAT:
             return (T_BAN + 0.2) if t < (T_CUOI + T_BAT) / 2 else 0.20, False
+        # 2026-12-01: giữ đúng khung dây căng đủ của họ (khung 11 = 0,3667; trước 0,38 = đã bật dây 40 %) cho dáng giữ tụ lửa căng hơn và lớp hạt
+        # đọc mũi tên lửa đúng trục lúc buông
         if t < T_DINH:
-            return 0.20 + 0.18 * em((t - T_BAT) / (T_DINH - T_BAT)), True
+            return 0.20 + (11 / FPS - 0.20) * em((t - T_BAT) / (T_DINH - T_BAT)), True
         if t < T_BAN2:
-            return 0.38, True
+            return 11 / FPS, True
         return T_BAN + (t - T_BAN2) * 0.9, False
 
-    def skill(t, P):
+    def skill0(t, P):
         u, nang = u_sk(t)
         d_ = mau("skill_01", u)
         for i, (a_, b_) in enumerate(SH):
             if i > 0 and a_ <= t < a_ + 0.08:                    # hoà từ dáng vừa buông sang dáng rút tên mới
-                d_ = pha(mau("skill_01", T_BAN + 0.04), d_, em((t - a_) / 0.08))
+                # 2026-12-01: hoà từ đúng khung buông của họ (trước: buông + 0,04): phát trước giữ dây căng tới sát lúc buông nên cú bật dây
+                # gói trong một khung như đòn thường (cẳng tay bật 55° / khung 60 Hz thay vì 82°)
+                d_ = pha(mau("skill_01", T_BAN), d_, em((t - a_) / 0.08))
         if T_CUOI <= t < T_BAT:                                  # rút mũi tên nặng: hoà thẳng dáng sau buông → dáng rút
             d_ = pha(mau("skill_01", T_BAN + 0.2), mau("skill_01", 0.20), em((t - T_CUOI) / (T_BAT - T_CUOI)))
         dat(P, d_)
@@ -572,14 +614,10 @@ def lam_clip(sk, info):
         g = em((t - T_DINH) / 0.2) * (1 - em((t - T_BAN2) / 0.05))                  # gồng, run, chùm lửa bùng to lúc tụ lửa
         P.rot("bone2b", 2.5 * g * math.sin(2 * math.pi * 13 * t) * (0.6 + 0.8 * (t - T_DINH) / (T_BAN2 - T_DINH)))
         P.scale("bone4", 1.0 + 0.28 * g)
-        for i, (a_, b_) in enumerate(SH):
-            if b_ <= t < b_ + BAY + 2 / FPS:
-                bay_ten(sk, P, i, A0, (0.0, (i - 1) * 0.06 * cao), (t - b_) / BAY)
-        if T_BAN2 <= t < T_BAN2 + BAY_N + GIU_DICH:
-            bay_ten(sk, P, 3, A_N, LECH_N, (t - T_BAN2) / BAY_N, slot="ten_nang", goc0=G_N)
-            P.scale("ten_3", *SC_BAY)
-            lua_chay(P, t, 1.3)
-        if nang:                                                 # mũi tên lửa trên dây: đặt theo đuôi tên tì dây SAU khi thân đã vào dáng
+        # 2026-12-01: ba mũi tên nhanh và mũi tên lửa không bay trong rig nữa (game lái, HatCung.cs): ẩn đúng khung buông
+        # mũi tên lửa trên dây: đặt theo đuôi tên tì dây SAU khi thân đã vào dáng. 2026-12-01: sau lúc buông (đã ẩn, lớp hạt bay thay) vẫn bám dây
+        # thêm 0,2 s: không thì xương nhảy về gốc toạ độ ngay khung buông và ở 60 Hz lọt một khung mũi tên trôi giữa đường (nội suy hai khoá)
+        if nang or T_BAN2 <= t < T_BAN2 + 0.2:
             vt, gt = cho_ten_lua(sk.the_gioi(P))
             P.move("ten_3", float(vt[0]), float(vt[1]))
             P.rot("ten_3", gt)
@@ -588,9 +626,18 @@ def lam_clip(sk, info):
             cuoi = 0.16 * em((t - (T_BAN2 - 0.14)) / 0.14)                                      # phình to ngay trước khi buông
             P.scale("ten_3", lon * (1.0 + 0.10 * tu + cuoi), lon * (1.0 + 0.22 * tu + cuoi))
             lua_chay(P, t, 0.7 + 0.6 * tu)                                                      # lửa cháy mạnh dần lúc tụ
+
+    # ngắm: ba phát nhanh lấy dáng mốc ở mặt đất (khung trước lúc buông phát đầu), mũi tên lửa lấy dáng mốc trên không (khung trước lúc buông);
+    # lúc nhảy lên dáng mốc chuyển dần từ cái trước sang cái sau (thân trên xoay tiếp cho kịp đích mới)
+    MOC_S1 = moc_ngam(sk, skill0, SH[0][1] - 1 / FPS, info=info)
+    MOC_S2 = moc_ngam(sk, skill0, T_BAN2 - 1 / FPS, ten_lua=True, info=info)
+
+    def skill(t, P):
+        skill0(t, P)
+        dat_ngam(P, bao(t, 0.0, 0.13, 2.26, 2.62), tron_moc(MOC_S1, MOC_S2, em((t - T_CUOI) / (T_DINH - T_CUOI))))
     out.append(Clip("skill", D_SK, skill, ev=[(b_, "ban", "") for _, b_ in SH] + [(T_DINH, "tu", ""), (T_BAN2, "ban_to", ""),
-                                                                                (T_BAN2 + BAY_N + TRE_TRUNG, "trung", ""), (T_DAT, "dap_dat", "")],
-                    trung=T_BAN2 + BAY_N + TRE_TRUNG))
+                                                                                (T_BAN2 + BAY_LUA, "trung", ""), (T_DAT, "dap_dat", "")],
+                    trung=T_BAN2 + BAY_LUA))
 
     # ---- APPEAR: nhảy từ trên - sau bên trái vào sàn, co chân, đáp thụp, đứng dậy vào thế
     T_CHAM, D_AP = 0.46, 1.35
@@ -773,7 +820,7 @@ def main(a):
         noi["evolve"] = s_ev + f" (dạng sau co {ti:.3f} trong rig gộp)"
         print("  evolve:", noi["evolve"])
     xuat.xuat_het(M, clips, RA, TEN, f"Quỷ lửa bắn cung dạng {1 if DANG == 'non' else 2} ({TEN})", dang=1 if DANG == "non" else 2, so_dang=2, noi_them=noi, dung_yen=("attack", "cast", "skill"), lao=(),
-                  far=("attack", "cast", "skill"), far_aim=("attack", "cast", "skill"), cao=info["cao"], ma_goc=None,
+                  far=("attack", "cast", "skill"), cao=info["cao"], ma_goc=None,        # far: để game báo chỗ đối thủ (farTarget) cho phần ngắm
                   tol={"rotate": 0.05, "translate": 0.12, "scale": 0.001}, khop_idle=0.2,
                   # cảm giác trúng: (khựng, rung, bật lùi[, chớp màn]); chiêu cuối "impact mạnh, shake cam" (người dùng)
                   impact={"attack": (0.05, 0.25, 0.07), "skill": (0.22, 1.0, 0.18, "#ffb04066")})

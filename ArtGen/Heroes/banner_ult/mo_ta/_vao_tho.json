@@ -1,0 +1,598 @@
+[
+ {
+  "form": "so_thach_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Sọ Thạch Nhi",
+  "hero_id": "thach_nhan",
+  "hero_name": "Sọ Thạch",
+  "title": "Khủng long sừng mai sọ sa thạch",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Địa Chấn Tinh Thể",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.2
+    },
+    {
+     "k": "buff",
+     "stat": "atk",
+     "v": -0.2,
+     "turns": 2,
+     "until": "end",
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a chibi four-legged baby dinosaur wearing a big cream sandstone skull as a helmet over its whole head: wavy tan bands and thin cracks on the skull, one large dark-brown eye socket with an angry brown eye, a rounded tan jaw plate, no visible mouth. Faceted amber-orange crystal horns stick out of the skull and a row of amber crystal spikes runs down its back. Chocolate-brown body with tan square speckles, stubby legs with amber crystal toe claws.",
+  "card_idea": "close-up of the skull-helmeted head charging straight at the viewer, face in the middle of the card: the head lowered and tilted for a headbutt, the single brown eye narrowed in its dark socket under a stubborn, determined frown, the skull cracks clearly visible. The biggest amber crystal horn of the skull thrusts toward the camera on the viewer's right, big and foreshortened. The amber back spikes bristle up behind the skull, the speckled brown body is cut by the bottom edge. No mouth: show the effort with the hunched, squashed-down body braced to ram.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\so_thach_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\so_thach_1_the.png",
+  "stage_fx_notes": [
+   "{ \"thach_nhan\", (new[] { \"n_so_ban1\", \"n_so_ban\" }, new[] { \"n_so_dia1\", \"n_so_dia\" }) }, // suất này nay là Sọ Thạch (2026-11-29, HatSoThach.cs; rig Sword x Staff so_thach_1 / so_thach_2): tụ ở mũi sừng (dạng 2: miệng gầm), ba / năm tinh thể bay găm; chiêu cuối \"Địa Chấn Tinh Thể\": dập đất, vết nứt, ba đợt cụm tinh thể hổ phách, vỡ (dạng 2 rừng tinh thể, mưa mảnh). Trước: Quỷ Đá n_quy_* (HatQuyDa.cs), Thạch Giáp n_giap_*",
+   "{ \"thach_nhan\", new[] { \"n_so_huc1\", \"n_so_huc\" } }, // Sọ Thạch (rig khai lunge attack): húc mai: sao kem, nổ sa thạch, dăm hổ phách (trước: Quỷ Đá n_quy_dam*, Thạch Giáp n_giap_huc*)"
+  ]
+ },
+ {
+  "form": "so_thach_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Sọ Thạch",
+  "hero_id": "thach_nhan",
+  "hero_name": "Sọ Thạch",
+  "title": "Khủng long sừng mai sọ sa thạch",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Địa Chấn Tinh Thể",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.2
+    },
+    {
+     "k": "buff",
+     "stat": "atk",
+     "v": -0.2,
+     "turns": 2,
+     "until": "end",
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a big, low-crouching four-legged beast: chocolate-brown body with tan square speckles, a huge forest of tall faceted amber-orange crystal shards on its back, a smaller cream sandstone skull covering the head with thin cracks, amber crystal horns on the skull, a small brown eye glaring from the dark socket and a jagged zigzag row of skull teeth along the jaw. Amber crystal claws on all four feet and an amber crystal tail tip.",
+  "card_idea": "low-angle close-up of the skull head thrust forward and down, face in the center of the card: a furious, menacing stare from the small brown eye deep in its socket, the jagged skull teeth bared in a low growl. The forest of amber crystal shards on its back towers behind the head, every spike bristling upward. One front foot stamps down toward the camera on the viewer's left, big and foreshortened, amber crystal claws spread, a few small ink-outlined crystal fragments popping up from the stomp. The body is cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\so_thach_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\so_thach_2_the.png",
+  "stage_fx_notes": [
+   "{ \"thach_nhan\", (new[] { \"n_so_ban1\", \"n_so_ban\" }, new[] { \"n_so_dia1\", \"n_so_dia\" }) }, // suất này nay là Sọ Thạch (2026-11-29, HatSoThach.cs; rig Sword x Staff so_thach_1 / so_thach_2): tụ ở mũi sừng (dạng 2: miệng gầm), ba / năm tinh thể bay găm; chiêu cuối \"Địa Chấn Tinh Thể\": dập đất, vết nứt, ba đợt cụm tinh thể hổ phách, vỡ (dạng 2 rừng tinh thể, mưa mảnh). Trước: Quỷ Đá n_quy_* (HatQuyDa.cs), Thạch Giáp n_giap_*",
+   "{ \"thach_nhan\", new[] { \"n_so_huc1\", \"n_so_huc\" } }, // Sọ Thạch (rig khai lunge attack): húc mai: sao kem, nổ sa thạch, dăm hổ phách (trước: Quỷ Đá n_quy_dam*, Thạch Giáp n_giap_huc*)"
+  ]
+ },
+ {
+  "form": "than_lan_cat_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Sa Tích Nhi",
+  "hero_id": "lung_vuong",
+  "hero_name": "Sa Tích",
+  "title": "Thằn lằn áo choàng đất nung",
+  "rarity": "common",
+  "ult": {
+   "name": "Lốc Cát",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.65,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "a chibi sand lizard sitting low: sandy khaki skin, a cream belly with segment lines, a big frill-crest of layered rock plates (rust-orange plates with cream rims) fanning around the back of the head and down the back, a cream stone brow plate over the eyes, yellow eyes with slit pupils, a small pink nostril, a wide mouth with two small white fangs, short legs with dark brown claws, a tail banded rust-orange and cream.",
+  "card_idea": "close-up of the head and one front claw: the head is BIG and placed HIGH in the card, filling the upper-middle half of the card (eyes in the center band, not in the corners), the rock-plate crest flared wide around it like a fan. The lizard gives a hissing roar straight at the viewer, mouth wide open (two small fangs, the inside one flat dark pink-red, simple), slit pupils narrowed under the angry stone brow. One front foot with dark brown claws swipes toward the camera on the viewer's left, big and foreshortened. The cream belly is cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\than_lan_cat_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\than_lan_cat_1_the.png",
+  "stage_fx_notes": [
+   "{ \"lung_vuong\", (new[] { \"n_tich_phien\", \"n_tich_phien2\" }, new[] { \"n_tich_loc\", \"n_tich_loc2\" }) }, // Sa Tích Nhi (than_lan_cat_1) / Sa Tích (than_lan_cat_2): ba / năm phiến đất nung bay găm rồi về lắp; chiêu cuối dậm (dạng 2 đập hai lần), lốc cát trùm đối thủ",
+   "{ \"lung_vuong\", new[] { \"n_tich_dop\", \"n_tich_dop2\" } }, // Sa Tích: chồm đớp: vết cắn hai cung kem, dăm cát"
+  ]
+ },
+ {
+  "form": "than_lan_cat_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Sa Tích",
+  "hero_id": "lung_vuong",
+  "hero_name": "Sa Tích",
+  "title": "Thằn lằn áo choàng đất nung",
+  "rarity": "common",
+  "ult": {
+   "name": "Lốc Cát",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.65,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "an upright sitting lizard: sandy khaki skin, a cream segmented belly, a cream stone helmet plate over the brow, yellow slit-pupil eyes, small fangs, two tall pointed horn plates rising behind the head, a cape of leaf-shaped rust-orange tile plates with cream rims fanning out behind its back, large matching tile armour plates over both arms and the thighs, small dark brown claws on hands and feet, a tail tip with ringed plates.",
+  "card_idea": "low, tilted close-up of the head and the near armoured arm: the lizard looks down at the viewer with a smug, confident smirk, one fang peeking out, chin raised, the slit-pupil eyes half-lidded under the stone helmet, face in the upper middle. The tile-plate cape fans wide behind the head like a ring of blades, the two tall horn plates pointing up. One tile-armoured forearm sweeps toward the camera on the viewer's right, big and foreshortened, dark claws open, flicking two small tile shards at the viewer. The cream belly is cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\than_lan_cat_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\than_lan_cat_2_the.png",
+  "stage_fx_notes": [
+   "{ \"lung_vuong\", (new[] { \"n_tich_phien\", \"n_tich_phien2\" }, new[] { \"n_tich_loc\", \"n_tich_loc2\" }) }, // Sa Tích Nhi (than_lan_cat_1) / Sa Tích (than_lan_cat_2): ba / năm phiến đất nung bay găm rồi về lắp; chiêu cuối dậm (dạng 2 đập hai lần), lốc cát trùm đối thủ",
+   "{ \"lung_vuong\", new[] { \"n_tich_dop\", \"n_tich_dop2\" } }, // Sa Tích: chồm đớp: vết cắn hai cung kem, dăm cát"
+  ]
+ },
+ {
+  "form": "thu_da_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Tê Thiềm Nhi",
+  "hero_id": "cao_da",
+  "hero_name": "Tê Thiềm",
+  "title": "Cóc tê giác đất nung",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Lăn Nện",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.1
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.25,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a chubby toad-rhino on four stout legs: burnt-orange skin with dark brown patches, a cream belly and a huge cream lower jaw, a wide grin with a row of cream pointed teeth, a big cream rhino horn on the snout, a small orange eye under a heavy angry brow, a row of amber faceted crystal prisms along its back, cream toe claws, no neck.",
+  "card_idea": "low-angle close-up of the wide toad face, head lowered for a charge, face in the middle of the card: a cocky, mischievous toothy grin stretched across the huge cream jaw, one brow cocked, the orange eye sly and confident. The cream rhino horn points toward the camera on the viewer's right, big and foreshortened. The amber crystal prisms stand up along its back behind the head, the stout front legs braced wide and cut by the bottom edge. Two small pebbles shoot from the corner of the grin.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thu_da_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\thu_da_1_the.png",
+  "stage_fx_notes": [
+   "{ \"cao_da\", (new[] { \"n_thiem_phun\", \"n_thiem_phun2\" }, new[] { \"n_thiem_lan\", \"n_thiem_bo2\" }) }, // Tê Thiềm Nhi (thu_da_1) / Tê Thiềm (thu_da_2): há hàm hút đá, phun tảng đá; chiêu cuối cuộn tròn lăn nện / nhảy tới bổ khối pha lê (cả hai rig khai lunge cho skill)",
+   "{ \"cao_da\", new[] { \"n_thiem_giang\", \"n_thiem_dam2\" } }, // Tê Thiềm: chồm giáng sừng / lao đâm mũi khối pha lê"
+  ]
+ },
+ {
+  "form": "thu_da_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Tê Thiềm",
+  "hero_id": "cao_da",
+  "hero_name": "Tê Thiềm",
+  "title": "Cóc tê giác đất nung",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Lăn Nện",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.1
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.25,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a bigger, muscular toad-rhino: red-terracotta skin, cream belly and jaw, a mouth with cream teeth and a pink tongue, a cream rhino horn plus an amber crystal horn on the head, a small orange eye, a cluster of huge amber crystal shards on its back (one very tall), small amber crystals on the brow and on the front forearm, a grey stone-block belt around the waist, cream toe claws.",
+  "card_idea": "low, tilted close-up of the head and one front paw: the toad-rhino bellows a battle cry, mouth wide open (cream teeth, pink tongue, the inside one flat dark pink-red), brows slammed down over the orange eye, face in the upper middle. A small spray of ink-outlined pebbles bursts from its mouth. The huge amber crystal shards on its back rise behind the head. One front paw with the amber crystal on the forearm slams toward the camera on the viewer's left, big and foreshortened, cream toes spread. The grey stone belt shows at the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thu_da_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\thu_da_2_the.png",
+  "stage_fx_notes": [
+   "{ \"cao_da\", (new[] { \"n_thiem_phun\", \"n_thiem_phun2\" }, new[] { \"n_thiem_lan\", \"n_thiem_bo2\" }) }, // Tê Thiềm Nhi (thu_da_1) / Tê Thiềm (thu_da_2): há hàm hút đá, phun tảng đá; chiêu cuối cuộn tròn lăn nện / nhảy tới bổ khối pha lê (cả hai rig khai lunge cho skill)",
+   "{ \"cao_da\", new[] { \"n_thiem_giang\", \"n_thiem_dam2\" } }, // Tê Thiềm: chồm giáng sừng / lao đâm mũi khối pha lê"
+  ]
+ },
+ {
+  "form": "rong_cat_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Sa Long Nhi",
+  "hero_id": "ho_khoan",
+  "hero_name": "Sa Long",
+  "title": "Rồng giáp sa thạch",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Cột Sa Thạch",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.75,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "a young lean dragon on four slender legs: brown skin, cream throat and belly, two cream horns curving back, a cream fin-like ear frill with orange stripes, a row of rounded cream back plates striped orange, an orange-striped tail, a small amber crystal horn on the nose, a yellow eye under an angry brow, a zigzag row of cream teeth in a clenched grimace, dark brown claws.",
+  "card_idea": "close-up of the head with the tail whipping around in front, slightly low and tilted: the young dragon glares over its shoulder in a defiant clenched-teeth grimace, zigzag teeth locked, the yellow eye narrowed under a sharp brow, face in the middle of the card, the amber nose crystal pointing forward, horns and striped ear frill swept back. The orange-striped tail tip whips toward the camera on the viewer's left, big and foreshortened, trailing a thin ink-outlined arc of sand like a blade. The striped back plates are cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\rong_cat_non_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\rong_cat_non_the.png",
+  "stage_fx_notes": [
+   "{ \"ho_khoan\", (new[] { \"n_long_luoi1\", \"n_long_luoi\" }, new[] { \"n_long_cot1\", \"n_long_cot\" }) }, // Sa Long Nhi (rong_cat_non) / Sa Long (rong_cat_1): hai / ba lưỡi cát trăng khuyết; chiêu cuối nện đất, vết nứt, hai / ba cột sa thạch",
+   "{ \"ho_khoan\", new[] { \"n_long_vuot1\", \"n_long_vuot\" } }, // Sa Long: lao chém vuốt: ba vệt vuốt, dăm cát (dạng 1 nhẹ hơn)"
+  ]
+ },
+ {
+  "form": "rong_cat_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Sa Long",
+  "hero_id": "ho_khoan",
+  "hero_name": "Sa Long",
+  "title": "Rồng giáp sa thạch",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Cột Sa Thạch",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.75,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "a hulking, low-crouched sand dragon: brown skin, very long cream horns sweeping back over the body, two small dark brown horns at the brow, an amber crystal nose horn, a yellow eye, a zigzag row of cream teeth, huge rounded cream armour plates with orange stripes on its back and shoulders, a big striped plate on the near forearm, long dark brown sickle claws on the front feet, a striped tail.",
+  "card_idea": "low-angle close-up of the head pushed forward, face in the center of the card: a cold, predatory glare, the yellow eye barely open under a heavy brow, zigzag teeth clenched in silent menace, the long cream horns sweeping back and the striped armour plates piled up behind like a wall. The near front arm with its big striped forearm plate rakes toward the camera on the viewer's right, the long dark sickle claws huge and foreshortened, curved toward the viewer. Two small sandstone spikes poke up beside the claws. The body is cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\rong_cat_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\rong_cat_1_the.png",
+  "stage_fx_notes": [
+   "{ \"ho_khoan\", (new[] { \"n_long_luoi1\", \"n_long_luoi\" }, new[] { \"n_long_cot1\", \"n_long_cot\" }) }, // Sa Long Nhi (rong_cat_non) / Sa Long (rong_cat_1): hai / ba lưỡi cát trăng khuyết; chiêu cuối nện đất, vết nứt, hai / ba cột sa thạch",
+   "{ \"ho_khoan\", new[] { \"n_long_vuot1\", \"n_long_vuot\" } }, // Sa Long: lao chém vuốt: ba vệt vuốt, dăm cát (dạng 1 nhẹ hơn)"
+  ]
+ },
+ {
+  "form": "quy_nui_1",
+  "form_index": 1,
+  "form_count": 1,
+  "form_name": "Sơn Viên",
+  "hero_id": "phu_van",
+  "hero_name": "Sơn Viên",
+  "title": "Vượn núi đá bốn tay",
+  "rarity": "rare",
+  "ult": {
+   "name": "Cự Thạch",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.4
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.3,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a massive four-armed stone gorilla: body built of rounded tan-brown rock blocks outlined in dark ink, a gorilla head with a crest of three rock spikes, a heavy brow, orange-yellow eyes, broad nostrils, two small white lower tusks, two upper arms raised high with dark brown clawed hands, two huge lower arms with giant rock fists planted on the ground, an amber crystal sash across the chest, a small orange stone loin tab.",
+  "card_idea": "low, tilted close-up of the head and fists: the stone ape roars at the viewer, mouth wide open between the two tusks (the inside one flat dark red-brown, simple), the heavy brow crushed down over the orange-yellow eyes, face in the upper middle. Both upper arms are raised on either side of the head, dark clawed hands spread. One giant lower rock fist punches toward the camera on the viewer's right, huge and foreshortened, knuckles first, small rock chips cracking off it. The amber crystal sash crosses the chest at the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_nui_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\quy_nui_1_the.png",
+  "stage_fx_notes": [
+   "{ \"phu_van\", (new[] { \"n_vien_chan\" }, new[] { \"n_vien_tang\" }) }, // Sơn Viên (rig quy_nui_1, cả hai dạng): nện đất, sóng chấn gai đá; chiêu cuối tụ tảng đá khổng lồ trên tay phụ, bốn tay ném",
+   "{ \"phu_van\", new[] { \"n_vien_dam\" } }, // Sơn Viên: lao tới liên hoàn ba đấm, cú cuối có vòng bụi"
+  ]
+ },
+ {
+  "form": "hat_de_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Cổ Vương Nhi",
+  "hero_id": "hat_de",
+  "hero_name": "Cổ Vương",
+  "title": "Tượng vua cổ cầm trụ",
+  "rarity": "rare",
+  "ult": {
+   "name": "Thần Trụ Giáng Thế",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.8,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "an egg-shaped grey stone statue on two stubby stone feet: a tiered cone-shaped stone crown, two twisting brown roots sprouting like antlers from the sides of the head with small green leaves, a tilted stone brow slab, one visible green eye with a dark pupil, a small flat frown line for a mouth, a brown ring on the belly framing green crystals, two floating round stone fists wrapped in brown root bands, no visible arms.",
+  "card_idea": "low, tilted close-up of the egg-shaped stone face, face in the center of the card: a grumpy, stern frown, the single green eye narrowed under the slanted stone brow slab, the flat mouth line pressed down, the cone crown slightly tilted and the root antlers twisting up with their green leaves. One floating root-wrapped stone fist punches toward the camera on the viewer's left, big and foreshortened, a thin brown root uncurling from it like a lash. The green crystal belly ring shows at the bottom edge, where the body is cut.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hat_de_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\hat_de_1_the.png",
+  "stage_fx_notes": [
+   "{ \"hat_de\", (new[] { \"n_re_troi\" }, new[] { \"n_tru_giang1\", \"n_tru_giang\" }) }, // suất này nay là Cổ Vương, tượng vua cổ rễ quấn cầm cột (2026-11-17, tướng 6 đảo Thổ; ghép nhầm vào gio_loc đảo Mộc, chuyển về đây 2026-11-19; HatCoVuong.cs, màu WThemes \"hat_de\"): cắm cột / nện tay, rễ trồi dọc đất tới đối thủ rồi quấn; chiêu cuối cột (mảnh của rig, xương fly_cot) giáng xuống đối thủ: dạng 1 cột nhỏ, dạng 2 cột khổng lồ rồi bay về tay",
+   "{ \"hat_de\", new[] { \"n_vuong_huc\", \"n_tru_dap\" } }, // Cổ Vương Nhi / Cổ Vương (HatCoVuong.cs): lao húc chóp vương miện / lao tới đập cột xuống đầu đối thủ"
+  ]
+ },
+ {
+  "form": "hat_de_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Cổ Vương",
+  "hero_id": "hat_de",
+  "hero_name": "Cổ Vương",
+  "title": "Tượng vua cổ cầm trụ",
+  "rarity": "rare",
+  "ult": {
+   "name": "Thần Trụ Giáng Thế",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.8,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "a hulking grey stone block golem: a small head with a tiered cone stone crown, a stern carved face with green eyes, heavy brow and flat frowning mouth, a green crystal cluster in the chest framed by brown roots, brown roots with green leaf sprouts twisting around both arms and the pillar, a giant square grey stone pillar on the shoulder on the viewer's right, a blocky stone fist, no legs: loose dark grey rocks float under the body.",
+  "card_idea": "low-angle close-up of the stone face, slightly tilted, face in the upper middle: an imperious, unshakeable stare, the green eyes cold under the heavy carved brow, the mouth a hard straight line, the cone crown upright. The giant stone pillar swings down diagonally across the card, its square end crashing toward the camera on the viewer's right, huge and foreshortened, roots and green sprouts wrapped around it. The other blocky fist hangs clenched on the left. The green chest crystal is cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hat_de_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\hat_de_2_the.png",
+  "stage_fx_notes": [
+   "{ \"hat_de\", (new[] { \"n_re_troi\" }, new[] { \"n_tru_giang1\", \"n_tru_giang\" }) }, // suất này nay là Cổ Vương, tượng vua cổ rễ quấn cầm cột (2026-11-17, tướng 6 đảo Thổ; ghép nhầm vào gio_loc đảo Mộc, chuyển về đây 2026-11-19; HatCoVuong.cs, màu WThemes \"hat_de\"): cắm cột / nện tay, rễ trồi dọc đất tới đối thủ rồi quấn; chiêu cuối cột (mảnh của rig, xương fly_cot) giáng xuống đối thủ: dạng 1 cột nhỏ, dạng 2 cột khổng lồ rồi bay về tay",
+   "{ \"hat_de\", new[] { \"n_vuong_huc\", \"n_tru_dap\" } }, // Cổ Vương Nhi / Cổ Vương (HatCoVuong.cs): lao húc chóp vương miện / lao tới đập cột xuống đầu đối thủ"
+  ]
+ },
+ {
+  "form": "sau_dat_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Sa Trùng Nhi",
+  "hero_id": "rua_nui",
+  "hero_name": "Sa Trùng",
+  "title": "Sâu cát khổng lồ",
+  "rarity": "epic",
+  "ult": {
+   "name": "Miệng Sa Mạc",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.5
+    },
+    {
+     "k": "shield",
+     "pct": 0.2
+    }
+   ]
+  },
+  "look": "a giant sand worm rising from a pile of broken dark brown rocks with orange cracks: cream-tan segmented armour rings over the head and back, a pale pink ringed body, rows of small pink worm-like legs along its sides, three brown antennae with small orange crystal tips, one angry orange eye under a heavy ridge, a round open mouth ringed with cream teeth and dark red inside, two cream tusks under the mouth.",
+  "card_idea": "low, tilted close-up of the armoured head rising out of the rocks, turned three-quarter, face in the middle of the card: a sidelong, menacing glare from the orange eye, the round mouth half-open showing the ring of cream teeth (inside one flat dark red, simple), the two tusks spread. One orange-tipped antenna whips forward toward the camera on the viewer's right, big and foreshortened. A few small pink legs curl at the sides; the cracked dark rocks with orange lines are cut by the bottom edge, small rock spikes poking up between them.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\sau_dat_non_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\sau_dat_non_the.png",
+  "stage_fx_notes": [
+   "{ \"rua_nui\", (new[] { \"n_trung_gai\" }, new[] { \"n_trung_mieng\" }) }, // Sa Trùng (rig sau_dat_1, ải 40; dạng 1 tạm cùng rig): giáng đầu, ba gai đá đầu ngạnh; chiêu cuối lặn, gò đất chạy ngầm, trồi ngoạm",
+   "{ \"rua_nui\", new[] { \"n_trung_dop\" } }, // Sa Trùng: đớp nghiền: vết cắn lớn, dăm đá, hai nhịp nghiến"
+  ]
+ },
+ {
+  "form": "sau_dat_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Sa Trùng",
+  "hero_id": "rua_nui",
+  "hero_name": "Sa Trùng",
+  "title": "Sâu cát khổng lồ",
+  "rarity": "epic",
+  "ult": {
+   "name": "Miệng Sa Mạc",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.5
+    },
+    {
+     "k": "shield",
+     "pct": 0.2
+    }
+   ]
+  },
+  "look": "a bigger sand worm bursting from jagged dark brown rocks with orange cracks: thick orange-amber armour rings over the head and back, an ochre body with brown bands and a cream ringed belly, many pink worm-like legs, five brown antennae with jagged orange crystal tips, tan striped blade-like side spikes, a small angry yellow eye, a round mouth full of sharp cream teeth with dark red inside, two cream tusks.",
+  "card_idea": "low-angle close-up as the worm lunges straight at the viewer to swallow them, the head filling the center of the card: the round mouth gapes wide toward the camera, the ring of sharp cream teeth big and foreshortened (inside one flat dark red, simple), the two tusks jutting forward. The small yellow eye above glares with ravenous fury, the armour rings stacked behind like a hood and the orange-tipped antennae fanned out. Pink legs writhe at the sides; jagged dark rocks with orange cracks frame the bottom edge, cutting the body.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\sau_dat_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\sau_dat_1_the.png",
+  "stage_fx_notes": [
+   "{ \"rua_nui\", (new[] { \"n_trung_gai\" }, new[] { \"n_trung_mieng\" }) }, // Sa Trùng (rig sau_dat_1, ải 40; dạng 1 tạm cùng rig): giáng đầu, ba gai đá đầu ngạnh; chiêu cuối lặn, gò đất chạy ngầm, trồi ngoạm",
+   "{ \"rua_nui\", new[] { \"n_trung_dop\" } }, // Sa Trùng: đớp nghiền: vết cắn lớn, dăm đá, hai nhịp nghiến"
+  ]
+ },
+ {
+  "form": "quai_bun_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Bùn Ngoạm Nhi",
+  "hero_id": "ho_kim_cuong",
+  "hero_name": "Bùn Ngoạm",
+  "title": "Quái bùn nuốt chửng",
+  "rarity": "epic",
+  "ult": {
+   "name": "Nuốt Chửng",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.7
+    },
+    {
+     "k": "buff",
+     "stat": "def",
+     "v": -0.2,
+     "turns": 2,
+     "until": "end",
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a slumped blob of brown mud with a dripping puddle base: two small grey stone horns, round orange eyes under an angry brow, a huge open mouth with a bright orange inside and big blunt cream teeth, a lighter tan belly bulge under the mouth, two mud arms ending in clusters of grey stones as fingers, little bubble holes and two curling mud drips on the back.",
+  "card_idea": "low, tilted close-up of the mud face, face in the middle of the card: a greedy, mischievous grin, the big mouth stretched wide in a cackle (blunt cream teeth, the inside one flat orange), the round orange eyes squinting with glee, the grey stone horns tilted. One mud arm reaches toward the camera on the viewer's left, big and foreshortened, its grey stone fingers spread to grab the viewer, mud dripping off. The tan belly bulge is cut by the bottom edge; little mud blobs splash around.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quai_bun_non_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\quai_bun_non_the.png",
+  "stage_fx_notes": [
+   "{ \"ho_kim_cuong\", (new[] { \"n_bun_troi1\", \"n_bun_troi\" }, new[] { \"n_bun_ngoam1\", \"n_bun_ngoam\" }) }, // suất này nay là Bùn Ngoạm, quái bùn (2026-11-17, rig quai_bun_1, ải 50, HatBun.cs): cắm tay xuống bùn, nắm đấm bùn khổng lồ của rig trồi dưới đối thủ; chiêu cuối lao ngoạm NUỐT đối thủ (StageViewNuot.cs giấu nó), thành quả bóng, 22 gai đâm xuyên, NHỔ nó bay về chỗ. Dạng 1 Bùn Ngoạm Nhi (rig quai_bun_non, 2026-11-28): cùng chiêu, mã *1 dùng bộ số HatBun.BunD1",
+   "{ \"ho_kim_cuong\", new[] { \"n_bun_danh1\", \"n_bun_danh\" } }, // Bùn Ngoạm (rig khai stay + far): tay bùn co giãn tới đấm đối thủ: giọt bùn rơi theo tay, toé bùn (dạng 1: bộ số BunD1)"
+  ]
+ },
+ {
+  "form": "quai_bun_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Bùn Ngoạm",
+  "hero_id": "ho_kim_cuong",
+  "hero_name": "Bùn Ngoạm",
+  "title": "Quái bùn nuốt chửng",
+  "rarity": "epic",
+  "ult": {
+   "name": "Nuốt Chửng",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.7
+    },
+    {
+     "k": "buff",
+     "stat": "def",
+     "v": -0.2,
+     "turns": 2,
+     "until": "end",
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a bigger, towering mud monster: brown mud body with a dripping puddle base, many wavy mud tendrils sprouting from its back and head like wild hair, taller grey stone horns, small narrow amber eyes under a heavy brow, an enormous gaping mouth ringed with cream teeth and a bright orange inside, a tan belly bulge, two huge fists made of clustered grey boulders, bubble holes on the back.",
+  "card_idea": "low-angle close-up of the head and one fist: the mud monster bellows at the viewer, the enormous mouth thrown open (ring of cream teeth, the inside one flat orange), the narrow amber eyes glaring with fury under a crushing brow, face in the upper middle. The mud tendrils whip upward and outward around the head. One boulder fist uppercuts toward the camera on the viewer's right, huge and foreshortened, mud flinging off it. The tan belly is cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quai_bun_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\quai_bun_1_the.png",
+  "stage_fx_notes": [
+   "{ \"ho_kim_cuong\", (new[] { \"n_bun_troi1\", \"n_bun_troi\" }, new[] { \"n_bun_ngoam1\", \"n_bun_ngoam\" }) }, // suất này nay là Bùn Ngoạm, quái bùn (2026-11-17, rig quai_bun_1, ải 50, HatBun.cs): cắm tay xuống bùn, nắm đấm bùn khổng lồ của rig trồi dưới đối thủ; chiêu cuối lao ngoạm NUỐT đối thủ (StageViewNuot.cs giấu nó), thành quả bóng, 22 gai đâm xuyên, NHỔ nó bay về chỗ. Dạng 1 Bùn Ngoạm Nhi (rig quai_bun_non, 2026-11-28): cùng chiêu, mã *1 dùng bộ số HatBun.BunD1",
+   "{ \"ho_kim_cuong\", new[] { \"n_bun_danh1\", \"n_bun_danh\" } }, // Bùn Ngoạm (rig khai stay + far): tay bùn co giãn tới đấm đối thủ: giọt bùn rơi theo tay, toé bùn (dạng 1: bộ số BunD1)"
+  ]
+ },
+ {
+  "form": "tinh_hach_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiên Thạch Thú Non",
+  "hero_id": "cu_phu",
+  "hero_name": "Thiên Thạch Thú",
+  "title": "Quái thú lưng rừng tinh thể",
+  "rarity": "epic",
+  "ult": {
+   "name": "Quả Cầu Thiên Thạch",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.8,
+     "pierce": 0.2
+    }
+   ]
+  },
+  "look": "a stocky, low-crouching dino beast with dark charcoal-plum rocky skin: armoured head plates ringed with orange crystal studs, a row of orange crystal spikes and one teal crystal on its back, a teal crystal at the tail tip, orange zigzag crack lines on its flank, an orange eye under an angry brow, an open snarling jaw with cream fangs and a dark red inside, cream claws.",
+  "card_idea": "low, tilted close-up of the armoured head and one front paw, face in the middle of the card: the beast crouches to pounce, eyes in a focused hunter's squint, a low growl with the cream fangs bared (inside one flat dark red, simple). The orange crystal studs stand up along the head like a crown, the orange crack lines visible on the shoulder. One front paw reaches toward the camera on the viewer's left, big and foreshortened, cream claws hooked. The body is cut by the bottom edge; tiny ink-outlined meteor pebbles spin around it.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tinh_hach_non_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\tinh_hach_non_the.png",
+  "stage_fx_notes": [
+   "{ \"cu_phu\", (new[] { \"n_thach_xoay1\", \"n_thach_xoay\" }, new[] { \"n_thach_cau1\", \"n_thach_cau\" }) }, // suất này nay là Thiên Thạch Thú (HatThach.cs): Thiên Thạch Thú Non (rig tinh_hach_non, ba thiên thạch, quả cầu nhỏ) / Thiên Thạch Thú (tinh_hach_1, năm thiên thạch)",
+   "{ \"cu_phu\", new[] { \"n_thach_vo\" } }, // Thiên Thạch Thú (HatThach.cs; phiên assets-3c)"
+  ]
+ },
+ {
+  "form": "tinh_hach_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiên Thạch Thú",
+  "hero_id": "cu_phu",
+  "hero_name": "Thiên Thạch Thú",
+  "title": "Quái thú lưng rừng tinh thể",
+  "rarity": "epic",
+  "ult": {
+   "name": "Quả Cầu Thiên Thạch",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.8,
+     "pierce": 0.2
+    }
+   ]
+  },
+  "look": "a bigger dark charcoal-plum dino beast: a dense forest of large teal crystal prisms mixed with orange crystals on its back, orange crystal studs ringing the armoured head, orange zigzag crack lines on the flank, a small amber eye, a jaw snarling open with many cream fangs and a dark red inside, big front paws with long cream claws, a fan of teal crystals at the tail tip.",
+  "card_idea": "low-angle close-up of the head twisting around in a spinning attack, face in the center of the card: a vicious snarl, jaws open wide with rows of cream fangs (inside one flat dark red, simple), the small amber eye locked on the viewer with savage fury. The teal and orange crystal forest bristles behind the head like a jagged crown. The tail sweeps around in front, its fan of teal crystals swinging toward the camera on the viewer's right, big and foreshortened. A clawed front paw shows at the bottom edge, where the body is cut.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tinh_hach_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\tinh_hach_1_the.png",
+  "stage_fx_notes": [
+   "{ \"cu_phu\", (new[] { \"n_thach_xoay1\", \"n_thach_xoay\" }, new[] { \"n_thach_cau1\", \"n_thach_cau\" }) }, // suất này nay là Thiên Thạch Thú (HatThach.cs): Thiên Thạch Thú Non (rig tinh_hach_non, ba thiên thạch, quả cầu nhỏ) / Thiên Thạch Thú (tinh_hach_1, năm thiên thạch)",
+   "{ \"cu_phu\", new[] { \"n_thach_vo\" } }, // Thiên Thạch Thú (HatThach.cs; phiên assets-3c)"
+  ]
+ },
+ {
+  "form": "thach_de_non",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Tiểu Thổ Tinh",
+  "hero_id": "giap_nham",
+  "hero_name": "Thổ Tinh",
+  "title": "Hành tinh đá gọi mặt trời",
+  "rarity": "legend",
+  "ult": {
+   "name": "Hằng Tinh Diệt",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 3
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.5,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a lilac moon-rock beast covered in darker lilac crater spots: a crescent-moon crest with two brown tips curving up from the head, a heavy brow over angry yellow-orange eyes, an open mouth with zigzag teeth, two cream lower tusks and a red-pink inside, a striped planet-like body core banded cream, amber, orange and rust, crater-spotted crescent blades curving off its back and shoulders, two thick crater-spotted forelimbs ending in round block toes, one tiny stubby foot in the middle.",
+  "card_idea": "low, tilted close-up of the face with the crescent-moon crest framing it, face in the upper middle: an arrogant, smug sneer, one brow raised and the other crushed down, the lip curled to bare the zigzag teeth and both cream tusks. The striped planet body fills the space behind the head. One crater-spotted crescent blade on the viewer's left slices toward the camera, big and foreshortened, its tip curving at the viewer. Two tiny pebble moons orbit the head. The thick forelimbs are cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thach_de_non_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\thach_de_non_the.png",
+  "stage_fx_notes": [
+   "{ \"giap_nham\", (new[] { \"n_tinh_gai1\", \"n_tinh_gai\" }, new[] { \"n_tinh_hang1\", \"n_tinh_hang\" }) }, // suất này nay là Thổ Tinh, final boss ải 70 (HatThoTinh.cs): Tiểu Thổ Tinh (rig thach_de_non, sáu mảnh vỏ) / Thổ Tinh (thach_de_1, mười lưỡi trăng): gầm, mảnh lưng lần lượt phóng; chiêu cuối thiên thạch bọc đối thủ, ép co (StageViewThoTinh.cs), mặt trời, tia nhiệt, nổ nấm",
+   "{ \"giap_nham\", new[] { \"n_tinh_nen1\", \"n_tinh_nen\" } }, // Tiểu Thổ Tinh / Thổ Tinh (HatThoTinh.cs, rig khai lunge): nhảy lao tới nện hai nắm đấm: sao kem, dăm, nứt đất, đối thủ bẹp (StageViewThoTinh.cs)"
+  ]
+ },
+ {
+  "form": "thach_de_1",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thổ Tinh",
+  "hero_id": "giap_nham",
+  "hero_name": "Thổ Tinh",
+  "title": "Hành tinh đá gọi mặt trời",
+  "rarity": "legend",
+  "ult": {
+   "name": "Hằng Tinh Diệt",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 3
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.5,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a colossal planet beast: a huge sphere body striped in wavy bands of cream, amber, orange-red, rust and dark brown, a great arc of lilac crater-spotted crescent blades curving over the top like a ring, two massive lilac crater-spotted arms ending in round block knuckles on the ground, a small lilac head set in front of the sphere with a brown-tipped crescent-moon crest, angry yellow eyes, zigzag teeth, two cream tusks, one tiny stubby foot.",
+  "card_idea": "low-angle, commanding close-up: the head is drawn big in the center of the card, the crescent crest raised like a crown, the striped planet sphere filling the space behind it and the arc of crescent blades sweeping overhead like a giant ring. A wrathful, imperious glare from the yellow eyes, the mouth open in a commanding war cry between the tusks (inside one flat red-pink, simple). One massive crater-spotted fist slams toward the camera on the viewer's right, huge and foreshortened, block knuckles first. Small stone moons orbit the head; the body is cut by the bottom edge.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thach_de_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\thach_de_1_the.png",
+  "stage_fx_notes": [
+   "{ \"giap_nham\", (new[] { \"n_tinh_gai1\", \"n_tinh_gai\" }, new[] { \"n_tinh_hang1\", \"n_tinh_hang\" }) }, // suất này nay là Thổ Tinh, final boss ải 70 (HatThoTinh.cs): Tiểu Thổ Tinh (rig thach_de_non, sáu mảnh vỏ) / Thổ Tinh (thach_de_1, mười lưỡi trăng): gầm, mảnh lưng lần lượt phóng; chiêu cuối thiên thạch bọc đối thủ, ép co (StageViewThoTinh.cs), mặt trời, tia nhiệt, nổ nấm",
+   "{ \"giap_nham\", new[] { \"n_tinh_nen1\", \"n_tinh_nen\" } }, // Tiểu Thổ Tinh / Thổ Tinh (HatThoTinh.cs, rig khai lunge): nhảy lao tới nện hai nắm đấm: sao kem, dăm, nứt đất, đối thủ bẹp (StageViewThoTinh.cs)"
+  ]
+ }
+]

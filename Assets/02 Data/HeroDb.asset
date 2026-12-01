@@ -952,7 +952,7 @@ MonoBehaviour:
   - id: phu_van
     name: "S\u01A1n Vi\xEAn"
     title: "V\u01B0\u1EE3n n\xFAi \u0111\xE1 b\u1ED1n tay"
-    aola: quy_nui_1
+    aola: quy_nui_non
     elem: 4
     rarity: 2
     stats: 320000004600000046000000280000003200000032000000
@@ -963,8 +963,8 @@ MonoBehaviour:
     line: "D\xF2ng S\u01A1n Vi\xEAn"
     size: 0.71
     forms:
-    - name: "S\u01A1n Vi\xEAn"
-      aola: quy_nui_1
+    - name: "S\u01A1n Vi\xEAn Nhi"
+      aola: quy_nui_non
       size: 0.71
     - name: "S\u01A1n Vi\xEAn"
       aola: quy_nui_1

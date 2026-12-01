@@ -1,0 +1,14 @@
+[10] bom_la_1 codex ok
+[10] nui_lua_non codex ok
+[10] thach_giai_2 codex ok
+[10] ha_ba_2 codex ok
+[10] lien_kinh_1 codex ok
+[10] long_vuot_2 codex KHÔNG RA ẢNH
+[10] long_vuot_2 codex KHÔNG RA ẢNH
+[10] long_vuot_2 codex KHÔNG RA ẢNH
+[10] chuyển sang Magnific
+[10] robot_co_1 magnific ok
+[10] hai_long_2 magnific ok
+[10] thu_da_1 magnific ok
+[10] quai_bun_1 magnific ok
+[10] xong: 99/103 dạng có ảnh

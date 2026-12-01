@@ -618,7 +618,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3305337667291666161}
+  m_Father: {fileID: 3880573178411242258}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
@@ -3976,6 +3976,7 @@ RectTransform:
   - {fileID: 3581565876884489198}
   - {fileID: 423013095686250314}
   - {fileID: 3604119505665364914}
+  - {fileID: 652669510467158053}
   - {fileID: 2013595272016766091}
   - {fileID: 3919692709752082600}
   - {fileID: 3305337667291666161}
@@ -9594,7 +9595,6 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 652669510467158053}
   - {fileID: 8206547821596006352}
   - {fileID: 8254832545072068266}
   m_Father: {fileID: 3880573178411242258}

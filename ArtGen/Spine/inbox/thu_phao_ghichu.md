@@ -195,3 +195,13 @@ nhẹ) khi vào game; khối mai của rig giữ đường tấm của họ (con
   Pháo Giáp Nhi 1 sao, `Temp/PokiShots/kim_fx/ung_thep_*`): đạn sắt bay cung nổ ở đối thủ; 5 quả lên trời tách tên lửa lao xuống; cầu năng lượng
   tụ ở họng, bắn, nổ vòng sóng + sét; console không lỗi. Xoá `Resources/ung_thep_1`, `ung_thep_2` (hình Ưng Thép cũ, không còn gì trỏ tới; xoá qua
   AssetDatabase).
+
+## Chiêu mana bản 2 (2026-12-01; người dùng: "bắn đạn pháo lên trời, đạn nổ nở ra các tên lửa bắn vào mục tiêu")
+
+- Bản 1 cho quả pháo bay khỏi mép trên màn rồi tách ngoài màn, người xem chỉ thấy tên lửa từ trên rơi xuống. Bản 2 (`HatPhao.NPhaoMua`): 5 quả
+  bay vòng cung trong màn (0,55 s, chậm dần cuối đường) tới 5 chỗ nổ xếp vòm trên đầu / trước mặt đối thủ; nổ giữa trời `PfNoTroi` (chớp,
+  khung "no" đặt tâm khối, vòng, tia, hai nửa vỏ sắt `PfVoDan` + mảnh giáp văng rơi, khói đọng); 2 / 3 tên lửa nở quạt nửa dưới từ khối nổ
+  (`RbTen` tham số mới `vongK` 0,6: vòng nở gọn) rồi homing vào đối thủ; quả đầu chạm đúng lead. Clip rig không đổi.
+- Chỗ nổ soát hình học hai phía (mô phỏng offline): mình bắn lên thì vòm 0,05–0,8 thân về phía mình, cao tới mép trên sân − 40; bên địch bắn
+  xuống thì dời vòm về phía người bắn (0,4 thân trở ra) vì bảng máu bên địch phủ trời trên đầu mình; ô xem tướng (y âm) khoảng trời 0,6 thân.
+- Chưa xem trong game (người dùng tự test).

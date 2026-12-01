@@ -44,6 +44,8 @@ namespace PokiClash
         {
             var art = FbArt(fx);
             if (art == null) return null;
+            // lốc lửa (HoaFbLoc, lốc lửa Quỷ Xích dạng 2...): nền tiếng lốc suốt đời lốc (HatRong.cs; hai lớp một lốc gộp chung một nền)
+            if (fx.StartsWith("loc_lua", StringComparison.Ordinal)) TiengLoc("hoa", 0, life);
             var d = Fbs[fx];
             float fps = d.fps * Mathf.Max(0.05f, speed);
             var col = tint ?? Color.white; // nhân màu (2026-11-19 khuya: khói đuôi xám nâu)

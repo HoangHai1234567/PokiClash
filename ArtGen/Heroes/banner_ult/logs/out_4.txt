@@ -1,0 +1,16 @@
+[4] tien_la_2 codex ok
+[4] hoa_nhan_2 codex ok
+[4] nui_lua_2 codex ok
+[4] rua_lua_non codex ok
+[4] ha_ba_1 codex ok
+[4] uyen_xa_2 codex ok
+[4] moc_vuong_d1 codex KHÔNG RA ẢNH
+[4] moc_vuong_d1 codex KHÔNG RA ẢNH
+[4] moc_vuong_d1 codex KHÔNG RA ẢNH
+[4] chuyển sang Magnific
+[4] chien_sat_1 magnific ok
+[4] robot_co_2 magnific ok
+[4] long_vuot_2 magnific ok
+[4] rong_cat_non magnific ok
+[4] tinh_hach_non magnific ok
+[4] xong: 100/103 dạng có ảnh

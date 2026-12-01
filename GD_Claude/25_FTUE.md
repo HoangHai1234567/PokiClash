@@ -370,7 +370,7 @@ Thêm mục "Cách chơi" vào Sổ tay.
 |---|---|---|
 | Vòng chơi | B8 | Thắng ải → bi. Thả bi vào Máy Bi → kinh nghiệm, rương. Lên cấp, nâng tướng → đánh ải khó hơn. |
 | Lượt đánh | B3 | Mỗi lượt chọn 5 lần, mỗi lần 1 trong 3 thẻ. Thẻ xếp hàng, chạy lần lượt cuối lượt, rồi tướng đánh thường. Bạn luôn đi trước. |
-| Chiêu và Tuyệt kỹ | C15 | Mana +20 mỗi lượt. Chiêu tốn mana, ra đòn ngay, mỗi lượt một lần. Nộ tăng khi đánh và khi bị đánh; đầy 100 nộ (và đủ mana) thì Tuyệt kỹ thay cú đánh thường. |
+| Chiêu và Tuyệt kỹ | C15 | Mana +20 mỗi lượt. Chiêu tốn mana, ra đòn ngay, mỗi lượt một lần. Nộ +10 mỗi lượt, tăng thêm khi đánh và khi bị đánh; đầy 100 nộ (và đủ mana) thì Tuyệt kỹ thay cú đánh thường. |
 | Khắc hệ | C14 | Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy. Khắc địch: đánh ×1,5, chịu đòn ×0,75. Bị khắc: đánh ×0,75, chịu đòn ×1,5. Trước mỗi trận xem hệ địch, mang tướng khắc nó. Chạm vòng 5 chấm ở ô tướng để xem. Tướng đồng hành không bao giờ chịu thiệt vì hệ. (sửa 2026-11-27) |
 | Hiệu ứng | D2 | Bỏng, độc: mất máu đầu lượt. Hồi phục: hồi máu đầu lượt. Choáng: mất trọn lượt. Né: tránh cú đánh thường kế tiếp. Khiên: đỡ trước khi trừ máu. |
 | Máy Bi | C3 | Chạm để thả, giữ để thả liền. Ô ra kinh nghiệm, cốc ra rương. Bi chạm nấm đủ 25 lần ra quà. Bảng tỉ lệ ở nút Tỉ lệ. |

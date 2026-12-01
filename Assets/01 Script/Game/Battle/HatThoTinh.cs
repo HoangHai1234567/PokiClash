@@ -26,6 +26,11 @@
 // KHUNG VẼ SẴN (2026-11-19, HatFlip.cs + HatFbTho.cs; chưa nhập ảnh hat_fb_* thì hạt cũ): bụi, vệt bụi, khói đen là cụm khói vẽ sẵn; đuôi
 // thiên thạch lửa là cầu lửa vẽ sẵn bám đường bay; ba tiếng nổ phụ là lửa trúng vẽ sẵn. GIỮ NGUYÊN (người dùng đã duyệt / không có khung tương
 // ứng): sóng gầm SongChi, mảnh bay, cầu lửa TtCauLua, mây nấm TtNam, mặt trời, tia nhiệt và bông va chạm của tia, cột lửa, ẩn / hiện đối thủ.
+// 2026-12-01 (người dùng thử ở màn thử chiêu: "spawn mặt trời CAO HƠN để thấy rõ tia năng lượng bắn xuống nữa, BỎ mấy cái tam giác bao quanh
+// mặt trời đi, không cần thiết. Làm VỤ NỔ LỚN HƠN"): Mặt Trời muốn cao 2,1 thân trên giữa thân đối thủ, kẹp theo mép trên VÙNG SÂN THẬT
+// (SanTren: máy dài lên phần dôi, 9:16 sát mép khung; chật thì thu Mặt Trời tới 0,62 để đoạn tia thấy được ~0,62 thân); Mặt Trời chỉ còn
+// quả cầu (bỏ 12 lưỡi lửa tam giác); nổ: thêm quả nổ khung Blender "no" rất to (VmNo, như chiêu cuối Nhật Vương) + dây chuyền quả phụ quanh
+// đối thủ (thay ba lửa trúng phụ), cầu lửa / mây nấm / chớp / sóng to hơn, khựng sân, rung mạnh hơn.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -56,6 +61,24 @@ namespace PokiClash
             TtSkDat = 4.15f;
         const float TtSunK = 2.08f;     // Mặt Trời chiêu cuối to gấp bản đầu (2026-11-25: "mặt trời nhìn nhỏ quá"); tia nhiệt dày theo Mặt Trời
         const float TtTiaGiu = 0.42f;   // tia nhiệt dội (giây rig) từ lúc chạm; 0,32 cũ: chỉ 0,08 s trước nổ, phần còn lại nằm dưới khối nổ
+        // chỗ Mặt Trời (2026-12-01, "spawn mặt trời cao hơn để thấy rõ tia năng lượng"): muốn cao TtSunCao thân trên giữa thân đối thủ; mép trên
+        // chừa 6 + TtSunTren bán kính (đủ cả nhịp phình 1,18 lúc bắn, lẹm tí đỉnh lúc phình nhất); chạm mép mà đoạn tia dưới đáy Mặt Trời ngắn hơn
+        // TtTiaMin thân thì thu Mặt Trời, không dưới TtSunMin cỡ đủ
+        const float TtSunCao = 2.1f, TtSunTren = 1.12f, TtTiaMin = 0.62f, TtSunMin = 0.62f;
+        // nổ (2026-12-01, "làm vụ nổ lớn hơn"): quả nổ khung Blender "no" chính trông cao TtNoTo thân đối thủ (dạng 1 × muc^0,8), neo đất dưới
+        // đối thủ; soi bố cục (khung "no" đúng giờ): đỉnh quả nổ lúc to nhất ~y 8 khi đối thủ ở phe trên (không lẹm mép 9:16)
+        const float TtNoTo = 1.35f;
+        // dây chuyền quả nổ phụ: (x thân đối thủ về phía sau lưng nó, y nhấc khỏi đất, cỡ trông thấy, giây sau lúc nổ); dạng 1 lấy bốn quả đầu.
+        // Quả gần đặt ngoài cầu lửa (bán kính 0,66 thân) cho khỏi bị nó che
+        static readonly Vector4[] TtNoPhu =
+        {
+            new Vector4(0.82f, 0.02f, 0.62f, 0.07f), new Vector4(-0.86f, 0.02f, 0.66f, 0.13f), new Vector4(0.28f, 0.75f, 0.5f, 0.2f),
+            new Vector4(-0.38f, 0.92f, 0.46f, 0.27f), new Vector4(1.2f, 0.03f, 0.52f, 0.35f), new Vector4(-1.24f, 0.03f, 0.5f, 0.43f),
+        };
+
+        // y sân của mép trên vùng sân thấy được (≤ 0; máy dài có phần dôi phía trên khung 1080 × 928, máy 9:16 là 0): sân đặt (StageView.Hat,
+        // FitBg), ô xem tướng không đặt (null = 0)
+        public System.Func<float> SanTren;
 
         // ---------- bộ số theo DẠNG (đo bằng ArtGen/Spine/thach_de_do_hat.py, 2026-11-18) ----------
         // nam1 / nam2: hai nắm đấm (bone96, bone102) so với xương move ở khung trúng đòn thường (sân nắn đỉnh cú lao vào 72 % quãng tới đối thủ);
@@ -954,9 +977,27 @@ namespace PokiClash
             // 4. mặt trời trên đầu đối thủ (dưới mép sân): hiện bật ra, co lấy đà rồi phình khi bắn, tắt sau nổ.
             // 2026-11-25 (người dùng: "mặt trời nhìn nhỏ quá, tia năng lượng chưa đủ to, mặt trời hiện thẳng trên phần tướng rồi bắn tia năng
             // lượng xuống"): bán kính × TtSunK (25 → 52), đặt THẲNG trên tâm vỏ đá và cao 1,45 thân đối thủ (trước 0,71: tia chỉ dài một
-            // gang, bị khối nổ phủ ngay) để cột tia dài, phần trên vẫn thấy khi nổ; vẫn tự hạ khi sát mép trên sân
-            float rSun0 = 25 * TtSunK * sc * mo;
-            var sun = new Vector2(C0.x, Mathf.Max(C0.y - 1.45f * tH, 18 + 1.75f * rSun0));
+            // gang, bị khối nổ phủ ngay) để cột tia dài, phần trên vẫn thấy khi nổ; vẫn tự hạ khi sát mép trên sân.
+            // 2026-12-01 ("spawn mặt trời CAO HƠN để thấy rõ tia năng lượng"): bản trên kẹp 18 + 1,75 bán kính (chừa vành tam giác) theo mép KHUNG
+            // nên đối thủ ở phe trên (giữa thân y ~168) thì Mặt Trời tụt về y ~109, đáy chạm vỏ đá: gần như không còn đoạn tia. Nay muốn cao
+            // TtSunCao thân, kẹp theo mép trên VÙNG SÂN THẬT (SanTren: máy dài lên cả phần dôi, 9:16 sát mép khung) chừa 6 + TtSunTren bán kính
+            // (đã bỏ vành tam giác); vẫn chật thì thu Mặt Trời (≥ TtSunMin) cho đoạn tia dưới đáy dài ~TtTiaMin thân. Ô xem tướng (gốc giữa đáy ô,
+            // y âm ở trên, không biết mép ô): đặt 0,9 thân trên giữa thân, không kẹp
+            float rSunMax = 25 * TtSunK * sc * mo, rSun0 = rSunMax, sunY;
+            float yTia = C0.y - RS0 * TtVo(TtSkTia) * 0.85f;                     // chỗ tia chạm mặt vỏ đá lúc bắn
+            if (C0.y < 40) sunY = C0.y - 0.9f * tH;
+            else
+            {
+                float tren = (SanTren?.Invoke() ?? 0) + 6, muon = C0.y - TtSunCao * tH;
+                sunY = Mathf.Max(muon, tren + TtSunTren * rSun0);
+                if (yTia - sunY - rSun0 < TtTiaMin * tH)
+                {
+                    rSun0 = Mathf.Clamp((yTia - tren - TtTiaMin * tH) / (TtSunTren + 1), TtSunMin * rSunMax, rSunMax);
+                    sunY = Mathf.Max(muon, tren + TtSunTren * rSun0);
+                }
+            }
+            var sun = new Vector2(C0.x, sunY);
+            float kSun = rSun0 / (25 * sc * mo);                                 // thay TtSunK cho các cỡ theo Mặt Trời (bằng TtSunK khi không phải thu)
             float RSun(float tr)
             {
                 float u = (tr - TtSkGoi) / 0.28f;
@@ -971,8 +1012,11 @@ namespace PokiClash
                 var p = new P { pos = sun, life = (TtSkNo + 0.72f - TtSkGoi) * k, group = Back };
                 p.draw = (q, kk, buf) => TtMatTroi(buf, q.pos, RSun(Tr()), Tr(), dir);
                 Add(p);
+                // Mặt Trời hiện (2026-12-01, bỏ vành tam giác): chớp sao kem nhỏ + vòng va chạm mảnh nở quanh quả cầu cho cú hiện có lực
+                ToChop(sun, 1.1f * rSun0, Back, 0.1f);
+                ToVongVa(sun, 1.7f * rSun0, 0.26f, 1, Back);
             });
-            Every((TtSkGoi + 0.1f) * k, (TtSkNo + 0.4f) * k, 5, x => TtHoiNong(sun + new Vector2(U(-30, 30), 20) * (TtSunK * sc), 30 * TtSunK * sc));
+            Every((TtSkGoi + 0.1f) * k, (TtSkNo + 0.4f) * k, 5, x => TtHoiNong(sun + new Vector2(U(-30, 30), 20) * (kSun * sc), 30 * kSun * sc));
 
             // 5. tia nhiệt từ đáy mặt trời xuống quả cầu đá; lửa toé ở chỗ tia đập vào vỏ
             // TIA VẼ SẴN (2026-11-19, HatTiaFb.cs; người dùng: "tia năng lượng ... nhìn vẫn chưa đã"): có bộ da DaTiaLua thì tia là các đoạn lửa vẽ
@@ -996,7 +1040,7 @@ namespace PokiClash
                 // 2026-11-25: tia dày theo Mặt Trời (1,85 bán kính: ống thấy rộng gần bằng thân Mặt Trời; thử 1,45 còn mảnh, ~nửa đường kính),
                 // trước 0,28 casterH nhìn mảnh như que; dội TtTiaGiu (0,42 s rig) để cột tia còn thấy phía trên khối nổ; chỗ trúng nhỏ lại (trungK
                 // 0,75) vì tia dày làm chớp to theo
-                float dayTia = 1.85f * rSun0, nongK = Mathf.Clamp(65 * TtSunK * sc * mo / (DaTiaLua.nongCo * dayTia), 0.35f, 1f);
+                float dayTia = 1.85f * rSun0, nongK = Mathf.Clamp(65 * kSun * sc * mo / (DaTiaLua.nongCo * dayTia), 0.35f, 1f);
                 // 2026-11-24: Mặt Trời là cầu năng lượng Energy Ball (TtMatTroi, khung cau_troi) thì BỎ cầu lửa xoáy đầu nòng (cao 65 vẫn che
                 // kín Mặt Trời bán kính 25 suốt lúc tụ + bắn): tia ra thẳng từ đáy Mặt Trời, Mặt Trời tự phình lúc bắn (RSun) thay pha tụ
                 if (HasFb("cau_troi")) nongK = 0;
@@ -1015,7 +1059,7 @@ namespace PokiClash
                     p.draw = (q, kk, buf) =>
                     {
                         float tr = Tr();
-                        TtTia(sun, C0 + new Vector2(0, -RS0 * TtVo(tr) * 0.85f), TtSunK * sc * mo, tr, RSun(tr));   // chân tia đặt đúng mặt trên vỏ đá
+                        TtTia(sun, C0 + new Vector2(0, -RS0 * TtVo(tr) * 0.85f), kSun * sc * mo, tr, RSun(tr));   // chân tia đặt đúng mặt trên vỏ đá
                     };
                     Add(p);
                 });
@@ -1040,11 +1084,19 @@ namespace PokiClash
             // sau khói đen mờ mờ cho mượt"): chớp + rung HAI nhịp, sao chớp lớn, CẦU LỬA nhiều lớp (hợp tròn: đỏ cam / cam / vàng / kem) phình
             // 0,16 s rồi bốc lên, nguội thành than; cột lửa vọt theo tia; hai vòng sóng đứng, sóng sát đất + vành bụi; vỏ đá, dăm, lửa, tia lửa văng;
             // năm vết nứt toả; ba tiếng nổ phụ; KHÓI ĐEN dày toả ra phủ chỗ đối thủ (lớp trước) rồi tan dần bay lên; mây nấm. Đối thủ ẩn trong cầu
-            // lửa rồi hiện mờ dần sau khói (TinhHienDoiThu, StageViewThoTinh)
+            // lửa rồi hiện mờ dần sau khói (TinhHienDoiThu, StageViewThoTinh).
+            // 2026-12-01 ("làm vụ nổ lớn hơn"): thêm quả nổ khung Blender "no" RẤT TO neo đất dưới đối thủ (VmNo của Nhật Vương, trông cao
+            // TtNoTo thân), DÂY CHUYỀN quả phụ quanh đối thủ (thay ba lửa trúng phụ), cầu lửa 0,6 → 0,66 thân, mây nấm × 1,15, chớp sao 0,75 →
+            // 0,95 thân, sóng / hố rộng hơn, dăm / lửa văng nhiều hơn, khựng sân 0,14 / 0,15 s, rung 0,6 → 0,8
+            float noTo = TtNoTo * Mathf.Pow(m, 0.8f);
             At(L, () =>
             {
-                FlashScreen?.Invoke(new Color(1, 0.965f, 0.84f, 0.5f * m));
-                Shake?.Invoke(0.6f * m);                                        // rig khai impactShake 0,47 + sàn chiêu cuối của sân
+                FlashScreen?.Invoke(new Color(1, 0.965f, 0.84f, 0.55f * m));
+                Shake?.Invoke(0.8f * m);                                        // rig khai impactShake 0,47 + sàn chiêu cuối của sân
+                Khung?.Invoke(0.1f + 0.05f * m);                                // khựng sân lúc nổ (sân lấy max với khựng của cú trúng)
+                // quả nổ khung "no" chính: đáy ở đất dưới đối thủ, lớp 39: TRÊN cầu lửa (38,5–38,8; soi bố cục: cầu lửa 0,78 thân che gần kín quả nổ
+                // khi nằm dưới) và dưới mây nấm (40); lúc quả nổ thủng lỗ thì lộ cầu lửa đang nguội phía sau
+                VmNo(new Vector2(C0.x - dir * 0.05f * tH, foeFeet.y), 2.2f * noTo * tH, tH, dir, 39f);
                 float tr = Tr();
                 foreach (var d in da)
                 {
@@ -1054,7 +1106,7 @@ namespace PokiClash
                     TtDaVang(b, v, 0.47f * 0.62f * d.sz, U(1.4f, 1.8f), foeFeet.y + U(-6, 60) * sc, d.z >= 0 ? Front : Back, d.ang, d.vun, d.seed);
                 }
                 // dăm theo CHÙM lệch cỡ (người dùng 2026-11-18: hạt lẻ to, đơn lẻ), lưỡi lửa nhỏ văng xa, tia lửa nửa trên
-                int nDam = Mathf.RoundToInt(6 * m), nLua = Mathf.RoundToInt(12 * m), nTia = Mathf.RoundToInt(14 * m);
+                int nDam = Mathf.RoundToInt(8 * m), nLua = Mathf.RoundToInt(14 * m), nTia = Mathf.RoundToInt(18 * m);
                 for (int i = 0; i < nDam; i++)
                 {
                     float a = -Mathf.PI * ((i + 0.5f) / nDam) + U(-0.2f, 0.2f);
@@ -1073,24 +1125,24 @@ namespace PokiClash
                     float a = -Mathf.PI * ((i + U(0.1f, 0.9f)) / nTia);
                     Spark(C0, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), U(380, 720) * sc * mo, U(0.35f, 0.6f), 10 * sc, 600, Front);
                 }
-                ToChop(C0, 0.75f * tH * mo, Front, 0.12f);                       // sao chớp kem lớn, giữ 2 khung rồi co
-                TtCauLua(C0, 0.6f * tH * mo, sc);
-                TtNam(C0, sc * (0.75f + 0.3f * m));
+                ToChop(C0, 0.95f * tH * mo, Front, 0.12f);                       // sao chớp kem lớn, giữ 2 khung rồi co
+                TtCauLua(C0, 0.66f * tH * mo, sc);
+                TtNam(C0, sc * (0.88f + 0.32f * m));                              // × 1,15 (đỉnh mũ vẫn dưới mép 9:16 khi đối thủ ở phe trên)
                 // sóng: cung dẹt KHÔNG viền trên đất (sóng sát đất + vành bụi), vòng đứng mảnh không viền (vòng có viền mực thành vòng đen dày)
-                ToVong(new Vector2(C0.x, foeFeet.y), 260 * sc * mo, 0.6f);
-                At(0.1f, () => ToVong(new Vector2(C0.x, foeFeet.y), 190 * sc * mo, 0.7f));
-                ToVongVa(C0, 150 * sc * mo, 0.3f, 0.95f);
-                ToHo(foeFeet, 0.55f * tH * mo, 1.1f);
-                for (int j = 0; j < 5; j++)                                      // nứt đất toả dưới chân đối thủ
+                ToVong(new Vector2(C0.x, foeFeet.y), 330 * sc * mo, 0.65f);
+                At(0.1f, () => ToVong(new Vector2(C0.x, foeFeet.y), 240 * sc * mo, 0.7f));
+                ToVongVa(C0, 190 * sc * mo, 0.32f, 0.95f);
+                ToHo(foeFeet, 0.72f * tH * mo, 1.2f);
+                for (int j = 0; j < 7; j++)                                      // nứt đất toả dưới chân đối thủ
                 {
-                    float a = (j - 2) * 0.55f + U(-0.15f, 0.15f) + (j % 2 == 0 ? 0 : Mathf.PI);
+                    float a = (j - 3) * 0.42f + U(-0.12f, 0.12f) + (j % 2 == 0 ? 0 : Mathf.PI);
                     var dn = new Vector2(Mathf.Cos(a), 0.32f * Mathf.Sin(a));
-                    ToNut(foeFeet + dn * 10 * sc, foeFeet + dn * U(70, 130) * sc * mo, 0.18f, sc);
+                    ToNut(foeFeet + dn * 10 * sc, foeFeet + dn * U(90, 170) * sc * mo, 0.18f, sc);
                 }
                 for (int j = 0; j < 4; j++)                                      // bụi lan sát đất: bốn cụm nhiều múi, tách dần
                 {
                     float d = (j & 1) == 1 ? -1 : 1;
-                    ToCum(new Vector2(C0.x + d * U(20, 50) * sc, foeFeet.y - 6 * sc), new Vector2(d * U(140, 260), -18) * sc * mo, 26 * sc * mo, 3, j < 2 ? Front : Back,
+                    ToCum(new Vector2(C0.x + d * U(20, 50) * sc, foeFeet.y - 6 * sc), new Vector2(d * U(160, 300), -18) * sc * mo, 32 * sc * mo, 3, j < 2 ? Front : Back,
                         U(0.9f, 1.2f));
                 }
             });
@@ -1100,27 +1152,38 @@ namespace PokiClash
                     17 * sc * mo, "tron", "lua", Front, 1.6f, -200, 1.4f, 0.25f, 0.08f);
                 Tongue(q, 1, 0.6f);
             });
-            At(L + 0.08f, () => ToVongVa(C0, 210 * sc * mo, 0.4f, 0.95f));                                       // sóng đứng thứ hai (mảnh)
-            At(L + 0.12f, () => FlashScreen?.Invoke(new Color(1, 0.93f, 0.78f, 0.22f * m)));                         // chớp nhịp hai
-            At(L + 0.22f, () => Shake?.Invoke(0.35f * m));                                                            // rung nhịp hai
-            for (int j = 0; j < 3; j++)                                          // ba tiếng nổ phụ quanh cầu lửa
+            At(L + 0.08f, () => ToVongVa(C0, 260 * sc * mo, 0.42f, 0.95f));                                      // sóng đứng thứ hai (mảnh)
+            At(L + 0.12f, () => FlashScreen?.Invoke(new Color(1, 0.93f, 0.78f, 0.24f * m)));                         // chớp nhịp hai
+            At(L + 0.22f, () => Shake?.Invoke(0.4f * m));                                                             // rung nhịp hai
+            // DÂY CHUYỀN quả nổ phụ (2026-12-01, thay ba lửa trúng phụ 0,6 thân): khung "no" (VmNo) lần lượt hai bên đối thủ rồi giữa trời (vỏ đá
+            // đang văng) rồi xa dần, so le hai phía, quả gần to, quả xa nhỏ; mỗi quả rung, tiếng nổ riêng (Nhip "no"), dăm đá trăng. Dạng 1 bốn
+            // quả, nhỏ hơn. Toạ độ: x theo thân đối thủ về phía sau lưng nó (+) / phía mình (−), y nhấc khỏi đất (thân), cỡ trông thấy (thân), giờ
+            int nPhu = m >= 0.95f ? TtNoPhu.Length : 4;
+            for (int j = 0; j < nPhu; j++)
             {
-                float tj = L + 0.12f + 0.11f * j;
+                var o = TtNoPhu[j];
+                float tj = L + o.w, cao = o.z * mo;
+                float x = C0.x + dir * o.x * tH * mo;
+                float nhac = o.y;
+                if (x < 36 || x > StageView.SW - 36)                            // đối thủ sát mép sân: quả ra ngoài mép thì lật sang phía mình, nổ giữa
+                {                                                               // trời (soi bố cục: kéo vào thì nấp sau quả chính)
+                    x = C0.x - dir * o.x * tH * mo;
+                    nhac += 0.5f;
+                }
+                var dat = new Vector2(x, foeFeet.y - nhac * tH * mo + U(-3, 3));
+                int jj = j;
                 At(tj, () =>
                 {
-                    float a = U(0, 6.28f);
-                    var p = C0 + new Vector2(Mathf.Cos(a), 0.7f * Mathf.Sin(a)) * U(0.35f, 0.6f) * tH * mo;
-                    // khung vẽ sẵn (2026-11-19): tiếng nổ phụ là lửa trúng vẽ sẵn (có chớp sao ở khung đầu), hướng toé ra xa tâm nổ; thay chớp + bốn lưỡi
-                    // lửa. Đối thủ đang ẩn trong cầu lửa nên để lớp trước, dưới cầu lửa / mây nấm
-                    if (HasFb("trung_lua")) Fb("trung_lua", p, 0.6f * tH * mo, Front, 36, 1.3f, U(-25, 25), p.x < C0.x);
-                    else
+                    VmNo(dat, 2.2f * cao * tH, tH, (jj & 1) == 0 ? dir : -dir, 30.2f - 0.02f * jj);
+                    Nhip?.Invoke("no", 0.55f + 0.25f * o.z, U(1.02f, 1.16f));
+                    Shake?.Invoke((0.12f + 0.12f * o.z) * m);
+                    var c = dat + new Vector2(0, -0.35f * cao * tH);
+                    for (int i = 0; i < 2; i++)
                     {
-                        ToChop(p, 0.34f * tH * mo, Front, 0.12f);
-                        for (int i = 0; i < 4; i++)
-                            Tongue(Flame(p, U2(-120, 120) * sc + new Vector2(0, -80 * sc), U(0.25f, 0.36f), 6 * sc, 13 * sc * mo, "tron", "lua", Front, 2, -160, 1.3f, 0.4f,
-                                0.05f), 1, 0.25f);
+                        float a = -Mathf.PI * U(0.15f, 0.85f);
+                        ToSoiCum(c, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * U(220, 420) * sc, U(3f, 4.4f) * sc, TtDamC[rng.Next(TtDamC.Length)], TtDa3,
+                            foeFeet.y + U(-6, 40) * sc, (i & 1) == 0 ? Front : Back);
                     }
-                    Shake?.Invoke(0.12f * m);
                 });
             }
             // KHÓI ĐEN: cụm to bay toả ra (phần lớn lớp trước, phủ chỗ đối thủ), cụm thấp lan ngang sát đất; tan dần bay lên, không vụt tắt
@@ -1134,7 +1197,7 @@ namespace PokiClash
                 var u = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
                 var c = C0 + u * U(0, 0.3f) * tH;
                 var v = u * U(50, 150) * sc * mo + new Vector2(0, -U(10, 50) * sc);
-                float r1 = U(46, 66) * sc * mo, song = U(1.7f, 2.3f);
+                float r1 = U(52, 74) * sc * mo, song = U(1.7f, 2.3f);   // × 1,12 theo vụ nổ to hơn (2026-12-01)
                 int g = U(0, 1) < 0.75f ? Front : Back;
                 if (!khoiFb) ToKhoi(c, v, song, 20 * sc, r1, g, U(0, 1) < 0.3f);
                 else if (U(0, 1) < 0.35f) FbBui(c + new Vector2(0, 0.45f * 2.2f * r1), v * 0.6f, 2.2f * r1, g, TtKhoiDenC, 0.6f, 0.88f, 4, 32, 0.75f * song, 0.5f);
@@ -1144,7 +1207,7 @@ namespace PokiClash
                 float d = U(0, 1) < 0.5f ? -1 : 1;
                 var c = new Vector2(C0.x + d * U(0, 40) * sc, foeFeet.y - U(10, 30) * sc);
                 var v = new Vector2(d * U(120, 220), -U(10, 40)) * sc * mo;
-                float r1 = U(36, 50) * sc * mo, song = U(1.4f, 1.9f);
+                float r1 = U(40, 56) * sc * mo, song = U(1.4f, 1.9f);
                 if (!khoiFb) ToKhoi(c, v, song, 16 * sc, r1, Front, false);
                 else if (U(0, 1) < 0.4f) FbBui(c + new Vector2(0, 0.3f * 2.2f * r1), v * 0.6f, 2.2f * r1, Front, TtKhoiDenC, 0.7f, 0.88f, 4, 32, 0.75f * song, 0.5f);
             });
@@ -1163,35 +1226,13 @@ namespace PokiClash
 
         // mặt trời: đĩa phẳng bốn lớp (cam đỏ, cam, vàng, kem) viền mực + 12 lưỡi lửa tam giác dài ngắn xen kẽ, phập phồng, quay.
         // 2026-11-24 (người dùng chọn kiểu Energy Ball cho cầu năng lượng Mộc / Kim / Thổ): có khung "cau_troi" thì thân là cầu năng lượng vẽ sẵn
-        // (múi cam đỏ, gân vàng lộ qua khe, bán kính thấy r) thay đĩa bốn lớp, 12 lưỡi lửa tô phẳng KHÔNG viền mực (kiểu năng lượng không viền)
+        // (múi cam đỏ, gân vàng lộ qua khe, bán kính thấy r) thay đĩa bốn lớp, 12 lưỡi lửa tô phẳng KHÔNG viền mực (kiểu năng lượng không viền).
+        // 2026-12-01 (người dùng: "BỎ mấy cái tam giác bao quanh mặt trời đi, không cần thiết"): bỏ hẳn 12 lưỡi lửa tam giác ở cả hai bản; Mặt Trời
+        // chỉ còn quả cầu năng lượng (hoặc đĩa bốn lớp khi chưa nhập khung), vẫn phình / co theo RSun
         void TtMatTroi(List<Item> buf, Vector2 c, float r, float t, float dir)
         {
             if (r < 1) return;
-            float rot = t * 1.4f;
-            if (VeCauNl(buf, "cau_troi", c, r, Back, 22, t))
-            {
-                for (int j = 0; j < 12; j++)
-                {
-                    float a = rot + 2 * Mathf.PI * j / 12, lg = r * (0.55f + 0.18f * (j % 2) + 0.08f * Mathf.Sin(t * 9 + j * 1.7f));
-                    const float w = 0.22f;
-                    int s0 = mp.Count;
-                    mp.Add(c + TtLat(new Vector2(Mathf.Cos(a - w), Mathf.Sin(a - w)) * (0.85f * r), dir));
-                    mp.Add(c + TtLat(new Vector2(Mathf.Cos(a + 0.1f), Mathf.Sin(a + 0.1f)) * (r + lg), dir));
-                    mp.Add(c + TtLat(new Vector2(Mathf.Cos(a + w), Mathf.Sin(a + w)) * (0.85f * r), dir));
-                    MFill(Back, 20 + j * 0.001f, s0, 3, TtLua[(j & 1) == 1 ? 1 : 0], 1, false);
-                }
-                return;
-            }
-            for (int j = 0; j < 12; j++)
-            {
-                float a = rot + 2 * Mathf.PI * j / 12, lg = r * (0.55f + 0.18f * (j % 2) + 0.08f * Mathf.Sin(t * 9 + j * 1.7f));
-                const float w = 0.22f;
-                int s0 = mp.Count;
-                mp.Add(c + TtLat(new Vector2(Mathf.Cos(a - w), Mathf.Sin(a - w)) * (0.85f * r), dir));
-                mp.Add(c + TtLat(new Vector2(Mathf.Cos(a + 0.1f), Mathf.Sin(a + 0.1f)) * (r + lg), dir));
-                mp.Add(c + TtLat(new Vector2(Mathf.Cos(a + w), Mathf.Sin(a + w)) * (0.85f * r), dir));
-                MSolid(Back, 20 + j * 0.001f, s0, 3, TtLua[(j & 1) == 1 ? 1 : 0], 1, 2.2f);
-            }
+            if (VeCauNl(buf, "cau_troi", c, r, Back, 22, t)) return;
             for (int lop = 0; lop < 4; lop++)
             {
                 float rr = r * (lop == 0 ? 1 : lop == 1 ? 0.8f : lop == 2 ? 0.58f : 0.34f);

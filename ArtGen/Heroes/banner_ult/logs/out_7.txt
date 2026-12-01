@@ -1,0 +1,16 @@
+[7] mam_u_3 codex ok
+[7] kim_su_2 codex ok
+[7] dat_nung_1 codex ok
+[7] so_ngoc_2 codex ok
+[7] lien_kinh_2 codex ok
+[7] tho_hoang_1 codex KHÔNG RA ẢNH
+[7] tho_hoang_1 codex KHÔNG RA ẢNH
+[7] tho_hoang_1 codex KHÔNG RA ẢNH
+[7] chuyển sang Magnific
+[7] moc_vuong_1 magnific ok
+[7] cua_xich_1 magnific ok
+[7] thu_phao_1 magnific ok
+[7] tho_hoang_1 magnific ok
+[7] rong_cat_1 magnific ok
+[7] thach_de_non magnific ok
+[7] xong: 102/103 dạng có ảnh

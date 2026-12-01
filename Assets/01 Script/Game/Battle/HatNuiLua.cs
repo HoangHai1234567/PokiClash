@@ -13,6 +13,9 @@
 //   bắn theo đúng thứ tự và giờ của clip (sự kiện `ban`, cách 0,07 s): mỗi phát miệng ống đó phụt lửa + khói, một ĐẠN TẦM NHIỆT rời miệng ống
 //   theo hướng ống, bay đường cong NGẪU NHIÊN (Bézier bậc ba: điểm lái 1 dọc trục ống, điểm lái 2 lệch ngẫu nhiên quanh đích, thêm lắc ngang
 //   tắt dần) và tăng tốc lao vào đối thủ; mỗi viên nổ nhỏ, viên cuối nổ lớn. Đường bay là mã, đích cố định lúc phát chiêu.
+//   2026-12-01 (người dùng: nổ phía địch TO như Nhật Vương, bắn NHIỀU và LÂU hơn): sân chạy chậm đoạn bắn của clip (NuiTuaClip), mỗi phát
+//   hai viên (16 / 24 / 32 viên), cứ ba viên một viên cắm đất quanh đối thủ thành quả nổ Blender "no"; đạn chúa → vụ nổ kết "no" rất to +
+//   sáu quả dây chuyền (VmNo của HatVua.cs); giờ trả về = vụ nổ kết.
 // Chỗ miệng ống lúc bắn và hướng ống đo trên rig đã xuất (phần của chiều cao game, x về phía trước, y lên; độ, 0 = phía trước, 90 = lên):
 // đổi clip skill hay hình thì đo lại bằng ArtGen/Spine/inbox/nui_lua_1/_do_hat.py (dạng 1: NL_DANG=chibi).
 using UnityEngine;
@@ -99,7 +102,7 @@ namespace PokiClash
         // vet > 0 (2026-11-19, người dùng: "tên lửa ... nên thêm trail smoke vào", "trail để lại vệt dài hơn", rồi chê dải liền "phải là khói chứ
         // không phải tô đen"): đạn kéo VỆT KHÓI BÔNG HoaKhoiDuoi từ gốc đuôi lửa: cụm "khoi" xám nâu KhoiSam chồng sát nhau thành vệt mềm liền;
         // vet = chiều cao thân đối thủ × độ mạnh dạng
-        void TenNhiet(Vector2 from, Vector2 ax, Vector2 tgt, float D, float r, float vet = 0)
+        void TenNhiet(Vector2 from, Vector2 ax, Vector2 tgt, float D, float r, float vet = 0, float buoc = 1.15f)
         {
             float dist = Mathf.Max(40, (tgt - from).magnitude);
             // điểm lái 1: dọc trục ống (đạn phóng ra theo hướng ống, kể cả khi ống chĩa ngược phía đối thủ)
@@ -165,7 +168,8 @@ namespace PokiClash
                 // cụm "khoi" 0,23 thân nhả theo QUÃNG ĐƯỜNG (mỗi 0,33 cỡ cụm: chồng 2/3), sống 0,55 s, nở 15 % về cuối, trôi lên chậm, độ đặc 0,8;
                 // nhả từ 0,1 s tới 85 % quãng bay
                 // cầu tròn Blender (2026-11-24): viên kéo khói kéo vệt "duoi_lua" (lửa đậm → khói) thưa (bước 0,7 r, tan nhanh: loạt 16 viên)
-                if (vet > 0 && DuoiLua(() => h.pos, () => !h.dead && h.age < h.life, h.r0, Back, 22, 1.9f, 0.7f) == null)
+                // 2026-12-01: bước thành tham số buoc, mặc định 1,15 r (loạt dài gấp đôi, 32 viên: ảnh vệt cùng lúc vẫn ít hơn bản 16 viên bước 0,7 r)
+                if (vet > 0 && DuoiLua(() => h.pos, () => !h.dead && h.age < h.life, h.r0, Back, 22, 1.9f, buoc) == null)
                     HoaKhoiDuoi(() => h.pos - h.aim * (2f * h.r0), () => !h.dead && h.age < h.life, () => h.age > 0.1f && h.age < 0.85f * h.life,
                         0.23f * vet, KhoiSam, 0.8f, 0.33f, 0.55f);
                 return;
@@ -210,20 +214,76 @@ namespace PokiClash
             HoaTan(c, new Vector2(U(-40, 40), -U(80, 130)), 0, 2);
         }
 
-        // ĐẠN TẦM NHIỆT TỪ CÁC ỐNG NÚI LỬA (chiêu cuối). lead: giây từ đầu clip skill tới phát bắn đầu. Trả giây tới lúc viên đầu chạm đối thủ.
-        // dang: 1 = con non (8 phát, nổ nhẹ hơn), 2 = thiếu niên (12 phát), còn lại = dạng lớn (16 phát)
+        // LOẠT BẮN DÀI HƠN (2026-12-01, người dùng thử ở màn thử chiêu: "làm VỤ NỔ ở phía địch ở chiêu cuối TO nữa vào, kiểu như tướng final đảo
+        // Kim, có thể làm nó BẮN NHIỀU ĐẠN hơn và LÂU hơn nữa"): loạt bắn nằm trong clip rig (sự kiện `ban` cách 0,07 s, mỗi phát một ống giật)
+        // nên sân chạy ĐOẠN BẮN của clip skill chậm NuiTuaK lần (TuaClip ở HatChim.cs gọi NuiTuaClip; tư thế giữ bẻ ống của rig gần như đứng yên,
+        // ống giật chậm theo): loạt bắn dài gấp đôi và mỗi phát của rig bắn HAI viên (viên sau do code, lệch hướng) → 8 / 12 / 16 thành 16 / 24 /
+        // 32 viên trong 1,12 / 1,68 / 2,24 s. Không lặp đoạn clip: tư thế đầu / cuối loạt lệch nhau 0,2–0,3 chiều cao (đo trên .atomik) nên lộ chỗ
+        // nối. Ô xem tướng không tua clip (nhận ra bằng XuongTuong == null): hai viên mỗi phát dồn trong nhịp clip gốc.
+        const float NuiTuaK = 0.5f, NuiTuaTu = NuiBan0 - 0.04f;
+        // cỡ nổ trông thấy (phần thân đối thủ) theo dạng: nổ kết (Nhật Vương chiêu cuối 2,9; chiêu mana 1,45), nổ đất của đạn trúng quanh đối thủ
+        const float NuiNoKet = 2.6f, NuiNoDat = 0.95f;
+
+        public static bool NuiTuaClip(string kind, out float tu, out float den, out float k)
+        {
+            int n = kind == "n_nui_ten" ? 16 : kind == "n_nui_ten2" ? 12 : kind == "n_nui_ten1" ? 8 : 0;
+            if (n == 0)
+            {
+                tu = den = 0;
+                k = 1;
+                return false;
+            }
+            tu = NuiTuaTu;
+            den = NuiBan0 + n * NuiBanCach;
+            k = NuiTuaK;
+            return true;
+        }
+
+        // NỔ ĐẤT quanh đối thủ (đạn tầm nhiệt cắm đất cạnh nó): quả nổ Blender "no" neo đáy ở `dat`, trông cao `nhin` thân (khung phủ ~0,45 h),
+        // lớp theo chỗ đứng (sau lưng đối thủ: Sau tướng; trước: Trước tướng), bỏ nửa khung đầu cho phồng nhanh; vòng cung đất nhỏ, dăm bazan, tàn
+        // lửa. Chưa nhập khung thì lửa trúng hạt.
+        bool nuiNoLat;
+        void NuiNoDatAt(Vector2 dat, float nhin, float tH, int group, float lop)
+        {
+            nuiNoLat = !nuiNoLat;
+            if (Fb("no", dat + new Vector2(0, 2), 2.2f * nhin * tH, group, lop, 1.15f, 0, nuiNoLat, null, 1, -1, 0.5f) == null)
+            {
+                HoaNo(dat + new Vector2(0, -0.3f * nhin * tH), 0.7f, tH, dat, Front, nuiNoLat ? 1 : -1);
+                return;
+            }
+            HoaCung(dat + new Vector2(0, 2), 0.06f * tH, 0.55f * nhin * tH, 0.36f, Th.ring);
+            for (int i = 0; i < 2; i++)
+                DaBazan(dat + new Vector2(U(-6, 6), -4), new Vector2(U(-200, 200), -U(220, 380)), U(0.45f, 0.65f), U(3.2f, 4.8f), group);
+            HoaTan(dat + new Vector2(0, -0.25f * nhin * tH), new Vector2(U(-50, 50), -U(90, 150)), 0.5f, 2);
+        }
+
+        // ĐẠN TẦM NHIỆT TỪ CÁC ỐNG NÚI LỬA (chiêu cuối). lead: giây từ đầu clip skill tới phát bắn đầu (khung trúng của clip).
+        // dang: 1 = con non (8 phát của rig), 2 = thiếu niên (12), còn lại = dạng lớn (16); mỗi phát hai viên (bản 2026-12-01).
+        // Bản 2 (2026-12-01): đoạn bắn của clip chạy chậm (NuiTuaClip) nên loạt dài gấp đôi, số đạn gấp đôi; đạn trúng: hai viên trúng thân (lửa
+        // trúng nhỏ, cứ ba viên một viên to), viên thứ ba cắm ĐẤT quanh đối thủ thành quả nổ Blender "no" (NuiNoDatAt, trông ~1 thân, hai bên luân
+        // phiên, sau / trước theo chỗ); viên cuối là ĐẠN CHÚA (to hơn, bay lâu hơn, tới sau cùng) → VỤ NỔ KẾT kiểu Nhật Vương: quả "no" rất to neo
+        // đất (VmNo, trông NuiNoKet thân), lửa trúng tạt trên thân, nứt đất, hai vòng sóng, vệt cháy, giọt dung nham, dăm bazan, đá, tia, rồi
+        // sáu quả "no" dây chuyền hai vòng quanh đối thủ, khói cụm và tro. Vệt đuôi duoi_lua thưa hơn (bước 1,15 r thay 0,7 r): ảnh vệt cùng lúc
+        // ít hơn bản 16 viên cũ dù loạt dài gấp đôi. Mỗi viên phóng / trúng / nổ đất có tiếng riêng (Nhip "ban", "trung", "no").
+        // Trả giây tới VỤ NỔ KẾT (cú trúng chính của StageView): giữ nhịp sân chậm tới hết chiêu; trước đó các viên trúng là nhịp phụ (NuocPulse).
         public float NNuiTen(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int dang = 3)
         {
             var NuiOngP = dang == 1 ? NuiOngP1 : dang == 2 ? NuiOngP2 : HatLua.NuiOngP;
             var NuiOngG = dang == 1 ? NuiOngG1 : dang == 2 ? NuiOngG2 : HatLua.NuiOngG;
             var NuiOngDung = dang == 1 ? NuiOngDung1 : dang == 2 ? NuiOngDung2 : HatLua.NuiOngDung;
             float manh = dang == 1 ? 0.78f : dang == 2 ? 0.9f : 1f;
+            float mk = dang == 1 ? 0.66f : dang == 2 ? 0.82f : 1f; // cỡ nổ theo dạng (dạng 1 < 2 < 3)
             float L = Mathf.Max(0.5f, lead);
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
             float t00 = L - NuiBan0; // giờ (tính từ lúc gọi) của giây 0 clip
             Vector2 Rig(Vector2 p) => casterFeet + new Vector2(dir * p.x, -p.y) * casterH;
             int n = NuiOngP.Length;
             float r = Mathf.Clamp(0.05f * casterH, 6, 11);
+            // sân chạy chậm đoạn bắn của clip (NuiTuaClip); ô xem tướng không (XuongTuong null)
+            float K = XuongTuong != null ? NuiTuaK : 1;
+            float den = NuiBan0 + n * NuiBanCach;
+            float Gio(float c) => t00 + c + Mathf.Clamp(c - NuiTuaTu, 0, den - NuiTuaTu) * (1 / K - 1); // giờ clip → giờ từ lúc gọi
+            float nhip = NuiBanCach / K; // giây sân giữa hai phát của rig
 
             // gồng: than hồng bốc lên từ miệng các ống, dày dần; khói đậm hơn ở nhịp gồng thứ hai
             float tG0 = Mathf.Max(0.02f, t00 + 0.1f), tBe = Mathf.Max(tG0 + 0.1f, t00 + NuiBe);
@@ -239,6 +299,7 @@ namespace PokiClash
             // dộng xuống, bẻ ống: vòng bụi, bụi đá hai bên, dăm đá bật lên, rung
             At(tBe, () =>
             {
+                Nhip?.Invoke("be", 0.85f, 1f); // tiếng dộng bẻ ống (bảng: be=…); giờ trúng nay là vụ nổ kết nên mốc @f của bảng không bám được nhịp này
                 Shake?.Invoke(0.5f);
                 BuiDap(casterFeet, casterH, 1.35f * manh, 12);
                 for (int i = 0; i < 7; i++)
@@ -248,67 +309,122 @@ namespace PokiClash
             // vệt đuôi: MỌI viên kéo vệt "duoi_lua" (người dùng 2026-11-28: "có cầu lửa có trail có cái không có, thêm trail vào hết"). Trước đó
             // (2026-11-19 khuya) chỉ 3–4 viên từ ống chĩa ngược được kéo vệt để giữ ngân sách hạt.
 
-            // loạt bắn
-            float tDau = 0, tCuoi = 0;
-            for (int i = 0; i < n; i++)
+            // loạt bắn: phát i của rig (ống giật) bắn viên 2i đúng nhịp clip và viên 2i + 1 nửa nhịp sau (lệch hướng ống ±10°)
+            int Q = 2 * n, soDat = 0, soNho = 0;
+            float tKet = 0;
+            var giua = foeBody + new Vector2(-dir * 0.06f * tH, 0);
+            for (int q = 0; q < Q; q++)
             {
-                int k = i;
-                float ts = L + k * NuiBanCach;
-                float D = NuiTenBay + U(0, 0.2f);
-                float g = NuiOngG[k] * Mathf.Deg2Rad;
+                int iq = q, i = q / 2;
+                bool phu = (q & 1) == 1, chua = q == Q - 1;
+                float ts = Gio(NuiBan0 + i * NuiBanCach) + (phu ? 0.5f * nhip : 0);
+                float D = chua ? NuiTenBay + 0.24f : NuiTenBay + U(0, 0.2f);
+                float g = (NuiOngG[i] + (phu ? U(-10, 10) : 0)) * Mathf.Deg2Rad;
                 var ax = new Vector2(dir * Mathf.Cos(g), -Mathf.Sin(g));
-                // mỗi viên một chỗ chạm riêng trên thân đối thủ; viên cuối vào giữa thân
-                var tgt = k == n - 1 ? foeBody + new Vector2(-dir * 0.06f * tH, 0)
+                // chỗ chạm: viên chúa vào giữa thân; cứ ba viên một viên cắm đất quanh đối thủ (hai bên luân phiên); còn lại một chỗ riêng trên thân
+                bool dat = !chua && q % 3 == 1;
+                float sdDat = 1;
+                if (dat) sdDat = (soDat++ & 1) == 0 ? 1 : -1;
+                var tgt = chua ? giua
+                    : dat ? foeFeet + new Vector2(sdDat * U(0.4f, 0.8f) * tH, U(-0.12f, 0.1f) * tH)
                     : foeBody + new Vector2(-dir * U(0.02f, 0.14f) * tH, U(-0.3f, 0.22f) * tH);
+                bool to = !dat && !chua && (soNho++ % 4 == 3);
                 At(ts, () =>
                 {
-                    var m = Rig(NuiOngP[k]);
-                    Shake?.Invoke(0.07f);
+                    var m = Rig(NuiOngP[i]);
+                    if (iq % 3 == 0) Nhip?.Invoke("ban", 0.42f, U(0.94f, 1.1f));
+                    // rung: loạt dài gấp đôi nên mỗi cú nhẹ hơn bản cũ (phóng 0,07 → 0,05 chỉ phát của rig; trúng 0,12 → 0,05; nổ đất 0,12): trauma dồn
+                    // dần lên (~0,8 cuối loạt) thay vì đứng ở mức tối đa suốt hai giây, cú nổ kết rung 1
+                    if (!phu) Shake?.Invoke(0.05f);
                     bool duoi = HasFb("khoi") && HasFb("cau_lua");
-                    OngPhut(m, ax, 1f, !duoi);
-                    TenNhiet(m + ax * r, ax, tgt, D, r, tH * manh); // mọi viên kéo vệt đuôi (2026-11-28)
+                    OngPhut(m, ax, phu ? 0.8f : 1f, !duoi && !phu);
+                    TenNhiet(m + ax * r, ax, tgt, D, chua ? 1.6f * r : r, tH * manh); // mọi viên kéo vệt đuôi (2026-11-28), thưa hơn (2026-12-01)
                 });
                 float tNo = ts + D;
-                if (k == 0) tDau = tNo;
-                tCuoi = Mathf.Max(tCuoi, tNo);
-                if (k < n - 1)
-                    At(tNo, () =>
+                if (chua)
+                {
+                    tKet = tNo;
+                    break;
+                }
+                At(tNo, () =>
+                {
+                    if (dat)
                     {
-                        Shake?.Invoke(k % 4 == 3 ? 0.26f : 0.12f);
-                        NuocPulse?.Invoke(k % 4 == 3 ? 0.5f : 0.25f);
-                        if (k % 4 == 3) HoaNo(tgt, 0.55f * manh, tH, null, Front, dir); // khung vẽ sẵn (2026-11-19): lật theo phía bắn
-                        else HoaNoNho(tgt, tH, manh, dir);
-                        // giọt dung nham văng: một viên trong bốn (2026-11-19 đêm: trước mỗi viên chẵn; nhường ngân sách hạt cho vệt khói đuôi dài)
-                        if (k % 4 == 1) LavaDrop(tgt, new Vector2(U(-200, 200), -U(160, 320)), U(3.5f, 5), foeFeet.y, U(0, 1) < 0.5f ? Back : Front);
-                    });
+                        // cắm đất quanh đối thủ: quả "no" ~1 thân; chỗ sau lưng đối thủ (cao hơn chân trên sân) hoặc sát thân (dưới 0,55 thân) vẽ SAU
+                        // tướng cho đối thủ vẫn hiện trên quả nổ, quả xa hẳn sang bên và gần hơn vẽ trước (xem trước Python 2026-12-01: vẽ trước hết thì
+                        // bốn quả cùng lúc che gần kín đối thủ)
+                        Nhip?.Invoke("no", 0.6f, U(0.92f, 1.08f));
+                        Shake?.Invoke(0.12f);
+                        NuocPulse?.Invoke(0.45f);
+                        bool sau = tgt.y < foeFeet.y - 0.03f * tH || Mathf.Abs(tgt.x - foeFeet.x) < 0.55f * tH;
+                        NuiNoDatAt(tgt, NuiNoDat * mk * U(0.88f, 1.08f), tH, sau ? Back : Front, 30 + 0.01f * (tgt.y - foeFeet.y));
+                        return;
+                    }
+                    if (iq % 4 == 0) Nhip?.Invoke("trung", 0.5f, U(0.95f, 1.1f));
+                    Shake?.Invoke(to ? 0.16f : 0.05f);
+                    NuocPulse?.Invoke(to ? 0.5f : 0.25f);
+                    if (to) HoaNo(tgt, 0.55f * manh, tH, null, Front, dir); // khung vẽ sẵn (2026-11-19): lật theo phía bắn
+                    else HoaNoNho(tgt, tH, manh, dir);
+                    // giọt dung nham văng: một viên trong bốn (2026-11-19 đêm: nhường ngân sách hạt cho vệt khói đuôi dài)
+                    if (iq % 4 == 1) LavaDrop(tgt, new Vector2(U(-200, 200), -U(160, 320)), U(3.5f, 5), foeFeet.y, U(0, 1) < 0.5f ? Back : Front);
+                });
             }
 
-            // viên cuối cùng tới sau mọi viên khác: nổ lớn, vòng lửa, giọt dung nham, khói và tro
-            float tKet = tCuoi + 0.06f;
-            var giua = foeBody + new Vector2(-dir * 0.06f * tH, 0);
+            // VỤ NỔ KẾT (đạn chúa chạm; cú trúng chính của StageView: khựng, bật lùi, chớp theo rig): quả "no" rất to neo đất dời về phía người ra
+            // chiêu, lửa trúng tạt trên thân, nứt đất, hai vòng sóng, vệt cháy, giọt dung nham, dăm bazan, đá, tia; rồi sáu quả "no" dây chuyền
+            var datKet = foeFeet + new Vector2(-dir * NoLech * tH, 0);
             At(tKet, () =>
             {
-                NuocPulse?.Invoke(1f);
-                HoaCauNo(giua, foeFeet, tH, dir, 1.5f * manh);
-                for (int j = 0; j < 6; j++) LavaDrop(giua + U2(-8, 8), new Vector2(U(-280, 280), -U(220, 420)), U(4, 6), foeFeet.y, Front);
-                for (int j = 0; j < 6; j++)
+                Shake?.Invoke(1f);
+                FlashScreen?.Invoke(new Color(1f, 0.94f, 0.8f, 0.22f)); // rig đã khai chớp ở cú trúng: ở đây chỉ nháy thêm nhẹ
+                VmNo(datKet, 2.2f * NuiNoKet * mk * tH, tH, dir, 30.6f); // khung "no" phủ ~0,45 h: trông cao NuiNoKet thân (HatVua.cs)
+                if (HoaFbTrung(giua, 1.15f * mk * tH, new Vector2(dir, 0)) == null) HoaCauNo(giua, foeFeet, tH, dir, 1.5f * manh);
+                RbNut(foeFeet + new Vector2(0, 2), 2.0f * mk * tH, 1.8f);
+                HoaCung(foeFeet + new Vector2(0, 2), 0.15f * tH, 1.7f * mk * tH, 0.5f, Th.ring);
+                HoaVetChay(foeFeet + new Vector2(0, 2), 1.3f * mk * tH);
+                for (int j = 0; j < 8; j++) LavaDrop(giua + U2(-8, 8), new Vector2(U(-300, 300), -U(240, 460)), U(4, 6), foeFeet.y, j < 5 ? Front : Back);
+                for (int j = 0; j < 8; j++)
                 {
-                    float a = 6.28f * (j + U(0, 0.8f)) / 6;
-                    DaBazan(giua, new Vector2(Mathf.Cos(a), Mathf.Sin(a) - 0.35f) * U(240, 440), U(0.5f, 0.8f), U(3.4f, 5.4f));
+                    float a = 6.28f * (j + U(0, 0.8f)) / 8;
+                    DaBazan(giua, new Vector2(Mathf.Cos(a), Mathf.Sin(a) - 0.35f) * U(260, 480), U(0.5f, 0.8f), U(3.6f, 5.8f));
+                }
+                for (int j = 0; j < 4; j++)
+                {
+                    float sd = j % 2 == 0 ? -1 : 1;
+                    Rock(foeFeet + new Vector2(sd * U(0.05f, 0.3f) * tH, -8), new Vector2(sd * U(240, 480), -U(380, 620)), foeFeet.y + U(-4, 10), U(11, 16) * mk);
+                }
+                for (int j = 0; j < 10; j++)
+                {
+                    float a = 6.28f * (j + U(-0.3f, 0.3f)) / 10;
+                    Spark(giua, new Vector2(Mathf.Cos(a), Mathf.Sin(a) - 0.35f), U(560, 880), U(0.24f, 0.36f), U(6, 9), 520, Front, 8.5f);
                 }
             });
-            At(tKet + 0.13f, () =>
+            At(tKet + 0.1f, () => HoaCung(foeFeet + new Vector2(0, 2), 0.3f * tH, 2.4f * mk * tH, 0.55f, Th.ring2)); // vòng sóng thứ hai, rộng hơn
+            // sáu quả "no" dây chuyền hai vòng (như chiêu cuối Nhật Vương): vòng gần ±0,9 thân + hai quả ló trước chân, vòng xa lùi sau (phía người ra
+            // chiêu 1,5 thân; phía mép sân sau lưng đối thủ chỉ còn ~1 thân tới mép nên 1,05: bản 1,8 của Nhật Vương nằm hẳn ngoài màn);
+            // lệch nhịp ~0,07 s, mỗi quả một tiếng nổ + nhịp rung; quả gần (y dương = dưới sân) xếp lớp trên quả xa
+            float[] xs = { -0.9f, 0.85f, -0.35f, -1.5f, 1.05f, 0.45f };
+            float[] ys = { 0.05f, 0f, 0.16f, -0.08f, -0.06f, 0.18f };
+            float[] tc = { 0.10f, 0.17f, 0.24f, 0.30f, 0.37f, 0.44f };
+            float[] hc = { 1.75f, 1.65f, 1.5f, 1.85f, 1.75f, 1.45f };   // trông cao (thân), × mk
+            float[] rc = { 0.4f, 0.38f, 0.34f, 0.32f, 0.3f, 0.28f };
+            for (int c2 = 0; c2 < xs.Length; c2++)
             {
-                Shake?.Invoke(0.35f);
-                HoaNo(giua + new Vector2(dir * U(4, 20), U(-26, 6)), 0.75f, tH, null, Front, dir);
-            });
-            At(tKet + 0.34f, () =>
+                float x2 = xs[c2] * dir, y2 = ys[c2], h2 = hc[c2], r2 = rc[c2];
+                At(tKet + tc[c2], () =>
+                {
+                    Nhip?.Invoke("no", 0.55f, U(0.9f, 1.06f));
+                    Shake?.Invoke(r2 * mk);
+                    VmNo(foeFeet + new Vector2(x2 * tH, y2 * tH + U(-3, 3)), U(0.94f, 1.06f) * 2.2f * h2 * mk * tH, tH, x2 >= 0 ? 1 : -1, 30 + y2);
+                });
+            }
+            At(tKet + 0.5f, () =>
             {
-                for (int i = 0; i < 3; i++)
-                    HoaKhoi(foeBody + new Vector2(U(-0.3f, 0.3f) * tH, -U(0.15f, 0.5f) * tH), U(0.14f, 0.18f) * tH, Back, null, 0, true, 0.5f);
-                for (int i = 0; i < 4; i++) Ash(foeBody + U2(-28, 28));
+                for (int i = 0; i < 4; i++)
+                    HoaKhoi(foeBody + new Vector2(U(-0.4f, 0.4f) * tH, -U(0.15f, 0.55f) * tH), U(0.15f, 0.2f) * tH, Back, null, 0, true, 0.5f);
+                for (int i = 0; i < 5; i++) Ash(foeBody + U2(-32, 32));
             });
-            return tDau;
+            return tKet;
         }
 
         // CẦU LỬA Ở MỒM (chiêu mana). mouth: chỗ nhả ở khung trúng của clip cast (game.muzzle = xương `mieng`). Trả giây tới lúc chạm.

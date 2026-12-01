@@ -11,6 +11,9 @@
 // KHUNG VẼ SẴN (2026-11-19, HatFlip.cs + HatFbTho.cs; chưa nhập ảnh hat_fb_* thì hạt cũ): đuôi thiên thạch mana và áo lửa quả cầu chiêu cuối là
 // cầu lửa vẽ sẵn bám đường bay; viên trúng có lửa trúng vẽ sẵn sau thân; nổ chiêu cuối là nổ nấm vẽ sẵn + dung nham phun ở lớp đất; bụi, khói
 // là cụm khói vẽ sẵn. Giữ: tia ma sát, mảnh tinh thể, dăm, chớp, sóng đất, hố, vết nứt, than, tro, mọi mốc và giờ trúng.
+// 2026-12-01 (người dùng thử ở màn thử chiêu: "chiêu cuối làm VỤ NỔ ở phía địch NHIỀU hơn nữa, TO hơn"): nổ chiêu cuối là khung Blender "no" như
+// chiêu cuối Nhật Vương (gọi VmNo của HatVua.cs): quả chính rất to (ThtNoTo, dạng 1 nhỏ hơn) + dây chuyền bảy quả phụ (dạng 1 bốn) quanh
+// đối thủ, mỗi quả rung / giật đối thủ / tiếng nổ riêng; khựng sân, chớp hai nhịp, sóng / hố / nứt rộng hơn, khói than to bốc lên sau cùng.
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -35,6 +38,15 @@ namespace PokiClash
         // tới 2,05, bung người 2,12, đáp 2,50
         const float ThtCuon = 0.36f, ThtLen = 1.00f, ThtDinh = 1.36f, ThtNo = 1.70f, ThtNay = 2.05f, ThtVe = 2.50f;
         const float ThtRCau = 0.39f;                                                      // bán kính quả cầu (chiều cao tướng)
+        // chiêu cuối, nổ (2026-12-01, "VỤ NỔ ở phía địch NHIỀU hơn nữa, TO hơn"): quả nổ khung "no" chính trông cao ThtNoTo thân đối thủ (dạng 1
+        // × muc^0,8); dây chuyền quả phụ: (x thân đối thủ về phía sau lưng nó, y nhấc khỏi đất, cỡ trông thấy, giây sau lúc nổ), dạng 1 lấy bốn quả đầu
+        const float ThtNoTo = 1.4f;
+        static readonly Vector4[] ThtNoPhu =
+        {
+            new Vector4(0.75f, 0.02f, 0.6f, 0.06f), new Vector4(-0.78f, 0.02f, 0.64f, 0.12f), new Vector4(0.2f, 0.62f, 0.5f, 0.2f),
+            new Vector4(-0.32f, 0.85f, 0.46f, 0.26f), new Vector4(1.1f, 0.03f, 0.52f, 0.32f), new Vector4(-1.15f, 0.03f, 0.5f, 0.4f),
+            new Vector4(0.45f, 0.05f, 0.58f, 0.48f),
+        };
         // tâm quả cầu theo giờ clip (bước 0,05 s): x = phần cú lao của move (1 = đỉnh lao game nắn vào 72 % quãng tới đối thủ, AolaSticker.
         // Lunge), y, z = tâm so với move (chiều cao tướng; x về phía đối thủ, y lên). Đo bằng ArtGen/Spine sau lần xuất 2026-11-17.
         static readonly Vector3[] ThtCau =
@@ -266,8 +278,8 @@ namespace PokiClash
 
         // CHIÊU CUỐI "Quả cầu thiên thạch": cuộn người (bụi bung che lúc đổi hình) → quả cầu quay tại chỗ (bụi, sỏi, tia ma sát hất ra sau) →
         // vọt lên (đất phụt, vòng bụi) → LAO XUỐNG: lửa xé gió bùng quanh mặt trước quả cầu, đuôi sao chổi lửa + khói, vệt gió kem → NỔ RẤT LỚN
-        // ngay đối thủ (lõi lửa sau lưng nó, vành lưỡi lửa, cột lửa, hai vòng sóng, đá + tinh thể văng, vết nứt toả, vành khói, nấm khói, hai
-        // nổ phụ) → nảy về kéo than, khói → đáp (vòng bụi)
+        // ngay đối thủ (quả nổ khung "no" rất to + dây chuyền quả phụ quanh đối thủ, dung nham hai bên, hai vòng sóng, đá + tinh thể văng, vết
+        // nứt toả, khói than) → nảy về kéo than, khói → đáp (vòng bụi)
         public float NThachCau(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead) =>
             ThtCauChieu(ThtD2, casterFeet, casterH, foeFeet, foeBody, tH, lead);
 
@@ -380,26 +392,35 @@ namespace PokiClash
             Every(ThtDinh * k, ThtNo * k, 10, x => Ember(Cau(T) + U2(-rb, rb) * 0.6f, -Huong(T) * U(60, 140) * sH, U(0.45f, 0.7f), 6 * sH));
             // NỔ RẤT LỚN (KR5): chớp kem 2 khung → khối lửa đã to gần đủ ngay SAU lưng đối thủ (không che nó) + đá, tinh thể văng → sóng đất cung dẹt,
             // hố, vết nứt giữ ~1 s → khói than CỤM nhiều múi bốc lên, tách dần, tan. Một tiếng nổ phụ lệch sau 0,13 s
+            // 2026-12-01 (người dùng thử ở màn thử chiêu: "chiêu cuối làm VỤ NỔ ở phía địch NHIỀU hơn nữa, TO hơn"): MỘT loại nổ là khung Blender "no"
+            // như chiêu cuối Nhật Vương (VmNo, HatVua.cs; chưa nhập khung thì VmNo tự về nổ hạt): quả chính trông cao ThtNoTo thân đối thủ (dạng 1
+            // × muc^0,8 ≈ 1,1; trước khung 1,6 tH chỉ trông ~0,72 thân) neo đất dưới chỗ nổ dời 0,15 thân về phía mình; DÂY CHUYỀN bảy quả phụ (dạng 1
+            // bốn) quanh đối thủ: hai bên → giữa trời (dăm đang văng) → xa dần, so le hai phía (ThtNoPhu), mỗi quả một cú rung, đối thủ giật + chớp
+            // (HoaTrung), tiếng nổ riêng (Nhip "no"), dăm đá + tinh thể; dung nham hai bên; khựng sân, chớp hai nhịp; sóng / hố / nứt rộng hơn, dăm
+            // nhiều hơn; khói than to bốc lên sau cùng (thay lửa trúng phụ 0,13 s). Soi bố cục (khung "no" đúng giờ): đỉnh quả chính lúc to nhất
+            // ~y 8 khi đối thủ ở phe trên (không lẹm mép máy 9:16)
+            float noTo = ThtNoTo * Mathf.Pow(m, 0.8f);
             At(L, () =>
             {
                 var c = Vector2.Lerp(Cau(T), foeBody, 0.55f);
                 var dat = new Vector2(c.x, foeFeet.y);
-                Shake?.Invoke(0.9f * m);
-                FlashScreen?.Invoke(new Color(1, 0.96f, 0.84f, 0.5f * m));
-                ToChop(c, 0.62f * tH * m, Front, 0.08f);
+                Shake?.Invoke(1.0f * m);
+                Khung?.Invoke(0.1f + 0.05f * m);                                 // khựng sân lúc nổ (sân lấy max với khựng của cú trúng)
+                FlashScreen?.Invoke(new Color(1, 0.96f, 0.84f, 0.55f * m));
+                ToChop(c, 0.8f * tH * m, Front, 0.09f);
                 // khung vẽ sẵn (2026-11-19; "nổ chưa đẹp"): NỔ NẤM vẽ sẵn (chân ở mặt đất: phồng, chớp sao, nấm có thân, nguội, khói, mảnh khuyết) +
                 // dung nham hổ phách phun ở lớp đất lệch về phía mình (nứt, phun dẻo, đổ thành vũng, nguội); thay nổ lưỡi lửa, sáu lưỡi nhọn, lửa tạt
-                // sát đất và cột lửa. Nổ ở lớp TRƯỚC (người dùng xem trong game: nổ sau lưng đối thủ "nằm dưới địch nên không thấy rõ"): neo dời
-                // 0,2 tH về phía mình, cao 1,6 tH, chạy nhanh hơn một chút (~0,8 s) cho khỏi trùm đối thủ lâu
+                // sát đất và cột lửa. Nổ ở lớp TRƯỚC (người dùng xem trong game: nổ sau lưng đối thủ "nằm dưới địch nên không thấy rõ")
                 bool noFb = HasFb("no");
                 if (noFb)
                 {
-                    Fb("no", dat + new Vector2(-dir * 0.2f * tH, 2), 1.6f * tH * m, Front, 30, 1.25f, 0, dir < 0);
-                    Fb("nham", dat + new Vector2(-dir * 0.4f * tH, 3), 0.9f * tH * m, Front, 29, 1.2f, 0, dir < 0); // dung nham: lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
+                    VmNo(dat + new Vector2(-dir * 0.15f * tH, 0), 2.2f * noTo * tH, tH, dir, 30.5f);
+                    for (int sd = -1; sd <= 1; sd += 2)                          // dung nham hai bên (lớp TRƯỚC: "gai đất, nổ đang bị lỗi layer")
+                        Fb("nham", dat + new Vector2(sd * 0.48f * tH, 3), 0.95f * tH * m, Front, 29, 1.2f, 0, sd < 0);
                 }
                 else
                 {
-                    Explode(c + new Vector2(0, -0.06f * tH), 1.05f * m, tH, Back);
+                    Explode(c + new Vector2(0, -0.06f * tH), 1.3f * m, tH, Back);
                     for (int i = 0; i < 6; i++)
                     {
                         float a = U(-160, -20) * Mathf.Deg2Rad;
@@ -419,48 +440,82 @@ namespace PokiClash
                         q.smokeGroup = Back;
                     });
                 }
-                ToVong(dat, 1.5f * m * tH, 0.5f);
-                At(0.08f, () => ToVong(dat, 1.0f * m * tH, 0.55f));
-                ToHo(dat, 0.42f * tH * m, 1.0f);
-                for (int i = 0; i < 4; i++)
-                {
-                    float a = (-90 + (i - 1.5f) * 38 + U(-10, 10)) * Mathf.Deg2Rad;
-                    ToSoiCum(c + U2(-10, 10) * sc, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * U(320, 560) * sc, U(4f, 5.5f) * sc, i % 2 == 0 ? ToDa2 : ToDa, ToDa3,
-                        foeFeet.y + U(-8, 16) * sc, (i & 1) == 0 ? Front : Back);
-                }
+                ToVong(dat, 1.9f * m * tH, 0.55f);
+                At(0.08f, () => ToVong(dat, 1.3f * m * tH, 0.55f));
+                ToVongVa(c, 1.0f * tH * m, 0.3f, 0.95f);
+                ToHo(dat, 0.55f * tH * m, 1.1f);
                 for (int i = 0; i < 6; i++)
                 {
-                    float a = (-90 + U(-80, 80)) * Mathf.Deg2Rad;
-                    ThtManh(c, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * U(300, 520) * sc, U(10, 15) * sc, (i & 1) == 0, (i & 2) == 0 ? Front : Back);
+                    float a = (-90 + (i - 2.5f) * 30 + U(-10, 10)) * Mathf.Deg2Rad;
+                    ToSoiCum(c + U2(-10, 10) * sc, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * U(340, 600) * sc, U(4f, 5.5f) * sc, i % 2 == 0 ? ToDa2 : ToDa, ToDa3,
+                        foeFeet.y + U(-8, 16) * sc, (i & 1) == 0 ? Front : Back);
+                }
+                for (int i = 0; i < 10; i++)
+                {
+                    float a = (-90 + U(-85, 85)) * Mathf.Deg2Rad;
+                    ThtManh(c, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * U(300, 560) * sc, U(10, 16) * sc, (i & 1) == 0, (i & 2) == 0 ? Front : Back);
                 }
                 At(0.1f, () =>
                 {
-                    for (int i = 0; i < 8; i++) Spark(c + U2(-12, 12), new Vector2(U(-1, 1), -U(0.3f, 1)), U(300, 520) * sc);
+                    for (int i = 0; i < 12; i++) Spark(c + U2(-12, 12), new Vector2(U(-1, 1), -U(0.3f, 1)), U(320, 560) * sc);
                 });
-                for (int i = 0; i < 5; i++)
+                for (int i = 0; i < 7; i++)
                 {
-                    float a = (i - 2) * 0.5f + U(-0.12f, 0.12f);
-                    ToNut(dat, dat + new Vector2(Mathf.Sin(a) * U(0.8f, 1.1f) * tH, U(2, 10) * sc), 0.16f, sc);
+                    float a = (i - 3) * 0.42f + U(-0.12f, 0.12f);
+                    ToNut(dat, dat + new Vector2(Mathf.Sin(a) * U(1.0f, 1.4f) * tH, U(2, 12) * sc), 0.16f, sc);
                 }
                 At(0.14f, () =>                                                   // khói than: cụm thấp lan ngang + cụm cao bốc lên, tách dần
                 {
                     for (int d = -1; d <= 1; d += 2)
-                        ToKhoiCum(dat + new Vector2(d * U(20, 40), -8) * sc, new Vector2(d * U(110, 200), -U(15, 40)) * sc, 20 * sc * m, 3, U(1.2f, 1.5f));
+                        ToKhoiCum(dat + new Vector2(d * U(24, 48), -8) * sc, new Vector2(d * U(130, 230), -U(15, 40)) * sc, 24 * sc * m, 3, U(1.2f, 1.5f));
                     if (noFb) return;                                             // khung vẽ sẵn: khung nổ đã có nấm khói, chỉ giữ hai cụm thấp lan ngang
                     ToKhoiCum(c + new Vector2(0, -0.35f * tH), new Vector2(U(-20, 20), -U(110, 160)) * sc, 26 * sc * m, 4, 1.5f);
                     ToKhoiCum(c + new Vector2(-dir * 0.3f * tH, -0.15f * tH), new Vector2(-dir * 60, -U(60, 100)) * sc, 18 * sc * m, 3, 1.3f);
                 });
-                for (int i = 0; i < 6; i++) Ash(c + U2(-40, 40) * sc, new Vector2(U(-80, 80), -U(80, 160)));
-                At(0.13f, () =>
+                // khói than TO bốc lên sau dây chuyền (khung khói nhuộm than, lớp SAU: không trùm con bị trúng), tách dần, tan
+                At(0.42f, () =>
                 {
-                    Shake?.Invoke(0.4f * m);
-                    // khung vẽ sẵn: tiếng nổ phụ là lửa trúng vẽ sẵn ở lớp TRƯỚC (người dùng: nổ sau lưng "không thấy rõ"), lệch về phía mình và thấp
-                    // hơn chỗ nổ phụ cũ (cũ: phía xa, cao ngang đầu) để khỏi đè mặt đối thủ; thay nổ lưỡi lửa
-                    if (HasFb("trung_lua"))
-                        Fb("trung_lua", c + new Vector2(-dir * U(0.15f, 0.25f) * tH, -U(0.02f, 0.12f) * tH), 0.75f * tH * m, Front, 31, 1.3f, U(-20, 20), dir < 0);
-                    else Explode(c + new Vector2(dir * U(0.1f, 0.25f) * tH, -U(0.12f, 0.24f) * tH), 0.5f * m, tH, Back);
+                    for (int d = -1; d <= 1; d += 2)
+                        ToKhoiCum(dat + new Vector2(d * U(0.3f, 0.5f) * tH, -U(0.35f, 0.55f) * tH), new Vector2(d * U(30, 60), -U(100, 150)) * sc, 26 * sc * m, 3,
+                            U(1.5f, 1.8f));
+                    ToKhoiCum(dat + new Vector2(dir * 0.15f * tH, -0.75f * tH), new Vector2(U(-20, 20), -U(120, 170)) * sc, 22 * sc * m, 3, 1.6f);
                 });
+                for (int i = 0; i < 8; i++) Ash(c + U2(-50, 50) * sc, new Vector2(U(-90, 90), -U(80, 170)));
+                At(0.2f, () => FlashScreen?.Invoke(new Color(1, 0.93f, 0.78f, 0.22f * m)));   // chớp nhịp hai (dây chuyền đang nổ)
             });
+            // DÂY CHUYỀN quả nổ phụ quanh đối thủ (ThtNoPhu: x thân về phía sau lưng nó, y nhấc khỏi đất, cỡ trông thấy, giây sau lúc nổ)
+            int nPhu = m >= 0.95f ? ThtNoPhu.Length : 4;
+            float coPhu = 0.8f + 0.2f * m;
+            for (int j = 0; j < nPhu; j++)
+            {
+                var o = ThtNoPhu[j];
+                int jj = j;
+                At(L + o.w, () =>
+                {
+                    float x = foeFeet.x + dir * o.x * tH;
+                    float nhac = o.y;
+                    if (x < 36 || x > StageView.SW - 36)                        // đối thủ sát mép sân: quả ra ngoài mép thì lật sang phía mình, nổ
+                    {                                                           // giữa trời (soi bố cục: kéo vào thì nấp sau quả chính)
+                        x = foeFeet.x - dir * o.x * tH;
+                        nhac += 0.5f;
+                    }
+                    var dat = new Vector2(x, foeFeet.y - nhac * tH + U(-3, 3) * sc);
+                    float cao = o.z * coPhu;
+                    VmNo(dat, 2.2f * cao * tH, tH, (jj & 1) == 0 ? dir : -dir, 30.2f - 0.02f * jj);
+                    Nhip?.Invoke("no", 0.55f + 0.3f * o.z, U(1.02f, 1.16f));
+                    Shake?.Invoke((0.14f + 0.14f * o.z) * m);
+                    HoaTrung?.Invoke(foeBody, 0.35f + 0.35f * o.z);           // đối thủ giật + chớp theo từng quả
+                    var c = dat + new Vector2(0, -0.35f * cao * tH);
+                    for (int i = 0; i < 2; i++)
+                    {
+                        float a = -Mathf.PI * U(0.15f, 0.85f);
+                        ToSoiCum(c, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * U(220, 420) * sc, U(3f, 4.4f) * sc, (i & 1) == 0 ? ToDa2 : ToDa, ToDa3,
+                            foeFeet.y + U(-6, 14) * sc, (i & 1) == 0 ? Front : Back);
+                    }
+                    float b = -Mathf.PI * U(0.2f, 0.8f);
+                    ThtManh(c, new Vector2(Mathf.Cos(b), Mathf.Sin(b)) * U(260, 420) * sc, U(9, 13) * sc, (jj & 1) == 0, Front);
+                });
+            }
             // nảy về: than, khói mỏng theo quả cầu
             Every((ThtNo + 0.04f) * k, ThtNay * k, 12, x =>
             {

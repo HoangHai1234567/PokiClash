@@ -1,0 +1,254 @@
+{
+ "vai_g": {
+  "hop": [
+   369,
+   193,
+   636,
+   530
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng)"
+ },
+ "vai_x": {
+  "hop": [
+   928,
+   213,
+   1149,
+   524
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng); lấp phần khuất bằng bao lồi (+1785 px)"
+ },
+ "dam_g": {
+  "hop": [
+   372,
+   664,
+   580,
+   838
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng)"
+ },
+ "dam_x": {
+  "hop": [
+   939,
+   659,
+   1142,
+   841
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng)"
+ },
+ "dui_g": {
+  "hop": [
+   590,
+   693,
+   719,
+   810
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng); lấp phần khuất bằng bao lồi (+921 px)"
+ },
+ "dui_x": {
+  "hop": [
+   810,
+   694,
+   929,
+   807
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng); lấp phần khuất bằng bao lồi (+610 px)"
+ },
+ "ham": {
+  "hop": [
+   714,
+   357,
+   943,
+   484
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng)"
+ },
+ "dau": {
+  "hop": [
+   652,
+   113,
+   957,
+   484
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng; dưới hàm tô lòng miệng, chỗ nanh tô da)"
+ },
+ "mat_nham_g": {
+  "hop": [
+   741,
+   289,
+   820,
+   353
+  ],
+  "nguon": "dựng từ mặt nạ mắt (da mặt lát + mí)"
+ },
+ "mat_nham_x": {
+  "hop": [
+   840,
+   289,
+   911,
+   350
+  ],
+  "nguon": "dựng từ mặt nạ mắt (da mặt lát + mí)"
+ },
+ "ban_g": {
+  "hop": [
+   556,
+   768,
+   705,
+   906
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng)"
+ },
+ "ban_x": {
+  "hop": [
+   804,
+   769,
+   951,
+   906
+  ],
+  "nguon": "L1_duyet.png (cắt thẳng)"
+ },
+ "than": {
+  "hop": [
+   512,
+   191,
+   994,
+   709
+  ],
+  "nguon": "M_T1.png (lai concept; bỏ phần dưới tay xa)"
+ },
+ "tren_g": {
+  "hop": [
+   348,
+   415,
+   549,
+   679
+  ],
+  "nguon": "M_T2.png (lai concept)"
+ },
+ "tren_x": {
+  "hop": [
+   958,
+   410,
+   1149,
+   678
+  ],
+  "nguon": "M_T2.png (lai concept)"
+ },
+ "kho": {
+  "hop": [
+   696,
+   629,
+   835,
+   832
+  ],
+  "nguon": "M_T2.png (lai concept; nối đỉnh 55 px)"
+ },
+ "canh_g": {
+  "hop": [
+   330,
+   573,
+   549,
+   817
+  ],
+  "nguon": "M_T3.png (lai concept)"
+ },
+ "canh_x": {
+  "hop": [
+   957,
+   558,
+   1179,
+   812
+  ],
+  "nguon": "M_T3.png (lai concept)"
+ },
+ "hong": {
+  "hop": [
+   620,
+   677,
+   905,
+   749
+  ],
+  "nguon": "M_T3.png (đáy bo tròn)"
+ },
+ "ban_g_gpt": {
+  "hop": [
+   552,
+   767,
+   708,
+   907
+  ],
+  "nguon": "M_T1.png"
+ },
+ "ban_x_gpt": {
+  "hop": [
+   800,
+   770,
+   953,
+   907
+  ],
+  "nguon": "M_T1.png"
+ },
+ "than_goc": {
+  "hop": [
+   518,
+   205,
+   1007,
+   716
+  ],
+  "nguon": "M_T1.png"
+ },
+ "kho_goc": {
+  "hop": [
+   696,
+   692,
+   835,
+   842
+  ],
+  "nguon": "M_T2.png"
+ },
+ "hong_goc": {
+  "hop": [
+   610,
+   677,
+   909,
+   826
+  ],
+  "nguon": "M_T3.png"
+ },
+ "tren_g_goc": {
+  "hop": [
+   342,
+   423,
+   543,
+   687
+  ],
+  "nguon": "M_T2.png"
+ },
+ "tren_x_goc": {
+  "hop": [
+   968,
+   422,
+   1157,
+   690
+  ],
+  "nguon": "M_T2.png"
+ },
+ "canh_g_goc": {
+  "hop": [
+   326,
+   571,
+   547,
+   815
+  ],
+  "nguon": "M_T3.png"
+ },
+ "canh_x_goc": {
+  "hop": [
+   959,
+   560,
+   1183,
+   814
+  ],
+  "nguon": "M_T3.png"
+ }
+}

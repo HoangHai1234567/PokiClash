@@ -211,6 +211,20 @@ Sửa (`chi()` trong `nguoi_cay_rig.py`): chỉ đoạn GIỮA hai khớp co gi�
 nguyên cỡ; mảnh chi thành lưới 9 × 9 bám một xương để theo được phép co từng đoạn. Áp cho bắp tay, cẳng tay, đùi, ống chân của cả hai dạng.
 Soi lại bằng runtime thật (idle 0 / 1,3 / 2,6 s, cận phần chân): đùi nối thẳng vào ống chân, vòng dây leo nằm ngay trên bàn chân, ở cả hai chân.
 
+## 10. Chiêu cuối dập mạnh hơn (2026-12-01, cả hai dạng; trong game là Long Vuốt, suất `long_vuot`)
+
+Người dùng thử ở màn SkillLab: "cần động tác DẬP XUỐNG MẠNH HƠN và ĐẤT ĐÁ BẮN RA khi va chạm". Chỉ sửa clip `skill` (các clip khác giữ
+nguyên, tờ khung so bản cũ lệch 0 %); khung trúng vẫn 2,02 s, `game.json` không đổi. Bản sao trước khi sửa: scratchpad `kbd_f/work/bak_rig/`.
+- `K_CAO` 0,28 chiều cao: nhảy cao thêm trên xương `all` (game chỉ đo cú lao trên `move`, nên quỹ đạo lao không bị xoay).
+- Đỉnh `K_DINH` 1,82: hai cổ tay nhắm điểm lùi ra SAU đầu và cao hơn (`cock`), quả cầu ra sau đầu, lưng ưỡn (`ng` +13°), treo tới `K_VUNG` 1,88.
+- Giáng 1,88 → 1,99 nhanh dần (`u_dap` "vao"); thân gập tới (`ng` −16°), giãn dọc khi rơi; chạm 2,02: cả con nén (1,14; 0,86) quanh gốc
+  `move` (mặt đất), tay ấn thêm 8° / 12° (`de`), quả cầu bẹp DẸT bám đất (góc lăn về 0 đúng lúc chạm, đáy không lún: kẹp theo nửa chiều cao
+  thật × tỉ lệ dọc của `move`); KHỰNG tới `K_KHUNG` 2,12 (giữ dáng nền skill_02 ở N1, run 21 Hz), nảy (0,97; 1,04), đứng dậy.
+- Cầu vỡ ở `K_KHUNG` (sự kiện mới `vo`), phồng 1,22 rồi tan trong 0,1 s; vỡ tung là việc của VFX `n_lv_nen` (HatLongVuot.cs).
+- Đo: tâm cầu lúc chạm cách gốc `move` 0,51 (dạng 2) / 0,48 (dạng 1) chiều cao về phía đối thủ, nửa bề ngang cầu bẹp 0,54 / 0,38 chiều cao.
+  Runtime thật 60 khung/giây: bước góc thế giới lớn nhất 62° (rêu rủ lúc chạm), tay 46°; nhanh nhất là cầu 163 đơn vị / khung lúc quất
+  (cố ý); không bước ~360° (`nguoi_cay_kiem.py`: rêu rủ 138° riêng / khung, góc thế giới vẫn liền vì gốc rêu giữ hướng thế giới).
+
 ## 7. Việc tiếp
 
 1. Người dùng xem rig và clip, dặn sửa.

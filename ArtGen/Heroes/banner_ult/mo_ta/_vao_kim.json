@@ -1,0 +1,614 @@
+[
+ {
+  "form": "tinh_sat_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiết Tinh Nhi",
+  "hero_id": "bo_cap",
+  "hero_name": "Thiết Tinh",
+  "title": "Tinh linh tinh thể sắt",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Thiết Tinh Dập",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.3,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a small round crystal sprite: an egg-shaped cream-white body that is also the face, big amber-yellow eyes with navy outlines, slanted navy brows, a small smirk with one tiny fang, small blue star marks on the cheeks, a crown of three faceted blue crystals on top, two big blue crystal shards spread like wings, two smaller pale teal shards below, two tiny cream feet, a small purple crystal hanging underneath and a long purple shard floating beside it; no arms",
+  "card_idea": "low-angle close-up of the round face, camera slightly tilted: the crystal sprite grins mischievously at the viewer, one navy brow cocked higher than the other, the amber eyes narrowed with glee, the tiny fang showing at the corner of a lopsided smirk, cheeks puffed. The crown of blue crystals sits fully inside the card. The big blue wing-shard on the viewer's left swings toward the camera, huge and foreshortened, its sharp tip almost touching the lens; the other wing-shard flares back on the right. A few tiny purple shards drop around it like rain.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tinh_sat_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\tinh_sat_1_the.png",
+  "stage_fx_notes": [
+   "{ \"bo_cap\", (new[] { \"n_sat_ban1\", \"n_sat_ban2\" }, new[] { \"n_sat_vuong1\", \"n_sat_vuong\" }) }, // suất này nay là Thiết Tinh, tinh linh tinh thể sắt (HatSat.cs): tinh thể của rig xếp vòng cung trên đầu rồi lần lượt găm vào đối thủ (8 / 10 viên); chiêu cuối \"Vương Miện Kiếm Tinh\" (pose K1 người dùng chọn 2026-11-29 tối; rig bỏ skill_land, đứng tại chỗ): bánh xe tinh thể quay sau lưng, mưa kiếm, tinh thể khổng lồ cắm xuống",
+   "{ \"bo_cap\", \"n_sat_tong\" }, // Thiết Tinh (HatSat.cs): lao tới tông, chớp + tia bạc + dăm tinh thể"
+  ]
+ },
+ {
+  "form": "tinh_sat_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiết Tinh",
+  "hero_id": "bo_cap",
+  "hero_name": "Thiết Tinh",
+  "title": "Tinh linh tinh thể sắt",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Thiết Tinh Dập",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.3,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a round ball of layered blue faceted crystal plates with a cream-white face patch in the middle: narrowed angry amber eyes with navy outlines under heavy navy brows, the lower face covered by a pale teal crystal plate like a mask (no mouth visible), a tall blue crystal spike on top flanked by two smaller spikes, four long purple crystal blades floating around the body, and small blue crystal feet; no arms",
+  "card_idea": "close-up from slightly below, camera tilted: the crystal ball leans in and looks down at the viewer with an icy, contemptuous glare, the amber eyes reduced to sharp slits under heavy navy brows, the teal crystal mask hiding any mouth, the blue plates of its body bristling outward. The tall spike on top points up inside the card. One long purple crystal blade flies straight at the camera on the viewer's right, huge and foreshortened, its point aimed at the lens; the other purple blades hang in the air behind it, ready to rain down.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tinh_sat_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\tinh_sat_2_the.png",
+  "stage_fx_notes": [
+   "{ \"bo_cap\", (new[] { \"n_sat_ban1\", \"n_sat_ban2\" }, new[] { \"n_sat_vuong1\", \"n_sat_vuong\" }) }, // suất này nay là Thiết Tinh, tinh linh tinh thể sắt (HatSat.cs): tinh thể của rig xếp vòng cung trên đầu rồi lần lượt găm vào đối thủ (8 / 10 viên); chiêu cuối \"Vương Miện Kiếm Tinh\" (pose K1 người dùng chọn 2026-11-29 tối; rig bỏ skill_land, đứng tại chỗ): bánh xe tinh thể quay sau lưng, mưa kiếm, tinh thể khổng lồ cắm xuống",
+   "{ \"bo_cap\", \"n_sat_tong\" }, // Thiết Tinh (HatSat.cs): lao tới tông, chớp + tia bạc + dăm tinh thể"
+  ]
+ },
+ {
+  "form": "quang_sat_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiết Khoáng Nhi",
+  "hero_id": "bo_ngua",
+  "hero_name": "Thiết Khoáng",
+  "title": "Tinh linh quặng sắt chui đất",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Độn Thổ Húc",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.2,
+     "pierce": 0.25
+    }
+   ]
+  },
+  "look": "a round dome-shaped ore creature like a squat stone blob: light grey body with dark grey speckles and thin seam lines, a black mask band across the face with a wavy lower edge, two round bright cyan eyes with white highlights, two small pale grey diamond plates above the eyes like brows, no mouth, a big dark grey faceted octahedron crystal on top, and four smaller dark grey octahedron crystals floating at the sides like fists; no arms or legs",
+  "card_idea": "low, tilted close-up of the dome face bobbing up toward the viewer: the ore creature looks at the viewer with eager, wide-open cyan eyes, the little diamond brow plates raised high, the dome squashed low as if about to spring forward. No mouth; the whole body leans in with cheeky excitement. The big dark crystal on top stays inside the card. One floating octahedron crystal fist punches toward the camera on the viewer's right, big and foreshortened; the other fist is pulled back on the left.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quang_sat_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\quang_sat_1_the.png",
+  "stage_fx_notes": [
+   "{ \"bo_ngua\", (new[] { \"n_khoang_ban1\", \"n_khoang_ban2\" }, new[] { \"n_khoang_dao1\", \"n_khoang_dao\" }) }, // suất này nay là Thiết Khoáng, tinh linh quặng sắt chui đất (2026-11-16, rig quang_sat_<k>, HatKhoang.cs): hai tay quặng (dạng 2 thêm năm gai) bay găm vào đối thủ (mảnh của rig, xương fly_*, game lái): mỗi mảnh găm một cú nổ dăm quặng; chiêu cuối đất toé lúc cắm hố, đất hất sau gò chạy ngầm (rig khai lunge), đất nổ lúc trồi, húc từ dưới: chớp + vòng cột tinh thể (dạng 2 trồi húc hai lần)",
+   "{ \"bo_ngua\", \"n_khoang_huc\" }, // Thiết Khoáng (HatKhoang.cs): lao tới húc: chớp, dăm quặng, bụi; dạng 2 húc rồi lộn giáng xuống (khung trúng ở nhát giáng): sóng đất, đất toé"
+  ]
+ },
+ {
+  "form": "quang_sat_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiết Khoáng",
+  "hero_id": "bo_ngua",
+  "hero_name": "Thiết Khoáng",
+  "title": "Tinh linh quặng sắt chui đất",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Độn Thổ Húc",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.2,
+     "pierce": 0.25
+    }
+   ]
+  },
+  "look": "a dome-shaped ore creature: dark charcoal grey body with orange wavy line markings across the face and along the sides, a black mask band with two round bright cyan eyes, a heavy grey V-shaped brow plate above them, two small rust-red dots on the forehead, no mouth, a crest of rust-red faceted crystals with silver facet lines on top, the middle one tallest, and two big rust-red crystals floating low at the sides like fists; no arms or legs",
+  "card_idea": "close-up from below with a strong tilt: the ore creature rams head-first at the viewer, its dome bursting half out of the ground, with a hard determined frown, the heavy V brow plate pressed down over the cyan eyes, which glare straight ahead. No mouth; the dome is squashed forward with effort. The rust-red crystal crest fans out above, fully inside the card. One big rust-red crystal fist drives toward the camera on the viewer's left, huge and foreshortened; the other is cocked back on the right. Broken rock chunks burst up around it.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quang_sat_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\quang_sat_2_the.png",
+  "stage_fx_notes": [
+   "{ \"bo_ngua\", (new[] { \"n_khoang_ban1\", \"n_khoang_ban2\" }, new[] { \"n_khoang_dao1\", \"n_khoang_dao\" }) }, // suất này nay là Thiết Khoáng, tinh linh quặng sắt chui đất (2026-11-16, rig quang_sat_<k>, HatKhoang.cs): hai tay quặng (dạng 2 thêm năm gai) bay găm vào đối thủ (mảnh của rig, xương fly_*, game lái): mỗi mảnh găm một cú nổ dăm quặng; chiêu cuối đất toé lúc cắm hố, đất hất sau gò chạy ngầm (rig khai lunge), đất nổ lúc trồi, húc từ dưới: chớp + vòng cột tinh thể (dạng 2 trồi húc hai lần)",
+   "{ \"bo_ngua\", \"n_khoang_huc\" }, // Thiết Khoáng (HatKhoang.cs): lao tới húc: chớp, dăm quặng, bụi; dạng 2 húc rồi lộn giáng xuống (khung trúng ở nhát giáng): sóng đất, đất toé"
+  ]
+ },
+ {
+  "form": "chien_sat_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiết Vệ Nhi",
+  "hero_id": "doc_giac",
+  "hero_name": "Thiết Vệ",
+  "title": "Chiến binh sắt khiên giáo",
+  "rarity": "common",
+  "ult": {
+   "name": "Vạn Kim Sắt",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2,
+     "pierce": 0.2
+    }
+   ]
+  },
+  "look": "a small chibi knight with no visible face: a grey steel bucket helmet with three dark vertical visor slots and a round hinge disc, a big red feather plume, a red tunic with grey trim, grey armoured legs, a large grey heater shield with a V-shaped border, a round boss and four rivets on the viewer's left, and a grey spear with a red tassel held upright in a grey gauntlet on the viewer's right",
+  "card_idea": "low-angle close-up of the helmet peeking over the top rim of the big shield: the little knight holds a calm, watchful guard, the helmet tilted slightly down so the dark visor slots seem to stare straight at the viewer, steady and unafraid. No face shows; the attitude comes from the helmet tilt and the firm shield. The red plume curls up and back, fully inside the card. The shield covers the lower body on the viewer's left. The spear is thrust toward the camera on the viewer's right, its grey leaf tip big and foreshortened, the red tassel fluttering.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\chien_sat_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\chien_sat_1_the.png",
+  "stage_fx_notes": [
+   "{ \"doc_giac\", (new[] { \"n_giao_nem1\", \"n_giao_nem\" }, new[] { \"n_kim_sat1\", \"n_kim_sat\" }) }, // suất này nay là Thiết Vệ, chiến binh sắt khiên giáo (2026-11-16, HatGiao.cs): ném giáo (cây giáo là mảnh của rig, xương fly_0, game lái) rồi giáo mọc lại trong tay; chiêu cuối giơ giáo gọi kim sắt thành vòng cung trên đầu, dậm giáo xuống đất, kim lao găm vào đối thủ (7 / 11 kim)",
+   "{ \"doc_giac\", \"n_giao_dam\" }, // Thiết Vệ (HatGiao.cs): lao tới đâm giáo: chớp sắt, tia bạc theo hướng đâm, dăm thép"
+  ]
+ },
+ {
+  "form": "chien_sat_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiết Vệ",
+  "hero_id": "doc_giac",
+  "hero_name": "Thiết Vệ",
+  "title": "Chiến binh sắt khiên giáo",
+  "rarity": "common",
+  "ult": {
+   "name": "Vạn Kim Sắt",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2,
+     "pierce": 0.2
+    }
+   ]
+  },
+  "look": "a chibi knight in darker steel with no visible face: a charcoal grey bucket helmet with three dark visor slots, a big red plume and a silver wing crest, a layered steel pauldron, a red tunic with white trim, a large dark grey heater shield with a pale V-shaped border, a cone spike in the centre and four rivets on the viewer's left, and a leaf-bladed spear with a red tassel and white band on the viewer's right",
+  "card_idea": "close-up from below, camera tilted hard: the knight charges in a fierce war stance, the helmet leaning in aggressively so the dark visor slots loom over the viewer, the red plume and silver wing crest streaming back. No face shows; the aggression comes from the forward lean and the hunched shoulders. The spiked boss of the dark shield is shoved toward the camera on the viewer's left, huge and foreshortened, the cone spike pointing at the lens. The leaf-bladed spear is raised behind on the right, cocked to throw, its red tassel whipping.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\chien_sat_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\chien_sat_2_the.png",
+  "stage_fx_notes": [
+   "{ \"doc_giac\", (new[] { \"n_giao_nem1\", \"n_giao_nem\" }, new[] { \"n_kim_sat1\", \"n_kim_sat\" }) }, // suất này nay là Thiết Vệ, chiến binh sắt khiên giáo (2026-11-16, HatGiao.cs): ném giáo (cây giáo là mảnh của rig, xương fly_0, game lái) rồi giáo mọc lại trong tay; chiêu cuối giơ giáo gọi kim sắt thành vòng cung trên đầu, dậm giáo xuống đất, kim lao găm vào đối thủ (7 / 11 kim)",
+   "{ \"doc_giac\", \"n_giao_dam\" }, // Thiết Vệ (HatGiao.cs): lao tới đâm giáo: chớp sắt, tia bạc theo hướng đâm, dăm thép"
+  ]
+ },
+ {
+  "form": "cua_xich_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thiết Cưa Nhi",
+  "hero_id": "phi_thuong",
+  "hero_name": "Thiết Cưa",
+  "title": "Tinh linh đuôi máy cưa",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Cưa Liên Hồi",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.75,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "a small grey critter with a chainsaw tail: a pale grey face with a pointed snout, a black nose dot and one small fang, a big amber slit-pupil eye under a dark helmet-like brow plate, two orange cheek stripes, two dark crescent horns with orange inner bands, orange-topped dark hexagonal crystals on its back, thin dark legs, a white-clawed paw gripping a gold ring at the chest, and a chainsaw tail with an orange-ringed hub and a white-toothed gear",
+  "card_idea": "low, tilted close-up of the head turned three-quarter toward the viewer: the critter gives a cocky sneer, one side of the lip curled up to show the small fang, the amber slit eye narrowed under the dark brow plate, the snout lifted. The crescent horns and orange-topped crystals stay inside the card. The little clawed paw with its gold ring swipes toward the camera on the viewer's right, big and foreshortened, three white claws spread. Behind on the left the chainsaw tail is raised over the shoulder, ready to lash.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\cua_xich_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\cua_xich_1_the.png",
+  "stage_fx_notes": [
+   "{ \"phi_thuong\", (new[] { \"n_cua_quat\", \"n_cua_quat2\" }, new[] { \"n_cua_lien\", \"n_cua_lien2\" }) }, // suất này nay là Thiết Cưa, tinh linh đuôi máy cưa (2026-11-16, HatCua.cs): rig tự lao tới quật đuôi cưa (tia lửa cưa toé lúc trúng, không bắn tia nữa); chiêu cuối giật dây ba lần (khói, máy nổ), hút khí vào đĩa cưa, ghì cưa 11 nhát tia lửa",
+   "{ \"phi_thuong\", \"n_cua_huc\" }, // Thiết Cưa (HatCua.cs): lao tới húc: chớp sắt, tia lửa, dăm thép, bụi"
+  ]
+ },
+ {
+  "form": "cua_xich_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thiết Cưa",
+  "hero_id": "phi_thuong",
+  "hero_name": "Thiết Cưa",
+  "title": "Tinh linh đuôi máy cưa",
+  "rarity": "uncommon",
+  "ult": {
+   "name": "Cưa Liên Hồi",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.75,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "a dark charcoal critter with bright orange accents: a pale grey face with a pointed snout, a black nose and two white fangs, a big amber slit-pupil eye under a dark brow plate, two orange cheek stripes, a jagged grey saw-tooth ruff, two big dark crescent horns with orange inner stripes, tall orange-topped dark hexagonal crystals on the back, a white-clawed paw gripping a gold ring, and a big chainsaw tail with an orange-striped bar and an orange-tipped gear",
+  "card_idea": "close-up from below with a strong tilt: the critter snarls savagely at the viewer, mouth open showing both white fangs (inside of the mouth one flat dark red), the amber slit eye wide with a thin pupil under the lowered brow plate, the saw-tooth ruff bristling around the face. The chainsaw tail sweeps over and toward the camera on the viewer's left, huge and foreshortened, the big gear with orange-tipped teeth filling that side of the card without covering the face. The horns and orange-topped crystals stay inside the card.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\cua_xich_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\cua_xich_2_the.png",
+  "stage_fx_notes": [
+   "{ \"phi_thuong\", (new[] { \"n_cua_quat\", \"n_cua_quat2\" }, new[] { \"n_cua_lien\", \"n_cua_lien2\" }) }, // suất này nay là Thiết Cưa, tinh linh đuôi máy cưa (2026-11-16, HatCua.cs): rig tự lao tới quật đuôi cưa (tia lửa cưa toé lúc trúng, không bắn tia nữa); chiêu cuối giật dây ba lần (khói, máy nổ), hút khí vào đĩa cưa, ghì cưa 11 nhát tia lửa",
+   "{ \"phi_thuong\", \"n_cua_huc\" }, // Thiết Cưa (HatCua.cs): lao tới húc: chớp sắt, tia lửa, dăm thép, bụi"
+  ]
+ },
+ {
+  "form": "quy_xich_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Quỷ Xích Nhi",
+  "hero_id": "khien_bac",
+  "hero_name": "Quỷ Xích",
+  "title": "Quỷ béo móc xích lửa",
+  "rarity": "rare",
+  "ult": {
+   "name": "Xích Lửa Thiêu",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.2
+    },
+    {
+     "k": "shield",
+     "pct": 0.2
+    }
+   ]
+  },
+  "look": "a chubby red imp: a round red belly, a small head under a grey cooking-pot helmet with a ring handle and two small cream horns, narrowed yellow eyes, a flat grumpy mouth with one fang, a dark red bat wing, a leather shoulder pad tied with rope, a grey chain crossed over the chest, dark brown shorts, a red devil tail with an arrow tip, and a grey hook on a chain in the fist on the viewer's right",
+  "card_idea": "low-angle close-up of the face under the cooking-pot helmet, camera tilted: the imp gives an unimpressed, grumpy scowl, the yellow eyes half-lidded, the mouth a flat sour line with the one fang poking out, the pot helmet slipped a little to one side. Its free red hand reaches toward the camera on the viewer's left, big and foreshortened, dark claws spread as if to grab the viewer. The hook rests over its shoulder on the right, the chain dangling across the chest.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_xich_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\quy_xich_1_the.png",
+  "stage_fx_notes": [
+   "{ \"khien_bac\", (new[] { \"n_xich_nem1\", \"n_xich_nem\" }, new[] { \"n_xich_lua1\", \"n_xich_lua\" }) }, // suất này nay là Quỷ Xích, quỷ béo móc xích (2026-11-16, HatXich.cs): quay xích qua đầu, ném móc (móc + xích là mảnh của rig, xương fly_*, game lái) găm rồi giật về; chiêu cuối xích bốc lửa quay để lại vệt lửa + khói, ném trói đối thủ (vòng xích), cột lửa rất to thiêu",
+   "{ \"khien_bac\", \"n_xich_go\" }, // Quỷ Xích (HatXich.cs): bay tới gõ móc lên đầu đối thủ: chớp sắt, tia, dăm thép, bụi lúc móc đập xuống"
+  ]
+ },
+ {
+  "form": "quy_xich_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Quỷ Xích",
+  "hero_id": "khien_bac",
+  "hero_name": "Quỷ Xích",
+  "title": "Quỷ béo móc xích lửa",
+  "rarity": "rare",
+  "ult": {
+   "name": "Xích Lửa Thiêu",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.2
+    },
+    {
+     "k": "shield",
+     "pct": 0.2
+    }
+   ]
+  },
+  "look": "a chubby red imp in heavy armour: a grey riveted helmet with two curved cream horns, a red face with narrowed yellow eyes and a grumpy mouth with one fang, a spiked grey pauldron, a banded dark grey plate over the belly, grey chains crossed over the chest with a big padlock, two red bat wings, a red devil tail with an arrow tip, and a big notched grey hook on a chain in the fist on the viewer's right",
+  "card_idea": "close-up from below with a hard tilt: the armoured imp bellows a battle cry, mouth wide open (one fang, the inside of the mouth one flat dark red), the yellow eyes narrowed under a furious frown, the horned helmet thrust forward with both horns inside the card. The big notched hook swings down toward the camera on the viewer's right, huge and foreshortened, its chain whipping round with tiny ink-outlined flame licks. The padlock and spiked pauldron show at the bottom; both bat wings flare behind.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_xich_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\quy_xich_2_the.png",
+  "stage_fx_notes": [
+   "{ \"khien_bac\", (new[] { \"n_xich_nem1\", \"n_xich_nem\" }, new[] { \"n_xich_lua1\", \"n_xich_lua\" }) }, // suất này nay là Quỷ Xích, quỷ béo móc xích (2026-11-16, HatXich.cs): quay xích qua đầu, ném móc (móc + xích là mảnh của rig, xương fly_*, game lái) găm rồi giật về; chiêu cuối xích bốc lửa quay để lại vệt lửa + khói, ném trói đối thủ (vòng xích), cột lửa rất to thiêu",
+   "{ \"khien_bac\", \"n_xich_go\" }, // Quỷ Xích (HatXich.cs): bay tới gõ móc lên đầu đối thủ: chớp sắt, tia, dăm thép, bụi lúc móc đập xuống"
+  ]
+ },
+ {
+  "form": "soi_giap_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Sói Giáp Con",
+  "hero_id": "chien_than",
+  "hero_name": "Sói Giáp",
+  "title": "Sói chiến binh khiên búa",
+  "rarity": "rare",
+  "ult": {
+   "name": "Khiên Xé Gió",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.5,
+     "pierce": 0.3
+    }
+   ]
+  },
+  "look": "a young wolf warrior in a crouch: grey-lavender fur, a white cheek ruff and muzzle, pointed ears, a grey steel kettle helmet with a brown chin strap, a big amber eye, a black nose, small fangs, a round leather pauldron with a stitched cross, leather harness and arm wraps, a torn brown loincloth, a yellow cloth at the waist, a steel sledgehammer with a wrapped wooden handle, and an octagonal wooden shield with a steel rim and rivets",
+  "card_idea": "low-angle, tilted close-up of the wolf's head turned three-quarter toward the viewer: the young wolf roars fiercely, mouth wide open showing its small fangs (inside of the mouth one flat dark pink), ears pinned back under the steel helmet, the amber eye wide and furious under an angry brow. It winds up to throw: the steel sledgehammer swings toward the camera on the viewer's left, its block head huge and foreshortened, the wrapped handle in its white paw. The rim of the wooden shield shows on the right.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\soi_giap_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\soi_giap_1_the.png",
+  "stage_fx_notes": [
+   "{ \"chien_than\", (new[] { \"n_soi_nem1\", \"n_soi_nem\" }, new[] { \"n_soi_huc1\", \"n_soi_huc\" }) }, // suất này nay là Sói Giáp, sói chiến binh khiên búa (2026-11-16, rig soi_giap_<k>, HatSoi.cs): ném búa xoáy (búa là mảnh của rig, xương fly_0, game lái) trúng rồi bay về tay; chiêu cuối che khiên tụ gió, lao xé gió (rig khai lunge), húc",
+   "{ \"chien_than\", \"n_soi_go\" }, // Sói Giáp (HatSoi.cs): lao tới, búa bổ từ trên đầu xuống nện: vệt búa, chớp sắt, tia, dăm thép, sóng đất, bụi, sỏi"
+  ]
+ },
+ {
+  "form": "soi_giap_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Sói Giáp",
+  "hero_id": "chien_than",
+  "hero_name": "Sói Giáp",
+  "title": "Sói chiến binh khiên búa",
+  "rarity": "rare",
+  "ult": {
+   "name": "Khiên Xé Gió",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.5,
+     "pierce": 0.3
+    }
+   ]
+  },
+  "look": "a grown wolf warrior in dark armour: charcoal grey fur, white cheek tufts, a pale muzzle, a dark helmet with two curved dark horns and a gold band, pointed ears, a narrow amber eye, a black nose, a small fang, a big round spiked pauldron with gold bands, a gold medallion on the chest plate, gold-banded gauntlets, a torn brown loincloth, a dark gold-banded hammer with a horn spike, and a tall dark tower shield with gold trim",
+  "card_idea": "close-up from slightly below, camera tilted: the veteran wolf wears a smug, confident smirk, one corner of the mouth pulled up to show the fang, the narrow amber eye sliding sideways onto the viewer under the horned helmet, cold and sure of itself. It shoves the tall tower shield toward the camera on the viewer's right, its gold-trimmed edge huge and foreshortened, slicing the air. The spiked pauldron and gold medallion show at the bottom; the hammer head peeks in at the lower left.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\soi_giap_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\soi_giap_2_the.png",
+  "stage_fx_notes": [
+   "{ \"chien_than\", (new[] { \"n_soi_nem1\", \"n_soi_nem\" }, new[] { \"n_soi_huc1\", \"n_soi_huc\" }) }, // suất này nay là Sói Giáp, sói chiến binh khiên búa (2026-11-16, rig soi_giap_<k>, HatSoi.cs): ném búa xoáy (búa là mảnh của rig, xương fly_0, game lái) trúng rồi bay về tay; chiêu cuối che khiên tụ gió, lao xé gió (rig khai lunge), húc",
+   "{ \"chien_than\", \"n_soi_go\" }, // Sói Giáp (HatSoi.cs): lao tới, búa bổ từ trên đầu xuống nện: vệt búa, chớp sắt, tia, dăm thép, sóng đất, bụi, sỏi"
+  ]
+ },
+ {
+  "form": "robot_co_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Thần Cơ Nhi",
+  "hero_id": "thiet_phu",
+  "hero_name": "Thần Cơ",
+  "title": "Cỗ máy hủy diệt cổ đại",
+  "rarity": "epic",
+  "ult": {
+   "name": "Hỏa Tiễn Liên Hoàn",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.7
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.5,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a heavy ancient guardian robot: a light grey bullet-shaped dome head with a small top knob, a face plate with one big round orange eye and three dark vertical grille slots below it (no mouth), a riveted dark neck ring, two short exhaust pipes behind the shoulders, huge rounded riveted shoulder plates, an orange core gem in the chest, a tattered tan waist cloth, and huge arms with spiked forearms and dark stubby fingers around orange-ringed palms",
+  "card_idea": "low-angle close-up of the dome head and one fist, camera tilted: the ancient robot lowers its head and fixes the viewer with an unblinking, menacing stare of its single orange eye, the face plate tipped forward, the grille slots silent. No mouth; the threat comes from the heavy head tilt and hunched shoulders. One huge fist slams toward the camera on the viewer's left, big and foreshortened, dark stubby fingers curled over the orange-ringed palm. The two exhaust pipes stand up behind the shoulders, inside the card.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\robot_co_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\robot_co_1_the.png",
+  "stage_fx_notes": [
+   "{ \"thiet_phu\", (new[] { \"n_robot_cau1\", \"n_robot_cau\" }, new[] { \"n_robot_ten1\", \"n_robot_ten\" }) }, // suất này nay là Thần Cơ, robot hủy diệt cổ đại (2026-11-16, rig robot_co_<k>, HatRobot.cs): hai tay giơ cao xoay lòng bàn tay tụ cầu năng lượng to rồi ném xuống đầu đối thủ, nổ rất lớn; chiêu cuối mở giáp ngực, 3 loạt × 7 tên lửa tầm nhiệt (nạp đạn giữa loạt, 2026-12-01) bay đường cong ngẫu nhiên lao vào đối thủ, nổ lớn",
+   "{ \"thiet_phu\", new[] { \"n_robot_ban1\", \"n_robot_ban\" } }, // Thần Cơ (HatRobot.cs): đứng giơ tay phải tụ cầu năng lượng ở ổ nắm đấm rồi bắn, tay giật lùi"
+  ]
+ },
+ {
+  "form": "robot_co_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Thần Cơ",
+  "hero_id": "thiet_phu",
+  "hero_name": "Thần Cơ",
+  "title": "Cỗ máy hủy diệt cổ đại",
+  "rarity": "epic",
+  "ult": {
+   "name": "Hỏa Tiễn Liên Hoàn",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.7
+    },
+    {
+     "k": "status",
+     "id": "stun",
+     "turns": 1,
+     "chance": 0.5,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a heavy ancient war robot in dark grey steel with orange rust patches: a dome head with a tall curved horn fin, a face plate with one big round orange eye and three dark grille slots (no mouth), a riveted neck ring, four cannon barrels on the shoulders, huge riveted shoulder plates, an orange core gem in the chest, a tattered rust-brown waist cloth, and huge arms with spiked forearms and dark stubby fingers around orange-ringed palms",
+  "card_idea": "close-up from below with a strong tilt: the war robot looms over the viewer, its single orange eye locked on in a relentless targeting stare, the horn fin cutting upward inside the card. No mouth; the face plate leans in like a predator. One huge open hand reaches toward the camera on the viewer's right, big and foreshortened, the orange-ringed palm aimed at the lens, fingers spread to crush. The four shoulder cannons fire behind it: a few tiny ink-outlined rockets with small puff clouds.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\robot_co_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\robot_co_2_the.png",
+  "stage_fx_notes": [
+   "{ \"thiet_phu\", (new[] { \"n_robot_cau1\", \"n_robot_cau\" }, new[] { \"n_robot_ten1\", \"n_robot_ten\" }) }, // suất này nay là Thần Cơ, robot hủy diệt cổ đại (2026-11-16, rig robot_co_<k>, HatRobot.cs): hai tay giơ cao xoay lòng bàn tay tụ cầu năng lượng to rồi ném xuống đầu đối thủ, nổ rất lớn; chiêu cuối mở giáp ngực, 3 loạt × 7 tên lửa tầm nhiệt (nạp đạn giữa loạt, 2026-12-01) bay đường cong ngẫu nhiên lao vào đối thủ, nổ lớn",
+   "{ \"thiet_phu\", new[] { \"n_robot_ban1\", \"n_robot_ban\" } }, // Thần Cơ (HatRobot.cs): đứng giơ tay phải tụ cầu năng lượng ở ổ nắm đấm rồi bắn, tay giật lùi"
+  ]
+ },
+ {
+  "form": "ky_nguyen_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Vong Kỵ Nhi",
+  "hero_id": "tam_kiem",
+  "hero_name": "Vong Kỵ",
+  "title": "Kỵ sĩ cổ đại bị nguyền",
+  "rarity": "epic",
+  "ult": {
+   "name": "Kiếm Hồn Phục Sinh",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.95,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "a cursed knight with no legs: a tall dark grey bucket helm with a gold rim, rust patches and a cross-shaped visor slit with two angry green eyes, lime-green ghost flames rising from the helm and plates, a gold neck ring, dark armour with gold trim, a torn red cape, an arrow stuck in the arm, a broken rusty sword with a gold ring crossguard and green gem pommel, an open gauntlet, and floating cracked armour shards below",
+  "card_idea": "low-angle close-up of the tall helm, tilted to one side: the cursed knight watches the viewer with an eerie, sinister stare, the green eyes narrowed in the cross-shaped slit, the helm cocked like a ghost studying its prey. Lime-green ghost flames lick up from the top of the helm, kept inside the card. The open gauntlet reaches toward the camera on the viewer's right, big and foreshortened, fingers curling to clutch. The broken sword hangs low on the left, its green gem pommel showing.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ky_nguyen_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\ky_nguyen_1_the.png",
+  "stage_fx_notes": [
+   "{ \"tam_kiem\", (new[] { \"n_hon_goi1\", \"n_hon_goi\" }, new[] { \"n_hon_kiem1\", \"n_hon_kiem\" }) }, // suất này nay là Vong Kỵ, kỵ sĩ cổ đại bị nguyền (2026-11-16, rig ky_nguyen_<k>, HatHon.cs): giơ kiếm lên trời gọi hồn đồng đội (hình mũ hồn xanh) lao tới đánh (3 / 5 hồn); chiêu cuối tay vuốt dọc lưỡi, phần vá hồn hiện theo tay (mặt nạ cắt của rig), khí hồn hút vào mép vá, giơ kiếm aura bùng, bổ: vệt lửa hồn theo mũi kiếm, nổ hồn lớn",
+   "{ \"tam_kiem\", \"n_hon_chem\" }, // Vong Kỵ (HatHon.cs): lao tới, vung kiếm qua đầu bổ: vệt chém lửa hồn, chớp hồn, lưỡi lửa toé, mảnh giáp rỉ"
+  ]
+ },
+ {
+  "form": "ky_nguyen_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Vong Kỵ",
+  "hero_id": "tam_kiem",
+  "hero_name": "Vong Kỵ",
+  "title": "Kỵ sĩ cổ đại bị nguyền",
+  "rarity": "epic",
+  "ult": {
+   "name": "Kiếm Hồn Phục Sinh",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 0.95,
+     "hits": 3
+    }
+   ]
+  },
+  "look": "a ruined cursed knight with no legs: a rusty bucket helm with a jagged crown-like top and a cross-shaped visor slit with two green eyes, lime-green ghost flames on top, dark armour with gold trim, many arrows and a spearhead stuck in it, a green crack on the chest, a green rune on the arm, a torn red cape with ragged edges, a broken rusty sword with a gold ring crossguard and green gem pommel, and an open gauntlet",
+  "card_idea": "close-up from below, camera tilted hard: the cursed knight rises over the viewer with a vengeful, commanding glare, the green eyes wide and fierce in the cross slit, the jagged crowned helm tilted forward. Tall lime-green ghost flames stream up and back from the helm, inside the card. The broken rusty sword thrusts straight at the camera on the viewer's left, huge and foreshortened, its gold ring crossguard and green gem pommel close to the lens. The arrows stuck in its armour bristle at the shoulders.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ky_nguyen_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\ky_nguyen_2_the.png",
+  "stage_fx_notes": [
+   "{ \"tam_kiem\", (new[] { \"n_hon_goi1\", \"n_hon_goi\" }, new[] { \"n_hon_kiem1\", \"n_hon_kiem\" }) }, // suất này nay là Vong Kỵ, kỵ sĩ cổ đại bị nguyền (2026-11-16, rig ky_nguyen_<k>, HatHon.cs): giơ kiếm lên trời gọi hồn đồng đội (hình mũ hồn xanh) lao tới đánh (3 / 5 hồn); chiêu cuối tay vuốt dọc lưỡi, phần vá hồn hiện theo tay (mặt nạ cắt của rig), khí hồn hút vào mép vá, giơ kiếm aura bùng, bổ: vệt lửa hồn theo mũi kiếm, nổ hồn lớn",
+   "{ \"tam_kiem\", \"n_hon_chem\" }, // Vong Kỵ (HatHon.cs): lao tới, vung kiếm qua đầu bổ: vệt chém lửa hồn, chớp hồn, lưỡi lửa toé, mảnh giáp rỉ"
+  ]
+ },
+ {
+  "form": "thu_phao_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Pháo Giáp Nhi",
+  "hero_id": "ung_thep",
+  "hero_name": "Pháo Giáp",
+  "title": "Thú giáp pháo công thành",
+  "rarity": "epic",
+  "ult": {
+   "name": "Lôi Pháo Đại Cầu",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.7
+    },
+    {
+     "k": "buff",
+     "stat": "atk",
+     "v": 0.25,
+     "turns": 2
+    }
+   ]
+  },
+  "look": "a low armoured siege beast on four blocky legs: pale silver plates with gold trim, a round knight helmet head with a T-shaped dark visor, big gold eyes with black pupils, two curved horns with gold inner edges and a gold crest, a big box-shaped silver cannon on its back with a gold arched muzzle, two small gold winged ornaments, a gold ring emblem, a gold sun-wheel medallion, layered tail plates and gold claws",
+  "card_idea": "low, tilted close-up of the helmet head with the back cannon right above it: the siege beast takes aim with a focused, narrow squint, one gold eye almost shut behind the T visor, the other locked on the viewer, the head held low and steady. The gold arched muzzle of the cannon swings over its head toward the camera on the viewer's right, big and foreshortened, its opening aimed at the lens. The horns and gold crest stay inside the card. A few tiny ink-outlined rockets pop from the muzzle.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thu_phao_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\thu_phao_1_the.png",
+  "stage_fx_notes": [
+   "{ \"ung_thep\", (new[] { \"n_phao_mua1\", \"n_phao_mua\" }, new[] { \"n_phao_cau1\", \"n_phao_cau\" }) }, // suất này nay là Pháo Giáp, thú giáp pháo (2026-11-17, rig thu_phao_<k>, HatPhao.cs): nòng chĩa trời bắn liền 5 quả bay vòng cung, nổ giữa trời trước / trên đầu đối thủ, mỗi quả nở 2 / 3 tên lửa nhỏ homing (bản 2 2026-12-01); chiêu cuối gồng tụ cầu năng lượng rất lớn ở họng pháo, bắn, nổ lớn, giật điện",
+   "{ \"ung_thep\", new[] { \"n_phao_ban1\", \"n_phao_ban\" } }, // Pháo Giáp (HatPhao.cs): đứng nâng nòng bắn một quả đạn sắt vòng cung, nổ lửa"
+  ]
+ },
+ {
+  "form": "thu_phao_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Pháo Giáp",
+  "hero_id": "ung_thep",
+  "hero_name": "Pháo Giáp",
+  "title": "Thú giáp pháo công thành",
+  "rarity": "epic",
+  "ult": {
+   "name": "Lôi Pháo Đại Cầu",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 2.7
+    },
+    {
+     "k": "buff",
+     "stat": "atk",
+     "v": 0.25,
+     "turns": 2
+    }
+   ]
+  },
+  "look": "a bigger armoured siege beast on four blocky legs: pale silver armour with gold trim and gold rivets, a round knight helmet head with a T-shaped visor and narrow gold eyes, two tall pale horns edged in gold and a gold crest, heavy square shoulder plates, a larger box-shaped silver cannon on its back with a gold arched muzzle, two small gold winged ornaments, a gold sun-wheel medallion, layered tail plates and gold claws",
+  "card_idea": "close-up from below with a strong tilt: the siege beast lowers its horns and charges with a stern, unstoppable battle glare, the narrow gold eyes hard behind the T visor, the helmet pushed forward. One armoured front foot stomps toward the camera on the viewer's left, huge and foreshortened, gold claws spread. The big cannon on its back looms above the head, its gold arched muzzle aimed at the viewer, one round ink-outlined cannonball just leaving it. The tall horns stay inside the card.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thu_phao_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\thu_phao_2_the.png",
+  "stage_fx_notes": [
+   "{ \"ung_thep\", (new[] { \"n_phao_mua1\", \"n_phao_mua\" }, new[] { \"n_phao_cau1\", \"n_phao_cau\" }) }, // suất này nay là Pháo Giáp, thú giáp pháo (2026-11-17, rig thu_phao_<k>, HatPhao.cs): nòng chĩa trời bắn liền 5 quả bay vòng cung, nổ giữa trời trước / trên đầu đối thủ, mỗi quả nở 2 / 3 tên lửa nhỏ homing (bản 2 2026-12-01); chiêu cuối gồng tụ cầu năng lượng rất lớn ở họng pháo, bắn, nổ lớn, giật điện",
+   "{ \"ung_thep\", new[] { \"n_phao_ban1\", \"n_phao_ban\" } }, // Pháo Giáp (HatPhao.cs): đứng nâng nòng bắn một quả đạn sắt vòng cung, nổ lửa"
+  ]
+ },
+ {
+  "form": "vua_may_1",
+  "form_index": 1,
+  "form_count": 2,
+  "form_name": "Nhật Hoàng Tử",
+  "hero_id": "kim_nghe",
+  "hero_name": "Nhật Vương",
+  "title": "Vua robot quyền trượng Mặt Trời",
+  "rarity": "legend",
+  "ult": {
+   "name": "Nhật Thực Thiên Giáng",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 3
+    },
+    {
+     "k": "status",
+     "id": "burn",
+     "turns": 3,
+     "v": 0.08,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a small robot king: a round grey head with big round amber eyes, slanted dark brows, a nose dot and a tiny line mouth, a gold crown with a red gem, a pearl-set gold halo behind the head, four small white-and-yellow feathered wings with metal joints, a grey body with gold armour, gauntlets and boots, a red cape with a globe ornament, a blue shoulder sash with a gold gear, and a gold scepter topped with an orange-rayed sun",
+  "card_idea": "low-angle close-up bust, camera tilted: the round grey head turned three-quarter toward the viewer with a smug, commanding glare, one brow raised, the other lowered, the tiny mouth set in a confident smirk. The gold crown is slightly tilted and the pearl halo ring sits behind the head, fully inside the card. The sun scepter is held diagonally across the front of the card, its sun top close to the camera beside the face. The other gold gauntlet punches toward the viewer on the viewer's right, big and foreshortened. Two small wings flare behind the shoulders; the red cape and globe ornament show at one shoulder.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\vua_may_1_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\vua_may_1_the.png",
+  "stage_fx_notes": [
+   "{ \"kim_nghe\", (new[] { \"n_vua_tia1\", \"n_vua_tia\" }, new[] { \"n_vua_nhat1\", \"n_vua_nhat\" }) }, // suất này nay là Nhật Vương, vua robot quyền trượng Mặt Trời (2026-11-17, rig vua_may_<k>, HatVua.cs): ba hành tinh xếp cột trên đầu đối thủ, Mặt Trời lên đỉnh, tia giáng xuống, nổ mặt trời; chiêu cuối bay lên, nhật thực (màn tối), ba thiên thạch nện, cú cuối rất lớn",
+   "{ \"kim_nghe\", new[] { \"n_vua_an1\", \"n_vua_an\" } }, // Nhật Vương (HatVua.cs): \"Nhật Ấn\", đứng vụt trượng nện đất, đường lửa chạy tới đối thủ, ấn + cột năng lượng"
+  ]
+ },
+ {
+  "form": "vua_may_2",
+  "form_index": 2,
+  "form_count": 2,
+  "form_name": "Nhật Vương",
+  "hero_id": "kim_nghe",
+  "hero_name": "Nhật Vương",
+  "title": "Vua robot quyền trượng Mặt Trời",
+  "rarity": "legend",
+  "ult": {
+   "name": "Nhật Thực Thiên Giáng",
+   "effects": [
+    {
+     "k": "dmg",
+     "mult": 3
+    },
+    {
+     "k": "status",
+     "id": "burn",
+     "turns": 3,
+     "v": 0.08,
+     "on": "foe"
+    }
+   ]
+  },
+  "look": "a robot king in full majesty: a grey metal face with a big curled grey moustache and a long pointed beard, narrow yellow eyes under heavy brows, a tall gold castle-tower crown with a laurel wreath and white pearls, four large spread white-and-yellow feathered wings on grey metal frames, gold armour over a grey body, gold gauntlets and boots, a red cape with a globe ornament, a blue shoulder sash with a gold gear, and a gold sun-topped scepter",
+  "card_idea": "close-up from below, camera tilted: the bearded robot king looks down at the viewer with a stern, imperious glare, the narrow yellow eyes hard under heavy brows, the moustache set firm, the tower crown upright. All four great wings spread wide behind, framing the head, which stays in the centre away from the top corners. It thrusts the sun scepter straight at the camera on the viewer's left, its sun top huge and foreshortened near the lens. The gold gauntlet is clenched at the chest on the right; the red cape and globe ornament show at one shoulder.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\vua_may_2_game.png",
+  "card": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\tai_ve\\vua_may_2_the.png",
+  "stage_fx_notes": [
+   "{ \"kim_nghe\", (new[] { \"n_vua_tia1\", \"n_vua_tia\" }, new[] { \"n_vua_nhat1\", \"n_vua_nhat\" }) }, // suất này nay là Nhật Vương, vua robot quyền trượng Mặt Trời (2026-11-17, rig vua_may_<k>, HatVua.cs): ba hành tinh xếp cột trên đầu đối thủ, Mặt Trời lên đỉnh, tia giáng xuống, nổ mặt trời; chiêu cuối bay lên, nhật thực (màn tối), ba thiên thạch nện, cú cuối rất lớn",
+   "{ \"kim_nghe\", new[] { \"n_vua_an1\", \"n_vua_an\" } }, // Nhật Vương (HatVua.cs): \"Nhật Ấn\", đứng vụt trượng nện đất, đường lửa chạy tới đối thủ, ấn + cột năng lượng"
+  ]
+ }
+]

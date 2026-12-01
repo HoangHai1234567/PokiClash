@@ -6,6 +6,7 @@
   "benchMana": 10,
   "maxMana": 100,
   "maxRage": 100,
+  "ragePerTurn": 10,
   "rageOnAttack": 10,
   "rageOnHit": 80,
   "critBase": 0.05,

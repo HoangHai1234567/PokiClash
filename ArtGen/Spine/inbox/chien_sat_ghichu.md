@@ -176,3 +176,31 @@ rộng hơn mào gốc sang trái (mảnh lưới 4 xương, gắn kiểu `gan_g
   khi soi: (1) ảnh `needle_0` là giọt nhọn chỉ chiếm 27 % bề ngang khung ảnh → kim thành vệt mảnh; (2) xếp ngang trên đầu mà cùng chĩa về
   đối thủ thì chồng thành dải xám như khói; xếp cột dọc sau lưng thì đè lên mũ, mào. Bản giữ: QUẠT kim xoè quanh tâm sau đầu, cao hơn đỉnh
   mào, mũi chĩa ra ngoài; lúc phóng mỗi kim lùi lấy đà và xoay mũi về đích rồi lao; chỗ găm theo độ cao của kim.
+
+## 8. Chiêu mana đổi thành TRIỆU HỒI GIÁO MINI (2026-12-01)
+
+- Người dùng chê bản ném giáo: "nhìn không hợp lý, hold giáo rung rung xong giáo lại lao vào kẻ địch, không có động tác ném". Muốn: tướng làm
+  động tác triệu hồi (giơ giáo / chỉ giáo về đối thủ, giáo vẫn trong tay), các thanh giáo mini hiện ra rồi bay vào kẻ địch, khi bay có vệt
+  xám mờ ở đuôi giáo, nhạt, mờ dần; cả hai dạng (dạng 2 nhiều giáo hơn).
+- Rig (`chien_sat_rig.py`, clip `cast`, mốc `C_*` đầu file): bỏ hẳn giáo bay (xương `far`, `fly_0`, `ten_0`, slot `giao_bay`; xuất `far=()`,
+  không còn `farAim`), giáo gắn tay luôn hiện. Hai nhịp:
+  | giây | động tác | nguồn |
+  |---|---|---|
+  | 0 → 0,22 | vung giáo tới, thụp người lấy đà, ngả ra sau | skill_01_2 0 → 0,20 |
+  | 0,22 → 0,38 | bật lên, giáo dựng cao (họ nhảy bậc 0,40 → 0,467 trong 1 khung: thay bằng pha 0,16 s) | skill_01_2 0,20 → 0,467 |
+  | 0,38 → 0,58 | giữ giơ, lún nhẹ (không run), mào lay; `trieu_hoi` 0,31 | skill_01_2 0,467 |
+  | 0,58 → 0,71 | bổ giáo xuống CHỈ về đối thủ (4 khung), mũi giáo 20° chếch lên (góc thế giới), chồm tới quá đà, mào quật; `chi` 0,58, `phong` 0,69 | pha → skill_01_1 0,50 |
+  | 0,71 → C_HET | giữ thế chỉ có trôi (skill_01_1 0,50 → 0,66) | |
+  | C_HET → hết | về idle | |
+  `trung` 0,89 (giáo mini đầu găm). Dạng 1: 3 giáo, C_HET 1,01, dài 1,49 s; dạng 2: 5 giáo, C_HET 1,15, dài 1,63 s. `game.muzzle` = mũi giáo
+  ở khung trúng (`mieng="mui_giao"`): dạng 1 (312, 220), dạng 2 (341, 228).
+- Soi: `rig/soi_cast.png` (cả hai dạng), runtime thật `rig/that/cast.jpg`, cận `rig/that/can_cast*/cast.jpg`; bước xoay lớn nhất (30/s) dưới
+  40°, runtime 60/s không bước nào quá 180° (lớn nhất 19°/khung ở bắp tay lúc bật lên); nối idle 0 px.
+- Hiệu ứng (`Assets/01 Script/Game/Battle/HatGiao.cs`, `NGiaoNem`, giữ mã `n_giao_nem1` / `n_giao_nem` nên không phải sửa StageView,
+  HatNuoc): giáo mini vẽ bằng mảng liền có viền mực (cán, lưỡi lá, sống bạc) + tua đỏ (ảnh tuft), màu lấy từ ảnh giáo của rig, dài 0,42 / 0,46
+  chiều cao tướng. Tách ra từ mũi giáo đang giơ (0,31 + 0,06 / 0,03 s mỗi giáo), đứng thành HÀNG XIÊN trước – trên đầu (hướng hàng ≈ vuông góc
+  hướng bắn pha chiều ngang, giữa nhô về đối thủ); quay mũi về đối thủ cùng nhịp tướng bổ giáo (0,58 → 0,69); phóng lần lượt (gần đối thủ
+  trước, cách 0,07 s), lùi lấy đà 20 % rồi bay nhanh dần, giáo đầu găm đúng giờ trúng; vệt xám nhạt (3 dải chồng α 0,16, thuôn, dài tối đa
+  1,5 giáo) sau đuôi, rút về khi găm; găm thì lưỡi ngập trong thân, cán + tua rung tắt dần rồi tan. Mỗi giáo găm: bông va chạm, chớp sắt, tia,
+  dăm (`GiaoTrung`); giáo sau nhịp trúng phụ (`KmNhip`); giáo cuối thêm vòng sóng, bụi, rung. Xem thử không Unity:
+  scratchpad `giao/xem_vfx.py` (bản chép tay phép tính của code, rig thật làm tướng).

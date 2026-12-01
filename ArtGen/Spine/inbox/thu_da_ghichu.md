@@ -66,12 +66,12 @@ die khung cuối trống; `.atomik` nạp lại khớp bộ vẽ Python (khung 0
 
 | clip | dài | nguồn | diễn |
 |---|---|---|---|
-| appear | 1,75 | tự dựng + skill_03 1,0 → 1,87 | quả cầu hiện dần, LĂN vào từ phía sau (−0,85 chiều cao, lăn không trượt), nảy một lần, bung ra trên không, đáp, há miệng gầm, đứng |
+| appear | 2,00 | tự dựng + dáng co mình skill_03 0,29 | quả cầu hiện dần, LĂN vào từ phía sau (−0,85 chiều cao, lăn không trượt), nảy một lần, chạm đất 0,70, NÉN lấy đà 0,80 → 0,92, đổi bậc sang THÂN CUỘN cùng chỗ cùng cỡ, BUNG duỗi về dáng đứng trong một cú bật (đỉnh 1,04), chạm đất 1,14 nhún, gầm 1,44 → 1,94, về idle (sửa 2026-12-01, mục 6) |
 | idle | 4,0 lặp | idle_01 khung 0 + sóng | thở 1,8 % chu kỳ 2 s (đáy thân), ngực / lưng ngược pha, đầu trễ 0,1 s ±1°, hàm hé, túi họng trễ 0,22 s, bảy pha lê lắc ±1,4° trễ 0,15–0,36 s; vòng hai: túi họng phồng to hơn, KHỊT MŨI (đầu ngẩng 3°, chớp mắt) |
 | walk | 0,73 lặp | run_01 | |
 | attack | 1,15 | skill_01_1 | chồm nửa thân trước, nhích tới 0,2 chiều cao, GIÁNG sừng / cằm xuống đất (bẹp 10 %, nheo mắt), lùi về |
 | cast | 1,50 | skill_02_1 kéo dài | há hàm êm, đầu ngửa, giữ rung hai dáng (tụ), PHUN: đầu giật tới, thân lùi, rồi khép hàm |
-| skill | 2,50 | skill_03 + tự dựng | co mình, đổi QUẢ CẦU (bật 1,12), xoay tại chỗ nhanh dần 2 vòng (nhún), LAO vồng tới đối thủ (0,95 chiều cao, game nắn quãng), NỆN (bẹp 16 %), nảy vồng về chỗ, chạm đất, bung ra đáp đất, gầm |
+| skill | 2,50 | skill_03 + tự dựng | co mình, đổi QUẢ CẦU (bật 1,12), xoay tại chỗ nhanh dần 2 vòng (nhún), LAO vồng tới đối thủ (0,95 chiều cao, game nắn quãng), NỆN (bẹp 16 %), nảy vồng về chỗ, chạm đất bẹp, bung ra thành thân cuộn cùng chỗ rồi duỗi đứng (sửa 2026-12-01, mục 6), đáp, gầm |
 | hit | 0,5 | hit_01 | mắt nhắm như họ |
 | die | 1,72 | die_01 đầu + tự dựng | giật, nhắm mắt, LẬT NGỬA (172°), bảy pha lê bật khỏi lưng rơi xuống đất nảy một lần, bốn chân đạp tắt dần, mờ 0,4 s |
 
@@ -105,3 +105,29 @@ Chưa có bộ hạt Thổ riêng: dùng lại phần đá, bụi của `HatDa`,
 2. Hỏi: thay suất `cao_da` (ải 10)? tên, số dạng (đang một dạng)? Lật ngửa lúc chết (đề xuất đã duyệt) hay gục sấp như con gốc?
 3. Quả cầu to cỡ 1,15 chiều cao thân (theo cỡ quả cầu của họ × 0,92): thu nhỏ nếu thấy to.
 4. Vào game: VFX theo bảng mục 4, heroes.json, menu Unity.
+
+## 6. Sửa appear (2026-12-01, người dùng thử ở màn thử chiêu: "entrance vào đang từ quả bóng sang dạng idle chưa liền nhau, kiểu không liên quan")
+
+- Lỗi: bản cũ đổi quả cầu sang thân bằng đoạn cuối skill_03 của họ (1,0 → 1,87): thân hiện ra lơ lửng TRÊN quả cầu, nhỏ hơn, lệch chỗ, hai hình
+  chồng mờ 2 khung (0,87 → 0,90), rồi bay ngang đáp xuống; xương nhảy tới 40° / khung 60 và bàn chân xa dời 0,27 chiều cao / khung.
+- Sửa (`thu_da_rig.py` f_appear, `than_cuon`, `goc_luc`; mốc `T_NEN_A, T_BUNG_A, T_DAP_A, D_APPEAR`): quả cầu chạm đất rồi NÉN lấy đà trên xương
+  `bong` (bẹp 0,78 dọc, phình 1,07 ngang, đáy vẫn chạm đất, rung nhẹ) → ĐỔI BẬC một khung (0,933) sang thân ở dáng co mình của họ (skill_03 0,29;
+  đầu giữ góc so với cổ như idle, phần ngửa dồn vào cổ nên hàm KHÉP mà đầu vẫn đúng hướng), cùng chỗ, cùng cỡ quả cầu đang nén, mắt nhắm → thân
+  duỗi về dáng đứng (pha đều mọi xương từ dáng cuộn sang dáng đứng; không đi ngược đoạn co mình vì dáng ngồi thụp giữa đoạn đó hở một khe ở
+  ngực) trong một cú bật cao 0,11 (đáy giãn dọc, ngửa nhẹ), mở mắt, chạm đất 1,14 bẹp nảy + thân co lại một phần, pha lê rung trễ, đứng, gầm
+  (cổ cúi + đầu ngửa = há hàm, rung hai dáng) → khop_idle hoà về khung 0 idle. Thân (đang ẩn) chờ sẵn ở dáng cuộn suốt đoạn quả cầu; quả cầu
+  (đã ẩn) giữ nguyên dáng nén trong thế giới sau lúc đổi (bù tỉ lệ đáy, cú bật) nên ở 60 khung/giây không lộ khung méo nào.
+- Sự kiện: cham_dat 0,70, bung 0,92, cham_dat 1,14, gam 1,54 (cũ 0,70 / 0,86 / 1,10; `gam` mới: trận rung màn lúc gầm, StageViewShow.EnterBeats).
+  Các clip khác trùng từng khoá với bản cũ (so theo tên).
+- Đo runtime thật (`mo_xe/chay.py sample ... appear 60`): đổi hình trong một khung, xoay thế giới lớn nhất 22° / khung (chân xa lúc bung),
+  dời lớn nhất 0,065 chiều cao / khung, khung cuối appear trùng khung 0 idle 0,000. `.atomik` 238 KB; bản gộp tiến hoá `thu_da_1_th.atomik`
+  388 KB (gộp lại bằng `doi_tho5_dang2.th("cao_da")`).
+- Chiêu cuối (skill) sửa cùng cách (Claude chính giao, 2026-12-01; hàm dùng chung `bung` trong `thu_da_rig.py`): quả cầu nảy về DỪNG đúng góc
+  −1800° (≡ 0: sừng phải, pha lê trên lưng như thân cuộn; bản cũ dừng −144°) và nằm trên mặt đất (bản cũ để quả cầu lún xuống đất ~0,05 cao
+  từ 1,64 tới 1,70), chạm đất T_VE 1,64 thì BẸP (0,78 / 1,07) → đổi bậc một khung ở T_BUNG 1,70 sang thân cuộn cùng chỗ cùng cỡ → bung duỗi
+  về dáng đứng trong một cú bật (đỉnh 1,83) → chạm đất 1,96 → gầm ngắn 2,08 → 2,40 → idle. Giữ nguyên: dài 2,50, khung trúng 1,20 (hitTimes),
+  mọi sự kiện (cuon 0,32, xoay 0,36, lao 0,86, trung 1,20, cham_dat 1,64, bung 1,70, cham_dat 1,96), khối game, đoạn 0 → 1,64 (trừ góc quay
+  quả cầu lúc nảy về). Đo runtime thật 60 khung/giây từ 1,55 s: đổi hình trong một khung (quả cầu đã ẩn giữ dáng bẹp), xoay lớn nhất
+  21° / khung, dời 0,082 cao / khung (bản cũ: chồng mờ 2 khung, 45° / khung, 0,30 cao / khung); khung cuối trùng khung 0 idle 0,000.
+- Dạng 2 (`thu_da_2`) appear không có quả cầu (rơi từ trên xuống, múa khối): đã soát, nối idle lệch 0, bước lớn nhất 14° / 40 đv mỗi khung 60
+  ở đoạn hoà cuối; không đổi.

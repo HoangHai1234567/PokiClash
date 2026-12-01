@@ -14,8 +14,9 @@
                 vào chỗ, mắt bật sáng, nhún nặng
     attack      skill_01: giơ tay phải hình ra, ổ nắm đấm tụ cầu năng lượng (xương `cau_tay`), bắn, tay + thân giật lùi như họ; đạn do code
     cast        skill_03: hai tay giơ lên trời, lòng bàn tay xoay liên tục, tụ cầu to trên đầu (xương `mieng`), ném xuống; cầu do code
-    skill       skill_04: đứng lên, hai giáp ngực mở, lõi lục giác; phóng 7 tên lửa (sự kiện `phong` + số ống), mỗi quả thân giật nhẹ, đầu
-                đạn tắt; khép ngực. Đường bay homing bezier, nổ: VFX + code
+    skill       skill_04: đứng lên, hai giáp ngực mở, lõi lục giác; phóng 3 loạt × 7 tên lửa (sự kiện `phong` + số ống; 2026-12-01, trước
+                một loạt 7), mỗi quả thân giật nhẹ, đầu đạn tắt; giữa hai loạt nạp đạn (đầu đạn hiện lại từng ống, thân nhún); khép ngực.
+                Đường bay homing bezier, nổ: VFX + code
     hit, die    hit_01; die_01 (mặt nạ rơi, mắt tắt, lõi rỗng) + mờ dần
 
     robot_co_rig.py                         dựng, xuất inbox/robot_co_1/rig/
@@ -783,8 +784,14 @@ def lam_clip(sk, info):
 
     # ---- CHIÊU CUỐI: skill_04 của họ. Đứng lên + hai giáp ngực mở 0–0,45; giữ dáng mở (họ 0,55) mà phóng N_ONG tên lửa cách nhau DT_PH,
     # mỗi quả thân giật lùi nhẹ, đầu đạn đó tắt (lõi đổi sang ảnh ống rỗng, đầu đạn còn lại là slot dau_k); rồi đoạn khép + ngồi về của họ.
-    T_MO, T_PH0, DT_PH = 0.45, 0.62, 0.12
-    T_PH1 = T_PH0 + DT_PH * (N_ONG - 1)
+    # 2026-12-01 (người dùng: "chiêu cuối con cogtitan làm epic hơn, nhiều tên lửa hơn bắn lâu hơn"): N_LOAT loạt × N_ONG quả (trước: một
+    # loạt 7 quả cách 0,12 s), trong loạt cách DT_PH; giữa hai loạt NẠP ĐẠN (DT_NAP): đầu đạn hiện lại lần lượt từng ống theo thứ tự phóng,
+    # thân nhún tới một nhịp như lên đạn. Khung trúng giữ T_PH0 + 0,55 (quả đầu chạm) như cũ.
+    T_MO, T_PH0, DT_PH = 0.45, 0.62, 0.085
+    N_LOAT, DT_NAP = 3, 0.22
+    T_LOAT = DT_PH * (N_ONG - 1) + DT_NAP                 # từ phát đầu loạt này tới phát đầu loạt sau
+    T_PHONG = [T_PH0 + T_LOAT * v + DT_PH * i for v in range(N_LOAT) for i in range(N_ONG)]
+    T_PH1 = T_PHONG[-1]
     T_DONG = T_PH1 + 0.35
     # sau loạt phóng: hoà THẲNG từ dáng giữ (họ 0,55) sang dáng 1,35 của họ trong T_HOA (đoạn 0,62–1,35 của họ là cú giật lùi 177 đơn vị +
     # trả về mà mình không dùng; dồn nó vào 0,15 s thì tay nhảy 140 đơn vị / khung 60), rồi đoạn khép ngực + ngồi về 1,35–2,0 của họ
@@ -808,20 +815,34 @@ def lam_clip(sk, info):
         if mo:
             P.att["P_wuqi1"] = "P_wuqi2"
         for j in range(N_ONG):
-            tj = T_PH0 + DT_PH * THU.index(j)
-            P.alpha[f"dau_{j}"] = 1.0 if (mo and t < tj) else 0.0
+            i = THU.index(j)
+            a_ = 0.0
+            if mo:
+                for v in range(N_LOAT):
+                    tj = T_PH0 + T_LOAT * v + DT_PH * i
+                    # nạp lại (loạt 2, 3): ống hiện đầu đạn sau phát cuối loạt trước 0,04 s + 0,022 s mỗi ống theo thứ tự phóng, mờ vào 0,05 s
+                    tn = -1.0 if v == 0 else T_PH0 + T_LOAT * (v - 1) + DT_PH * (N_ONG - 1) + 0.04 + 0.022 * i
+                    if t < tj:
+                        a_ = 1.0 if tn < 0 else min(1.0, max(0.0, (t - tn) / 0.05))
+                        break
+            P.alpha[f"dau_{j}"] = a_
         kick = 0.0
-        for k in range(N_ONG):
-            tk = T_PH0 + DT_PH * k
+        for tk in T_PHONG:
             if t >= tk:
                 s_ = t - tk
                 kick += math.exp(-s_ / 0.05) * (1 - math.exp(-s_ / 0.012))
-        P.move("bone4", -22.0 * kick, -6.0 * kick)
-        P.rot("bone4", 1.8 * kick)
-    ev = [(0.25, "mo_nguc", "")] + [(T_PH0 + DT_PH * k, "phong", str(THU[k])) for k in range(N_ONG)] + [
+        # nạp đạn: thân nhún tới + cúi nhẹ một nhịp 0,18 s (lên đạn), ngược chiều cú giật của loạt phóng
+        nap = 0.0
+        for v in range(1, N_LOAT):
+            s_ = t - (T_PH0 + T_LOAT * (v - 1) + DT_PH * (N_ONG - 1) + 0.04)
+            if 0 <= s_ < 0.18:
+                nap += math.sin(math.pi * s_ / 0.18)
+        P.move("bone4", -22.0 * kick + 7.0 * nap, -6.0 * kick - 5.0 * nap)
+        P.rot("bone4", 1.8 * kick - 1.6 * nap)
+    ev = [(0.25, "mo_nguc", "")] + [(tk, "phong", str(THU[k % N_ONG])) for k, tk in enumerate(T_PHONG)] + [
         (T_PH0 + 0.55, "trung", ""), (T_DONG + T_HOA + 0.08, "dong_nguc", "")]
     out.append(Clip("skill", D_SK, skill, ev=ev, trung=T_PH0 + 0.55))
-    print(f"  chiêu cuối {D_SK:.2f} s: mở ngực {T_MO:.2f}, phóng {T_PH0:.2f}–{T_PH1:.2f}, khép {T_DONG:.2f}")
+    print(f"  chiêu cuối {D_SK:.2f} s: mở ngực {T_MO:.2f}, {N_LOAT} loạt × {N_ONG} quả, phóng {T_PH0:.2f}–{T_PH1:.2f}, khép {T_DONG:.2f}")
 
     # ---- APPEAR: các bộ phận bay vào theo đường cong bezier bậc hai, lệch nhịp; khớp vào chỗ; mắt bật; nhún nặng
     T_MAT, D_AP = 1.24, 1.75

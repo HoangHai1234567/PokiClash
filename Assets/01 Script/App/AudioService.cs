@@ -25,6 +25,7 @@ namespace PokiClash
         readonly Dictionary<string, AudioClip> music = new Dictionary<string, AudioClip>();
         readonly Dictionary<string, float> lastPlay = new Dictionary<string, float>();
         int next;
+        float[] busy; // giờ thật (unscaled) mỗi kênh tiếng hết phát
         float lastPeg = -1;
         int lastPegVariant = -1;
         string curKey; // bài đang dẫn (null = im)
@@ -83,8 +84,25 @@ namespace PokiClash
             // tiếng lỗi luôn đi kèm rung lỗi (mọi chỗ báo "không được"), kể cả khi tắt âm thanh; tắt rung riêng ở Sổ tay
             if (name == "error" || name == "machineDeny") Haptics.Play(Haptic.UiError);
             if (!Enabled || !clips.TryGetValue(name, out var clip)) return;
-            var s = sources[next];
-            next = (next + 1) % sources.Length;
+            // chọn kênh RẢNH từ kênh kế tiếp; hết kênh rảnh thì lấy kênh sắp hết nhất (2026-12-01: tiếng dài như sét 2 s, nền lốc 1,9 s gối đầu;
+            // xoay vòng mù đè lên kênh còn đang phát thì đổi luôn độ to / cao độ của tiếng cũ giữa chừng)
+            int n = sources.Length;
+            if (busy == null || busy.Length != n) busy = new float[n];
+            float now = Time.unscaledTime;
+            int pick = next;
+            for (int i = 0; i < n; i++)
+            {
+                int j = (next + i) % n;
+                if (busy[j] <= now)
+                {
+                    pick = j;
+                    break;
+                }
+                if (busy[j] < busy[pick]) pick = j;
+            }
+            var s = sources[pick];
+            next = (pick + 1) % n;
+            busy[pick] = now + clip.length / Mathf.Max(0.05f, pitch);
             s.pitch = pitch;
             s.volume = volume * SfxLevel;
             s.PlayOneShot(clip);

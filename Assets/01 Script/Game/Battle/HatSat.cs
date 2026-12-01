@@ -15,7 +15,8 @@
 //   đối thủ, giữ một nhịp rồi vỡ tung (nhịp trúng thứ hai). Khối game của rig bỏ chớp màn của clip cast (chiêu mana không chớp màn như chiêu cuối).
 // - n_sat_vuong1 / n_sat_vuong (chiêu cuối từ 2026-11-29 tối, pose "Vương Miện Kiếm Tinh" người dùng chọn, đứng tại chỗ; bản 2 cùng tối:
 //   tinh thể nhập dần thành mũi kim khổng lồ, xoay, lao vào đối thủ; bản 3: kim là khoan đa giác 6 mặt xoay thật, gió xoắn ốc đồng bộ,
-//   vòng xoáy khí, bụi đất to): xem NSatVuong.
+//   vòng xoáy khí, bụi đất to; bản 4 2026-12-01: tinh thể nhập TỪNG VIÊN MỘT vào một cụm rồi CHỚP TRẮNG thành khối lớn, bỏ mọi vòng elip mờ
+//   quanh khối, lùi lấy đà rồi lao nhanh có lực, cú cắm khựng sân qua Khung): xem NSatVuong.
 //   n_sat_dap* (nhảy đè) không còn dùng vì rig đã bỏ clip skill_land.
 // - n_sat_tong (đòn thường, tướng lao tới): chỗ vỏ tinh thể tông vào thân đối thủ: chớp, tia bạc, dăm tinh thể, bụi dưới chân.
 // Chỗ, cỡ, góc ảnh và hướng mũi từng viên lúc ẩn là số đo trên rig đã xuất (phần của chiều cao KHAI cho game, x về phía trước, y lên; độ,
@@ -519,16 +520,31 @@ namespace PokiClash
         // tinh thể merge 1 sau đó thành 1 mũi kim tinh thể rất to rồi có animation tinh thể đó xoay cực nhanh, tạo ra kiểu gió xoáy xung quanh rồi
         // lao thẳng vào đối thủ làm bụi đất bắn ra"; bản 1 là mưa kiếm + tinh thể khổng lồ rơi từ trời):
         // - BÁNH XE tinh thể (ảnh tinh thể của rig; dạng 1 năm viên, dạng 2 tám viên) hiện sau lưng lúc bay lên, quay nhanh dần;
-        // - NHẬP: từng viên rời vành bay vào điểm trước mặt trên cao, mỗi viên tới thì loé nhỏ và MŨI KIM tinh thể ở đó dài thêm; viên cuối nhập xong
-        //   thì LOÉ LỚN tỏa ra (sao chớp kem, tia bạc tỏa tròn, vòng nở; không chớp màn);
-        // - XOAY: mũi kim chĩa vào đối thủ, xoay cực nhanh (mặt tinh thể nhấp nháy, vệt gió quấn xoắn ốc quanh thân, lốc khí bọc ngoài, bụi cuốn dưới);
+        // - NHẬP: từng viên rời vành bay vào điểm trước mặt trên cao;
+        // - XOAY: mũi kim chĩa vào đối thủ, xoay cực nhanh (mặt tinh thể nhấp nháy, vệt gió quấn xoắn ốc quanh thân, bụi cuốn dưới);
         // - LAO thẳng vào đối thủ đúng giờ trúng: bụi đất bắn tung (nổ đất, vòng bụi, hố, đá văng, dăm tinh thể), cắm lại một nhịp, loé rồi vỡ.
+        // Bản 4 (2026-12-01, người dùng xem màn thử chiêu):
+        // - NHẬP TỪNG CÁI MỘT: viên sau chỉ rời vành khi viên trước đã tới (trước: hai viên bay chồng giờ, kim dài dần từ viên đầu); nhịp nhanh
+        //   dần (viên cuối bay bằng nửa giờ viên đầu), mỗi viên tới thì loé nhỏ và CẮM vào một CỤM tinh thể ở chỗ nhập (cụm rung mạnh dần);
+        //   viên cuối tới, cụm nén 2–3 khung rồi CHỚP TRẮNG (sao chớp trắng, mảng trắng phẳng, chớp màn trắng nhẹ, tia bạc) và hiện KHỐI tinh thể
+        //   lớn (khoan) trắng rồi lên màu, bật cỡ 0,7 → 1,12 → 1. Viên cuối tới ~1,24 s (gần sự kiện `bat` của clip).
+        // - BỎ mọi vòng elip mờ quanh khối tinh thể: vòng xoáy khí ở mũi khoan (vòng dẹt xám mờ người dùng chụp được lúc bay), vòng nở lúc nhập
+        //   xong, vòng nở lúc vỡ (vòng bụi trên đất ToVong và vòng bạc của bánh xe lúc hiện vẫn giữ).
+        // - LAO NHANH, CÓ LỰC: lùi lấy đà 0,16 s (khoan lùi 0,16 dài, nén dọc trục, rung mạnh dần) → phóng trong 0,15 s (trước 0,24 s) tăng tốc
+        //   (u²), giãn dọc trục 1,3 lần, bóng nhoè dày, vệt tốc độ; cắm XUYÊN quá chỗ cắm 0,1 dài rồi bật về, KHỰNG sân (Khung → StageView.Freeze,
+        //   0,13 / 0,16 s), rung 1,0, nứt đất, bụi đất to hơn.
         static readonly int[] VmE1 = { 3, 4, 1, 0, 7 };            // mục trong bảng Tt1* làm ảnh bánh xe dạng 1
         static readonly int[] VmE2 = { 0, 2, 3, 4, 5, 6, 7, 9 };   // dạng 2
         // khoan tinh thể (bản 3): mặt cắt dọc trục (phần chiều dài, đuôi -0,5 → mũi 0,5) và bán kính tương đối; ba tông tím phẳng của mặt
         static readonly float[] KhoanS = { -0.5f, -0.36f, 0.1f, 0.5f }, KhoanR = { 0.5f, 1f, 0.8f, 0f };
         static readonly Color[] KhoanC = { C(222, 226, 250), C(176, 168, 222), C(128, 120, 190) };
         static readonly Color KhoanRanh = C(92, 84, 150);   // rãnh xoắn của khoan
+        // chớp trắng lúc nhập xong (bản 4): mực, thép nhạt, trắng lam, trắng, trắng (KmChop vẽ hai lớp trong cùng là cols[3], cols[4])
+        static readonly Color[] SatTrang = { C(43, 33, 24), C(196, 204, 236), C(232, 236, 252), C(255, 255, 255), C(255, 255, 255) };
+        static readonly Color SatChopManC = new Color(1f, 1f, 1f, 0.3f);   // chớp màn trắng nhẹ lúc nhập xong
+
+        // KHỰNG SÂN do lớp hạt xin (StageView gắn = Freeze: giữ max, tối đa 0,2 s thật). 2026-12-01: cú cắm của chiêu cuối Thiết Tinh
+        public System.Action<float> Khung;
 
         public float NSatVuong(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int dang)
         {
@@ -547,15 +563,29 @@ namespace PokiClash
             float sh = L - 1.95f;                         // giờ trúng khác 1,95 thì dời cả bảng
             float goc = T;
             int n = E.Length;
-            float tHien = 0.36f + sh, tGop = 0.62f + sh, gap = d1 ? 0.09f : 0.07f;
-            const float BayGop = 0.12f;
-            float tDu = tGop + (n - 1) * gap + BayGop;    // viên cuối nhập xong
-            float tPhong = L - 0.24f;                     // mũi kim rời chỗ lao
+            float tHien = 0.36f + sh, tGop = 0.5f + sh;
+            float tNhap = 1.24f + sh;                     // viên cuối nhập xong (gần sự kiện `bat` 1,27 của clip)
+            float tDu = tNhap + 0.05f;                    // cụm nén 2–3 khung rồi CHỚP TRẮNG thành khối tinh thể lớn
+            // NHẬP TỪNG CÁI MỘT: viên j rời vành lúc tRoi[j], bay tBay[j] giây; viên sau rời đúng lúc viên trước tới; nhịp nhanh dần (giờ bay giảm
+            // theo cấp số, viên cuối bằng nửa viên đầu): dạng 2 (8 viên) ~0,13 → 0,065 s, dạng 1 (5 viên) ~0,18 → 0,09 s
+            var tRoi = new float[n];
+            var tBay = new float[n];
+            float tong = 0;
+            for (int j = 0; j < n; j++) tong += Mathf.Pow(0.5f, j / Mathf.Max(1f, n - 1));
+            for (int j = 0; j < n; j++)
+            {
+                tBay[j] = (tNhap - tGop) * Mathf.Pow(0.5f, j / Mathf.Max(1f, n - 1)) / tong;
+                tRoi[j] = j == 0 ? tGop : tRoi[j - 1] + tBay[j - 1];
+            }
+            float tPhong = L - 0.15f;                     // mũi kim rời chỗ lao (bản 4: bay 0,15 s, trước 0,24)
+            float tLui = tPhong - 0.16f;                  // lùi lấy đà
             float R = (d1 ? 0.72f : 0.8f) * casterH;
             float CS = d1 ? 1.1f : 1.6f;   // phóng ảnh tinh thể (dạng 2 cỡ gốc nhìn như vầng gai nhỏ; ảnh dạng 1 vốn to, phóng 1,6 thì đè kín thân)
             var C = casterFeet + new Vector2(-dir * 0.04f * casterH, -(d1 ? 0.62f : 0.68f) * casterH);
             if (C.y - R < 26) R = Mathf.Max(0.35f * casterH, C.y - 26);
-            var da = new bool[n];
+            var da = new bool[n];                         // đã rời vành
+            var toi = new float[n];                       // giờ (kể từ lúc gọi) viên j cắm vào cụm; âm: chưa tới
+            for (int j = 0; j < n; j++) toi[j] = -1;
             float Quay(float a) => 90 + 200 * a + 330 * a * a;           // góc quay bánh xe (độ), nhanh dần
             float Delta(int e) => flip ? -A[e] - (180 - G[e]) : A[e] - G[e]; // góc ảnh so với hướng mũi (như SatTinh)
             Vector2 ViTri(int j, float a, out float tipUi)
@@ -573,28 +603,47 @@ namespace PokiClash
             var tipV = (foeBody - M).normalized;
             float tipUiK = Mathf.Atan2(-tipV.y, tipV.x) * Mathf.Rad2Deg;
             var perp = new Vector2(-tipV.y, tipV.x);
-            int eB = d1 ? 3 : 2;
-            var spB = SatSprite(ma, Anh[K[eB]]);
             float dai = Mathf.Max((d1 ? 0.85f : 1.05f) * tH, (d1 ? 0.85f : 1.05f) * casterH);
-            float k0 = dai / Mathf.Max(1e-3f, Mathf.Max(Sz[eB].x, Sz[eB].y));
-            float hB = Sz[eB].y * k0, stB = Sz[eB].x / Mathf.Max(1e-3f, Sz[eB].y), delB = Delta(eB);
             var camTam = foeBody - tipV * (0.28f * dai);                  // tâm mũi kim lúc cắm (mũi xuyên qua thân một chút)
-            int nGop = 0;
-            float tGopCuoi = -1;
+            var camSau = camTam + tipV * (0.1f * dai);                    // cắm xuyên quá 0,1 dài rồi bật về camTam
+            var Mlui = M - tipV * (0.16f * dai);                          // chỗ lùi lấy đà
+            // CỤM lúc nhập: chỗ cắm của viên j quanh M (xoắn ốc góc vàng, dẹt dọc trục mũi kim), góc lệch nhẹ quanh hướng mũi
+            var cumO = new Vector2[n];
+            var cumG = new float[n];
+            for (int j = 0; j < n; j++)
+            {
+                float rr = 0.16f * dai * Mathf.Sqrt((j + 0.5f) / n), th = j * 2.4f;
+                cumO[j] = tipV * (Mathf.Cos(th) * rr * 1.3f) + perp * (Mathf.Sin(th) * rr * 0.8f);
+                cumG[j] = (j % 2 == 0 ? 1 : -1) * U(4, 14);
+            }
+            int nToi = 0;
+            float tToiCuoi = -9;
             Vector2 TamKim(float t)                                       // t: giây kể từ lúc gọi
             {
-                if (t < tPhong) return M + perp * (Mathf.Sin(t * 47) * (t > tDu ? 2.5f : 0.8f));
-                if (t < L) { float u = Mathf.Clamp01((t - tPhong) / (L - tPhong)); return Vector2.LerpUnclamped(M, camTam, u * u); }
-                return camTam + perp * (t < L + 0.2f ? Mathf.Sin(t * 70) * 4 * (1 - (t - L) / 0.2f) : 0);
+                if (t < tLui) return M + perp * (Mathf.Sin(t * 47) * (t > tDu ? 2.5f : 0.8f));
+                if (t < tPhong)                                           // lùi lấy đà, rung mạnh dần
+                {
+                    float u = Mathf.Clamp01((t - tLui) / (tPhong - tLui));
+                    return Vector2.Lerp(M, Mlui, EaseOut(u)) + perp * (Mathf.Sin(t * 61) * (2.5f + 3f * u));
+                }
+                if (t < L) { float u = Mathf.Clamp01((t - tPhong) / (L - tPhong)); return Vector2.LerpUnclamped(Mlui, camSau, u * u); }
+                float v = t - L;                                          // cắm xuyên rồi bật về, rung tắt dần
+                return Vector2.Lerp(camSau, camTam, EaseOut(Mathf.Clamp01(v / 0.1f))) + perp * (v < 0.25f ? Mathf.Sin(t * 70) * 5 * (1 - v / 0.25f) : 0);
             }
+            // dài khoan: hiện lúc chớp trắng, bật cỡ 0,7 → 1,12 → 1 trong 0,16 s
             float DaiKim(float t)
             {
-                float f = Mathf.Clamp01(nGop / (float)n);
-                float g = tGopCuoi > 0 ? EaseOut(Mathf.Clamp01((t - tGopCuoi) / 0.08f)) : 1;  // mỗi lần nhập: dài thêm êm trong 0,08 s
-                float f0 = Mathf.Clamp01((nGop - 1) / (float)n);
-                float dl = Mathf.Lerp(0.25f + 0.75f * f0, 0.25f + 0.75f * f, g);
-                float puls = t > tDu && t < tDu + 0.12f ? 1 + 0.12f * Mathf.Sin((t - tDu) / 0.12f * Mathf.PI) : 1;
-                return dai * dl * puls;
+                float u = (t - tDu) / 0.16f;
+                if (u < 0) return 0.7f * dai;
+                return dai * (u < 0.5f ? 0.7f + 0.42f * EaseOut(u / 0.5f) : 1.12f - 0.12f * SmoothStep(0.5f, 1, u));
+            }
+            // giãn dọc trục: nén lúc lùi lấy đà, giãn 1,3 lần lúc lao (cảm giác tốc độ), về 1 sau cú cắm
+            float KeoKim(float t)
+            {
+                if (t < tLui) return 1;
+                if (t < tPhong) return 1 - 0.12f * EaseOut(Mathf.Clamp01((t - tLui) / (tPhong - tLui)));
+                if (t < L) return 0.88f + 0.42f * SmoothStep(0, 0.35f, Mathf.Clamp01((t - tPhong) / (L - tPhong)));
+                return Mathf.Lerp(1.3f, 1, EaseOut(Mathf.Clamp01((t - L) / 0.08f)));
             }
             // KHOAN TINH THỂ: khối 6 mặt (đuôi vát, thân thon dần, mũi nhọn) nhìn ngang; mỗi mặt một tông tím phẳng có viền mực; quay = các mặt
             // trượt vòng quanh trục (mặt quay ra phía người xem thì vẽ, xếp từ sau ra trước). Góc quay chung cho kim và gió (QuayK)
@@ -604,9 +653,10 @@ namespace PokiClash
                 float tang = x <= 0 ? 0 : x < 0.3f ? x * x / 0.6f : x - 0.15f;   // tốc tăng 3 → 18 rad/s trong 0,3 s sau khi nhập xong
                 return 3 * t + 15 * tang;
             }
-            void VeKhoan(Vector2 tam, float dl, float quay, float a, float lay, float sang = 0)
+            // sang: 0 → 1 pha màu mặt về TRẮNG (chớp trắng lúc hiện, loé trước khi vỡ); keo: giãn dọc trục (bề dày giữ theo dl)
+            void VeKhoan(Vector2 tam, float dl, float quay, float a, float lay, float sang = 0, float keo = 1)
             {
-                float R0 = 0.15f * dl;
+                float R0 = 0.15f * dl, dk = dl * keo;
                 const int NM = 8;
                 float buoc = 6.2832f / NM;
                 for (int lan = 0; lan < 2; lan++)              // lượt 0: mặt nghiêng (cos nhỏ) vẽ trước, lượt 1: mặt chính diện
@@ -616,10 +666,10 @@ namespace PokiClash
                         if (cm <= 0 || (lan == 0) != (cm < 0.6f)) continue;
                         int s0 = mp.Count;
                         for (int k = 0; k < KhoanS.Length; k++)
-                            mp.Add(tam + tipV * (KhoanS[k] * dl) + perp * (KhoanR[k] * R0 * Mathf.Sin(a0)));
+                            mp.Add(tam + tipV * (KhoanS[k] * dk) + perp * (KhoanR[k] * R0 * Mathf.Sin(a0)));
                         for (int k = KhoanS.Length - 1; k >= 0; k--)
-                            mp.Add(tam + tipV * (KhoanS[k] * dl) + perp * (KhoanR[k] * R0 * Mathf.Sin(a1)));
-                        MSolid(Front, lay + 0.01f * (lan * NM + i), s0, 2 * KhoanS.Length, Color.Lerp(KhoanC[i % 3], KhoanC[0], sang), a, 2f);
+                            mp.Add(tam + tipV * (KhoanS[k] * dk) + perp * (KhoanR[k] * R0 * Mathf.Sin(a1)));
+                        MSolid(Front, lay + 0.01f * (lan * NM + i), s0, 2 * KhoanS.Length, Color.Lerp(KhoanC[i % 3], Color.white, sang), a, 2f);
                     }
                 // ba RÃNH XOẮN chạy dọc thân như mũi khoan: góc rãnh = góc quay + xoắn theo chiều dài; chỉ vẽ đoạn ở nửa quay ra người xem
                 for (int r = 0; r < 3; r++)
@@ -631,9 +681,9 @@ namespace PokiClash
                         float sx = Mathf.Lerp(-0.34f, 0.44f, k / 12f);
                         float th = quay + r * 2.0944f + 7.5f * sx;
                         float rr = RKhoan(sx) * R0 * 1.01f;
-                        var pt = tam + tipV * (sx * dl) + perp * (rr * Mathf.Sin(th));
+                        var pt = tam + tipV * (sx * dk) + perp * (rr * Mathf.Sin(th));
                         bool thay = Mathf.Cos(th) > 0.08f;
-                        if (thay && co) DoanKhoan(truoc, pt, Mathf.Max(1.6f, 0.022f * dl), KhoanRanh, a, lay + 0.3f);
+                        if (thay && co) DoanKhoan(truoc, pt, Mathf.Max(1.6f, 0.022f * dl), Color.Lerp(KhoanRanh, Color.white, 0.8f * sang), a, lay + 0.3f);
                         truoc = pt;
                         co = thay;
                     }
@@ -660,7 +710,7 @@ namespace PokiClash
             {
                 Shake?.Invoke(0.12f * manh);
                 Ring(C, 0.3f, 0.2f * casterH, 1.1f * R, SatBac, 0.5f, Back, 31);
-                var pw = new P { pos = C, group = Back, life = tDu - tHien + 0.05f };
+                var pw = new P { pos = C, group = Back, life = tNhap - tHien + 0.05f };
                 pw.draw = (q, kk, buf) =>
                 {
                     float a = q.age, hien = Mathf.Clamp01(a / 0.15f);
@@ -688,12 +738,12 @@ namespace PokiClash
                 Spark(from, v.normalized, v.magnitude, U(0.3f, 0.42f), U(5, 8), 0, Front, 1.2f);
             });
 
-            // NHẬP từng viên: rời vành (ảnh, góc lúc rời), bay nhanh dần vào chỗ mũi kim, xoay dần theo hướng mũi kim; tới: loé nhỏ, kim dài thêm
+            // NHẬP TỪNG CÁI MỘT: viên rời vành (ảnh, góc lúc rời), bay nhanh dần (u²) vào chỗ cắm của nó trong cụm, xoay dần theo hướng mũi kim, co còn
+            // 0,55; tới: loé nhỏ trắng, tia bạc, rung nhỏ, viên đứng lại trong CỤM
             for (int j = 0; j < n; j++)
             {
                 int jj = j;
-                float tl = tGop + j * gap;
-                At(tl, () =>
+                At(tRoi[j], () =>
                 {
                     da[jj] = true;
                     int e = E[jj];
@@ -701,52 +751,87 @@ namespace PokiClash
                     var p0 = ViTri(jj, T - (goc + tHien), out float tip0);
                     float h = Sz[e].y * casterH * CS, w = Sz[e].x * casterH * CS, del = Delta(e), st = w / Mathf.Max(1e-3f, h);
                     if (!sp) return;
-                    var pg = new P { pos = p0, group = Front, life = BayGop };
+                    var dich = M + cumO[jj];
+                    float tipD = tipUiK + cumG[jj];
+                    var pg = new P { pos = p0, group = Front, life = tBay[jj] };
                     pg.draw = (q, kk, buf) =>
                     {
                         float u = kk * kk;
-                        var pos = Vector2.Lerp(p0, M, u);
-                        float tip = tip0 + Mathf.DeltaAngle(tip0, tipUiK) * EaseOut(kk);
+                        var pos = Vector2.Lerp(p0, dich, u);
+                        float tip = tip0 + Mathf.DeltaAngle(tip0, tipD) * EaseOut(kk);
                         float co = 1 - 0.45f * u;                                       // co lại khi nhập
-                        Put(buf, Front, 45.6f, sp, SatBong, Vector2.Lerp(p0, M, Mathf.Max(0, u - 0.12f)), h * co, st, tip + del, 0.4f, 0, flip);
+                        Put(buf, Front, 45.6f, sp, SatBong, Vector2.Lerp(p0, dich, Mathf.Max(0, u - 0.12f)), h * co, st, tip + del, 0.4f, 0, flip);
                         Put(buf, Front, 46, sp, Color.white, pos, h * co, st, tip + del, 1, 0, flip);
                     };
                     Add(pg);
                 });
-                At(tl + BayGop, () =>
+                At(tRoi[j] + tBay[j], () =>
                 {
-                    nGop++;
-                    tGopCuoi = T - goc;
-                    SatChop(M, (0.16f + 0.02f * jj) * casterH, Front, 0.08f);
+                    toi[jj] = T - goc;
+                    nToi++;
+                    tToiCuoi = T - goc;
+                    var c = M + cumO[jj];
+                    SatChop(c, (0.13f + 0.015f * jj) * casterH, Front, 0.08f);
                     for (int k2 = 0; k2 < 4; k2++)
                     {
                         float a = U(0, 6.28f);
-                        Spark(M, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), U(160, 300), U(0.14f, 0.22f), U(5, 7), 0);
+                        var q = Spark(c, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), U(160, 300), U(0.14f, 0.22f), U(5, 7), 0);
+                        q.col = (k2 & 1) == 0 ? KmBac[4] : SatBac;
                     }
-                    Shake?.Invoke(0.06f + 0.015f * jj);
+                    Shake?.Invoke(0.05f + 0.012f * jj);
                 });
             }
-            // MŨI KIM: khoan tinh thể hiện từ viên nhập đầu tới lúc vỡ; quay chậm lúc đang nhập, quay cực nhanh từ lúc nhập xong
-            At(tGop + BayGop, () =>
+            // CỤM: các viên đã tới đứng chụm quanh chỗ nhập, mỗi viên bật cỡ lúc cắm (1,22 → 1); cả cụm nảy theo mỗi lần nhập, rung mạnh dần theo số
+            // viên; 0,05 s cuối (viên cuối tới → chớp) nén lại 15 % và rung gấp đôi; tắt ngay sau chớp trắng (chớp che chỗ đổi sang khoan)
+            At(tRoi[0] + tBay[0], () =>
             {
-                float t0k = tGop + BayGop;
+                var pc = new P { pos = M, group = Front, life = tDu + 0.03f - (T - goc) };
+                pc.draw = (q, kk, buf) =>
+                {
+                    float t = T - goc;
+                    float f = nToi / (float)n, nen = SmoothStep(tNhap, tDu, t);
+                    float nay = 1 + 0.07f * Mathf.Exp(-Mathf.Max(0, t - tToiCuoi) / 0.06f);
+                    float gs = nay * (1 - 0.15f * nen);
+                    var rung = perp * (Mathf.Sin(t * 53) * (0.6f + 2.4f * f) * (1 + nen));
+                    for (int j = 0; j < n; j++)
+                    {
+                        if (toi[j] < 0) continue;
+                        int e = E[j];
+                        var sp = SatSprite(ma, Anh[K[e]]);
+                        if (!sp) continue;
+                        float h = Sz[e].y * casterH * CS, w = Sz[e].x * casterH * CS, del = Delta(e), st = w / Mathf.Max(1e-3f, h);
+                        float bat = 1 + 0.22f * (1 - EaseOut(Mathf.Clamp01((t - toi[j]) / 0.08f)));
+                        Put(buf, Front, 46 + 0.01f * j, sp, Color.white, M + cumO[j] * gs + rung, 0.55f * h * bat * gs, st, tipUiK + cumG[j] + del, 1, 0, flip);
+                    }
+                };
+                Add(pc);
+            });
+            // MŨI KIM: khoan tinh thể hiện ở lúc CHỚP TRẮNG (trắng rồi lên màu trong 0,22 s), quay cực nhanh từ đó, lùi lấy đà, lao, cắm, loé, vỡ
+            At(tDu, () =>
+            {
+                float t0k = tDu;
                 var pk = new P { pos = M, group = Front, life = L + 0.36f - t0k };
                 pk.draw = (q, kk, buf) =>
                 {
                     float t = t0k + q.age;
                     float loe = t > L ? SmoothStep(L + 0.18f, L + 0.36f, t) : 0;
-                    VeKhoan(TamKim(t), DaiKim(t), QuayK(t), 1, 46.5f, loe);
+                    float trang = 1 - SmoothStep(tDu, tDu + 0.22f, t);
+                    VeKhoan(TamKim(t), DaiKim(t), QuayK(t), 1, 46.5f, Mathf.Max(trang, 0.85f * loe), KeoKim(t));
                 };
                 Add(pk);
             });
-            // LOÉ LỚN lúc nhập xong: sao chớp kem, tia bạc tỏa tròn, vòng nở (không chớp màn)
+            // CHỚP TRẮNG lúc nhập xong: sao chớp trắng to, mảng trắng phẳng che cụm đổi sang khoan, chớp màn trắng nhẹ, vương miện toé lõi trắng,
+            // tia bạc tỏa tròn, rung (bỏ vòng nở 1,2 thân và nhịp giật đối thủ của bản 2: đối thủ chưa bị trúng)
             At(tDu, () =>
             {
-                KmNhip(0.6f);
-                Shake?.Invoke(0.25f * manh);
-                KmChop(M, 0.55f * casterH, 0.1f, KmBac);
+                Shake?.Invoke(0.28f * manh);
+                FlashScreen?.Invoke(SatChopManC);
+                KmChop(M, 0.72f * casterH, 0.12f, SatTrang);
                 SatChop(M, 0.5f * casterH, Front, 0.14f);
-                Ring(M, 0.34f, 0.1f * casterH, 1.2f * casterH, SatBac, 0.45f, Front, 32);
+                var pf = new P { pos = M, group = Front, life = 0.14f, seed = rng.Next(4) };
+                pf.draw = (q, kk, buf) => Put(buf, Front, 47.5f, S("solid_" + q.seed), Color.white, q.pos, 0.55f * dai * (0.85f + 0.35f * EaseOut(kk)), 1,
+                    tipUiK, Mathf.Pow(1 - kk, 1.5f));
+                Add(pf);
                 for (int j = 0; j < 12; j++)
                 {
                     float a = 6.28f * (j + U(0, 0.5f)) / 12;
@@ -755,7 +840,7 @@ namespace PokiClash
             });
             // GIÓ XOÁY bám theo khoan: vệt gió quấn xoắn ốc CÙNG GÓC QUAY với khoan (hai lớp: sát thân và lớp ngoài rộng gấp đôi), chạy dọc trục
             // từ đuôi ra quá mũi; nửa vòng phía sau vẽ dưới khoan, nửa trước vẽ trên. Một phần vệt là bụi cát bị cuốn lên (màu bụi đất)
-            Every(tDu - 0.05f, L + 0.05f, d1 ? 70 : 95, x =>
+            Every(tDu, L + 0.05f, d1 ? 70 : 95, x =>
             {
                 bool ngoai = U(0, 1) < 0.4f, bui = U(0, 1) < 0.3f;
                 float ph = U(0, 6.2832f), sA = U(-0.6f, -0.2f), sB = U(0.55f, 0.95f), life = U(0.2f, 0.3f), co = U(0.2f, 0.32f);
@@ -764,13 +849,13 @@ namespace PokiClash
                 {
                     float t = T - goc;
                     var tam = TamKim(t);
-                    float dl = DaiKim(t);
+                    float dl = DaiKim(t), dk = dl * KeoKim(t);
                     float phi = QuayK(t) + ph;
                     float sx = Mathf.Lerp(sA, sB, kk);
                     float rk = 0.15f * dl * Mathf.Lerp(1, 0.5f, Mathf.Clamp01((sx + 0.1f) / 0.6f)) * (ngoai ? 2.1f : 1.25f) * (1 + 0.15f * kk);
-                    var pos = tam + tipV * (sx * dl) + perp * (rk * Mathf.Sin(phi));
+                    var pos = tam + tipV * (sx * dk) + perp * (rk * Mathf.Sin(phi));
                     bool truoc = Mathf.Cos(phi) > 0;
-                    var tiep = (tipV * (0.9f * dl) + perp * (rk * Mathf.Cos(phi) * 18)).normalized;   // tiếp tuyến xoắn ốc
+                    var tiep = (tipV * (0.9f * dk) + perp * (rk * Mathf.Cos(phi) * 18)).normalized;   // tiếp tuyến xoắn ốc
                     float ang = Mathf.Atan2(-tiep.y, tiep.x) * Mathf.Rad2Deg;
                     float a = Mathf.Sin(kk * Mathf.PI) * (ngoai ? 0.7f : 0.9f);
                     int gg = truoc ? Front : Back;
@@ -780,22 +865,8 @@ namespace PokiClash
                 };
                 Add(pg);
             });
-            // VÒNG XOÁY KHÍ: vòng dẹt vuông góc trục phụt ra ở mũi khoan, nở, trôi lên trước rồi tan
-            Every(tDu, L, 14, x =>
-            {
-                var pr = new P { pos = M, group = Front, life = 0.32f };
-                pr.draw = (q, kk, buf) =>
-                {
-                    float t = T - goc;
-                    float dl = DaiKim(t);
-                    var pos = TamKim(t) + tipV * ((0.45f + 0.5f * kk) * dl);
-                    float R = 0.15f * dl * (0.6f + 1.8f * EaseOut(kk));
-                    float a = (1 - kk) * 0.85f;
-                    Put(buf, Front, 47, S("rings"), Ink, pos, 2 * R + 3, 0.26f, tipUiK, a * 0.6f);
-                    Put(buf, Front, 47.1f, S("ring"), KhoanC[0], pos, 2 * R, 0.26f, tipUiK, a);
-                };
-                Add(pr);
-            });
+            // (2026-12-01: bỏ VÒNG XOÁY KHÍ — vòng dẹt xám mờ phụt ra ở mũi khoan suốt lúc xoay và lao; người dùng chụp thấy vòng elip mờ quanh
+            // tinh thể lúc bay tới đối thủ, dặn bỏ)
             // BỤI ĐẤT bị hút xoáy: cụm bụi to bốc từ mặt đất dưới khoan, xoắn lên về phía khoan; đá vụn bị nhấc lên rồi rơi
             var datDuoi = new Vector2(M.x, casterFeet.y);
             // phễu bụi: mỗi cụm bốc từ đất, bay vòng elip quanh trục phễu, vòng hẹp dần khi lên gần đuôi khoan (nửa vòng sau vẽ sau tướng)
@@ -825,50 +896,88 @@ namespace PokiClash
                     for (int k2 = 0; k2 < 2; k2++)
                         Rock(datDuoi + new Vector2(U(-0.4f, 0.4f) * casterH, -4), new Vector2(U(-80, 80), -U(380, 560)), casterFeet.y + U(-4, 6), U(9, 14));
                 });
-            // LAO: bóng nhoè khoan dọc đường lao, bụi kéo theo
-            Every(tPhong, L, 50, x =>
+            // LÙI LẤY ĐÀ: rung nhẹ, lấp lánh bạc hút vào khoan
+            At(tLui, () => Shake?.Invoke(0.1f * manh));
+            Every(tLui, tPhong, 40, x =>
+            {
+                var c = TamKim(T - goc);
+                float a = U(0, 6.28f);
+                var from = c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (U(0.45f, 0.7f) * dai);
+                var v = c - from;
+                Spark(from, v.normalized, v.magnitude / 0.14f, 0.14f, U(5, 7), 0, Front, 0.5f);
+            });
+            // LAO: bóng nhoè khoan dày dọc đường lao, vệt tốc độ song song trục, bụi kéo theo
+            Every(tPhong, L, 90, x =>
             {
                 float t1 = T - goc;
                 var tam = TamKim(t1);
-                float q1 = QuayK(t1);
-                var pg = new P { pos = tam, group = Front, life = 0.12f };
-                pg.draw = (q, kk, buf) => VeKhoan(tam, dai, q1, 0.4f * (1 - kk), 46);
+                float q1 = QuayK(t1), k1 = KeoKim(t1);
+                var pg = new P { pos = tam, group = Front, life = 0.1f };
+                pg.draw = (q, kk, buf) => VeKhoan(tam, dai, q1, 0.45f * (1 - kk), 46, 0.35f, k1);
                 Add(pg);
-                Bui(tam - tipV * (0.4f * dai), -tipV * U(60, 140) + U2(-30, 30), U(0.35f, 0.5f), 5, U(10, 16), Back);
+                if (rng.Next(2) == 0) Bui(tam - tipV * (0.4f * dai), -tipV * U(60, 140) + U2(-30, 30), U(0.35f, 0.5f), 5, U(10, 16), Back);
+            });
+            Every(tPhong, L, 110, x =>
+            {
+                var tam = TamKim(T - goc);
+                var pos = tam + perp * (U(-0.28f, 0.28f) * dai) - tipV * (U(0.1f, 0.6f) * dai);
+                float dv = U(0.35f, 0.6f) * dai, lifeV = U(0.1f, 0.14f);
+                var pv = new P { pos = pos, group = Front, life = lifeV, vel = -tipV * U(60, 120) };
+                pv.draw = (q, kk, buf) =>
+                {
+                    float a = (1 - kk) * 0.85f, d = dv * (0.6f + 0.4f * EaseOut(kk / 0.3f));
+                    Put(buf, Front, 45.8f, S("needles_0"), Ink, q.pos, d + 3, 0.1f, tipUiK, a * 0.55f);
+                    Put(buf, Front, 45.85f, S("needle_0"), SatBac, q.pos, d, 0.08f, tipUiK, a);
+                };
+                Add(pv);
             });
             At(tPhong, () =>
             {
-                Shake?.Invoke(0.2f);
-                for (int k2 = 0; k2 < 8; k2++) Spark(M - tipV * (0.4f * dai), -tipV + U2(-0.5f, 0.5f), U(200, 360), U(0.15f, 0.25f), U(5, 8), 0);
+                Shake?.Invoke(0.3f * manh);
+                var duoi = Mlui - tipV * (0.4f * dai);
+                for (int k2 = 0; k2 < 10; k2++)
+                {
+                    var q = Spark(duoi, -tipV + U2(-0.5f, 0.5f), U(240, 420), U(0.15f, 0.25f), U(5, 8), 0);
+                    q.col = (k2 & 1) == 0 ? KmBac[4] : SatBac;
+                }
+                for (int k2 = 0; k2 < 3; k2++) Bui(duoi + U2(-8, 8), -tipV * U(80, 160) + U2(-30, 30), U(0.4f, 0.6f), 6, U(14, 20), Back);
             });
-            // CẮM: bụi đất bắn tung, hố, vòng bụi, đá văng, dăm tinh thể, chớp
+            // CẮM: khựng sân, bụi đất bắn tung, hố, nứt đất, vòng bụi, đá văng, dăm tinh thể, chớp
             At(L, () =>
             {
+                Khung?.Invoke(d1 ? 0.13f : 0.16f);
                 KmNhip(1f);
-                Shake?.Invoke(0.85f * manh);
+                Shake?.Invoke(1.0f * manh);
                 var c = foeBody - tipV * (0.1f * tH);
-                KmChop(c, 0.5f * tH * manh, 0.08f, KmBac);
-                SatChop(c, 0.55f * tH * manh);
-                ToNo(c + new Vector2(0, 0.1f * tH), foeFeet.y, tH, d1 ? 2.0f : 2.5f, ToDa, ToDa2, tipV);
-                ToVong(foeFeet, (d1 ? 110 : 140) * tH / 150f, 0.55f);
-                ToHo(foeFeet, (d1 ? 30 : 40) * tH / 150f);
+                KmChop(c, 0.55f * tH * manh, 0.09f, KmBac);
+                SatChop(c, 0.6f * tH * manh);
+                ToNo(c + new Vector2(0, 0.1f * tH), foeFeet.y, tH, d1 ? 2.3f : 2.9f, ToDa, ToDa2, tipV);
+                ToVong(foeFeet, (d1 ? 120 : 155) * tH / 150f, 0.55f);
+                ToHo(foeFeet, (d1 ? 32 : 44) * tH / 150f);
+                RbNut(foeFeet + new Vector2(0, 2), (d1 ? 1.0f : 1.3f) * tH, 1.3f);
                 for (int s = -1; s <= 1; s += 2)
-                    ToCum(foeFeet + new Vector2(s * 0.35f * tH, -4), new Vector2(s * 140 + tipV.x * 80, -60) * (tH / 150f), 14 * tH / 150f, 4, Front);
-                for (int j = 0; j < 6; j++)
-                    Rock(foeFeet + new Vector2(U(-0.35f, 0.35f) * tH, -6), new Vector2(U(-260, 260) + tipV.x * 160, -U(280, 480)), foeFeet.y + U(-4, 6), U(12, 18));
-                for (int j = 0; j < Mathf.RoundToInt(10 * manh); j++)
+                    ToCum(foeFeet + new Vector2(s * 0.35f * tH, -4), new Vector2(s * 160 + tipV.x * 90, -70) * (tH / 150f), 15 * tH / 150f, 4, Front);
+                for (int j = 0; j < 7; j++)
+                    Rock(foeFeet + new Vector2(U(-0.35f, 0.35f) * tH, -6), new Vector2(U(-280, 280) + tipV.x * 180, -U(300, 520)), foeFeet.y + U(-4, 6), U(12, 18));
+                for (int j = 0; j < Mathf.RoundToInt(12 * manh); j++)
                 {
                     float a = U(0, 6.28f);
-                    SatDam(c + U2(-10, 10), new Vector2(Mathf.Cos(a), Mathf.Sin(a) - 0.5f) * U(280, 540) * manh, U(13, 21));
+                    SatDam(c + U2(-10, 10), new Vector2(Mathf.Cos(a), Mathf.Sin(a) - 0.5f) * U(300, 580) * manh, U(13, 21));
                 }
             });
-            // VỠ
+            // dư chấn: rung thêm một nhịp nhỏ, bụi đất bung lần hai
+            At(L + 0.08f, () =>
+            {
+                Shake?.Invoke(0.3f * manh);
+                for (int s = -1; s <= 1; s += 2)
+                    Bui(foeFeet + new Vector2(s * U(0.15f, 0.4f) * tH, U(-4, 2)), new Vector2(s * U(120, 240), -U(20, 60)), U(0.5f, 0.75f), 6, U(14, 22), Front);
+            });
+            // VỠ (bỏ vòng nở quanh khoan, 2026-12-01)
             At(L + 0.36f, () =>
             {
                 KmNhip(0.6f);
                 Shake?.Invoke(0.4f * manh);
                 SatChop(camTam, 0.6f * tH * manh);
-                Ring(camTam, 0.36f, 0.06f * tH, 0.7f * tH * manh, SatThep, 0.5f, Front, 32);
                 for (int j = 0; j < Mathf.RoundToInt(14 * manh); j++)
                 {
                     float a = U(0, 6.28f);

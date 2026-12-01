@@ -95,7 +95,10 @@ namespace PokiClash.EditorTools
             // mặt tướng màn VS (ArtGen/BattleIntro, 384 x 384, mỗi dạng tướng một ảnh, hơn trăm ảnh): ASTC 8x8 cho nhẹ APK
             bool face = assetPath.Contains("/BattleIntro/Resources/HeroFaces/");
             if (face) ti.maxTextureSize = 512;
-            var astc = face ? TextureImporterFormat.ASTC_8x8 : TextureImporterFormat.ASTC_6x6;
+            // banner chiêu cuối (ArtGen/Heroes/banner_ult, 2026-12-01): 960 x 340, hiện ~1 giây lúc trượt; người dùng chọn 8x8 (~83 KB / ảnh,
+            // ~8,5 MB nếu đủ 103 dạng)
+            bool banner = assetPath.Contains("/UltBanners/");
+            var astc = face || banner ? TextureImporterFormat.ASTC_8x8 : TextureImporterFormat.ASTC_6x6;
             // sao nét mảnh của thẻ màn Tướng (128 px, ArtGen/Heroes/the_tuong/ve_sao.py, hiện ~85 px): 6x6 làm nét mực răng cưa
             if (assetPath.EndsWith("/HeroCards/_sao.png")) astc = TextureImporterFormat.ASTC_4x4;
             // màn máy bi bản 2 (ArtGen/Pachinko/v2, GD_Claude/23): vân chì sáp mảnh bị ASTC 6x6 làm bết (người dùng chê mờ, vỡ 2026-11-20):

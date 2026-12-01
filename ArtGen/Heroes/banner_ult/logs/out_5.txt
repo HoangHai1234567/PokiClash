@@ -1,0 +1,14 @@
+[5] mam_u_1 codex ok
+[5] kim_su_1 codex KHÔNG RA ẢNH
+[5] kim_su_1 codex ok
+[5] hai_long_3 codex KHÔNG RA ẢNH
+[5] hai_long_3 codex KHÔNG RA ẢNH
+[5] hai_long_3 codex KHÔNG RA ẢNH
+[5] chuyển sang Magnific
+[5] moc_vuong_d2 magnific ok
+[5] chien_sat_2 magnific ok
+[5] ky_nguyen_2 magnific ok
+[5] giac_moc_1 magnific ok
+[5] thu_da_2 magnific ok
+[5] tinh_hach_1 magnific ok
+[5] xong: 101/103 dạng có ảnh

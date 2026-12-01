@@ -120,3 +120,28 @@ Trạng thái: xem mục 4.
 
 - Việc tiếp: người dùng xem; VFX (bụi đáp đất, bụi đấm ngực, sóng chấn của cast, tảng đá tụ – bay – vỡ + mưa đá của skill, đá vụn từng nhịp đánh
   thường; khựng nhịp 1 của đánh thường cần code nghe sự kiện `dam1`); thay suất `phu_van` (ải 20)? tên, số dạng; heroes.json, prefab Unity.
+
+## 5. Bản 2 (2026-12-01): góp ý ở màn thử chiêu (SkillLab, hero `phu_van`)
+
+Người dùng: (1) "đánh thường phải NHẢY ra chỗ địch mới đánh"; (2) "chiêu mana fx hơi nhỏ chưa đủ đã"; (3) "chiêu cuối không có animation ném
+đá nhìn hơi cụ, chưa đủ độ epic"; (4) "dạng 1 và dạng 2 không khác nhau mấy, nhìn như chỉ đổi size". Hai dạng vẫn CHUNG rig `quy_nui_1`
+(heroes.json chỉ khác cỡ 0,71 / 0,91): hình dạng mới cần người dùng duyệt concept, chưa làm. Phần (4) chỉ tách hiệu ứng theo dạng.
+
+| clip | dài | mốc | ý |
+|---|---|---|---|
+| attack | 1,86 | bat 0,22, dap 0,50, dam1 0,60, dam2 0,86, trung 1,18, bat_ve 1,40, ve 1,66 | nhún lấy đà (hông −90, chân + nắm đấm IK giữ đất) → NHẢY tới: quãng lao trên `move` (0,62 chiều cao, xa nhất ở cú 3: game nắn đỉnh lao vào 72 % quãng), độ cao trên `bone56` (0,28 chiều cao; để trên move thì game xoay cả cung nhảy nằm ngang), co chân, chồm tới → đáp bẹp nảy → ba nhịp DÁNG KHOÁ của skill_01 (`K_ATTACK`, hoà hai dáng đường góc ngắn nhất; chạy thẳng clip gốc thì dính các snap IK 100–160° một khung ở 0,50–0,567 / 0,767–0,833 / 1,50–1,533) → nhảy lùi về (0,15 chiều cao) |
+| skill | 3,00 | tu 0,15, nen 0,50 / 0,82, nang 1,02, vut 1,66, nem = trung 1,84, dap_tay 2,00 | hai tay phụ ôm VÀNH tảng (bán kính rig = bán kính VFX dạng 1: 0,12 → 0,34 chiều cao, `da_r`), nắm đấm trước nhấc lên nện đất hai cú → bốn tay nâng tảng lên, kéo ra sau đầu, ngả lưng 25°, hông lùi → gồng rung → VỤT: tảng quét qua đỉnh đầu (bezier neo ở đầu lúc bắt đầu vụt, tốc rời tay ~8 chiều cao/giây, hướng gần ngang), thân chồm −35°, hông +125, chân bước theo → rời tay ở trước-trên đầu → tay vòng qua phía trước, nắm đấm nện đất phía trước → về (IK, đích trượt về chỗ đứng) |
+
+- Tay trước, tay phụ đi VÒNG NGOÀI quanh vai (`cung_ngoai`), ép chiều gập khuỷu như idle (R −1, L +1): IK cắt qua vai thì khuỷu lật 80–90° một
+  khung. Nướng xong nắn góc liền mạch (`go_vong`): tay quét qua đỉnh đầu lúc vụt làm IK nhảy 324–336° một khung (runtime quay ngược cả vòng).
+- Tảng tính theo đỉnh sọ ở dáng KHÔNG rung gồng (`dau_em`): tảng nặng đứng yên, thân run dưới nó; bảng VFX khỏi răng cưa.
+- Đo (runtime Spine thật, 60 khung/giây): bước xoay lớn nhất attack 35° (khung cú 3), skill 31°; không bước nào quay ngược > 180°; nắm đấm
+  dời lớn nhất 0,50 chiều cao/khung đúng cú móc. Nối về khung 0 idle lệch 0 px. `.atomik` 243 KB.
+- Tờ soi: `rig/khung_rt/attack.jpg`, `rig/khung_rt/skill.jpg` (runtime thật, 15 khung), `rig/soi_attack.png`; scratchpad của phiên có tờ tảng
+  giả chồng lên rig và tờ bố cục trên sân.
+- `quy_nui_rig.py bang` in bảng cho `Assets/01 Script/Game/Battle/HatVien.cs` (tâm tảng theo giờ 0,12 → 1,84 bước 0,04, điểm cuối = chỗ rời
+  tay; chỗ nắm đấm). Đổi clip skill thì chạy lại và chép bảng `VnTang`. Ba mốc cú đấm phải trùng `HatTho.VienDam` (0,60 / 0,86 / 1,18).
+- Hiệu ứng (HatVien.cs): mã `n_vien_dam` (đòn thường), `n_vien_chan1` / `n_vien_chan` (mana dạng 1 / 2), `n_vien_tang1` / `n_vien_tang` (chiêu
+  cuối dạng 1 / 2). Tảng lúc còn ôm vẽ ở lớp SAU tướng (tay, nắm đấm đè lên vành đá); dạng 2 tảng to hơn 1,18 lần (tay lọt vào trong vành).
+- Đưa vào game: chép `inbox/quy_nui_1/rig/quy_nui_1.atomik` → `Assets/03 Art/Heroes/Forms/quy_nui_1/quy_nui_1.atomik` (đè, giữ `.meta`), cùng
+  lúc với code HatVien.cs (mốc ba cú đánh thường đổi). Chân dung không đổi. KHÔNG chạy `quai/doi_tho5.py chep` (cách cũ, ghi vào Resources/).

@@ -20,6 +20,9 @@
 // ToSongChan, TrungGaiDa, cột pha lê Tê Thiềm dạng 2) dùng khung vẽ sẵn khi đã nhập ảnh hat_fb_*; chưa nhập thì hạt cũ y như trước. Nhịp, chỗ,
 // cỡ, giờ trúng giữ nguyên; sỏi, dăm, chớp, vòng va chạm, hố, vết nứt, lưỡi cát, tảng đá, mảnh pha lê vẫn là hạt / mảng liền cũ. Thân lốc cát
 // (ToLocCat) là khung "loc_cat" hai lớp lệch pha (2026-11-19, người dùng chê lốc cũ "màu hơi trầm").
+// BA TƯỚNG CÁT (2026-12-01, người dùng thử ở màn thử chiêu; khối "BA TƯỚNG CÁT" trước phần Sa Tích): chiêu cuối Sa Tích là lốc khí Vạn Diệp
+// nhuộm cát (TichLocKhi → MocLocKhi); Sa Long cả ba đòn to, dày, có impact (SaVetVuot, SaLuoiCat, SaNoCat, SaDatNo, SaDaNoi, sóng gai đất,
+// rừng cột); Sa Trùng chiêu cuối: gò ngầm rõ hơn, trồi thì đất nổ tung + cột cát (SaDatNo, SaCotCat), ngoạm có vòng răng.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -802,6 +805,7 @@ namespace PokiClash
         void ToLocCat(Vector2 chan, float cao, float t0, float t1, float sc, float tH = 0)
         {
             float dur = t1 - t0;
+            TiengLoc("tho", t0, dur); // nền tiếng lốc suốt đời lốc (HatRong.cs)
             // LỐC TRÙM "loc_cat_bao" (2026-11-19, ưu tiên khi đã nhập ảnh): cột xoáy DÀY, gốc gần rộng bằng miệng (đo 8 khung: ngang 0,56–0,68 bề
             // ngang khung ở 20–50 % cao, 0,76–0,85 ở 60–80 %), nên không cần hạ chân / giãn mạnh như khung phễu: chân lốc ngay dưới chân đối thủ
             // (+0,04 T), khung cao 1,7 tH (đỉnh lốc ~1,6 tH), giãn ngang 1,2 (dạng 2: 1,25) → ngang chân / bụng ~1,1–1,25 tH, ngực ~1,5 tH: trùm
@@ -1158,6 +1162,277 @@ namespace PokiClash
             return L;
         }
 
+        // ================= BA TƯỚNG CÁT (Sa Tích, Sa Long, Sa Trùng): đồ dùng chung, nâng 2026-12-01 =================
+        // Người dùng thử ở màn thử chiêu (SkillLab) 2026-12-01: Sa Tích "chiêu cuối làm LỐC XOÁY CÁT GIỐNG LỐC XOÁY của tướng FINAL ĐẢO MỘC nhưng
+        // ĐỔI MÀU sang màu cát"; Sa Long "TỔNG THỂ chiêu của Sa Long chưa đủ ẤN TƯỢNG, ÍT IMPACT và FX quá"; Sa Trùng "chiêu cuối khi CHỒI LÊN
+        // CẮN có thể cho NHIỀU FX hơn, làm EPIC hơn nữa". Các hàm dưới chỉ ba tướng này gọi; đồ dùng chung cả bộ Thổ ở trên giữ nguyên.
+        static readonly Color SaLocC = new Color(0.76f, 0.54f, 0.31f);    // lốc khí nhuộm cát, lớp chính: nâu sa thạch (khung lốc trắng xám, nhân màu
+                                                                           // chỉ làm tối; tông sáng hơn tan vào nền sân cát, soi bản ghép thử)
+        static readonly Color SaLocC2 = new Color(0.97f, 0.83f, 0.58f);   // lớp trùm mờ trước đối thủ: vàng cát nhạt (hai tông: thân nâu, màn bụi vàng)
+        static readonly Color[] SaCatW = { C(43, 33, 24), ToCatSam, ToCat2, C(246, 212, 148), ToCat3 }; // bảng vệt chém cát (VetChem đọc [2] sẹo, [3] thân)
+        static readonly Color FlashCat = new Color(1f, 0.93f, 0.76f, 0.3f); // chớp màn vàng cát (một lần ở cú lớn nhất trước khung trúng)
+
+        // TIA CÁT: hạt cát kéo vệt theo vận tốc (ảnh kr_vet đầu tròn +x, dự phòng streakg), viền mực mảnh; bắn rất nhanh rồi hãm (cản 5,5/s), rơi
+        // nhẹ, co dần rồi tắt (không tắt phụt). Cho cú trúng "bắn rồi khựng" thay vì chỉ dăm tròn
+        P SaTiaCat(Vector2 pos, Vector2 vel, float r, Color col, int group = Front, float life = 0)
+        {
+            var p = new P
+            {
+                pos = pos, vel = vel, life = life > 0 ? life : U(0.24f, 0.4f), drag = 5.5f, acc = new Vector2(0, 520), seed = rng.Next(4), sz = r, col = col,
+                group = group
+            };
+            p.draw = (q, k, buf) =>
+            {
+                float co = 1 - SmoothStep(0.55f, 1, k), sp = q.vel.magnitude;
+                if (co < 0.04f || q.sz < 0.5f) return;
+                var d = sp > 1 ? q.vel / sp : new Vector2(0, 1);
+                float st = Mathf.Clamp(sp / 90f, 1.2f, 4.6f), s2 = 2f * q.sz * co, ang = VelAng(d);
+                var mid = q.pos - d * (0.4f * s2 * st);                           // đầu vệt ở chỗ hạt, thân kéo về sau
+                string cu = "streakg_" + (q.seed & 1);
+                Put(buf, q.group, 43, SK("kr_vets_" + q.seed, cu), Ink, mid, s2 + 2.4f, (s2 * st + 2.4f) / (s2 + 2.4f), ang, co);
+                Put(buf, q.group, 43.1f, SK("kr_vet_" + q.seed, cu), q.col, mid, s2, st, ang, co);
+            };
+            return Add(p);
+        }
+
+        // CÚ TRÚNG CÁT NẶNG: cú trúng Thổ thường (ToNo: chớp kem, vòng, bông toé, dăm lệch cỡ, bụi) + vòng va chạm thứ hai rộng hơn trễ 0,04 s +
+        // chùm TIA CÁT bắn quạt ngược hướng đòn (về phía kẻ đánh, chếch lên), một phần xuyên ra sau lưng theo hướng đòn; cú ở thấp và nặng thì thêm
+        // hai cụm bụi cát vẽ sẵn sát đất hai bên chân (lớp sau, không che con bị trúng). muc như ToNo (1 vừa, 2 nặng); huong: hướng đòn (từ kẻ đánh
+        // tới; cú trồi từ dưới đất truyền (0, 1) để tia cát bắn lên)
+        void SaNoCat(Vector2 c, float ground, float tH, float muc, Vector2 huong)
+        {
+            float sc = tH / 150f, m = Mathf.Sqrt(muc);
+            ToNo(c, ground, tH, muc, ToCat, ToCat2, huong);
+            At(0.04f, () => ToVongVa(c, 0.52f * tH * m, 0.26f, 0.8f));
+            var hd = huong.sqrMagnitude > 1e-4f ? Unit(huong) : new Vector2(0, 1);
+            var ve = Unit(-hd * 0.7f + new Vector2(0, -0.8f));
+            float a0 = Mathf.Atan2(ve.y, ve.x), ax = Mathf.Atan2(hd.y - 0.5f, hd.x);
+            int n = Mathf.Clamp(Mathf.RoundToInt(2 + 3 * muc), 4, 10);    // ngân sách hạt: lưỡi phụ ~6, cú nặng 8–10
+            for (int i = 0; i < n; i++)
+            {
+                bool xuyen = i % 4 == 3 && Mathf.Abs(hd.x) > 0.5f;              // xuyên ra sau lưng chỉ khi đòn đi ngang (cú trồi từ đất thì không)
+                float a = xuyen ? ax + U(-0.5f, 0.5f) : a0 + ((i + 0.5f) / n - 0.5f) * 2.4f + U(-0.15f, 0.15f);
+                var v = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (U(520, 900) * (0.75f + 0.25f * m) * sc);
+                SaTiaCat(c + U2(-5, 5) * sc, v, U(2.4f, 3.6f) * sc * (0.8f + 0.2f * m), (i & 1) == 0 ? ToCat : ToCat3, (i & 1) == 0 ? Front : Back);
+            }
+            if (muc >= 1.2f && ground - c.y < 0.7f * tH && HasFb("khoi"))
+                for (int d = -1; d <= 1; d += 2)
+                    FbBui(new Vector2(c.x + d * 0.5f * tH, ground - 2 * sc), new Vector2(d * U(60, 110), -U(15, 35)) * sc, 0.42f * tH * m, Back, FbCatC, 1.3f, 0.9f, 2);
+        }
+
+        // VỆT VUỐT CÁT: n vệt lá liễu song song (VetChem, bảng cát: viền mực, thân vàng cát, lõi kem sáng rồi mảnh dần) quét theo d qua quanh c,
+        // so le 0,025 s, cách nhau gap; vệt hai bên ngắn hơn vệt giữa
+        void SaVetVuot(Vector2 c, Vector2 d, float dai, float day, float gap, int n = 3)
+        {
+            d = Unit(d);
+            var nn = new Vector2(-d.y, d.x);
+            for (int i = 0; i < n; i++)
+            {
+                float o = i - 0.5f * (n - 1);
+                var at = c + nn * (o * gap) + d * (o * 0.25f * gap);
+                float L = dai * (1 - 0.1f * Mathf.Abs(o));
+                At(0.025f * i, () => VetChem(at, d, L, day, 0.2f).stops = SaCatW);
+            }
+        }
+
+        // LƯỠI CÁT trăng khuyết bản lớn (Sa Long): mảng liền ba tông (vàng cát đậm có viền mực, vàng cát, dải kem ở mép trước), hai BÓNG MỜ phía sau
+        // (vệt tốc độ), đuôi bụi cát liền, tia cát phun từ hai sừng lưỡi, một vệt bụi cày dưới đất theo bóng lưỡi (gy0 → gy1: mặt đất dưới điểm đầu /
+        // điểm cuối). Bay thẳng a → b trong tb giây; tới nơi gọi trung(b) rồi lưỡi ép dẹt vào thân, loe ngang, vỡ thành cát (0,14 s)
+        void SaLuoiCat(Vector2 a, Vector2 b, float tb, float R, float gy0, float gy1, Action<Vector2> trung)
+        {
+            var d = Unit(b - a);
+            var ax = new Vector2(-d.y, d.x);
+            var p = new P { pos = a, vel = (b - a) / tb, life = tb, group = Front, sz = R };
+            bool fb = HasFb("khoi");
+            p.upd = (q, dt, s) =>
+            {
+                float buoc = fb ? Mathf.Max(12, 0.55f * q.sz) : Mathf.Max(6, 0.3f * q.sz), step = q.vel.magnitude * dt;
+                q.R0 += step;
+                q.R1 += step;
+                while (q.R0 >= buoc)
+                {
+                    q.R0 -= buoc;
+                    var at = q.pos - d * (q.sz * 0.42f) + ax * s.U(-0.45f, 0.45f) * q.sz;
+                    if (fb)
+                    {
+                        float h = 0.62f * q.sz;
+                        s.FbBui(at + new Vector2(0, 0.42f * h), -d * s.U(8, 20) + new Vector2(0, -s.U(4, 14)), h, Front, FbCatC, 2.1f, 0.85f, 4);
+                    }
+                    else
+                    {
+                        var c = s.ToBui(at, -d * s.U(10, 30) + new Vector2(0, -s.U(5, 20)), s.U(0.3f, 0.42f), 0.12f * q.sz, 0.24f * q.sz, Front, false);
+                        c.col = s.U(0, 1) < 0.5f ? ToCat : ToCat3;
+                    }
+                    for (int j = -1; j <= 1; j += 2)                            // tia cát phun từ hai sừng, bay ngược hướng bay chếch ra ngoài
+                        if (s.U(0, 1) < 0.45f)
+                            s.SaTiaCat(q.pos + ax * (j * 0.95f * q.sz) - d * (0.15f * q.sz), -d * s.U(140, 260) + ax * (j * s.U(80, 200)),
+                                s.U(1.8f, 2.6f) * q.sz / 40f, ToCat3, Front, s.U(0.18f, 0.3f));
+                }
+                if (q.R1 >= 30)                                                   // vệt bụi cày dưới đất theo bóng lưỡi
+                {
+                    q.R1 -= 30;
+                    float u = Mathf.Clamp01(q.age / q.life), gy = Mathf.Lerp(gy0, gy1, u);
+                    if (gy - q.pos.y < 1.6f * q.sz && s.U(0, 1) < 0.75f)
+                        s.ToBuiFb(new Vector2(q.pos.x, gy - 2), new Vector2(s.U(-20, 20), -s.U(10, 30)), 0.5f, 0.12f * q.sz, 0.26f * q.sz, Back, ToCat3, FbCatC, 1, 1,
+                            true);
+                }
+            };
+            p.draw = (q, k, buf) =>
+            {
+                const int n = 11, N = 2 * n - 2;
+                float sp = q.vel.magnitude * 0.03f;                               // bóng mờ cách nhau theo tốc độ bay
+                for (int j = 2; j >= 1; j--)
+                    MFill(Front, 25.9f - 0.01f * j, Crescent(q.pos - d * (sp * j), d, ax, q.sz * (1 - 0.1f * j), 1f, 0.5f, 1.1f, n), N, ToCat3,
+                        j == 1 ? 0.42f : 0.2f, true);
+                MSolid(Front, 26, Crescent(q.pos, d, ax, q.sz, 1f, 0.42f, 1.15f, n), N, ToCat2, 1, 2.6f);
+                MFill(Front, 26.01f, Crescent(q.pos + d * (0.02f * q.sz), d, ax, q.sz, 0.95f, 0.66f, 1.0f, n), N, ToCat, 1, false);
+                MFill(Front, 26.02f, Crescent(q.pos + d * (0.04f * q.sz), d, ax, q.sz, 0.97f, 0.86f, 0.88f, n), N, ToCat3, 1, false);
+            };
+            p.onDeath = (q, s) =>
+            {
+                trung?.Invoke(b);
+                var v = new P { pos = b, life = 0.14f, group = Front, sz = R };
+                v.draw = (z, k, buf) =>
+                {
+                    const int n = 11, N = 2 * n - 2;
+                    float ep = 1 - 0.7f * EaseOut(k), loe = 1 + 0.55f * EaseOut(k), al = 1 - SmoothStep(0.4f, 1, k);
+                    MSolid(Front, 26, Crescent(z.pos - d * (0.2f * z.sz * k), d, ax, z.sz, ep, 0.42f * ep, 1.15f * loe, n), N, ToCat2, al, 2.6f);
+                };
+                s.Add(v);
+                for (int i = -1; i <= 1; i += 2)                                  // lưỡi vỡ thành cát ở hai đầu lưỡi
+                    s.ToBuiFb(b + ax * (i * 0.45f * R), ax * (i * 40) - d * 26 + new Vector2(0, -18), 0.5f, 0.25f * R, 0.42f * R, Front, ToCat3, FbCatC, 1, 1.1f);
+            };
+            Add(p);
+        }
+
+        // ĐẤT NỔ TUNG ở chan (nện đất, sâu phá đất trồi lên): chớp kem, hai sóng đất nối nhau, hố, vết nứt toả, CỘT CÁT phụt (cao cot; 0 = không):
+        // một cột giữa + hai cột thấp hơn hai bên (con trồi lên đứng ngay giữa sẽ che cột giữa; soi bản phác cảnh Sa Trùng trồi), tảng đá văng cao
+        // (ToTangVo), chùm dăm và tia cát bắn vọt, bụi cuộn hai bên sát đất. H: chiều cao đo cỡ (thân con gây ra; đo vòng / nứt / tảng chặn ở 160
+        // để con to như Sa Trùng không phủ cả sân); muc: 1 vừa, 2 lớn, 2,6 rất lớn
+        void SaDatNo(Vector2 chan, float H, float muc, float cot)
+        {
+            float sc = H / 150f, m = Mathf.Sqrt(muc), Hs = Mathf.Min(H, 160);
+            ToChop(chan + new Vector2(0, -0.12f * Hs), 0.3f * Hs * m, Back, 0.11f);
+            ToVong(chan, 0.45f * Hs * m, 0.5f);
+            At(0.06f, () => ToVong(chan, 0.72f * Hs * m, 0.62f));
+            ToHo(chan, 0.2f * Hs * m, 1.0f);
+            int nn = muc >= 2 ? 5 : 3;
+            float a0 = U(0, 6.28f);
+            for (int i = 0; i < nn; i++)
+            {
+                float a = a0 + 6.283f * i / nn + U(-0.3f, 0.3f);
+                ToNut(chan, chan + new Vector2(Mathf.Cos(a) * U(0.3f, 0.5f) * Hs * m, Mathf.Sin(a) * U(0.08f, 0.15f) * Hs * m), 0.12f, sc);
+            }
+            if (cot > 0)
+            {
+                SaCotCat(chan, cot, 0.36f * Hs * m);
+                for (int d = -1; d <= 1; d += 2)
+                {
+                    var c2 = chan + new Vector2(d * 0.45f * Hs, -3 * sc);
+                    At(0.03f + 0.02f * (d + 1), () => SaCotCat(c2, 0.72f * cot, 0.26f * Hs * m, 4));
+                }
+            }
+            ToTangVo(chan + new Vector2(0, -0.06f * Hs), 0.13f * Hs * m, new Vector2(0, 1), chan.y + 6 * sc, rng.Next(4), false, muc >= 2 ? 5 : 3);
+            int ns = Mathf.RoundToInt(2 + 1.5f * muc);
+            for (int i = 0; i < ns; i++)
+            {
+                var v = new Vector2(U(-260, 260), -U(380, 640) * (0.8f + 0.2f * muc)) * sc;
+                ToSoiCum(chan + new Vector2(U(-0.2f, 0.2f) * Hs, -4 * sc), v, U(3f, 4.6f) * sc * (0.85f + 0.15f * muc), (i & 1) == 0 ? ToCat2 : ToDa, ToCatSam,
+                    chan.y + U(-2, 8) * sc, (i & 1) == 0 ? Front : Back);
+            }
+            int nt = Mathf.RoundToInt(4 + 3 * muc);
+            for (int i = 0; i < nt; i++)
+            {
+                float a = -Mathf.PI / 2 + U(-0.75f, 0.75f);
+                SaTiaCat(chan + new Vector2(U(-0.15f, 0.15f) * Hs, -6 * sc), new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (U(700, 1100) * sc), U(2.6f, 3.8f) * sc,
+                    (i & 1) == 0 ? ToCat : ToCat3, (i & 1) == 0 ? Back : Front, U(0.35f, 0.5f));
+            }
+            for (int d = -1; d <= 1; d += 2)                                     // bụi cuộn hai bên sát đất; cụm ngoài phía +x ở lớp trước
+                for (int j = 0; j < (muc >= 2 ? 2 : 1); j++)
+                {
+                    var at = chan + new Vector2(d * (0.34f + 0.3f * j) * Hs * m, U(-2, 3) * sc);
+                    var v = new Vector2(d * U(90, 170), -U(15, 40)) * sc;
+                    if (HasFb("khoi")) FbBui(at, v, (0.42f - 0.08f * j) * Hs * m, j == 1 && d > 0 ? Front : Back, FbCatC, 1.2f, 0.92f, 3);
+                    else ToCum(at, v, 0.09f * Hs * m, 4, Back, 0, FbCatC);
+                }
+        }
+
+        // CỘT CÁT phụt từ đất: n cụm bụi vẽ sẵn nhuộm cát vọt lên so le 0,02 s (cụm dưới to, cụm trên nhỏ dần), mỗi cụm hãm dần (cản 2,4/s) tới độ
+        // cao của nó rồi tự phồng, vỡ mảnh, tan; đỉnh cột (≈ cao) chặn dưới mép trên sân (y 14). Lớp SAU (con trồi lên / con bị trúng vẽ đè). Chưa có
+        // khung: cụm hạt nhiều múi bay lên
+        void SaCotCat(Vector2 chan, float cao, float rong, int n = 5)
+        {
+            cao = Mathf.Min(cao, chan.y - 14);
+            if (cao < 20) return;
+            bool fb = HasFb("khoi");
+            for (int i = 0; i < n; i++)
+            {
+                float f = (float)i / (n - 1);
+                At(0.02f * i, () =>
+                {
+                    float h = Mathf.Min(rong * (1.2f - 0.5f * f), 0.5f * cao), A = cao * (0.06f + 0.56f * f);
+                    var at = chan + new Vector2(U(-0.08f, 0.08f) * rong, 0);
+                    var v = new Vector2(U(-20, 20), -A / 0.37f);              // cản 2,4/s, ~0,8 s đời: quãng ≈ 0,37 v
+                    if (fb) FbBui(at, v, h, Back, FbCatC, 1.2f, 0.94f, 3.5f, 31 + 0.01f * i);   // bỏ khung cụm còn bé: cột to ngay (KR5)
+                    else ToCum(at + new Vector2(0, -A), new Vector2(U(-20, 20), -60), 0.22f * h, 3, Back, 0, FbCatC, false);
+                });
+            }
+        }
+
+        // DĂM CÁT QUAY QUANH LỐC (như lá quanh lốc khí của Rồng Trúc, LaQuanhLoc): n dăm đất nung / sỏi cát bám thân lốc (chân theo path, khung cao
+        // hFn: giây kể từ lúc gọi chiêu; sx: giãn ngang của lốc), mỗi dăm một độ cao (12–86 % thân), bán kính nở theo cao như phễu, cuốn từ ngoài vào
+        // 0,3 s; nửa trước quỹ đạo lớp TRƯỚC, nửa sau lớp SAU. tNo: dăm văng tung theo hướng bán kính (chếch lên) + quán tính quay, rơi, nảy một
+        // lần trên đất rồi mờ
+        void DaQuanhLocCat(Func<float, Vector2> path, Func<float, float> hFn, float sx, int n, float t0, float tNo, float sc)
+        {
+            var ds = new List<P>(n);
+            for (int i = 0; i < n; i++)
+            {
+                int j = i;
+                float tSinh = t0 + 0.03f * i;
+                if (tSinh >= tNo - 0.05f) break;
+                At(tSinh, () =>
+                {
+                    float hf = 0.12f + 0.74f * (j + U(0.1f, 0.9f)) / n;
+                    var q = new P
+                    {
+                        pos = path(tSinh), life = tNo - tSinh + 2, seed = rng.Next(4), sz = U(3.2f, 5.6f) * sc, hgt = U(1.1f, 1.5f), spin = U(-500, 500),
+                        col = j % 3 == 0 ? ToGom : j % 3 == 1 ? ToGom2 : ToCat2, group = Front, ph = U(0, 6.28f), wd = tSinh, vy = hf,
+                        r0 = 0.11f + 0.18f * (hf * hf * 0.6f + hf * 0.4f), R0 = U(0, 6.28f), R1 = U(6.5f, 9.5f)
+                    };
+                    q.upd = (z, dt, s) =>
+                    {
+                        float tt = z.wd + z.age, hh = hFn(tt), a = z.R0 + z.R1 * z.age;
+                        float cuon = 1 + 0.7f * (1 - Mathf.Clamp01(z.age / 0.3f));
+                        float c = Mathf.Cos(a), sn = Mathf.Sin(a), r = z.r0 * hh;
+                        z.pos = path(tt) + new Vector2(c * r * sx * cuon, -z.vy * 0.66f * hh + sn * r * 0.3f * cuon + Mathf.Sin(z.ph + z.age * 6) * 3);
+                        z.group = sn > 0 ? Front : Back;
+                        z.vel = Vector2.zero;
+                        z.r1 = r * sx;
+                    };
+                    q.draw = DrawSoiP;
+                    ds.Add(Add(q));
+                });
+            }
+            At(tNo, () =>
+            {
+                float dat = path(tNo).y;
+                foreach (var z in ds)
+                {
+                    if (z.dead) continue;
+                    float a = z.R0 + z.R1 * z.age;
+                    var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.45f - 0.45f).normalized;
+                    z.upd = null;
+                    z.vel = d * (U(320, 620) * sc) + new Vector2(-Mathf.Sin(a), Mathf.Cos(a) * 0.3f) * (z.R1 * z.r1 * 0.6f);
+                    z.acc = new Vector2(0, 1050);
+                    z.drag = 0.8f;
+                    z.ground = dat + U(-4, 10) * sc;
+                    z.bounce = 0.3f;
+                    z.life = z.age + U(0.6f, 0.9f);
+                }
+            });
+        }
+
         // ================= Sa Tích (lung_vuong; rig than_lan_cat_1, ArtGen/Spine/than_lan_cat_rig.py) =================
         const float TichDop = 0.56f, TichCast = 0.6787f, TichSkill = 1.00f;
         static readonly float[] TichPhong = { 14 / 30f, 16 / 30f, 18 / 30f };   // ba phiến áo choàng (mảnh của rig, game lái) rời thân
@@ -1215,32 +1490,174 @@ namespace PokiClash
         }
 
         // CHIÊU CUỐI: cát xoáy quanh chân đối thủ, dậm đất, LỐC CÁT trùm đối thủ tới lúc thu áo choàng. dang 2: đập đất hai lần bằng vuốt tay
-        // xa (0,62 và 1,00 = trúng), lốc cao và rộng hơn
+        // xa (0,62 và 1,00 = trúng), lốc cao và rộng hơn.
+        // 2026-12-01 (người dùng: "chiêu cuối làm LỐC XOÁY CÁT GIỐNG LỐC XOÁY của tướng FINAL ĐẢO MỘC nhưng ĐỔI MÀU sang màu cát"): lốc là lốc khí
+        // của Vạn Diệp Rồng Trúc nhuộm cát (TichLocKhi): mọc ở cú dậm trước mặt Sa Tích, lướt tới trùm đối thủ đúng giờ trúng, dăm đất nung quay
+        // quanh rồi văng tung lúc chạm; dạng 2 thêm hai lốc nhỏ chạy vòng quanh đối thủ. Cú dậm nặng hơn (sóng đất hai vòng, dăm, tia cát). Chưa
+        // nhập khung lốc khí thì lốc cát cũ (ToLocCat)
         public float NTichLoc(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int dang = 1)
         {
             bool d2 = dang == 2;
             float L = Mathf.Max(0.3f, lead), k = L / TichSkill, sc = tH / 150f, sH = casterH / 150f, dir = foeFeet.x >= casterFeet.x ? 1 : -1;
             var dam = d2 ? ToSan(casterFeet, casterH, dir, TichVuot2) + new Vector2(0, casterH * 0.05f) : casterFeet;
+            bool khi = HasLocKhi;
             // cát xoáy quanh chân đối thủ: cụm liền chạy vòng (mật độ tăng dần tới lúc lốc trùm). khung vẽ sẵn (2026-11-19): cụm khói vẽ sẵn nhuộm
-            // cát, chân ở mặt đất, 40 % số cụm, to × 1,3
-            Every(0.08f * k, L, x => 8 + 12 * x, x =>
+            // cát, chân ở mặt đất, 40 % số cụm, to × 1,3. Lốc khí: thưa hơn (lốc lướt tới mới là chính)
+            Every(0.08f * k, L, x => (khi ? 5 : 8) + (khi ? 8 : 12) * x, x =>
             {
                 float a = U(0, 6.28f);
                 ToBuiFb(foeFeet + new Vector2(50 * Mathf.Cos(a), -4 + 8 * Mathf.Sin(a)) * sc, new Vector2(-70 * Mathf.Sin(a), -20) * sc, 0.55f, 5 * sc,
                     11 * sc, Mathf.Sin(a) > 0 ? Front : Back, U(0, 1) < 0.5f ? ToCat : ToCat3, FbCatC, 0.4f, 1.3f, true);
             });
             foreach (float td in d2 ? new[] { TichDam, TichSkill } : new[] { TichDam })
+            {
+                bool hai = td > TichDam + 0.01f;                                 // cú đập thứ hai của dạng 2 (= giờ trúng)
                 At(td * k, () =>
                 {
                     ToVong(dam, (d2 ? 95 : 80) * sH);
+                    At(0.05f, () => ToVong(dam, (d2 ? 140 : 115) * sH, 0.55f));
                     ToHo(dam, (d2 ? 30 : 24) * sH, 0.7f);
                     for (int d = -1; d <= 1; d += 2)
                         ToCum(dam + new Vector2(d * 40 * sH, -4 * sH), new Vector2(d * 90, -20) * sH, 12 * sH, 3, Front, 0, FbCatC);
-                    Shake?.Invoke(0.25f);
+                    for (int i = 0; i < (d2 ? 3 : 2); i++)
+                        ToSoiCum(dam + new Vector2(U(-0.2f, 0.2f) * casterH, -4 * sH), new Vector2(U(-180, 180), -U(300, 460)) * sH, U(2.8f, 3.8f) * sH,
+                            (i & 1) == 0 ? ToGom : ToCat2, ToCatSam, dam.y + U(-2, 6) * sH, (i & 1) == 0 ? Front : Back);
+                    for (int i = 0; i < 5; i++)
+                    {
+                        float a = -Mathf.PI / 2 + U(-0.9f, 0.9f);
+                        SaTiaCat(dam + new Vector2(0, -4 * sH), new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (U(500, 800) * sH), U(2f, 2.8f) * sH, ToCat3,
+                            (i & 1) == 0 ? Front : Back);
+                    }
+                    Shake?.Invoke(hai ? 0.4f : 0.3f);
                 });
+            }
+            if (khi && TichLocKhi(casterFeet, casterH, foeFeet, foeBody, tH, TichDam * k, L, (TichHet - 0.12f) * k, d2))
+            {
+                // lốc chính chạm (= giờ trúng): cú trúng cát nặng, sóng đất dưới chân đối thủ
+                At(L, () =>
+                {
+                    SaNoCat(foeBody + new Vector2(-dir * 0.06f * tH, 0.04f * tH), foeFeet.y, tH, d2 ? 1.6f : 1.15f, foeFeet - casterFeet);
+                    ToVong(foeFeet, (d2 ? 125 : 100) * sc, 0.55f);
+                    Shake?.Invoke(d2 ? 0.55f : 0.4f);
+                });
+                return L;
+            }
             float cao = Mathf.Min((d2 ? 1.45f : 1.25f) * tH, foeFeet.y - 30);   // phễu tự hạ khi đối thủ đứng sát mép trên sân
             ToLocCat(foeFeet + new Vector2(0, 4 * sc), cao, Mathf.Max(0, L - 0.06f * k), (TichHet + 0.2f) * k, sc * (d2 ? 1.15f : 1f), tH);
             return L;
+        }
+
+        // LỐC CÁT KIỂU LỐC KHÍ của Vạn Diệp Rồng Trúc (HatRong.NRongVan): cùng khung loc_khi_moc / lap / tan và cách vẽ (MocLocKhi, HatFbMoc.cs),
+        // nhuộm hai tông (thân nâu sa thạch SaLocC đặc ở lớp SAU, màn trùm vàng cát SaLocC2 mờ ở lớp TRƯỚC), nền tiếng lốc lót tiếng cát ("tho").
+        // Lốc chính MỌC ở cú dậm (tS) cách Sa Tích 38 % quãng, lớn dần, lướt cong nhẹ tới trùm đối thủ đúng giờ trúng tTo, rồi lắc tại chỗ tới tHet
+        // (giây bắt đầu tan; đoạn tan ~0,8 s). Dăm đất nung quay quanh thân lốc, chạm thì văng tung (như lá quanh lốc); lốc lướt cày bụi cát dưới
+        // chân; lúc trùm: dăm bay quanh, bụi tràn chân, đối thủ giật từng nhịp (DanhTrung). Dạng 2 thêm hai lốc nhỏ toả quạt rồi chạy vòng quanh
+        // đối thủ (nửa trước vòng lớp TRƯỚC). Mọi giờ tính từ lúc gọi. false: chưa nhập khung lốc khí
+        bool TichLocKhi(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float tS, float tTo, float tHet, bool d2)
+        {
+            if (!HasLocKhi) return false;
+            float sc = tH / 150f, SX = d2 ? 1.45f : 1.3f;
+            var ab = foeFeet - casterFeet;
+            var ngang = Unit(new Vector2(-ab.y, ab.x));                         // vuông góc đường Sa Tích → đối thủ
+            if (ngang.y < 0) ngang = -ngang;                                     // +ngang chếch xuống màn (gần người xem)
+            float hDich = Mathf.Min((d2 ? 2.4f : 2.1f) * tH, LocKhiCaoMax(foeFeet.y)); // lốc ở chỗ đối thủ: to mà không vượt mép trên sân
+            float rVong = 0.62f * tH;
+            var goc0 = Vector2.Lerp(casterFeet, foeFeet, 0.38f);
+            // (lệch ngang chỗ mọc theo thân Sa Tích, trễ, góc vào vòng quanh đối thủ (null = lốc chính trùm giữa), cỡ)
+            var locs = d2
+                ? new (float lech, float tre, float? vong, float co)[] { (0f, 0f, null, 1f), (-0.34f, 0.06f, 3.6f, 0.62f), (0.34f, 0.12f, 0.5f, 0.62f) }
+                : new (float lech, float tre, float? vong, float co)[] { (0f, 0f, null, 1f) };
+            Func<float, Vector2> chanChinh = null;
+            Func<float, float> caoChinh = null;
+            for (int li = 0; li < locs.Length; li++)
+            {
+                int k = li;
+                var (lech, tre, vong, co) = locs[k];
+                bool chinh = !vong.HasValue;
+                float vong0 = vong ?? 0;
+                var goc = goc0 + ngang * (lech * casterH);
+                float hGoc = Mathf.Min(0.8f * casterH * co, LocKhiCaoMax(goc.y)), hD = hDich * (chinh ? 1 : 0.68f);
+                var toi = chinh ? foeFeet + new Vector2(0, 3) : foeFeet + new Vector2(Mathf.Cos(vong0) * rVong, Mathf.Sin(vong0) * rVong * 0.35f);
+                var giua = Vector2.Lerp(goc, toi, 0.5f) + ngang * ((chinh ? 0.12f : lech * 0.9f) * casterH); // cong nhẹ; lốc nhỏ toả quạt rồi hội tụ
+                float tSk = tS + tre, t0 = tSk + 0.08f, tToK = tTo + tre, tBay = Mathf.Max(0.12f, tToK - t0);
+                Func<float, Vector2> chan = t =>
+                {
+                    if (t <= t0) return goc;
+                    if (t <= tToK)
+                    {
+                        float u = SmoothStep(0, 1, (t - t0) / tBay);
+                        return Vector2.Lerp(Vector2.Lerp(goc, giua, u), Vector2.Lerp(giua, toi, u), u);
+                    }
+                    if (chinh) return toi + new Vector2(Mathf.Sin((t - tToK) * 9) * 0.03f * tH, 0);          // lắc nhẹ tại chỗ
+                    float a = vong0 + 7f * (t - tToK);                                                     // chạy vòng quanh đối thủ
+                    return foeFeet + new Vector2(Mathf.Cos(a) * rVong, Mathf.Sin(a) * rVong * 0.35f);
+                };
+                Func<float, float> cao = t => Mathf.Lerp(hGoc, hD, SmoothStep(0, 1, Mathf.Clamp01((t - t0) / tBay)));
+                // lớp: chưa chạm thì SAU (đứng xa hơn Sa Tích theo chiều sâu, không che nó); lốc chính chạm thì trùm (thêm lớp trước mờ vàng cát);
+                // lốc vòng: nửa trước vòng TRƯỚC, nửa sau SAU
+                Func<float, int> lop = t => chinh || t < tToK ? Back : Mathf.Sin(vong0 + 7f * Mathf.Max(0, t - tToK)) < 0 ? Back : Front;
+                float tTan = tHet + 0.05f * k;
+                At(tSk, () => MocLocKhi(t => chan(tSk + t), t => cao(tSk + t), SX, tTan - tSk,
+                    t => chinh ? SmoothStep(tToK - 0.04f, tToK + 0.12f, tSk + t) : 0f, t => lop(tSk + t), SaLocC, chinh ? 1 : 0.78f, 30 + 0.1f * k, SaLocC2,
+                    "tho"));                                                     // lốc nhỏ mờ 0,78: lúc chạy qua trước mặt vẫn thấy đối thủ
+                DaQuanhLocCat(chan, cao, SX, chinh ? (d2 ? 14 : 11) : 7, tSk + 0.12f, tToK + 0.02f, (chinh ? 1.1f : 0.85f) * sc);
+                if (chinh)
+                {
+                    chanChinh = chan;
+                    caoChinh = cao;
+                    Every(tSk + 0.06f, tToK, 16, x =>                         // lốc lướt cày bụi cát dưới chân (dạt hai bên)
+                    {
+                        var c = chan(tSk + 0.06f + x * (tToK - tSk - 0.06f));
+                        float sd = U(0, 1) < 0.5f ? -1 : 1;
+                        ToBuiFb(c + new Vector2(sd * U(0.1f, 0.3f) * cao(tSk) * SX, U(-2, 3)), new Vector2(sd * U(40, 90), -U(10, 30)) * sc, 0.5f, 4 * sc, 10 * sc,
+                            Back, ToCat3, FbCatC, 0.5f, 1.2f, true);
+                        if (U(0, 1) < 0.3f) ToSoi(c + new Vector2(0, -4 * sc), new Vector2(U(-90, 90), -U(160, 260)) * sc, U(1.8f, 2.8f) * sc, ToCat2, c.y + 3 * sc);
+                    });
+                }
+                else
+                    At(tToK, () =>                                              // lốc nhỏ chạm vào vòng: cú trúng cát vừa
+                    {
+                        ToNo(foeBody + new Vector2(Mathf.Cos(vong0) * 0.3f * tH, 0.1f * tH), foeFeet.y, tH, 0.8f, ToCat, ToCat2, foeFeet - toi);
+                        Shake?.Invoke(0.25f);
+                    });
+            }
+            // lúc trùm: dăm đất nung + sỏi bay quanh thân lốc chính (đời ngắn), bụi cát tràn chân lốc, đối thủ giật từng nhịp như bị lốc quật
+            Every(tTo + 0.1f, tHet - 0.05f, d2 ? 16 : 12, x =>
+            {
+                float tt = tTo + 0.1f + x * (tHet - 0.15f - tTo), hf = U(0.12f, 0.85f), a0 = U(0, 6.28f), sp = U(7, 10);
+                var q = new P
+                {
+                    pos = chanChinh(tt), life = U(0.35f, 0.6f), group = Front, seed = rng.Next(4), sz = U(3f, 5.2f) * sc, hgt = 1.4f, spin = U(-500, 500),
+                    col = U(0, 1) < 0.4f ? ToGom : U(0, 1) < 0.5f ? ToGom2 : ToCat2, wd = tt
+                };
+                q.upd = (z, dt, s) =>
+                {
+                    float t = z.wd + z.age, hh = caoChinh(t), r = (0.11f + 0.18f * hf) * hh * SX, th = a0 + z.age * sp;
+                    z.pos = chanChinh(t) + new Vector2(r * Mathf.Cos(th), -hf * 0.66f * hh + 0.3f * r * Mathf.Sin(th) - 14 * sc * z.age);
+                    z.vel = Vector2.zero;
+                    z.group = Mathf.Sin(th) > 0 ? Front : Back;
+                };
+                q.draw = DrawSoiP;
+                Add(q);
+                if (U(0, 1) < 0.35f)
+                {
+                    float d = U(0, 1) < 0.5f ? -1 : 1;
+                    var c = chanChinh(tt);
+                    ToBuiFb(c + new Vector2(d * 0.32f * caoChinh(tt) * SX, -2), new Vector2(d * 80, -12) * sc, 0.5f, 5 * sc, 13 * sc, Back, ToCat3, FbCatC, 1, 1.3f,
+                        true);
+                }
+            });
+            Every(tTo + 0.18f, tHet - 0.1f, 4.5f, x => DanhTrung?.Invoke(foeBody, 0.3f));
+            // lốc tan: bụi lắng hai bên chân, dăm rơi lả tả từ lưng chừng thân lốc
+            At(tHet + 0.18f, () =>
+            {
+                for (int d = -1; d <= 1; d += 2)
+                    ToCum(foeFeet + new Vector2(d * 0.38f * tH, -2 * sc), new Vector2(d * U(50, 90), -U(10, 25)) * sc, 0.1f * tH, 3, Back, 0, FbCatC);
+                for (int i = 0; i < 4; i++)
+                    ToSoi(foeFeet + new Vector2(U(-0.5f, 0.5f) * tH, -U(0.5f, 1.1f) * tH), new Vector2(U(-60, 60), U(-40, 40)) * sc, U(2.6f, 4f) * sc,
+                        (i & 1) == 0 ? ToGom : ToCat2, foeFeet.y + U(-2, 8) * sc, U(0.7f, 0.95f), (i & 1) == 0 ? Front : Back);
+            });
+            return true;
         }
 
         // ================= Tê Thiềm (cao_da; rig thu_da_1, ArtGen/Spine/thu_da_rig.py) =================
@@ -1373,21 +1790,42 @@ namespace PokiClash
         const float LongGong1 = 0.60f, LongNen1 = 1.60f, LongCot1a = 1.76f, LongSkill1 = 1.96f;
         static readonly Vector2 LongNenP1 = new Vector2(0.500f, 0.055f);
 
-        // ĐÒN THƯỜNG: lao chém vuốt: ba vệt vuốt kem, dăm cát. manh < 1: dạng 1 (rồng non, vệt nhỏ hơn)
+        // ĐÒN THƯỜNG: lao chém vuốt: ba vệt vuốt kem, dăm cát. manh < 1: dạng 1 (rồng non, vệt nhỏ hơn).
+        // 2026-12-01 (người dùng: "TỔNG THỂ chiêu của Sa Long chưa đủ ẤN TƯỢNG, ÍT IMPACT và FX quá"): bật lao có bụi cát + sóng đất + tia cát sau
+        // gót (chỗ đứng cũ, sân kéo tướng lao tới); cú chém: ba VỆT VUỐT CÁT dài (lá liễu viền mực, lõi kem) chéo xuống qua thân đối thủ + ba cung
+        // kem, cú trúng cát nặng (tia cát bắn quạt, vòng va chạm hai lớp), sóng đất dưới chân, bụi cát bị vuốt kéo theo hướng chém, rung
         public float NLongVuot(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, float manh = 1)
         {
-            float L = Mathf.Max(0.05f, lead), dir = foeFeet.x >= casterFeet.x ? 1 : -1;
+            float L = Mathf.Max(0.05f, lead), dir = foeFeet.x >= casterFeet.x ? 1 : -1, sc = tH / 150f, sH = casterH / 150f;
+            bool d2 = manh >= 0.99f;
+            At(L * 0.55f, () =>
+            {
+                ToCum(casterFeet + new Vector2(-dir * 0.12f * casterH, -3 * sH), new Vector2(-dir * U(90, 160), -U(20, 40)) * sH, (d2 ? 13 : 10) * sH, 3, Back, 0, FbCatC);
+                ToVong(casterFeet, (d2 ? 70 : 55) * sH, 0.4f);
+                for (int i = 0; i < (d2 ? 4 : 3); i++)
+                    SaTiaCat(casterFeet + new Vector2(0, -4 * sH), new Vector2(-dir * U(260, 480), -U(120, 300)) * sH, U(2.2f, 3f) * sH, ToCat3, Back);
+            });
             At(L, () =>
             {
                 var c = foeBody + new Vector2(-dir * 0.1f * tH, 0);
-                ToVuot(c, dir, tH * manh);
-                ToNo(c, foeFeet.y, tH, manh, ToCat, ToCat2, new Vector2(dir, 0.3f));
+                var d = Unit(new Vector2(dir * 0.55f, 1f));                     // vuốt quét chéo xuống, về phía đối thủ
+                SaVetVuot(c + new Vector2(0, -0.06f * tH), d, (d2 ? 1.0f : 0.8f) * tH, (d2 ? 0.085f : 0.07f) * tH, (d2 ? 0.13f : 0.11f) * tH);
+                ToVuot(c, dir, tH * manh * 0.85f);
+                SaNoCat(c, foeFeet.y, tH, d2 ? 1.6f : 1.1f, new Vector2(dir, 0.3f));
+                ToVong(foeFeet, (d2 ? 80 : 62) * sc, 0.45f);
+                Shake?.Invoke(d2 ? 0.4f : 0.28f);
+                if (HasFb("khoi"))                                              // bụi cát bị vuốt kéo theo hướng chém (lớp sau)
+                    for (int i = 0; i < 2; i++)
+                        FbBui(c + d * ((i - 0.3f) * 0.3f * tH), d * (U(120, 200) * sc) + new Vector2(0, -20 * sc), (0.32f + 0.08f * i) * tH * manh, Back, FbCatC,
+                            1.6f, 0.85f, 3);
             });
             return L;
         }
 
         // CHIÊU MANA: ba nhát vuốt quét, mỗi nhát phóng một lưỡi cát trăng khuyết bay tới đối thủ. dang 1 (rồng non rong_cat_non): hai nhát
-        // 0,40 / 0,47, hai lưỡi nhỏ rời vuốt sát đất trước ngực
+        // 0,40 / 0,47, hai lưỡi nhỏ rời vuốt sát đất trước ngực.
+        // 2026-12-01 ("ít impact và FX"): mỗi nhát có vệt vuốt cát ở vuốt, bụi bật, tia cát; lưỡi to hơn ~25 % (SaLuoiCat: ba tông, hai bóng mờ, tia
+        // cát ở hai sừng, vệt bụi cày dưới đất); mỗi lưỡi trúng là cú trúng cát nặng có rung; lưỡi cuối to nhất: khựng, sóng đất, cụm bụi lớn
         public float NLongLuoi(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int dang = 2)
         {
             bool d1 = dang == 1;
@@ -1396,61 +1834,155 @@ namespace PokiClash
             for (int i = 0; i < chem.Length; i++)
             {
                 int j = i;
+                bool cuoi = j == chem.Length - 1;
                 At(chem[j] * k, () =>
                 {
                     var m = ToSan(casterFeet, casterH, dir, d1 ? LongVuotCast1 : LongVuotCast[j]);
-                    float R = d1 ? (26 + 4 * j) * sH : (34 + 5 * j) * sH;
+                    float R = d1 ? (32 + 5 * j) * sH : (42 + 6 * j) * sH;      // lớn hơn bản cũ ~25 % (26–30 / 34–44)
                     var dich = foeBody + new Vector2(-dir * 0.1f * tH, (d1 ? j - 0.5f : j - 1) * 16 * sc);   // lưỡi tới mặt trước thân, không xuyên qua
-                    ToCum(m, new Vector2(-dir * 40, -30) * sH, 7 * sH, 2, Front, 0, FbCatC);
-                    ToLuoiCat(m, dich, LongBayLuoi, R, p => ToNo(p, foeFeet.y, tH, d1 ? 0.7f : 0.9f, ToCat, ToCat2, dich - m));
+                    var hd = Unit(dich - m);
+                    // nhát vuốt quét ở vuốt: vệt cát ngắn quét lên theo hướng phóng, bụi bật, tia cát
+                    VetChem(m + hd * (0.08f * casterH), new Vector2(hd.x, hd.y - 0.7f), (d1 ? 0.42f : 0.55f) * casterH, 0.06f * casterH, 0.16f).stops = SaCatW;
+                    ToCum(m, new Vector2(-dir * 50, -35) * sH, 9 * sH, 3, Front, 0, FbCatC);
+                    for (int t = 0; t < 3; t++)
+                        SaTiaCat(m, (hd * U(300, 520) + new Vector2(U(-120, 120), -U(80, 220))) * sH, U(2f, 2.8f) * sH, ToCat3, Front);
+                    Shake?.Invoke(0.06f);
+                    SaLuoiCat(m, dich, LongBayLuoi, R, casterFeet.y, foeFeet.y, p =>
+                    {
+                        SaNoCat(p, foeFeet.y, tH, cuoi ? (d1 ? 1.6f : 2.1f) : (d1 ? 0.95f : 1.2f), dich - m);
+                        Shake?.Invoke(cuoi ? (d1 ? 0.4f : 0.55f) : 0.22f);
+                        if (!cuoi) return;
+                        Khung?.Invoke(d1 ? 0.05f : 0.08f);
+                        ToVong(foeFeet, (d1 ? 90 : 120) * sc, 0.55f);
+                        if (HasFb("khoi"))
+                            FbBui(foeFeet + new Vector2(dir * 0.3f * tH, 0), new Vector2(dir * 80, -30) * sc, (d1 ? 0.55f : 0.75f) * tH, Back, FbCatC, 1.2f, 0.9f, 2);
+                    });
                 });
             }
             return chem[0] * k + LongBayLuoi;
         }
 
+        // ĐÁ NỔI lúc gồng (Sa Long, 2026-12-01): n đá vụn rời đất quanh chân (feet, cỡ theo H), lần lượt bay lên chậm tới 0,25–0,6 H, lơ lửng run
+        // run; tới tSap (giây từ lúc gọi) thì bị cú nện cắm xuống đất: rơi nhanh, nảy một lần, nằm rồi mờ. Đá phía gần người xem lớp TRƯỚC
+        void SaDaNoi(Vector2 feet, float H, float tLen, float tSap, int n)
+        {
+            float sc = H / 150f;
+            for (int i = 0; i < n; i++)
+            {
+                int j = i;
+                float tl = tLen + 0.07f * i;
+                if (tl >= tSap - 0.1f) break;
+                At(tl, () =>
+                {
+                    float side = (j & 1) == 0 ? 1 : -1, tGiu = tSap - tl, cao = U(0.25f, 0.6f) * H;
+                    var goc = feet + new Vector2(side * U(0.3f, 0.8f) * H, U(-4, 6) * sc);
+                    var q = new P
+                    {
+                        pos = goc, life = tGiu + 1.1f, group = goc.y >= feet.y ? Front : Back, sz = U(4.5f, 8.5f) * sc, seed = rng.Next(4), ang = U(0, 360),
+                        spin = U(-80, 80), ph = 44, R0 = U(0, 6.28f)
+                    };
+                    q.upd = (z, dt, s) =>
+                    {
+                        if (z.age < tGiu)
+                        {
+                            float u = EaseOut(Mathf.Min(1, z.age / Mathf.Max(0.05f, 0.7f * tGiu)));
+                            z.pos = goc + new Vector2(Mathf.Sin(z.age * 31 + z.R0) * 1.2f * sc, -cao * u + Mathf.Sin(z.age * 5 + z.R0) * 2.5f * sc);
+                            z.vel = Vector2.zero;
+                            return;
+                        }
+                        if (z.hit) return;
+                        z.hit = true;                                            // cú nện: cắm xuống đất
+                        z.vel = new Vector2(s.U(-40, 40), 900) * sc;
+                        z.acc = new Vector2(0, 1400);
+                        z.ground = goc.y + s.U(-2, 4) * sc;
+                        z.bounce = 0.25f;
+                        z.spin = s.U(-500, 500);
+                    };
+                    q.draw = (z, k, buf) => DrawTangA(z, buf, 1 - SmoothStep(tGiu + 0.7f, z.life, z.age));
+                    Add(q);
+                });
+            }
+        }
+
         // CHIÊU CUỐI: giơ vuốt gồng (cát, đá vụn hút về vuốt), nện đất (vết nứt chạy tới đối thủ), CỘT SA THẠCH trồi ba nhịp quanh đối thủ,
-        // cột cuối to đúng khung trúng
+        // cột cuối to đúng khung trúng.
+        // 2026-12-01 ("ít impact và FX"): gồng: cát hút dày hơn, sỏi nảy quanh chân, ĐÁ NỔI lơ lửng quanh Sa
+        // Long rồi bị nện cắm xuống; NỆN: đất nổ tung (SaDatNo: chớp, hai sóng đất, hố, nứt toả, tảng đá văng, dăm, tia cát, bụi cuộn), khựng, rung,
+        // chớp màn vàng cát, vết nứt + SÓNG GAI ĐẤT chạy tới đối thủ; hai cột nhỏ to hơn, mỗi cột có cú trúng cát + khựng ngắn; cột cuối cao 1,6
+        // thân + hai cột phụ sau lưng (rừng cột), cú trúng cát rất nặng, hai sóng đất, nứt toả, tảng đá văng, mưa đá vụn từ đỉnh cột rơi xuống
         public float NLongCot(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead)
         {
             float L = Mathf.Max(0.3f, lead), k = L / LongSkill, dir = foeFeet.x >= casterFeet.x ? 1 : -1, sc = tH / 150f, sH = casterH / 150f;
             float t0 = T;
             Func<float, Vector2> vuot = t => ToSan(casterFeet, casterH, dir, ToDiem(LongVuotSkill, 0.3f, 0.1f, (t - t0) / k));
             // gồng: cát hút xoắn ốc vào vuốt thành vệt, dày dần tới lúc nện; ba vòng co về vuốt
-            Every(LongGong * k, (LongNen - 0.1f) * k, x => 18 + 34 * x, x =>
+            Every(LongGong * k, (LongNen - 0.1f) * k, x => 24 + 40 * x, x =>
             {
                 float a = U(0, 6.28f);
-                var p0 = vuot(T) + new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.6f) * (U(50, 80) * sH);
+                var p0 = vuot(T) + new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.6f) * (U(50, 85) * sH);
                 ToHut(p0, vuot, U(0.26f, 0.34f), U(2.2f, 3.6f) * sH, U(0, 1) < 0.5f ? ToCat : ToCat2, 2f);
             });
             foreach (float f in new[] { 0.15f, 0.45f, 0.75f })
                 At((LongGong + (LongNen - 0.1f - LongGong) * f) * k, () => ToVongCo(vuot, 55 * sH, 0.32f * k, ToCat3));
+            // đất "rung" lúc gồng bằng hình (sỏi nảy quanh chân, đá nổi): rung màn trước lúc trúng là tiếng "cast" (fx_da_lon) của bảng tiếng nên
+            // không rung liên tục ở đây; rung trauma nhỏ thì trauma² gần như không thấy
+            Every((LongGong + 0.1f) * k, (LongNen - 0.12f) * k, 9, x =>
+                ToSoi(casterFeet + new Vector2(U(-0.6f, 0.6f) * casterH, U(-4, 6) * sH), new Vector2(U(-30, 30), -U(120, 220)) * sH, U(1.8f, 3f) * sH,
+                    U(0, 1) < 0.5f ? ToCat2 : ToDa, casterFeet.y + U(0, 8) * sH, U(0.4f, 0.6f), U(0, 1) < 0.5f ? Back : Front));
+            SaDaNoi(casterFeet, casterH, (LongGong + 0.12f) * k, LongNen * k, 7);
             var nen = casterFeet + new Vector2(dir * 0.2f * casterH, 0);
             At(LongNen * k, () =>
             {
-                ToVong(nen, 100 * sH, 0.55f);
-                ToHo(nen, 30 * sH);
-                for (int d = -1; d <= 1; d += 2)
-                    ToCum(nen + new Vector2(d * 30 * sH, -4 * sH), new Vector2(d * 90, -30) * sH, 12 * sH, 3, Front, 0, FbCatC);
-                Shake?.Invoke(0.3f);
+                SaDatNo(nen, casterH, 1.8f, 0);
+                Shake?.Invoke(0.55f);
+                Khung?.Invoke(0.07f);
+                FlashScreen?.Invoke(FlashCat);
                 ToNut(nen, foeFeet + new Vector2(dir * 0.13f * tH, 2), 0.18f * k, sc);
+                ToSongChan(Vector2.Lerp(nen, foeFeet, 0.12f), foeFeet + new Vector2(-dir * 0.38f * tH, 4 * sc), (LongCotT[0] - LongNen) * k * 0.9f, sc, null);
             });
             // soi trong game 2026-11-17: cột cao bằng đối thủ nằm sau nó thì bị che gần hết: hai cột nhỏ dời ra ngoài hai bên thân (±0,62 chiều cao
-            // đối thủ), cột cuối cao 1,45 lần đối thủ để trồi hẳn lên trên đầu nó
-            float[] dx = { -0.62f, 0.62f, 0 };
+            // đối thủ), cột cuối cao 1,45 lần đối thủ để trồi hẳn lên trên đầu nó. 2026-12-01: cột nhỏ 0,92 thân, cột cuối 1,6 thân (chặn mép trên sân)
+            float[] dx = { -0.64f, 0.64f, 0 };
             for (int i = 0; i < 3; i++)
             {
                 int j = i;
                 bool to = j == 2;
                 At(LongCotT[j] * k, () =>
                 {
-                    ToCot(foeFeet + new Vector2(dx[j] * tH, (to ? 2 : 4) * sc), (to ? 0.48f : 0.26f) * tH, (to ? 1.45f : 0.75f) * tH, to ? 0.55f : 0.35f,
+                    var cc = foeFeet + new Vector2(dx[j] * tH, (to ? 2 : 4) * sc);
+                    ToCot(cc, (to ? 0.52f : 0.3f) * tH, to ? Mathf.Min(1.6f * tH, foeFeet.y - 18) : 0.92f * tH, to ? 0.6f : 0.38f,
                         Front, sc); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
-                    if (to) ToNo(foeBody + new Vector2(0, 10 * sc), foeFeet.y, tH, 2.2f, ToCat, ToCat2);
-                    else
+                    if (!to)
                     {
-                        Shake?.Invoke(0.18f);
-                        ToNo(foeFeet + new Vector2(dx[j] * tH, -0.5f * tH), foeFeet.y, tH, 0.7f, ToCat2, ToSaThach);
+                        SaNoCat(foeFeet + new Vector2(dx[j] * tH, -0.5f * tH), foeFeet.y, tH, 0.9f, new Vector2(0, 1));
+                        ToVong(cc, 70 * sc, 0.45f);
+                        Shake?.Invoke(0.3f);
+                        Khung?.Invoke(0.04f);
+                        return;
                     }
+                    for (int s2 = -1; s2 <= 1; s2 += 2)                          // hai cột phụ sau lưng trồi theo (rừng cột), lớp SAU
+                    {
+                        float ox = s2 * 0.3f;
+                        At(0.05f + 0.03f * (s2 + 1), () => ToCot(foeFeet + new Vector2(ox * tH, -6 * sc), 0.26f * tH, Mathf.Min(1.05f * tH, foeFeet.y - 24), 0.45f, Back, sc));
+                    }
+                    SaNoCat(foeBody + new Vector2(0, 10 * sc), foeFeet.y, tH, 2.4f, new Vector2(0, 1));
+                    ToVong(foeFeet, 140 * sc, 0.6f);
+                    At(0.07f, () => ToVong(foeFeet, 200 * sc, 0.7f));
+                    for (int n = 0; n < 4; n++)
+                    {
+                        float a = 6.283f * (n + U(0.1f, 0.9f)) / 4;
+                        ToNut(foeFeet, foeFeet + new Vector2(Mathf.Cos(a) * U(0.55f, 0.8f) * tH, Mathf.Sin(a) * U(0.12f, 0.2f) * tH), 0.12f, sc);
+                    }
+                    ToTangVo(foeFeet + new Vector2(0, -0.3f * tH), 0.22f * tH, new Vector2(0, 1), foeFeet.y + 6 * sc, rng.Next(4), false, 5);
+                    Shake?.Invoke(0.7f);
+                    // mưa đá vụn từ đỉnh cột vỡ rơi xuống quanh chân đối thủ (đá nhỏ không kéo khói, không vỡ)
+                    for (int n = 0; n < 5; n++)
+                        At(0.3f + 0.07f * n, () =>
+                        {
+                            var dich = foeFeet + new Vector2(U(-0.7f, 0.7f) * tH, U(-4, 8) * sc);
+                            ToTangBay(new Vector2(dich.x + U(-20, 20) * sc, foeFeet.y - Mathf.Min(1.5f * tH, foeFeet.y - 16)), dich, 0.26f, U(5f, 7f) * sc, 6 * sc, false,
+                                q => ToNo(q + new Vector2(0, -4 * sc), foeFeet.y, tH, 0.4f, ToCat2, ToDa, new Vector2(0, 1)), 1, -1, 0, dich.y);
+                        });
                 });
             }
             return L;
@@ -1542,49 +2074,64 @@ namespace PokiClash
         }
 
         // Sa Long dạng 1, CHIÊU CUỐI: giơ vuốt gồng (cát hút về vuốt), nện đất (vòng bụi, vết nứt chạy tới đối thủ), cột sa thạch nhỏ bên hông
-        // đối thủ rồi cột vừa sau lưng nó trồi cao hơn đầu (khung trúng); cả hai lớp sau đối thủ (không che con bị trúng)
+        // đối thủ rồi cột vừa sau lưng nó trồi cao hơn đầu (khung trúng); cả hai lớp sau đối thủ (không che con bị trúng).
+        // 2026-12-01 ("ít impact và FX"): như dạng 2 nhưng nhỏ hơn một nấc (thang dạng 1 < dạng 2): sỏi nảy, năm đá nổi; nện: đất nổ tung
+        // vừa, khựng ngắn, sóng gai đất ngắn; cột nhỏ có cú trúng cát; cột vừa cao 1,4 thân, cú trúng cát nặng, hai sóng đất, nứt toả, tảng đá văng
         public float NLongCot1(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead)
         {
             float L = Mathf.Max(0.3f, lead), k = L / LongSkill1, dir = foeFeet.x >= casterFeet.x ? 1 : -1, sc = tH / 150f, sH = casterH / 150f;
             float t0 = T;
             Func<float, Vector2> vuot = t => ToSan(casterFeet, casterH, dir, ToDiem(LongVuotSkill1, LongGong1, 0.1f, (t - t0) / k));
-            Every(LongGong1 * k, (LongNen1 - 0.1f) * k, x => 14 + 28 * x, x =>
+            Every(LongGong1 * k, (LongNen1 - 0.1f) * k, x => 18 + 32 * x, x =>
             {
                 float a = U(0, 6.28f);
-                var p0 = vuot(T) + new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.6f) * (U(40, 65) * sH);
+                var p0 = vuot(T) + new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.6f) * (U(40, 68) * sH);
                 ToHut(p0, vuot, U(0.26f, 0.34f), U(2f, 3.2f) * sH, U(0, 1) < 0.5f ? ToCat : ToCat2, 2f);
             });
             foreach (float f in new[] { 0.2f, 0.6f })
                 At((LongGong1 + (LongNen1 - 0.1f - LongGong1) * f) * k, () => ToVongCo(vuot, 45 * sH, 0.32f * k, ToCat3));
+            Every((LongGong1 + 0.1f) * k, (LongNen1 - 0.12f) * k, 7, x =>
+                ToSoi(casterFeet + new Vector2(U(-0.55f, 0.55f) * casterH, U(-4, 6) * sH), new Vector2(U(-30, 30), -U(110, 200)) * sH, U(1.6f, 2.6f) * sH,
+                    U(0, 1) < 0.5f ? ToCat2 : ToDa, casterFeet.y + U(0, 8) * sH, U(0.4f, 0.6f), U(0, 1) < 0.5f ? Back : Front));
+            SaDaNoi(casterFeet, casterH, (LongGong1 + 0.15f) * k, LongNen1 * k, 5);
             var nen = ToSan(casterFeet, casterH, dir, LongNenP1);
             nen.y = casterFeet.y;
             At(LongNen1 * k, () =>
             {
-                ToVong(nen, 80 * sH, 0.5f);
-                ToHo(nen, 24 * sH, 0.7f);
-                for (int d = -1; d <= 1; d += 2)
-                    ToCum(nen + new Vector2(d * 26 * sH, -4 * sH), new Vector2(d * 80, -25) * sH, 10 * sH, 3, Front, 0, FbCatC);
-                Shake?.Invoke(0.22f);
+                SaDatNo(nen, casterH, 1.25f, 0);
+                Shake?.Invoke(0.4f);
+                Khung?.Invoke(0.05f);
                 ToNut(nen, foeFeet + new Vector2(dir * 0.1f * tH, 2), 0.16f * k, sc);
+                ToSongChan(Vector2.Lerp(nen, foeFeet, 0.15f), foeFeet + new Vector2(-dir * 0.4f * tH, 4 * sc), (LongCot1a - LongNen1) * k * 0.9f, sc * 0.85f, null);
             });
             // soi trong game 2026-11-17: cột nhỏ phía bên mình và cột vừa 1,2 × bị đối thủ che: cột nhỏ dời ra phía xa (ngoài thân), cột vừa
-            // cao 1,35 × (dạng 2: 1,45 ×)
+            // cao 1,35 × (dạng 2: 1,45 ×). 2026-12-01: cột nhỏ 0,85 thân, cột vừa 1,4 thân
             At(LongCot1a * k, () =>
             {
-                ToCot(foeFeet + new Vector2(dir * 0.66f * tH, 4 * sc), 0.24f * tH, 0.78f * tH, 0.3f, Front, sc);
-                Shake?.Invoke(0.14f);
-                ToNo(foeFeet + new Vector2(dir * 0.66f * tH, -0.5f * tH), foeFeet.y, tH, 0.6f, ToCat2, ToSaThach);
+                ToCot(foeFeet + new Vector2(dir * 0.66f * tH, 4 * sc), 0.26f * tH, 0.85f * tH, 0.32f, Front, sc);
+                Shake?.Invoke(0.25f);
+                Khung?.Invoke(0.03f);
+                SaNoCat(foeFeet + new Vector2(dir * 0.66f * tH, -0.5f * tH), foeFeet.y, tH, 0.75f, new Vector2(0, 1));
             });
             At(L, () =>
             {
-                ToCot(foeFeet + new Vector2(dir * 0.08f * tH, 2 * sc), 0.38f * tH, 1.35f * tH, 0.45f, Front, sc); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
-                ToNo(foeBody + new Vector2(0, 10 * sc), foeFeet.y, tH, 1.6f, ToCat, ToCat2);
+                ToCot(foeFeet + new Vector2(dir * 0.08f * tH, 2 * sc), 0.42f * tH, Mathf.Min(1.4f * tH, foeFeet.y - 18), 0.5f, Front, sc); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
+                SaNoCat(foeBody + new Vector2(0, 10 * sc), foeFeet.y, tH, 1.8f, new Vector2(0, 1));
+                ToVong(foeFeet, 110 * sc, 0.55f);
+                At(0.07f, () => ToVong(foeFeet, 160 * sc, 0.65f));
+                for (int n = 0; n < 3; n++)
+                {
+                    float a = 6.283f * (n + U(0.1f, 0.9f)) / 3;
+                    ToNut(foeFeet, foeFeet + new Vector2(Mathf.Cos(a) * U(0.5f, 0.7f) * tH, Mathf.Sin(a) * U(0.12f, 0.18f) * tH), 0.12f, sc);
+                }
+                ToTangVo(foeFeet + new Vector2(0, -0.3f * tH), 0.18f * tH, new Vector2(0, 1), foeFeet.y + 6 * sc, rng.Next(4), false, 3);
+                Shake?.Invoke(0.5f);
             });
             return L;
         }
 
         // ================= Sơn Viên (phu_van; rig quy_nui_1, ArtGen/Spine/quy_nui_rig.py) =================
-        static readonly float[] VienDam = { 0.28f, 0.54f, 0.94f };      // ba cú đấm, cú cuối = khung trúng
+        static readonly float[] VienDam = { 0.60f, 0.86f, 1.18f };      // ba cú đấm, cú cuối = khung trúng (rig attack bản 2 2026-12-01: nhảy tới rồi mới đấm; HatVien.cs)
         const float VienCast = 0.72f, VienSkill = 2.02f;
         const float VienTu0 = 0.15f, VienTu1 = 1.15f, VienNen1 = 1.32f, VienNen2 = 1.62f, VienBayChan = 0.36f, VienBayTang = 0.42f;
         static readonly Vector2 VienNen = new Vector2(0.074f, 0.022f);  // hai nắm đấm nện đất (cast 0,72)
@@ -1721,7 +2268,8 @@ namespace PokiClash
         static readonly Vector2 TrungNenP = new Vector2(0.48f, 0f);     // chỗ đầu giáng xuống đất trước tổ (cast 1,06)
         const float TrungLechXa = 0.30f;                                // chiêu cuối: chỗ trồi lùi về phía mình (chiều cao tướng)
 
-        // đất phụt (sâu chui lên / lặn xuống): vòng bụi, sỏi bắn cao rồi rơi nảy, bụi cuộn hai bên. muc: 1 vừa, 2 lớn
+        // đất phụt (sâu chui lên / lặn xuống): vòng bụi, sỏi bắn cao rồi rơi nảy, bụi cuộn hai bên. muc: 1 vừa, 2 lớn.
+        // 2026-12-01: thêm tia cát bắn vọt; muc ≥ 1,5 thêm vòng sóng thứ hai và vài tảng đá văng
         void TrungPhut(Vector2 chan, float sH, float muc)
         {
             ToVong(chan, 95 * sH * Mathf.Sqrt(muc), 0.55f);
@@ -1737,13 +2285,28 @@ namespace PokiClash
             for (int d = -1; d <= 1; d += 2)                                     // đất phụt: hai cụm bụi nhiều múi bốc lên, lan hai bên
                 ToCum(chan + new Vector2(d * U(20, 40) * sH, -U(8, 20) * sH), new Vector2(d * U(40, 90), -U(40, 80)) * sH, 11 * sH * Mathf.Sqrt(muc),
                     muc >= 1.5f ? 4 : 3, d < 0 ? Back : Front, 0, FbCatC);
+            for (int i = 0, nt = Mathf.RoundToInt(3 * muc); i < nt; i++)
+            {
+                float a = -Mathf.PI / 2 + U(-0.8f, 0.8f);
+                SaTiaCat(chan + new Vector2(U(-0.15f, 0.15f) * 150 * sH, -4 * sH), new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * (U(520, 820) * sH), U(2.2f, 3.2f) * sH,
+                    (i & 1) == 0 ? ToCat : ToCat3, (i & 1) == 0 ? Back : Front);
+            }
+            if (muc < 1.5f) return;
+            At(0.06f, () => ToVong(chan, 140 * sH * Mathf.Sqrt(muc), 0.6f));
+            ToTangVo(chan + new Vector2(0, -0.05f * 150 * sH), 0.2f * 150 * sH, new Vector2(0, 1), chan.y + 6 * sH, rng.Next(4), false, 3);
         }
 
         // gò đất chạy ngầm từ a tới b trong (t0, t1): một ụ đất nâu (mảng liền viền mực) trượt dọc mặt đất, bụi + sỏi văng phía sau, vết nứt
-        // theo sau
-        void TrungGo(Vector2 a, Vector2 b, float t0, float t1, float sc)
+        // theo sau.
+        // 2026-12-01 (người dùng: Sa Trùng "chiêu cuối ... EPIC hơn nữa"; gò chạy ngầm cho rõ hơn): to: cỡ ụ (rộng 36·to, cao 16·to đơn vị × sc), ụ hai
+        // tông (vành nâu sẫm, lưng cát) nhấp nhô nhanh; bụi dạt CẢ HAI BÊN như sóng mũi tàu; đất cục, tia cát hắt lên từ đầu gò; đất rung mạnh
+        // dần suốt đường chạy
+        void TrungGo(Vector2 a, Vector2 b, float t0, float t1, float sc, float to = 1)
         {
             float dur = Mathf.Max(0.05f, t1 - t0);
+            var hg = Unit(b - a);
+            var bn = new Vector2(-hg.y, hg.x);                                   // vuông góc đường chạy
+            if (bn.y < 0) bn = -bn;                                              // +bn: phía gần người xem (thấp hơn trên màn)
             At(t0, () =>
             {
                 var p = new P { pos = a, life = dur, group = Front, sz = 1 };
@@ -1753,23 +2316,35 @@ namespace PokiClash
                     var cu = q.pos;
                     q.pos = Vector2.Lerp(a, b, f * f * (3 - 2 * f));
                     q.vel = Vector2.zero;
+                    q.R1 += dt;
+                    if (q.R1 >= 0.1f)                                            // đất rung theo gò, mạnh dần (+0,17 mỗi 0,1 s, trauma giảm 0,13): ~0,4
+                    {                                                            // lúc tới chỗ trồi; bảng tiếng Sa Trùng không có tiếng "cast" nên rung im
+                        q.R1 -= 0.1f;
+                        s.Shake?.Invoke(0.17f);
+                    }
                     q.R0 += (q.pos - cu).magnitude;                              // bụi rải theo quãng gò vừa chạy: vệt liền, không lấm tấm
                     bool fb = s.HasFb("khoi");                                   // khung vẽ sẵn (2026-11-19): cụm cát vẽ sẵn, bước gấp đôi, to × 1,3
                     if (q.R0 < (fb ? 18 : 9) * sc) return;
                     q.R0 -= (fb ? 18 : 9) * sc;
-                    if (fb)
-                        s.ToBuiFb(q.pos + new Vector2(s.U(-12, 12) * sc, -5 * sc), new Vector2(-Mathf.Sign(b.x - a.x) * s.U(30, 80), -s.U(30, 70)) * sc, 0.5f,
-                            6 * sc, 13 * sc, s.U(0, 1) < 0.5f ? Front : Back, null, FbCatC, 1, 1.3f, true);
-                    else
-                        ToBui(q.pos + new Vector2(s.U(-12, 12) * sc, -5 * sc), new Vector2(-Mathf.Sign(b.x - a.x) * s.U(30, 80), -s.U(30, 70)) * sc, 0.5f,
-                            6 * sc, 13 * sc, s.U(0, 1) < 0.5f ? Front : Back, false);
-                    if (s.U(0, 1) < 0.3f)
-                        ToSoi(q.pos + new Vector2(0, -6 * sc), new Vector2(s.U(-120, 120), -s.U(180, 320)) * sc, s.U(2f, 3.4f) * sc,
-                            s.U(0, 1) < 0.5f ? ToCat2 : ToCatSam, q.pos.y + 2 * sc);
+                    for (int j = -1; j <= 1; j += 2)                             // bụi dạt hai bên gò (sóng mũi tàu): bên xa lớp sau, bên gần lớp trước
+                    {
+                        var at = q.pos - hg * (s.U(0, 14) * sc) + bn * (j * 0.5f * 36 * sc * to) + new Vector2(0, -5 * sc);
+                        var v = (-hg * s.U(20, 60) + bn * (j * s.U(40, 90))) * sc + new Vector2(0, -s.U(30, 70) * sc);
+                        if (fb)
+                            s.ToBuiFb(at, v, 0.5f, 6 * sc * to, 13 * sc * to, j < 0 ? Back : Front, null, FbCatC, j < 0 ? 1 : 0.7f, 1.3f, true);
+                        else
+                            ToBui(at, v, 0.5f, 6 * sc * to, 13 * sc * to, j < 0 ? Back : Front, false);
+                    }
+                    if (s.U(0, 1) < 0.55f)                                       // đất cục hắt lên từ đầu gò
+                        ToSoi(q.pos + hg * (0.5f * 36 * sc * to) + new Vector2(0, -8 * sc), (hg * s.U(40, 160) + new Vector2(s.U(-60, 60), -s.U(220, 400))) * sc,
+                            s.U(2.2f, 3.6f) * sc, s.U(0, 1) < 0.5f ? ToCat2 : ToCatSam, q.pos.y + 2 * sc, 0, s.U(0, 1) < 0.5f ? Front : Back);
+                    if (s.U(0, 1) < 0.5f)
+                        s.SaTiaCat(q.pos + hg * (0.3f * 36 * sc * to) + new Vector2(0, -10 * sc), (hg * s.U(60, 200) + new Vector2(0, -s.U(360, 560))) * sc,
+                            s.U(1.8f, 2.6f) * sc, ToCat3, Front, s.U(0.22f, 0.32f));
                 };
                 p.draw = (q, k, buf) =>
                 {
-                    float w = 36 * sc, h = 16 * sc * (0.6f + 0.4f * Mathf.Sin(q.age * 40));
+                    float w = 36 * sc * to, h = 16 * sc * to * (0.65f + 0.35f * Mathf.Sin(q.age * 46));
                     const int n = 9;
                     int s0 = mp.Count;
                     for (int i = 0; i < n; i++)
@@ -1778,6 +2353,13 @@ namespace PokiClash
                         mp.Add(q.pos + new Vector2(-Mathf.Cos(ang) * w, -Mathf.Sin(ang) * h - 2 * sc * Mathf.Sin(ang * 3 + q.age * 30)));
                     }
                     MSolid(Front, 23, s0, n, ToCatSam, 1, 2.2f);
+                    int s1 = mp.Count;                                           // lưng gò cát sáng hơn (vành nâu sẫm còn lộ quanh mép)
+                    for (int i = 0; i < n; i++)
+                    {
+                        float u = i / (n - 1f), ang = Mathf.PI * u;
+                        mp.Add(q.pos + new Vector2(-Mathf.Cos(ang) * w * 0.66f, -Mathf.Sin(ang) * h * 0.78f - 1.5f * sc * Mathf.Sin(ang * 4 + q.age * 34)));
+                    }
+                    MFill(Front, 23.01f, s1, n, ToCat2, 1, false);
                 };
                 Add(p);
                 ToNut(a, b, dur, sc);
@@ -1887,40 +2469,99 @@ namespace PokiClash
         }
 
         // CHIÊU CUỐI "Miệng sa mạc": gầm (rung); LẶN: đất phụt ở tổ; gò đất chạy ngầm tới trước mặt đối thủ; TRỒI: đất phụt lớn, rung; NGOẠM
-        // (khung trúng): vết cắn rất lớn, chớp, dăm, ba vết nứt toả; nghiến: dăm; lặn lại: đất phụt chỗ trồi; trồi về tổ: đất phụt; gầm
+        // (khung trúng): vết cắn rất lớn, chớp, dăm, ba vết nứt toả; nghiến: dăm; lặn lại: đất phụt chỗ trồi; trồi về tổ: đất phụt; gầm.
+        // 2026-12-01 (người dùng: "chiêu cuối khi CHỒI LÊN CẮN có thể cho NHIỀU FX hơn, làm EPIC hơn nữa"):
+        //   gầm: bụi rũ khỏi tổ, sỏi rơi; lặn: đất phụt lớn hơn + cát bị hút xoáy xuống lỗ;
+        //   chạy ngầm: gò to 1,3 lần, hai tông, bụi dạt hai bên, đất cục / tia cát hắt lên từ đầu gò, đất rung suốt đường;
+        //   sắp trồi (0,14 s trước): đất phồng dưới chân đối thủ: vết nứt toả, vòng co trên đất, sỏi nảy lên, rung;
+        //   TRỒI: ĐẤT NỔ TUNG (SaDatNo: chớp, hai sóng đất, hố, năm vết nứt, CỘT CÁT phụt cao ~1,5 thân, tảng đá văng, dăm, tia cát, bụi cuộn),
+        //   rung mạnh, khựng, chớp màn vàng cát; treo: cát đổ khỏi thân sâu;
+        //   NGOẠM: vết cắn to hơn (2,1 thân) + VÒNG RĂNG (tám chớp nhỏ bật lần lượt quanh vết cắn), cú trúng cát rất nặng, năm vết nứt, hai sóng đất, tảng
+        //   đá văng, bụi cuộn hai bên; nghiến: hai cú trúng cát vừa có rung; lặn lại / trồi về tổ: đất phụt lớn hơn
         public float NTrungMieng(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead)
         {
             float L = Mathf.Max(0.3f, lead), k = L / TrungMieng, dir = foeFeet.x >= casterFeet.x ? 1 : -1, sc = tH / 150f, sH = casterH / 150f;
             var troi = foeFeet + new Vector2(-dir * TrungLechXa * casterH, 0);
-            At(TrungGam * k, () => Shake?.Invoke(0.12f));
-            At(TrungLan * k, () => TrungPhut(casterFeet + new Vector2(dir * 0.2f * casterH, 0), sH, 1.2f));
-            TrungGo(casterFeet + new Vector2(dir * 0.35f * casterH, 0), troi, TrungNgam * k, TrungTroi * k, sH);
+            var lo = casterFeet + new Vector2(dir * 0.2f * casterH, 0);         // lỗ lặn trước tổ
+            At(TrungGam * k, () =>
+            {
+                Shake?.Invoke(0.18f);
+                for (int d = -1; d <= 1; d += 2)                                  // gầm: bụi rũ khỏi tổ, sỏi rơi
+                    ToCum(casterFeet + new Vector2(d * 0.3f * casterH, -4 * sH), new Vector2(d * U(60, 110), -U(20, 40)) * sH, 10 * sH, 3, Back, 0, FbCatC);
+                for (int i = 0; i < 4; i++)
+                    ToSoi(casterFeet + new Vector2(U(-0.35f, 0.35f) * casterH, -U(0.3f, 0.6f) * casterH), new Vector2(U(-60, 60), U(-60, 20)) * sH, U(2f, 3.2f) * sH,
+                        (i & 1) == 0 ? ToCat2 : ToDa, casterFeet.y + U(-2, 8) * sH, U(0.6f, 0.8f), (i & 1) == 0 ? Front : Back);
+            });
+            At(TrungLan * k, () => TrungPhut(lo, sH, 1.5f));
+            Every(TrungLan * k, TrungNgam * k, 18, x =>                          // lặn: cát bị hút xoáy xuống lỗ
+            {
+                float a = U(0, 6.28f);
+                var at = lo + new Vector2(0, -2 * sH);
+                ToHut(at + new Vector2(Mathf.Cos(a), 0.35f * Mathf.Sin(a)) * (U(45, 80) * sH), t => at, U(0.24f, 0.34f), U(2f, 3f) * sH, U(0, 1) < 0.5f ? ToCat : ToCat2, 2f);
+            });
+            TrungGo(casterFeet + new Vector2(dir * 0.35f * casterH, 0), troi, TrungNgam * k, TrungTroi * k, sH, 1.3f);
+            // sắp trồi: đất phồng dưới chân đối thủ
+            float tPhong = (TrungTroi - 0.14f) * k;
+            At(tPhong, () =>
+            {
+                Shake?.Invoke(0.12f);
+                ToVongCo(t => troi + new Vector2(0, 2), 70 * sH, 0.16f * k, ToCat3, 0.3f);
+                float a0 = U(0, 6.28f);
+                for (int i = 0; i < 4; i++)
+                {
+                    float a = a0 + 1.571f * i + U(-0.3f, 0.3f);
+                    ToNut(troi, troi + new Vector2(Mathf.Cos(a) * U(0.35f, 0.5f) * casterH, Mathf.Sin(a) * U(0.08f, 0.14f) * casterH), 0.12f, sH);
+                }
+            });
+            Every(tPhong, TrungTroi * k, 30, x =>
+                ToSoi(troi + new Vector2(U(-0.35f, 0.35f) * casterH, -3 * sH), new Vector2(U(-40, 40), -U(120, 240)) * sH, U(1.8f, 3f) * sH,
+                    U(0, 1) < 0.5f ? ToCat2 : ToDa, troi.y + U(0, 6) * sH, U(0.3f, 0.45f), U(0, 1) < 0.5f ? Front : Back));
+            // TRỒI: đất nổ tung + cột cát + đá văng + bụi cuộn + rung mạnh + khựng + chớp màn
             At(TrungTroi * k, () =>
             {
-                TrungPhut(troi, sH, 2f);
-                Shake?.Invoke(0.25f);
+                SaDatNo(troi, casterH, 2.6f, Mathf.Min(1.5f * casterH, troi.y - 14));
+                Shake?.Invoke(0.75f);
+                Khung?.Invoke(0.08f);
+                FlashScreen?.Invoke(FlashCat);
             });
+            // treo: cát đổ khỏi thân sâu (hạt cát rơi lả tả từ lưng chừng thân)
+            Every((TrungTroi + 0.08f) * k, (TrungMieng - 0.02f) * k, 22, x =>
+                ToSoi(troi + new Vector2(U(-0.25f, 0.25f) * casterH, -U(0.5f, 1.0f) * casterH), new Vector2(U(-30, 30), U(20, 80)) * sH, U(1.4f, 2.4f) * sH,
+                    U(0, 1) < 0.5f ? ToCat : ToCat2, troi.y + U(0, 8) * sH, U(0.5f, 0.7f), U(0, 1) < 0.5f ? Front : Back));
             At(L, () =>
             {
                 var c = foeBody + new Vector2(0, 0.02f * tH);
-                ToCan(c, tH * 1.7f);
-                ToNo(c, foeFeet.y, tH, 2.4f, ToCat, ToDa, new Vector2(dir, 0.6f));
-                ToHo(foeFeet, 40 * sc);
-                for (int i = 0; i < 3; i++)
+                ToCan(c, tH * 2.1f);
+                for (int i = 0; i < 8; i++)                                       // VÒNG RĂNG: tám chớp nhỏ bật lần lượt quanh vết cắn (nửa dưới lớp trước)
                 {
-                    float a = (i - 1) * 0.55f;
-                    ToNut(foeFeet, foeFeet + new Vector2(Mathf.Sin(a) * 0.9f * tH * (i == 1 ? 0.4f : 1), 4 * sc), 0.14f, sc);
+                    float a = 6.283f * i / 8;
+                    var r = c + new Vector2(Mathf.Cos(a) * 0.5f * tH, Mathf.Sin(a) * 0.32f * tH);
+                    At(0.012f * i, () => ToChop(r, 0.13f * tH, Mathf.Sin(a) > 0 ? Front : Back, 0.1f));
                 }
-                ToVong(foeFeet, 120 * sc, 0.6f);
+                SaNoCat(c, foeFeet.y, tH, 2.6f, new Vector2(dir, 0.6f));
+                ToHo(foeFeet, 48 * sc);
+                for (int i = 0; i < 5; i++)
+                {
+                    float a = (i - 2) * 0.42f;
+                    ToNut(foeFeet, foeFeet + new Vector2(Mathf.Sin(a) * 0.95f * tH * (i == 2 ? 0.4f : 1), (4 + 10 * Mathf.Cos(a * 2)) * sc), 0.14f, sc);
+                }
+                ToVong(foeFeet, 130 * sc, 0.6f);
+                At(0.07f, () => ToVong(foeFeet, 185 * sc, 0.7f));
+                ToTangVo(c + new Vector2(0, 0.1f * tH), 0.2f * tH, new Vector2(dir, 0.5f), foeFeet.y + 6 * sc, rng.Next(4), false, 4);
+                Shake?.Invoke(1f);
             });
             for (int i = 0; i < 2; i++)
             {
                 float tt = (TrungNghien2 + 0.1f * i) * k;
-                At(tt, () => ToNo(foeBody + new Vector2(U(-0.15f, 0.15f) * tH, U(-0.1f, 0.1f) * tH), foeFeet.y, tH, 0.7f, ToCat2, ToDa));
+                At(tt, () =>
+                {
+                    SaNoCat(foeBody + new Vector2(U(-0.15f, 0.15f) * tH, U(-0.1f, 0.1f) * tH), foeFeet.y, tH, 0.9f, new Vector2(dir, 0.4f));
+                    Shake?.Invoke(0.3f);
+                });
             }
-            At(TrungLan2 * k, () => TrungPhut(troi, sH, 1.2f));
-            At(TrungVe * k, () => TrungPhut(casterFeet + new Vector2(dir * 0.2f * casterH, 0), sH, 1.6f));
-            At(TrungGam2 * k, () => Shake?.Invoke(0.12f));
+            At(TrungLan2 * k, () => TrungPhut(troi, sH, 1.6f));
+            At(TrungVe * k, () => TrungPhut(lo, sH, 1.7f));
+            At(TrungGam2 * k, () => Shake?.Invoke(0.15f));
             return L;
         }
 

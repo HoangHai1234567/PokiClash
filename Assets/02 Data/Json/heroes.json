@@ -1520,7 +1520,7 @@
    "id": "phu_van",
    "name": "Sơn Viên",
    "title": "Vượn núi đá bốn tay",
-   "aola": "quy_nui_1",
+   "aola": "quy_nui_non",
    "elem": "tho",
    "rarity": "rare",
    "stats": [
@@ -1539,8 +1539,8 @@
    "size": 0.71,
    "forms": [
     {
-     "name": "Sơn Viên",
-     "aola": "quy_nui_1",
+     "name": "Sơn Viên Nhi",
+     "aola": "quy_nui_non",
      "size": 0.71
     },
     {

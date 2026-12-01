@@ -1,16 +1,19 @@
 // Bộ THIẾT VỆ (2026-11-16, chiến binh sắt khiên giáo, suất doc_giac ải 5 đảo Kim; rig ArtGen/Spine/chien_sat_rig.py (rig gốc monster_3348),
 // dạng 1 chien_sat_1, dạng 2 chien_sat_2; ghi chú ArtGen/Spine/inbox/chien_sat_ghichu.md).
-// Người dùng: đánh thường "dùng giáo đâm đối thủ" (tướng lao tới); chiêu mana "ném giáo vào người đối thủ" (cây giáo là mảnh của rig trên xương
-// fly_0, game lái tới đối thủ, farAim xoay theo hướng bay); chiêu cuối "dơ giáo lên triệu hồi các mũi kim sắt sau đó dậm mạnh giáo xuống đất, các
-// mũi kim lao vào người đối thủ (làm animation người thôi, các mũi kim code làm)". Đi đường "n_" (StageView.PreFx / AtkFx → PlayNuoc), phát lúc
-// clip BẮT ĐẦU; mốc lấy theo giờ trúng `lead` của clip:
+// Người dùng: đánh thường "dùng giáo đâm đối thủ" (tướng lao tới); chiêu mana bản đầu "ném giáo vào người đối thủ", 2026-12-01 đổi thành
+// TRIỆU HỒI (người dùng chê ném giáo: "hold giáo rung rung xong giáo lại lao vào kẻ địch, không có động tác ném"): tướng giơ giáo rồi chỉ
+// giáo về đối thủ, giáo luôn trong tay; các thanh giáo mini (lớp này vẽ) hiện ra rồi bay găm vào đối thủ, đuôi kéo vệt xám mờ; chiêu cuối
+// "dơ giáo lên triệu hồi các mũi kim sắt sau đó dậm mạnh giáo xuống đất, các mũi kim lao vào người đối thủ (làm animation người thôi, các
+// mũi kim code làm)". Đi đường "n_" (StageView.PreFx / AtkFx → PlayNuoc), phát lúc clip BẮT ĐẦU; mốc lấy theo giờ trúng `lead` của clip:
 // - n_giao_dam (đòn thường): chỗ mũi giáo chạm thân đối thủ: chớp sắt, tia bạc toé theo hướng đâm, dăm thép, bụi dưới chân đối thủ.
-// - n_giao_nem1 / n_giao_nem (chiêu mana): gió + tia lúc giáo rời tay (lead − 0,21 s), giáo găm: chớp, vòng sóng, dăm, rung; giáo mọc lại trong
-//   tay (lead + 0,11 s): chớp nhỏ ở tay.
+// - n_giao_nem1 / n_giao_nem (chiêu mana, 3 / 5 giáo mini): mũi giáo đang giơ chớp bạc, giáo mini tách ra đứng thành hàng xiên trước – trên
+//   đầu tướng; tướng bổ giáo chỉ thì cả hàng quay mũi về đối thủ rồi lần lượt phóng (giáo đầu găm đúng lead), mỗi giáo găm: chớp, tia, dăm;
+//   giáo cuối găm thêm vòng sóng, bụi, rung (khối NGiaoNem bên dưới).
 // - n_kim_sat1 / n_kim_sat (chiêu cuối, 7 / 11 kim): lúc giơ giáo (`trieu_hoi`, 0,42 / 1,82 lead) kim sắt hiện lần lượt thành vòng cung trên đầu,
 //   mũi chĩa vào đối thủ, lơ lửng run dần; giáo dậm đất (`dam_dat`, lead − 0,30): sóng đất ở mũi giáo trước mặt, bụi, rung; `phong_kim` (lead −
 //   0,24) kim lần lượt lùi lấy đà rồi lao găm vào thân đối thủ (kim đầu chạm đúng lead); mỗi kim chớp + dăm; kim cuối nổ to hơn.
 // Mốc (giây từ đầu clip skill của rig 1,82 s tới trúng): trieu_hoi 0,42; dam_dat 1,52; phong_kim 1,58. Đổi clip thì sửa KIM_*.
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PokiClash
@@ -69,30 +72,276 @@ namespace PokiClash
             return Mathf.Max(0.02f, lead);
         }
 
-        // CHIÊU MANA: ném giáo (cây giáo là mảnh của rig, game lái tới đối thủ). hand: chỗ tay ném (StageView.Muzzle). manh: 0,85 dạng 1, 1 dạng 2.
+        // ---------- CHIÊU MANA: TRIỆU HỒI GIÁO MINI (2026-12-01, thay bản ném giáo) ----------
+        // Người dùng chê bản ném giáo ("hold giáo rung rung xong giáo lại lao vào kẻ địch, không có động tác ném"): nay tướng GIƠ giáo triệu hồi
+        // rồi CHỈ giáo về đối thủ, giáo luôn trong tay (clip cast của rig, ArtGen/Spine/chien_sat_rig.py, mốc C_*); các thanh giáo mini do lớp
+        // này vẽ: tách ra từ mũi giáo đang giơ, lướt ra đứng thành hàng xiên phía trước – trên đầu tướng, mũi chĩa lên (như cây giáo đang dựng);
+        // lúc tướng bổ giáo xuống chỉ thì cả hàng quay mũi về đối thủ, rồi lần lượt (giáo gần đối thủ trước) lùi lấy đà và phóng tới găm vào thân;
+        // khi bay mỗi giáo kéo một vệt xám mờ ở đuôi (nhạt, thuôn, mờ dần); găm thì đầu giáo ngập trong thân, cán + tua đỏ còn thò ra rung
+        // vài nhịp rồi tan. Giáo mini dựng bằng mảng liền có viền mực (cán, lưỡi lá, sống bạc) + tua đỏ (ảnh tuft), màu đo trên ảnh giáo của rig.
+        // Mốc (giây từ đầu clip cast tới lúc trúng của rig, co theo `lead`): giáo bắt đầu tách 0,31; bổ giáo chỉ 0,58 → 0,69; giáo đầu phóng
+        // 0,69, bay 0,20, găm 0,89 = lead (cú trúng chính của StageView); giáo sau cách 0,07. Đổi clip thì sửa Giao* (và C_* bên rig).
+        const float GiaoLead = 0.89f, GiaoTrieu = 0.31f, GiaoChi = 0.58f, GiaoPhong = 0.69f, GiaoBay = 0.20f, GiaoCach = 0.07f;
+        // mũi giáo của tướng ở dáng giơ (phần chiều cao tướng; x tới trước, y lên; đo trên rig ở 0,40–0,58 s): chỗ giáo mini tách ra
+        static readonly Vector2 GiaoMuiGio1 = new Vector2(0.042f, 1.38f), GiaoMuiGio2 = new Vector2(0.05f, 1.51f);
+        // màu giáo mini theo dạng (ảnh giáo của rig): dạng 1 lưỡi thép xám lam, cán xám; dạng 2 lưỡi bạc sáng, cán thép sẫm; tua đỏ
+        static readonly Color GiaoLuoi1 = C(145, 151, 165), GiaoCan1 = C(114, 116, 125), GiaoSong1 = C(214, 219, 230);
+        static readonly Color GiaoLuoi2 = C(193, 194, 200), GiaoCan2 = C(93, 95, 102), GiaoSong2 = C(240, 241, 245);
+        static readonly Color GiaoTua = C(204, 60, 56), GiaoVetC = C(206, 209, 216); // tua đỏ; vệt bay xám nhạt
+        // lưỡi lá: (phần dọc lưỡi từ chân lên mũi, phần bề rộng lớn nhất) một bên, bên kia đối xứng
+        static readonly Vector2[] GiaoLa =
+        {
+            new Vector2(0f, 0.30f), new Vector2(0.12f, 0.78f), new Vector2(0.34f, 1f), new Vector2(0.6f, 0.64f), new Vector2(0.84f, 0.26f),
+        };
+
+        // một cây giáo mini: B đuôi cán, u hướng chuôi → mũi (sân), L dài, a độ đậm; dau: còn thấy lưỡi (false: lưỡi đã ngập trong thân, chỉ
+        // còn cán dài `canL` + tua); d2: màu dạng 2; lop: lớp mảng của cây này (các cây khác nhau thì khác lớp)
+        void GiaoVe(List<Item> buf, Vector2 B, Vector2 u, float L, float a, bool dau, float canL, bool d2, float lop)
+        {
+            if (a < 0.02f || L < 2) return;
+            var n = new Vector2(-u.y, u.x);
+            float wc = 0.07f * L, ink = Mathf.Clamp(0.03f * L, 1f, 2f);
+            float tc = dau ? 0.6f * L : canL;                                   // cán: từ đuôi tới cổ giáo
+            int a0 = mp.Count;
+            mp.Add(B + n * (0.5f * wc));
+            mp.Add(B + u * tc + n * (0.5f * wc));
+            mp.Add(B + u * tc - n * (0.5f * wc));
+            mp.Add(B - n * (0.5f * wc));
+            MSolid(Front, lop, a0, 4, d2 ? GiaoCan2 : GiaoCan1, a, ink);
+            // bịt đuôi cán sáng hơn (như chuôi giáo của rig)
+            int b0 = mp.Count;
+            float wb = 1.35f * wc, lb = 0.07f * L;
+            mp.Add(B + n * (0.5f * wb));
+            mp.Add(B + u * lb + n * (0.5f * wb));
+            mp.Add(B + u * lb - n * (0.5f * wb));
+            mp.Add(B - n * (0.5f * wb));
+            MSolid(Front, lop + 0.002f, b0, 4, d2 ? GiaoLuoi2 : GiaoLuoi1, a, ink);
+            if (dau)
+            {
+                // lưỡi lá: chân ở 0,56 L, mũi ở L
+                float hb = 0.56f * L, hl = 0.44f * L, hw = (d2 ? 0.125f : 0.11f) * L;
+                int c0 = mp.Count;
+                for (int i = 0; i < GiaoLa.Length; i++) mp.Add(B + u * (hb + GiaoLa[i].x * hl) + n * (GiaoLa[i].y * hw));
+                mp.Add(B + u * L);
+                for (int i = GiaoLa.Length - 1; i >= 0; i--) mp.Add(B + u * (hb + GiaoLa[i].x * hl) - n * (GiaoLa[i].y * hw));
+                int m = 2 * GiaoLa.Length + 1;
+                MSolid(Front, lop + 0.004f, c0, m, d2 ? GiaoLuoi2 : GiaoLuoi1, a, ink);
+                // sống lưỡi sáng (không viền)
+                int s0 = mp.Count;
+                float hs = 0.13f * hw;
+                mp.Add(B + u * (hb + 0.1f * hl) + n * hs);
+                mp.Add(B + u * (hb + 0.86f * hl));
+                mp.Add(B + u * (hb + 0.1f * hl) - n * hs);
+                MFill(Front, lop + 0.006f, s0, 3, d2 ? GiaoSong2 : GiaoSong1, a, true);
+            }
+            // tua đỏ ở cổ giáo, chùm tua bay ngược về phía đuôi (ảnh tuft: gốc ở đáy, tua chĩa lên)
+            float ts = 0.27f * L;
+            var co = B + u * (dau ? 0.58f * L : canL);
+            var gTua = co - u * (0.36f * ts);
+            float ang = VelAng(-u) - 90;
+            Put(buf, Front, 46 + lop * 0.01f, S("tufts_0"), Ink, gTua, ts + 2.4f, 0.9f, ang, a);
+            Put(buf, Front, 46.005f + lop * 0.01f, S("tuft_0"), GiaoTua, gTua, ts, 0.9f, ang, a);
+        }
+
+        // vệt bay xám mờ sau đuôi giáo: dải thuôn từ đuôi B lùi theo −u dài len, bề rộng w ở đuôi giáo về 0 ở cuối; ba lớp chồng (dài 1 / 0,66 /
+        // 0,33) mỗi lớp nhạt nên gần giáo đậm hơn, ra xa nhạt dần (mảng liền không có dải màu)
+        void GiaoVet(Vector2 B, Vector2 u, float len, float w, float a, float lop)
+        {
+            if (len < 3 || a < 0.02f) return;
+            var n = new Vector2(-u.y, u.x);
+            const int m = 6;
+            for (int l = 0; l < 3; l++)
+            {
+                float ll = len * (1 - 0.34f * l), wl = w * (1 - 0.18f * l);
+                int a0 = mp.Count;
+                for (int pass = 0; pass < 2; pass++)
+                    for (int i = 0; i < m; i++)
+                    {
+                        float s = i / (m - 1f);
+                        float hw = 0.5f * wl * Mathf.Pow(1 - s, 0.7f);
+                        mp.Add(B - u * (s * ll) + n * (pass == 0 ? hw : -hw));
+                    }
+                MRibbon(Front, lop - 0.5f + l * 0.001f, a0, a0 + m, m, GiaoVetC, a * 0.16f);
+            }
+        }
+
+        // MỘT GIÁO MINI (sinh lúc bắt đầu tách khỏi mũi giáo của tướng, giờ dưới đây tính từ lúc sinh): tách từ `mui`, lướt ra `home` (0,14 s),
+        // lơ lửng mũi chĩa theo `len0`; tq0 → tq1 quay mũi về đích (cùng nhịp tướng bổ giáo chỉ); tL lùi lấy đà rồi phóng, tH2 găm ở tgt (điểm
+        // vào trên mặt thân đối thủ). L: dài giáo (sân). nhip: sức nhịp trúng phụ (0: cú trúng chính do StageView lo). lop: lớp mảng riêng.
+        void GiaoMini(Vector2 mui, Vector2 home, Vector2 len0, Vector2 tgt, float L, bool d2, float tq0, float tq1, float tL, float tH2,
+            float tHFoe, float manh, float nhip, bool cuoi, float lop)
+        {
+            var aim = Unit(tgt - home);
+            float ph = U(0, 6.28f);
+            Vector2 Lo(float t) => home + new Vector2(0, Mathf.Sin(t * 4.6f + ph) * 0.03f * L);   // lơ lửng nhấp nhô nhẹ
+            var lui = Lo(tL) - aim * (0.12f * L);
+            var cuoiBay = tgt - aim * (0.05f * L);       // tâm giáo lúc tới: đuôi cán cách điểm vào 0,55 L, lưỡi đã ngập trong thân
+            float tRa = 0.14f;
+            var p = new P { pos = mui, life = tH2 + 0.32f, group = Front, sz = L };
+            Vector2 Huong(float t)
+            {
+                if (t >= tH2)                                                            // găm: rung tắt dần quanh điểm vào
+                {
+                    float g = 7f * Mathf.Exp(-(t - tH2) / 0.07f) * Mathf.Sin(6.2832f * 15f * (t - tH2)) * Mathf.Deg2Rad;
+                    return new Vector2(aim.x * Mathf.Cos(g) - aim.y * Mathf.Sin(g), aim.x * Mathf.Sin(g) + aim.y * Mathf.Cos(g));
+                }
+                return Unit(Vector2.Lerp(len0, aim, SmoothStep(tq0, tq1, t)));
+            }
+            p.upd = (q, dt, s3) =>
+            {
+                float t = q.age;
+                Vector2 np;
+                if (t < tRa) np = Vector2.Lerp(mui, Lo(t), EaseOut(t / tRa));
+                else if (t < tL) np = Lo(t);
+                else if (t < tH2)
+                {
+                    float w = (t - tL) / Mathf.Max(0.02f, tH2 - tL);
+                    np = w < 0.2f ? Vector2.Lerp(Lo(tL), lui, EaseOut(w / 0.2f)) : Vector2.Lerp(lui, cuoiBay, Mathf.Pow((w - 0.2f) / 0.8f, 1.5f));
+                    if (!q.fly && w >= 0.2f)
+                    {
+                        q.fly = true;                                                    // rời đội hình: vụt gió sau đuôi
+                        for (int j = 0; j < 2; j++)
+                            s3.Spark(lui - aim * (0.5f * L), -aim + new Vector2(s3.U(-0.5f, 0.5f), s3.U(-0.5f, 0.5f)), s3.U(80, 160), s3.U(0.1f, 0.16f),
+                                s3.U(4, 6), 0);
+                    }
+                }
+                else
+                {
+                    np = cuoiBay;
+                    if (!q.hit)
+                    {
+                        q.hit = true;
+                        s3.KmNhip(nhip);
+                        s3.GiaoTrung(tgt, aim, tHFoe, (cuoi ? 1.25f : 0.6f) * manh, cuoi ? 8 : 4, cuoi ? 6 : 3);
+                    }
+                }
+                q.vel = dt > 1e-5f ? (np - q.pos) / dt : Vector2.zero;
+            };
+            p.draw = (q, k, buf) =>
+            {
+                float t = q.age;
+                var u = Huong(t);
+                if (t < tH2)
+                {
+                    // hiện: lớn từ 0,3 khi tách khỏi mũi giáo, nảy nhẹ khi tới chỗ đứng
+                    float s = t < tRa ? 0.3f + 0.7f * EaseOut(t / tRa) : 1f;
+                    s *= 1 + 0.07f * Mathf.Sin(Mathf.PI * Mathf.Clamp01((t - 0.09f) / 0.13f));
+                    float a = Mathf.Min(1, t / 0.06f);
+                    float Ls = L * s;
+                    var B = q.pos - u * (0.5f * Ls);
+                    if (q.fly)                                                           // vệt xám dài theo quãng đã bay (tối đa 1,5 L)
+                    {
+                        float di = Vector2.Distance(B, lui - aim * (0.5f * L));
+                        GiaoVet(B, u, Mathf.Min(di, 1.5f * L), 0.2f * L, 1, lop);
+                    }
+                    GiaoVe(buf, B, u, Ls, a, true, 0, d2, lop);
+                }
+                else
+                {
+                    // găm: lưỡi ngập trong thân, cán + tua thò ra rung vài nhịp rồi tan; vệt rút về đuôi giáo trong 0,1 s
+                    float tg = t - tH2;
+                    float a = 1 - SmoothStep(0.17f, 0.3f, tg);
+                    var B = tgt - u * (0.55f * L);
+                    float rut = 1 - Mathf.Clamp01(tg / 0.1f);
+                    if (rut > 0) GiaoVet(B, aim, 1.5f * L * rut, 0.2f * L * (0.5f + 0.5f * rut), rut, lop);
+                    GiaoVe(buf, B, u, L, a, false, 0.55f * L, d2, lop);
+                }
+            };
+            Add(p);
+        }
+
+        // CHIÊU MANA: triệu hồi giáo mini. hand: mũi giáo của tướng ở khung trúng của clip (StageView.Muzzle = game.muzzle của rig: mũi giáo
+        // đang chỉ). manh: 0,85 dạng 1 (3 giáo), 1 dạng 2 (5 giáo, to hơn, lưỡi bạc). Trả giây tới lúc giáo đầu găm (= lead).
         public float NGiaoNem(Vector2 casterFeet, float casterH, Vector2 hand, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, float manh)
         {
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
-            float tRoi = Mathf.Max(0.02f, lead - 0.21f), tMoc = lead + 0.11f;
-            At(tRoi, () =>
+            bool d2 = manh > 0.95f;
+            int n = d2 ? 5 : 3;
+            float k = Mathf.Max(0.4f, lead) / GiaoLead;
+            float tTrieu = GiaoTrieu * k, tChi = GiaoChi * k, tPhong = GiaoPhong * k, tCach = GiaoCach * k;
+            float tTrung = Mathf.Max(0.3f, lead);
+            float L = (d2 ? 0.46f : 0.42f) * casterH;                                              // dài giáo mini (giáo của tướng ~0,75 chiều cao)
+            var mg = d2 ? GiaoMuiGio2 : GiaoMuiGio1;
+            var mui = casterFeet + new Vector2(dir * mg.x * casterH, -mg.y * casterH);            // mũi giáo đang giơ
+            float tHien = 0.12f * k / Mathf.Max(1, n - 1);                                           // giáo sau tách cách giáo trước
+            // lúc mũi giáo dựng lên: chớp bạc ở mũi (triệu hồi)
+            At(tTrieu, () =>
             {
-                for (int i = 0; i < 6; i++) Spark(hand, new Vector2(dir * U(0.4f, 1f), U(-0.5f, 0.3f)), U(220, 420), U(0.12f, 0.22f), U(5, 8), 100);
-                Bui(casterFeet + new Vector2(-dir * U(4, 0.12f * casterH), U(-4, 2)), new Vector2(-dir * U(80, 180), -U(10, 40)), 0, 4, 10, Back);
+                SatChop(mui, 0.2f * casterH * manh, Front, 0.12f);
+                for (int j = 0; j < 3; j++) Spark(mui, new Vector2(U(-1f, 1f), U(-1f, 0.2f)), U(90, 180), U(0.12f, 0.2f), U(4, 6), 100);
             });
-            var c = foeBody + new Vector2(-dir * 0.05f * tH, 0);
-            At(Mathf.Max(0.02f, lead), () =>
+            // ĐỘI HÌNH: một hàng xiên phía trước – trên đầu tướng (không đè thân, mũ, cây giáo đang giơ). Hướng hàng ≈ vuông góc hướng bắn (quay
+            // mũi về đối thủ thì các giáo song song, cách nhau hơn bề rộng lưỡi, đường bay không cắt nhau) pha thêm chiều ngang (lúc mũi còn chĩa
+            // lên các giáo không chồng nhau); giáo giữa nhô về phía đối thủ như mũi tên. Bản vòm ngang đầu tiên: 5 giáo quay về đối thủ thì
+            // lưỡi chụm vào nhau, giáo trong cùng quét đuôi qua mũ (soi bằng tờ xem thử 2026-12-01).
+            var c0 = casterFeet + new Vector2(dir * 0.62f * casterH, -0.95f * casterH);
+            var huong = Unit(foeBody - c0);
+            var phap = new Vector2(-huong.y, huong.x);
+            if (phap.y > 0) phap = -phap;                                                                // pháp tuyến chĩa lên
+            float hx = Mathf.Abs(phap.x) > 0.05f ? Mathf.Sign(phap.x) : -dir;
+            var hang = Unit(phap + new Vector2(hx, 0));
+            float cach = (d2 ? 0.17f : 0.22f) * casterH, nua = 0.5f * (n - 1) * cach;
+            var homes = new Vector2[n];
+            var tam = Vector2.zero;
+            for (int i = 0; i < n; i++)
             {
-                Shake?.Invoke(0.32f * manh);
-                GiaoTrung(c, new Vector2(dir, 0), tH, 1.15f * manh, 9, 7);
-                Ring(c, 0.34f, 0.06f * tH, 0.58f * tH * manh, GiaoThep, 0.5f, Front, 32);
+                float sv = (i - 0.5f * (n - 1)) * cach;
+                homes[i] = c0 + hang * sv + huong * (0.1f * casterH * (1 - Mathf.Abs(sv) / Mathf.Max(1, nua)));
+                homes[i].y = Mathf.Max(homes[i].y, 14 + 0.5f * L);                                       // tướng phía trên sân: mũi giáo không ló khỏi mép trên
+                tam += homes[i] / n;
+            }
+            // thứ tự: tách khỏi mũi giáo đang giơ theo khoảng cách tới mũi (gần trước); phóng theo khoảng cách tới đối thủ (gần trước)
+            var thuTach = new int[n];
+            var thuPhong = new int[n];
+            for (int i = 0; i < n; i++)
+                for (int j = 0; j < n; j++)
+                {
+                    if (j == i) continue;
+                    float di = (homes[i] - mui).sqrMagnitude, dj = (homes[j] - mui).sqrMagnitude;
+                    if (dj < di || dj == di && j < i) thuTach[i]++;
+                    float fi = (homes[i] - foeBody).sqrMagnitude, fj = (homes[j] - foeBody).sqrMagnitude;
+                    if (fj < fi || fj == fi && j < i) thuPhong[i]++;
+                }
+            // chỗ găm rải trên mặt thân đối thủ phía người ra chiêu, xếp theo thứ tự các giáo chiếu lên pháp tuyến hướng bắn: đường bay gần như
+            // song song, không cắt chéo nhau (ở cả hai phía sân)
+            float pMax = 1e-3f;
+            for (int i = 0; i < n; i++) pMax = Mathf.Max(pMax, Mathf.Abs(Vector2.Dot(homes[i] - tam, phap)));
+            var len0 = Unit(new Vector2(0, -1) + huong * 0.15f);                                         // lúc đứng: mũi chĩa lên, hơi ngả về đối thủ
+            for (int i = 0; i < n; i++)
+            {
+                var home = homes[i];
+                float rai = Vector2.Dot(home - tam, phap) / pMax;                                       // −1 … 1
+                var tgt = foeBody - huong * (0.13f * tH) + phap * (rai * 0.2f * tH) + U2(-0.025f, 0.025f) * tH;
+                int thu = thuPhong[i];
+                float sinh = tTrieu + tHien * thuTach[i];
+                float tL = tPhong + tCach * thu;                                                          // rời đội hình (lùi lấy đà)
+                float tToi = tTrung + tCach * thu;
+                bool cuoi = thu == n - 1;
+                float nhip = thu == 0 ? 0 : cuoi ? 0.7f : 0.4f;
+                int lop = 20 + i;
+                At(sinh, () =>
+                {
+                    GiaoMini(mui, home, len0, tgt, L, d2, tChi - sinh, tPhong - sinh, tL - sinh, tToi - sinh, tH, manh, nhip, cuoi, lop);
+                    Spark(mui, home - mui, U(160, 260), U(0.1f, 0.15f), U(4, 6), 0);
+                });
+            }
+            // bổ giáo chỉ về đối thủ: chớp bạc + tia ở mũi giáo của tướng (khung ra lệnh)
+            At(tPhong - 0.02f * k, () =>
+            {
+                SatChop(hand, 0.18f * casterH * manh, Front, 0.1f);
+                var d = Unit(foeBody - hand);
+                for (int j = 0; j < 4; j++) Spark(hand, d + new Vector2(U(-0.5f, 0.5f), U(-0.5f, 0.5f)), U(220, 380), U(0.12f, 0.2f), U(5, 7), 100);
+            });
+            // giáo đầu găm: rung nhẹ (cú trúng chính: StageView); giáo cuối găm: rung mạnh hơn, vòng sóng ở thân, bụi
+            At(tTrung, () => Shake?.Invoke(0.2f * manh));
+            float tCuoi = tTrung + tCach * (n - 1);
+            At(tCuoi, () =>
+            {
+                Shake?.Invoke(0.3f * manh);
+                Ring(foeBody, 0.34f, 0.06f * tH, 0.56f * tH * manh, GiaoThep, 0.5f, Front, 32);
                 for (int i = 0; i < 4; i++) Bui(foeFeet + new Vector2(U(-0.3f, 0.3f) * tH, U(-4, 2)), new Vector2(U(-120, 120), -U(10, 60)), 0, 4, 11, Back);
             });
-            At(tMoc, () =>
-            {
-                SatChop(hand, 0.22f * casterH * manh, Front, 0.12f);
-                for (int i = 0; i < 4; i++) Spark(hand, new Vector2(U(-1f, 1f), U(-1f, 0.2f)), U(120, 220), U(0.12f, 0.2f), U(5, 7), 150);
-            });
-            return Mathf.Max(0.02f, lead);
+            return tTrung;
         }
 
         // MỘT KIM SẮT: hiện ở home (sân) lúc gọi, mũi chĩa theo `toa` (hướng xoè quạt, sân), lơ lửng run dần; tới tL (giây từ lúc hiện) lùi lấy

@@ -11,16 +11,19 @@ monster_3612 (golem bốn tay nhìn thẳng; game tham khảo). Ghi chú: inbox/
              ngửa gầm (dáng dang tay của skill_02);
     idle   = idle_01 (4 s) + ngón tay phụ co duỗi lệch pha + tay phụ phải (nửa phải tranh) GÃI ĐẦU 2,35 → 3,35 s;
     walk   = run_01; hit = hit_01; die = die_01 + tan;
-    attack = liên hoàn ba nhịp rút từ skill_01 (đấm, đấm, hai tay phụ đập), khung trúng ở nhịp 3;
+    attack = (bản 2, 2026-12-01) nhún → NHẢY tới đối thủ (quãng lao trên move, độ cao trên bone56) → đáp → ba nhịp dáng khoá của skill_01
+             (đấm, móc, hai tay phụ đập; khung trúng ở nhịp 3) → nhảy lùi về chỗ cũ;
     cast   = skill_02 kéo dài: giơ hai nắm đấm quá đầu, gồng, NỆN đất (sóng chấn là VFX);
-    skill  = hai tay phụ giơ lên ôm một tảng đá khổng lồ đang lớn dần (VFX; tay ôm đúng mép tảng, ngón quặp), hai nắm đấm nện đất hai
-             nhịp gồng (skill_02), cả con ngả ra rồi tung tảng đá tới trước (đường bay do code), về.
+    skill  = (bản 2, 2026-12-01) hai tay phụ ôm vành tảng đá khổng lồ đang lớn dần (VFX, tâm = xương mieng), hai nắm đấm trước nện đất hai
+             cú xé đá → bốn tay nâng tảng, kéo ra sau đầu, ngả lưng → gồng → VỤT qua đỉnh đầu, chồm tới, tảng rời tay ở trước-trên (đường bay
+             do code) → quá đà cúi gập, nắm đấm nện đất phía trước → về.
 Xương, lưới và chuyển động gốc là của nhà phát hành game gốc; hình là của mình. Dùng nội bộ, không đăng công khai.
 
     py -3 -I ArtGen/Spine/quy_nui_rig.py goc_tam                         bộ mảnh TẠM bằng da gốc → inbox/quy_nui_1/manh_goc/
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/quy_nui_rig.py    → inbox/quy_nui_1/rig/
     py -3 -I ArtGen/Spine/quy_nui_rig.py soi <clip> <giây,...|n=12|t0:t1:n> [tỉ lệ]   → rig/soi_<clip>.png
     py -3 -I ArtGen/Spine/quy_nui_rig.py kiem                            đo góc nhảy / bước dời từng clip
+    py -3 -I ArtGen/Spine/quy_nui_rig.py bang                            in bảng cho lớp hạt HatVien.cs (tâm tảng đá theo giờ, chỗ nắm đấm)
 """
 import json
 import math
@@ -332,6 +335,9 @@ def dung():
             sk.atts[s_ + "~t"][s_] = sk.atts[s_][s_]
             sk.luoi[(s_ + "~t", s_)] = sk.luoi[(s_, s_)]
     for e, m in (("trung", "khung trúng"), ("dam1", "attack: nhịp đấm 1 (VFX chớp, đá vụn)"), ("dam2", "attack: nhịp đấm 2"),
+                 ("bat", "attack: rời đất nhảy tới (bụi)"), ("dap", "attack: đáp trước mặt đối thủ (bụi, rung)"),
+                 ("bat_ve", "attack: rời đất nhảy về"), ("ve", "attack: đáp ở chỗ cũ"), ("nang", "skill: bốn tay nâng tảng, ngả lưng"),
+                 ("vut", "skill: bắt đầu vụt ném"), ("dap_tay", "skill: nắm đấm nện đất phía trước sau khi buông (bụi)"),
                  ("nen", "cast / skill: nắm đấm nện đất (VFX sóng chấn, bụi, rung)"), ("tu", "skill: bắt đầu tụ tảng đá giữa hai tay phụ (VFX)"),
                  ("nem", "skill: tung tảng đá (code sinh đạn từ xương mieng, cỡ = tỉ lệ xương mieng)"), ("cham_dat", "appear: đáp đất"),
                  ("dam_nguc", "appear: một cú đấm ngực (bụi nhỏ)"), ("gam", "appear: gầm"), ("soi_roi", "idle: sỏi rơi khỏi vai")):
@@ -362,18 +368,33 @@ def chuyen_dong(info):
 
 
 # ---------------------------------------------------------------- mốc giờ
-# attack: ba nhịp rút từ skill_01 (gốc: đấm 0,48; móc 0,96; hai tay phụ đập 1,69)
-M_ATTACK = [(0.0, 0.0), (0.20, 0.30, "io"), (0.28, 0.48, "in"), (0.42, 0.70, "out"), (0.54, 0.96, "in"), (0.70, 1.32, "io"),
-            (0.84, 1.55, "io"), (0.94, 1.69, "in"), (1.10, 1.93, "out"), (1.40, 2.167, "io")]
-T_DAM1, T_DAM2, T_DAM3, D_ATTACK = 0.28, 0.54, 0.94, 1.40
+# attack (bản 2, 2026-12-01; người dùng thử ở màn thử chiêu: "đánh thường phải NHẢY ra chỗ địch mới đánh"): nhún lấy đà → NHẢY tới (quãng lao
+# trên xương move: game nắn cho đỉnh lao rơi vào 72 % quãng tới đối thủ, AolaSticker.Lunge; độ cao cú nhảy trên xương con bone56 để game không
+# xoay cả cung nhảy) → đáp → ba nhịp rút từ skill_01 (gốc: đấm 0,48; móc 0,96; hai tay phụ đập 1,69) → nhảy lùi về chỗ cũ.
+A_BAT, A_DAP = 0.22, 0.50              # rời đất, đáp xuống trước mặt đối thủ
+A_DAM1, A_DAM2, A_DAM3 = 0.60, 0.86, 1.18   # ba cú (cú 3 = khung trúng); HatTho.VienDam phải trùng ba số này
+A_VE0, A_VE1 = 1.40, 1.66              # rời đất nhảy về, đáp ở chỗ cũ
+D_ATTACK = 1.86
+# dáng khoá (giờ của mình, giây skill_01, kiểu êm của đoạn tới khoá): giữa hai khoá HOÀ hai dáng (góc đi đường ngắn nhất), không chạy theo
+# clip gốc, vì skill_01 tự có các cú snap IK 100–160° trong MỘT khung (0,50–0,567; 0,767–0,833; 1,50–1,533) mà nén vào nhịp của mình thì giật
+K_ATTACK = [(A_DAP - 0.06, 0.30), (A_DAM1, 0.48, "in"), (0.66, 0.50, "out"), (0.76, 0.72, "io"), (A_DAM2, 0.96, "in"), (0.92, 1.00, "out"),
+            (1.02, 1.32, "io"), (1.06, 1.47, "io"), (A_DAM3, 1.69, "in2"), (1.32, 1.93, "out"), (A_VE1, 2.167, "io")]
+T_DAM1, T_DAM2, T_DAM3 = A_DAM1, A_DAM2, A_DAM3
 # cast: skill_02 kéo dài (gốc: giơ 0,14–0,58, nện 0,72)
 M_CAST = [(0.0, 0.0), (0.40, 0.43, "io"), (0.62, 0.58, "lin"), (0.72, 0.72, "in"), (1.10, 1.01, "out"), (1.55, 1.30, "io")]
 T_NEN, D_CAST = 0.72, 1.55
-# skill
-T_TU0, T_TU1 = 0.15, 1.15              # hai tay phụ giơ lên, tảng đá lớn dần
-T_NEN1, T_NEN2 = 1.32, 1.62            # hai nhịp nện gồng
-T_NGA, T_NEM = 1.82, 2.02              # ngả ra sau, tung
-D_SKILL = 2.80
+# skill (bản 2, 2026-12-01; người dùng: "chiêu cuối không có animation ném đá nhìn hơi cụ, chưa đủ độ epic"): tảng đá (VFX, tâm = xương mieng,
+# bán kính rig = da_r) lớn dần trên hai tay phụ, hai nắm đấm trước NỆN ĐẤT hai nhịp xé đá bay lên nhập tảng → bốn tay NÂNG tảng lên cao, kéo ra
+# sau đầu, ngả lưng lấy đà → gồng giữ trên đỉnh → VỤT: tảng quét qua đỉnh đầu ra trước, cả thân chồm tới, tảng rời tay ở trước đầu (đường bay
+# do code) → QUÁ ĐÀ: cúi gập, bốn tay vung xuống trước, nắm đấm nện đất → về.
+T_TU0, T_TU1 = 0.15, 1.10              # hai tay phụ giơ đỡ, tảng đá lớn dần
+T_NEN1, T_NEN2 = 0.50, 0.82            # hai cú nện đất của nắm đấm trước
+T_NANG0, T_NANG1 = 1.02, 1.46          # bốn tay nâng tảng lên, kéo ra sau đầu, ngả lưng
+T_GONG1 = 1.66                         # hết gồng giữ trên đỉnh, bắt đầu vụt
+T_NEM = 1.84                           # tảng rời tay
+T_QUA1 = 2.24                          # hết quá đà, bắt đầu về
+D_SKILL = 3.00
+T_NGA = T_NANG0                        # (tên cũ)
 # appear
 T_DAP = 0.36                           # đáp đất
 T_DUNG0, T_DUNG1 = 0.80, 1.05          # đứng dậy
@@ -511,12 +532,132 @@ def lam_clip(sk, info, cao=1050.0):
             for sl in sk.slots:
                 P.alpha[sl["name"]] = a
 
-    # ------------------------------------------------ attack: liên hoàn ba nhịp
+    def dang_khoa(P, goc, t, keys):
+        """dáng → dáng: giữa hai khoá (giờ, giây clip gốc[, kiểu êm]) hoà hai dáng của clip gốc bằng pha (góc đường ngắn nhất)."""
+        if t <= keys[0][0]:
+            dat(P, goc, keys[0][1])
+            return
+        for a, b in zip(keys, keys[1:]):
+            if t <= b[0]:
+                k_ = b[2] if len(b) > 2 else "lin"
+                u = min(1.0, max(0.0, (t - a[0]) / max(1e-9, b[0] - a[0])))
+                u = u * u if k_ == "in2" else hoat.ease(u, k_)                 # in2: nhanh dần bậc hai (cú nện vẫn tăng tốc mà không dồn cả cú vào một khung)
+                Pa, Pb = khung.Pose(), khung.Pose()
+                dat(Pa, goc, a[1])
+                dat(Pb, goc, b[1])
+                chep(P, pha(Pa, Pb, u))
+                return
+        dat(P, goc, keys[-1][1])
+
+    def cung_ngoai(S, a, b, w, sx):
+        """điểm trên đường đi VÒNG NGOÀI quanh khớp vai S từ a tới b (w 0..1): góc nội suy theo phía mà điểm giữa chĩa ra ngoài (x cùng dấu
+        sx), bán kính nội suy thẳng. Nắm đấm không cắt ngang qua vai / thân (IK gập sát vai thì khuỷu lật mấy chục độ một khung)."""
+        va, vb = np.asarray(a, float) - S, np.asarray(b, float) - S
+        aa, ab = math.atan2(va[1], va[0]), math.atan2(vb[1], vb[0])
+        d = (ab - aa + math.pi) % (2 * math.pi) - math.pi
+        if math.cos(aa + d / 2) * sx < 0:
+            d -= 2 * math.pi * math.copysign(1.0, d)
+        g = aa + d * w
+        rr = float(np.hypot(*va)) * (1 - w) + float(np.hypot(*vb)) * w
+        return S + rr * np.array([math.cos(g), math.sin(g)])
+
+    def giu_chan(P, Pg, dich=(0.0, 0.0)):
+        """giữ hai bàn chân đúng chỗ thế giới ở tư thế Pg (+ dời dich: bước tới) khi hông nhún / chồm (IK hai đoạn đùi + cẳng)."""
+        for s in "RL":
+            d, c, _ = CHAN[s]
+            ik(P, d, c, tg(Pg, c, ngon_tip(s, c)) + np.asarray(dich, float))
+
+    def bep(P, t, td, k):
+        """đáp đất: bẹp rồi nảy tắt dần quanh hông; hông hạ đúng chừng chân bị nén để bàn chân không nhấc khỏi đất."""
+        if t <= td:
+            return
+        b = math.exp(-(t - td) / 0.07) * math.cos((t - td) * 2 * math.pi / 0.22)
+        P.scale("bone", 1 + 0.10 * k * b, 1 - 0.12 * k * b)
+        P.move("bone", 0.0, -223.0 * 0.12 * k * max(0.0, b))
+
+    # ------------------------------------------------ attack: NHẢY tới, liên hoàn ba nhịp, nhảy về
+    LAO, HN, HV = 0.62 * cao, 0.28 * cao, 0.15 * cao       # quãng lao (game nắn lại), độ cao cú nhảy tới / nhảy về
+
+    def lao_x(t):
+        """quãng lao trên xương move: lùi nhẹ lúc nhún (lấy đà ngược chiều), bay tới gần như đều, nhích tới qua ba cú (xa nhất ở cú 3 = đỉnh
+        lao game nắn vào 72 % quãng), giữ, nhảy về."""
+        if t < A_BAT:
+            return -0.05 * LAO * em(t / A_BAT)
+        if t < A_DAP:
+            v = (t - A_BAT) / (A_DAP - A_BAT)
+            return LAO * (-0.05 + 0.99 * (0.7 * v + 0.3 * em(v)))
+        if t < A_DAM3:
+            return LAO * (0.94 + 0.06 * em((t - A_DAP) / (A_DAM3 - A_DAP)))
+        if t < A_VE0:
+            return LAO
+        if t < A_VE1:
+            v = (t - A_VE0) / (A_VE1 - A_VE0)
+            return LAO * (1.0 - (0.7 * v + 0.3 * em(v)))
+        return 0.0
+
+    def nhay_y(t):
+        for t0, t1, h in ((A_BAT, A_DAP, HN), (A_VE0, A_VE1, HV)):
+            if t0 < t < t1:
+                v = (t - t0) / (t1 - t0)
+                return h * 4.0 * v * (1.0 - v)
+        return 0.0
+
+    def nhun(Q, c):
+        """dáng nhún lấy đà (c 0..1): hông hạ, ngực nén, ngả ra sau (bone11 dương = xa đối thủ), cúi đầu nhìn tới, tay phụ kéo ngược lên."""
+        Q.move("bone", 0.0, -90.0 * c)
+        Q.scale("bone12", 1 + 0.05 * c, 1 - 0.08 * c)
+        Q.rot("bone11", 9.0 * c)
+        Q.rot("bone14", -7.0 * c)
+        for side, dau in (("R", -1.0), ("L", 1.0)):
+            b1, b2, _ = TAY_PHU[side]
+            Q.rot(b1, dau * 12.0 * c)
+            Q.rot(b2, dau * 8.0 * c)
+
     def f_attack(t, P):
-        dat(P, "skill_01", tmap(t, M_ATTACK))
-        for tk, s in ((T_DAM1, 0.05), (T_DAM2, 0.05), (T_DAM3, 0.09)):     # giật nhẹ cả thân đúng khung chạm
+        Pg = khung.Pose()
+        f_idle(0.0, Pg)
+        if t < A_BAT:                                          # nhún lấy đà: chân, nắm đấm chống đất giữ chỗ
+            chep(P, Pg)
+            nhun(P, em(t / (A_BAT - 0.04)))
+            giu_chan(P, Pg)
+            giu_dam(P, Pg)
+        elif t < A_DAP:                                        # trên không: bật khỏi dáng nhún, vào dáng lấy đà đấm (skill_01 0,26)
+            v = (t - A_BAT) / (A_DAP - A_BAT)
+            Pa = Pg.copy()
+            nhun(Pa, 1.0 - em(v / 0.35))
+            giu_chan(Pa, Pg)                                   # chân rời dáng nhún liền mạch (không nhảy từ IK sang góc tự do)
+            giu_dam(Pa, Pg)
+            Pb = khung.Pose()
+            dat(Pb, "skill_01", 0.30)                          # sau cú snap 0,267 s của clip gốc (cẳng tay 127° một khung)
+            chep(P, pha(Pa, Pb, em(v / 0.7)))
+            st = math.sin(math.pi * min(1.0, v / 0.6))         # duỗi người lúc bật, co lại khi sắp đáp
+            P.scale("bone", 1 - 0.05 * st, 1 + 0.07 * st)
+            co = math.sin(math.pi * v)                         # co hai chân trên không, chồm về phía đối thủ
+            P.rot("bone11", -10.0 * co)
+            P.rot("bone2", -16.0 * co)
+            P.rot("bone3", 22.0 * co)
+            P.rot("bone5", 16.0 * co)
+            P.rot("bone6", -22.0 * co)
+        else:                                                  # đáp → ba cú → (nhảy về) hoà dần về dáng đứng
+            dang_khoa(P, "skill_01", t, K_ATTACK)
+            if t > A_VE0 - 0.12:
+                w = em((t - (A_VE0 - 0.12)) / (A_VE1 - (A_VE0 - 0.12)))
+                chep(P, pha(P, Pg, w))
+            if A_VE0 - 0.12 < t < A_VE0 + 0.06:                # nhún nhỏ trước khi nhảy về
+                P.move("bone", 0.0, -38.0 * math.sin(math.pi * (t - (A_VE0 - 0.12)) / 0.18))
+            if A_VE0 < t < A_VE1:
+                co = math.sin(math.pi * (t - A_VE0) / (A_VE1 - A_VE0))
+                P.rot("bone2", -10.0 * co)
+                P.rot("bone3", 14.0 * co)
+                P.rot("bone5", 10.0 * co)
+                P.rot("bone6", -14.0 * co)
+        bep(P, t, A_DAP, 1.0)
+        bep(P, t, A_VE1, 0.55)
+        for tk, s in ((A_DAM1, 0.05), (A_DAM2, 0.05), (A_DAM3, 0.09)):     # giật nhẹ cả thân đúng khung chạm
             k = math.exp(-((t - tk) / 0.05) ** 2)
             P.scale("bone", 1 + s * k, 1 - 0.6 * s * k)
+        P.move("move", lao_x(t), 0.0)
+        P.move("bone56", 0.0, nhay_y(t))
 
     # ------------------------------------------------ cast: giơ hai nắm đấm quá đầu, gồng, nện đất
     def f_cast(t, P):
@@ -533,75 +674,132 @@ def lam_clip(sk, info, cao=1050.0):
         a, b = tg(Pm, "bone22", (100.0, 0.0)), tg(Pm, "bone18", (100.0, 0.0))
         P.move("mieng", float((a[0] + b[0]) / 2), 0.0)
 
-    # ------------------------------------------------ skill: ôm tảng đá lớn dần, nện hai nhịp, tung
-    def da_tam(t, P):
-        """tâm và bán kính tảng đá (thế giới) ở giây t: trên đầu, lớn dần khi tụ, ngả theo thân lúc ngả, đẩy tới trước lúc tung."""
-        dau = tg(P, "bone14", DAU)
-        r = 70.0 + 150.0 * ease((t - T_TU0) / (T_TU1 - T_TU0), "out") if t > T_TU0 else 70.0
-        c = dau + np.array([0.0, 120.0 + 0.9 * r])
-        if t > T_NGA - 0.12:
-            u = ease((t - (T_NGA - 0.12)) / (T_NEM - T_NGA + 0.12), "io")
-            c = c + np.array([-70.0 + 230.0 * u, 40.0 * math.sin(math.pi * u)])
-        return c, r
+    # ------------------------------------------------ skill (bản 2): ôm tảng, nện xé đá, bốn tay nâng, ngả lưng, VỤT ném, quá đà
+    D_VE = D_SKILL - 0.22                                      # hết đoạn về (0,22 s cuối xuat.khop_cuoi hoà về khung 0 idle)
+    LEAN = [(0.0, 0.0), (T_NANG0, 0.0), (T_NANG1, 20.0, "io"), (T_GONG1, 25.0, "sin"), (T_NEM, -30.0, "in"), (T_NEM + 0.10, -35.0, "out"),
+            (T_QUA1, -27.0, "io"), (D_VE, 0.0, "io")]          # bone11: dương = ngả ra SAU (xa đối thủ), âm = chồm tới
+    HIPX = [(0.0, 0.0), (T_NANG0, 0.0), (T_NANG1, -60.0, "io"), (T_GONG1, -70.0, "sin"), (T_NEM, 110.0, "in"), (T_NEM + 0.10, 125.0, "out"),
+            (T_QUA1, 115.0, "io"), (D_VE, 0.0, "io")]
+    HIPY = [(0.0, 0.0), (T_NANG0, 0.0), (T_NANG1, -30.0, "io"), (T_GONG1, -40.0, "sin"), (T_NEM, -62.0, "in"), (T_NEM + 0.10, -72.0, "out"),
+            (T_QUA1, -55.0, "io"), (D_VE, 0.0, "io")]
+    NGUNG = [(0.0, 0.0), (T_TU0, 0.0), (T_TU0 + 0.40, 7.0, "io"), (T_GONG1, 9.0, "io"), (T_NEM, 3.0, "in"), (T_QUA1, 5.0, "io"),
+             (D_VE, 0.0, "io")]                                # đầu ngửa nhìn tảng (cộng với phần bù độ ngả lưng)
 
-    def than_skill(t, P):
-        # nền: idle khung 0; thân + hai tay trước theo skill_02 ở các nhịp nện; ngả ra sau rồi chồm tới lúc tung
-        f_idle(0.0, P)                                                 # nền tĩnh = khung 0 idle (không lấy chuyển động gốc)
-        bo = set(TAY_PHU["L"] + TAY_PHU["R"] + NGON["L"] + NGON["R"]) | {"bone23", "bone33"}
-        w_nen = 0.0
-        if T_TU1 - 0.40 < t < T_NGA:
-            # hai nhịp nện: giơ (gốc 0,43) → nện (0,72), lặp hai lần, thu gọn
-            if t < T_NEN1 + 0.12:
-                tau = tmap(t, [(T_TU1 - 0.40, 0.0), (T_NEN1 - 0.07, 0.45, "io"), (T_NEN1, 0.72, "in"), (T_NEN1 + 0.12, 0.80, "out")])
-            else:
-                tau = tmap(t, [(T_NEN1 + 0.12, 0.80), (T_NEN2 - 0.09, 0.48, "io"), (T_NEN2, 0.72, "in"), (T_NGA, 0.95, "out")])
+    def da_r(t):
+        """bán kính tảng (đơn vị rig) = bán kính VFX dạng 1 (HatVien.cs: 0,12 → 0,34 chiều cao); VFX dạng 2 to hơn nên tay ôm lọt vào vành."""
+        u = min(1.0, max(0.0, (t - T_TU0) / (T_TU1 - T_TU0)))
+        return cao * (0.12 + 0.22 * u ** 1.3)
+
+    def than_skill(t, P, rung=True):
+        """thân (chưa có tay): dáng tĩnh khung 0 idle + ngả lưng / chồm, hông, đầu, gồng rung, nhún lúc nện, bẹp lúc vụt; chân bám đất (bước tới
+        theo hông lúc vụt). Trả dáng đứng Pg và độ dời hông x."""
+        f_idle(0.0, P)
+        Pg = P.copy()
+        lean, hx, hy = hoat.cv(t, LEAN), hoat.cv(t, HIPX), hoat.cv(t, HIPY)
+        P.rot("bone11", lean)
+        P.rot("bone14", hoat.cv(t, NGUNG) - 0.3 * lean)
+        P.move("bone", hx, hy)
+        for t0, t1 in ((T_TU0 + 0.30, T_TU1), (T_NANG1, T_GONG1)):         # gồng: hai dáng lệch 1,6° đổi nhau mỗi 2 khung
+            r_ = hoat.rung(t, t0, t1, 2) if rung else 0.0
+            P.rot("bone12", 1.6 * r_)
+            P.rot("bone14", -1.2 * r_)
+        for tn in (T_NEN1, T_NEN2):                                         # nện: hông nhún, ngực bẹp
+            kk = math.exp(-((t - tn - 0.02) / 0.05) ** 2)
+            P.move("bone", 0.0, -28.0 * kk)
+            P.scale("bone12", 1 + 0.04 * kk, 1 - 0.05 * kk)
+        kk = math.exp(-((t - (T_NEM + 0.02)) / 0.05) ** 2)                  # vụt: bẹp thân đúng lúc tảng rời tay
+        P.scale("bone", 1 + 0.07 * kk, 1 - 0.09 * kk)
+        giu_chan(P, Pg, dich=(0.75 * max(0.0, hx), 0.0))
+        return Pg, hx
+
+    _dau = {}
+
+    def dau_em(t):
+        """đỉnh sọ ở dáng thân KHÔNG rung gồng (tảng nặng đứng yên, thân run dưới nó; bảng VFX khỏi giật răng cưa)."""
+        k = round(t, 5)
+        if k not in _dau:
             Q = khung.Pose()
-            dat(Q, "skill_02", tau, bo=bo)
-            w = ease((t - (T_TU1 - 0.40)) / 0.20) if t < T_TU1 - 0.20 else (1.0 if t < T_NGA - 0.1 else ease((T_NGA - t) / 0.1))
-            w_nen = w
-            chep(P, pha(P, Q, w, chi=set(Q.t) - bo))
-        if t >= T_NGA - 0.2:
-            u1 = ease((t - (T_NGA - 0.2)) / 0.2) if t < T_NGA else 1.0
-            u2 = ease((t - T_NGA) / (T_NEM - T_NGA), "in") if t > T_NGA else 0.0
-            u3 = ease((t - (T_NEM + 0.12)) / (D_SKILL - 0.25 - T_NEM - 0.12), "io") if t > T_NEM + 0.12 else 0.0
-            lean = (-13.0 * u1 + 32.0 * u2) * (1 - u3)
-            P.rot("bone11", lean)
-            P.rot("bone14", -0.35 * lean)
-            P.move("bone", 70.0 * (u2 - 0.6 * u1) * (1 - u3), -25.0 * u1 * (1 - u3) - 30.0 * u2 * (1 - u3))
-            kk = math.exp(-((t - (T_NEM + 0.03)) / 0.05) ** 2)
-            P.scale("bone", 1 + 0.07 * kk, 1 - 0.09 * kk)
-        # gồng lúc tụ: thân rung nhẹ hai dáng
-        if T_TU0 + 0.3 < t < T_TU1:
-            r = hoat.rung(t, T_TU0 + 0.3, T_TU1, 2)
-            P.rot("bone12", 1.5 * r)
-        Pg = khung.Pose()
-        dat(Pg, "idle_01", 0.0)
-        if w_nen < 0.999:                                     # nắm đấm chống đất giữ chỗ (IK), hoà dần ra khi vào đoạn nện
-            Pk = P.copy()
-            giu_dam(Pk, Pg)
-            chep(P, pha(P, Pk, 1.0 - w_nen))
+            than_skill(t, Q, rung=False)
+            _dau[k] = tg(Q, "bone14", DAU)
+        return _dau[k]
+
+    def da_tam(t, P=None):
+        """tâm tảng (thế giới): ngồi trên vương miện lúc tụ (theo đầu); bốn tay nâng lên cao, kéo ra sau đầu; vụt: quét qua đỉnh đầu ra trước
+        (bezier bậc hai neo ở đầu lúc bắt đầu vụt + phần hông chồm tới, nhanh dần vừa phải), rời tay ở trước, trên tầm đầu, hướng bay gần
+        ngang (đối thủ có thể ở cao hơn hoặc thấp hơn trên sân)."""
+        r = da_r(t)
+        lui = np.array([-130.0, 80.0])
+        if t <= T_GONG1:
+            dau = dau_em(t)
+            cA = dau + np.array([-30.0, 0.5 * r + 40.0])
+            return (cA if t <= T_NANG0 else cA + lui * em((t - T_NANG0) / (T_NANG1 - T_NANG0))), r
+        u = min(1.0, (t - T_GONG1) / (T_NEM - T_GONG1))
+        u = 0.4 * u + 0.6 * u * u                                         # tốc lúc rời tay 1,6 lần tốc trung bình (bậc ba: 3 lần, tảng vọt)
+        dG = dau_em(T_GONG1)
+        c0 = dG + np.array([-30.0, 0.5 * r + 40.0]) + lui
+        c1 = dG + np.array([0.15 * cao, 0.5 * r + 230.0])
+        c2 = dG + np.array([0.55 * cao, 0.30 * cao])
+        keo = 0.6 * (hoat.cv(t, HIPX) - hoat.cv(T_GONG1, HIPX))           # hông chồm tới kéo tảng theo
+        return (1 - u) ** 2 * c0 + 2 * u * (1 - u) * c1 + u * u * c2 + np.array([keo, 0.0]), r
+
+    _rel = {}
+
+    def da_roi():
+        """tâm, bán kính tảng lúc rời tay (dùng cho tay vung theo sau khi buông)."""
+        if "c" not in _rel:
+            _rel["c"], _rel["r"] = da_tam(T_NEM)
+        return _rel["c"], _rel["r"]
 
     def f_skill(t, P):
-        than_skill(t, P)
-        c, r = da_tam(t, P)
-        # hai tay phụ: giơ dần lên ôm hai bên tảng đá, ngón quặp; lúc tung đẩy theo tảng đá; xong buông về idle
-        up = ease((t - T_TU0) / 0.45, "io") if t > T_TU0 else 0.0
-        ve = ease((t - (T_NEM + 0.10)) / 0.45, "io") if t > T_NEM + 0.10 else 0.0
-        w = up * (1 - ve)
-        if w > 1e-3:
+        Pg, hx = than_skill(t, P)
+        c, r = da_tam(t) if t <= T_NEM else da_roi()
+        c_rel, r_rel = da_roi()
+        ve = em((t - T_QUA1) / (D_VE - T_QUA1)) if t > T_QUA1 else 0.0
+        # tay trước: nện đất hai cú (nhấc lên rồi nện) → ôm nửa dưới tảng → vung xuống nện đất phía trước lúc buông → về
+        nhac = max(hoat.cv(t, [(tn - 0.28, 0.0), (tn - 0.09, 1.0, "out"), (tn, 0.0, "in")]) for tn in (T_NEN1, T_NEN2))
+        w_om = em((t - T_NANG0) / 0.30) if t > T_NANG0 else 0.0
+        for s, sx in (("R", -1.0), ("L", 1.0)):
+            v_, c_, d_ = TAY_TRUOC[s]
+            goc = tg(Pg, c_, ngon_tip(s, c_))                                    # chỗ nắm đấm chống đất lúc đứng
+            dich = goc + np.array([-sx * 30.0 * nhac, 240.0 * nhac])
+            if t > T_NANG0:
+                S = tg(P, v_)
+                if t <= T_NEM:                                                  # lên ôm tảng: vòng ra NGOÀI thân
+                    dich = cung_ngoai(S, dich, c + np.array([sx * 0.58 * r, -0.70 * r]), w_om, sx)
+                else:                                                           # buông: vòng qua PHÍA TRƯỚC xuống đất
+                    e = hoat.ease((t - T_NEM) / 0.20, "sin")
+                    a_ = c_rel + np.array([sx * 0.58 * r_rel, -0.70 * r_rel])
+                    b_ = goc + np.array([0.32 * cao, 0.0])                       # đất phía trước
+                    dich = cung_ngoai(S, a_, b_, e, 1.0)
+                    dich = dich + (goc - dich) * ve
+            ik(P, v_, c_, dich, uon=sx)                                         # cùng chiều gập khuỷu như idle (R −1, L +1): không lật khuỷu
+            if t > T_NANG0:                                                     # nắm đấm chĩa lên khi ôm tảng
+                P.rot(d_, sx * -40.0 * w_om * (1 - (hoat.ease((t - T_NEM) / 0.20, "sin") if t > T_NEM else 0.0)))
+        # tay phụ: giơ ôm hai bên vành trên của tảng (ngón quặp) → theo tảng tới lúc buông (ngón xoè) → vung xuống trước → về
+        # (đoạn về: đích IK trượt dần về chỗ cổ tay lúc đứng, cùng chiều gập khuỷu như idle; hoà góc thẳng thì có khung tay dựng đứng lên trời)
+        up = hoat.ease((t - T_TU0) / 0.45, "io") if t > T_TU0 else 0.0
+        if up > 1e-3:
             Q = P.copy()
             for side, dx in (("R", -1.0), ("L", 1.0)):
                 b1, b2, b3 = TAY_PHU[side]
-                dich = c + np.array([dx * (r * 0.95 + 30.0), -0.15 * r])
-                if t > T_NEM:                                   # buông: tay vung theo đà về trước
-                    dich = dich + np.array([140.0 * ease((t - T_NEM) / 0.25, "out"), -60.0 * ease((t - T_NEM) / 0.25, "out")])
+                if t <= T_NEM:
+                    dich = c + np.array([dx * 0.82 * r, -0.12 * r])
+                else:                                                           # buông: vòng qua phía trước xuống; về: vòng ra ngoài
+                    e = hoat.ease((t - T_NEM) / 0.20, "sin")
+                    S = tg(Q, b1)
+                    g0 = c_rel + np.array([dx * 0.82 * r_rel, -0.12 * r_rel])
+                    g1 = c_rel + np.array([dx * 0.35 * r_rel + 0.15 * cao, -0.55 * cao])
+                    dich = cung_ngoai(S, g0, g1, e, 1.0)
+                    if ve > 0:
+                        dich = cung_ngoai(S, dich, tg(Pg, b2, ngon_tip(side, b2)), ve, dx)
                 ik(Q, b1, b2, dich, uon=(1.0 if side == "L" else -1.0))
-                Q.rot(b3, (-1.0 if side == "L" else 1.0) * 35.0)
-                ngon_quap(Q, side, 0.9 if t < T_NEM else 0.9 - 1.3 * ease((t - T_NEM) / 0.12))
-            chep(P, pha(P, Q, w))
-        # xương mieng = tâm tảng đá (tỉ lệ = bán kính / 100) tới lúc tung
-        P.move("mieng", float(c[0]), float(c[1]))
-        sc = max(0.02, r / 100.0) if t < T_NEM + 0.02 else 0.02
+                Q.rot(b3, (-1.0 if side == "L" else 1.0) * 35.0 * (1 - ve))
+                ngon_quap(Q, side, (0.9 if t < T_NEM else 0.9 - 1.5 * hoat.ease((t - T_NEM) / 0.10, "out")) * (1 - ve))
+            chep(P, pha(P, Q, up))
+        # xương mieng = tâm tảng đá (tỉ lệ = bán kính / 100) tới lúc tung; sau đó đứng ở chỗ rời tay, tỉ lệ 0,02
+        cc = c if t <= T_NEM else c_rel
+        P.move("mieng", float(cc[0]), float(cc[1]))
+        sc = max(0.02, r / 100.0) if t <= T_NEM else 0.02
         P.scale("mieng", sc, sc)
 
     # ------------------------------------------------ appear: nhảy xuống, đáp, đứng dậy, đấm ngực bốn tay, gầm
@@ -673,14 +871,33 @@ def lam_clip(sk, info, cao=1050.0):
         Clip("appear", D_APPEAR, f_appear, ev=[(T_DAP, "cham_dat", ""), *[(tk, "dam_nguc", "") for tk in T_NGUC], (T_GAM0, "gam", "")]),
         Clip("idle", D_IDLE, f_idle, loop=True, ev=[(1.0, "soi_roi", "")]),
         Clip("walk", CD["run_01"][0], f_walk, loop=True),
-        Clip("attack", D_ATTACK, f_attack, ev=[(T_DAM1, "dam1", ""), (T_DAM2, "dam2", ""), (T_DAM3, "trung", "")], trung=T_DAM3),
+        Clip("attack", D_ATTACK, f_attack, ev=[(A_BAT, "bat", ""), (A_DAP, "dap", ""), (A_DAM1, "dam1", ""), (A_DAM2, "dam2", ""),
+                                               (A_DAM3, "trung", ""), (A_VE0, "bat_ve", ""), (A_VE1, "ve", "")], trung=A_DAM3),
         Clip("cast", D_CAST, f_cast, ev=[(T_NEN, "nen", ""), (T_NEN, "trung", "")], trung=T_NEN),
-        Clip("skill", D_SKILL, f_skill, ev=[(T_TU0, "tu", ""), (T_NEN1, "nen", ""), (T_NEN2, "nen", ""), (T_NEM, "nem", ""),
-                                             (T_NEM, "trung", "")], trung=T_NEM),
+        Clip("skill", D_SKILL, f_skill, ev=[(T_TU0, "tu", ""), (T_NEN1, "nen", ""), (T_NEN2, "nen", ""), (T_NANG0, "nang", ""),
+                                             (T_GONG1, "vut", ""), (T_NEM, "nem", ""), (T_NEM, "trung", ""), (T_NEM + 0.16, "dap_tay", "")],
+             trung=T_NEM),
         Clip("hit", CD["hit_01"][0], f_hit),
         Clip("die", CD["die_01"][0] + TAN, f_die),
     ]
     return clips
+
+
+def go_vong(frames):
+    """nắn góc liền mạch giữa các khung đã nướng: IK trả góc trong ±180°, tay quét qua đỉnh đầu (vụt ném) thì nhảy 360° một khung và runtime
+    quay ngược cả vòng. Bội 360° chọn theo khung trước (khung cuối có thể lệch idle một vòng: game trộn clip bằng LerpAngle)."""
+    prev = {}
+    for P in frames:
+        for b, g in P.t.items():
+            if b in prev:
+                g[2] += 360.0 * round((prev[b] - g[2]) / 360.0)
+            prev[b] = g[2]
+    return frames
+
+
+def nuong_het(sk, clips):
+    """nướng mọi clip; clip không lặp được nắn góc liền mạch (go_vong)."""
+    return {c.ten: (go_vong(hoat.nuong(sk, c)) if not c.loop else hoat.nuong(sk, c)) for c in clips}
 
 
 # ---------------------------------------------------------------- bộ mảnh tạm bằng da gốc
@@ -724,9 +941,35 @@ def main(a):
     cao = soi.chieu_cao(ve0, idle0)
     clips = lam_clip(sk, info, cao)
     print(f"chiều cao {cao:.0f}")
+    FR = nuong_het(sk, clips)
+    if a and a[0] == "bang":
+        # bảng cho lớp hạt (Assets/01 Script/Game/Battle/HatVien.cs): đơn vị chiều cao game, x về phía đối thủ, y lên, gốc ở chân
+        sk_ = [x for x in clips if x.ten == "skill"][0]
+        n = int((T_NEM - 0.10) / 0.04 + 1e-9) + 1
+        t0 = T_NEM - 0.04 * (n - 1)                                      # điểm cuối đúng lúc rời tay
+        pts = []
+        for i in range(n):
+            P = khung.Pose()
+            sk_.fn(t0 + 0.04 * i, P)
+            m = sk.the_gioi(P)["mieng"][:2, 2]
+            pts.append(f"new Vector2({m[0] / cao:.3f}f, {m[1] / cao:.3f}f)")
+        print(f"// tâm tảng đá (xương mieng) clip skill, {t0:.2f} → {T_NEM:.2f} s bước 0,04 ({n} điểm)")
+        print("static readonly Vector2[] VnTang = { " + ", ".join(pts) + " };")
+
+        def dam(P, s):
+            d_ = TAY_TRUOC[s][2]
+            p = (sk.the_gioi(P)[d_] @ np.array([0.5 * (sk.bones[sk.bi[d_]]["length"] or 0), 0, 1.0]))[:2]
+            return f"({p[0] / cao:.3f}, {p[1] / cao:.3f})"
+        for nm, cl, t in (("idle", "idle", 0.0), ("attack đáp", "attack", A_DAP), ("attack cú 1", "attack", A_DAM1),
+                          ("attack cú 3", "attack", A_DAM3), ("skill nện 1", "skill", T_NEN1), ("skill dap_tay", "skill", T_NEM + 0.20)):
+            P = khung.Pose()
+            [x for x in clips if x.ten == cl][0].fn(t, P)
+            print(f"// {nm} {t:.2f}s: giữa nắm đấm R {dam(P, 'R')}, L {dam(P, 'L')}; move x {sk.the_gioi(P)['move'][0, 2] / cao:.3f}")
+        print(f"// bán kính tảng (dạng 1): 0,12 → 0,34 chiều cao, {T_TU0:.2f} → {T_TU1:.2f} s, mũ 1,3")
+        return
     if a and a[0] == "kiem":
         for c in clips:
-            fr = hoat.nuong(sk, c)
+            fr = FR[c.ten]
             xau = []
             for i in range(1, len(fr)):
                 A, B = fr[i - 1], fr[i]
@@ -757,7 +1000,7 @@ def main(a):
         return
     if a and a[0] == "soi":
         c = [x for x in clips if x.ten == a[1]][0]
-        fr = hoat.nuong(sk, c)
+        fr = FR[c.ten]
         if ":" in a[2]:
             t0, t1, n = a[2].split(":")
             ts = list(np.linspace(float(t0), float(t1), int(n)))
@@ -783,7 +1026,7 @@ def main(a):
         out.save(pth)
         print(pth, out.size)
         return
-    xuat.xuat_het(sk, clips, RA, TEN_RIG, tieu_de="Vượn núi đá bốn tay (quy_nui_1): tướng 5 đảo Thổ", dang=1, so_dang=1,
+    xuat.xuat_het(sk, clips, RA, TEN_RIG, tieu_de="Vượn núi đá bốn tay (quy_nui_1): tướng 5 đảo Thổ", frames=FR, dang=1, so_dang=1,
                   dung_yen=("cast", "skill"), lao=(), far=(), ma_goc=None, khop_idle=0.2, cao=cao, impact=IMPACT,
                   tol={"rotate": 0.08, "translate": 0.15, "scale": 0.0015}, dich_mb=0.4, tran_mb=0.7, span=3.4)
 

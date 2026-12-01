@@ -28,6 +28,9 @@ namespace PokiClash.EditorTools
         // ảnh thẻ tướng (HeroArt.Card, ArtGen/Heroes/the_tuong, 2026-11-30): sprite, khoá HeroCards/<dạng>; blob vẫn vào HeroRes/enc
         // nên PokiArt.LoadSprite("HeroCards/<dạng>") tìm thấy enc/HeroCards/<dạng>
         public const string CardRes = "Assets/03 Art/HeroCards/Resources";
+        // banner chiêu cuối (HeroArt.UltBanner, ArtGen/Heroes/banner_ult, 2026-12-01): như ảnh thẻ, khoá UltBanners/<dạng>
+        public const string BannerRes = "Assets/03 Art/UltBanners/Resources";
+        static readonly string[] SpriteRes = { CardRes, BannerRes };
 
         public static List<Target> Collect()
         {
@@ -44,14 +47,17 @@ namespace PokiClash.EditorTools
                 key = key.Substring(0, key.Length - Path.GetExtension(key).Length);
                 res.Add(new Target { path = p, key = key, sprite = portrait });
             }
-            if (AssetDatabase.IsValidFolder(CardRes))
-                foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { CardRes }))
+            foreach (var dir in SpriteRes)
+            {
+                if (!AssetDatabase.IsValidFolder(dir)) continue;
+                foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { dir }))
                 {
                     string p = AssetDatabase.GUIDToAssetPath(guid);
-                    string key = p.Substring(CardRes.Length + 1);
+                    string key = p.Substring(dir.Length + 1);
                     key = key.Substring(0, key.Length - Path.GetExtension(key).Length);
                     res.Add(new Target { path = p, key = key, sprite = true });
                 }
+            }
             return res;
         }
 

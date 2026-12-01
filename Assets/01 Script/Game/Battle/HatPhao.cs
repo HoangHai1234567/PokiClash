@@ -9,9 +9,10 @@
 // lửa) và tia sét Set() của HatRong.cs.
 // - n_phao_ban1 / n_phao_ban (đòn thường): họng nháy sáng một nhịp; BẮN: chớp lửa + phụt lửa khói ở họng theo hướng nòng, vòng, tia, rung;
 //   ĐẠN SẮT (quả cầu sắt sẫm viền mực, xoay) bay vòng cung từ họng xuống đối thủ, vệt khói xám; trúng: nổ lửa đỏ cam, chớp, mảnh, khói.
-// - n_phao_mua1 / n_phao_mua (chiêu mana): nòng chĩa trời, xì hơi nạp; 5 phát đúng giờ `ban` của clip: mỗi quả đạn vọt lên khỏi màn (vệt
-//   khói), rồi trên đầu đối thủ TÁCH thành 2 / 3 tên lửa nhỏ (chớp + vòng ở chỗ tách) bay đường cong Bézier ngẫu nhiên kiểu homing lao xuống,
-//   mỗi quả nổ lửa; sau loạt cuối nổ lớn, sóng đất, khói.
+// - n_phao_mua1 / n_phao_mua (chiêu mana, bản 2 2026-12-01): nòng chĩa trời, xì hơi nạp; 5 phát đúng giờ `ban` của clip: mỗi quả đạn bay
+//   VÒNG CUNG trong màn (vệt khói) tới một chỗ trên vòm trời trước / trên đầu đối thủ, NỔ GIỮA TRỜI (chớp, khối nổ tròn, vòng, tia, nửa vỏ
+//   sắt văng rơi, khói đọng), từ khối nổ 2 / 3 tên lửa nhỏ NỞ RA toả quạt rồi bẻ lái homing lao vào đối thủ, mỗi quả nổ lửa; sau loạt cuối nổ
+//   lớn, sóng đất, khói.
 // - n_phao_cau1 / n_phao_cau (chiêu cuối): GỒNG: cầu năng lượng vàng lớn dần ở họng pháo, hạt hút từ xa, lưỡi năng lượng liếm, cung điện xoáy,
 //   tia sét lách tách quanh cầu, sỏi dưới chân bay lên, bụi xoáy, ba nhịp nạp (nhịp cuối chớp + rung); BẮN: chớp lớn, hai vòng sóng ở họng,
 //   hơi xì giật lùi, bụi trượt dưới chân, chớp màn; cầu lao thẳng tới đối thủ (đuôi năng lượng, tia sét); trúng: chớp màn, nổ năng lượng rất
@@ -166,8 +167,68 @@ namespace PokiClash
             return L0;
         }
 
-        // CHIÊU MANA: nòng chĩa trời bắn liền 5 quả lên khỏi màn; trên đầu đối thủ mỗi quả tách thành tên lửa nhỏ homing lao xuống. Trả giây tới lúc
-        // tên lửa đầu tiên chạm (= lead).
+        // MẢNH VỎ ĐẠN: nửa vỏ sắt (bầu dục dẹt viền mực) văng ra từ chỗ quả pháo nổ, xoay, rơi theo trọng lực, nhỏ dần rồi tắt
+        void PfVoDan(Vector2 c, Vector2 d, float r, float sp)
+        {
+            var p = new P
+            {
+                pos = c + d * r * 0.5f, vel = d * sp, acc = new Vector2(0, 700), drag = 1.2f, life = U(0.55f, 0.8f), group = Front, seed = rng.Next(4),
+                sz = r, ang = U(0, 360), spin = U(-14, 14)
+            };
+            p.draw = (z, k, buf) =>
+            {
+                float s = z.sz * (1 - SmoothStep(0.65f, 1, k)), a = z.ang * Mathf.Rad2Deg;
+                Put(buf, z.group, 27, S("solid_" + (z.seed & 3)), RbMuc, z.pos, 2 * s + 4, 0.5f, a);
+                Put(buf, z.group, 27.2f, S("blob_" + (z.seed & 3)), PfSat, z.pos, 2 * s, 0.5f, a);
+                Put(buf, z.group, 27.4f, S("blob_" + ((z.seed + 1) & 3)), PfSatSang, z.pos, 1.1f * s, 0.32f, a);
+            };
+            Add(p);
+        }
+
+        // QUẢ PHÁO NỔ GIỮA TRỜI (2026-12-01, người dùng: "bắn đạn pháo lên trời, đạn nổ nở ra các tên lửa bắn vào mục tiêu"): chớp sao kem, khối nổ
+        // tròn (khung "no" đặt tâm khối vào c, không neo đất), vòng sóng, tia lửa toả đều, hai nửa vỏ sắt + mảnh giáp văng rơi, cụm khói xám đọng
+        // lại trôi chậm. Không vệt cháy, không sóng đất (nổ trên không). D: cỡ khối nổ (đơn vị sân)
+        void PfNoTroi(Vector2 c, float D, float R, float manh)
+        {
+            var th0 = Th;
+            Th = RbLuaTh;
+            KmPal();
+            Shake?.Invoke(0.07f * manh);
+            KmChop(c, 0.55f * D, 0.07f, KmLua);
+            // khung "no": vẽ cao 0,75 h, neo đáy quả nổ ở py 0,141 → tâm khối cao hơn neo ~0,27 h; khối lửa rộng ~0,7 khung → h ≈ 1,9 D
+            float h = 1.9f * D;
+            if (Fb("no", c + new Vector2(0, 0.27f * h), h, Front, 30, 1.35f, U(-10, 10), rng.Next(2) == 0) == null)
+            {
+                // chưa nhập khung: lưỡi liềm lửa toả đều như cánh hoa + cụm khói (bản hạt)
+                for (int i = 0; i < 6; i++)
+                {
+                    float a = 6.28f * (i + U(-0.3f, 0.3f)) / 6;
+                    var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                    KmLiem(c + d * 0.06f * D, d, 0.26f * D, U(300, 460), U(0.2f, 0.28f), KmLua, "luat", Front);
+                }
+            }
+            RbVong(c, 0.2f, 0.35f * D, 1.25f * D, RbNang[1]);
+            for (int i = 0; i < 6; i++)
+            {
+                float a = 6.28f * (i + U(-0.3f, 0.3f)) / 6;
+                KmTiaLua(c, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), U(420, 700), U(5, 8), (i & 1) == 0 ? KmLua[4] : KmLua[3]);
+            }
+            // hai nửa vỏ văng ngược nhau theo một trục ngẫu nhiên, mảnh giáp nhỏ
+            float av = U(0, 6.28f);
+            var dv = new Vector2(Mathf.Cos(av), Mathf.Sin(av) - 0.3f);
+            PfVoDan(c, Unit(dv), 0.95f * R, U(220, 320));
+            PfVoDan(c, Unit(-dv + new Vector2(0, -0.6f)), 0.85f * R, U(200, 300));
+            Extra(c, 2, 240, Front);
+            // khói nổ đọng giữa trời, nở, trôi chậm lên, tan (sau tên lửa)
+            KmKhoi(c + U2(-3, 3), new Vector2(U(-14, 14), -U(8, 22)), 0.36f * D, U(0.8f, 1.0f), Back, 0.6f, 1, KmXam, 0.2f);
+            Th = th0;
+        }
+
+        // CHIÊU MANA (bản 2, 2026-12-01; người dùng: "chiêu mana bắn đạn pháo lên trời nhưng lúc rơi xuống là tên lửa, tôi muốn bạn làm thành bắn
+        // đạn pháo lên trời, đạn nổ nở ra các tên lửa bắn vào mục tiêu"). Bản 1 cho quả pháo bay khỏi mép trên màn rồi tách ngoài màn nên chỉ thấy
+        // tên lửa từ trên rơi xuống. Bản 2: 5 quả bay VÒNG CUNG trong màn (rời họng theo nòng, vồng lên, chậm dần ở đỉnh) tới 5 chỗ nổ xếp thành
+        // vòm trên đầu / trước mặt đối thủ; mỗi quả NỔ GIỮA TRỜI (PfNoTroi), vỏ vỡ, từ khối nổ 2 / 3 tên lửa nhỏ NỞ RA toả quạt (nửa dưới, hơi
+        // chếch ngang) rồi bẻ lái homing lao vào đối thủ. Quả đầu chạm đúng lead. Trả giây tới lúc tên lửa đầu tiên chạm (= lead).
         public float NPhaoMua(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int dang)
         {
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
@@ -179,8 +240,21 @@ namespace PokiClash
             Vector2 Huong(Vector2 v) => Unit(new Vector2(dir * v.x, -v.y));
             float R = Mathf.Clamp(0.055f * casterH, 6, 13) * manh;
             float Lt = Mathf.Clamp(0.12f * casterH, 12, 26) * manh; // dài thân tên lửa nhỏ
-            float day = Mathf.Min(casterFeet.y, foeFeet.y) - 2.2f * Mathf.Max(casterH, tH); // trên khỏi mép trên màn
+            float Dn = Mathf.Clamp(0.36f * tH, 34, 64) * manh;      // cỡ khối nổ trên trời (nhỏ hơn nổ kết, to hơn nổ một tên lửa)
             int n = PfCBan.Length;
+            // CHỖ NỔ: vòm trên đầu đối thủ, lệch dần về phía người bắn. tx: chỗ trong dải ngang [fMin, fMax] (phần thân đối thủ tính từ nó về
+            // phía người bắn); fy: phần khoảng trời `tran` trên đầu nó. Soát hình học hai phía (2026-12-01, toạ độ sân 540 × 464):
+            // - mình bắn lên đối thủ đứng xa (trên trái): trên đầu nó chỉ còn ~1 thân tới mép trên sân (y ~24) và bảng máu của nó phủ góc trên
+            //   phải từ x ~310, y ≲ 100 → dải 0,05–0,8 thân, `tran` = khoảng tới mép trên − 40, kẹp 0,75 thân;
+            // - bên địch bắn xuống (đối thủ đứng thấp hơn hẳn): bảng máu bên địch phủ trời ngay trên đầu mình → dời dải về phía người bắn
+            //   (0,4 thân → sát trước thân người bắn 0,4 thân của nó), nổ ở khoảng trời giữa hai con;
+            // - ô xem trong hộp chi tiết tướng (gốc toạ độ ở đáy ô, y âm): khoảng trời cố định 0,6 thân.
+            float[] tx = { 0.3f, 0.7f, 0.05f, 0.95f, 0.5f };
+            float[] fy = { 0.75f, 0.35f, 0.55f, 0.15f, 1f };
+            bool tren = foeFeet.y > casterFeet.y + 0.5f * tH;
+            float fMin = tren ? 0.4f : 0.05f;
+            float fMax = Mathf.Max(fMin, Mathf.Min(0.8f, (Mathf.Abs(foeFeet.x - casterFeet.x) - 0.4f * casterH) / Mathf.Max(1, tH)));
+            float dinh = foeFeet.y - tH, tran = dinh > 0 ? Mathf.Clamp(dinh - 40, 0, 0.75f * tH) : 0.6f * tH;
 
             // nạp: xì hơi ở họng
             At(PfCNap * k, () =>
@@ -196,16 +270,20 @@ namespace PokiClash
                 float tc = PfCBan[i], ts = tc * k;
                 var S0 = San(PfMau(B.cmx, B.cmy, tc));
                 var d0 = Huong(PfMau(B.chx, B.chy, tc));
-                // quả pháo vọt lên: rời họng theo nòng, cong dần thẳng lên trời, ra khỏi màn
-                var top = new Vector2(S0.x + dir * U(0.15f, 0.35f) * casterH, day);
-                var Cc = S0 + d0 * 0.9f * casterH;
-                float bayLen = 0.42f * k;
+                var Pt = new Vector2(foeFeet.x - dir * (Mathf.Lerp(fMin, fMax, tx[ii % tx.Length]) + U(-0.04f, 0.04f)) * tH,
+                    dinh - tran * (fy[ii % fy.Length] + U(-0.06f, 0.06f)));
+                // quả pháo bay vòng cung: rời họng theo nòng, điểm lái trên nòng đủ cao cho đỉnh vòm nằm trên chỗ nổ ~0,3 thân (đối thủ đứng dưới
+                // thì quả vồng lên rồi nổ lúc đang rơi), chậm dần về cuối như quả pháo ở đỉnh đường bay
+                float xa = Mathf.Max(60, (Pt - S0).magnitude);
+                float tamLai = Mathf.Clamp((S0.y - Pt.y + 0.3f * tH) / Mathf.Max(0.3f, -d0.y), 0.55f * xa, 1.3f * xa);
+                var Cc = S0 + d0 * tamLai;
+                float bayLen = 0.55f * k;
 
                 Vector2 Len(float t)
                 {
                     float x = Mathf.Clamp01((t - T0 - ts) / bayLen);
-                    float s = x * (0.5f + 0.5f * x), u = 1 - s;
-                    return u * u * S0 + 2 * u * s * Cc + s * s * top;
+                    float s = x * (1.5f - 0.5f * x), u = 1 - s;
+                    return u * u * S0 + 2 * u * s * Cc + s * s * Pt;
                 }
 
                 At(ts, () =>
@@ -219,27 +297,27 @@ namespace PokiClash
                 });
                 At(ts + 0.02f, () => PfDuoi(Len, bayLen - 0.02f, R, 0.7f, 2.4f));   // năm quả liền nhau: khói thưa, cụm to hơn, ngắn đời hơn
 
-                // tách trên đầu đối thủ (rơi vào mép trên màn); tên lửa nhỏ lao xuống, quả đầu chạm đúng lead, các loạt sau dồn dập
-                float tTach = ts + bayLen + 0.12f * k;
-                var Pt = new Vector2(foeBody.x + U(-0.55f, 0.35f) * tH - dir * 0.15f * tH * (ii - 2), foeFeet.y - U(1.7f, 2.0f) * tH);
-                At(tTach, () =>
-                {
-                    RbChop(Pt, 2.6f * R, Front, 0.1f);
-                    RbVong(Pt, 0.18f, R, 2.6f * R, RbNang[1]);
-                    RbTia(Pt, R, 5, 140, 260, 200);
-                });
+                // NỔ GIỮA TRỜI ở cuối đường vòng cung: vòng co về quả pháo 2 khung (nén) rồi nổ; tên lửa nở ra từ khối nổ
+                float tTach = ts + bayLen;
+                At(tTach - 0.08f, () => KmVong(Len, 0.08f, 3.2f * R, 0.9f * R, KmNang[3], 1, 0.8f));
+                At(tTach, () => PfNoTroi(Pt, Dn, R, manh));
+                // quạt nở: các tên lửa chia đều nửa dưới (−10° … 190°, y sân đi xuống) + xoay ngẫu nhiên cả quạt, không chĩa lên khỏi mép trên
+                float xoay = U(-0.25f, 0.25f);
                 for (int j = 0; j < tach; j++)
                 {
                     int jj = j;
-                    float tNo = L0 + 0.13f * ii + 0.05f * jj + (ii == 0 && jj == 0 ? 0 : U(0, 0.04f));
-                    float D = Mathf.Max(0.3f, tNo - tTach);
-                    var ax = Unit(new Vector2((jj - (tach - 1) * 0.5f) * 1.1f + U(-0.3f, 0.3f), U(0.35f, 0.8f)));  // toả ra, chúc xuống (y sân đi xuống)
+                    float tNo = L0 + 0.12f * ii + 0.05f * jj + (ii == 0 && jj == 0 ? 0 : U(0, 0.04f));
+                    float D = Mathf.Max(0.35f, tNo - tTach);
+                    float a = -0.17f + (Mathf.PI + 0.34f) * (jj + 0.5f) / tach + xoay + U(-0.15f, 0.15f);
+                    var ax = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                    var tu = Pt + ax * 0.22f * Dn;   // rời mép khối nổ
                     var tgt = foeBody + new Vector2(-dir * U(0f, 0.18f) * tH, U(-0.32f, 0.22f) * tH);
                     // loạt 15 quả bay cùng lúc: một nửa kéo khói (cụm to, ngắn đời), nửa kia chỉ lửa phụt, cho đủ ngân sách hạt. Khung vẽ sẵn
                     // (2026-11-19, người dùng: "tên lửa ... nên thêm trail smoke vào"): có khung "khoi" thì hai trên ba quả mỗi loạt (dạng 1: cả
                     // hai) kéo vệt khói đủ dày cho liền (doi 0,9 ≈ 20 cụm/giây), tan nhanh 2,6 lần: ~10 quả kéo khói, đỉnh ~55 cụm khói
                     float doi = HasFb("khoi") ? (tach == 2 || jj != 1 ? 0.9f : 0) : (ii * tach + jj) % 2 == 0 ? 0.5f : 0;
-                    At(tTach, () => RbTen(Pt, ax, tgt, D, Lt, 1f, doi, 1.3f, 2.6f));
+                    // vòng nở gọn (0,6 tầm vòng thường): bung ra quanh khối nổ, khựng ở ngọn quạt rồi bẻ lái lao xuống
+                    At(tTach + 0.02f, () => RbTen(tu, ax, tgt, D - 0.02f, Lt, 1f, doi, 1.3f, 2.6f, 0.6f));
                     At(tTach + D, () => RbNoTen(tgt, foeFeet, tH, ii * tach + jj, 0.75f * manh, dir));
                     tCuoi = Mathf.Max(tCuoi, tTach + D);
                 }

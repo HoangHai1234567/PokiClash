@@ -2312,5 +2312,6 @@
  "Mùa dài một tuần, hết vào thứ Hai: nhận quà theo bậc cuối mùa, top 3 bảng vàng có quà thêm; trên {0} cúp thì mùa sau giữ một nửa phần dư.": "A season lasts a week and ends on Monday: prizes go by your final tier, and the Hall of Fame top 3 get extra; above {0} trophies, you keep half the extra next season.",
  "Sân tập: đánh thử với đội tập theo hệ, không mất vé, không tính cúp.": "Training Yard: spar with practice teams by element, no tickets, no trophies.",
  "Đấu trường: {0} · bỏ trận là thua": "Arena: {0} · leaving counts as a loss",
- "Đấu trường: cúp càng cao, đối thủ càng mạnh. Thua thì đổi đội khắc hệ rồi đấu lại.": "Arena: the more trophies, the tougher the opponents. Lost? Switch to a team that counters them and go again."
+ "Đấu trường: cúp càng cao, đối thủ càng mạnh. Thua thì đổi đội khắc hệ rồi đấu lại.": "Arena: the more trophies, the tougher the opponents. Lost? Switch to a team that counters them and go again.",
+ "Mana +20 mỗi lượt. Chiêu tốn mana, ra đòn ngay, mỗi lượt một lần. Nộ +10 mỗi lượt, tăng thêm khi đánh và khi bị đánh; đầy 100 nộ (và đủ mana) thì Tuyệt kỹ thay cú đánh thường.": "Mana +20 per turn. The Skill costs mana, hits right away, once per turn. Rage +10 per turn, plus more when you hit and get hit; at 100 rage (and enough mana) the Ultimate replaces your basic attack."
 }

@@ -7,9 +7,9 @@
   "skill"
  ],
  "hitTimes": [
-  0.5787,
-  1.1787,
-  2.2453
+  0.52,
+  1.12,
+  2.2
  ],
  "lunge": [],
  "stay": [
@@ -27,11 +27,6 @@
  "beamStyle": "",
  "move": "move",
  "shadow": "shadow",
- "farAim": [
-  "attack",
-  "cast",
-  "skill"
- ],
  "impactClips": [
   "attack",
   "skill"

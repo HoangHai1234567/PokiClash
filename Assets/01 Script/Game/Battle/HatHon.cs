@@ -12,6 +12,10 @@
 //   cắt của rig, bảng số đo), tia lấp lánh ở mép; `hat` lửa hồn chạy dọc lưỡi tới mũi; `hoi_phuc` lưỡi bùng sáng dọc kiếm; `gong` aura hồn bùng
 //   quanh người (vòng sàn, lưỡi lửa bốc); nhát bổ: vệt lửa hồn theo đúng đường mũi kiếm; trúng: chớp lớn, hai vòng sóng, cột lưỡi lửa hồn toé
 //   lên, khói hồn, mảnh giáp, đá văng, rung mạnh; `tat` phần vá tan thành khí hồn bay lên.
+//   2026-12-01 (người dùng thử ở màn thử chiêu SkillLab: "chiêu cuối epic hơn, nhiều lửa hơn, to hơn"): khí hồn hút dày hơn; AURA lửa hồn
+//   cháy liên tục quanh người từ lúc kiếm lành tới nhát bổ, bùng to lúc giơ kiếm; vòng hồn co dần dưới chân đối thủ báo trước nhát bổ; vệt
+//   lửa hồn theo kiếm to, dày, cả thân lưỡi, tia hồn văng; trúng: NỔ HỒN ba đợt (dạng 1 hai đợt), chớp màn lục nhạt một lần, CỘT LỬA HỒN phun
+//   từ đất, ba vòng cung dẹt, vệt cháy, lửa hồn cháy trên đất quanh chân ~1 s, khói hồn nhiều cụm, đốm hồn bay lên.
 // FILE SINH TỰ ĐỘNG từ ArtGen/Spine/ky_nguyen_hat_cs.py (bảng số đo của rig): đổi clip hay tỉ lệ rig thì chạy lại script, đừng sửa tay.
 using System.Collections.Generic;
 using UnityEngine;
@@ -231,12 +235,16 @@ namespace PokiClash
         }
 
         // CHIÊU CUỐI: lead: giây từ đầu clip skill tới nhát bổ trúng. manh: 0,8 dạng 1, 1 dạng 2. Trả giây tới lúc trúng.
+        // 2026-12-01 (người dùng: "epic hơn, nhiều lửa hơn, to hơn"; dạng 2 mạnh hơn dạng 1): nhieu = hệ số dày (số hạt / giây) theo dạng.
+        // Cảm giác trúng chính (khựng, rung theo StageView.Power, đẩy màn) vẫn do StageView lo ở giờ trả về; ở đây thêm rung + nhịp trúng phụ
+        // (KmNhip: đối thủ chớp + giật) cho các đợt nổ sau.
         public float NHonKiem(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, float manh)
         {
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
             float k = Mathf.Max(0.3f, lead) / KnSLead, T0 = T;
             float tTrung = Mathf.Max(0.3f, lead);
             bool non = manh < 0.95f;                                                      // bản nhẹ = dạng 1 (rig riêng: tay ngắn, kiếm nhỏ)
+            float nhieu = non ? 0.8f : 1.1f;
             float[] dX = non ? Kn1SkillDauX : Kn2SkillDauX, dY = non ? Kn1SkillDauY : Kn2SkillDauY;
             float[] gX = non ? Kn1SkillGocX : Kn2SkillGocX, gY = non ? Kn1SkillGocY : Kn2SkillGocY;
             float[] mX = non ? Kn1SkillMuiX : Kn2SkillMuiX, mY = non ? Kn1SkillMuiY : Kn2SkillMuiY;
@@ -244,121 +252,207 @@ namespace PokiClash
             Vector2 Dau(float tc) => KnO(casterFeet, casterH, dir, KnMau(dX, dY, tc));
             Vector2 Goc(float tc) => KnO(casterFeet, casterH, dir, KnMau(gX, gY, tc));
             Vector2 Mui(float tc) => KnO(casterFeet, casterH, dir, KnMau(mX, mY, tc));
-            float r = 0.012f * casterH;                                                   // cỡ hạt nhỏ theo thân
             // khí hồn bị hút vào mép đang hiện của phần vá (2026-11-18, người dùng chê pha hút xấu): VỆT hồn xanh thuôn kéo theo vận tốc, bay XOẮN
             // ỐC vào mép vá, nhanh dần, hiện dần lúc sinh, chạm mép thì nhập; dày dần tới lúc kiếm lành; thêm vài lưỡi lửa hồn bay vào; tia lấp
-            // lánh ở mép
+            // lánh ở mép. 2026-12-01: dày hơn, vệt to hơn, lưỡi lửa bay vào nhiều hơn
             System.Func<float, Vector2> mep = t => Dau(Mathf.Clamp((t - T0) / k, KnSHut, KnSHoi));
             float rMep = 0.025f * casterH;
-            Every(KnSHut * k, KnSHoi * k, x => 26 + 30 * x, x =>
+            Every(KnSHut * k, KnSHoi * k, x => (30 + 42 * x) * nhieu, x =>
             {
                 float tc = Mathf.Lerp(KnSHut, KnSHoi, x);
                 if (KnMau1(honA, tc) < 0.5f && tc > KnSHut + 0.12f) return;
-                KmHut(mep, _ => rMep, U(0.5f, 0.9f) * casterH, U(0.3f, 0.42f), U(6, 8) * manh, KmHon[3 + rng.Next(2)], -dir, rng.Next(2) == 0 ? Back : Front, 0.7f);
+                KmHut(mep, _ => rMep, U(0.5f, 0.95f) * casterH, U(0.3f, 0.42f), U(7, 9.5f) * manh, KmHon[3 + rng.Next(2)], -dir, rng.Next(2) == 0 ? Back : Front, 0.7f);
             });
-            Every(KnSHut * k, KnSHoi * k, 10, x =>
+            Every(KnSHut * k, KnSHoi * k, 14 * nhieu, x =>
             {
                 float tc = Mathf.Lerp(KnSHut, KnSHoi, x);
                 if (KnMau1(honA, tc) < 0.5f && tc > KnSHut + 0.12f) return;
                 var dau = Dau(tc);
-                float a = U(0, 6.28f), d = U(0.5f, 0.85f) * casterH;
+                float a = U(0, 6.28f), d = U(0.5f, 0.9f) * casterH;
                 var from = dau + new Vector2(Mathf.Cos(a) * d, Mathf.Sin(a) * d * 0.7f + 0.15f * casterH);
-                var q = HonLuoi(from, (dau - from) / 0.32f, U(4, 6) * manh, U(9, 14) * manh, 0.32f, (rng.Next(2) == 0) ? Back : Front, -1, 0.1f);
+                var q = HonLuoi(from, (dau - from) / 0.32f, U(5, 7) * manh, U(12, 18) * manh, 0.32f, (rng.Next(2) == 0) ? Back : Front, -1, 0.1f);
                 q.drag = 0;
                 q.acc = Vector2.zero;
             });
             At((KnSHut + 0.5f * (KnSHoi - KnSHut)) * k, () => KmVong(mep, 0.26f, 0.7f * casterH, rMep, KmHon[4], 0.8f, 0.7f));
-            Every(KnSHut * k + 0.1f, KnSHoi * k, 30, x =>
+            At((KnSHut + 0.8f * (KnSHoi - KnSHut)) * k, () => KmVong(mep, 0.22f, 0.55f * casterH, rMep, KmHon[3], 0.8f, 0.65f));
+            Every(KnSHut * k + 0.1f, KnSHoi * k, 36, x =>
             {
                 float tc = Mathf.Lerp(KnSHut + 0.1f / k, KnSHoi, x);
                 if (KnMau1(honA, tc) < 0.5f) return;
-                Spark(Dau(tc), new Vector2(U(-1f, 1f), U(-1f, 0.2f)), U(80, 200), U(0.12f, 0.22f), U(5, 8) * manh, 60);
+                Spark(Dau(tc), new Vector2(U(-1f, 1f), U(-1f, 0.2f)), U(80, 220), U(0.12f, 0.22f), U(5, 8) * manh, 60);
             });
             // tay hất: lửa hồn chạy dọc lưỡi tới mũi
-            Every(KnSHat * k, KnSHoi * k, 50, x =>
+            Every(KnSHat * k, KnSHoi * k, 60 * nhieu, x =>
             {
                 float tc = Mathf.Lerp(KnSHat, KnSHoi, x);
-                HonLuoi(Dau(tc) + U2(-0.02f, 0.02f) * casterH, new Vector2(U(-50, 50), -U(80, 180)), 5, U(12, 18) * manh, U(0.2f, 0.3f), Front, 1, 0.6f);
+                HonLuoi(Dau(tc) + U2(-0.02f, 0.02f) * casterH, new Vector2(U(-50, 50), -U(80, 200)), 6, U(15, 22) * manh, U(0.22f, 0.32f), Front, 1, 0.6f);
             });
-            // kiếm lành: bùng sáng dọc lưỡi
+            // kiếm lành: bùng sáng dọc lưỡi, rung nhẹ, hai vòng nở lệch nhịp
             At(KnSHoi * k, () =>
             {
+                Shake?.Invoke(0.16f * manh);
                 var g = Goc(KnSHoi);
                 var m = Mui(KnSHoi);
-                HonChop(m, 0.3f * casterH * manh, Front, 0.18f);
-                for (int i = 0; i < 10; i++)
+                HonChop(m, 0.42f * casterH * manh, Front, 0.2f);
+                for (int i = 0; i < 14; i++)
                 {
-                    var pt = Vector2.Lerp(g, m, i / 9f);
-                    HonLuoi(pt + U2(-6, 6), new Vector2(U(-120, 120), -U(60, 200)), 6, U(14, 22) * manh, U(0.24f, 0.34f), Front, 1, 0.5f);
+                    var pt = Vector2.Lerp(g, m, i / 13f);
+                    HonLuoi(pt + U2(-6, 6), new Vector2(U(-140, 140), -U(80, 240)), 7, U(18, 28) * manh, U(0.26f, 0.38f), Front, 1, 0.5f);
                 }
                 var giua = Vector2.Lerp(g, m, 0.5f);
-                KmVong(_ => giua, 0.36f, 0.05f * casterH, 0.5f * casterH * manh, KnNhat, 0.9f, 0.85f);
+                KmVong(_ => giua, 0.4f, 0.05f * casterH, 0.68f * casterH * manh, KnNhat, 0.9f, 0.85f);
+                At(0.08f, () => KmVong(_ => giua, 0.36f, 0.04f * casterH, 0.5f * casterH * manh, KmHon[3], 0.9f, 0.7f));
+                for (int i = 0; i < 8; i++) Spark(m, new Vector2(U(-1f, 1f), U(-1f, 0.2f)), U(200, 380), U(0.16f, 0.26f), U(6, 9), 100);
+            });
+            // AURA LỬA HỒN liên tục quanh người từ lúc kiếm lành tới nhát bổ, dày và to dần (2026-12-01): nửa số lưỡi mọc từ vòng dưới chân (nửa
+            // sau vòng ở sau tướng), nửa bốc ở hai bên hông; lưỡi chữ S hồn (KmLuaS bảng KmHon, ảnh kr_lua; chưa nhập thì lưỡi cũ)
+            Every(KnSHoi * k, KnSChem * k + 0.04f, x => (8 + 16 * x) * nhieu, x =>
+            {
+                Vector2 pt;
+                int g;
+                if (rng.Next(2) == 0)
+                {
+                    float a = U(0, 6.2832f);
+                    pt = casterFeet + new Vector2(Mathf.Cos(a) * 0.42f * casterH, Mathf.Sin(a) * 0.1f * casterH);
+                    g = Mathf.Sin(a) > 0 ? Front : Back;
+                }
+                else
+                {
+                    float sd = rng.Next(2) == 0 ? -1 : 1;
+                    pt = casterFeet + new Vector2(sd * U(0.22f, 0.42f) * casterH, -U(0.1f, 0.75f) * casterH);
+                    g = rng.Next(2) == 0 ? Front : Back;
+                }
+                float hh = U(0.13f, 0.2f) * casterH * manh * (0.8f + 0.4f * x);
+                if (KmLuaS(pt, hh, U(0.38f, 0.52f), KmHon, "hon", g, new Vector2(U(-20, 20), -U(60, 140)), 0.5f) == null)
+                    HonLuoi(pt, new Vector2(U(-40, 40), -U(120, 240)), 5, U(12, 20) * manh, U(0.3f, 0.42f), g, 1, 0.8f);
             });
             // giơ qua đầu: aura hồn bùng quanh người
             At(KnSGong * k, () =>
             {
-                Shake?.Invoke(0.22f * manh);
-                KmCung(casterFeet + new Vector2(0, 2), 0.1f * casterH, 1.0f * casterH * manh, 0.45f, KnXanh, 0.3f, Floor, 30.6f, 0.85f);   // vòng cung dẹt không viền (KR5)
-                KmCung(casterFeet + new Vector2(0, 2), 0.06f * casterH, 0.75f * casterH * manh, 0.5f, KnNhat, 0.3f, Floor, 31);
+                Shake?.Invoke(0.3f * manh);
+                KmCung(casterFeet + new Vector2(0, 2), 0.1f * casterH, 1.3f * casterH * manh, 0.5f, KnXanh, 0.3f, Floor, 30.6f, 0.85f);   // vòng cung dẹt không viền (KR5)
+                KmCung(casterFeet + new Vector2(0, 2), 0.06f * casterH, 0.95f * casterH * manh, 0.6f, KnNhat, 0.3f, Floor, 31);
                 // aura lửa hồn: lưỡi chữ S liền khối có giọt tách (KmLuaS; ảnh chưa nhập thì lưỡi cũ)
-                for (int i = 0; i < Mathf.RoundToInt(12 * manh); i++)
+                for (int i = 0; i < Mathf.RoundToInt((non ? 14 : 20) * manh); i++)
                 {
-                    var pt = casterFeet + new Vector2(U(-0.42f, 0.42f) * casterH, -U(0.05f, 0.9f) * casterH);
+                    var pt = casterFeet + new Vector2(U(-0.45f, 0.45f) * casterH, -U(0.05f, 0.95f) * casterH);
                     int g = (i & 1) == 0 ? Back : Front;
-                    if (KmLuaS(pt + new Vector2(0, 0.1f * casterH), U(0.16f, 0.24f) * casterH * manh, U(0.34f, 0.48f), KmHon, "hon", g,
-                            new Vector2(U(-40, 40), -U(120, 240)), 0.5f) == null)
-                        HonLuoi(pt, new Vector2(U(-60, 60), -U(160, 320)), 6, U(16, 26) * manh, U(0.3f, 0.45f), g, 1, 0.8f);
+                    if (KmLuaS(pt + new Vector2(0, 0.1f * casterH), U(0.2f, 0.3f) * casterH * manh, U(0.38f, 0.52f), KmHon, "hon", g,
+                            new Vector2(U(-40, 40), -U(140, 280)), 0.5f) == null)
+                        HonLuoi(pt, new Vector2(U(-60, 60), -U(180, 360)), 7, U(20, 32) * manh, U(0.32f, 0.48f), g, 1, 0.8f);
                 }
                 var m = Mui(KnSGong);
-                for (int i = 0; i < 6; i++) Spark(m, new Vector2(U(-1f, 1f), U(-1f, 0.3f)), U(160, 300), U(0.16f, 0.26f), U(5, 8), 120);
+                HonChop(m, 0.26f * casterH * manh, Front, 0.14f);
+                KmVong(_ => m, 0.3f, 0.04f * casterH, 0.4f * casterH * manh, KnNhat, 1, 0.8f);
+                for (int i = 0; i < 10; i++) Spark(m, new Vector2(U(-1f, 1f), U(-1f, 0.3f)), U(180, 340), U(0.16f, 0.26f), U(5, 8), 120);
+                // BÁO TRƯỚC nhát bổ (KR5: đòn đánh xuống đất báo trước ~0,4 s): vòng hồn dẹt trên đất co dần về chân đối thủ, chạm đúng lúc nhát bổ trúng
+                KmVong(_ => foeFeet + new Vector2(0, 2), (KnSLead - KnSGong) * k, 1.0f * tH, 0.16f * tH, KnXanh, 0.3f, 0.75f, Floor);
+            });
+            // lửa hồn nhỏ chập chờn trên vòng báo trước (co theo vòng; nửa sau vòng ở sau tướng)
+            Every(KnSGong * k, tTrung, 14 * nhieu, x =>
+            {
+                float a = U(0, 6.2832f);
+                float R = Mathf.Lerp(0.9f, 0.3f, x) * tH;
+                var pt = foeFeet + new Vector2(Mathf.Cos(a) * R, Mathf.Sin(a) * 0.3f * R + 2);
+                HonLuoi(pt, new Vector2(-Mathf.Cos(a) * 60, -U(60, 140)), 4, U(9, 14) * manh, U(0.2f, 0.3f), Mathf.Sin(a) > 0 ? Front : Back, 1, 0.7f);
             });
             // lửa hồn liếm dọc lưỡi trong lúc giơ qua đầu
-            Every(KnSHoi * k, KnSChem * k, 22, x =>
+            Every(KnSHoi * k, KnSChem * k, 30 * nhieu, x =>
             {
                 float tc = Mathf.Lerp(KnSHoi, KnSChem, x);
                 var pt = Vector2.Lerp(Goc(tc), Mui(tc), U(0.05f, 0.95f));
-                HonLuoi(pt, new Vector2(U(-30, 30), -U(60, 140)), 4, U(9, 14) * manh, U(0.18f, 0.26f), Front, 1, 0.6f);
+                HonLuoi(pt, new Vector2(U(-30, 30), -U(60, 150)), 5, U(12, 18) * manh, U(0.2f, 0.28f), Front, 1, 0.6f);
             });
-            // nhát bổ: vệt lửa hồn theo đúng đường mũi kiếm
-            Every(KnSChem * k, tTrung + 0.02f, 160, x =>
+            // nhát bổ: vệt lửa hồn theo đúng đường mũi kiếm; 2026-12-01: lưỡi to hơn, sống lâu hơn (vệt cung còn thấy sau lúc trúng), một nửa số
+            // lần thêm lưỡi trên thân kiếm, tia hồn văng theo hướng vung
+            Every(KnSChem * k, tTrung + 0.02f, non ? 160 : 200, x =>
             {
                 float tc = Mathf.Lerp(KnSChem, KnSLead + 0.02f / k, x);
                 var a0 = Mui(tc);
                 var a1 = Mui(tc - 0.02f);
-                HonLuoi(a0 + U2(-6, 6), (a0 - a1) / 0.02f * 0.08f, U(8, 11) * manh, U(20, 30) * manh, U(0.16f, 0.24f), Front, -1, 0.1f);
-                if ((rng.Next(3)) == 0) HonLuoi(Vector2.Lerp(Goc(tc), a0, U(0.4f, 0.9f)), (a0 - a1) / 0.02f * 0.05f, 6, U(14, 20) * manh, 0.18f, Front, -1, 0.1f);
+                var v = (a0 - a1) / 0.02f;
+                HonLuoi(a0 + U2(-7, 7), v * 0.08f, U(10, 14) * manh, U(26, 38) * manh, U(0.18f, 0.27f), Front, -1, 0.1f);
+                if (rng.Next(2) == 0) HonLuoi(Vector2.Lerp(Goc(tc), a0, U(0.35f, 0.9f)), v * 0.05f, 7, U(16, 24) * manh, U(0.18f, 0.24f), Front, -1, 0.1f);
+                if (rng.Next(4) == 0) KmTiaLua(a0, Unit(v) + new Vector2(U(-0.5f, 0.5f), U(-0.5f, 0.5f)), U(300, 520), U(6, 8), KmHon[3 + rng.Next(2)]);
             });
-            // TRÚNG: chớp lớn, hai vòng sóng, cột lưỡi lửa hồn toé lên, khói hồn, mảnh giáp, đá
             // TRÚNG (2026-11-18): NỔ HỒN KIỂU KR5 thay chớp hồn 0,9 thân trùm kín đối thủ: chớp 2 khung, lưỡi liềm lửa hồn cắm trong khối khói hồn hai
             // tông sau lưng đối thủ, khói tách cụm bay lên rồi mờ, vòng cung dẹt hai đợt, vệt cháy, cột lưỡi lửa hồn (phần lớn sau lưng), mảnh giáp
+            // 2026-12-01: nổ to hơn (1,8, vệt cháy theo cỡ nổ), chớp màn lục nhạt MỘT lần, ba vòng cung, lưỡi bốc cao hơn, nhiều đá hơn; rồi cột lửa hồn,
+            // hai đợt nổ phụ (dạng 1 một đợt), lửa hồn cháy trên đất, khói nhiều cụm, đốm hồn
+            var tamNo = foeBody + new Vector2(-dir * 0.06f * tH, 0.06f * tH);
             At(tTrung, () =>
             {
-                Shake?.Invoke(0.7f * manh);
-                var c = foeBody + new Vector2(-dir * 0.06f * tH, 0.06f * tH);
-                HonTrung(c, new Vector2(dir, 0.5f).normalized, tH, 1.3f * manh, 8, 10);
-                KmNo(c + new Vector2(0, -0.08f * tH), foeFeet, tH, 1.5f * manh, "hon", dir, KmKhoiHon);
-                KmCung(foeFeet + new Vector2(0, 2), 0.1f * tH, 1.35f * tH * manh, 0.45f, KnXanh, 0.3f, Floor, 30.6f, 0.85f);
-                KmCung(foeFeet + new Vector2(0, 2), 0.06f * tH, 1.0f * tH * manh, 0.6f, KnNhat, 0.3f, Floor, 31);
-                for (int i = 0; i < Mathf.RoundToInt(10 * manh); i++)
+                Shake?.Invoke(0.85f * manh);
+                FlashScreen?.Invoke(new Color(0.85f, 1f, 0.76f, non ? 0.24f : 0.32f));
+                HonTrung(tamNo, new Vector2(dir, 0.5f).normalized, tH, 1.4f * manh, 10, 12);
+                KmNo(tamNo + new Vector2(0, -0.08f * tH), foeFeet, tH, 1.8f * manh, "hon", dir, KmKhoiHon);
+                KmCung(foeFeet + new Vector2(0, 2), 0.1f * tH, 1.7f * tH * manh, 0.5f, KnXanh, 0.3f, Floor, 30.6f, 0.85f);
+                KmCung(foeFeet + new Vector2(0, 2), 0.06f * tH, 1.25f * tH * manh, 0.65f, KnNhat, 0.3f, Floor, 31);
+                for (int i = 0; i < Mathf.RoundToInt(12 * manh); i++)
                 {
-                    var pt = foeFeet + new Vector2(U(-0.45f, 0.45f) * tH, -U(0f, 0.25f) * tH);
-                    HonLuoi(pt, new Vector2(U(-120, 120), -U(260, 620) * manh), 8, U(20, 34) * manh, U(0.34f, 0.5f), i % 3 == 0 ? Front : Back, 1, 0.85f);
+                    var pt = foeFeet + new Vector2(U(-0.5f, 0.5f) * tH, -U(0f, 0.25f) * tH);
+                    HonLuoi(pt, new Vector2(U(-140, 140), -U(300, 680) * manh), 9, U(24, 40) * manh, U(0.36f, 0.52f), i % 3 == 0 ? Front : Back, 1, 0.85f);
                 }
-                for (int i = 0; i < Mathf.RoundToInt(3 * manh); i++)
-                    Rock(foeFeet + new Vector2(U(-0.25f, 0.25f) * tH, -6), new Vector2(U(-260, 260), -U(260, 480)), foeFeet.y + U(-4, 6), U(11, 16));
+                for (int i = 0; i < Mathf.RoundToInt(5 * manh); i++)
+                    Rock(foeFeet + new Vector2(U(-0.3f, 0.3f) * tH, -6), new Vector2(U(-300, 300), -U(260, 520)), foeFeet.y + U(-4, 6), U(11, 17));
             });
-            At(tTrung + 0.3f, () =>
+            // CỘT LỬA HỒN phun từ đất quanh chân đối thủ, thưa dần: phần lớn sau lưng, mép trước chỉ lưỡi nhỏ lệch ra hai bên (không che mặt); lưỡi
+            // chụm dần vào giữa khi bốc lên
+            Every(tTrung, tTrung + (non ? 0.36f : 0.5f), x => (non ? 40 : 56) * (1 - 0.6f * x), x =>
             {
-                for (int i = 0; i < Mathf.RoundToInt(3 * manh); i++)
-                    KmKhoi(foeFeet + new Vector2(U(-0.35f, 0.35f) * tH, -U(0.35f, 0.6f) * tH), new Vector2(U(-30, 30), -U(50, 90)), U(0.14f, 0.18f) * tH,
-                        U(1.0f, 1.3f), Back, 0, 2, KmKhoiHon, 0.4f);
+                float ox = U(-0.42f, 0.42f) * tH;
+                bool truoc = Mathf.Abs(ox) > 0.26f * tH && rng.Next(3) == 0;
+                HonLuoi(foeFeet + new Vector2(ox, -U(0f, 0.1f) * tH), new Vector2(-ox * U(0.4f, 1f) + U(-30, 30), -U(360, 640) * manh), U(9, 12) * manh,
+                    U(24, 38) * manh * (truoc ? 0.7f : 1), U(0.36f, 0.48f), truoc ? Front : Back, 1, 0.85f);
             });
+            // NỔ HỒN PHỤ lệch bên sau lưng đối thủ (0,12 s sau), dạng 2 thêm đợt trên cao (0,24 s sau): mỗi đợt một nhịp trúng phụ + rung
+            At(tTrung + 0.12f, () =>
+            {
+                Shake?.Invoke(0.4f * manh);
+                KmNhip(0.55f);
+                KmNo(foeBody + new Vector2(dir * U(0.18f, 0.26f) * tH, -U(0.15f, 0.25f) * tH), foeFeet, tH, 1.0f * manh, "hon", -dir, KmKhoiHon);
+                KmCung(foeFeet + new Vector2(0, 2), 0.08f * tH, 1.45f * tH * manh, 0.5f, KmHon[3], 0.3f, Floor, 30.8f, 0.8f);
+            });
+            if (!non)
+                At(tTrung + 0.24f, () =>
+                {
+                    Shake?.Invoke(0.3f);
+                    KmNhip(0.45f);
+                    KmNo(foeBody + new Vector2(-dir * U(0.12f, 0.22f) * tH, -U(0.38f, 0.48f) * tH), foeFeet, tH, 0.85f, "hon", dir, KmKhoiHon);
+                });
+            // LỬA HỒN CHÁY TRÊN ĐẤT quanh chân đối thủ ~1 s (KR5: lửa lưu lại trên đất), nhỏ và thưa dần; nửa sau vòng ở sau tướng
+            Every(tTrung + 0.08f, tTrung + 1.0f, x => (non ? 12 : 18) * (1 - 0.6f * x), x =>
+            {
+                float a = U(0, 6.2832f);
+                var pt = foeFeet + new Vector2(Mathf.Cos(a) * U(0.4f, 0.65f) * tH, Mathf.Sin(a) * 0.16f * tH + 2);
+                int g = Mathf.Sin(a) > 0 ? Front : Back;
+                if (KmLuaS(pt, U(0.12f, 0.2f) * tH * manh * (1 - 0.4f * x), U(0.34f, 0.48f), KmHon, "hon", g, new Vector2(U(-8, 8), -U(10, 30)), 0.4f) == null)
+                    HonLuoi(pt, new Vector2(U(-20, 20), -U(60, 140)), 4, U(10, 16) * manh, U(0.26f, 0.36f), g, 1, 0.8f);
+            });
+            // khói hồn: cụm to bay lên tách dần (sau tướng); dạng 2 thêm hai cụm cao hơn một nhịp sau
+            At(tTrung + 0.22f, () =>
+            {
+                for (int i = 0; i < (non ? 3 : 4); i++)
+                    KmKhoi(foeFeet + new Vector2(U(-0.4f, 0.4f) * tH, -U(0.4f, 0.75f) * tH), new Vector2(U(-30, 30), -U(50, 90)), U(0.15f, 0.2f) * tH,
+                        U(1.0f, 1.35f), Back, 0, 2, KmKhoiHon, 0.4f);
+            });
+            if (!non)
+                At(tTrung + 0.42f, () =>
+                {
+                    for (int i = 0; i < 2; i++)
+                        KmKhoi(foeFeet + new Vector2(U(-0.3f, 0.3f) * tH, -U(0.8f, 1.0f) * tH), new Vector2(U(-30, 30), -U(50, 90)), U(0.13f, 0.17f) * tH,
+                            U(1.0f, 1.3f), Back, 0, 2, KmKhoiHon, 0.4f);
+                });
+            // đốm hồn bay lên từ chỗ nổ (cụm 3–6 đốm nhỏ)
+            Every(tTrung, tTrung + 0.9f, 7 * nhieu, x => KmDomCum(foeFeet + new Vector2(U(-0.45f, 0.45f) * tH, -U(0.1f, 0.9f) * tH),
+                new Vector2(U(-50, 50), -U(140, 240)), KmHon[3], rng.Next(2) == 0 ? Front : Back));
             // phần vá tan: khí hồn bay lên dọc lưỡi
-            Every(KnSTat * k, KnSTat * k + 0.24f * k, 60, x =>
+            Every(KnSTat * k, KnSTat * k + 0.24f * k, non ? 60 : 84, x =>
             {
                 float tc = KnSTat + 0.24f * x;
                 var pt = Vector2.Lerp(Goc(tc), Mui(tc), U(0f, 1f));
-                HonLuoi(pt, new Vector2(U(-40, 40), -U(80, 200)), 4, U(10, 16) * manh, U(0.24f, 0.36f), Front, 1, 0.7f);
+                HonLuoi(pt, new Vector2(U(-40, 40), -U(80, 220)), 5, U(12, 20) * manh, U(0.26f, 0.38f), Front, 1, 0.7f);
             });
             return tTrung;
         }

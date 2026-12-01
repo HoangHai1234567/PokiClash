@@ -384,8 +384,10 @@ namespace PokiClash.Core
         // ô đội mở theo cấp người chơi (người dùng chốt 2026-11-03, GD_Claude/15_TuongKhoiDau.md; web mở theo số đảo đã xong):
         // lúc đầu mang 1 tướng, ô 2 ở cấp 10, ô 3 ở cấp 30
         public const int TeamSlotMax = 3;
-        // thang cấp 200 (2026-11-04): ô 2 ở cấp 60 (giữa đảo Hỏa, như cấp 10 của thang cũ), ô 3 ở cấp 200 (cấp tối đa, như cấp 30 cũ)
-        public static readonly int[] SlotLevels = { 1, 60, 200 };
+        // thang cấp 200 (2026-11-04): ô 2 ở cấp 60 (giữa đảo Hỏa, như cấp 10 của thang cũ). Ô 3 ở cấp 100 (người dùng 2026-12-01: cấp 200
+        // vô lý; giả lập 300 người: chăm không chi tiền tới cấp 100 khoảng ngày 24, xem quảng cáo ngày 17–21; cấp 120 thì người không chi
+        // tiền gần như không tới trong 30 ngày). Ải từ cấp 100 có hàng bù "3 ô" riêng (IslandGen.Plan.extra[2]).
+        public static readonly int[] SlotLevels = { 1, 60, 100 };
 
         // thiếu tới LevelSlack cấp so với địch của ải kế vẫn tính là Khó (thiếu 6 cấp: tỉ lệ thắng còn 8–73% tùy kiểu ải); hơn từ
         // EasyMargin cấp là Dễ

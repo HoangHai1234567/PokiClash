@@ -1,0 +1,13 @@
+[8] gac_da_1 codex ok
+[8] quy_lava_2 codex ok
+[8] ti_tach_2 codex ok
+[8] hai_long_2 codex KHÔNG RA ẢNH
+[8] hai_long_2 codex KHÔNG RA ẢNH
+[8] hai_long_2 codex KHÔNG RA ẢNH
+[8] chuyển sang Magnific
+[8] quang_sat_1 magnific ok
+[8] soi_giap_1 magnific ok
+[8] thach_giai_1 magnific ok
+[8] than_lan_cat_1 magnific ok
+[8] sau_dat_1 magnific ok
+[8] xong: 97/103 dạng có ảnh

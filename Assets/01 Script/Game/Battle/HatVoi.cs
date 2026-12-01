@@ -227,8 +227,11 @@ namespace PokiClash
             return Add(p);
         }
 
+        // cây (gai lá trồi) của chiêu cuối dạng đầu: cột dọc sóng đất nhân DamRungCay1, hai cụm trước của vòng gai dưới chân đối thủ nhân DamRungTruoc1
+        const float DamRungCay1 = 0.8f, DamRungTruoc1 = 0.75f;
+
         // DẬM RỪNG (chiêu cuối): xem đầu file. Trả giờ tới lúc rễ và cột lá trồi dưới chân đối thủ.
-        // manh: độ mạnh theo dạng (dạng cuối 1; dạng đầu 0,7: ít lá hơn, ba cột, không có rễ trồi).
+        // manh: độ mạnh theo dạng (dạng cuối 1; dạng đầu 0,7: ít lá hơn, ba cột, vòng gai lá nhỏ hơn dạng cuối, không có rễ nhọn khi chưa có khung).
         public float NDamRung(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, float manh = 1)
         {
             MocSang();
@@ -283,21 +286,30 @@ namespace PokiClash
             int N = manh >= 1 ? 4 : 3;
             const float buoc = 0.07f;
             At(L + 0.02f, () => SongDat(truoc, foeFeet, buoc * (N + 1) - 0.02f, (0.16f + 0.06f * manh) * tH));
+            // cỡ cây (gai lá trồi) theo dạng: dạng cuối 1; dạng đầu DamRungCay1 (người dùng thử 2026-12-01: "cây bắn lên hơi nhỏ quá", dạng 2 giữ
+            // nguyên; trước cột dạng đầu nhân manh 0,7 nên chỉ 0,63–0,91)
+            float cay = manh >= 1 ? 1 : DamRungCay1;
             for (int i = 0; i < N; i++)
             {
                 int j = i;
                 float f = 0.28f + 0.62f * j / (N - 1f);
+                float sc = (0.9f + 0.6f * j / (N - 1f)) * cay; // dạng cuối (4 cột) 0,9 → 1,5 như cũ; dạng đầu (3 cột) 0,72 → 1,2
                 // gai của cột vẽ ở lớp TRƯỚC (thấy rõ, như hàng gai Cầu Gai); cột cuối sát chân đối thủ để lớp sau cho khỏi che thân nó
-                At(L + buoc * (j + 1), () => CotLa(Vector2.Lerp(truoc, foeFeet, f), tH, (0.9f + 0.2f * j) * manh, Front)); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
+                At(L + buoc * (j + 1), () => CotLa(Vector2.Lerp(truoc, foeFeet, f), tH, sc, Front)); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
             }
             float hit = L + buoc * (N + 1);
             // rễ trồi quanh chân đối thủ (dạng cuối). Khung vẽ sẵn (2026-11-19, người dùng chê "gai đâm lên xấu"): rễ nhọn nâu (Spike) thành gai lá có
             // thớ gỗ (gai_la, MocVongGai): ba cụm cao so le sau lưng, đủ cao để ló lên trên vai; lớp trước ba cụm thấy rõ (hai cụm to hai bên + một
             // cụm vừa chếch trước chân phía voi; người dùng xem trong game: bản đầu gai phần lớn ở sau lưng, bị thân che), không cụm cao nào ngay
             // trước mặt; đỉnh phóng lệch nhau quanh giờ trúng; start 4,5: khung nứt đất ngắn, hiện khi sóng đất gần tới nơi; giữ ~0,45 s rồi gãy
-            bool gaiFb = manh >= 1 && HasFb("gai_la");
-            if (gaiFb)
+            // Dạng đầu (2026-12-01, người dùng: cây dạng 1 "hơi nhỏ quá", làm lớn hơn chút, gần dạng 2 nhưng vẫn nhỏ hơn): cũng có vòng gai lá dưới chân
+            // đối thủ nhưng gọn hơn: hai cụm sau lưng 0,92 / 1,0 thân (dạng 2: ba cụm 1,15–1,4), hai cụm trước nhân DamRungTruoc1 (≈ 0,63 / 0,59 thân),
+            // không cụm giữa phía voi; giữ ngắn hơn chút
+            bool gaiFb = HasFb("gai_la");
+            if (gaiFb && manh >= 1)
                 MocVongGai(foeFeet, tH, hit, 0.44f, casterFeet.x < foeFeet.x ? -1 : 1, new[] { (-0.36f, 1.2f, 0.01f), (0.02f, 1.4f, 0.04f), (0.38f, 1.15f, 0.07f) });
+            else if (gaiFb)
+                MocVongGai(foeFeet, tH, hit, 0.4f, 0, new[] { (-0.3f, 0.92f, 0.01f), (0.3f, 1.0f, 0.05f) }, DamRungTruoc1);
             At(hit, () =>
             {
                 Shake?.Invoke(0.9f);

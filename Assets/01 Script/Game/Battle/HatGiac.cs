@@ -14,7 +14,12 @@
 //   skill : vỏ ngực mở 0,15 → 0,95, tim tụ từ 1,00, bắn = lead (2,05), ghìm tia tới 3,05, đóng ngực 3,55.
 // Sân không theo dõi xương của rig, nên đường đi của đỉnh sừng (xương `mieng`) và chỗ quả tim (xương `tim`) chép sẵn từ rig
 // (`giac_moc_rig.py duong`): x ra phía đối thủ, y lên, chia cho chiều cao tướng.
+// Chiêu cuối 2026-12-01 (người dùng thử ở màn thử chiêu: "đổi quả cầu sang MÀU VÀNG cho cùng màu với lõi, phải tạo cảm giác như LÕI ĐANG
+// TÍCH TỤ chứ không phải một quả cầu được spawn ra ở đó. Ở dạng 1 cầu hơi to quá, giảm đi chút"): bỏ cầu Energy Ball cam (cau_vang) ở gốc
+// tia; lõi vàng (GiacLoi) vẽ đè đúng quả tim của rig, bám tim TỪNG DẠNG (bảng GiacTim1 / GiacTim2: tim dạng 1 thấp hơn dạng 2 ~0,115 chiều
+// cao, bản cũ dùng chung chỗ tim dạng 2 nên dạng 1 lệch lên trên ngực), mở đầu bằng cỡ tim rồi phình dần; mã riêng n_giac_tim1 cho dạng 1.
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace PokiClash
@@ -39,6 +44,173 @@ namespace PokiClash
             int i = (int)x;
             float w = x - i;
             return feet + new Vector2(dir * Mathf.Lerp(GiacSung[2 * i], GiacSung[2 * i + 2], w) * h, -Mathf.Lerp(GiacSung[2 * i + 1], GiacSung[2 * i + 3], w) * h);
+        }
+
+        // QUẢ TIM trong clip skill của từng dạng, mỗi 0,05 s từ 0,90 tới 3,60 s: (x ra phía đối thủ, y lên, bán kính thấy) chia chiều cao game.
+        // Đo thẳng trên Forms/giac_moc_<k>/giac_moc_<k>.atomik (atomik_dang.Pose, slot `tim`: tâm + nửa cạnh khung hình, gồm viền mực; 2026-12-01).
+        // Tim phình theo kênh `tim` của rig (1 → 1,33 lúc tụ), giật lùi lúc bắn (x 0,24 → 0,17 ở 2,05–2,3 s) rồi về. Dạng 1 = Giác Mộc Non.
+        const float GiacTimT0 = 0.90f, GiacTimDt = 0.05f;
+        static readonly float[] GiacTim1 =
+        {
+            0.225f, 0.375f, 0.077f, 0.226f, 0.374f, 0.077f, 0.226f, 0.374f, 0.077f, 0.227f, 0.374f, 0.079f,
+            0.226f, 0.374f, 0.081f, 0.226f, 0.375f, 0.082f, 0.227f, 0.375f, 0.082f, 0.227f, 0.376f, 0.080f,
+            0.226f, 0.376f, 0.080f, 0.227f, 0.377f, 0.081f, 0.227f, 0.378f, 0.083f, 0.226f, 0.377f, 0.088f,
+            0.226f, 0.378f, 0.089f, 0.227f, 0.378f, 0.088f, 0.227f, 0.377f, 0.091f, 0.226f, 0.377f, 0.095f,
+            0.225f, 0.376f, 0.094f, 0.227f, 0.376f, 0.098f, 0.228f, 0.376f, 0.097f, 0.227f, 0.375f, 0.100f,
+            0.229f, 0.376f, 0.102f, 0.236f, 0.374f, 0.100f, 0.242f, 0.374f, 0.101f, 0.218f, 0.374f, 0.091f,
+            0.171f, 0.374f, 0.114f, 0.168f, 0.375f, 0.109f, 0.169f, 0.376f, 0.100f, 0.171f, 0.375f, 0.093f,
+            0.171f, 0.375f, 0.094f, 0.180f, 0.377f, 0.093f, 0.182f, 0.378f, 0.091f, 0.189f, 0.377f, 0.092f,
+            0.197f, 0.377f, 0.092f, 0.200f, 0.377f, 0.092f, 0.208f, 0.378f, 0.093f, 0.209f, 0.377f, 0.091f,
+            0.213f, 0.376f, 0.091f, 0.215f, 0.376f, 0.092f, 0.212f, 0.377f, 0.091f, 0.216f, 0.376f, 0.091f,
+            0.213f, 0.375f, 0.093f, 0.215f, 0.374f, 0.091f, 0.218f, 0.375f, 0.091f, 0.223f, 0.374f, 0.088f,
+            0.226f, 0.375f, 0.082f, 0.224f, 0.376f, 0.078f, 0.222f, 0.378f, 0.077f, 0.222f, 0.375f, 0.077f,
+            0.227f, 0.358f, 0.077f, 0.236f, 0.325f, 0.077f, 0.245f, 0.292f, 0.077f, 0.250f, 0.271f, 0.077f,
+            0.252f, 0.261f, 0.077f, 0.252f, 0.269f, 0.077f, 0.252f, 0.291f, 0.077f,
+        };
+        static readonly float[] GiacTim2 =
+        {
+            0.229f, 0.490f, 0.081f, 0.230f, 0.489f, 0.081f, 0.230f, 0.489f, 0.081f, 0.231f, 0.489f, 0.083f,
+            0.230f, 0.489f, 0.085f, 0.230f, 0.490f, 0.086f, 0.231f, 0.490f, 0.086f, 0.231f, 0.491f, 0.084f,
+            0.231f, 0.492f, 0.084f, 0.231f, 0.492f, 0.086f, 0.231f, 0.493f, 0.087f, 0.230f, 0.493f, 0.092f,
+            0.230f, 0.493f, 0.093f, 0.231f, 0.493f, 0.093f, 0.231f, 0.492f, 0.096f, 0.230f, 0.493f, 0.099f,
+            0.229f, 0.491f, 0.098f, 0.231f, 0.492f, 0.103f, 0.232f, 0.491f, 0.102f, 0.231f, 0.490f, 0.105f,
+            0.233f, 0.491f, 0.107f, 0.239f, 0.489f, 0.105f, 0.244f, 0.489f, 0.106f, 0.223f, 0.489f, 0.096f,
+            0.181f, 0.489f, 0.120f, 0.178f, 0.490f, 0.115f, 0.179f, 0.491f, 0.105f, 0.181f, 0.490f, 0.098f,
+            0.181f, 0.491f, 0.098f, 0.189f, 0.492f, 0.097f, 0.191f, 0.493f, 0.096f, 0.197f, 0.492f, 0.097f,
+            0.204f, 0.492f, 0.097f, 0.207f, 0.493f, 0.096f, 0.214f, 0.494f, 0.098f, 0.215f, 0.493f, 0.096f,
+            0.219f, 0.492f, 0.095f, 0.220f, 0.491f, 0.096f, 0.218f, 0.492f, 0.095f, 0.221f, 0.491f, 0.096f,
+            0.218f, 0.490f, 0.097f, 0.220f, 0.489f, 0.096f, 0.223f, 0.490f, 0.096f, 0.227f, 0.489f, 0.092f,
+            0.230f, 0.490f, 0.086f, 0.228f, 0.491f, 0.082f, 0.225f, 0.493f, 0.081f, 0.226f, 0.490f, 0.081f,
+            0.231f, 0.472f, 0.081f, 0.241f, 0.438f, 0.081f, 0.250f, 0.403f, 0.081f, 0.255f, 0.381f, 0.081f,
+            0.257f, 0.370f, 0.081f, 0.257f, 0.378f, 0.081f, 0.257f, 0.402f, 0.081f,
+        };
+
+        // chỗ quả tim trên sân ở giây clip clipT (bảng GiacTim1 / 2), r: bán kính thấy (đơn vị sân)
+        static Vector2 GiacTimAt(float[] b, Vector2 feet, float h, float dir, float clipT, out float r)
+        {
+            int n = b.Length / 3;
+            float x = Mathf.Clamp((clipT - GiacTimT0) / GiacTimDt, 0, n - 1.001f);
+            int i = (int)x;
+            float w = x - i;
+            r = Mathf.Lerp(b[3 * i + 2], b[3 * i + 5], w) * h;
+            return feet + new Vector2(dir * Mathf.Lerp(b[3 * i], b[3 * i + 3], w) * h, -Mathf.Lerp(b[3 * i + 1], b[3 * i + 4], w) * h);
+        }
+
+        // LÕI VÀNG (2026-12-01): màu đo trên hình quả tim của rig (thân #FCD34C, mép vàng đậm #F9B533, vòng xoắn cam #F09818); vàng đậm sát mép
+        // → thân → vàng sáng → lõi kem (lõi kem nhỏ: đọc là VÀNG, không thành đĩa trắng). Bán kính thấy lúc tụ đầy (phần chiều cao người ra
+        // chiêu): dạng 1 nhỏ hơn (cầu cũ 0,238 cả hai dạng; người dùng: "Ở dạng 1 cầu hơi to quá, giảm đi chút").
+        static readonly Color[] GiacVang = { C(246, 170, 42), C(252, 211, 76), C(255, 226, 104), C(255, 246, 200) };
+        static readonly Color GiacXoan = C(240, 152, 24);
+        const float GiacLoiR1 = 0.175f, GiacLoiR2 = 0.215f;
+        // tia năng lượng hổ phách như cũ nhưng KHÔNG cầu đầu nòng (nl null: lõi do GiacLoi vẽ), tia vụn vàng như lõi
+        static readonly LaserHe LaserLoiVang = new LaserHe { pal = HatNuocFx.PalHoPhach, nl = null, vun1 = C(255, 212, 84), vun2 = C(255, 244, 200), hat = 2 };
+
+        // bán kính lõi (chưa tính nhịp tim, nén) ở giây tc kể từ lúc gọi chiêu: bằng 0,85 tim lúc tTu, phình NHANH DẦN tới rMax ngay trước lúc
+        // bắn (tBan − 0,1), lúc tia chảy cạn dần còn 0,72, hết tia (tHet) co về cỡ tim trong GiacLoiCo giây
+        const float GiacLoiCo = 0.24f;
+        static float GiacLoiR(float tc, float rTim, float tTu, float tBan, float tHet, float rMax)
+        {
+            float r0 = 0.85f * rTim;
+            if (tc < tBan) return Mathf.Lerp(r0, rMax, Mathf.Pow(Mathf.Clamp01((tc - tTu) / Mathf.Max(0.2f, tBan - 0.1f - tTu)), 1.5f));
+            if (tc < tHet) return rMax * (1 - 0.28f * Mathf.Clamp01((tc - tBan) / Mathf.Max(0.1f, tHet - tBan)));
+            return Mathf.Lerp(0.72f * rMax, r0, SmoothStep(tHet, tHet + GiacLoiCo, tc));
+        }
+
+        // LÕI TÍCH TỤ (chiêu cuối): khối năng lượng vàng vẽ ĐÈ đúng quả tim của rig và bám tim từng khung (timFn), lớn theo GiacLoiR; mỗi nhịp tim
+        // phồng 14 % rồi xẹp; nén 1–2 khung ngay trước lúc bắn rồi bật to (NenNha); lúc tia chảy rung nhanh. Hai lớp khối cuộn nhiều múi (kr_cau)
+        // quay ngược chiều nhau (vàng đậm ngoài, vàng tim trong), lõi tròn vàng sáng, tâm kem nở dần tới lúc bắn ("rực sáng"), vòng xoắn cam của quả
+        // tim quay ở giữa. KHÔNG viền mực (năng lượng, vfx-petclash 1c). Hiện dần 0,14 s (mở đầu cùng cỡ, cùng màu tim nên đọc là chính lõi bừng
+        // lên), hết tia co về cỡ tim rồi tan: trả lại quả tim của rig. timFn / rTimFn: giây kể từ lúc gọi chiêu; nhip: giờ các nhịp tim (cùng mốc).
+        void GiacLoi(Func<float, Vector2> timFn, Func<float, float> rTimFn, float tTu, float tBan, float tHet, float rMax, List<float> nhip)
+        {
+            var p = new P { pos = timFn(tTu), life = tHet + GiacLoiCo - tTu, group = Front, seed = rng.Next(4), tb = tTu, ph = U(0, 360) };
+            p.upd = (q, dt, s) =>
+            {
+                q.pos = timFn(q.tb + q.age);
+                q.vel = Vector2.zero;
+            };
+            p.draw = (q, k, buf) =>
+            {
+                float tc = q.tb + q.age;
+                float r = GiacLoiR(tc, rTimFn(tc), tTu, tBan, tHet, rMax);
+                if (tc < tBan)
+                {
+                    for (int i = nhip.Count - 1; i >= 0; i--)
+                        if (nhip[i] <= tc)
+                        {
+                            r *= 1 + 0.14f * Mathf.Exp(-9 * (tc - nhip[i]));
+                            break;
+                        }
+                }
+                else if (tc < tHet) r *= 1 + 0.05f * Mathf.Sin(tc * 47);
+                r *= NenNha(tc, tBan);
+                float a = Mathf.Min(1, q.age / 0.14f) * (1 - SmoothStep(tHet + 0.4f * GiacLoiCo, tHet + GiacLoiCo, tc));
+                if (a < 0.02f || r < 1.5f) return;
+                // quay nhanh dần theo lúc tụ, nhanh nhất lúc tia chảy
+                float rot = q.ph + 60 * q.age + 90 * q.age * q.age;
+                int sd = q.seed;
+                var kc = S("kr_cau_" + sd);
+                if (kc != null)
+                {
+                    Put(buf, Front, 36.0f, kc, GiacVang[0], q.pos, 2.08f * r, 1, rot, a);
+                    Put(buf, Front, 36.2f, S("kr_cau_" + ((sd + 1) & 3)) ?? kc, GiacVang[1], q.pos, 1.7f * r, 1, -0.7f * rot + 40, a);
+                }
+                else
+                {
+                    for (int j = 0; j < 4; j++) // chưa nhập kr_cau: bốn múi quay quanh tâm thành mép gồ ghề (như CauLa)
+                    {
+                        float aj = q.age * 2.4f + j * 1.571f;
+                        var o = new Vector2(Mathf.Cos(aj), Mathf.Sin(aj)) * (0.3f * r);
+                        Put(buf, Front, 36.0f, S("blob_" + ((sd + j) & 3)), GiacVang[0], q.pos + o, 1.45f * r, 1, rot + j * 40, a);
+                    }
+                    Put(buf, Front, 36.2f, S("blob_" + ((sd + 1) & 3)), GiacVang[1], q.pos, 1.62f * r, 1, rot, a);
+                }
+                // lõi sáng + tâm kem: tâm nở dần tới lúc bắn (lõi "rực sáng cực mạnh rồi bắn")
+                float sang = Mathf.Clamp01((tc - tTu) / Mathf.Max(0.2f, tBan - tTu));
+                if (tc >= tBan) sang = 1;
+                Put(buf, Front, 36.4f, S("blob_" + ((sd + 2) & 3)), GiacVang[2], q.pos, (1.0f + 0.15f * sang) * r, 1, -rot * 0.5f, a);
+                Put(buf, Front, 36.6f, S("blob_" + ((sd + 3) & 3)), GiacVang[3], q.pos + new Vector2(-0.06f, -0.08f) * r, (0.4f + 0.25f * sang) * r, 1, rot * 0.3f, a);
+                var xoan = S("curl_2");
+                if (xoan != null) Put(buf, Front, 36.8f, xoan, GiacXoan, q.pos, 0.82f * r, 1, -q.age * 220, a * (1 - 0.6f * sang));
+            };
+            Add(p);
+        }
+
+        // năng lượng bị hút vào LÕI đang lớn: như NangHut nhưng tâm là hàm giây kể từ lúc gọi chiêu (bám tim) và nhập vào lõi khi chạm MẶT lõi
+        // (rLoi), không bay tới tận tâm
+        void GiacHut(Func<float, Vector2> cFn, float goc, Vector2 from, float speed, float sz, int group, Func<float, float> rLoi)
+        {
+            var q = new P { pos = from, life = 0.6f, group = group, sz = sz, stops = W, seed = rng.Next(4), R0 = speed, tb = goc };
+            var d0 = Unit(cFn(T - goc) - from);
+            q.vel = (d0 + new Vector2(-d0.y, d0.x) * U(-0.6f, 0.6f)) * speed * 0.4f;
+            q.upd = (z, dt, s) =>
+            {
+                float tc = s.T - z.tb;
+                var to = cFn(tc) - z.pos;
+                float d = to.magnitude;
+                float v = z.R0 * (0.4f + 1.4f * Mathf.Min(1, z.age / 0.25f)); // nhanh dần
+                z.vel += (to / Mathf.Max(d, 1e-5f) * v - z.vel) * Mathf.Min(1, 9 * dt);
+                if (d < Mathf.Max(8, 0.8f * rLoi(tc)) || d < z.vel.magnitude * dt) z.dead = true;
+            };
+            q.draw = DrawGioHut;
+            Add(q);
+        }
+
+        // chớp nổ của lõi vàng: sao gai vàng đậm / vàng tim / kem (như Chop của bộ Mộc, đổi màu chanh sang màu quả tim, không viền mực)
+        void GiacChop(Vector2 c, float size, float life = 0.07f, int group = Front)
+        {
+            var p = new P { pos = c, life = life, group = group, sz = size, ang = U(0, 360), seed = rng.Next(4) };
+            p.draw = (q, k, buf) =>
+            {
+                float s = q.sz * (0.8f + 0.3f * EaseOut(k / 0.5f));
+                int i = q.seed & 3;
+                var f = S("kr_chop_" + i) ?? S("burst_" + i);
+                if (f == null) return;
+                Put(buf, q.group, 45, f, GiacVang[0], q.pos, 1.12f * s, 1, q.ang);
+                Put(buf, q.group, 45.2f, f, GiacVang[1], q.pos, s, 1, q.ang);
+                Put(buf, q.group, 45.4f, f, GiacVang[3], q.pos, s * 0.6f, 1, q.ang + 15);
+            };
+            Add(p);
         }
 
         // tia vụn hổ phách bật lên từ khe đất: theo cụm nhỏ lệch cỡ (bản cũ: vệt lẻ to)
@@ -207,8 +379,12 @@ namespace PokiClash
         // Nhịp trúng như TiaMoc: chạm: rung 0,3·manh + DanhTrung 0,7 + chùm tia vụn; rồi mỗi 0,12 s tới tNgon: DanhTrung 0,3 + rung 0,1·manh (xen sao
         // lấp lánh / lá hổ phách bật ngược). Tia vụn hổ phách toé ngược suốt lúc dội, bụi dưới chân đối thủ; lúc ngừng nhả vài mảnh năng lượng bay
         // theo hướng tia rồi rơi. Trả lúc phóng (giây kể từ lúc gọi) để hàm gọi đặt chớp nòng.
-        float GiacTiaFb(Func<Vector2> tu, Vector2 src, Vector2 cham, float tNong, float hit, float tHet, float tNgon, float day, float manh, float tH, float datY)
+        //   he: bảng tia (null: LaserHoPhach, cầu cau_vang đầu nòng); nongK: cỡ đồ đầu nòng của ELaser (lưỡi liềm, vòng gai; cầu nếu he có);
+        //   loiRieng: hàm gọi tự vẽ nguồn tia (lõi vàng chiêu cuối) → tia vẽ sẵn TiaFb cũng bỏ cầu đầu nòng.
+        float GiacTiaFb(Func<Vector2> tu, Vector2 src, Vector2 cham, float tNong, float hit, float tHet, float tNgon, float day, float manh, float tH, float datY,
+            LaserHe he = null, float nongK = 1, bool loiRieng = false)
         {
+            he ??= LaserHoPhach;
             float dai = (cham - src).magnitude;
             var u = Unit(cham - src);
             var nrm = new Vector2(-u.y, u.x);
@@ -222,11 +398,11 @@ namespace PokiClash
             bool laser = CoLaser;
             At(tNong, () =>
             {
-                if (laser) ELaser(LaserHoPhach, tu, () => cham, day, tPhong - tNong, tNgung - hit, Front, 1, manh > 1 ? 1.15f : 1, datY);
-                else TiaFb(DaTiaVang, tu, () => cham, day, tPhong - tNong, tNgung - hit);
+                if (laser) ELaser(he, tu, () => cham, day, tPhong - tNong, tNgung - hit, Front, nongK, manh > 1 ? 1.15f : 1, datY);
+                else TiaFb(DaTiaVang, tu, () => cham, day, tPhong - tNong, tNgung - hit, Front, 36, null, loiRieng ? 0 : 1);
             });
             // tia vụn / mảnh vỡ: tia Water Laser hổ phách thì cùng tông hổ phách (vàng chanh MocChanh lệch tông trên tia cam, ảnh chụp 2026-11-25)
-            Color cVun = laser ? LaserHoPhach.vun1 : MocChanh;
+            Color cVun = laser ? he.vun1 : MocChanh;
             At(hit, () =>
             {
                 Shake?.Invoke(0.3f * manh);
@@ -278,7 +454,10 @@ namespace PokiClash
         // năng lượng hổ phách nhập vào tim nhanh dần; ngay trước lúc bắn một vòng co sát vào tim rồi CHỚP; BẮN tia năng lượng dày từ tim tới mặt
         // trước thân đối thủ, ghìm một giây: bông va chạm toé liên tục, đối thủ giật từng nhịp, đất dưới chân nó nứt, dọc đường tia bụi cụm bốc và
         // lá bị thổi dạt, màn rung; hết tia: tia thon từ gốc rồi vỡ vụn, nổ cầu (NoCau), tia vụn hổ phách phụt từ đất.
-        public float NGiacTim(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead)
+        // 2026-12-01: LÕI TÍCH TỤ (GiacLoi) thay cầu Energy Ball cam ở gốc tia: lõi vàng màu quả tim mọc ra từ chính quả tim của rig lúc tim bắt đầu
+        // tụ (clip 1,00 s), bám tim theo bảng của dạng (gốc tia, nhịp tim, vòng co, năng lượng hút đều theo tim, kể cả cú giật lùi lúc bắn), phình
+        // dần tới lúc bắn; năng lượng hút nhập vào MẶT lõi. dang: 1 / 2 (n_giac_tim1 / n_giac_tim): chỗ tim và cỡ lõi riêng (dạng 1 lõi nhỏ hơn).
+        public float NGiacTim(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, int dang = 2)
         {
             MocSang();
             float L = Mathf.Max(0.8f, lead);
@@ -286,8 +465,18 @@ namespace PokiClash
             float tMo = 0.15f / kT, tTu = 1.00f / kT;
             const float dur = 1.0f;
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
-            var tim = casterFeet + new Vector2(dir * GiacTimX * casterH, -GiacTimY * casterH);
-            Func<float, Vector2> cFn = age => tim;
+            var bang = dang == 1 ? GiacTim1 : GiacTim2;
+            float rMax = (dang == 1 ? GiacLoiR1 : GiacLoiR2) * casterH;
+            float kR = rMax / (GiacLoiR2 * casterH);   // cỡ đồ quanh lõi theo dạng (dạng 2 = 1)
+            float goc = T;
+            // quả tim theo giây kể từ lúc gọi chiêu (giây clip = tc · kT)
+            Vector2 Tim(float tc) => GiacTimAt(bang, casterFeet, casterH, dir, tc * kT, out _);
+            float RTim(float tc)
+            {
+                GiacTimAt(bang, casterFeet, casterH, dir, tc * kT, out var rt);
+                return rt;
+            }
+            var tim = Tim(L);   // tim ở khung bắn: đích, quãng của tia
             var w = W;
             // vỏ ngực mở: bụi cụm quanh chân, vòng cung dẹt
             At(tMo, () =>
@@ -300,28 +489,53 @@ namespace PokiClash
                         BuiCum(casterFeet + new Vector2(sd * U(0.12f, 0.4f) * casterH, U(-4, 2)), new Vector2(sd * U(40, 100), -U(30, 70)), U(0.08f, 0.11f) * casterH, 0, Back);
                     }
             });
-            // tim tụ lực: nhịp đập nhanh dần (0,34 s → 0,12 s), mỗi nhịp một vòng lan; nhịp sau mạnh thì chớp nhỏ + rung
+            // BẮN: giờ trúng giữ như bản trước (quãng / 2600); lúc phóng (tPhong) tính trước để lõi nén / bật đúng lúc tia phóng
+            float travel = (foeBody - tim).magnitude / 2600f;
+            float hit = L + travel;
+            float hw = 0.11f * Mathf.Max(casterH, tH);
+            float datY = foeFeet.y;
+            var cham = ChamThan(tim, foeBody, tH);
+            float tHetTia = L + dur + 0.02f;
+            // tia vẽ sẵn (2026-11-19, da vàng DaTiaVang, GiacTiaFb) / 2026-11-25: có lưới shader thì tia năng lượng kiểu Water Laser bảng hổ phách
+            // (ELaser). 2026-12-01: tia KHÔNG có cầu đầu nòng (LaserLoiVang), gốc tia bám tim; lưỡi liềm quay + vòng gai quanh gốc theo cỡ lõi
+            bool fb = CoLaser || HasTia(DaTiaVang);
+            float tPhong = L;
+            if (fb)
+            {
+                float nongK = rMax / (LaserLoiVang.nlR * 0.28f * casterH);
+                tPhong = GiacTiaFb(() => Tim(T - goc), tim, cham, Mathf.Max(tTu, hit - 0.42f), hit, tHetTia, L + 0.96f, 0.28f * casterH, 1.4f, tH, datY,
+                    LaserLoiVang, nongK, true);
+            }
+            // lúc tia thôi nhả (như GiacTiaFb): lõi bắt đầu co về cỡ tim
+            float daiTia = (cham - tim).magnitude;
+            float tNgung = fb ? Mathf.Max(hit + 0.3f, tHetTia - daiTia / Mathf.Max(380, daiTia / 0.32f)) : L + dur;
+            // tim tụ lực: nhịp đập nhanh dần (0,34 s → 0,12 s), mỗi nhịp một vòng lan (từ sau lõi) + lõi phồng; nhịp sau mạnh thì chớp nhỏ + rung
+            var nhip = new List<float>();
             float tb = tTu, gap = 0.34f;
             while (tb < L - 0.12f)
             {
                 float g = Mathf.Clamp01((tb - tTu) / Mathf.Max(0.2f, L - tTu));
                 float tt = tb;
+                nhip.Add(tt);
                 At(tt, () =>
                 {
-                    VongVa(tim, 0.05f * casterH, (0.22f + 0.2f * g) * casterH, 0.26f, w[3], Front, 1, 36);
+                    var c = Tim(T - goc);
+                    VongVa(c, 0.05f * casterH, (0.22f + 0.2f * g) * casterH * (0.4f + 0.6f * kR), 0.26f, GiacVang[2], Front, 1, 35);
                     if (g > 0.45f)
                     {
-                        Chop(tim, (0.16f + 0.14f * g) * casterH, 0.06f);
+                        GiacChop(c, (0.16f + 0.14f * g) * casterH * kR, 0.06f);
                         Shake?.Invoke(0.12f + 0.2f * g);
                     }
                 });
                 gap = Mathf.Lerp(0.34f, 0.12f, g);
                 tb += gap;
             }
-            float goc = T;
+            // LÕI TÍCH TỤ: mọc từ quả tim đúng lúc tim bắt đầu tụ
+            Func<float, float> rLoi = tc => GiacLoiR(tc, RTim(tc), tTu, tPhong, tNgung, rMax);
+            At(tTu, () => GiacLoi(Tim, RTim, tTu, tPhong, tNgung, rMax, nhip));
             At(tTu, () =>
             {
-                GatherLa(cFn, 0, L - tTu - 0.06f, 1.2f * casterH, 58);
+                GatherLa(a => Tim(tTu + a), 0, L - tTu - 0.06f, 1.2f * casterH, 58);
                 // bụi dưới chân bị cuốn lên (khung vẽ sẵn 2026-11-19: cụm khói nhuộm đất bay lên, thưa hơn; chưa nhập khung thì BuiCum cũ)
                 bool kh = HasFb("khoi");
                 Every(0, L - tTu - 0.06f, kh ? 3.5f : 5, x =>
@@ -331,36 +545,26 @@ namespace PokiClash
                     else BuiCum(at, new Vector2(U(-30, 30), -U(100, 170)), U(0.06f, 0.09f) * casterH, 0, Back);
                 });
             });
-            // năng lượng hổ phách bị hút vào tim: xoắn vào, nhanh dần, mật độ tăng tới lúc bắn
+            // năng lượng bị hút vào lõi: xoắn vào, nhanh dần, mật độ tăng tới lúc bắn, nhập vào khi chạm mặt lõi
             Every(tTu, L - 0.08f, x => 14 + 34 * x, x =>
             {
                 float a = U(0, 6.283f), rr = U(0.55f, 1.0f) * casterH;
-                NangHut(cFn, goc, tim + new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.8f) * rr, U(520, 760), U(3.2f, 4.8f), Mathf.Sin(a) < 0 ? Back : Front);
+                GiacHut(Tim, goc, Tim(T - goc) + new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.8f) * rr, U(520, 760), U(3.2f, 4.8f), Mathf.Sin(a) < 0 ? Back : Front, rLoi);
             });
-            // ngay trước lúc bắn: vòng co sát vào tim
-            At(L - 0.3f, () => VongCo(cFn, goc, 0.95f * casterH, MocKem, Front));
-            // BẮN: giờ trúng giữ như bản trước (quãng / 2600)
-            float travel = (foeBody - tim).magnitude / 2600f;
-            float hit = L + travel;
-            float hw = 0.11f * Mathf.Max(casterH, tH);
-            float datY = foeFeet.y;
-            // tia vẽ sẵn (2026-11-19, da vàng DaTiaVang, GiacTiaFb): tim là quả cầu của rig nên cầu xoáy đầu nòng chỉ hiện ~0,3 s ngay trước lúc bắn
-            // (tim "rực sáng cực mạnh rồi bắn"), không che tim suốt pha tụ; bề dày 0,28 casterH; đuôi tia tới đích đúng lúc nổ cầu (tHet) như cũ;
-            // 2026-11-25: có lưới shader thì là tia năng lượng kiểu Water Laser bảng hổ phách (ELaser)
-            bool fb = CoLaser || HasTia(DaTiaVang);
-            float tPhong = L;
-            if (fb) tPhong = GiacTiaFb(() => tim, tim, ChamThan(tim, foeBody, tH), Mathf.Max(tTu, hit - 0.42f), hit, L + dur + 0.02f, L + 0.96f, 0.28f * casterH, 1.4f, tH, datY);
+            // ngay trước lúc bắn: vòng co sát vào lõi
+            At(L - 0.3f, () => VongCo(Tim, goc, 0.95f * casterH * (0.5f + 0.5f * kR), GiacVang[3], Front));
             At(tPhong, () =>
             {
                 Shake?.Invoke(1f);
                 FlashScreen?.Invoke(new Color(1f, 0.96f, 0.72f, 0.4f));
-                Chop(tim, 0.8f * casterH, 0.09f);
-                if (!fb) TiaMoc(tim, ChamThan(tim, foeBody, tH), travel, dur, hw, tH, 1.4f, datY, 0.5f * casterH);
-                WExtra(tim, 6, 320);
+                var c = Tim(T - goc);
+                GiacChop(c, 3.7f * rMax, 0.09f);   // trước: Chop 0,8 casterH lõi chanh; nay theo cỡ lõi, màu quả tim
+                if (!fb) TiaMoc(c, ChamThan(c, foeBody, tH), travel, dur, hw, tH, 1.4f, datY, 0.5f * casterH * kR);
+                WExtra(c, 6, 320);
             });
-            // gốc tia: tia vụn văng ngược theo cụm
+            // gốc tia: tia vụn văng ngược theo cụm (vàng như lõi)
             Every(L, L + dur - 0.1f, 8, x =>
-                TiaVunCum(tim + U2(-8, 8), new Vector2(-dir, U(-0.6f, 0.4f)), 0.8f, 3, U(260, 480), U(3f, 4.4f), Front, CoLaser ? LaserHoPhach.vun1 : MocChanh, w[3]));
+                TiaVunCum(Tim(T - goc) + U2(-8, 8), new Vector2(-dir, U(-0.6f, 0.4f)), 0.8f, 3, U(260, 480), U(3f, 4.4f), Front, LaserLoiVang.vun1, GiacVang[3]));
             // dọc đường tia: bụi cụm bốc từ đất, lá bị thổi dạt
             bool khTia = HasFb("khoi");
             Every(L + 0.03f, L + dur, 10, x =>
@@ -382,8 +586,7 @@ namespace PokiClash
             });
             Every(hit + 0.08f, L + dur + travel - 0.05f, 6, x => Shake?.Invoke(0.3f));
             // hết tia: nổ cầu ở chỗ chạm, tia vụn hổ phách phụt từ đất
-            float tHet = L + dur + 0.02f;
-            At(tHet, () =>
+            At(tHetTia, () =>
             {
                 Shake?.Invoke(0.8f);
                 NoCau(foeBody, foeFeet, tH, 1.35f);

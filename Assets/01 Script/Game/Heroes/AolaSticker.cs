@@ -313,6 +313,17 @@ namespace PokiClash
             return true;
         }
 
+        // Chỗ điểm (x, y: pixel rig trong hệ của xương `bone`) ở tư thế VỪA VẼ so với chân (đơn vị sân, y xuống, đã lật theo phía), gồm xương
+        // far / fly do sân lái, chưa tính cú lao của sân; false: rig không có / tư thế chưa vẽ lại (AolaActor.BoneNow)
+        public bool BoneNow(string bone, Vector2 local, out Vector2 p)
+        {
+            p = Vector2.zero;
+            if (!actor || !actor.BoneNow(bone, local, out var b)) return false;
+            float k = stageHeight / Mathf.Max(1, actor.IdleHeightPx);
+            p = new Vector2((flip ? -b.x : b.x) * k, -b.y * k);
+            return true;
+        }
+
         // Chiêu bắn tia (AolaActor.Beam): chỗ bắn so với chân (đơn vị sân, y xuống, đã lật theo phía) và cỡ tia; không khai: false
         public bool Beam(out Vector2 muzzle, out float scale)
         {

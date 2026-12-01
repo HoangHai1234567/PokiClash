@@ -91,12 +91,17 @@ SLOT = ([("cat_dat", "cat", None, None)]
            ("than", "cc", ["P_shenti2"], "P_shenti2", "than"),
            ("P_shenti2_2", "goc", "P_shenti2_2", "P_shenti2_2"), ("P_shenti2_1", "goc", "P_shenti2_1", "P_shenti2_1"),
            ("tay_xa_duoi", "cc", ["P_shouL2"], "P_shouL2"),
-           ("long_mieng", "cc", ["P_tou_2_07", "P_tou_2_04"], "P_tou_2_07"),
-           ("ham", "cc", ["P_tou_2_05"], "P_tou_2_05"),
-           ("dau", "cc", ["P_tou_2_02", "P_tou_2_03", "P_tou_2_01", "P_tou_2_06"], "P_tou_2_02"),
-           ("mat", "cung", "bone6", "P_yanjing_6"),
+           # bàn + ngón tay xa vẽ NGAY SAU cẳng tay xa, tức SAU lòng miệng / hàm (bụng) / đầu (người dùng 2026-12-01: "tay bên trái lỗi
+           # layer, lúc đúng ra phải ở sau body thì các ngón tay đá lại nằm ở trước"; trong trận tướng phe mình lật ngang nên tay xa ở bên
+           # trái màn). Con gốc vẽ bàn tay xa trước cả đầu; với hình của mình cẳng tay xa nấp sau bụng (dạng non đầu × 1,45: suốt idle) nên
+           # nắm sỏi trôi trước bụng / miệng, không dính tay. Cùng lớp với cẳng tay: cổ tay khuất sau bụng thì nắm tay khuất theo; cổ tay
+           # lộ ngoài mép bụng thì bàn tay vốn không chồng lên bụng (đo 2026-12-01), nên không có khung nào phải đổi lớp giữa chừng.
            ("P_shouL3", "goc", "P_shouL3", "P_shouL3")]
         + [(s, "goc", s, s) for s in NGON_L]
+        + [("long_mieng", "cc", ["P_tou_2_07", "P_tou_2_04"], "P_tou_2_07"),
+           ("ham", "cc", ["P_tou_2_05"], "P_tou_2_05"),
+           ("dau", "cc", ["P_tou_2_02", "P_tou_2_03", "P_tou_2_01", "P_tou_2_06"], "P_tou_2_02"),
+           ("mat", "cung", "bone6", "P_yanjing_6")]
         + [("P_shouR1_1", "goc", "P_shouR1_1", "P_shouR1_1"), ("P_shouR1_2", "goc", "P_shouR1_2", "P_shouR1_2"),
            ("vai_gan", "cc", ["P_shouR1"], "P_shouR1"),
            ("P_shouR2_2", "goc", "P_shouR2_2", "P_shouR2_2"), ("P_shouR2_1", "goc", "P_shouR2_1", "P_shouR2_1"),

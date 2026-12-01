@@ -12,6 +12,8 @@
 // Nâng 2026-11-18 (người dùng: "sóng âm chưa đẹp", "khói rải rác chưa thành cụm", "sét vàng tươi lõi kem"): sóng âm là dải cung dày giữa
 // thuôn hai đầu, nở và mỏng dần, tới mặt trước thân đối thủ thì bẹt ra rồi tan (SongAmMoc); bụi thành cụm tách dần (BuiCum); vòng cung dẹt
 // đứt đoạn trên đất (CungDat); vết đất giữ ~1 s (VetDat); sét của rồng vàng tươi lõi kem rộng (SetTuoi), chớp nổ nhỏ không che mặt.
+// Tiếng 2026-12-01 (người dùng: "thêm tiếng sét đánh khi có sét"): mỗi tia sét giáng (đòn thường 1, Vạn Diệp 12: 3 lúc gồng cánh, 3 lúc lốc
+// chạm, sét kết liễu, mưa 5 sét) báo một Nhip "set" sớm SetSom giây (TiengSet); file này cũng khai hai callback tiếng dùng chung Nhip / Loc.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -26,6 +28,29 @@ namespace PokiClash
         static readonly Color[] SetTuoi = { C(255, 232, 64), C(255, 252, 226) }; // sét của rồng trúc: vàng tươi, lõi kem (góp ý 2026-11-18)
 
         public const float RongGamDur = 0.6f; // chiêu gầm: sóng âm phát chừng này giây kể từ lúc há mồm
+
+        // ---------- TIẾNG THEO NHỊP HẠT (2026-12-01; dùng chung mọi bộ: StageView gán, StageViewTieng.cs phát, bảng tiếng ở SkillSfx.cs) ----------
+        // Nhip(tên, độ to, cao độ): một cú có tên ĐÚNG LÚC nó xảy ra (tia sét giáng, nhát ảo ảnh chém, vết chém nổ lại...); bảng của chiêu đang
+        // diễn khai "tên=tiếng" thì phát tiếng đó, mỗi cú một tiếng (không gộp như "rep"). Loc(hệ, đời, độ mạnh): một lốc xoáy vừa hiện, sống
+        // `đời` giây; hàm lốc vẽ sẵn của mọi hệ (LocNuocFb, HoaFbLoc, ToLocCat, MocLocFb, MocLocKhi) gọi qua TiengLoc; sân phát nền tiếng lốc suốt
+        // đời lốc. Không có sân (ô xem hộp chi tiết tướng) thì hai cái này null: không phát gì.
+        public Action<string, float, float> Nhip;
+        public Action<string, float, float> Loc;
+
+        // t0: giây từ lúc gọi tới lúc lốc hiện; he: "thuy", "hoa", "tho", "moc" (tiếng lót theo hệ)
+        void TiengLoc(string he, float t0, float song, float manh = 1)
+        {
+            if (Loc == null || song <= 0.05f) return;
+            if (t0 <= 0.01f) Loc(he, song, manh);
+            else At(t0, () => Loc?.Invoke(he, song, manh));
+        }
+
+        // TIẾNG SÉT (2026-12-01, người dùng: "thêm tiếng sét đánh khi có sét"): MỖI tia giáng một Nhip "set" (bảng: set=fx_set). Tiếng nổ đoành
+        // của tệp nằm ~0,1 s sau đầu tệp nên báo sớm SetSom giây; t: giây từ lúc gọi tới lúc tia giáng. Tia chính to, trầm; tia phụ nhỏ hơn, cao
+        // hơn (ngắn, giòn hơn) để mưa sét nghe ra từng tia mà không dồn thành một tiếng ầm
+        const float SetSom = 0.08f;
+
+        void TiengSet(float t, float to, float cao) => At(Mathf.Max(0, t - SetSom), () => Nhip?.Invoke("set", to, cao));
 
         // ---------- SÉT: một tia gấp khúc từ trên trời xuống điểm dich; hiện đậm 2–3 khung rồi mảnh dần; đổi dáng một lần giữa chừng ----------
         // q.stops (nếu có): màu thân, màu lõi (lõi rộng hơn); không có thì SetC / SetLoi như cũ (Pháo Giáp HatPhao.cs dùng chung)
@@ -164,6 +189,7 @@ namespace PokiClash
             // SÉT giáng xuống đầu đối thủ + đất dưới chân nó bật lên
             var dau = foeBody + new Vector2(0, -0.42f * tH);
             At(L - 0.06f, () => CungDat(foeFeet + new Vector2(0, 2), 0.32f * tH, 0.08f * tH, 0.08f, SetTuoi[0], 0.05f * tH, 5)); // vòng co lại báo trước một nhịp
+            TiengSet(L, 1f, 0.96f);
             At(L, () =>
             {
                 SetGiang(dau, tH, 1);
@@ -287,6 +313,7 @@ namespace PokiClash
                 int j = i;
                 var dat = casterFeet + new Vector2(dir * (0.3f + 0.24f * j) * casterH, (j == 1 ? -0.06f : 0.03f) * casterH); // phía trước rồng (về phía đối thủ): bản đầu lệch hai bên, tia ra ngoài màn
                 At(tGam + 0.04f + 0.13f * j, () => SetPhu(dat, 0.5f * casterH, 0.85f, j == 0, dat.y >= casterFeet.y ? Front : Back));
+                TiengSet(tGam + 0.04f + 0.13f * j, j == 0 ? 0.85f : 0.6f, j == 0 ? 1f : 1.08f + 0.06f * j);
             }
             // khép cánh thành kén: lá và vệt gió bị hút xoắn vào ngực, nhanh dần, nhập vào kén; vòng co lại; măng nhú quanh chân đối thủ (báo trước)
             At(tKen, () => GatherLa(t => nguc, 0, tBung - tKen - 0.04f, 0.95f * casterH, 60));
@@ -395,6 +422,7 @@ namespace PokiClash
                         t => chinh ? SmoothStep(tCh - 0.04f, tCh + 0.12f, tS + t) : 0f, t => lop(tS + t), MocKhiTint, 1, 30 + 0.1f * k));
                     LaQuanhLoc(chan, cao, SX, chinh ? 16 : 9, tS + 0.12f, tCh + 0.02f, chinh ? 1.15f : 0.9f, 0.11f, 0.29f, chinh ? 1.25f : 1.05f);
                     var cho = chinh ? foeBody + new Vector2(0, -0.2f * tH) : toi + new Vector2(0, -0.3f * hD);
+                    TiengSet(tCh, chinh ? 1f : 0.62f, chinh ? 0.94f : 1.1f + 0.07f * k);
                     At(tCh, () =>
                     {
                         Shake?.Invoke(chinh ? 0.8f : 0.5f);
@@ -464,6 +492,7 @@ namespace PokiClash
             if (gaiFb)
                 MocVongGai(foeFeet, tH, tSapCanh, 0.4f, casterFeet.x < foeFeet.x ? -1 : 1,
                     new[] { (-0.46f, 1.3f, 0f), (-0.16f, 1.55f, 0.03f), (0.16f, 1.48f, 0.05f), (0.46f, 1.25f, 0.08f) }, 1.06f, 2.5f);
+            TiengSet(tSapCanh, 1f, 0.9f); // sét kết liễu: tia to nhất, tiếng trầm nhất
             At(tSapCanh, () =>
             {
                 Shake?.Invoke(1f);
@@ -502,6 +531,7 @@ namespace PokiClash
             for (int i = 0; i < muaSet.Length; i++)
             {
                 int j = i;
+                TiengSet(tSapCanh + muaSet[j], U(0.42f, 0.55f), U(1.12f, 1.3f));
                 At(tSapCanh + muaSet[j], () =>
                 {
                     float a = 6.28f * (j + U(0.1f, 0.9f)) / muaSet.Length;

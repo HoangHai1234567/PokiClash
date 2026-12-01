@@ -1,0 +1,5 @@
+[10] tinh_sat_2 magnific ok
+[10] robot_co_2 magnific ok
+[10] rong_cat_non magnific ok
+[10] thach_de_non magnific ok
+[10] xong: 102/103 dạng có ảnh

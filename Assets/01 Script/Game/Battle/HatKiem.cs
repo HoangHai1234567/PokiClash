@@ -5,8 +5,10 @@
 // chém nằm lại trên đối thủ, loạt chém nổ lại lúc tra kiếm, bụi, gió, lá bị cắt.
 // Đi chung đường bộ Thủy / Mộc (HatNuoc.PlayNuoc, mã "n_"): phát lúc clip BẮT ĐẦU kèm lead (giờ trúng của clip), màu lấy từ WThemes.
 // Mốc của clip: cast: cúi lead − 0,73, lướt tới lúc giữ thế tới lead − 0,17, nhát rút kiếm = lead (1,03), nhát bổ thứ hai lead + 0,73.
-// skill: rút hai kiếm lead − 2,22, biến mất lead − 1,70, bốn ảo ảnh chém lead − 1,44 / − 1,20 / − 0,96 / − 0,74 (ngang, chéo xuống,
-// bổ thẳng, chéo lên), hiện lại lead − 0,50, chuôi chạm miệng vỏ = lead (2,64), sáu vết nổ lại lead + 0,05 … + 0,40.
+// skill: rút hai kiếm lead − 2,22, biến mất lead − 1,70, TÁM lượt ảo ảnh chém lead − 1,46 … − 0,73 (nhanh dần, bảng AoGio; bản trước bốn
+// lượt cách 0,24 s), hiện lại lead − 0,50, chuôi chạm miệng vỏ = lead (2,64), tám vết nổ lại lead + 0,05 … + 0,50 (AoNo), chốt + 0,57.
+// Tiếng 2026-12-01 (người dùng: "mỗi nhát nổ phải có tiếng riêng", kiểu ASMR): mỗi cú báo một Nhip có tên đúng lúc nó xảy ra (rut, bien,
+// chem ×8, dong, no ×8, chot; bảng SkillSfx "kiem_ao" khai tên=tiếng), cao độ so le / cao dần từng nhát.
 // Nâng 2026-11-18 (người dùng: "khói rải rác chưa thành cụm", "hạt lẻ to, đơn lẻ", "màu tươi hơn"): bụi thành cụm tách dần (BuiCum), vòng
 // cung dẹt (CungDat), chớp chém nhỏ kem chanh, tia vụn nhỏ theo cụm (TiaVunCum), lá rơi lượn.
 // Biến tĩnh ở file này không dùng biến tĩnh của HatLua.cs lúc khởi tạo.
@@ -179,11 +181,26 @@ namespace PokiClash
             return true;
         }
 
-        // hướng bốn nhát của bốn ảo ảnh (x theo phía trước mặt tướng, y xuống), cùng thứ tự với rig (AO trong kiem_si_clip.py), và hai nhát
-        // thêm của loạt nổ lại; chỗ tâm vết lệch so với thân đối thủ (theo chiều cao đối thủ)
-        static readonly Vector2[] AoHuong = { new Vector2(1, 0), new Vector2(0.73f, 0.69f), new Vector2(0.04f, 1), new Vector2(0.76f, -0.64f), new Vector2(0.9f, 0.42f), new Vector2(0.5f, -0.86f) };
-        static readonly Vector2[] AoTam = { new Vector2(0, -0.08f), new Vector2(0.03f, 0.02f), new Vector2(-0.02f, -0.02f), new Vector2(-0.03f, 0.05f), new Vector2(0.02f, -0.16f), new Vector2(0, 0.1f) };
-        static readonly float[] AoGio = { 1.44f, 1.20f, 0.96f, 0.74f }; // giây trước lead
+        // TÁM LƯỢT CHÉM của ảo ảnh (2026-12-01, người dùng: "đoạn chém liên tục phải nhanh hơn"; trước: bốn lượt cách nhau 0,24 s), cùng thứ tự,
+        // cùng hướng với rig (LUOT trong kiem_si_clip.py: bốn ảnh ảo ảnh, mỗi ảnh lướt hai lượt, lượt thứ hai lật ngang chém từ phía bên kia):
+        // ngang →, chéo ↙, chéo ↗, bổ ↓, ngang ←, chéo ↘, chéo ↖, bổ ↓ nghiêng. Hướng: x theo phía trước mặt tướng, y xuống; tâm vết lệch so với
+        // thân đối thủ (theo chiều cao đối thủ); AoGio: giây trước lead của nhát chém (rig: t0 + 0,08), cách nhau 0,13 → 0,085 s (nhanh dần)
+        static readonly Vector2[] AoHuong =
+        {
+            new Vector2(1, 0), new Vector2(-0.728f, 0.685f), new Vector2(0.765f, -0.644f), new Vector2(0.04f, 1),
+            new Vector2(-1, 0), new Vector2(0.728f, 0.685f), new Vector2(-0.765f, -0.644f), new Vector2(-0.316f, 0.949f)
+        };
+        static readonly Vector2[] AoTam =
+        {
+            new Vector2(0, -0.08f), new Vector2(-0.03f, 0.02f), new Vector2(-0.03f, 0.06f), new Vector2(-0.02f, -0.02f),
+            new Vector2(0.02f, -0.17f), new Vector2(0.04f, 0), new Vector2(0.03f, 0.09f), new Vector2(0.05f, -0.05f)
+        };
+        static readonly float[] AoGio = { 1.46f, 1.33f, 1.21f, 1.10f, 1.00f, 0.905f, 0.815f, 0.73f };
+        // tám vết nổ lại sau lúc tra kiếm (giây sau lead), theo thứ tự đã chém: dồn nhanh dần rồi ngừng một nhịp trước vết cuối (to nhất)
+        static readonly float[] AoNo = { 0.05f, 0.13f, 0.19f, 0.245f, 0.30f, 0.355f, 0.405f, 0.50f };
+        // cao độ tiếng chém từng lượt (so le, trầm hơn tiếng nổ lại) và tiếng nổ lại từng vết (cao dần 4 % mỗi vết; vết cuối trầm, to): mỗi nhát
+        // một tiếng riêng đúng lúc nó xảy ra (Nhip "chem" / "no"), chuỗi nghe giòn liền nhau mà không dồn thành một tiếng to
+        static readonly float[] AoChemCao = { 0.88f, 0.94f, 0.86f, 0.97f, 0.9f, 0.95f, 0.87f, 1f };
 
         // ẢO ẢNH LOẠN TRẢM (chiêu cuối): rút kiếm: lóe ở tay; biến mất: bụi, lá, sợi gió vút về phía đối thủ; mỗi ảo ảnh chém: vệt chém +
         // SẸO nằm lại trên đối thủ; hiện lại: bụi dưới chân; chuôi chạm miệng vỏ: vòng nhỏ ở hông, rồi các sẹo NỔ LẠI lần lượt thành vệt
@@ -198,11 +215,12 @@ namespace PokiClash
             var ng = new Vector2(-hg.y, hg.x);
             Vector2 Huong(int i) => Unit(new Vector2(dir * AoHuong[i].x, AoHuong[i].y));
             Vector2 Tam(int i) => foeBody + new Vector2(dir * AoTam[i].x, AoTam[i].y) * tH;
-            const float No0 = 0.05f, NoBuoc = 0.07f;
+            int nAo = AoGio.Length, nNo = AoNo.Length;
 
             // rút hai kiếm: lóe nhỏ ở tay, lá dưới chân bật lên
             At(Mathf.Max(0.02f, L - 2.22f), () =>
             {
+                Nhip?.Invoke("rut", 0.6f, 1f);
                 Chop(hong + new Vector2(dir * 0.12f * casterH, -0.1f * casterH), 0.22f * casterH, 0.07f);
                 for (int i = 0; i < 5; i++)
                     Leaf(casterFeet + new Vector2(U(-0.35f, 0.35f) * casterH, -U(0, 0.1f) * casterH), new Vector2(U(-60, 60), -U(140, 260)), U(0.35f, 0.5f), U(3.5f, 5.5f), 300, 1.4f, Back);
@@ -211,6 +229,7 @@ namespace PokiClash
             float tBien = Mathf.Max(0.04f, L - 1.70f);
             At(tBien, () =>
             {
+                Nhip?.Invoke("bien", 0.85f, 1f);
                 Shake?.Invoke(0.2f);
                 CungDat(casterFeet + new Vector2(0, 2), 0.1f * casterH, 0.64f * casterH, 0.4f, CungC, 0.07f * casterH);
                 if (HasFb("khoi")) // khung vẽ sẵn (2026-11-19): hai cụm khói nhuộm đất bật ra sau thay ba cụm BuiCum
@@ -227,20 +246,22 @@ namespace PokiClash
                 if (U(0, 1) < 0.65f) SoiGio(at, hg * U(700, 1100), U(0.18f, 0.28f), U(8, 13), U(0, 1) < 0.5f ? Back : Front);
                 else Leaf(at, hg * U(380, 620) + ng * U(-60, 60), U(0.3f, 0.45f), U(3.5f, 5.5f), 120, 1.6f, Back);
             });
-            // bốn ảo ảnh chém: vệt + sẹo nằm lại tới lúc nổ
-            for (int i = 0; i < 4; i++)
+            // tám lượt ảo ảnh chém: vệt + sẹo nằm lại tới lúc nổ; mỗi nhát một tiếng chém. Tám nhát dồn trong 0,73 s nên mỗi nhát rung nhẹ hơn bản
+            // bốn nhát (0,28) cho màn khỏi rung bão hoà, toé lá và gió thưa hơn
+            for (int i = 0; i < nAo; i++)
             {
                 int ii = i;
                 float tc = L - AoGio[i];
                 if (tc < 0.05f) continue;
                 At(tc, () =>
                 {
-                    Shake?.Invoke(0.28f);
+                    Nhip?.Invoke("chem", 0.5f, AoChemCao[ii]);
+                    Shake?.Invoke(0.18f);
                     var c = Tam(ii);
                     var d = Huong(ii);
-                    VetChem(c, d, 1.15f * tH, 0.1f * tH, 0.2f, L + No0 + ii * NoBuoc - tc - 0.2f);
-                    ChemToe(c, d, tH, 0.75f, 3);
-                    for (int j = 0; j < 4; j++) // gió của cú lướt xuyên qua
+                    VetChem(c, d, 1.15f * tH, 0.1f * tH, 0.2f, L + AoNo[Mathf.Min(ii, nNo - 1)] - tc - 0.2f);
+                    ChemToe(c, d, tH, 0.75f, 2);
+                    for (int j = 0; j < 3; j++) // gió của cú lướt xuyên qua
                         SoiGio(c + d * U(-0.5f, 0.3f) * tH + new Vector2(-d.y, d.x) * U(-0.25f, 0.25f) * tH, d * U(520, 820), U(0.16f, 0.24f), U(7, 11), Back);
                 });
             }
@@ -255,31 +276,36 @@ namespace PokiClash
                 for (int i = 0; i < 4; i++)
                     Leaf(hong + U2(-0.3f, 0.3f) * casterH, new Vector2(dir * U(40, 160), -U(40, 140)), U(0.4f, 0.6f), U(3.5f, 5.5f), 420, 1.6f, Back);
             });
-            // chuôi chạm miệng vỏ
+            // chuôi chạm miệng vỏ: tiếng "cạch" mở chuỗi nổ
             At(L, () =>
             {
+                Nhip?.Invoke("dong", 0.7f, 1.22f);
                 Shake?.Invoke(0.25f);
                 VongVa(hong, 0.05f * casterH, 0.3f * casterH, 0.24f, W[3], Front, 1, 32);
                 Chop(hong, 0.16f * casterH, 0.06f);
             });
-            // các vết nổ lại lần lượt
-            for (int j = 0; j < 6; j++)
+            // các vết nổ lại lần lượt (theo thứ tự đã chém), mỗi vết một tiếng riêng: cao dần, to nhỏ so le; vết cuối to nhất, trầm
+            for (int j = 0; j < nNo; j++)
             {
                 int jj = j;
-                At(L + No0 + j * NoBuoc, () =>
+                bool cuoi = j == nNo - 1;
+                At(L + AoNo[j], () =>
                 {
-                    Shake?.Invoke(jj == 5 ? 0.85f : 0.4f);
-                    var c = Tam(jj);
-                    var d = Huong(jj);
-                    VetChem(c, d, 1.5f * tH, 0.16f * tH, 0.22f);
-                    ChemToe(c, d, tH, 1.05f, 4);
-                    if ((jj & 1) == 0) WExtra(c, 2, 260);
+                    // vết thứ hai to hơn chút: nằm ngay sau tiếng trúng sát thương của sân (vết đầu) nên dễ bị lấp
+                    Nhip?.Invoke("no", cuoi ? 0.7f : jj == 1 ? 0.5f : (jj & 1) == 0 ? 0.48f : 0.4f, cuoi ? 0.9f : 0.98f + 0.04f * jj);
+                    Shake?.Invoke(cuoi ? 0.85f : 0.32f);
+                    var c = Tam(jj % nAo);
+                    var d = Huong(jj % nAo);
+                    VetChem(c, d, (cuoi ? 1.75f : 1.5f) * tH, (cuoi ? 0.19f : 0.16f) * tH, 0.22f);
+                    ChemToe(c, d, tH, cuoi ? 1.25f : 1.05f, cuoi ? 6 : 3);
+                    if ((jj & 1) == 0 || cuoi) WExtra(c, 2, 260);
                 });
             }
             // chốt: chùm lá vỡ, vòng, bụi dưới chân đối thủ
-            float tChot = L + No0 + 6 * NoBuoc;
+            float tChot = L + AoNo[nNo - 1] + 0.07f;
             At(tChot, () =>
             {
+                Nhip?.Invoke("chot", 0.75f, 1f);
                 LaNo(foeBody, foeFeet, tH, 1.25f);
                 WExtra(foeBody, 7, 340);
                 VetDat(foeFeet + new Vector2(0, 3), 0.42f * tH, 1f);
@@ -292,7 +318,7 @@ namespace PokiClash
             });
             Every(tChot, tChot + 0.45f, 18, x =>
                 LaRoi(foeBody + new Vector2(U(-0.5f, 0.5f) * tH, -U(0, 0.5f) * tH), new Vector2(U(-50, 50), U(10, 50)), U(0.55f, 0.85f), U(3.2f, 5.2f), U(0, 1) < 0.5f ? Front : Back));
-            return L + No0; // sát thương hiện ở vết nổ đầu tiên
+            return L + AoNo[0]; // sát thương hiện ở vết nổ đầu tiên
         }
     }
 }

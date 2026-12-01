@@ -77,6 +77,7 @@ namespace PokiClash
         {
             var art = FbArt("loc");
             if (art == null) return null;
+            TiengLoc("moc", 0, life); // nền tiếng lốc suốt đời lốc (HatRong.cs)
             var d = Fbs["loc"];
             float ph = U(0, d.n);
             var p = new P { pos = feet, group = group, life = Mathf.Max(0.12f, life) };
@@ -111,9 +112,10 @@ namespace PokiClash
 
         // hFn(t): khung cao theo giây (lốc gần rồng to, bay xa nhỏ dần theo chiều sâu); sx: giãn ngang (lốc béo hơn mà không cao thêm);
         // lop(t): lớp chính, vẽ đặc (null = TRƯỚC); trum(t) > 0 thêm lớp còn lại mờ 0,5 × trum (lốc ở lớp SAU trùm đối thủ: đối thủ vẫn thấy trong
-        // lốc). Lốc chạy vòng quanh đối thủ: nửa trước vòng ở lớp TRƯỚC, nửa sau ở lớp SAU
+        // lốc). Lốc chạy vòng quanh đối thủ: nửa trước vòng ở lớp TRƯỚC, nửa sau ở lớp SAU.
+        // tint2 (2026-12-01, lốc cát Sa Tích HatTho.cs): màu của lớp trùm mờ (null = như tint); he: tiếng lót của nền tiếng lốc ("moc", "tho"...)
         P MocLocKhi(System.Func<float, Vector2> path, System.Func<float, float> hFn, float sx, float tTan, System.Func<float, float> trum,
-            System.Func<float, int> lop, Color? tint = null, float alpha = 1, float layer = 30)
+            System.Func<float, int> lop, Color? tint = null, float alpha = 1, float layer = 30, Color? tint2 = null, string he = "moc")
         {
             var aM = FbArt("loc_khi_moc");
             var aL = FbArt("loc_khi_lap");
@@ -126,7 +128,9 @@ namespace PokiClash
             tTan = Mathf.Max(tTan, tMoc);
             const float X = 0.14f;
             var col = tint ?? Color.white;
+            var col2 = tint2 ?? col;
             var p = new P { pos = path(0), group = Front, life = tTan + dT.n / dT.fps };
+            TiengLoc(he, 0, tTan + 0.5f * dT.n / dT.fps); // nền tiếng lốc tới nửa đoạn tan (HatRong.cs; ba lốc Vạn Diệp gộp chung một nền)
             p.upd = (q, dt, s) => q.pos = path(q.age);
             p.draw = (q, k, buf) =>
             {
@@ -140,7 +144,7 @@ namespace PokiClash
                     a *= aEnd;
                     if (a < 0.02f) return;
                     DrawFb(buf, art, d, f, q.pos, h, g, layer, 0, false, col, a, sx);
-                    if (tr > 0.001f) DrawFb(buf, art, d, f, q.pos, h, g == Front ? Back : Front, layer, 0, false, col, a * 0.5f * tr, sx); // trùm: thêm lớp kia mờ một nửa
+                    if (tr > 0.001f) DrawFb(buf, art, d, f, q.pos, h, g == Front ? Back : Front, layer, 0, false, col2, a * 0.5f * tr, sx); // trùm: thêm lớp kia mờ một nửa
                 }
                 float fl = (t - (tMoc - X)) * dL.fps; // khung của đoạn lặp (bắt đầu chạy từ lúc hoà với đoạn mọc)
                 if (t < tMoc)

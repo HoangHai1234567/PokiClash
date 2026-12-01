@@ -1,0 +1,14 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\quy_nui_non\tai_ve\L1_duyet.png: the APPROVED picture of our character, 1536x1024, white background: a young stone gorilla seen from the front, built from big rounded beige-brown rock blocks: a gorilla face with amber eyes and two small tusks, a crown of three blunt stone spikes, two round shoulder boulders with amber crystal buds, two arms of stone blocks ending in big fists, a big round boulder body with a thin diagonal amber crystal vein, a small orange-brown hide loincloth, two short legs with dark ankle cuffs and round feet. Hand-drawn: wobbly dark-brown ink line, crayon hatching, flat colours.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Spine\inbox\quy_nui_non\tai_ve\M_T2.png
+If a file with that name already exists, save as M_T2_2.png, M_T2_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: redraw image 1 with ONLY the parts listed under KEEP, each in exactly the SAME POSITION and at exactly the SAME SIZE as in image 1 (if the new picture were laid over image 1, every kept part must coincide with image 1). REMOVE everything else (leave pure white there). Same wobbly dark-brown ink line (about 8 px), same colours, same crayon hatching, same completely flat colouring as image 1 (no shading, no highlights, no glow, no shadows). Do not move, resize, rotate or redesign anything. Each kept part is ONE CLOSED SHAPE with the dark-brown ink outline all the way round; where it is hidden behind another part in image 1, draw the hidden portion as it would continue (same colours, same flat crayon colouring). Keep a clear white gap (at least 20 px) between the kept parts.
+
+KEEP:
+1. the LEFT UPPER ARM block: the beige rounded stone block at about x 356-468, y 496-607 together with the dark brown inner face beside it (about x 470-537, y 515-589): its top, hidden behind the left shoulder boulder, continues UP as a rounded block end reaching about y 445; its bottom, hidden behind the forearm block, continues DOWN to a rounded end at about y 640 (the shoulder and the forearm are not drawn).
+2. the RIGHT UPPER ARM block: the beige stone block at about x 1061-1142, y 501-588 together with the dark brown face left of it (about x 979-1065, y 517-582): it is mostly hidden in image 1: draw it as one whole rounded stone block about x 975-1150, y 445-630 (its top continues up behind the right shoulder boulder, its bottom continues down behind the forearm block, its left end continues behind the body), keeping the visible parts exactly as in image 1.
+3. the LOINCLOTH: the hanging flap of orange-brown hide at about x 711-824, y 703-823 with its torn pointed bottom edge: its top, hidden behind the body in image 1, continues up to a straight top edge at about y 655 (as if tied round the waist).
+
+CANVAS: landscape 1536x1024, plain pure-white background (#FFFFFF), no labels, no shadows, no sparkles.

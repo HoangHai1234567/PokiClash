@@ -165,6 +165,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 890569e8a4dc7db4bac2eb7b9fdb9ed6
+    m_Address: hat_de_2_tt_cot
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9cb2aad29f24fc44ba9512726166296c
     m_Address: be_tho
     m_ReadOnly: 0
@@ -191,6 +197,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: bcf2b7415ccf0804e9b5956de717ee63
     m_Address: battle_tho_s70
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: bd22e0aaf7e33414daaf908f9fa08199
+    m_Address: quy_nui_non
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho

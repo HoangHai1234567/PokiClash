@@ -1,9 +1,9 @@
 {
- "xuong": 162,
- "slot": 86,
- "dinh": 904,
- "tam_giac": 1018,
- "khoa": 15855,
+ "xuong": 176,
+ "slot": 80,
+ "dinh": 880,
+ "tam_giac": 1006,
+ "khoa": 15162,
  "clip": {
   "idle": 6.667,
   "walk": 0.667,
@@ -15,9 +15,9 @@
   "die": 1.75,
   "evolve": 2.8
  },
- "json_kb": 562.8,
+ "json_kb": 540.8,
  "png_kb": 201.2,
- "atomik_kb": 298.4,
+ "atomik_kb": 289.5,
  "atlas": [
   1248,
   1296
@@ -31,9 +31,9 @@
    "skill"
   ],
   "hitTimes": [
-   0.5787,
-   1.1787,
-   2.2453
+   0.52,
+   1.12,
+   2.2
   ],
   "lunge": [],
   "stay": [
@@ -51,11 +51,6 @@
   "beamStyle": "",
   "move": "move",
   "shadow": "shadow",
-  "farAim": [
-   "attack",
-   "cast",
-   "skill"
-  ],
   "impactClips": [
    "attack",
    "skill"

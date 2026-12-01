@@ -17,6 +17,8 @@ namespace PokiClash
         public const float Ball_ = 0, Strip_ = 1, Mask_ = 2, Fan_ = 3, Ring_ = 4, Dot_ = 5, Fb_ = 6, Tube_ = 7, Glow_ = 8;
         // bảng màu của flipbook / ống tia (shader: TEXCOORD1.x = loại + 16 × bảng; 2026-11-25 tia năng lượng Mộc / Kim / Thổ theo tia Water Laser)
         public const int PalNuoc = 0, PalMoc = 1, PalHoPhach = 2, PalLua = 3, PalKim = 4, PalTho = 5, PalMa = 6; // 6: nước ma thuật xanh ngọc (cầu ma thủy)
+        // 7: mực tím (2026-12-01, đạn mực / nổ mực Bát Trảo; shader UIWaterFx thêm bảng 7, dải Strip cũng nhận bảng từ bản này)
+        public const int PalMuc = 7;
         const float FbTexel = 0.5f / 2048; // co uv nửa điểm ảnh vào trong ô atlas (không lấy lẫn ô bên)
 
         [SerializeField] Texture2D noise; // nhiễu lặp (Assets/03 Art/Fx/Nuoc/nuoc_nhieu.png)
@@ -114,8 +116,9 @@ namespace PokiClash
         }
 
         // dải theo đường pts (UI), nửa bề rộng hw[i]; head / tail: ngưỡng hai đầu theo quãng 0..1 (hiện khi tail < m < head)
+        // pal (2026-12-01): bảng màu như cầu / flipbook (0 = màu nước của material, như cũ; 7 = mực tím)
         public void Strip(float layer, List<Vector2> pts, List<float> hw, Color32 col, float head, float tail, float time, float seed, Vector2 lightXY,
-            float foam = 0)
+            float foam = 0, int pal = 0)
         {
             int n = pts.Count;
             if (n < 2) return;
@@ -134,7 +137,7 @@ namespace PokiClash
                 float w = Mathf.Max(0.01f, hw[i]);
                 float side = Vector2.Dot(nm, lightXY);
                 var u2 = new Vector4(time, seed, s / tot, side);
-                var u1 = new Vector4(Strip_, foam, head, tail); // foam > 0,5: dải bọt trắng rách
+                var u1 = new Vector4(Strip_ + 16 * pal, foam, head, tail); // foam > 0,5: dải bọt trắng rách
                 int l = V(pts[i] + nm * w, new Vector2(s / 100f, 1), u1, u2, col);
                 int r = V(pts[i] - nm * w, new Vector2(s / 100f, -1), u1, u2, col);
                 if (prev >= 0)

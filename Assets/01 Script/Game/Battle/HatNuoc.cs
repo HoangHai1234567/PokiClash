@@ -8,6 +8,9 @@
 // kiểu Kingdom Rush hat_kr_* (có hình cũ dự phòng); tia nước chạm tận thân, loe ra ôm thân, bông toé liên tục, đuôi đứt bay nốt rồi vỡ;
 // pha tụ bằng vệt xoắn ốc nhập vào cầu nước sóng sánh; toé kiểu Kingdom Rush (mão đục lỗ, khối văng → giọt → chấm, vành giọt, vệt ướt);
 // đạn có đuôi liền chia theo quãng bay; bọt thành cụm. Báo cáo: Temp/vfx_thuy/BAO_CAO.md.
+// 2026-12-01 (người dùng thử ở màn thử chiêu: "lệch kiểu với các con khác", mẫu chuẩn là đạn nước của Tí Tách): n_ngoc, n_muc, n_dan đi
+// HatNuocDan.cs (cầu nước có đuôi kiểu Tí Tách, mực tím bảng shader PalMuc); chiêu cuối Bát Trảo tách mã n_muc_bung1 / n_muc_bung (nổ mực
+// theo từng bạch tuộc con); Thủy Pháo Hải Đăng có quả cầu đi đầu tia (NThuyPhaoCau); bão Hải Long thêm mây đen, lốc, sét (HlGiong).
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -535,7 +538,9 @@ namespace PokiClash
         // tụ nước về điểm cFn(giây từ lúc gọi) (người dùng 2026-11-18: pha hút quanh cầu xấu): VỆT nước thuôn (đầu đậm đuôi nhạt, dài theo
         // tốc) hiện dần trên một vòng rồi bay xoắn ốc vào tâm, càng gần càng nhanh (ease-in); vẽ dưới cầu nên tới mép cầu là nhập vào, chết
         // đúng lúc chạm tâm và làm cầu phồng (pulse[0]). Mật độ tăng dần tới lúc nhả; hai vòng nước co về tâm ở 0,42 s và 0,2 s trước lúc nhả.
-        void Gather(Func<float, Vector2> cFn, float t0, float t1, float reach = 85, float rate = 60, int group = Front, float[] pulse = null)
+        // palShader > 0 (2026-12-01, mực tím Bát Trảo): vệt shader theo bảng đó cả khi bảng nước của tướng không lam (NS false)
+        void Gather(Func<float, Vector2> cFn, float t0, float t1, float reach = 85, float rate = 60, int group = Front, float[] pulse = null,
+            int palShader = 0)
         {
             if (t1 - t0 < 0.05f) return;
             float start = T;
@@ -560,9 +565,9 @@ namespace PokiClash
                 {
                     float sp = z.vel.magnitude;
                     if (sp < 1) return;
-                    if (NS) // bộ nước shader: vệt thon xoắn vào đầu nòng
+                    if (NS || palShader > 0 && NuocShaderOn) // bộ nước shader: vệt thon xoắn vào đầu nòng
                     {
-                        NGatherVe(z, k, sp);
+                        NGatherVe(z, k, sp, palShader);
                         return;
                     }
                     float g = Mathf.Min(1, k / 0.25f); // hiện dần, không bật phụt
@@ -1839,7 +1844,12 @@ namespace PokiClash
         // xoáy nước rồi mạch phun: xoáy sát đất siết vào tâm dưới chân đối thủ trong lúc lấy đà, tới khung nhả cột nước vọt lên
         public float NXoay(Vector2 foeFeet, float tH, float lead)
         {
-            if (NS) return NXoayShader(foeFeet, tH, lead); // bộ nước shader: mạch phun (HatNuocShader.cs)
+            if (NS) // bộ nước shader: mạch phun (HatNuocShader.cs); Hải Long dạng 2: bão giông (2026-12-01; trước đây nhánh này không có bão)
+            {
+                float tx = NXoayShader(foeFeet, tH, lead);
+                HlGiong(foeFeet, tH, 0.3f, Mathf.Max(0.1f, tx - 0.35f), tx, tx + 1.0f, 2);
+                return tx;
+            }
             var Cc = foeFeet + new Vector2(0, 4);
             float T1 = Mathf.Max(0.45f, lead + 0.08f);
             Every(0, T1 + 0.1f, 28, x =>
@@ -1939,7 +1949,7 @@ namespace PokiClash
                 Puddle(foeFeet + new Vector2(0, 3), 24);
                 WExtra(foeFeet + new Vector2(0, -0.5f * tH), 5, 320);
             });
-            HaiLongBao(foeFeet, tH, Mathf.Max(0.1f, T1 - 0.35f), T1 + 0.6f, T1, 2, 4); // 2026-11-19: Hải Long dạng 2 thêm lốc phụ + sét (HatFbThuy.cs)
+            HlGiong(foeFeet, tH, 0.3f, Mathf.Max(0.1f, T1 - 0.35f), T1, T1 + 1.0f, 2); // Hải Long dạng 2: mây đen, lốc phụ, sét (2026-12-01; trước: HaiLongBao 2 lốc 4 sét)
             return T1;
         }
 
@@ -2102,7 +2112,7 @@ namespace PokiClash
                 RainBack(foeFeet, tH, 16, 0.6f, 0, 0.35f);
                 Puddle(foeFeet + new Vector2(0, 3), 20, 1);
             });
-            if (!di) HaiLongBao(foeFeet, tH, TA, T1, TA + 0.15f, 3, 6); // 2026-11-19: vòi rồng Hải Long dạng 3 thêm lốc phụ + sét (HatFbThuy.cs)
+            if (!di) HlGiong(foeFeet, tH, 0.3f, TA, TA + 0.15f, T1, 3); // vòi rồng Hải Long dạng 3: mây đen, lốc phụ, sét (2026-12-01; trước: HaiLongBao 3 lốc 6 sét)
             return di ? TA + 0.1f + 0.85f * T_DI : TA + 0.15f;
         }
 
@@ -2126,7 +2136,7 @@ namespace PokiClash
 
         // chiêu chỉ phát ở khung trúng (không có pha tụ): cú va của chiêu lao tới
         public static bool NuocAtHit(string kind) => kind == "n_va" || kind == "n_la_va" || kind == "n_gai_va" || kind == "n_sat_dap" || kind == "n_sat_dap1"
-            || kind == "n_xa_chem" || kind == "n_lava_giang" || kind == "n_lava_giang1";
+            || kind == "n_xa_chem" || kind == "n_lava_giang" || kind == "n_lava_giang1" || kind == "n_muc_bung" || kind == "n_muc_bung1";
 
         // ult: chiêu cuối (tia dài hơn, mưa lâu hơn)
         public float PlayNuoc(string kind, bool ult, Vector2 casterFeet, float casterH, Vector2 mouth, Vector2 foeFeet, Vector2 foeBody, float tH,
@@ -2142,16 +2152,21 @@ namespace PokiClash
                     // 0,28 (34–56), chiêu cuối của tướng há mồm rất to (tiaTo, Thôn Kình) 2,2 × tiaTo = 0,33 casterH (44–68). Riêng từng tướng
                     // (gốc tia đo trên rig: giữa mồm Hải Đăng / Thạch Giải, đầu trượng Giông Bão, giữa hai sừng Uyên Xà; bề dày, cầu đầu nòng, tụ):
                     // NTiaNuoc (HatFbThuy.cs)
+                    // 2026-12-01 (người dùng: "đầu tia đang cụt"): Thủy Pháo của Hải Đăng có quả cầu nước đi đầu tia, vỡ lúc chạm (HatNuocDan.cs)
+                    if (ult && WId() == "ca_den") return NThuyPhaoCau(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);
                     return NTiaNuoc(ult, casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);
                 case "n_cau": return NCauNuoc(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead); // 2026-11-19: Thạch Giải ợ cầu ở giữa mồm, không tụ, cầu × 1,6 (HatFbThuy.cs)
                 case "n_bong": return NBong(mouth, foeBody, foeFeet, tH, lead);
                 case "n_luoi": return NLuoi(mouth, foeBody, foeFeet, tH, lead);
                 case "n_thuong": return NThuong(casterFeet, casterH, foeBody, foeFeet, tH, lead, ult ? 8 : 6);
-                case "n_dan": return NDan(mouth, foeBody, foeFeet, tH, lead);
-                case "n_ngoc": return NNgoc(mouth, foeBody, foeFeet, tH, lead);
-                case "n_muc": return NNgoc(mouth, foeBody, foeFeet, tH, lead, true);
+                // 2026-12-01: đạn / ngọc / bóng mực thành cầu nước có đuôi kiểu Tí Tách (HatNuocDan.cs; không có lưới shader thì về bản cũ)
+                case "n_dan": return NDanGay(casterH, mouth, foeBody, foeFeet, tH, lead);                       // Giông Bão, đòn thường
+                case "n_ngoc": return NNgocCau(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);         // Sò Ngoạm: cầu nước ngậm ngọc trai
+                case "n_muc": return NMucCau(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);           // Bát Trảo: bóng mực tím có đuôi
+                case "n_muc_bung1": return NMucBung(casterFeet, foeBody, foeFeet, tH, 3);                      // Trảo Nhi: chiêu cuối, 3 bạch tuộc con nổ mực
+                case "n_muc_bung": return NMucBung(casterFeet, foeBody, foeFeet, tH, 6);                       // Bát Trảo: chiêu cuối, 6 bạch tuộc con nổ mực
                 case "n_song": return NSong(casterFeet, casterH, foeFeet, tH, lead);
-                case "n_hl_bao": return NHaiLongBao(casterFeet, casterH, foeFeet, tH, lead); // Hải Long dạng 1: bão lốc + sét, bỏ sóng (2026-11-29, HatFbThuy.cs)
+                case "n_hl_bao": return NHlBao(casterFeet, casterH, foeFeet, tH, lead); // Hải Long dạng 1: bão lốc + sét, bỏ sóng (2026-11-29); 2026-12-01 mây đen + sét có tiếng (HatHaiLongTia.cs)
                 case "n_mua": return NMua(foeFeet, tH, lead, ult ? 1.3f : 1.15f);
                 case "n_xoay": return NXoay(foeFeet, tH, lead);
                 case "n_voi": return NVoi(foeFeet, tH, lead);
@@ -2166,18 +2181,25 @@ namespace PokiClash
                 case "n_cau_xoay": return NCauXoay(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);   // Giông Bão: cầu xoáy từ đầu trượng
                 case "n_mua_giong": return NMuaGiong(casterFeet, casterH, foeBody, foeFeet, tH, lead);        // Giông Bão: mưa giông, cột thác dội, sét
                 case "n_song_than": return NSongThan(casterFeet, casterH, mouth, foeFeet, tH, lead);          // Thôn Kình: luồng nước tuôn từ miệng thành sóng thần
-                case "n_dao_lien": return NDaoLien(casterFeet, foeBody, foeFeet, tH, lead); // Viêm Đao: chém lửa liên hoàn (Chém nước đổi bảng lửa), nổ lớn ở cú bổ
+                case "n_dao_lien": return NDaoLien(casterFeet, foeBody, foeFeet, tH, lead); // Viêm Đao (HatDao.cs): lao tới, bảy nhát chém lửa, bổ kết nổ lớn + dung nham
+                case "n_dao_lien1": return NDaoLien(casterFeet, foeBody, foeFeet, tH, lead, 0.8f); // Viêm Đao Nhi (dạng 1): như trên, nhẹ hơn
+                case "n_dao_trao": return NDaoTrao(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Viêm Đao, chiêu mana (2026-12-01): gồng đao bốc lửa, bổ cắm đất, nứt chạy tới, dung nham trào
+                case "n_dao_trao1": return NDaoTrao(casterFeet, casterH, foeFeet, foeBody, tH, lead, 0.8f); // Viêm Đao Nhi (dạng 1)
                 case "n_cau_ma": return NCauMa(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);      // Thôn Kình: triệu hồi cầu ma thủy ở thân đối thủ rồi nổ
                 case "n_thuy_xa": return NThuyXa(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);    // Uyên Xà: rắn nước trườn từ sừng tới ngoạm
                 case "n_xa_chem": return NXaChem(casterFeet, foeBody, foeFeet, tH);                          // Uyên Xà: ba nhát chém nước lúc đuôi quất trúng
-                case "n_bao_xoay": return NBaoXoay(foeFeet, tH, lead, false);                                 // Hàn Ngạc Vương: siêu bão xoáy
-                case "n_bao_xoay1": return NBaoXoay(foeFeet, tH, lead, true);                                 // Ngạc Nhi: bão xoáy nhẹ
+                case "n_bao_xoay": return NBaoXoay(casterFeet, casterH, mouth, foeFeet, tH, lead, false);     // Hàn Ngạc Vương: siêu bão xoáy + cầu nước từ cánh
+                case "n_bao_xoay1": return NBaoXoay(casterFeet, casterH, mouth, foeFeet, tH, lead, true);     // Ngạc Nhi: bão xoáy nhẹ + cầu nước từ cánh
                 case "n_loat_cau": return NLoatCau(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);  // Hải Long: mỗi đầu nhả một cầu nước
                 case "n_loat_tia": return NLoatTia(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead);  // Hải Long: mỗi đầu bắn một tia Water Laser (HatHaiLongTia.cs)
                 case "n_la": return NLa(mouth, foeBody, foeFeet, tH, lead); // bộ Mộc (HatMoc.cs): phun lá
                 case "n_la_va": return NLaVa(foeBody, foeFeet, tH); // cú húc: lá vỡ tung lúc chạm
                 case "n_gai": return HasGai ? NGai(casterFeet, casterH, foeFeet, foeBody, tH, lead) : NLa(mouth, foeBody, foeFeet, tH, lead); // gồng gai: gai trồi từ đất
-                case "n_gai_va": return HasGai ? NGaiVa(foeBody, foeFeet, tH) : NLaVa(foeBody, foeFeet, tH); // quả cầu gai tông: gai gãy văng
+                case "n_gai_va": return HasGai ? NGaiVa(foeBody, foeFeet, tH, casterFeet) : NLaVa(foeBody, foeFeet, tH); // Cầu Gai: quả cầu gai tông: gai gãy văng, xương rồng trồi (2026-12-01)
+                case "n_day_quat": return NDayQuat(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Long Vuốt (HatLongVuot.cs, 2026-12-01): nhiều dây leo gai trồi quanh đối thủ, uốn như xúc tu, quật liên tục
+                case "n_day_quat1": return NDayQuat(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Long Vuốt dạng 1: bốn dây, ngắn hơn
+                case "n_lv_nen": return NLvNen(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1f); // Long Vuốt: chiêu cuối nhảy cao nện quả cầu dây leo: đất đá bắn ra, cầu vỡ lá
+                case "n_lv_nen1": return NLvNen(casterFeet, casterH, foeFeet, foeBody, tH, lead, 0.75f); // Long Vuốt dạng 1: cầu nhỏ, nhẹ hơn
                 case "n_da_va": return NDaVa(foeBody, foeFeet, tH, lead); // Gạc Đá (HatDa.cs): hai tảng tay nện trúng, đá vụn + bụi
                 case "n_cau_la": return NCauLa(casterFeet, casterH, foeFeet, foeBody, tH, lead); // tụ cầu năng lượng (gió, lá bị hút vào), ném, nổ lá
                 case "n_cau_tia": return NCauTia(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead); // Lộc Phong (HatLoc.cs): tụ cầu nhỏ giữa hai gạc rồi bắn tia
@@ -2193,12 +2215,14 @@ namespace PokiClash
                 case "n_thach_roi1": return NThachRoi(casterFeet, casterH, foeFeet, foeBody, tH, lead, 0.78f); // dạng 1 (Điểu Nhi): tảng nhỏ hơn
                 case "n_tru_dap": return NTruDap(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Cổ Vương (HatCoVuong.cs, suất hat_de đảo Thổ), đòn đánh thường dạng 2: lao tới đập cột xuống đầu đối thủ
                 case "n_vuong_huc": return NVuongHuc(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Cổ Vương Nhi, đòn đánh thường dạng 1: lao húc chóp vương miện
-                case "n_re_troi": return HasGai ? NReTroi(casterFeet, casterH, foeFeet, foeBody, tH, lead) : NLa(mouth, foeBody, foeFeet, tH, lead); // Cổ Vương: cắm cột / nện tay, rễ trồi dọc đất tới đối thủ rồi quấn
+                case "n_re_troi": return NReTroi(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Cổ Vương: cắm cột / nện tay, dãy khối đất bật lên tới đối thủ, khối cuối húc (2026-12-01: khối đất mảng liền, không cần ảnh gai)
+                case "n_re_troi1": return NReTroi(casterFeet, casterH, foeFeet, foeBody, tH, lead, 0.8f); // Cổ Vương Nhi: bốn khối nhỏ hơn
                 case "n_tru_giang": return NTruGiang(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Cổ Vương: lá hút vào lõi, cột khổng lồ (mảnh của rig) giáng xuống đối thủ, rễ trồi
                 case "n_tru_giang1": return NTruGiang(casterFeet, casterH, foeFeet, foeBody, tH, lead, 0.6f); // Cổ Vương Nhi: cột nhỏ giáng xuống
                 case "n_giac_dam": return NGiacDam(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Giác Mộc (HatGiac.cs), đòn đánh thường: dậm chân, đất nứt chạy tới đối thủ
                 case "n_giac_tia": return NGiacTia(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead); // Giác Mộc: tụ cầu ở đỉnh sừng rồi cúi đầu bắn tia
                 case "n_giac_tim": return NGiacTim(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Giác Mộc: mở ngực, tim rực sáng bắn tia lớn
+                case "n_giac_tim1": return NGiacTim(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Giác Mộc Non (dạng 1): chỗ tim, cỡ lõi riêng
                 case "n_rong_dam": return NRongDam(casterFeet, casterH, foeFeet, foeBody, tH, lead); // rồng trúc (HatRong.cs), đòn đánh thường: dậm chân, địa chấn, sét giáng
                 case "n_rong_gam": return NRongGam(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead); // rồng trúc: gầm, sóng âm
                 case "n_rong_van": return NRongVan(casterFeet, casterH, foeFeet, foeBody, tH, lead); // rồng trúc: chiêu cuối Vạn Diệp
@@ -2206,9 +2230,13 @@ namespace PokiClash
                 case "n_kiem_ao": return NKiemAo(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Voọc Tướng: ảo ảnh chém để lại sẹo, tra kiếm thì các vết nổ lại
                 case "n_cau_lan": return NCauLan(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Nham Thần (HatNham.cs): chiêu cuối cuộn thành cầu lửa lăn tông, bật về
                 case "n_nham_va": return NNhamVa(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Nham Thần, đòn đánh thường: lao tới vả từ trên xuống đầu
+                case "n_nham_phun": return NNhamPhun(casterFeet, casterH, mouth, foeFeet, foeBody, tH, lead); // Nham Thần, chiêu mana (2026-12-01): tụ cầu lửa trong họng, phun lửa hai lớp, sóng nhiệt, tàn, khói than
+                case "n_nham_phun1": return NNhamPhun(casterFeet, casterH, mouth, foeFeet, foeBody, tH, lead, 0.75f); // Nham Con (dạng 1): luồng mảnh hơn, ít hạt hơn
                 case "n_cau_sung": return NCauSung(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Hỏa Quy (HatRua.cs): chiêu cuối, lửa trên lưng bị hút vào cầu lửa trên mũi sừng, hất sừng phóng cầu
                 case "n_cau_sung1": return NCauSung(casterFeet, casterH, foeFeet, foeBody, tH, lead, true); // Hỏa Quy dạng 1 (rùa non): cầu nhỏ, ba dải lửa, mũi sừng ngắn
                 case "n_dat_dam": return NDatDam(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Viêm Dũng (HatDat.cs), chiêu mana: lao tới đâm, chém liên hoàn, dung nham trào ở nhát bổ kết
+                case "n_dat_kiem": return NDatKiem(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Viêm Dũng, chiêu cuối (2026-12-01): năm kiếm của rig xoay mũi, phóng kéo vệt lửa, nổ
+                case "n_dat_kiem1": return NDatKiem(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Viêm Dũng Nhi (dạng 1)
                 case "n_nui_huc": return NNuiHuc(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Hỏa Sơn Long (HatNuiLua.cs), đòn đánh thường: lao tới húc
                 case "n_nui_cau": return NNuiCau(casterFeet, casterH, mouth, foeFeet, foeBody, tH, lead); // Hỏa Sơn Long: há mồm tụ cầu lửa rồi bắn
                 case "n_nui_cau1": return NNuiCau(casterFeet, casterH, mouth, foeFeet, foeBody, tH, lead, 1); // dạng 1 (Hỏa Sơn Nhi)
@@ -2217,6 +2245,11 @@ namespace PokiClash
                 case "n_nui_ten2": return NNuiTen(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // dạng 2 (Hỏa Sơn Thú): 12 phát từ năm tháp ống và núi lửa chính
                 case "n_nui_cau2": return NNuiCau(casterFeet, casterH, mouth, foeFeet, foeBody, tH, lead, 2); // dạng 2 (Hỏa Sơn Thú)
                 case "n_ho_va": return NHoVa(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Bạch Viêm Hổ (HatHo.cs), đòn đánh thường: vả, ba vệt vuốt lửa
+                case "n_cung_ban": return NCungBan(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Hỏa Cung (HatCung.cs, 2026-12-01), đòn thường: một mũi tên do game lái, vệt lửa, găm, nổ
+                case "n_cung_tam": return NCungTam(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Hỏa Cung: ba mũi tên xoè, trúng so le
+                case "n_cung_tam1": return NCungTam(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Hỏa Cung Nhi (dạng 1): ba mũi tên, nổ nhẹ hơn
+                case "n_cung_hoa": return NCungHoa(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Hỏa Cung: chiêu cuối ba phát nhanh, nhảy tụ lửa, mũi tên lửa xuyên thân, nổ lớn nhiều lớp
+                case "n_cung_hoa1": return NCungHoa(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Hỏa Cung Nhi: chiêu cuối nhẹ hơn
                 case "n_ho_gam": return NHoGam(casterFeet, casterH, mouth, foeBody, foeFeet, tH, lead); // Bạch Viêm Hổ: gầm, sóng xung kích + sóng nhiệt
                 case "n_ho_anh": return NHoAnh(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Bạch Viêm Hổ: chiêu cuối, màn âm bản, 12 lượt lướt chém để lại sẹo lửa rồi nổ
                 case "n_ho_anh1": return NHoAnh(casterFeet, casterH, foeFeet, foeBody, tH, lead, 6, 0.8f); // dạng 1 (Viêm Hổ Nhi): 6 lượt, nổ nhẹ hơn
@@ -2271,12 +2304,12 @@ namespace PokiClash
                 case "n_robot_ban": return NRobotBan(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thần Cơ, đòn đánh thường
                 case "n_robot_cau1": return NRobotCau(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Thần Cơ Nhi: tụ cầu năng lượng to giữa hai tay giơ cao, ném xuống đầu đối thủ
                 case "n_robot_cau": return NRobotCau(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thần Cơ: cầu to, nổ rất lớn
-                case "n_robot_ten1": return NRobotTen(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Thần Cơ Nhi: chiêu cuối mở giáp ngực, 7 tên lửa tầm nhiệt (bản nhẹ)
-                case "n_robot_ten": return NRobotTen(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thần Cơ: chiêu cuối 7 tên lửa tầm nhiệt bay cong ngẫu nhiên, nổ lớn
+                case "n_robot_ten1": return NRobotTen(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Thần Cơ Nhi: chiêu cuối mở giáp ngực, 3 loạt × 7 tên lửa tầm nhiệt (bản nhẹ)
+                case "n_robot_ten": return NRobotTen(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thần Cơ: chiêu cuối 3 loạt × 7 tên lửa tầm nhiệt bay cong ngẫu nhiên, nạp đạn giữa loạt, nổ lớn
                 case "n_phao_ban1": return NPhaoBan(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Pháo Giáp Nhi (HatPhao.cs), đòn thường: nâng nòng bắn một quả đạn sắt vòng cung, nổ lửa
                 case "n_phao_ban": return NPhaoBan(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Pháo Giáp, đòn thường
-                case "n_phao_mua1": return NPhaoMua(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Pháo Giáp Nhi: 5 quả lên trời, mỗi quả tách 2 tên lửa nhỏ homing lao xuống
-                case "n_phao_mua": return NPhaoMua(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Pháo Giáp: 5 quả lên trời, mỗi quả tách 3 tên lửa nhỏ homing lao xuống, nổ lớn
+                case "n_phao_mua1": return NPhaoMua(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Pháo Giáp Nhi: 5 quả bay vòng cung, nổ giữa trời, mỗi quả nở 2 tên lửa nhỏ homing
+                case "n_phao_mua": return NPhaoMua(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Pháo Giáp: 5 quả bay vòng cung, nổ giữa trời, mỗi quả nở 3 tên lửa nhỏ homing, nổ lớn
                 case "n_phao_cau1": return NPhaoCau(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Pháo Giáp Nhi: chiêu cuối gồng tụ cầu năng lượng ở họng pháo, bắn, giật điện (bản nhẹ)
                 case "n_phao_cau": return NPhaoCau(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Pháo Giáp: chiêu cuối gồng tụ cầu năng lượng rất lớn, bắn, nổ rất lớn, giật điện
                 case "n_vua_an1": return NVuaAn(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Nhật Hoàng Tử (HatVua.cs), đòn thường "Nhật Ấn": nện trượng, đường lửa dọc đất, ấn + cột năng lượng (bản nhẹ)
@@ -2309,9 +2342,11 @@ namespace PokiClash
                 case "n_long_vuot": return NLongVuot(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Sa Long (HatTho.cs), đòn thường: lao chém vuốt
                 case "n_long_luoi": return NLongLuoi(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Sa Long: ba lưỡi cát trăng khuyết
                 case "n_long_cot": return NLongCot(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Sa Long: chiêu cuối nện đất, cột sa thạch trồi ba nhịp
-                case "n_vien_dam": return NVienDam(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Sơn Viên (HatTho.cs), đòn thường: liên hoàn ba đấm
-                case "n_vien_chan": return NVienChan(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Sơn Viên: nện đất, sóng chấn gai đá
-                case "n_vien_tang": return NVienTang(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Sơn Viên: chiêu cuối tụ tảng đá khổng lồ, bốn tay ném
+                case "n_vien_dam": return NVienNhay(casterFeet, casterH, foeFeet, foeBody, tH, lead); // Sơn Viên (HatVien.cs, bản 2 2026-12-01), đòn thường: nhảy tới, liên hoàn ba đấm, nhảy về
+                case "n_vien_chan": return NVienChan2(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Sơn Viên dạng 2: nện đất, sóng chấn gai đá hai hàng, cụm gai bùng + dư chấn
+                case "n_vien_chan1": return NVienChan2(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Sơn Viên dạng 1: như trên, nhỏ hơn
+                case "n_vien_tang": return NVienTang2(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Sơn Viên dạng 2: tụ tảng đá khổng lồ, nện xé đá, bốn tay vụt ném, vỡ
+                case "n_vien_tang1": return NVienTang2(casterFeet, casterH, foeFeet, foeBody, tH, lead, 1); // Sơn Viên dạng 1: như trên, tảng nhỏ hơn
                 case "n_giap_huc2": return NGiapHuc(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thạch Giáp dạng 2 (HatTho.cs): lao húc nặng
                 case "n_giap_soi2": return NGiapSoi(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thạch Giáp dạng 2: ba cụm pha lê của rig găm
                 case "n_giap_mua2": return NGiapMua(casterFeet, casterH, foeFeet, foeBody, tH, lead, 2); // Thạch Giáp dạng 2: mưa pha lê dày, mảnh to
@@ -2377,6 +2412,9 @@ namespace PokiClash
                 "n_song_than" => 0.45f,
                 "n_thuy_xa" => 0.2f,
                 "n_dao_lien" => 0.32f,
+                "n_dao_lien1" => 0.32f,
+                "n_dao_trao" => 0.12f,  // đao cắm đất giữ thêm (clip tự giữ tới 1,60) cho vết nứt chạy tới và dung nham trào dưới đao đang cắm
+                "n_dao_trao1" => 0.12f,
                 "n_cau_ma" => 0.6f,     // cầu prefab gốc giữ 0,5 s sau khung há rồi mới nổ
                 "n_bao_xoay" => 1.2f,
                 "n_bao_xoay1" => 1.2f,
@@ -2386,9 +2424,11 @@ namespace PokiClash
                 "n_cau_tia" => 0.88f + 0.05f,
                 "n_giac_tia" => 0.88f + 0.05f,
                 "n_giac_tim" => 1.0f + 0.05f,
+                "n_giac_tim1" => 1.0f + 0.05f,
                 "n_rong_gam" => RongGamDur + 0.04f,
                 "n_kim_sat" => 0.3f,
                 "n_kim_sat1" => 0.25f,
+                "n_cau_lan" => -NhamTuaBu - 0.02f, // Nham Thần: sân tua đoạn quả cầu xoay (TuaNham) nên khung chạm tới sớm hơn lead trên đồng hồ sân; bù (dư 0,02 s) để clip không bị ghìm ở khung chạm
                 _ => 0,
             };
     }

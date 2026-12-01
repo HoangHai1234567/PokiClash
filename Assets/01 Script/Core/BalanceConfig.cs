@@ -256,6 +256,7 @@ namespace PokiClash.Core
         public int benchMana;
         public int maxMana;
         public int maxRage;
+        public int ragePerTurn; // nộ tướng đang ra sân nhận đầu mỗi lượt (2026-12-01)
         public int rageOnAttack;
         public double rageOnHit; // nộ nhận thêm = phần máu mất / máu tối đa × số này
 
@@ -405,6 +406,7 @@ namespace PokiClash.Core
                 benchMana = J.Int(o, "benchMana"),
                 maxMana = J.Int(o, "maxMana"),
                 maxRage = J.Int(o, "maxRage"),
+                ragePerTurn = J.Int(o, "ragePerTurn"),
                 rageOnAttack = J.Int(o, "rageOnAttack"),
                 rageOnHit = J.Num(o, "rageOnHit"),
                 critBase = J.Num(o, "critBase"),

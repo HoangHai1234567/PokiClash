@@ -27,6 +27,10 @@ KHUNG = r'''// Bộ QUỶ XÍCH (2026-11-16, quỷ béo mặc giáp, móc nối 
 //   quy_xich_2_tt_xich_<1|2>.png), nóng đỏ dần, lửa liếm vòng xích, xích căng cháy; `cot_lua`: CỘT LỬA rất to bốc từ chân đối thủ (cao tới gần
 //   mép trên màn, tối đa 2,4 lần thân), vòng lửa + khe nứt dưới đất, khói đen ở đỉnh, than; bốn nhịp `chay`: nổ lửa trên thân; `tha`: vòng
 //   xích rơi, lửa dọc xích tắt dần theo xích rút về, khói.
+//   2026-12-01 (người dùng thử ở màn thử chiêu SkillLab: "lúc trói kẻ thù bằng xích, lửa phải to hơn, nhiều hơn"; dạng 2 sinh thêm lốc xoáy
+//   lửa): vòng xích quấn tới đâu lửa BÙNG tới đó (XqVongLuaBung), lửa liếm vòng to dần theo độ nóng, lửa leo hai bên thân, lửa chạy dọc xích
+//   dày hơn, cột lửa rộng hơn (thêm hai cụm hai bên), nhịp đốt to hơn (nhịp cuối dạng 2 là quả nổ lớn); dạng 2 thêm LỐC XOÁY LỬA quấn đối
+//   thủ từ lúc trói tới khi thả (XqLocLua: khung "loc_lua" của bộ Hỏa, như HatFbHoa.HoaFbLoc).
 // Điểm trên rig (đầu móc khi quay, ba điểm giữa xích dài, chỗ xích nối tay) là bảng số đo theo khung 30 / giây (phần của chiều cao KHAI cho
 // game, x về phía trước, y lên): đổi clip hay tỉ lệ rig thì đo lại và sinh lại file này (ArtGen/Spine/quy_xich_hat_cs.py). FILE SINH TỰ ĐỘNG.
 using System.Collections.Generic;
@@ -70,7 +74,8 @@ namespace PokiClash
         {
             string key = "quy_xich_2_tt_xich_" + i;
             if (xqAnh.TryGetValue(key, out var s) && s) return s;
-            s = Resources.Load<Sprite>("quy_xich_2/" + key);
+            s = PokiClash.Game.ContentPacks.Get<Sprite>(key); // tướng trong gói tải sau (GD_Claude/27)
+            if (!s) s = Resources.Load<Sprite>("quy_xich_2/" + key);
             xqAnh[key] = s;
             return s;
         }
@@ -222,46 +227,78 @@ namespace PokiClash
                 else XqLiem(Vector2.Lerp(a, dau, U(0.05f, 1f)), manh, Front);
             });
             // 4. trói: vòng xích quấn thân đối thủ, lửa liếm vòng, xích căng cháy
+            // 2026-12-01 (người dùng: "lúc trói kẻ thù bằng xích, lửa phải to hơn, nhiều hơn"): xích quấn tới đâu lửa bùng tới đó, lửa liếm vòng
+            // to dần theo độ nóng của xích (đỉnh lúc cột lửa bốc), lửa leo hai bên thân, lửa chạy dọc xích dày hơn; dạng 2 thêm lốc xoáy lửa
+            bool d2 = dang == 2;
             At(XqSTroi * k, () =>
             {
-                Shake?.Invoke(0.4f * manh);
+                Shake?.Invoke(0.45f * manh);
                 KmNhip(0.8f);   // trói: nhịp trúng phụ trước cú đốt chính
-                KmNo(dich, foeFeet, tH, 0.45f * manh, "luat", dir);
+                KmNo(dich, foeFeet, tH, 0.49f * manh, "luat", dir);   // dưới 0,5: không thêm vệt cháy (cột lửa đã có)
                 XqVongXich(dich, foeFeet.y, tH, manh, (XqSTha - XqSTroi) * k, (XqSCot - XqSTroi) * k);
+                XqVongLuaBung(dich, tH, manh, d2 ? 7 : 5);
             });
+            // LỐC XOÁY LỬA (dạng 2): mọc ngay sau lúc trói, xoáy suốt lúc cột lửa cháy, tàn khi vòng xích rơi
+            if (d2) At((XqSTroi + 0.1f) * k, () => XqLocLua(foeFeet, tH, (XqSTha + 0.3f - XqSTroi - 0.1f) * k));
             float rx = 0.44f * tH * Mathf.Sqrt(manh), ry = 0.12f * tH;
-            // lửa liếm vòng xích: lưỡi chữ S liền khối có giọt tách (KmLuaS; ảnh chưa nhập thì lưỡi cũ)
-            Every(XqSTroi * k, XqSTha * k, 24 * manh, x =>
+            // lửa liếm vòng xích: lưỡi chữ S liền khối có giọt tách (KmLuaS → khung "lua_lap"; ảnh chưa nhập thì lưỡi cũ), to dần theo độ nóng;
+            // nửa trước của vòng trên chỉ ở hai bên hông (cụm rơi vào giữa ngực thì dời xuống vòng dưới, nhỏ lại) cho khỏi che mặt; nửa sau to
+            // hơn, ló ra quanh thân
+            Every(XqSTroi * k, XqSTha * k, (d2 ? 36 : 30) * manh, x =>
             {
+                float nong = SmoothStep(XqSTroi, XqSCot + 0.3f, Tc());
                 float th = U(0, 6.2832f);
-                float cy = dich.y + (rng.Next(2) == 0 ? -0.1f : 0.12f) * tH;
-                var p = new Vector2(dich.x + rx * Mathf.Cos(th), cy + ry * Mathf.Sin(th));
-                int g = Mathf.Sin(th) > 0 ? Front : Back;
-                if (KmLuaS(p, U(0.12f, 0.17f) * tH * manh, U(0.3f, 0.42f), KmLua, Th.pal, g, new Vector2(U(-10, 10), -U(20, 50)), 0.35f) == null)
-                    XqLiem(p, manh, g, 1.1f);
+                float c = Mathf.Cos(th), s = Mathf.Sin(th);
+                int g = s > 0 ? Front : Back;
+                bool tren = rng.Next(2) == 0;
+                float to = g == Back ? 1.15f : 0.85f;
+                if (g == Front && tren && Mathf.Abs(c) < 0.55f)
+                {
+                    tren = false;
+                    to = 0.7f;
+                }
+                var p = new Vector2(dich.x + rx * c, dich.y + (tren ? -0.1f : 0.12f) * tH + ry * s);
+                float h = U(0.16f, 0.24f) * tH * manh * to * (0.8f + 0.45f * nong);
+                if (KmLuaS(p, h, U(0.34f, 0.48f), KmLua, Th.pal, g, new Vector2(U(-10, 10), -U(20, 50)), 0.45f) == null)
+                    XqLiem(p, manh, g, 1.1f + 0.4f * nong);
             });
-            Every(XqSTroi * k, XqSTha * k, 26 * manh, x => XqLiem(Vector2.Lerp(Tay(Tc()), dich, U(0.05f, 0.92f)), manh, Front, 0.85f));
-            // 5. CỘT LỬA rất to + bốn nhịp đốt (nổ KR5 nhỏ, lõi sau lưng đối thủ)
+            // lửa leo hai bên thân đối thủ (giữa hai vòng xích, lệch ra hông, không đè mặt)
+            Every((XqSTroi + 0.08f) * k, XqSTha * k, (d2 ? 14 : 10) * manh, x =>
+            {
+                float sd = rng.Next(2) == 0 ? -1 : 1;
+                XqLiem(dich + new Vector2(sd * U(0.3f, 0.48f) * tH, U(-0.28f, 0.2f) * tH), manh, rng.Next(2) == 0 ? Front : Back, 1.35f);
+            });
+            // xích căng từ tay tới đối thủ: lưỡi liếm dày hơn, to hơn; tới lúc cột lửa bốc thêm lưỡi lửa trôi dọc xích về phía đối thủ
+            Every(XqSTroi * k, XqSTha * k, (d2 ? 40 : 32) * manh, x => XqLiem(Vector2.Lerp(Tay(Tc()), dich, U(0.05f, 0.92f)), manh, Front, 1.05f));
+            Every(XqSTroi * k, XqSCot * k, 12 * manh, x =>
+            {
+                var a = Tay(Tc());
+                XqVet(Vector2.Lerp(a, dich, U(0.1f, 0.8f)), (dich - a) * 2.5f, 0.9f * manh, Front);
+            });
+            // 5. CỘT LỬA rất to + bốn nhịp đốt (nổ KR5 nhỏ, lõi sau lưng đối thủ); 2026-12-01: nổ to hơn, nhịp cuối to nhất (dạng 2: quả nổ "no")
             At(XqSCot * k, () =>
             {
                 KmNhip(0.6f);
-                XqCotLua(foeFeet, tH, manh, (XqSTha - XqSCot) * k);
+                FlashScreen?.Invoke(new Color(1f, 0.85f, 0.62f, 0.18f * manh));   // một chớp ấm nhẹ lúc cột lửa bốc (cú trúng chính 0,15 s sau)
+                XqCotLua(foeFeet, tH, manh, (XqSTha - XqSCot) * k, d2);
             });
             for (int i = 0; i < 4; i++)
             {
                 int ii = i;
                 At((XqSCot + 0.15f + 0.25f * i) * k, () =>
                 {
-                    Shake?.Invoke(0.18f * manh);
-                    if (ii > 0) KmNhip(0.4f);   // nhịp đốt đầu là cú trúng chính (StageView)
-                    KmNo(dich + new Vector2(U(-0.15f, 0.15f) * tH, U(-0.2f, 0.1f) * tH), foeFeet, tH, 0.4f * manh, "luat", dir);
+                    bool cuoi = ii == 3;
+                    Shake?.Invoke((cuoi ? 0.32f : 0.2f) * manh);
+                    if (ii > 0) KmNhip(cuoi ? 0.7f : 0.45f);   // nhịp đốt đầu là cú trúng chính (StageView)
+                    float sc = cuoi ? (d2 ? 0.9f : 0.65f * manh) : 0.48f * manh;   // nhịp thường dưới 0,5: không chồng thêm vệt cháy
+                    KmNo(dich + new Vector2(U(-0.15f, 0.15f) * tH, U(-0.2f, 0.1f) * tH), foeFeet, tH, sc, "luat", dir);
                 });
             }
             // 6. thả: khói cụm bay lên tách dần, lửa dọc xích tắt dần theo xích rút về
             At(XqSTha * k, () =>
             {
-                for (int i = 0; i < 3; i++)
-                    KmKhoi(dich + new Vector2(U(-0.25f, 0.25f) * tH, -U(0.2f, 0.5f) * tH), new Vector2(U(-20, 20), -U(40, 80)), U(0.14f, 0.18f) * tH,
+                for (int i = 0; i < (d2 ? 5 : 4); i++)
+                    KmKhoi(dich + new Vector2(U(-0.3f, 0.3f) * tH, -U(0.2f, 0.55f) * tH), new Vector2(U(-20, 20), -U(40, 80)), U(0.14f, 0.19f) * tH,
                         U(1.0f, 1.3f), Back, 0.5f, 2, null, 0.4f);
             });
             Every(XqSTha * k, XqSRut * k, x => 70 * manh * (1 - x), x =>
@@ -272,6 +309,117 @@ namespace PokiClash
                 XqLiem(Vector2.Lerp(a, Vector2.Lerp(a, dich, q), U(0.05f, 1f)), manh, Front, 0.8f);
             });
             return t0;
+        }
+
+        // VÒNG LỬA BÙNG theo vòng xích (2026-12-01): mỗi vòng m cụm lửa "lua_lap" (KmLuaS) cách đều quanh elip của XqVongXich, cụm nào bùng
+        // đúng lúc mắt xích ở góc đó quấn tới (0,012 s mỗi mắt, 14 mắt một vòng); nửa trước vòng trên bỏ phần giữa ngực (không che mặt), nửa sau
+        // to hơn; vài cụm đốm lửa bắn lên
+        void XqVongLuaBung(Vector2 body, float tH, float manh, int m)
+        {
+            float rx = 0.44f * tH * Mathf.Sqrt(manh), ry = 0.12f * tH;
+            const int n = 14;
+            for (int vong = 0; vong < 2; vong++)
+                for (int j = 0; j < m; j++)
+                {
+                    float iMat = (j + U(-0.2f, 0.2f)) * n / m;
+                    float th = 6.2832f * iMat / n + vong * 0.22f;
+                    float c = Mathf.Cos(th), s = Mathf.Sin(th);
+                    int g = s > 0 ? Front : Back;
+                    if (g == Front && vong == 0 && Mathf.Abs(c) < 0.5f) continue;   // giữa ngực vòng trên
+                    var p = new Vector2(body.x + rx * c, body.y + (vong == 0 ? -0.1f : 0.12f) * tH + ry * s);
+                    float h = U(0.24f, 0.32f) * tH * manh * (g == Back ? 1.1f : 0.8f);
+                    At(0.012f * (iMat + vong * n) + 0.03f, () =>
+                    {
+                        if (KmLuaS(p, h, U(0.5f, 0.65f), KmLua, Th.pal, g, new Vector2(U(-8, 8), -U(10, 30)), 0.6f) == null) XqLiem(p, manh, g, 1.5f);
+                        if (rng.Next(3) == 0) KmDomCum(p + new Vector2(0, -0.1f * tH), new Vector2(U(-40, 40), -U(120, 200)), Th.ember, g, 3);
+                    });
+                }
+        }
+
+        // LỐC XOÁY LỬA quấn đối thủ bị trói (dạng 2, 2026-12-01; người dùng: "lúc trói ... lửa to hơn, nhiều hơn", dạng 2 sinh thêm lốc xoáy
+        // lửa). Dùng lại khung lốc lửa Blender "loc_lua" của bộ Hỏa (một lượt 2 s: mọc từ đất, xoắn, gió cuốn, tàn bay vòng, ép về trục; cách phát
+        // như HatFbHoa.HoaFbLoc) co giãn cho vừa `life`: lớp SAU đặc (sau tướng, đè lên thân cột lửa), lớp TRƯỚC cùng khung mờ 0,5 (con bị trói
+        // vẫn thấy), giãn ngang 1,5 cho phễu ôm thân; cao tới gần mép trên màn (1,15–1,75 thân). Kèm than bị hút vào chân lốc, tia lửa và đá vụn
+        // bay vòng theo phễu (nửa sau / nửa trước đổi lớp), khói than ở miệng phễu. Chưa nhập khung thì HoaFbLoc tự lùi (loc_lua_bao), không có
+        // nữa thì phễu lưỡi lửa bay vòng (như bản hạt của HatLua.Tornado).
+        void XqLocLua(Vector2 feet, float tH, float life)
+        {
+            var chan = feet + new Vector2(0, 3);
+            float h = Mathf.Min(1.75f * tH, Mathf.Max(1.15f * tH, feet.y - 22));
+            const float OM = 8.5f;
+            float R0 = 0.15f * h, R1 = 0.6f * h;
+            bool fb;
+            if (HasFb("loc_lua") && !Fbs["loc_lua"].loop)
+            {
+                float sp = FbDur("loc_lua") / Mathf.Max(0.3f, life);
+                FbH("loc_lua", chan, _ => h, Back, 25.5f, life, sp, 0, false, 0, 0.05f, 0.16f, 1, 1.5f);
+                FbH("loc_lua", chan + new Vector2(0, 2), _ => h, Front, 25.5f, life, sp, 0, false, 0, 0.05f, 0.16f, 0.5f, 1.5f);
+                fb = true;
+            }
+            else fb = HoaFbLoc(chan, h, 0, life, true, 0.5f, 1.15f, 1.55f, h, 1.2f);
+            Shake?.Invoke(0.25f);
+            KmCung(chan, 0.12f * tH, 1.0f * tH, 0.45f, Th.ring2, 0.3f, Floor, 30.4f, 0.8f);
+            // bay vòng theo phễu: góc quay đều, lên đều, bán kính nở theo độ cao; vận tốc là tiếp tuyến (cho vệt tia, ngọn lửa đúng hướng), vị trí
+            // lùi trước một bước để bước tích phân (pos += vel·dt) đưa hạt về đúng chỗ trên quỹ đạo
+            void Vong(P q, float dt, HatLua s3)
+            {
+                float a = q.ph + OM * q.age, y = q.vy * q.age, hk = Mathf.Min(1, y / h);
+                float R = q.R0 + (q.R1 - q.R0) * Mathf.Pow(hk, 0.9f);
+                var np = chan + new Vector2(R * Mathf.Cos(a), 0.3f * R * Mathf.Sin(a) - y);
+                q.vel = new Vector2(-R * Mathf.Sin(a) * OM, 0.3f * R * Mathf.Cos(a) * OM - q.vy);
+                q.pos = np - q.vel * dt;
+                q.group = Mathf.Sin(a) < 0 ? Back : Front;
+                q.hgt = hk;
+            }
+            // than bị hút vào chân lốc, xoáy theo chiều lốc, nhanh dần
+            Every(0, life * 0.75f, 20, x =>
+            {
+                float a = U(0, 6.2832f);
+                var pos = chan + new Vector2(Mathf.Cos(a) * 1.05f * tH, Mathf.Sin(a) * 0.3f * tH);
+                var tang = new Vector2(-Mathf.Sin(a), Mathf.Cos(a) * 0.3f);
+                var e = Ember(pos, (chan - pos) * 2.2f + tang * 160, 0.42f, 7, Mathf.Sin(a) > 0 ? Front : Back);
+                e.upd = (q, dt, s3) => q.vel *= 1 + 1.5f * dt;
+            });
+            // tia lửa bay vòng theo phễu
+            Every(0.12f, life - 0.25f, 16, x =>
+            {
+                var p = new P { pos = chan, life = U(0.4f, 0.6f), seed = rng.Next(2), ph = U(0, 6.28f), vy = U(1.0f, 1.6f) * h, R0 = R0, R1 = R1 * U(0.9f, 1.1f) };
+                p.upd = Vong;
+                p.col = Th.spark;
+                p.draw = (q, k, buf) => Put(buf, q.group, 40, S("streakg_" + (q.seed & 1)), q.col, q.pos, 9 * (1 - k * k), 3, VelAng(q.vel));
+                Add(p);
+            });
+            // đá vụn cuốn quanh lốc
+            Every(0.2f, life - 0.3f, 5, x =>
+            {
+                var p = new P
+                {
+                    pos = chan, life = U(0.7f, 1.0f), seed = rng.Next(4), ph = U(0, 6.28f), vy = U(0.55f, 0.9f) * h, R0 = R0 * 1.6f, R1 = R1 * 1.15f,
+                    sz = U(8, 12), spin = U(-9, 9)
+                };
+                p.upd = Vong;
+                p.draw = (q, k, buf) => Put(buf, q.group, 45, S("rock_" + (q.seed & 3)), Color.white, q.pos, q.sz * (1 - SmoothStep(0.75f, 1, k)), 1,
+                    q.ang * Mathf.Rad2Deg);
+                Add(p);
+            });
+            // khói than bốc từ miệng phễu
+            Every(0.35f, life - 0.2f, 4, x => KmKhoi(chan + new Vector2(U(-0.3f, 0.3f) * h, -0.95f * h + U(0, 14)), new Vector2(U(-25, 25), -U(50, 90)),
+                U(0.1f, 0.13f) * h, U(0.9f, 1.2f), Back, 0.6f, 2, null, 0.4f));
+            if (fb) return;
+            // chưa nhập khung lốc: phễu lưỡi lửa bay vòng (nửa trước nhỏ hơn)
+            Every(0.05f, life - 0.15f, 50, x =>
+            {
+                var q = Flame(chan, Vector2.zero, U(0.5f, 0.7f), 8, 22, "tron", Th.pal, Front, 0, 0, 1.6f, 0.12f, 0.08f);
+                Tongue(q, -0.8f, 0.6f);
+                q.ph = U(0, 6.28f);
+                q.vy = U(1.0f, 1.4f) * h;
+                q.R0 = R0;
+                q.R1 = R1 * U(0.85f, 1.05f);
+                q.upd = Vong;
+                q.smokeGroup = Back;
+                q.stretchK = 700;
+                q.sizeFn = (z, k2) => (8 + 18 * z.hgt) * (z.group == Front ? 0.75f : 1) * (1 - SmoothStep(0.7f, 1, k2));
+            });
         }
 
         // VÒNG XÍCH quấn thân đối thủ: hai vòng elip mắt xích của rig (nửa sau vẽ sau tướng, nửa trước vẽ trước), quấn dần từng mắt, nóng đỏ
@@ -327,27 +475,41 @@ namespace PokiClash
 
         // CỘT LỬA rất to dưới chân đối thủ: vòng lửa + khe nứt dưới đất, nổ ở chân, cột lưỡi lửa bốc thẳng lên (lõi sau lưng đối thủ, hai mép
         // trước nhỏ hơn để không che mặt), lõi nóng giữa cột, khói đen ở đỉnh, than bay. Cao tới gần mép trên màn, tối đa 2,4 lần thân.
-        void XqCotLua(Vector2 feet, float tH, float manh, float dur)
+        // 2026-12-01 (người dùng: lửa lúc trói to hơn, nhiều hơn): vòng cung, vệt cháy, nổ chân to hơn; thêm hai cụm "lua_lap" hai bên sau lưng
+        // (cột rộng ngang hơn); mép trước dày hơn, lưỡi to hơn; than nhiều hơn. loc: dạng 2 có lốc xoáy lửa (XqLocLua) cũng nhả khói ở đỉnh nên
+        // cột bớt khói
+        void XqCotLua(Vector2 feet, float tH, float manh, float dur, bool loc)
         {
-            float rx = 0.36f * tH;
+            float rx = 0.4f * tH;
             float cao = Mathf.Clamp(feet.y - 24, 1.2f * tH, 2.4f * tH) * Mathf.Sqrt(manh);
             float v0 = Mathf.Max(380, (cao - 60) / 0.425f);
-            Shake?.Invoke(0.7f * manh);
+            Shake?.Invoke(0.75f * manh);
             // hai vòng cung dẹt KHÔNG viền nở trên đất (KR5; vòng có viền mực dày nhìn nặng, soi tờ khung 2026-11-18)
-            KmCung(feet + new Vector2(0, 2), 0.15f * tH, 1.1f * tH * manh, 0.45f, Th.ring2, 0.3f, Floor, 30.6f, 0.9f);
-            KmCung(feet + new Vector2(0, 2), 0.1f * tH, 0.75f * tH * manh, 0.6f, Th.ember, 0.3f, Floor, 31, 0.75f);
+            KmCung(feet + new Vector2(0, 2), 0.15f * tH, 1.3f * tH * manh, 0.5f, Th.ring2, 0.3f, Floor, 30.6f, 0.9f);
+            KmCung(feet + new Vector2(0, 2), 0.1f * tH, 0.9f * tH * manh, 0.65f, Th.ember, 0.3f, Floor, 31, 0.75f);
             var cr = new P { pos = feet + new Vector2(0, 2), life = dur + 0.5f, group = Floor, seed = rng.Next(4), sz = tH };
-            cr.draw = (q, k, buf) => Put(buf, Floor, 1, S("crack_" + q.seed), Color.white, q.pos, 1.4f * q.sz * 0.42f * Mathf.Min(1, q.age / 0.15f),
+            cr.draw = (q, k, buf) => Put(buf, Floor, 1, S("crack_" + q.seed), Color.white, q.pos, 1.6f * q.sz * 0.42f * Mathf.Min(1, q.age / 0.15f),
                 1 / 0.42f, 0, Mathf.Min(1, (1 - k) / 0.3f));
             Add(cr);
-            KmChay(feet + new Vector2(0, 3), 0.5f * tH, dur, 0.8f, 0.42f);
-            KmNo(feet + new Vector2(0, -0.15f * tH), feet, tH, 0.9f * manh, "luat", 0);
+            KmChay(feet + new Vector2(0, 3), 0.58f * tH, dur, 0.8f, 0.42f);
+            KmNo(feet + new Vector2(0, -0.15f * tH), feet, tH, 1.0f * manh, "luat", 0);
             // 2026-11-18 (người dùng: lửa rải rác, chưa liền, chưa mềm): thân cột là các lưỡi lửa TO chồng sát nhau sau lưng đối thủ (một khối, một
             // viền mực), ít hơn mà to hơn; mép trước chỉ vài lưỡi chữ S nhỏ ở chân (không che mặt); giọt lửa tách khỏi ngọn; đỉnh cột là khói CỤM
             // than đáy ánh lửa (tách cụm rồi mới mờ); cụm đốm nhỏ thay đốm lẻ to
             // khung vẽ sẵn (2026-11-19): thân cột là ba khung lửa lặp "lua_lap" chồng nhau sau lưng (KmCotLuaFb, HatFbKim.cs) thay ~90 lưỡi rời;
             // mép trước (KmLuaS), nổ chân (KmNo), khói đỉnh (KmKhoi) cũng ra khung; chưa nhập ảnh thì lưỡi lửa dưới
-            if (!KmCotLuaFb(feet, cao, dur))
+            if (KmCotLuaFb(feet, cao, dur))
+            {
+                // hai cụm lửa hai bên sau lưng đối thủ, thấp hơn cụm giữa, mọc ngay sau cụm đáy: thân cột rộng ngang hơn (ló ra hai bên thân)
+                for (int i = 0; i < 2; i++)
+                {
+                    float sd = i == 0 ? -1 : 1;
+                    float tre = 0.05f + 0.04f * i;
+                    At(tre, () => KmFbMoc("lua_lap", feet + new Vector2(sd * U(0.26f, 0.32f) * tH, 4 - 0.1f * cao), U(0.42f, 0.5f) * cao, dur + 0.1f - tre,
+                        Back, 20.6f, 0.18f, 0.35f, 0.5f, sd < 0, 1.06f));
+                }
+            }
+            else
             {
                 Every(0, dur, x => 64 * manh * (1 - 0.3f * x), x =>
                 {
@@ -365,22 +527,22 @@ namespace PokiClash
                     Tongue(q, 1, 0.75f);
                 });
             }
-            Every(0.04f, dur, 9 * manh, x =>
+            Every(0.04f, dur, 13 * manh, x =>
             {
                 float sd = rng.Next(2) == 0 ? -1 : 1;
                 var chan = feet + new Vector2(sd * rx * U(0.55f, 0.95f), U(2, 8));
-                if (KmLuaS(chan, U(0.2f, 0.28f) * tH * manh, U(0.34f, 0.48f), KmLua, Th.pal, Front, new Vector2(-sd * U(0, 20), -U(10, 40)), 0.6f) == null)
+                if (KmLuaS(chan, U(0.24f, 0.33f) * tH * manh, U(0.36f, 0.5f), KmLua, Th.pal, Front, new Vector2(-sd * U(0, 20), -U(10, 40)), 0.6f) == null)
                 {
                     var q = Flame(chan + new Vector2(0, -6), new Vector2(-sd * U(0, 30), -U(0.5f, 0.7f) * v0), U(0.3f, 0.42f), 8 * manh, U(16, 22) * manh, "tron",
                         Th.pal, Front, 1.6f, -380, 1.7f, 0, 0);
                     Tongue(q, 1, 0.7f);
                 }
             });
-            Every(0.1f, dur, 10 * manh, x => KmGiot(feet + new Vector2(U(-0.25f, 0.25f) * tH, -cao * U(0.55f, 0.95f)), new Vector2(U(-40, 40), -U(160, 260)),
+            Every(0.1f, dur, 12 * manh, x => KmGiot(feet + new Vector2(U(-0.25f, 0.25f) * tH, -cao * U(0.55f, 0.95f)), new Vector2(U(-40, 40), -U(160, 260)),
                 U(6, 9) * manh, KmLua, Back));
-            Every(0.15f, dur + 0.3f, 6 * manh, x => KmKhoi(feet + new Vector2(U(-0.25f, 0.25f) * tH, -cao * U(0.85f, 1.05f)),
+            Every(0.15f, dur + 0.3f, (loc ? 4 : 7) * manh, x => KmKhoi(feet + new Vector2(U(-0.25f, 0.25f) * tH, -cao * U(0.85f, 1.05f)),
                 new Vector2(U(-30, 30), -U(60, 110)), U(0.16f, 0.21f) * tH * manh, U(1.0f, 1.3f), Back, 0.8f, 2, null, 0.45f));
-            Every(0, dur, 2 * manh, x => KmDomCum(feet + new Vector2(U(-0.4f, 0.4f) * tH, -U(0.2f, 0.9f) * cao), new Vector2(U(-50, 50), -U(140, 240)),
+            Every(0, dur, 4 * manh, x => KmDomCum(feet + new Vector2(U(-0.4f, 0.4f) * tH, -U(0.2f, 0.9f) * cao), new Vector2(U(-50, 50), -U(140, 240)),
                 Th.ember, U(0, 1) < 0.5f ? Front : Back));
         }
     }

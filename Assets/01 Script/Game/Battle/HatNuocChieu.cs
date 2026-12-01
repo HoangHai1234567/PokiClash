@@ -494,7 +494,7 @@ namespace PokiClash
         }
 
         // MƯA GIÔNG (chiêu cuối; gói: RainExample + WaterGround + FallingWater): giơ gậy thì mây tụ trên đầu đối thủ (NMua), dậm gậy thì mưa trút,
-        // ba cột thác dội lần lượt (giữa trúng đối thủ, rồi hai bên), hai tia sét trong mây giông đánh xuống
+        // ba cột thác dội lần lượt (giữa trúng đối thủ, rồi hai bên), năm tia sét trong mây giông đánh xuống (2026-12-01: GbSamSet, có mây đen)
         public float NMuaGiong(Vector2 casterFeet, float casterH, Vector2 foeBody, Vector2 foeFeet, float tH, float lead)
         {
             if (!NS) return NThuong(casterFeet, casterH, foeBody, foeFeet, tH, lead, 8);
@@ -532,22 +532,9 @@ namespace PokiClash
                 NFbPhat(U(0, 1) < 0.55f ? Front : Back, 5.8f, p, v, (foeFeet.y + U(-6, 10) - p.y) / v.y, NFb.Giot, rd * 5.5f, rd * 4.5f, NAng(v), 0.35f, 0.12f, 0,
                     false, 0, 0, 0, 0.32f, null, 0.9f);
             });
-            // sét trong mây giông (khung set_danh nếu đã nhập): một phát vào đối thủ, một phát cạnh bên; chớp màn nhạt
-            if (HasFb("set_danh"))
-                for (int k = 0; k < 2; k++)
-                {
-                    bool vao = k == 0;
-                    float tk = T0 + (vao ? 0.16f : 0.68f);
-                    AtW(tk, () =>
-                    {
-                        var cham = vao ? foeFeet + new Vector2(U(-0.08f, 0.08f) * tH, 3) : foeFeet + new Vector2((U(0, 1) < 0.5f ? -1 : 1) * U(0.6f, 0.9f) * tH, U(-6, 6));
-                        cham.x = Mathf.Clamp(cham.x, 24, 536);
-                        Fb("set_danh", cham, (vao ? 1.55f : 1.35f) * tH, Front, 42, 1.4f, 0, U(0, 1) < 0.5f, null, 0.95f, -1, 1);
-                        FlashScreen?.Invoke(new Color(1, 1, 0.93f, vao ? 0.2f : 0.12f));
-                        Shake?.Invoke(vao ? 0.4f : 0.25f);
-                        if (vao) NuocPulse?.Invoke(0.55f);
-                    });
-                }
+            // sấm sét trong mưa giông (2026-12-01, người dùng: "chiêu cuối gọi thêm SẤM SÉT"): năm tia theo giờ cố định so với T0 + mây đen loé
+            // theo tia (GbSamSet, HatNuocDan.cs). Bản trước gọi Fb("set_danh") nhưng HatFlip.Fbs chưa có dòng "set_danh" nên sét chưa từng hiện
+            GbSamSet(foeBody, foeFeet, tH, T0, top.y + 0.05f * tH);
             return T0;
         }
 
@@ -1061,12 +1048,31 @@ namespace PokiClash
         // ================= Hàn Ngạc: Siêu bão xoáy =================
         // vòi rồng nước dựng dưới chân đối thủ (NVoi) + vòng xoáy lớn quanh thân (XoayO ở ba độ cao, nửa sau ở lớp sau), mảnh băng trắng bay
         // vòng quanh phễu, vệt nước bị hút xoắn từ hai bên vào chân phễu, mưa gió quất ngang; dạng 1 (nhe) ít lớp hơn
-        public float NBaoXoay(Vector2 foeFeet, float tH, float lead, bool nhe)
+        // 2026-12-01 (người dùng: "chiêu cuối EPIC hơn chút; khi tướng QUẠT CÁNH thì làm NHIỀU CẦU NƯỚC bắn ra TỪ CÁNH"): mỗi cú quạt cánh của
+        // clip skill bắn cầu nước có đuôi kiểu Tí Tách từ cánh vào bão (RvCanhCau, HatNuocDan.cs: dạng 1 9 viên, dạng 2 15 viên); vòi sụp thì
+        // nổ kết: toé lớn + cột nước trồi quanh chân (dạng 1 hai cột, dạng 2 ba cột) + chớp màn
+        public float NBaoXoay(Vector2 casterFeet, float casterH, Vector2 mouth, Vector2 foeFeet, float tH, float lead, bool nhe)
         {
             float t = NVoi(foeFeet, tH, lead);
             if (!NS) return t;
             float TA = Mathf.Max(0.12f, lead - 0.1f), T1 = TA + 1.65f;
             float sd = NSeed(), HT = Mathf.Min(1.27f * tH, foeFeet.y - 24);
+            RvCanhCau(casterFeet, casterH, mouth, foeFeet, tH, lead, nhe, HT);
+            AtW(T1 + 0.1f, () =>
+            {
+                Shake?.Invoke(nhe ? 0.5f : 0.7f);
+                FlashScreen?.Invoke(FlashW);
+                GSplash(foeFeet + new Vector2(0, -0.45f * tH), nhe ? 1.0f : 1.25f, foeFeet.y, tH, Front, null);
+                int nCot = nhe ? 2 : 3;
+                for (int j = 0; j < nCot; j++)
+                {
+                    float s = j == 2 ? 0 : (j == 0 ? -1 : 1);
+                    var p = foeFeet + new Vector2(s * U(0.6f, 0.8f) * tH, j == 2 ? -10 : U(-2, 6));
+                    p.x = Mathf.Clamp(p.x, 24, 536);
+                    GCotPhun(p, (j == 2 ? 1.05f : 0.85f) * tH);
+                }
+                NuocPulse?.Invoke(0.7f);
+            });
             int nTang = nhe ? 2 : 3;
             for (int k = 0; k < nTang; k++) // vòng xoáy lớn quanh phễu: mỗi tầng hai nửa (sau / trước)
             {

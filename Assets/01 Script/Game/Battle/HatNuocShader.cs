@@ -138,7 +138,8 @@ namespace PokiClash
         }
 
         // dải theo nPts (toạ độ sân) với nửa bề rộng nHw (đơn vị sân) đã điền; đổi sang UI tại chỗ
-        void NStripFlush(int g, float layer, float head, float tail, float seed, float a = 1, float foam = 0)
+        // pal (2026-12-01): bảng màu shader (0 nước lam như cũ; HatNuocFx.PalMuc mực tím)
+        void NStripFlush(int g, float layer, float head, float tail, float seed, float a = 1, float foam = 0, int pal = 0)
         {
             var f = nfx[g];
             if (!f || nPts.Count < 2) return;
@@ -147,7 +148,7 @@ namespace PokiClash
                 nPts[i] = StageView.P(nPts[i]);
                 nHw[i] *= NK;
             }
-            f.Strip(layer, nPts, nHw, NA(a), head, tail, T, seed, SangXY, foam);
+            f.Strip(layer, nPts, nHw, NA(a), head, tail, T, seed, SangXY, foam, pal);
         }
 
         P NP(int g, float life, Action<P, float> draw, Vector2 pos = default)
@@ -159,11 +160,12 @@ namespace PokiClash
 
         // ================= mảnh =================
         // giọt nước tròn (giãn theo vận tốc), rơi theo trọng lực, co dần
-        P NGiot(Vector2 pos, Vector2 vel, float r, int g, float life, float grav = 900, float ground = float.NaN, int tone = -1)
+        // pal (2026-12-01): bảng màu (0 nước lam như cũ; HatNuocFx.PalMuc giọt mực tím)
+        P NGiot(Vector2 pos, Vector2 vel, float r, int g, float life, float grav = 900, float ground = float.NaN, int tone = -1, int pal = 0)
         {
             int tn = tone >= 0 ? tone : rng.Next(3) == 0 ? 0 : rng.Next(1, 3);
             var p = new P { pos = pos, vel = vel, acc = new Vector2(0, grav), life = Mathf.Max(0.05f, life), group = g, ground = ground };
-            p.draw = (q, k, buf) => NDot(q.group, 6 + k * 0.01f, q.pos, r * (1 - k * k), tn, 1, q.vel);
+            p.draw = (q, k, buf) => NDot(q.group, 6 + k * 0.01f, q.pos, r * (1 - k * k), tn, 1, q.vel, pal);
             return Add(p);
         }
 
@@ -667,7 +669,7 @@ namespace PokiClash
         }
 
         // vệt nước bị hút xoắn vào đầu nòng (thay nét PutVet trong Gather): dải thon theo vận tốc, hiện dần
-        void NGatherVe(P z, float k, float sp)
+        void NGatherVe(P z, float k, float sp, int pal = 0)
         {
             float g = Mathf.Min(1, k / 0.25f);
             float th = z.sz * (0.55f + 0.45f * g), len = th * Mathf.Clamp(sp / 110, 1.8f, 5);
@@ -681,7 +683,7 @@ namespace PokiClash
                 nPts.Add(z.pos - d * (len * (1 - s)));
                 nHw.Add(0.5f * th * Mathf.Max(0.08f, Mathf.Pow(s, 0.8f)) * (s > 0.85f ? (1 - s) / 0.15f * 0.6f + 0.4f : 1));
             }
-            NStripFlush(z.group, 4.5f, 1.3f, -0.2f, z.seed * 3.3f, g, z.big ? 0.62f : 0);
+            NStripFlush(z.group, 4.5f, 1.3f, -0.2f, z.seed * 3.3f, g, z.big ? 0.62f : 0, pal);
         }
     }
 }

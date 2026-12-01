@@ -317,7 +317,7 @@ namespace PokiClash.Core
         {
             P(Balls, Loc.T("Vòng chơi"), Loc.T("Thắng ải để có bi. Thả bi vào Máy Bi để có kinh nghiệm và rương. Lên cấp, nâng tướng, rồi đánh ải khó hơn.")),
             P(RunQueue, Loc.T("Lượt đánh"), Loc.T("Mỗi lượt chọn 5 lần, mỗi lần 1 trong 3 thẻ. Thẻ xếp hàng, chạy lần lượt cuối lượt, rồi tướng đánh thường. Bạn luôn đi trước.")),
-            P(Ult, Loc.T("Chiêu và Tuyệt kỹ"), Loc.T("Mana +20 mỗi lượt. Chiêu tốn mana, ra đòn ngay, mỗi lượt một lần. Nộ tăng khi đánh và khi bị đánh; đầy 100 nộ (và đủ mana) thì Tuyệt kỹ thay cú đánh thường.")),
+            P(Ult, Loc.T("Chiêu và Tuyệt kỹ"), Loc.T("Mana +20 mỗi lượt. Chiêu tốn mana, ra đòn ngay, mỗi lượt một lần. Nộ +10 mỗi lượt, tăng thêm khi đánh và khi bị đánh; đầy 100 nộ (và đủ mana) thì Tuyệt kỹ thay cú đánh thường.")),
             P(Counter, Loc.T("Khắc hệ"), Loc.T("Thủy khắc Hỏa, Hỏa khắc Kim, Kim khắc Mộc, Mộc khắc Thổ, Thổ khắc Thủy. Khắc địch: đánh ×1,5, chịu đòn ×0,75. Bị khắc: đánh ×0,75, chịu đòn ×1,5. Trước mỗi trận xem hệ địch, mang tướng khắc nó. Chạm vòng 5 chấm ở ô tướng để xem. Tướng đồng hành không bao giờ chịu thiệt vì hệ.")),
             P("d2", Loc.T("Hiệu ứng"), Loc.T("Bỏng, độc: mất máu đầu lượt. Hồi phục: hồi máu đầu lượt. Choáng: mất trọn lượt. Né: tránh cú đánh thường kế tiếp. Khiên: đỡ trước khi trừ máu.")),
             P(Hold, Loc.T("Máy Bi"), Loc.T("Chạm để thả, giữ để thả liền. Ô ra kinh nghiệm, cốc ra rương. Bi chạm nấm đủ 25 lần ra quà. Bảng tỉ lệ ở nút Tỉ lệ.")),

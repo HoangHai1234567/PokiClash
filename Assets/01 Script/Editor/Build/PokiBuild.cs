@@ -24,8 +24,8 @@ namespace PokiClash.EditorTools
     {
         public enum Kind { AndroidTest, AndroidRelease, IOS }
 
-        // có trong danh sách scene của Build Settings nhưng không phải màn chơi (scene mẫu của template, bàn thử aola)
-        public static readonly string[] SkipScenes = { "SampleScene", "BanThu" };
+        // có trong danh sách scene của Build Settings nhưng không phải màn chơi (scene mẫu của template, bàn thử aola, màn thử chiêu)
+        public static readonly string[] SkipScenes = { "SampleScene", "BanThu", "SkillLab" };
 
         public static string OutDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../Build"));
 

@@ -69,6 +69,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3a13388671121414c9c7f2c0064f8df0
+    m_Address: kim_su_2_tt_ten_lua
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3e6ff3dc3d61d8245bf37ab10e5f0a5f
     m_Address: be_hoa_boss
     m_ReadOnly: 0
@@ -89,6 +95,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4393f9b5a7662084c92b88a762c1bbe5
     m_Address: phap_lua_non
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e3bac0ac1800b845be28f660d453c48
+    m_Address: kim_su_1_tt_ten
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -147,6 +159,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 875e2f07574be1940bdfb068d711c588
+    m_Address: kim_su_1_tt_ten_lua
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 88f5e45b39dd63e4f9a6f03e44133f15
     m_Address: battle_hoa_c07
     m_ReadOnly: 0
@@ -155,6 +173,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9dc4fa86b31fdea41889472c62ffe540
     m_Address: nui_lua_non
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a299ed498fc39c043b94b08e6273330f
+    m_Address: kim_su_2_tt_ten
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa

@@ -1,0 +1,13 @@
+[1] bom_la_2 codex ok
+[1] nham_than_1 codex ok
+[1] ca_den_2 codex ok
+[1] han_ngac_2 codex ok
+[1] uyen_xa_1 codex KHÔNG RA ẢNH
+[1] uyen_xa_1 codex KHÔNG RA ẢNH
+[1] uyen_xa_1 codex KHÔNG RA ẢNH
+[1] chuyển sang Magnific
+[1] uyen_xa_1 magnific ok
+[1] soi_giap_2 magnific ok
+[1] so_thach_2 magnific ok
+[1] sau_dat_non magnific ok
+[1] xong: 96/103 dạng có ảnh

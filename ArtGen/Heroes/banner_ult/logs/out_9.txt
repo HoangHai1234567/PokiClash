@@ -1,0 +1,18 @@
+[9] gac_da_2 codex ok
+[9] nham_than_2 codex ok
+[9] phap_lua_non codex ok
+[9] phap_lua_1 codex ok
+[9] quy_dao_non codex ok
+[9] quy_dao_1 codex ok
+[9] dat_nung_non codex ok
+[9] thach_giai_1 codex KHÔNG RA ẢNH
+[9] thach_giai_1 codex KHÔNG RA ẢNH
+[9] thach_giai_1 codex KHÔNG RA ẢNH
+[9] chuyển sang Magnific
+[9] quy_xich_2 magnific ok
+[9] vua_may_2 magnific ok
+[9] moc_vuong_d1 magnific ok
+[9] hat_de_1 magnific ok
+[9] thach_de_1 magnific KHÔNG RA ẢNH
+[9] thach_de_1 magnific ok
+[9] xong: 103/103 dạng có ảnh

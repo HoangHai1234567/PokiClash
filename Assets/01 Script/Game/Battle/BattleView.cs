@@ -152,6 +152,13 @@ namespace PokiClash
         }
 
         public void FillPlate(int side) => p.plates[side].Fill(b.ActiveOf(side));
+
+        // đổi trận đang vẽ mà không dựng lại (màn thử chiêu SkillLabScene: mỗi đòn một trận mới cùng hai tướng); bảng, sân giữ nguyên
+        public void Rebind(Battle battle)
+        {
+            b = battle;
+            d = battle.Data;
+        }
         public void SetPlateName(int side, string n) => p.plates[side].SetName(n);
 
         public void ApplySnap(Snap s)

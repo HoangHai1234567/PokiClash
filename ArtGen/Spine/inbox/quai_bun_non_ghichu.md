@@ -93,6 +93,17 @@ nhất trong game còn một dạng.
   không đổi (không điểm nào thuộc chuỗi bone19). `doi_quai_bun.py th` + `chep` (Forms/quai_bun_non), chân dung mới, Unity Gắn dạng lại.
   Bản rig cũ giữ ở scratchpad phiên (`rig_non_cu`).
 
+### Sửa lớp tay xa (2026-12-01, người dùng thử ở màn thử chiêu: "tay bên trái bị lỗi layer, có lúc đúng ra phải ở sau body thì các ngón tay đá lại nằm ở trước")
+
+- Tay đó là TAY XA (tay L của rig, `bone19 → 22`; trong trận tướng phe mình lật ngang nên nó ở bên trái màn). Con gốc vẽ bàn + 8 đốt ngón tay
+  xa (`P_shouL3*`) TRƯỚC cả đầu, còn cẳng tay `tay_xa_duoi` sau lòng miệng / hàm (bụng) / đầu. Với hình của mình cẳng tay nấp sau bụng (dạng này
+  đầu × 1,45: cổ tay khuất suốt idle, hit, phần lớn walk) nên nắm sỏi trôi trước bụng / miệng, không dính tay; dạng 2 bị một phần idle, hit,
+  appear 1,42.
+- Sửa ở `quai_bun_rig.py` (SLOT, chung hai dạng): bàn + ngón tay xa vẽ NGAY SAU cẳng tay xa, trước lòng miệng / hàm / đầu. Cổ tay khuất sau bụng
+  thì nắm tay khuất theo; cổ tay lộ ngoài mép bụng thì bàn tay gần như không chồng lên bụng nên nhìn như cũ. Bản `@sau` (attack) giữ nguyên.
+- Xuất lại hai dạng: chỉ khác thứ tự slot (xương, lưới, trọng số, atlas, khối game, mọi khoá của 8 clip trùng tuyệt đối với bản cũ, so theo
+  tên); gộp lại tiến hoá `quai_bun_non_th.atomik` bằng `doi_quai_bun.th()`. Chân dung `chan_dung.png` đổi (nắm tay xa khuất sau bụng).
+
 ## 7. Việc tiếp
 
 1. Người dùng thử trong trận: dạng 1 ra sân, đòn thường, chiêu mana, chiêu cuối (nuốt / nhổ), boss ải 330 tiến hóa giữa trận.

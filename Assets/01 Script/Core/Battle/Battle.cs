@@ -280,6 +280,7 @@ namespace PokiClash.Core
             CheckLow(f);
             RunPassive(f, PassiveTrigger.TurnStart);
             AddMana(f, Cfg.manaPerTurn, false);
+            AddRage(f, Cfg.ragePerTurn, false); // nộ đầu lượt (2026-12-01), như mana: choáng vẫn nhận, dự bị không nhận
             foreach (var o in sides[s].fighters)
                 if (o != f && !o.dead) o.mana = Math.Min(Cfg.maxMana, o.mana + BenchMana(s));
             if (f.Has(StatusId.Stun))

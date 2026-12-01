@@ -13,7 +13,7 @@ namespace PokiClash.Tests
     {
         static readonly string[] SlotKey = { "skill", "ult", "passive" };
 
-        // ô đội theo cấp người chơi (15_TuongKhoiDau.md; web mở theo số đảo đã xong): lúc đầu 1 ô, ô 2 ở cấp 10, ô 3 ở cấp 30
+        // ô đội theo cấp người chơi (15_TuongKhoiDau.md; web mở theo số đảo đã xong): lúc đầu 1 ô, ô 2 ở cấp 60, ô 3 ở cấp 100 (2026-12-01)
         [Test]
         public void ODoi_MoTheoCapNguoiChoi()
         {
@@ -26,12 +26,14 @@ namespace PokiClash.Tests
             Assert.AreEqual(1, Progress.TeamSlots(s), "cấp 59");
             s.level = 60;
             Assert.AreEqual(2, Progress.TeamSlots(s), "cấp 60");
-            s.level = 199;
-            Assert.AreEqual(2, Progress.TeamSlots(s), "cấp 199");
+            s.level = 99;
+            Assert.AreEqual(2, Progress.TeamSlots(s), "cấp 99");
+            s.level = 100;
+            Assert.AreEqual(3, Progress.TeamSlots(s), "cấp 100");
             s.level = 200;
             Assert.AreEqual(3, Progress.TeamSlots(s), "cấp 200");
             Assert.AreEqual("đạt cấp 60", Progress.SlotNeed(1));
-            Assert.AreEqual("đạt cấp 200", Progress.SlotNeed(2));
+            Assert.AreEqual("đạt cấp 100", Progress.SlotNeed(2));
         }
 
         [Test]

@@ -457,7 +457,11 @@ def lam_clip(sk, info):
 
     # ================= BA CLIP TẤN CÔNG (làm lại 2026-11-16 sau khi người dùng chê "còn yếu và hơi xấu"): dáng khoá đặt bằng soi_giap_don.Bo
     # (chân IK bám đất, tay búa theo đích, lớp phụ trễ). Nhịp theo animation-petclash mục 2: lấy đà NGƯỢC chiều cú đánh, ra đòn 2 khung, quá đà,
-    # giữ có trôi, về. Góc tay búa (ta) và góc búa (ba) ghi LIỀN vòng (âm dần = quay theo chiều kim đồng hồ: sau → trên → trước).
+    # giữ có trôi, về. Góc tay búa (ta) và góc búa (ba) ghi LIỀN vòng (tăng = ngược kim đồng hồ, con nhìn sang phải: dưới → TRƯỚC → trên).
+    # 2026-12-01 người dùng chê tay búa "xoay ngược, từ trái sang phải vòng lên, không đúng khớp" (trong game con lật ngang, quay mặt sang
+    # trái): bản 16/11 vung tay RA SAU lưng rồi vòng qua đầu (vai duỗi ngược −90° → −185°, cả đòn tay quay trọn −360°). Nay tay búa có dãy khoá
+    # RIÊNG (ATK_TAY, CAS_TAY: chỉ ta / tk / ba, đè lên dãy thân ATK / CAS giữ nguyên): nhấc búa lên QUA TRƯỚC NGỰC (vai gập tới) tới đỉnh trên
+    # đầu, rồi nện / quăng xuống trước mặt; hạ tay cũng qua phía trước. Dáng từ khung trúng / khung ném trở đi trùng bản cũ (góc + 360°).
     B = DON.Bo(sk)
     KB = info["cao"] / 640.68 if NON else 1.0                 # dạng non nhỏ hơn: độ dời tuyệt đối trong dáng khoá co theo chiều cao
     DOI_K = ("hx", "hy", "my", "fRx", "fRy", "fLx", "fLy", "kx", "ky")
@@ -473,30 +477,47 @@ def lam_clip(sk, info):
         """bướu 0 → 1 → 0 trong [t0, t0 + dai]."""
         return math.sin(math.pi * min(1.0, max(0.0, (t - t0) / dai)))
 
-    # ---- ĐÁNH THƯỜNG: nhún kéo búa ra sau → bật nhảy tới, búa vung vòng qua đầu → NỆN búa xuống trước mặt (chạm đất cùng lúc đáp) →
-    # lún quá đà, búa nảy → kéo búa về.
+    def noi_tay(than, tay, t):
+        """dáng ở giây t: tham số thân từ dãy `than`, tay búa (ta, tk, ba) từ dãy riêng `tay`."""
+        q = dict(DON.noi(than, t))
+        q.update(DON.noi(tay, t))
+        return q
+
+    # ---- ĐÁNH THƯỜNG: nhún, búa hạ thấp trước gối → bật nhảy tới, búa nhấc lên QUA TRƯỚC NGỰC lên đỉnh trên đầu (vai gập tới, khuỷu chĩa
+    # tới), búa ngửa ra sau đầu → NỆN búa xuống trước mặt (chạm đất cùng lúc đáp) → lún quá đà, búa nảy → hạ búa về qua phía trước.
     LAO = 0.5 * cao
     T_TR = 14 / FPS
-    ATK = [
+    ATK = [                                                                    # thân (tay búa: ATK_TAY)
         (0.00, N, "em"),
-        (0.17, dict(hx=-26, hy=-34, hr=8, nr=7, dr=-12, ta=TA - 30, tk=0.97, ba=BA - 64, kx=-12, ky=-14, kw=3), "out"),
-        (0.33, dict(mx=0.55 * LAO, my=74, hx=4, hy=16, hr=9, nr=15, dr=-20, vr=8, ta=TA - 140, tk=0.93, ba=BA - 160, kx=4, ky=14, kw=9,
+        (0.17, dict(hx=-26, hy=-34, hr=8, nr=7, dr=-12, kx=-12, ky=-14, kw=3), "out"),
+        (0.33, dict(mx=0.55 * LAO, my=74, hx=4, hy=16, hr=9, nr=15, dr=-20, vr=8, kx=4, ky=14, kw=9,
                     fRy=22, fLy=34, fRr=-28, fLr=-22, fRx=-10, fLx=10), "em"),
-        (0.40, dict(mx=0.78 * LAO, my=80, nr=18, ta=TA - 150, ba=BA - 168, fRy=30, fLy=26, ky=20, kw=11), "lin"),
-        (T_TR, dict(mx=LAO, my=0, hx=44, hy=-44, hr=-21, nr=-23, dr=34, vr=18, ta=TA - 274, tk=1.0, ba=BA - 368, kx=-62, ky=24, kw=-6,
+        (0.40, dict(mx=0.78 * LAO, my=80, nr=18, fRy=30, fLy=26, ky=20, kw=11), "lin"),
+        (T_TR, dict(mx=LAO, my=0, hx=44, hy=-44, hr=-21, nr=-23, dr=34, vr=18, kx=-62, ky=24, kw=-6,
                     fRy=0, fLy=0, fRr=0, fLr=0, fRx=-18, fLx=34), "in"),
-        (T_TR + 0.05, dict(hy=-54, hr=-25, nr=-27, dr=40, ba=BA - 376, ky=16, kw=-9), "out"),
-        (T_TR + 0.15, dict(hy=-44, hr=-21, nr=-22, dr=32, ba=BA - 364, ky=22, kw=-6), "em"),
-        (T_TR + 0.24, dict(hy=-42, ba=BA - 366), "lin"),
-        (0.92, dict(mx=0.30 * LAO, hx=6, hy=-14, hr=-5, nr=-4, dr=4, vr=0, ta=TA - 330, tk=0.95, ba=BA - 372, kx=-16, ky=6, kw=-2,
-                    fRx=-6, fLx=10), "em"),
-        (1.15, dict(N, ta=TA - 360, ba=BA - 360), "em"),
+        (T_TR + 0.05, dict(hy=-54, hr=-25, nr=-27, dr=40, ky=16, kw=-9), "out"),
+        (T_TR + 0.15, dict(hy=-44, hr=-21, nr=-22, dr=32, ky=22, kw=-6), "em"),
+        (T_TR + 0.24, dict(hy=-42), "lin"),
+        (0.92, dict(mx=0.30 * LAO, hx=6, hy=-14, hr=-5, nr=-4, dr=4, vr=0, kx=-16, ky=6, kw=-2, fRx=-6, fLx=10), "em"),
+        (1.15, dict(N), "em"),
+    ]
+    ATK_TAY = [                                                                # tay búa: ta / ba TĂNG khi nhấc (qua trước), GIẢM khi nện
+        (0.00, dict(ta=TA, tk=TK, ba=BA), "em"),
+        (0.17, dict(ta=TA + 80, tk=0.97, ba=BA + 33), "em"),                   # búa hạ thấp trước gối, đầu búa trễ theo cẳng
+        (0.35, dict(ta=TA + 222, tk=0.93, ba=BA + 200), "em"),                 # đỉnh: tay trên đầu, búa ngửa ra sau đầu
+        (0.40, dict(ta=TA + 210, ba=BA + 192), "em"),
+        (T_TR, dict(ta=TA + 86, tk=1.0, ba=BA - 8), "in"),                     # nện (= dáng cũ TA − 274, BA − 368)
+        (T_TR + 0.05, dict(ba=BA - 16), "out"),
+        (T_TR + 0.15, dict(ba=BA - 4), "em"),
+        (T_TR + 0.24, dict(ba=BA - 6), "lin"),
+        (0.92, dict(ta=TA + 30, tk=0.95, ba=BA - 12), "em"),
+        (1.15, dict(ta=TA, tk=TK, ba=BA), "em"),
     ]
     ATK = co_khoa(ATK)
     D_ATK = ATK[-1][0]
 
     def attack(t, P):
-        q = dict(DON.noi(ATK, t))
+        q = noi_tay(ATK, ATK_TAY, t)
         q["bs"] = 1.0 + 0.30 * nhip(t, 0.40, T_TR - 0.40 + 0.02)              # búa giãn dọc trục lúc nện (smear)
         B.dat(P, q)
         hien_theo_ho(P, "idle_01", 0.0)
@@ -506,25 +527,37 @@ def lam_clip(sk, info):
             P.move("bone2", 0.0, -3.0 * k * abs(math.sin(2 * math.pi * 12 * (t - T_TR))))
     out.append(Clip("attack", D_ATK, attack, ev=[(0.17, "vung", ""), (T_TR, "trung", "")], trung=T_TR))
 
-    # ---- CHIÊU MANA: NÉM BÚA. Xoay người kéo búa ra sau vai (nhấc chân trước) → bước tới quăng cả người, búa rời tay ở đỉnh vung → tay
-    # theo đà xuống thấp, giữ → búa xoay tròn bay tới đối thủ (code co quãng) rồi bay về → giơ tay bắt, bị búa kéo giật ra sau → hạ búa.
+    # ---- CHIÊU MANA: NÉM BÚA. Xoay người, nhấc búa lên QUA TRƯỚC NGỰC ra sau vai (nhấc chân trước) → bước tới quăng cả người, búa rời tay
+    # ở đỉnh vung → tay theo đà xuống thấp, giữ → búa xoay tròn bay tới đối thủ (code co quãng) rồi bay về → giơ tay bắt, bị búa kéo giật
+    # lên trên đầu → hạ búa xuống qua phía trước.
     T_NEM, BAY_DI, GIU, BAY_VE = 15 / FPS, 0.20, 0.08, 0.34
     T_VE = T_NEM + BAY_DI + GIU
     T_BAT = T_VE + BAY_VE
-    CAS = [
+    CAS = [                                                                    # thân (tay búa: CAS_TAY)
         (0.00, N, "em"),
-        (0.24, dict(hx=-30, hy=-20, hr=10, nr=15, dr=-18, vr=10, ta=TA - 100, tk=0.95, ba=BA - 150, kx=26, ky=22, kw=-7,
-                    fLy=24, fLx=-14, fLr=-18), "out"),
-        (0.40, dict(hx=-36, nr=19, ta=TA - 106, ba=BA - 157, fLy=30, ky=28), "lin"),
-        (T_NEM, dict(hx=42, hy=-26, hr=-17, nr=-21, dr=26, vr=6, ta=TA - 212, tk=1.0, ba=BA - 300, kx=-50, ky=14, kw=5,
-                     fLy=0, fLx=48, fLr=0), "in"),
-        (T_NEM + 0.08, dict(hx=52, hy=-34, hr=-22, nr=-24, dr=40, vr=16, ta=TA - 290, tk=0.93, ba=BA - 370, kx=-62, ky=8, kw=8), "out"),
-        (T_VE, dict(hx=46, hy=-28, hr=-19, nr=-20, dr=34, ta=TA - 282, kx=-56, ky=12, kw=6), "em"),
-        (T_BAT - 0.06, dict(hx=22, hy=-10, hr=-5, nr=-3, dr=6, vr=4, ta=TA - 196, tk=0.90, ba=BA - 240, kx=-20, ky=8, kw=2), "em"),
-        (T_BAT, dict(ta=TA - 198, tk=0.86), "lin"),
-        (T_BAT + 0.10, dict(hx=-16, hy=-16, hr=9, nr=10, dr=-12, ta=TA - 128, tk=0.80, ba=BA - 178, kx=10, ky=-6, kw=-3, fLx=30), "out"),
-        (T_BAT + 0.30, dict(hx=-6, hy=-6, hr=3, nr=3, dr=-3, vr=0, ta=TA - 40, tk=0.95, ba=BA - 60, kx=2, ky=-2, kw=0, fLx=12), "em"),
+        (0.24, dict(hx=-30, hy=-20, hr=10, nr=15, dr=-18, vr=10, kx=26, ky=22, kw=-7, fLy=24, fLx=-14, fLr=-18), "out"),
+        (0.40, dict(hx=-36, nr=19, fLy=30, ky=28), "lin"),
+        (T_NEM, dict(hx=42, hy=-26, hr=-17, nr=-21, dr=26, vr=6, kx=-50, ky=14, kw=5, fLy=0, fLx=48, fLr=0), "in"),
+        (T_NEM + 0.08, dict(hx=52, hy=-34, hr=-22, nr=-24, dr=40, vr=16, kx=-62, ky=8, kw=8), "out"),
+        (T_VE, dict(hx=46, hy=-28, hr=-19, nr=-20, dr=34, kx=-56, ky=12, kw=6), "em"),
+        (T_BAT - 0.06, dict(hx=22, hy=-10, hr=-5, nr=-3, dr=6, vr=4, kx=-20, ky=8, kw=2), "em"),
+        (T_BAT, dict(), "lin"),
+        (T_BAT + 0.10, dict(hx=-16, hy=-16, hr=9, nr=10, dr=-12, kx=10, ky=-6, kw=-3, fLx=30), "out"),
+        (T_BAT + 0.30, dict(hx=-6, hy=-6, hr=3, nr=3, dr=-3, vr=0, kx=2, ky=-2, kw=0, fLx=12), "em"),
         (T_BAT + 0.56, N, "em"),
+    ]
+    CAS_TAY = [                                                                # tay búa: ta / ba TĂNG khi nhấc (qua trước), GIẢM khi quăng / hạ
+        (0.00, dict(ta=TA, tk=TK, ba=BA), "em"),
+        (0.33, dict(ta=TA + 247, tk=0.95, ba=BA + 207), "em"),                 # nhấc búa qua trước ngực, ra sau vai
+        (0.40, dict(ta=TA + 252, ba=BA + 212), "em"),
+        (T_NEM, dict(ta=TA + 148, tk=1.0, ba=BA + 60), "in"),                  # ném (= dáng cũ TA − 212, BA − 300)
+        (T_NEM + 0.08, dict(ta=TA + 70, tk=0.93, ba=BA - 10), "out"),
+        (T_VE, dict(ta=TA + 78), "em"),
+        (T_BAT - 0.06, dict(ta=TA + 164, tk=0.90, ba=BA + 120), "em"),         # giơ tay đón
+        (T_BAT, dict(ta=TA + 162, tk=0.86), "lin"),
+        (T_BAT + 0.10, dict(ta=TA + 232, tk=0.80, ba=BA + 182), "out"),        # búa giật tay lên trên đầu
+        (T_BAT + 0.30, dict(ta=TA + 120, tk=0.92, ba=BA + 106), "em"),         # hạ búa QUA PHÍA TRƯỚC (bản cũ: ra sau lưng)
+        (T_BAT + 0.56, dict(ta=TA, tk=TK, ba=BA), "em"),
     ]
     CAS = co_khoa(CAS)
     D_CAST = CAS[-1][0]
@@ -533,7 +566,7 @@ def lam_clip(sk, info):
     def bua_tg(t):
         """(tâm đầu búa, góc búa so với dáng nghỉ) của búa TRONG TAY ở giây t của cast."""
         P0 = Pose()
-        B.dat(P0, DON.noi(CAS, t))
+        B.dat(P0, noi_tay(CAS, CAS_TAY, t))
         W = sk.the_gioi(P0)
         return W["dau_bua"][:2, 2].copy(), math.degrees(math.atan2(W["W_futou"][1, 0], W["W_futou"][0, 0])) - G0_BUA
 
@@ -542,7 +575,7 @@ def lam_clip(sk, info):
     g_b -= 360.0 * round((g_b - (g_n - 1080.0)) / 360.0)                        # về tay sau ~3 vòng, khớp góc búa trong tay
 
     def cast(t, P):
-        B.dat(P, DON.noi(CAS, t))
+        B.dat(P, noi_tay(CAS, CAS_TAY, t))
         hien_theo_ho(P, "idle_01", 0.0)
         if t < T_NEM:
             P.rot("ten_0", g_n)

@@ -211,3 +211,8 @@ vào để nuốt gọn đối thủ".
   Tờ runtime thật: `rig/that2/skill.jpg`.
 - Việc game (khi vào game): giấu đối thủ từ `ngoam` tới `nho`; ở `nho` phóng đối thủ từ `mieng_to` theo cung về chỗ cũ (code lái đường bay);
   VFX phụt bùn ở `phong` / `hien` / `nho`, bụi khi đáp (`ngoam`, sau `ve`), bụi đá mỗi gai.
+
+## Sửa lớp tay xa (2026-12-01)
+
+Bàn + ngón tay xa (`P_shouL3*`) nay vẽ ngay sau cẳng tay xa, sau lòng miệng / hàm / đầu (con gốc vẽ trước đầu): người dùng thấy ngón đá đè
+trước thân / miệng khi cả cánh tay xa đang khuất sau bụng. Chi tiết, số đo: `quai_bun_non_ghichu.md` mục "Sửa lớp tay xa (2026-12-01)".

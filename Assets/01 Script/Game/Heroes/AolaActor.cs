@@ -103,9 +103,13 @@ namespace PokiClash.Game
         int atkMove = -1, atkShadow = -1;
         int atkFar = -1;               // xương "far": hiệu ứng ở chỗ đối thủ (dáng gốc ở chỗ đối thủ mặc định trước mặt)
         int[][] atkFlyKids = new int[0][]; // xương con của từng xương fly (chỉ khi rig khai game.farAim)
-        Vector2?[] flyFrom = new Vector2?[0]; // chỗ xuất phát suy ra của từng mảnh bay (đơn vị rig)
+        Vector2?[] flyFrom = new Vector2?[0]; // chỗ xuất phát suy ra của từng mảnh bay (đơn vị rig); kiểu "xoay": hướng tới đích vừa dùng
+        const float XoayAim = 0.3f;    // giây mảnh bay quay mũi về đích thật kể từ sự kiện "xoay" (FarAtomik)
         int[] atkFly = new int[0];     // xương "fly*": đạn bay từ thân tới far
-        int atkAura = -1;              // clip lặp "aura" (mây bay vòng quanh Thanh Long...): phủ lên mọi clip theo đồng hồ liên tục
+        // NGẮM theo đối thủ thật (2026-12-01, Hỏa Cung; NgamAtomik): độ ngắm, eo, vai, dáng mốc (đuôi tên, mũi tên, eo, vai) và hai nhóm xương xoay
+        int ngW = -1, ngTam = -1, ngVai = -1, ngRa = -1, ngRb = -1, ngRp = -1, ngRv = -1;
+        int[] ngQ = new int[0], ngV = new int[0];
+        int atkAura = -1;             // clip lặp "aura" (mây bay vòng quanh Thanh Long...): phủ lên mọi clip theo đồng hồ liên tục
         // đồng hồ thay cho Time.time của clip aura (null: như thường). Công cụ quét Editor quay pha aura (2026-11-20, HeroFrameScan).
         public static float? AuraClock;
         MeshRenderer atkRenderer;
@@ -345,6 +349,26 @@ namespace PokiClash.Game
                         if (rig.bones[i].parent == atkFly[k]) kids.Add(i);
                 atkFlyKids[k] = kids.ToArray();
             }
+            // xương ngắm (rig cung_lua_rig.py khai; rig khác không có thì ngW = -1, không làm gì)
+            ngW = rig.FindBone("ngam_w");
+            ngTam = rig.FindBone("ngam_tam");
+            ngVai = rig.FindBone("ngam_vai");
+            ngRa = rig.FindBone("ngam_ra");
+            ngRb = rig.FindBone("ngam_rb");
+            ngRp = rig.FindBone("ngam_rp");
+            ngRv = rig.FindBone("ngam_rv");
+            var nq = new List<int>();
+            var nv = new List<int>();
+            for (int i = 0; i < rig.bones.Length; i++)
+            {
+                string bn = rig.bones[i].name;
+                if (bn == null) continue;
+                if (bn.StartsWith("ngam_q", StringComparison.Ordinal)) nq.Add(i);
+                else if (bn.StartsWith("ngam_v", StringComparison.Ordinal) && bn != "ngam_vai") nv.Add(i);
+            }
+            ngQ = nq.ToArray();
+            ngV = nv.ToArray();
+            if (ngTam < 0 || ngVai < 0 || ngRa < 0 || ngRb < 0 || ngRp < 0 || ngRv < 0 || ngQ.Length + ngV.Length == 0) ngW = -1;
             motion.Clear();
             float h = g != null && g.height > 0 ? g.height : AtomikTop();
             unit = height / Mathf.Max(1f, h);
@@ -426,6 +450,19 @@ namespace PokiClash.Game
             return true;
         }
 
+        // Chỗ điểm (x, y: pixel rig trong hệ của xương `bone`) ở tư thế VỪA VẼ, đã gồm xương far / fly do sân lái (đơn vị rig, y lên, gốc ở chân,
+        // chưa lật). Sân đọc sau khi Show để hạt bám mảnh rig đang bay (vệt lá cánh Linh Điểu, HatChim.cs). false: hình aola, không có xương,
+        // hoặc tư thế vừa bị BoneAt / AtomikMotion dựng đè mà chưa vẽ lại
+        public bool BoneNow(string bone, Vector2 local, out Vector2 p)
+        {
+            p = Vector2.zero;
+            if (atk == null || shown < 0) return false;
+            int b = atk.FindBone(bone);
+            if (b < 0) return false;
+            p = apose.BonePoint(b, local.x, local.y);
+            return true;
+        }
+
         // rig xương vẽ theo thời gian liên tục (mượt ở mọi tốc độ khung màn hình), không theo bậc 25 khung như hình aola
         float shownTime = -1, shownAura = -1;
 
@@ -454,8 +491,9 @@ namespace PokiClash.Game
             Version++;
             apose.Sample(ci, t);
             if (atkAura >= 0 && atkAura != ci) apose.Overlay(atkAura, ta);
-            if (farTarget.HasValue && HasFar(current)) FarAtomik();
+            if (farTarget.HasValue && HasFar(current)) FarAtomik(t);
             apose.World();
+            if (ngW >= 0 && farTarget.HasValue && HasFar(current)) NgamAtomik(); // xoay thân trên + cung về phía đối thủ thật (tự dựng lại World)
             var mp = atkMove >= 0 ? apose.BonePos(atkMove) : Vector2.zero;
             Follow = new Vector2((flip ? -mp.x : mp.x) * unit, Mathf.Max(0, mp.y) * unit);
             bool split = SplitFx && atkPlain != null;
@@ -514,14 +552,19 @@ namespace PokiClash.Game
         }
 
         // hiệu ứng ở xa của rig .atomik (chiêu đứng tại chỗ gọi gai đất, sét, đạn bay): xương "far" (con của root) dời từ dáng gốc
-        // tới chỗ đối thủ; xương "fly*" (con của root) dời theo phần quãng đã bay từ chỗ xuất phát tới far
-        void FarAtomik()
+        // tới chỗ đối thủ; xương "fly*" (con của root) dời theo phần quãng đã bay từ chỗ xuất phát tới far. t: giây của clip đang vẽ
+        void FarAtomik(float t)
         {
             var fb = atk.bones[atkFar];
             float h = atk.game != null && atk.game.height > 0 ? atk.game.height : 1;
             float ox = farTarget.Value.x * h - fb.x, oy = farTarget.Value.y * h - fb.y;
             apose.Nudge(atkFar, ox, oy);
             bool aim = atk.game?.farAim != null && Array.IndexOf(atk.game.farAim, AtkName(current)) >= 0;
+            // clip far có farAim khai sự kiện "xoay" (lúc cả dàn mảnh bay quay mũi về đích của rig; Viêm Dũng năm kiếm, 2026-12-01, người dùng:
+            // "các mũi kiếm phải xoay về hướng mục tiêu rồi mới bay"): mảnh quay mũi về ĐÍCH THẬT ngay từ lúc xoay (vào dần trong XoayAim giây),
+            // không đợi lúc rời chỗ như kiểu lá cánh bên dưới
+            float xoay = aim ? EventTime(current, "xoay") : -1;
+            float fx = xoay >= 0 ? Mathf.SmoothStep(0, 1, (t - xoay) / XoayAim) : 0;
             for (int k = 0; k < atkFly.Length; k++)
             {
                 int b = atkFly[k];
@@ -529,6 +572,22 @@ namespace PokiClash.Game
                 float w = span > 1 ? Mathf.Clamp01((apose.LocalX(b) - x0) / span) : 1;
                 apose.Nudge(b, ox * w, oy * w);
                 if (!aim) continue;
+                if (xoay >= 0)
+                {
+                    // Kiểu "xoay": xương fly đứng ở CHỖ PHÓNG, xương con (mang mảnh) ở gốc của nó, fly và cha của nó không xoay. Góc đích = hướng
+                    // từ chỗ mảnh đang đứng tới đích thật, ĐẶT THẲNG (hoà dần từ góc của rig sang góc đích theo fx) chứ không cộng độ lệch: rig quay
+                    // mảnh từ dáng quạt về đích của rig, lúc chạm còn quay về dáng gốc; đặt thẳng thì cả lúc ngắm, lúc bay lẫn khung chạm đều chĩa
+                    // đúng đối thủ. Sát đích (dưới 4 % chiều cao) giữ hướng vừa dùng cho khỏi lật.
+                    if (fx <= 0) continue;
+                    foreach (int c in atkFlyKids[k])
+                    {
+                        float dx = fb.x + ox - apose.LocalX(b) - apose.LocalX(c), dy = fb.y + oy - apose.LocalY(b) - apose.LocalY(c);
+                        if (dx * dx + dy * dy > 0.0016f * h * h || !flyFrom[c].HasValue) flyFrom[c] = new Vector2(dx, dy);
+                        var dv = flyFrom[c].Value;
+                        apose.Turn(c, Mathf.DeltaAngle(apose.LocalR(c), Mathf.Atan2(dv.y, dv.x) * Mathf.Rad2Deg) * fx);
+                    }
+                    continue;
+                }
                 // Mảnh bay chĩa theo hướng bay THẬT. Trong rig mảnh đi thẳng từ chỗ xuất phát A tới đích của rig và chĩa theo hướng đó;
                 // xương fly chỉ mang phần quãng w × far nên độ lệch của xương con ≈ A × (1 − w): suy ra A lúc mảnh còn gần chỗ xuất
                 // phát (w nhỏ, chính xác nhất) rồi nhớ lại cho đoạn sau. Góc xoay thêm = hướng (đích thật − A) trừ hướng (đích rig − A),
@@ -543,6 +602,88 @@ namespace PokiClash.Game
                     apose.Turn(c, Mathf.DeltaAngle(a0 * Mathf.Rad2Deg, a1 * Mathf.Rad2Deg) * f);
                 }
             }
+        }
+
+        // NGẮM THEO ĐỐI THỦ THẬT (2026-12-01, Hỏa Cung, rig ArtGen/Spine/cung_lua_rig.py; người dùng: "bắn mũi tên hướng một chỗ nhưng tên bay lại
+        // chếch chéo, sửa bằng animation"). Clip bắn cung dựng dáng ngắm NGANG; trên sân đối thủ đứng chéo lên (phe mình) hoặc chéo xuống (phe
+        // địch) ~40°, nên xoay thân trên + cung quanh eo rồi vai cho trục mũi tên đi qua đích (farTarget). Rig khai bằng tên xương:
+        //   ngam_w: x = 100 × độ ngắm (0..1, khoá theo giờ clip: vào lúc giương, ra sau dư lực), y = 100 × phần góc do eo gánh (k);
+        //   ngam_ra / ngam_rb: đuôi tì dây và mũi của mũi tên, ngam_rp / ngam_rv: eo, vai, ở khung ngay trước lúc buông (con của root, khoá dời
+        //   = toạ độ thế giới rig) → góc tính MỘT lần từ dáng mốc nên lùi đà, giật cung của clip giữ nguyên, chỉ quay theo;
+        //   ngam_q*: xoay k·θ quanh eo hiện tại (ngam_tam); ngam_v*: xoay (1 − k)·θ quanh vai (ngam_vai) sau đó. Xương chèn sẵn trong rig, không
+        //   xoay, không tỉ lệ so với cha.
+        // Gọi sau World(); xoay xong dựng lại World. Lớp hạt đọc mũi tên ở tư thế đã xoay (BoneNow) nên mũi tên rời cung đúng hướng cung chĩa.
+        void NgamAtomik()
+        {
+            float w = Mathf.Clamp01(apose.LocalX(ngW) * 0.01f);
+            if (w < 1e-3f) return;
+            float k = Mathf.Clamp01(apose.LocalY(ngW) * 0.01f);
+            float h = atk.game != null && atk.game.height > 0 ? atk.game.height : 1;
+            var g = farTarget.Value * h;
+            float th = NgamGoc(NgL(ngRa), NgL(ngRb), NgL(ngRp), NgL(ngRv), g, k) * w;
+            NgamQuay(ngQ, ngTam, k * th);
+            NgamQuay(ngV, ngVai, (1 - k) * th);
+        }
+
+        Vector2 NgL(int b) => new Vector2(apose.LocalX(b), apose.LocalY(b));
+
+        // góc ngắm (độ): trục a → b (dáng mốc) xoay k·θ quanh eo pe rồi (1 − k)·θ quanh vai (đã theo eo) phải đi qua đích g. Lời giải một
+        // tâm (eo) làm điểm đầu, bốn vòng sửa theo hướng từ đuôi tên tới đích; kẹp ±70°
+        public static float NgamGoc(Vector2 a, Vector2 b, Vector2 pe, Vector2 pv, Vector2 g, float k)
+        {
+            var u = b - a;
+            float len = u.magnitude;
+            if (len < 1e-3f) return 0;
+            u /= len;
+            var gp = g - pe;
+            float r = Mathf.Max(1, gp.magnitude);
+            var ap = a - pe;
+            float d = u.x * ap.y - u.y * ap.x;                 // khoảng cách có dấu từ eo tới trục mũi tên (giữ nguyên khi xoay quanh eo)
+            float th = Mathf.DeltaAngle(Mathf.Atan2(u.y, u.x) * Mathf.Rad2Deg,
+                (Mathf.Atan2(gp.y, gp.x) - Mathf.Asin(Mathf.Clamp(d / r, -0.95f, 0.95f))) * Mathf.Rad2Deg);
+            for (int i = 0; i < 4; i++)
+            {
+                var a1 = NgXoay(a, pe, k * th);
+                var b1 = NgXoay(b, pe, k * th);
+                var v1 = NgXoay(pv, pe, k * th);
+                var a2 = NgXoay(a1, v1, (1 - k) * th);
+                var b2 = NgXoay(b1, v1, (1 - k) * th);
+                th += Mathf.DeltaAngle(Mathf.Atan2(b2.y - a2.y, b2.x - a2.x) * Mathf.Rad2Deg, Mathf.Atan2(g.y - a2.y, g.x - a2.x) * Mathf.Rad2Deg);
+            }
+            return Mathf.Clamp(th, -70, 70);
+        }
+
+        static Vector2 NgXoay(Vector2 p, Vector2 tam, float deg)
+        {
+            float r = deg * Mathf.Deg2Rad, c = Mathf.Cos(r), s = Mathf.Sin(r);
+            var v = p - tam;
+            return new Vector2(tam.x + c * v.x - s * v.y, tam.y + s * v.x + c * v.y);
+        }
+
+        // xoay các xương bones quanh điểm thế giới của xương tam (deg độ, ngược kim): mỗi xương dời (trong hệ của cha) + xoay sao cho cả nhánh
+        // con quay cứng quanh đó; cha phải là phép đồng dạng (xương chèn của rig: cha không tỉ lệ lệch), cha lật thì đổi chiều góc
+        void NgamQuay(int[] bones, int tam, float deg)
+        {
+            if (bones.Length == 0 || Mathf.Abs(deg) < 1e-3f) return;
+            var c = apose.BonePos(tam);
+            foreach (int b in bones)
+            {
+                int p = atk.bones[b].parent;
+                var q = apose.BonePos(b);
+                var dq = NgXoay(q, c, deg) - q;
+                Vector2 ca = Vector2.right, cb = Vector2.up;
+                if (p >= 0)
+                {
+                    var o = apose.BonePos(p);
+                    ca = apose.BonePoint(p, 1, 0) - o;
+                    cb = apose.BonePoint(p, 0, 1) - o;
+                }
+                float det = ca.x * cb.y - cb.x * ca.y;
+                if (Mathf.Abs(det) < 1e-6f) continue;
+                apose.Nudge(b, (cb.y * dq.x - cb.x * dq.y) / det, (ca.x * dq.y - ca.y * dq.x) / det);
+                apose.Turn(b, det < 0 ? -deg : deg);
+            }
+            apose.World();
         }
 
         // độ dời thân của clip .atomik: xương move (pixel rig, y xuống như điểm clip aola), làm mượt 5 khung như MotionOf

@@ -52,7 +52,11 @@ namespace PokiClash
 
         // vào Play không nạp lại domain (Enter Play Mode Options): xoá cả lần "không có" của lượt trước, ảnh thẻ mới thêm mới hiện
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void ResetCards() => cards.Clear();
+        static void ResetCards()
+        {
+            cards.Clear();
+            banners.Clear();
+        }
 
         public static Sprite Card(HeroDef h, int star = 0)
         {
@@ -60,6 +64,20 @@ namespace PokiClash
             if (string.IsNullOrEmpty(aola)) return null;
             if (!cards.TryGetValue(aola, out var sp) || (sp == null && !ReferenceEquals(sp, null)))
                 cards[aola] = sp = PokiArt.LoadSprite("HeroCards/" + aola);
+            return sp;
+        }
+
+        // Banner chiêu cuối vẽ tay (gói ArtGen/Heroes/banner_ult, người dùng 2026-12-01): Resources/UltBanners/<aola>.png, dải ngang
+        // ~2,82:1, tướng bên trái quay phải, nửa phải để trống cho chữ. UltCutIn phủ lòng dải bằng ảnh này (phe địch lật gương); dạng chưa
+        // có ảnh thì null (dải dùng nền chung + mặt như cũ).
+        static readonly System.Collections.Generic.Dictionary<string, Sprite> banners = new System.Collections.Generic.Dictionary<string, Sprite>();
+
+        public static Sprite UltBanner(HeroDef h, int star = 0)
+        {
+            var aola = FormOf(h, star).aola;
+            if (string.IsNullOrEmpty(aola)) return null;
+            if (!banners.TryGetValue(aola, out var sp) || (sp == null && !ReferenceEquals(sp, null)))
+                banners[aola] = sp = PokiArt.LoadSprite("UltBanners/" + aola);
             return sp;
         }
 

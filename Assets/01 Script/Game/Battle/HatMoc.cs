@@ -1027,6 +1027,7 @@ namespace PokiClash
         // tướng đang ra chiêu có phải là id không (wth do UseTheme đặt theo tướng, MocSang có thể đã đổi sang bản tươi)
         bool ThemeLa(string id) => WThemes.TryGetValue(id, out var t) && (wth == t || (mocSang.TryGetValue(t, out var s) && wth == s));
 
+        // (Không còn gọi từ 2026-12-01: mana Long Vuốt nay là n_day_quat, dây leo gai quật kiểu xúc tu ở HatLongVuot.cs. Giữ lại để tham khảo.)
         // CÂY QUẬT của người cây Long Vuốt (mana "n_gai_va", 2026-11-19; người dùng: "cây quật nhìn hơi nhẹ nhàng và hơi ít cây, chưa có impact").
         // Gọi đúng khung trúng (dây gai của rig quật xuống). Khung vẽ sẵn quat_dat (thân dây leo xoắn nện xuống, đất nứt, đá đất + lá văng, bụi;
         // neo chân): bốn cây so le quanh đối thủ, cây chính ở lớp TRƯỚC lệch một bên (bắt đầu ở khung đã gần nện xuống, đúng lúc trúng), cây phụ
@@ -1076,19 +1077,39 @@ namespace PokiClash
             return 0;
         }
 
-        // cú TÔNG của chiêu cuối "Lăn Gai" (quả cầu gai xoay lao vào): gọi đúng khung chạm; gai gãy văng tung, cụm gai bật lên dưới chân.
-        // Mã n_gai_va cũng là chiêu mana của người cây Long Vuốt: có khung quat_dat thì sang NQuatGai (2026-11-19)
-        public float NGaiVa(Vector2 foeBody, Vector2 foeFeet, float tH)
+        // cú TÔNG của chiêu cuối "Lăn Gai" của Cầu Gai (quả cầu gai xoay lao vào): gọi đúng khung chạm; gai gãy văng tung, xương rồng trồi quanh chân.
+        // (Từ 2026-12-01 mã n_gai_va chỉ còn của Cầu Gai: mana Long Vuốt tách sang n_day_quat, HatLongVuot.cs.) casterFeet: chân con ra chiêu (để
+        // biết quả cầu gai đang đè sát phía nào)
+        public float NGaiVa(Vector2 foeBody, Vector2 foeFeet, float tH, Vector2 casterFeet)
         {
-            if (HasFb("quat_dat") && ThemeLa("long_vuot")) return NQuatGai(foeBody, foeFeet, tH);
             MocSang();
             Shake?.Invoke(0.7f);
             GaiNo(foeBody, tH, 1.4f, 18);
             WExtra(foeBody, 7, 340);
-            // khung vẽ sẵn (2026-11-19): vòng gai lá (MocVongGai) gọi đúng khung chạm nên bỏ khung nứt đất. Sau lưng một cụm cao ló lên trên vai +
-            // một cụm vừa; lớp trước hai cụm to hai bên chân (người dùng xem trong game: gai chỉ ở lớp sau thì bị thân che). Hàm này không biết
-            // con ra chiêu ở phía nào nên bỏ cụm chếch trước. Không có khung thì cụm gai Tuft cũ
-            if (HasFb("gai_la"))
+            float side = casterFeet.x < foeFeet.x ? -1 : 1; // phía con ra chiêu
+            if (CgCo())
+            {
+                // XƯƠNG RỒNG TRỒI (2026-12-01, người dùng thử ở SkillLab: "spawn cây xương rồng thay vì mấy cái fx cây xanh cũ (xương rồng như
+                // của chiêu mana)"): sáu bụi xương rồng dựng từ mảnh rig Cầu Gai như chiêu mana (CgCay, HatCauGai.cs) bung quanh đối thủ ngay sau
+                // cú tông, thay vòng gai lá xanh (MocVongGai). Cột lớn ba khúc sau lưng ló cao trên vai; bụi phía con ra chiêu ở lớp SAU (quả cầu gai
+                // đang đè sát bên đó, vẽ trước nó); lớp trước một bụi phía xa + một bụi thấp trước chân (không che mặt); hai bụi nhỏ vòng ngoài.
+                // Gai kem bắn tứ tung từ cột lớn và bụi trước; đứng ~0,4 s rồi rút xuống đất, bụi lún.
+                CgCay(foeFeet + new Vector2(-side * 0.1f * tH, -4), 1.6f * tH, 3, 0.06f, 0.46f, Back, 34, side < 0);
+                CgCay(foeFeet + new Vector2(side * 0.52f * tH, -8), 0.95f * tH, 2, 0.1f, 0.42f, Back, 33.9f, side > 0);
+                CgCay(foeFeet + new Vector2(-side * 0.66f * tH, 8), 0.68f * tH, 2, 0.08f, 0.42f, Front, 36, side > 0);
+                CgCay(foeFeet + new Vector2(-side * 0.24f * tH, 15), 0.42f * tH, 1, 0.12f, 0.36f, Front, 36.1f, side < 0);
+                CgCay(foeFeet + new Vector2(-side * 1.04f * tH, -2), 0.5f * tH, 1, 0.14f, 0.38f, Back, 33.8f, side < 0);
+                CgCay(foeFeet + new Vector2(side * 0.98f * tH, -6), 0.46f * tH, 1, 0.16f, 0.36f, Back, 33.7f, side > 0);
+                At(0.1f, () => CgGaiBan(foeFeet + new Vector2(-side * 0.1f * tH, -0.95f * tH), tH, 12));
+                At(0.12f, () => CgGaiBan(foeFeet + new Vector2(-side * 0.66f * tH, -0.42f * tH), tH, 6));
+                At(0.62f, () =>
+                {
+                    for (int i = 0; i < 3; i++)
+                        BuiCum(foeFeet + new Vector2(U(-0.7f, 0.7f) * tH, U(-4, 4)), new Vector2(U(-40, 40), -U(15, 35)), U(0.1f, 0.13f) * tH, 0, Back);
+                });
+            }
+            // chưa nhập ảnh mảnh rig Cầu Gai: vòng gai lá vẽ sẵn (MocVongGai) như cũ; không có khung thì cụm gai Tuft cũ
+            else if (HasFb("gai_la"))
                 MocVongGai(foeFeet, tH, 0.05f, 0.24f, 0, new[] { (0.04f, 1.3f, 0f), (-0.36f, 0.95f, 0.05f) }, 0.92f, 2.5f);
             else Tuft(foeFeet + new Vector2(0, -3), 0.9f * tH, 0.5f, Back, 1);
             CungDat(foeFeet + new Vector2(0, 2), 0.14f * tH, 0.74f * tH, 0.45f, W[2], 0.08f * tH);

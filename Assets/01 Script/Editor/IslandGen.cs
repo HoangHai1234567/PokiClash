@@ -93,13 +93,17 @@ namespace PokiClash.EditorTools
         // cấp (Plan.extra). Mục tiêu (như đảo Thủy 1 ô): cường hóa 92%, ải 2 địch trung bình 76% (tướng và lính 78, cửa ải 62, hai
         // tướng 69, lính tinh nhuệ 78, bầy lính 91), ải 3 địch 84%, mini boss 72%, boss 61%. Dò bằng máy tự chơi 150 trận mỗi ải (dự án
         // console, lệnh tune; 2026-11-05). Bảng mặc định là của đảo Mộc (đội Kim: cường hóa 92%, 2 địch 74%, 3 địch 84%, mini boss 73%,
-        // boss 59–63%); đảo mới phải dò lại. Hàng 3 ô chỉ dùng cho ải cấp 200, tạm lấy như 2 ô.
+        // boss 59–63%); đảo mới phải dò lại.
+        // Hàng 3 ô (ô 3 mở ở cấp 100 từ 2026-12-01; trước đó cấp 200 nên tạm lấy như 2 ô): dò lại từng đảo với đội 3 tướng Khá khắc hệ
+        // (3 tướng Khá của hệ đó), bằng cấp địch, sao và thẻ theo cấp, 150 trận mỗi ải cấp ≥ 100, để mỗi nhóm ải thắng bằng đội 2 tướng
+        // đầu trong số đó gặp hàng 2 ô (giữ độ khó như trước khi dời ô 3). Chưa bù thì đội 3 tướng thắng 92–100% ải thường, 80–96% mini
+        // boss, 85–96% boss. Bộ dò và số đo: ArtGen/KinhTe/o_doi_3 (chay.py tune).
         public const int XIntro = 0, XOne = 1, XTwo = 2, XThree = 3, XMini = 4, XBoss = 5;
         public static readonly double[][] SlotExtra =
         {
             new[] { 0.0, 0, 0, 0, 0, 0 },
             new[] { 0.2, 1.05, 0.65, 0.45, 1.0, 0.95 },
-            new[] { 0.2, 1.05, 0.65, 0.45, 1.0, 0.95 },
+            new[] { 0.2, 1.52, 1.18, 0.84, 1.49, 1.3 },
         };
 
         public static double Extra(Plan p, int level, int kind) => p.extra[Math.Min(p.extra.Length, Progress.SlotsAt(level)) - 1][kind];
@@ -163,7 +167,7 @@ namespace PokiClash.EditorTools
             {
                 new[] { 0.0, 0, 0, 0, 0, 0 },
                 new[] { 0.2, 0.6, 0.45, 0.3, 0.4, 0.85 },
-                new[] { 0.2, 0.6, 0.45, 0.3, 0.4, 0.85 },
+                new[] { 0.2, 1.06, 0.91, 0.66, 0.86, 1.35 }, // 3 ô (2026-12-01)
             },
             first = new[]
             {
@@ -233,7 +237,7 @@ namespace PokiClash.EditorTools
             {
                 new[] { 0.0, 0, 0, 0, 0, 0 },
                 new[] { 0.2, 0.7, 0.5, 0.35, 0.65, 0.95 },
-                new[] { 0.2, 0.7, 0.5, 0.35, 0.65, 0.95 },
+                new[] { 0.2, 1.13, 0.86, 0.7, 1.0, 1.48 }, // 3 ô (2026-12-01)
             },
             first = new[]
             {
@@ -272,7 +276,7 @@ namespace PokiClash.EditorTools
             {
                 new[] { 0.0, 0, 0, 0, 0, 0 },
                 new[] { 0.2, 0.88, 0.47, 0.34, 0.67, 0.8 },
-                new[] { 0.2, 0.88, 0.47, 0.34, 0.67, 0.8 },
+                new[] { 0.2, 1.46, 0.87, 0.78, 1.06, 1.29 }, // 3 ô (2026-12-01)
             },
             first = new[]
             {
@@ -311,7 +315,7 @@ namespace PokiClash.EditorTools
             {
                 new[] { 0.0, 0, 0, 0, 0, 0 },
                 new[] { 0.2, 0.8, 0.42, 0.3, 0.55, 0.55 },
-                new[] { 0.2, 0.8, 0.42, 0.3, 0.55, 0.55 },
+                new[] { 0.2, 1.19, 0.78, 0.65, 0.99, 1.05 }, // 3 ô (2026-12-01)
             },
             first = new[]
             {

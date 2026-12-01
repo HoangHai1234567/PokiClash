@@ -10,10 +10,14 @@
 // lead − 0,60, trúng đầu = lead (1,94).
 // Đồ dùng chung ở file này: tảng đá rừng phủ rêu (Thach, DrawThach, ThachNo: cả Cổ Vương), sợi gió (SoiGio: cả Voọc Tướng HatKiem.cs,
 // Sói Giáp HatSoi.cs), khung tảng ThachU (cả bộ Thổ HatTho.cs).
+// 2026-12-01 (người dùng thử ở màn thử chiêu SkillLab): chiêu mana có VỆT XANH LÁ NHẠT bám từng lá cánh đang bay (đọc chỗ xương la_k của rig
+// ở tư thế vừa vẽ qua XuongTuong), lá BAY VỀ nhanh hơn (sân tua đoạn clip lá về: TuaClip); chiêu cuối thiên thạch rơi TỪ NGOÀI MÀN HÌNH vào
+// (MepTrenThay), có viền lửa, VỆT KHÓI than ngả xám có tro theo đường rơi, VỤ NỔ lửa lúc chạm.
 // Biến tĩnh ở file này không dùng biến tĩnh của HatLua.cs lúc khởi tạo.
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PokiClash
 {
@@ -150,6 +154,11 @@ namespace PokiClash
             float L = Mathf.Max(0.3f, lead);
             float dir = foeFeet.x >= casterFeet.x ? 1 : -1;
             float tQuat = Mathf.Max(0.02f, L - 0.3f), tNem = Mathf.Max(0.04f, L - 0.25f);
+            // sân đặt XuongTuong (đọc chỗ lá thật của rig) và tua nhanh đoạn clip lá về (TuaClip, LaGamVeK lần); ô xem tướng: không có cả hai, đường
+            // bay dựng lại theo công thức rig, giờ clip không tua. Mốc về theo giờ sân: lá rời thân đối thủ tVe0, giật ra tRut, về tới cánh tVe
+            var xuong = XuongTuong;
+            float veK = xuong != null ? LaGamVeK : 1;
+            float tVe0 = L + LaGamVeTu, tRut = tVe0 + (LaGamRut - LaGamVeTu) / veK, tVe = tVe0 + (LaGamToi - LaGamVeTu) / veK;
             var canh = casterFeet + new Vector2(dir * 0.12f * casterH, -0.72f * casterH); // quanh hai cánh
             float xa = (foeBody - canh).magnitude;
             var hg = Unit(foeBody - canh); // hướng bắn: từ cánh tới thân đối thủ
@@ -175,8 +184,9 @@ namespace PokiClash
                 LaBungCanh(canh, hg, casterH); // 2026-11-19: gió và lá bung ở cánh lúc vỗ phóng
             });
             // 2026-11-19 (người dùng: "chim lông bay nhìn hơi chán, cần nhìn đẹp hơn nữa thêm fx vào"): vệt lá xoáy + gió bám theo từng lá cánh của rig
-            // đang bay, thêm 4 lông lá vẽ sẵn bay cùng đợt cho dày
-            LaCanhVet(canh, foeBody, casterH, L, tNem, dir);
+            // đang bay, thêm 4 lông lá vẽ sẵn bay cùng đợt cho dày. 2026-12-01: chỗ lá lấy từ LaCanhTheo (chỗ thật trên sân), kèm vệt xanh lá nhạt
+            var theo = LaCanhTheo(canh, foeBody, casterH, L, tNem, tVe0, tRut, tVe, dir, xuong);
+            LaCanhVet(theo, casterH, L, tNem, tVe0, tVe);
             LongLaBay(canh, foeBody, casterH, tH, L, tNem, dir);
             Every(tQuat, tNem + 0.16f, 80, x =>
             {
@@ -213,7 +223,7 @@ namespace PokiClash
             }
             At(L + 0.04f, () => Ripple(foeFeet + new Vector2(0, 2), 0.1f * tH, 0.5f * tH));
             // lá rút ra: vụn lá và cánh hoa bị kéo theo về phía chim
-            At(L + 0.35f, () =>
+            At(tRut, () =>
             {
                 Shake?.Invoke(0.15f);
                 for (int i = 0; i < 8; i++)
@@ -222,7 +232,7 @@ namespace PokiClash
                 WExtra(foeBody, 2, 200);
             });
             // lá về tới cánh
-            At(L + 0.69f, () =>
+            At(tVe, () =>
             {
                 RingN(canh, 0.26f, 0.08f * casterH, 0.3f * casterH, W[3], 1, Front, 32);
                 for (int i = 0; i < 6; i++)
@@ -256,60 +266,225 @@ namespace PokiClash
             }
         }
 
-        // VỆT BÁM LÁ CÁNH của rig đang bay (2026-11-19). Sân không đọc xương rig, nên dựng lại đường bay của 10 lá theo đúng công thức của
-        // chim_la_rig.py: lá k đi từ chỗ của nó trên cánh tới quanh xương far (= thân đối thủ, tản ± 0,09 thân con ra chiêu), cong ngang một cung
-        // vong (50–140 / 900 thân) đổi bên theo k; nhịp q = ra(w, 1,3) từ lúc rời cánh (tNem) tới lúc găm (L); về: q 1 → 0 theo vao(w, 1,7) từ lúc rút
-        // (L + 0,35) tới lúc về (L + 0,69), cung 0,6. Chỗ xuất phát trên cánh là ước lượng (tản quanh hai cánh), gần đích thì trùng lá thật.
-        // Dọc mỗi đường: vệt lá nhỏ xoáy quanh đường bay (lá có sẵn, màu lá của tướng) + sợi gió mảnh chạy ngược, hiện rồi tan.
-        void LaCanhVet(Vector2 canh, Vector2 foeBody, float casterH, float L, float tNem, float dir)
+        // ---------- LÁ CÁNH ĐANG BAY (chiêu mana, 2026-12-01) ----------
+        // Mốc clip cast của rig (giây so với lead = khung găm 0,95; đo bằng ArtGen/Spine/mo_xe/atomik_dang.py trên gio_loc_1 / gio_loc_2): lá hiện
+        // ở cánh lead − 0,25 rồi bay, găm lead + 0,02; đứng trong thân đối thủ tới lead + 0,31 thì bắt đầu rút, giật ra tới lead + 0,33, bay về tới
+        // cánh lead + 0,683 (rồi mờ và xương la_k nhảy về dáng gốc tới lead + 0,717: không đọc chỗ lá trong đoạn đó).
+        public const float LaGamVeTu = 0.31f, LaGamRut = 0.33f, LaGamToi = 0.683f, LaGamVeDen = 0.72f;
+        // Người dùng 2026-12-01: "lúc lông bay về thì nhanh hơn chút". Đường bay về nướng trong clip (xương fly_k chỉ mang phần quãng), nên sân chạy
+        // đoạn clip [lead + 0,31, lead + 0,72) nhanh LaGamVeK lần (cả thân chim trong đoạn đó, nên lá vẫn lấp đúng vào cánh): lá về trong 0,27 s thay
+        // 0,37 s, gần nhịp bay đi (0,26 s). Đổi số ở đây (1 = như rig).
+        public const float LaGamVeK = 1.4f;
+
+        // Đoạn giờ clip mà sân chạy nhanh hơn (StageView.PreFx đặt, StageView.Update áp): trả hệ số (1 = không tua) và [tu, den) theo giờ clip
+        public static float TuaClip(string kind, float lead, out float tu, out float den)
         {
-            const int N = 10;
-            var A = new Vector2[N];
-            var Tg = new Vector2[N];
-            var vong = new float[N];
-            for (int k = 0; k < N; k++)
+            if (kind == "n_la_gam")
             {
-                A[k] = canh + new Vector2(dir * U(-0.12f, 0.34f) * casterH, U(-0.26f, 0.22f) * casterH);
-                Tg[k] = foeBody + new Vector2(dir * U(-0.04f, 0.016f) * casterH, U(-0.09f, 0.09f) * casterH);
-                vong[k] = U(50, 140) / 900f * casterH * ((k & 1) == 1 ? 1 : -1);
+                tu = lead + LaGamVeTu;
+                den = lead + LaGamVeDen;
+                return LaGamVeK;
             }
-            Vector2 Duong(int k, float q, float cung)
+            if (NuiTuaClip(kind, out tu, out den, out float nk)) return nk; // Hỏa Sơn Long (HatNuiLua.cs): đoạn bắn chạy chậm, loạt đạn dài hơn
+            if (TuaNham(kind, lead, out tu, out den, out float kn)) return kn; // Nham Thần (HatNham.cs, 2026-12-01): quả cầu lửa xoay nhanh hơn
+            tu = den = 0;
+            return 1;
+        }
+
+        // Sân đặt ngay trước PlayNuoc rồi bỏ ngay sau: (tên xương, điểm trong hệ xương đó theo pixel rig) → chỗ điểm đó ở tư thế VỪA VẼ của con ra
+        // chiêu (toạ độ sân; gồm xương far / fly do game lái), null nếu không đọc được. Ô xem tướng không đặt (đường bay dựng lại theo công thức).
+        public Func<string, Vector2, Vector2?> XuongTuong;
+
+        const int LdLaN = 10;
+        // tâm từng lá bay trong hệ xương la_k (pixel rig; hai dạng như nhau, cỡ do tỉ lệ xương lo). Lá dài 210–380, rộng 85–120 pixel rig; gốc
+        // xương la_k là gốc xương cánh mang lá nên có lá nằm lệch xa gốc (la_2)
+        static readonly Vector2[] LdLaTam =
+        {
+            new Vector2(145.4f, -6.8f), new Vector2(126.3f, 4.3f), new Vector2(388.5f, -112.3f), new Vector2(106.6f, -4.5f), new Vector2(130.3f, -57.2f),
+            new Vector2(154f, -16.6f), new Vector2(146.9f, -16.7f), new Vector2(216.9f, 33f), new Vector2(99f, 5.2f), new Vector2(99.5f, -4.4f)
+        };
+        static readonly string[] LdLaXuong = { "la_0", "la_1", "la_2", "la_3", "la_4", "la_5", "la_6", "la_7", "la_8", "la_9" };
+        const float LdVetGiay = 0.13f; // vệt dài bằng quãng lá vừa bay trong chừng này giây (lá găm đứng yên: vệt rút về theo)
+        const float LdVetToiDa = 0.85f; // nhưng không dài quá chừng này lần thân con ra chiêu (lá vừa rời cánh bay rất nhanh: ~10 thân / giây)
+        const int LdVetMax = 40;      // điểm tối đa mỗi vệt (vòng đệm)
+        static readonly Color LdVetC = C(184, 228, 134), LdVetC2 = C(226, 246, 196); // xanh lá nhạt: thân vệt, lõi gần lá
+
+        // chỗ + hướng bay hiện tại của từng lá, và lịch sử chỗ (x, y, giờ sân) cho vệt
+        sealed class LdLaTheo
+        {
+            public readonly Vector2[] pos = new Vector2[LdLaN], huong = new Vector2[LdLaN];
+            public readonly bool[] bay = new bool[LdLaN]; // lá đang hiện (trong đoạn bay đi / găm / bay về)
+            public readonly Vector3[][] vet = new Vector3[LdLaN][];
+            public readonly int[] dau = new int[LdLaN], so = new int[LdLaN];
+
+            public LdLaTheo()
             {
-                var d = Tg[k] - A[k];
+                for (int i = 0; i < LdLaN; i++) vet[i] = new Vector3[LdVetMax];
+            }
+
+            public void Them(int i, Vector2 p, float t)
+            {
+                dau[i] = (dau[i] + 1) % LdVetMax;
+                vet[i][dau[i]] = new Vector3(p.x, p.y, t);
+                if (so[i] < LdVetMax) so[i]++;
+            }
+
+            public Vector3 Diem(int i, int j) => vet[i][(dau[i] - j + LdVetMax) % LdVetMax]; // j = 0: điểm mới nhất
+        }
+
+        // THEO LÁ CÁNH (2026-12-01): mỗi bước đặt chỗ 10 lá cánh của rig. Sân (xuong khác null) đọc chỗ THẬT của tâm lá trên xương la_k ở tư thế
+        // vừa vẽ (đã gồm far / fly / farAim do game lái và đoạn về đã tua nhanh). Ô xem tướng dựng lại đường bay theo công thức chim_la_rig.py như bản
+        // 2026-11-19: lá k đi từ chỗ ước lượng quanh cánh tới quanh thân đối thủ (tản ± 0,09 thân con ra chiêu), cong ngang một cung vong (50–140 /
+        // 900 thân) đổi bên theo k; nhịp q = ra(w, 1,3) từ lúc rời cánh (tNem) tới lúc găm (L); về: q 1 → 0 theo vao(w, 1,7) từ lúc giật ra (tRut)
+        // tới lúc về (tVe), cung 0,6. Kèm VỆT XANH LÁ NHẠT sau từng lá (LdVeVet).
+        LdLaTheo LaCanhTheo(Vector2 canh, Vector2 foeBody, float casterH, float L, float tNem, float tVe0, float tRut, float tVe, float dir,
+            Func<string, Vector2, Vector2?> xuong)
+        {
+            var th = new LdLaTheo();
+            var A = new Vector2[LdLaN];
+            var Tg = new Vector2[LdLaN];
+            var vong = new float[LdLaN];
+            for (int i = 0; i < LdLaN; i++)
+            {
+                A[i] = canh + new Vector2(dir * U(-0.12f, 0.34f) * casterH, U(-0.26f, 0.22f) * casterH);
+                Tg[i] = foeBody + new Vector2(dir * U(-0.04f, 0.016f) * casterH, U(-0.09f, 0.09f) * casterH);
+                vong[i] = U(50, 140) / 900f * casterH * ((i & 1) == 1 ? 1 : -1);
+            }
+            Vector2 Duong(int i, float u, float cung)
+            {
+                var d = Tg[i] - A[i];
                 var nn = Unit(new Vector2(-d.y, d.x));
-                return A[k] + q * d + nn * (vong[k] * cung * Mathf.Sin(Mathf.PI * q));
+                return A[i] + u * d + nn * (vong[i] * cung * Mathf.Sin(Mathf.PI * u));
             }
-            float goc = T;
-            float tRut = L + 0.35f, tVe = L + 0.69f;
-            void ThaVet(bool ve)
+            Vector2 CongThuc(int i, float t)
             {
-                float t = T - goc;
-                int k = rng.Next(N);
-                float q, q2;
-                if (!ve)
+                if (t <= L) return Duong(i, 1 - Mathf.Pow(1 - Mathf.Clamp01((t - tNem) / Mathf.Max(0.02f, L - tNem)), 1.3f), 1);
+                if (t <= tRut) return Tg[i];
+                return Duong(i, 1 - Mathf.Pow(Mathf.Clamp01((t - tRut) / Mathf.Max(0.02f, tVe - tRut)), 1.7f), 0.6f);
+            }
+            float goc = T, nhay = 0.6f * casterH, rong = 0.075f * casterH, toiDa = LdVetToiDa * casterH;
+            var m = new P { life = tVe + LdVetGiay + 0.15f, group = Back };
+            m.upd = (q, dt, s) =>
+            {
+                float t = s.T - goc;
+                bool hien = t >= tNem + 0.005f && t <= tVe;
+                for (int i = 0; i < LdLaN; i++)
                 {
-                    float w = Mathf.Clamp01((t - tNem) / Mathf.Max(0.02f, L - tNem));
-                    q = 1 - Mathf.Pow(1 - w, 1.3f);
-                    q2 = 1 - Mathf.Pow(1 - Mathf.Min(1, w + 0.05f), 1.3f);
+                    if (!hien)
+                    {
+                        th.bay[i] = false;
+                        continue;
+                    }
+                    Vector2 v = (xuong != null ? xuong(LdLaXuong[i], LdLaTam[i]) : null) ?? CongThuc(i, t);
+                    float l = (v - th.pos[i]).magnitude;
+                    if (!th.bay[i] || l > nhay) // lá vừa hiện / nhảy chỗ: vệt bắt đầu lại
+                    {
+                        th.so[i] = 0;
+                        th.huong[i] = Vector2.zero;
+                    }
+                    else if (l > 0.5f) th.huong[i] = (v - th.pos[i]) / l;
+                    th.pos[i] = v;
+                    th.bay[i] = true;
+                    if (th.so[i] == 0 || l > 1.5f || s.T - th.Diem(i, 0).z > 1 / 45f) th.Them(i, v, s.T);
                 }
-                else
+            };
+            m.draw = (q, kq, buf) => LdVeVet(th, rong, toiDa);
+            Add(m);
+            return th;
+        }
+
+        static readonly Vector2[] LdVetP = new Vector2[LdVetMax + 2], LdVetQ = new Vector2[LdVetMax + 2], LdVetN = new Vector2[LdVetMax + 2];
+        static readonly float[] LdVetS = new float[LdVetMax + 2], LdVetW = new float[LdVetMax + 2];
+
+        // VỆT XANH LÁ NHẠT sau từng lá đang bay, lớp SAU tướng: lá của rig vẽ trên nên vệt như mọc ra từ đuôi lá; đi qua sau thân đối thủ / chim thì
+        // khuất (lá như cắm vào, rút ra khỏi thân). Ba dải mảng liền (HatMang, vân chì) chung đầu ở tâm lá, dài 1 / 0,62 / 0,3 vệt, thuôn nhọn về đuôi:
+        // chỗ chồng nhiều đậm hơn nên vệt NHẠT DẦN về đuôi mà không chuyển màu; điểm già hơn LdVetGiay giây thì bỏ. rong: bề ngang đầu (hẹp hơn lá);
+        // toiDa: dài tối đa (đơn vị sân)
+        void LdVeVet(LdLaTheo th, float rong, float toiDa)
+        {
+            for (int i = 0; i < LdLaN; i++)
+            {
+                int n = 0;
+                if (th.bay[i]) LdVetP[n++] = th.pos[i];
+                for (int j = 0; j < th.so[i] && n < LdVetP.Length; j++)
                 {
-                    float w = Mathf.Clamp01((t - tRut) / (tVe - tRut));
-                    q = 1 - Mathf.Pow(w, 1.7f);
-                    q2 = 1 - Mathf.Pow(Mathf.Min(1, w + 0.05f), 1.7f);
+                    var d = th.Diem(i, j);
+                    if (T - d.z > LdVetGiay) break;
+                    var p = new Vector2(d.x, d.y);
+                    if (n > 0 && (p - LdVetP[n - 1]).sqrMagnitude < 0.25f) continue;
+                    LdVetP[n++] = p;
                 }
-                float cung = ve ? 0.6f : 1;
-                var p = Duong(k, q, cung);
-                var huong = Unit(Duong(k, q2, cung) - p); // hướng lá đang bay
+                if (n < 2) continue;
+                LdVetS[0] = 0;
+                for (int j = 1; j < n; j++) LdVetS[j] = LdVetS[j - 1] + (LdVetP[j] - LdVetP[j - 1]).magnitude;
+                float dai = Mathf.Min(LdVetS[n - 1], toiDa);
+                if (dai < 3) continue;
+                LdVetDai(n, dai, rong, LdVetC, 0.3f, 14);
+                LdVetDai(n, 0.62f * dai, 0.82f * rong, LdVetC, 0.3f, 14.01f);
+                LdVetDai(n, 0.3f * dai, 0.6f * rong, LdVetC2, 0.34f, 14.02f);
+            }
+        }
+
+        // một dải thuôn dọc LdVetP[0..n) tính từ đầu, dài len (cắt nội suy ở len), bề ngang đầu w thuôn nhọn về đuôi (MRibbon, lớp sau tướng)
+        void LdVetDai(int n, float len, float w, Color col, float alpha, float layer)
+        {
+            int m = 1;
+            while (m < n - 1 && LdVetS[m] < len) m++;
+            for (int j = 0; j <= m; j++)
+            {
+                var p = LdVetP[j];
+                float s = LdVetS[j];
+                if (j == m && s > len)
+                {
+                    float f = (len - LdVetS[m - 1]) / Mathf.Max(1e-4f, s - LdVetS[m - 1]);
+                    p = Vector2.Lerp(LdVetP[m - 1], LdVetP[m], f);
+                    s = len;
+                }
+                LdVetQ[j] = p;
+                LdVetW[j] = s; // tạm giữ quãng, đổi ra bề ngang bên dưới
+            }
+            if (m == 1) // dải hai điểm: chèn điểm giữa (viền mờ của HatMang lấy hướng ngoài ở điểm giữa dải, điểm đuôi bề ngang 0 thì sai hướng)
+            {
+                LdVetQ[2] = LdVetQ[1];
+                LdVetW[2] = LdVetW[1];
+                LdVetQ[1] = 0.5f * (LdVetQ[0] + LdVetQ[2]);
+                LdVetW[1] = 0.5f * (LdVetW[0] + LdVetW[2]);
+                m = 2;
+            }
+            for (int j = 0; j <= m; j++) LdVetW[j] = 0.5f * w * Mathf.Pow(Mathf.Clamp01(1 - LdVetW[j] / Mathf.Max(1e-3f, len)), 0.7f);
+            for (int j = 0; j <= m; j++)
+            {
+                var tg = LdVetQ[Mathf.Min(m, j + 1)] - LdVetQ[Mathf.Max(0, j - 1)];
+                float l = tg.magnitude;
+                LdVetN[j] = l > 1e-4f ? new Vector2(-tg.y, tg.x) / l : Vector2.up;
+            }
+            int a0 = mp.Count;
+            for (int j = 0; j <= m; j++) mp.Add(LdVetQ[j] + LdVetN[j] * LdVetW[j]);
+            int b0 = mp.Count;
+            for (int j = 0; j <= m; j++) mp.Add(LdVetQ[j] - LdVetN[j] * LdVetW[j]);
+            MRibbon(Back, layer, a0, b0, m + 1, col, alpha);
+        }
+
+        // HẠT DỌC ĐƯỜNG LÁ BAY (2026-11-19; 2026-12-01 lấy chỗ, hướng lá từ LdLaTheo): lá nhỏ xoáy quanh đường bay ngay sau tâm lá (lá có sẵn, màu lá
+        // của tướng) + sợi gió mảnh chạy ngược, hiện rồi tan; lúc bay đi và lúc bay về (lúc găm đứng yên thì thôi)
+        void LaCanhVet(LdLaTheo th, float casterH, float L, float tNem, float tVe0, float tVe)
+        {
+            float goc = T;
+            void ThaVet()
+            {
+                int i = rng.Next(LdLaN);
+                var huong = th.huong[i];
+                if (!th.bay[i] || huong.sqrMagnitude < 0.5f) return;
                 var nn = new Vector2(-huong.y, huong.x);
-                p += nn * (Mathf.Sin(t * 42 + k * 1.7f) * 0.05f * casterH); // xoáy quanh đường bay
+                float t = T - goc;
+                var p = th.pos[i] - huong * 0.1f * casterH + nn * (Mathf.Sin(t * 42 + i * 1.7f) * 0.05f * casterH); // xoáy quanh đường bay
                 if (U(0, 1) < 0.6f)
                     Leaf(p, -huong * U(40, 120) + nn * U(-90, 90), U(0.24f, 0.38f), U(2.4f, 3.8f), 90, 2.4f, U(0, 1) < 0.5f ? Front : Back);
                 else
                     SoiGio(p, -huong * U(60, 150), U(0.16f, 0.24f), U(6, 9), U(0, 1) < 0.5f ? Front : Back);
             }
-            Every(tNem, L, 110, x => ThaVet(false));
-            Every(tRut, tVe, 70, x => ThaVet(true));
+            Every(tNem + 0.01f, L + 0.02f, 110, x => ThaVet());
+            Every(tVe0, tVe, 80, x => ThaVet());
         }
 
         // LÔNG LÁ VẼ SẴN bay cùng đợt (2026-11-19, khung long_la: lông lá nhọn bay sang phải, vệt lá xoáy phía sau): 4 chiếc rời cánh so le
@@ -337,9 +512,60 @@ namespace PokiClash
             }
         }
 
-        // THIÊN THẠCH ĐÁ (chiêu cuối): chim gồng: lá và gió quanh người cuốn lên; ngửa cổ gọi: chớp ở mỏ, một chùm lá bay vút lên trời;
-        // trên cao phía đối thủ lá xoáy tụ lại; tảng đá phủ rêu rơi chéo xuống, kéo đuôi bụi, dăm đá, lá, sợi gió, bóng báo trước lớn dần
-        // dưới chân đối thủ; trúng ĐẦU: đá vỡ thành tảng con nảy trên đất, bụi lan hai bên, lá và cánh hoa rơi lả tả. manh: dạng 1 nhỏ hơn.
+        // MÉP TRÊN phần đang thấy, toạ độ sân (y xuống; máy dài có phần dôi phía trên khung sân nên là số âm): đỉnh màn hình, hoặc đỉnh khung cắt
+        // RectMask2D gần nhất nếu thấp hơn (ô xem tướng). Gốc toạ độ sân = góc trên trái của lớp hạt (ảnh hạt neo góc trên trái). Không đọc được: 0.
+        static readonly Vector3[] LdMepGoc = new Vector3[4];
+
+        float MepTrenThay()
+        {
+            var g = groups[Front];
+            if (!g) return 0;
+            var r = g.rect;
+            float San(Vector3 w) => -(g.InverseTransformPoint(w).y - r.yMax) / StageView.K;
+            float y = float.NegativeInfinity;
+            var cv = g.GetComponentInParent<Canvas>();
+            var goc = cv ? cv.rootCanvas : null;
+            var cam = goc && goc.renderMode != RenderMode.ScreenSpaceOverlay ? goc.worldCamera : null;
+            if (RectTransformUtility.ScreenPointToWorldPointInRectangle(g, new Vector2(Screen.width * 0.5f, Screen.height), cam, out var w0)) y = San(w0);
+            var mk = g.GetComponentInParent<RectMask2D>();
+            if (mk && mk.enabled)
+            {
+                mk.rectTransform.GetWorldCorners(LdMepGoc);
+                y = Mathf.Max(y, San(LdMepGoc[1])); // góc trên trái
+            }
+            return float.IsInfinity(y) || float.IsNaN(y) ? 0 : y;
+        }
+
+        // ĐÁ VỠ không chớp (chiêu cuối Linh Điểu 2026-12-01: chớp và lửa do HoaNo lo): như ThachNo bỏ chớp toé; tảng con văng nửa trên rồi nảy trên
+        // đất, dăm đá rải đều góc, cụm bụi tách dần
+        void ThachVo(Vector2 c, Vector2 foeFeet, float tH, float R, float dir)
+        {
+            for (int i = 0; i < 7; i++)
+            {
+                float a = (-90 + (i - 3) * 34 + U(-10, 10)) * Mathf.Deg2Rad; // nửa trên, rải đều
+                var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+                Thach(c + d * U(4, 0.4f * R), new Vector2(d.x * U(200, 420) + dir * 60, d.y * U(260, 520)), U(1.0f, 1.4f), R * U(0.22f, 0.4f), foeFeet.y + U(-10, 18),
+                    (i & 1) == 0 ? Front : Back, (i % 3) == 0);
+            }
+            for (int i = 0; i < 12; i++)
+            {
+                float a = 6.28f * (i + U(0, 0.8f)) / 12;
+                var d = new Vector2(Mathf.Cos(a), Mathf.Sin(a) - 0.35f);
+                DaVun(c + d * U(4, 14), d * U(220, 460), U(0.45f, 0.8f), U(3.2f, 5.6f));
+            }
+            for (int i = 0; i < 3; i++)
+                BuiCum(c + U2(-0.5f, 0.5f) * R, U2(-80, 80) + new Vector2(0, -50), U(0.11f, 0.15f) * tH, 0, i < 2 ? Back : Front);
+        }
+
+        // khung khói "khoi" (nâu xám, già thì sẫm rồi vỡ mảnh) nhân màu cho vệt khói đuôi thiên thạch: xám than, sẫm hơn khói thường một nấc
+        // (người dùng chê vệt "tô đen" ở Hỏa Sơn Long: không xuống tới đen)
+        static readonly Color ThachKhoiC = new Color(0.74f, 0.72f, 0.71f, 1);
+
+        // THIÊN THẠCH ĐÁ (chiêu cuối): chim gồng: lá và gió quanh người cuốn lên; ngửa cổ gọi: chớp ở mỏ, một chùm lá bay vút lên trời; lá xoáy tụ ở
+        // chỗ đá sắp ló vào; tảng đá phủ rêu RƠI TỪ NGOÀI MÀN HÌNH vào (2026-12-01), chéo xuống đầu đối thủ, kéo đuôi lửa cháy hoá khói (duoi_lua),
+        // VỆT KHÓI than ngả xám (cụm khung "khoi" nhả theo quãng, tan dần bay lên) + tro, lá tuột, dăm đá, sợi gió; bóng báo trước lớn dần dưới chân
+        // đối thủ; trúng ĐẦU: VỤ NỔ lửa (HoaNo: lửa trúng ở đầu + quả nổ "no" neo chân), đá vỡ thành tảng con nảy trên đất, lá nổ tung, khói nổ cuộn
+        // lên, bụi lan hai bên, lá và cánh hoa rơi lả tả. manh: dạng 1 (0,78) nhỏ hơn mọi thứ.
         public float NThachRoi(Vector2 casterFeet, float casterH, Vector2 foeFeet, Vector2 foeBody, float tH, float lead, float manh = 1)
         {
             float L = Mathf.Max(0.8f, lead);
@@ -348,16 +574,22 @@ namespace PokiClash
             float R = Mathf.Clamp(0.25f * tH, 24, 44) * manh; // bán kính khối chính của tảng đá (cả tảng rộng chừng 2,6 R)
             var dau = foeFeet + new Vector2(0, -0.9f * tH); // đỉnh đầu đối thủ
             var dich = dau + new Vector2(0, -0.5f * R);
-            // Sân chỉ cao vài trăm đơn vị và đối thủ phía trên đứng sát mép trên (đầu cách mép ~100): không có chỗ cho đá rơi một quãng
-            // dài. Đá hiện NHỎ ở trên cao trong sân (như còn rất xa), vừa rơi chéo xuống đầu vừa LỚN dần tới cỡ thật: nhìn ra đá từ trời
-            // lao xuống mà cả đường rơi nằm trong sân, không lẩn sau bảng tên.
-            float roi = Mathf.Clamp(dich.y - 30, 40, 300); // quãng rơi theo chiều đứng, điểm hiện không cao quá mép trên sân
-            var nguon = dich + new Vector2(-dir * (110 + 0.25f * roi), -roi);
+            // 2026-12-01 (người dùng thử ở màn thử chiêu: thiên thạch phải RƠI TỪ NGOÀI MÀN HÌNH vào): đá xuất phát TRÊN mép trên phần đang thấy
+            // (MepTrenThay: máy dài là mép trên phần dôi phía trên sân, máy 9:16 là mép trên khung sân dưới thanh trên; ô xem tướng là mép khung cắt),
+            // cả tảng còn khuất, lệch về phía con ra chiêu, rơi chéo nhanh dần vào đầu đối thủ, cỡ gần đủ ngay (0,75 → 1). Quãng rơi đứng kẹp
+            // 140–720 đơn vị sân (máy thấp vẫn đủ đà, khung lạ không vọt quá xa). Bản trước giữ cả đường rơi trong sân: đá hiện NHỎ ở mép trên sân
+            // rồi lớn dần như đang ở xa.
+            float mep = MepTrenThay();
+            float y0 = Mathf.Clamp(mep - 1.7f * R, dich.y - 720, dich.y - 140);
+            float roi = dich.y - y0;
+            var nguon = new Vector2(dich.x - dir * (0.42f * roi + 30), y0); // chỗ đá xuất phát (khuất trên mép)
             var mo = casterFeet + new Vector2(dir * 0.2f * casterH, -0.95f * casterH); // mỏ lúc ngửa cổ
             float TI = L - tRoi;
-            Vector2 Path(float t) => Vector2.Lerp(nguon, dich, Mathf.Pow(Mathf.Clamp01(t / TI), 1.5f));
-            float Co(float t) => 0.2f + 0.8f * Mathf.Pow(Mathf.Clamp01(t / TI), 1.7f); // cỡ so với cỡ thật
+            Vector2 Path(float t) => Vector2.Lerp(nguon, dich, Mathf.Pow(Mathf.Clamp01(t / TI), 1.35f));
+            float Co(float t) => 0.75f + 0.25f * Mathf.Pow(Mathf.Clamp01(t / TI), 1.5f); // cỡ so với cỡ thật
             var hb = Unit(dich - nguon); // hướng bay
+            // chỗ đá vừa ló vào phần đang thấy: lá xoáy tụ ở đó báo trước
+            var tren = Vector2.Lerp(nguon, dich, Mathf.Clamp01((mep + 0.16f * tH - nguon.y) / Mathf.Max(1, dich.y - nguon.y)));
 
             // gồng: lá và sợi gió cuốn lên quanh người, bụi dưới chân. Khung vẽ sẵn (2026-11-19): một cột lốc năng lượng (loc) xoáy sau lưng chim
             // suốt lúc gồng, tắt dần ngay sau lúc ngửa cổ gọi; lá và sợi gió cuốn giữ lại nhưng thưa hơn; bụi là cụm khói nhuộm đất bay lên
@@ -387,17 +619,14 @@ namespace PokiClash
                     Leaf(mo + U2(-10, 10), new Vector2(dir * U(40, 200) + U(-60, 60), -U(620, 980)), U(0.4f, 0.6f), U(4, 6.5f), 0, 0.4f, i < 6 ? Back : Front);
                 WExtra(mo, 3, 220);
             });
-            // trên trời phía đối thủ: lá xoáy tụ về chỗ đá sắp hiện (ngay mép trên sân)
+            // trên trời phía đối thủ: lá xoáy tụ về chỗ đá sắp ló vào (ngay dưới mép trên phần đang thấy)
             if (tRoi - tGoi > 0.08f)
-            {
-                var tren = nguon; // chỗ đá hiện
-                Every(tGoi + 0.05f, tRoi + 0.08f, 44, x =>
+                Every(tGoi + 0.05f, tRoi + 0.12f, 44, x =>
                 {
                     float a = U(0, 6.28f);
                     var q = Leaf(tren + new Vector2(Mathf.Cos(a), Mathf.Sin(a) * 0.6f) * U(40, 80), Vector2.zero, U(0.22f, 0.3f), U(3, 4.5f), 0, 0, Back);
                     q.vel = (tren - q.pos) / q.life + new Vector2(-Mathf.Sin(a), Mathf.Cos(a)) * 160;
                 });
-            }
             // bóng báo trước dưới chân đối thủ
             At(tRoi, () =>
             {
@@ -429,45 +658,45 @@ namespace PokiClash
                     }
                 };
                 Add(da);
-                // đuôi: bụi, dăm đá, lá tuột, sợi gió; lớn dần theo tảng đá. Khung vẽ sẵn (2026-11-19): bụi đuôi là cụm khói nhuộm đất (thưa hơn: cụm
-                // to, sống lâu), neo chân lùi xuống để tâm cụm nằm đúng chỗ đốm bụi cũ
-                Every(0.02f, TI, kh ? 18 : 46, x =>
-                {
-                    float r = R * Co(T - t0);
-                    var at = Path(T - t0) - hb * r * 0.8f + U2(-0.5f, 0.5f) * r;
-                    if (kh)
-                    {
-                        float rr = U(0.28f, 0.38f) * r;
-                        MocKhoiFb(at + new Vector2(0, 0.8f * rr), rr, -hb * U(40, 100) + U2(-30, 30), Back, U(3, 5), 1.6f, 0.88f);
-                    }
-                    else Bui(at, -hb * U(40, 120) + U2(-40, 40), U(0.4f, 0.6f), 0.3f * r, U(0.55f, 0.8f) * r, Back);
-                });
-                Every(0.04f, TI, 26, x =>
+                bool Con() => !da.dead && da.age < da.life;
+                Vector2 Duoi() => da.pos - hb * R * Co(da.age) * 0.7f; // sau lưng tảng đá (theo đường rơi)
+                // ĐUÔI LỬA cháy hoá khói ngay sau tảng (khung "duoi_lua" như thiên thạch / cầu lửa của bộ Hỏa), sau tướng
+                DuoiLua(Duoi, Con, 0.55f * R, Back, 26, 1.5f, 0.8f);
+                // VỆT KHÓI theo đường rơi (người dùng 2026-12-01; khói than ngả xám, có tro, tan dần bay lên, không vụt tắt): cụm khung "khoi" nhả theo
+                // QUÃNG (HoaKhoiDuoi: cụm chồng 2/3 nên liền dù đá rơi nhanh dần), to 1,8 R, sống ~1 s, trôi lên chậm, sau tướng, dưới đuôi lửa (gần đầu
+                // đối thủ thì khuất sau đầu nó). Chưa nhập khung khói: cụm khói hạt than → xám. Tro: mảnh than / xám bay ngược rồi lượn rơi
+                if (HoaKhoiDuoi(Duoi, Con, null, 1.8f * R, ThachKhoiC, 0.75f, 0.38f, 1.0f, Back, 24) == null)
+                    Every(0.02f, TI, 40, x => Smoke(Duoi() + U2(-0.3f, 0.3f) * R, -hb * U(30, 80) + new Vector2(0, -U(30, 60)), U(0.8f, 1.1f), 0.3f * R, 0.75f * R, Back));
+                Every(0.03f, TI, 16, x => Ash(Duoi() + U2(-0.6f, 0.6f) * R, -hb * U(30, 90) + new Vector2(U(-30, 30), -U(40, 90)), Back));
+                // lá tuột, dăm đá, sợi gió (thưa hơn bản 2026-11-19: khói đã dày)
+                Every(0.04f, TI, 16, x =>
                 {
                     float co = Co(T - t0);
                     Leaf(Path(T - t0) + U2(-0.8f, 0.8f) * R * co, -hb * U(60, 200) + U2(-110, 110), U(0.4f, 0.65f), U(4, 7) * (0.4f + 0.6f * co), 200, 1.2f, Back);
                 });
-                Every(0.04f, TI, 14, x =>
+                Every(0.04f, TI, 10, x =>
                 {
                     float co = Co(T - t0);
                     DaVun(Path(T - t0) + U2(-0.7f, 0.7f) * R * co, -hb * U(40, 160) + U2(-130, 130), U(0.35f, 0.55f), U(2.6f, 4.2f) * (0.4f + 0.6f * co), Back);
                 });
-                Every(0.02f, TI, 30, x =>
+                Every(0.02f, TI, 18, x =>
                 {
                     float co = Co(T - t0);
                     SoiGio(Path(T - t0) - hb * R * co + U2(-0.9f, 0.9f) * R * co, -hb * U(220, 380), U(0.2f, 0.3f), U(8, 13) * (0.4f + 0.6f * co), Back);
                 });
             });
-            // trúng đầu
+            // trúng đầu: VỤ NỔ (người dùng 2026-12-01: "có vụ nổ lúc chạm"): nổ lửa khung vẽ sẵn của bộ Hỏa (HoaNo → "trung_lua" ở đầu + quả nổ "no" neo
+            // chân, trước tướng, dời 0,15 thân về phía con ra chiêu; dạng 2 cao ~1,5 thân, dạng 1 ~1,3 thân), tảng đá vỡ văng nảy, lá nổ tung, vòng sáng
             At(L, () =>
             {
                 Shake?.Invoke(1f);
-                ThachNo(dau, foeFeet, tH, R, dir);
-                LaNo(dau + new Vector2(0, 0.1f * tH), foeFeet, tH, 1.3f);
+                HoaNo(dau + new Vector2(0, 0.06f * tH), 1.25f * manh, tH, foeFeet, Front, hb.x >= 0 ? 1 : -1);
+                ThachVo(dau, foeFeet, tH, R, dir);
+                LaNo(dau + new Vector2(0, 0.1f * tH), foeFeet, tH, 1.3f * manh);
                 WExtra(dau, 9, 360);
-                RingN(dau + new Vector2(0, 0.15f * tH), 0.3f, 0.14f * tH, 0.7f * tH, W[3], 1, Front, 32);
+                RingN(dau + new Vector2(0, 0.15f * tH), 0.3f, 0.14f * tH, 0.7f * tH * manh, W[3], 1, Front, 32);
             });
-            // sóng dội xuống đất: vòng bụi, bụi lan hai bên
+            // sóng dội xuống đất: vòng bụi, bụi lan hai bên (bỏ chớp nước ở thân: chớp đã có trong vụ nổ)
             At(L + 0.07f, () =>
             {
                 Ripple(foeFeet + new Vector2(0, 2), 0.2f * tH, 1.1f * tH, 0.5f, BuiC2);
@@ -484,7 +713,19 @@ namespace PokiClash
                         float sd = (i & 1) == 0 ? 1 : -1;
                         Bui(foeFeet + new Vector2(sd * U(8, 0.3f * tH), U(-6, 3)), new Vector2(sd * U(140, 380), -U(10, 70)), U(0.55f, 0.9f), 5, U(12, 20), Back);
                     }
-                BurstFlash(foeBody + new Vector2(0, -0.1f * tH), 0.4f * tH);
+            });
+            // khói nổ cuộn lên sau một nhịp quanh chỗ nổ (sau tướng, tách cụm, bay lên, tan dần) + tro
+            At(L + 0.2f, () =>
+            {
+                int n = manh >= 1 ? 5 : 4;
+                for (int i = 0; i < n; i++)
+                {
+                    float a = i / (float)n * 6.28f + U(-0.4f, 0.4f);
+                    var o = new Vector2(Mathf.Cos(a), 0.5f * Mathf.Sin(a));
+                    HoaKhoi(foeFeet + o * 0.35f * tH + new Vector2(0, -0.5f * tH), U(0.16f, 0.22f) * tH * manh, Back, o * U(30, 60) + new Vector2(0, -U(60, 100)),
+                        U(1.1f, 1.4f), true);
+                }
+                for (int i = 0; i < 10; i++) Ash(dau + U2(-40, 40), new Vector2(U(-80, 80), -U(80, 160)));
             });
             // lá và cánh hoa rơi lả tả sau cú nổ
             Every(L + 0.06f, L + 0.6f, 30, x =>

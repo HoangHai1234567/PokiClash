@@ -1,0 +1,15 @@
+[3] phong_linh_2 codex ok
+[3] hoa_ho_1 codex ok
+[3] rua_lua_1 codex ok
+[3] giong_bao_2 codex ok
+[3] long_vuot_1 codex ok
+[3] giac_moc_2 codex KHÔNG RA ẢNH
+[3] giac_moc_2 codex KHÔNG RA ẢNH
+[3] giac_moc_2 codex KHÔNG RA ẢNH
+[3] chuyển sang Magnific
+[3] tinh_sat_2 magnific ok
+[3] quy_xich_1 magnific ok
+[3] thu_phao_2 magnific ok
+[3] tho_hoang_2 magnific ok
+[3] quy_nui_1 magnific ok
+[3] xong: 94/103 dạng có ảnh

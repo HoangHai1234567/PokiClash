@@ -143,6 +143,7 @@ Shader "PokiClash/UIWaterFx"
                 else if (p == 4) { cs = float3(0.471, 0.549, 0.647); cd = float3(0.667, 0.745, 0.824); cb = float3(0.882, 0.918, 0.949); cf = float3(1.000, 0.980, 0.882); } // Kim: thép → bạc → kem
                 else if (p == 5) { cs = float3(0.659, 0.408, 0.196); cd = float3(0.831, 0.588, 0.314); cb = float3(0.941, 0.784, 0.471); cf = float3(1.000, 0.949, 0.824); } // Thổ: nâu đất → cát → kem
                 else if (p == 6) { cs = float3(0.059, 0.208, 0.471); cd = float3(0.094, 0.333, 0.678); cb = float3(0.216, 0.510, 0.860); cf = float3(0.800, 0.900, 1.000); } // nước cầu ma thủy (MagicWater_OrbLoop): xanh biển hơi sẫm (người dùng đổi từ xanh ngọc, 2026-11-25)
+                else if (p == 7) { cs = float3(0.133, 0.106, 0.212); cd = float3(0.290, 0.188, 0.490); cb = float3(0.420, 0.275, 0.690); cf = float3(0.780, 0.660, 1.000); } // mực tím (đạn mực / nổ mực Bát Trảo, 2026-12-01): mực đen tím → tím → oải hương
                 // số trên ghi theo sRGB (như ô màu của material); dự án chạy màu Linear: màu material Unity tự đổi, hằng số ở đây phải đổi tay
                 // (không đổi thì lên màn sáng bệch: lần chụp đầu 2026-11-25 tia lục / hổ phách ra kem nhạt)
                 #ifndef UNITY_COLORSPACE_GAMMA
@@ -226,14 +227,14 @@ Shader "PokiClash/UIWaterFx"
                     float nz = sqrt(saturate(1 - ac * ac));
                     float d = ac * p4 + nz * L3().z * 0.55;
                     float v = NR(float2(along * 0.38 - time * 1.6 + seed, ac * 0.55 + seed * 0.71));
-                    col = Cel(Ramp(v + _VolK * d), d * 1.25, float2(along * 0.7 + seed, ac * 0.4));
-                    col = abs(ac) > _Rim ? _ColDeep.rgb : col;
+                    col = CelP(RampP(v + _VolK * d, cD, cB, cF), d * 1.25, float2(along * 0.7 + seed, ac * 0.4), cS, cF); // bảng 0 = đúng Cel(Ramp) như cũ
+                    col = abs(ac) > _Rim ? cD : col;
                     foamy = d * 1.25 > _Hi ? 1 : 0;
                     float m = p3 + (NG(float2(along * 0.8 + seed, ac * 0.5)) - 0.5) * 0.12;
                     a *= Cover(m - p2) * Cover(p1 - m);
                     if (thr > 0.5) // dải BỌT (mào sóng): trắng, rách lỗ theo nhiễu
                     {
-                        col = _ColFoam.rgb;
+                        col = cF;
                         foamy = 1;
                         a *= Cover(NG(float2(along * 1.4 + seed, ac * 0.7 + seed)) - (thr - 0.5));
                     }

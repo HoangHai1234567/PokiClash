@@ -188,6 +188,7 @@ namespace PokiClash.Game
 
         public float LocalX(int b) => b >= 0 && b < lx.Length ? lx[b] : 0;
         public float LocalY(int b) => b >= 0 && b < ly.Length ? ly[b] : 0;
+        public float LocalR(int b) => b >= 0 && b < lr.Length ? lr[b] : 0; // góc (độ) trong tư thế vừa lấy mẫu (AolaActor.FarAtomik kiểu "xoay")
 
         // xoay thêm xương b (độ) trong tư thế vừa lấy mẫu (trước World)
         public void Turn(int b, float deg)
@@ -221,6 +222,11 @@ namespace PokiClash.Game
 
         // vị trí thế giới của xương (pixel rig, y lên), sau World()
         public Vector2 BonePos(int b) => b >= 0 && b < wx.Length ? new Vector2(wx[b], wy[b]) : Vector2.zero;
+
+        // điểm (x, y) trong hệ của xương b (pixel rig) ra vị trí thế giới (pixel rig, y lên), sau World(): hạt bám một chỗ trên mảnh do xương
+        // lái (vệt lá cánh Linh Điểu, HatChim.cs)
+        public Vector2 BonePoint(int b, float x, float y) =>
+            b >= 0 && b < wx.Length ? new Vector2(wa[b] * x + wb[b] * y + wx[b], wc[b] * x + wd[b] * y + wy[b]) : Vector2.zero;
 
         public SkinPass NewPass()
         {

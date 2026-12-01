@@ -101,7 +101,14 @@ namespace PokiClash.Tests
                 var without = heads.Where(st => st.enemies[0].trait == null).ToList();
                 Assert.IsNotEmpty(with, z + ": có mini boss mang bị động");
                 Assert.IsNotEmpty(without, z + ": có mini boss không bị động");
-                Assert.Less(with.Max(st => st.enemies[0].buff), without.Min(st => st.enemies[0].buff), z + ": có bị động thì cường hóa thấp hơn");
+                // phần bù ô đội theo cấp (IslandGen.Plan.extra) khác nhau giữa các mức số ô (ô 3 mở ở cấp 100 từ 2026-12-01, mini boss ải 30
+                // còn mức 2 ô): so trong cùng mức số ô
+                var bands = with.Concat(without).GroupBy(st => Progress.SlotsAt(st.enemies[0].level))
+                    .Where(g => g.Any(st => st.enemies[0].trait != null) && g.Any(st => st.enemies[0].trait == null)).ToList();
+                Assert.IsNotEmpty(bands, z + ": có mức số ô đội gồm cả mini boss mang và không mang bị động");
+                foreach (var g in bands)
+                    Assert.Less(g.Where(st => st.enemies[0].trait != null).Max(st => st.enemies[0].buff),
+                        g.Where(st => st.enemies[0].trait == null).Min(st => st.enemies[0].buff), $"{z} ({g.Key} ô): có bị động thì cường hóa thấp hơn");
                 foreach (var st in d.ZoneStages(z).Where(st => st.idx < 30))
                     Assert.IsTrue(st.enemies.All(e => e.trait == null), $"{z} ải {st.idx}: chỉ 5 mốc cuối có bị động");
             }

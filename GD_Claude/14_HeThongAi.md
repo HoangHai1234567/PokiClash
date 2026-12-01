@@ -171,7 +171,7 @@ Tiến độ: qua lần đầu cả đảo được 137 bi từ ải và 54 bi t
 | % cường hóa đảo Thủy (từ ải 4) | | Bầy lính −0,05, Cường hóa −0,15, Lính tinh nhuệ −0,05, Mini boss −0,15 (chặn ở 0), Hai tướng −0,05, Cửa ải +0,05, Boss +0,10 |
 | EXP lên cấp sau | 40 × cấp^1,35 | 45 × cấp: cấp 40 cần tổng 35.100 EXP, cấp 200 cần 895.500 |
 | Bi mỗi ải đảo 70 ải | theo cấp địch | theo số ải: 1 bi (ải 1–35), 2 bi (ải 36–70), đảo sau thêm 2 mỗi đảo |
-| Ô đội | 2 ở cấp 10, 3 ở cấp 30 | 2 ở cấp 60, 3 ở cấp 200 |
+| Ô đội | 2 ở cấp 10, 3 ở cấp 30 | 2 ở cấp 60, 3 ở cấp 200 (từ 2026-12-01: 3 ở cấp 100) |
 | Mốc lên sao (`starLevel`) | 1, 2, 5, 9, 14 | 1, 7, 23, 50, 96 |
 | Cược máy bi ×2/×3/×5/×10 | cấp 3/5/8/12 | cấp 12/23/40/80 |
 | Rơi tối đa 30 bi/lần | cấp 15 | cấp 104 |
@@ -187,7 +187,7 @@ Các mốc theo cấp đổi từ thang cũ theo vị trí trên các đảo:
 - giữa các mốc thì nội suy (`relevel200.py` trong lần làm này).
 
 **Người dùng chốt (2026-11-04):**
-- ô đội 3 giữ ở cấp 200;
+- ô đội 3 giữ ở cấp 200 (2026-12-01 dời về cấp 100, xem mục "Bù ô đội theo cấp");
 - người chơi "vừa" đạt cấp 200 ở ngày 57 là được;
 - cả 5 đảo đều làm thành 70 ải, nhưng các đảo sau chưa vội: hoàn thiện đảo Thủy cho chuẩn rồi mới sang đảo sau.
 
@@ -245,7 +245,7 @@ Còn mở:
 
 ### Bù ô đội theo cấp
 
-- Từ cấp 60 người chơi có 2 ô đội, từ cấp 200 có 3 ô (`Progress.SlotsAt`). Đảo song song nên ở mọi đảo, ải từ cấp 60 được cộng thêm cường hóa (`IslandGen.Plan.extra`, theo số ô ở cấp của ải). Trước đây chỉ đảo Mộc cộng, vì cả đảo nằm ở cấp 121–160.
+- Từ cấp 60 người chơi có 2 ô đội, từ cấp 100 có 3 ô (`Progress.SlotsAt`; trước 2026-12-01 là cấp 200). Đảo song song nên ở mọi đảo, ải từ cấp 60 được cộng thêm cường hóa (`IslandGen.Plan.extra`, theo số ô ở cấp của ải). Trước đây chỉ đảo Mộc cộng, vì cả đảo nằm ở cấp 121–160.
 - Bảng cộng thêm có 6 nhóm: ải tướng thường, ải 1 địch, 2 địch, 3 địch, mini boss, boss.
 - Hệ khắc làm số đo lệch nhiều giữa các đảo. Cùng một bảng thì đảo Thủy (đội Thổ khắc hệ) chỉ thắng mini boss 20%, đảo Mộc (đội Kim) thắng 77%. Vì vậy mỗi đảo dò riêng, với đội 2 tướng Khá khắc hệ, bằng cấp địch, sao và thẻ theo cấp, 150 trận mỗi ải (lệnh `tune` của dự án console).
 
@@ -259,6 +259,18 @@ Còn mở:
 | Boss | +0,85 | +0,95 | +0,95 | 61% |
 
 Số đo: Thủy cường hóa 93%, 2 địch 76%, 3 địch 86%, mini boss 72%, boss 59–68%. Mộc cường hóa 92%, 2 địch 74%, 3 địch 84%, mini boss 73%, boss 59–63%. Hỏa (đội Thủy: Giọt Sương, Mi Nhi; 2026-11-05) cường hóa 93%, 2 địch 75%, 3 địch 85%, mini boss 74%, boss 56%. Đảo mới phải dò lại; bảng mặc định là của Mộc.
+
+**Hàng 3 ô (2026-12-01, ô 3 dời từ cấp 200 về cấp 100; người dùng: "mốc 200 không hợp lý").** Chưa bù thì từ cấp 100 đội 3 tướng thắng 92–100% ải thường, 80–96% mini boss, 85–96% boss. Dò từng đảo với đội 3 tướng Khá khắc hệ, bằng cấp địch, sao và thẻ theo cấp, 150 trận mỗi ải cấp ≥ 100, để mỗi nhóm ải thắng bằng đội 2 tướng (2 trong 3 con đó) gặp hàng 2 ô. Bộ dò, số đo và lý do chọn 100 (giả lập 300 người: không chi tiền chăm tới cấp 100 khoảng ngày 24, xem quảng cáo ngày 17–21; cấp 120 thì người không chi tiền gần như không tới trong 30 ngày) ở `ArtGen/KinhTe/o_doi_3/README.md`.
+
+| Nhóm (3 ô) | Thủy | Hỏa | Kim | Mộc | Thổ |
+|---|---|---|---|---|---|
+| Ải tướng thường | +0,20 | +0,20 | +0,20 | +0,20 | +0,20 |
+| 1 địch (cường hóa) | +1,06 | +1,13 | +1,46 | +1,52 | +1,19 |
+| 2 địch | +0,91 | +0,86 | +0,87 | +1,18 | +0,78 |
+| 3 địch | +0,66 | +0,70 | +0,78 | +0,84 | +0,65 |
+| Mini boss | +0,86 | +1,00 | +1,06 | +1,49 | +0,99 |
+| Boss | +1,35 | +1,48 | +1,29 | +1,30 | +1,05 |
+
 
 ### Bi, rương, mở công trình
 
