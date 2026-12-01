@@ -1,0 +1,8 @@
+-nologo -nostdlib -optimize+ -langversion:9.0 -nowarn:1701,1702,0414,0649,0169,0219,0162 -target:exe
+-out:"D:\PokiClash\ArtGen\KinhTe\can_bang\out\can_bang.exe"
+-r:"C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\MonoBleedingEdge\lib\mono\4.7.1-api\mscorlib.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\MonoBleedingEdge\lib\mono\4.7.1-api\System.dll"
+-r:"C:\Program Files\Unity\Hub\Editor\6000.0.73f1\Editor\Data\MonoBleedingEdge\lib\mono\4.7.1-api\System.Core.dll"
+-r:"D:\PokiClash\ArtGen\KinhTe\gia_lap\out\Core.dll"
+"D:\PokiClash\ArtGen\KinhTe\can_bang\CanBang.cs"
+"D:\PokiClash\ArtGen\KinhTe\can_bang\Synth.cs"

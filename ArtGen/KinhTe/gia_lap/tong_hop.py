@@ -1,4 +1,4 @@
-# Gom kết quả 300 người chơi ảo của một bộ số thành bảng (markdown) để đọc và chép vào GD_Claude/33.
+# Gom kết quả người chơi ảo (500 từ 2026-12-01, trước đó 300) của một bộ số thành bảng (markdown) để đọc và chép vào GD_Claude/33.
 #   py -3 -I tong_hop.py <bộ số> [<bộ số> ...]   -> out/tong_hop_<bộ số>.md (in ra màn hình luôn)
 import os, sys, json, glob, statistics as st
 from collections import defaultdict
@@ -173,12 +173,13 @@ def report(name):
     def bucket(k):
         if PACH(k): return "máy bi (trứng rương)"
         if k.startswith("đảo:"): return "đảo Casino"
+        if k.startswith("đấu trường:"): return "Đấu Trường"
         if k.startswith("qc:"): return "quảng cáo"
         if k.startswith("iap:"): return "IAP"
         if k.startswith("ải"): return "ải"
         if k.startswith("AFK"): return "AFK"
         return "khác (rương mốc, quỹ free, chuỗi free, Đền, Hang)"
-    bk = ["ải", "AFK", "máy bi (trứng rương)", "khác (rương mốc, quỹ free, chuỗi free, Đền, Hang)", "quảng cáo", "đảo Casino", "IAP"]
+    bk = ["ải", "AFK", "máy bi (trứng rương)", "khác (rương mốc, quỹ free, chuỗi free, Đền, Hang)", "quảng cáo", "đảo Casino", "Đấu Trường", "IAP"]
     for key, title in (("shards", "Mảnh"), ("evo", "Đá tiến hóa")):
         rows = []
         for e in ENG:
@@ -193,7 +194,7 @@ def report(name):
                             tot[bucket(k)] += v / len(g)
                     s = sum(tot.values())
                     rows.append([e, m, c] + [f0(tot[b]) for b in bk] + [f0(s), (f"{tot['đảo Casino'] / (s - tot['đảo Casino']) * 100:.0f}%" if s - tot["đảo Casino"] > 0 else "–")])
-        o.append(f"**{title}**\n\n" + table(["Mức chơi", "Tiền", "Đảo"] + ["Ải", "AFK", "Máy bi", "Khác", "Quảng cáo", "Đảo", "IAP"] + ["Tổng", "Đảo ÷ nguồn khác"], rows) + "\n")
+        o.append(f"**{title}**\n\n" + table(["Mức chơi", "Tiền", "Đảo"] + ["Ải", "AFK", "Máy bi", "Khác", "Quảng cáo", "Đảo", "Đấu Trường", "IAP"] + ["Tổng", "Đảo ÷ nguồn khác"], rows) + "\n")
 
     # 5. quảng cáo
     o.append("## 5. Quảng cáo thưởng (nhóm có xem; số lượt mỗi ngày chơi)\n")
@@ -236,7 +237,8 @@ def report(name):
 
     # 7. áp lực
     o.append("## 7. Điểm nghẽn (áp lực để mua / xem quảng cáo), trung bình mỗi người trong 30 ngày\n")
-    cks = ["phiên", "hết bi", "vào máy không có bi", "thua", "tường (ải kế < 30%)", "ngày không qua ải mới", "phiên kẹt đá tiến hóa", "trận đánh lại", "trận ải mới"]
+    cks = ["phiên", "hết bi", "vào máy không có bi", "thua", "tường (ải kế < 30%)", "ngày không qua ải mới", "phiên kẹt đá tiến hóa", "trận đánh lại", "trận ải mới",
+           "túi bi đầy lúc hái cây", "bi để lại trên cây (túi đầy)"]
     rows = []
     for e in ENG:
         for m in MON:
@@ -245,7 +247,7 @@ def report(name):
                 if not g:
                     continue
                 rows.append([e, m, c] + [f1(avg(p["count"].get(k, 0) for p in g)) for k in cks] + [f0(avg(p["ballsHeld"][D] for p in g)), f0(avg(p["evoLeft"] for p in g))])
-    o.append(table(["Mức chơi", "Tiền", "Đảo"] + ["Phiên", "Lần hết bi", "Vào máy 0 bi", "Trận thua", "Lần gặp tường", "Ngày không qua ải mới", "Phiên kẹt đá", "Trận đánh lại", "Trận ải mới", "Bi cầm cuối kỳ", "Đá thừa cuối kỳ"], rows) + "\n")
+    o.append(table(["Mức chơi", "Tiền", "Đảo"] + ["Phiên", "Lần hết bi", "Vào máy 0 bi", "Trận thua", "Lần gặp tường", "Ngày không qua ải mới", "Phiên kẹt đá", "Trận đánh lại", "Trận ải mới", "Lần túi bi đầy lúc hái", "Bi để lại trên cây (cộng các lần)", "Bi cầm cuối kỳ", "Đá thừa cuối kỳ"], rows) + "\n")
 
     # 8. popup
     o.append("## 8. Popup bán đã bật (trung bình mỗi người, 30 ngày)\n")
@@ -265,6 +267,34 @@ def report(name):
         usd += w * p["usdCum"][D]
         ads += w * p["adsCum"][D]
     o.append(f"- Chi trung bình mỗi người cài trong 30 ngày (theo persona, không phải dự báo): {usd / tw:.2f} USD; quảng cáo xem trung bình: {ads / tw:.0f} lượt / 30 ngày.\n")
+
+    # 10. Đảo Đấu Trường (từ 2026-12-01; bộ số cũ không có số này)
+    if any(p.get("arenaPts") and max(p["arenaPts"]) > 0 for p in ok):
+        o.append("## 10. Đảo Đấu Trường (cả kỳ; gộp có / không ra đảo Casino)\n")
+        o.append("Bậc theo mốc cúp mặc định của ArenaConfig: Đồng 0, Bạc 200, Vàng 500, Bạch Kim 900, Kim Cương 1400, Cao Thủ 2000, Huyền Thoại 2700. "
+                 "Sang mùa (thứ Hai) cúp trên 2000 chỉ giữ một nửa. \"% đá\" là phần đá tiến hóa của Đấu Trường trong tổng đá tiến hóa nhận được.\n")
+        rows = []
+        for e in ENG:
+            for m in MON:
+                g = group(ok, eng=e, m=m)
+                if not g:
+                    continue
+                nd = [max(1, days_of(p) - p["count"].get("ngày nghỉ", 0)) for p in g]
+                won = [p["count"].get("đấu trường thắng", 0) for p in g]
+                lost = [p["count"].get("đấu trường thua", 0) for p in g]
+                fights = [a + b for a, b in zip(won, lost)]
+                ev = [src_sum(p, "evo", lambda k: k.startswith("đấu trường:")) for p in g]
+                ev_all = [sum(p["evo"].values()) for p in g]
+                sh = [src_sum(p, "shards", lambda k: k.startswith("đấu trường:")) for p in g]
+                sto = [src_sum(p, "stones", lambda k: k.startswith("đấu trường:")) for p in g]
+                cr = [src_sum(p, "crystals", lambda k: k.startswith("đấu trường:")) for p in g]
+                pts = lambda d: f0(med(p["arenaPts"][min(d, len(p["arenaPts"]) - 1)] for p in g))
+                rows.append([e, m, len(g), f1(avg(f / d for f, d in zip(fights, nd))), (f"{sum(won) / sum(fights) * 100:.0f}%" if sum(fights) else "–"),
+                             pts(7), pts(30), pts(D), f0(avg(p["count"].get("đấu trường: xu nhận", 0) / d for p, d in zip(g, nd))),
+                             f1(avg((p["ads"].get("arena_ticket", 0) + p["ads"].get("arena_ticket(trao ngay)", 0)) / d for p, d in zip(g, nd))),
+                             f0(avg(ev)), (f"{sum(ev) / sum(ev_all) * 100:.0f}%" if sum(ev_all) else "–"), f0(avg(sh)), f0(avg(sto)), f1(avg(cr))])
+        o.append(table(["Mức chơi", "Tiền", "n", "Trận / ngày chơi", "Thắng", f"Cúp N7", "N30", f"N{D}", "Xu / ngày", "Vé QC / ngày",
+                        "Đá tiến hóa", "% đá", "Mảnh", "Đá tiềm năng", "Đá tinh"], rows) + "\n")
     text = "\n".join(o)
     with open(os.path.join(HERE, "out", f"tong_hop_{name}.md"), "w", encoding="utf-8") as fh:
         fh.write(text)

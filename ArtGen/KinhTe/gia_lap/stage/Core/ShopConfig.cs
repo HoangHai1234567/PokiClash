@@ -47,6 +47,9 @@ namespace PokiClash.Core
         // nhóm chọn một (nạp đầu 3 bậc): các gói cùng group chỉ mua được MỘT gói, mua rồi thì ưu đãi của các gói còn lại đóng.
         // group ghi id của gói đứng đầu nhóm (gói có popup và bong bóng); rỗng: gói thường
         public string group;
+        // nhãn giá trị hiển thị "×N" thay cho số tính theo món (người dùng 2026-11-27: ba bậc Khởi Hành ghi ×5 / ×10 / ×20 cho thấy bậc giá
+        // gấp 2, gấp 4 thì hời hơn; chỉ là nhãn, quà không đổi); 0: tính theo món (Shop.PackMult / OfferMult)
+        public double tag;
         public int sort;
         public List<ShopItem> items = new List<ShopItem>();
         public List<ShopDay> days = new List<ShopDay>(); // kind days: ngày 1, 2, 3...
@@ -90,6 +93,8 @@ namespace PokiClash.Core
         // của jumpPrices mà gói đạt × value của mẫu (thang riêng, dày hơn thang ưu đãi, để gói không phải độn nhiều bi cho đủ giá)
         public int jumpFrom = 3, jumpAhead = 3, jumpMaxStar = 15, jumpCopies = 3;
         public double[] jumpPrices = { 4.99, 9.99, 14.99, 19.99, 29.99, 49.99, 99.99 };
+        // Gói Tiến Hóa (mẫu "evo", 2026-12-01): giá là bậc thấp nhất của evoPrices mà số đá còn thiếu đạt × value của mẫu
+        public double[] evoPrices = { 0.99, 1.99, 2.99, 4.99, 9.99, 19.99 };
     }
 
     [Serializable]
@@ -266,7 +271,7 @@ namespace PokiClash.Core
                     id = J.Str(p, "id"), name = J.Str(p, "name", ""), desc = J.Str(p, "desc", ""), tab = J.Str(p, "tab", ""),
                     kind = J.Str(p, "kind", "pack"), price = J.Num(p, "price"), limit = J.Int(p, "limit"), daily = J.Bool(p, "daily"),
                     weekly = J.Bool(p, "weekly"), hours = J.Num(p, "hours"), firstDouble = J.Bool(p, "firstDouble"), scale = J.Bool(p, "scale"), group = J.Str(p, "group"),
-                    sort = J.Int(p, "sort"), items = Items(J.Get(p, "items")),
+                    tag = J.Num(p, "tag"), sort = J.Int(p, "sort"), items = Items(J.Get(p, "items")),
                 };
                 foreach (var d in J.Arr(p, "days")) pk.days.Add(new ShopDay { items = Items(d) });
                 c.packs.Add(pk);
@@ -317,6 +322,7 @@ namespace PokiClash.Core
                 k.jumpMaxStar = J.Int(cp, "jumpMaxStar", k.jumpMaxStar);
                 k.jumpCopies = J.Int(cp, "jumpCopies", k.jumpCopies);
                 if (J.Arr(cp, "jumpPrices").Count > 0) k.jumpPrices = Nums(J.Get(cp, "jumpPrices"));
+                if (J.Arr(cp, "evoPrices").Count > 0) k.evoPrices = Nums(J.Get(cp, "evoPrices"));
                 k.nearStarPct = J.Num(cp, "nearStarPct", k.nearStarPct);
                 k.reopenMin = J.Num(cp, "reopenMin", k.reopenMin);
             }

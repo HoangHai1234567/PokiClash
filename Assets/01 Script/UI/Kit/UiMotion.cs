@@ -26,7 +26,15 @@ namespace PokiClash.UI
         public float spawnDelay;
         public float staggerStep = 0.05f; // trễ thêm theo thứ tự trong cha (danh sách hiện lần lượt)
 
+        // Lún kiểu sakuga (bộ UI mới 2026-12-02, Web/sakuga_kit, như squashy của repo sakuga-vfx): đè thì dẹt xuống pressLow trên lò xo
+        // (k 520, d 15), phình ngang pressWide × độ dẹt; nhả thì nảy quá đà rồi đứng. Tắt (mặc định) thì giữ lún 0,9 cũ cho thẻ, ô tướng…
+        [Header("Lún kiểu sakuga (nút bộ UI mới)")]
+        public bool sakuga;
+        public float pressLow = 0.72f, pressWide = 0.3f;
+
         const float PressLen = 0.08f, PunchLen = 0.36f, SpawnLen = 0.44f, ShakeLen = 0.3f;
+        readonly SkSpring sq = new SkSpring(1, 520, 15), pop = new SkSpring(1, 300, 12), tilt = new SkSpring(0, 260, 10);
+        float impactWait = -1;
 
         RectTransform rt;
         float t0, period, press, pressTo, punchT = -1, punchK = 1, shakeT = -1, spawnT, spawnWait;
@@ -37,15 +45,36 @@ namespace PokiClash.UI
 
         public static UiMotion Of(Component c) => c.TryGetComponent<UiMotion>(out var m) ? m : c.gameObject.AddComponent<UiMotion>();
 
-        // đè (lún 0,9, nghiêng 1 độ) / thả
-        public void Press(bool down) => pressTo = down ? 1 : 0;
+        // đè (lún 0,9, nghiêng 1 độ; kiểu sakuga: dẹt xuống pressLow trên lò xo) / thả
+        public void Press(bool down)
+        {
+            if (sakuga) sq.to = down ? pressLow : 1;
+            else pressTo = down ? 1 : 0;
+        }
 
-        // nảy: 1 → 1,12 → 0,97 → 1 trong 0,36 giây (k: độ mạnh)
+        // nảy: 1 → 1,12 → 0,97 → 1 trong 0,36 giây (k: độ mạnh); kiểu sakuga: đẩy lò xo thêm như nút thường của repo
         public void Punch(float k = 1)
         {
+            if (sakuga)
+            {
+                sq.x = Mathf.Min(sq.x, 0.8f);
+                sq.v += 4 * k;
+                return;
+            }
             punchT = 0;
             punchK = k;
         }
+
+        // cú va chạm của nút chính (repo: dẹt 0,6, nảy 1,24, nghiêng −5°, 0,2 giây sau vươn cao 1,22)
+        public void Impact()
+        {
+            sq.x = Mathf.Min(sq.x, 0.6f);
+            pop.x = 1.24f;
+            tilt.x = -5;
+            impactWait = 0.2f;
+        }
+
+        bool SakugaBusy => sakuga && (impactWait >= 0 || !sq.Still() || !pop.Still() || !tilt.Still(0.02f));
 
         public void Shake() => shakeT = 0;
 
@@ -69,6 +98,10 @@ namespace PokiClash.UI
             has = false;
             punchT = shakeT = -1;
             press = pressTo = 0;
+            sq.Snap(1);
+            pop.Snap(1);
+            tilt.Snap(0);
+            impactWait = -1;
             spawning = false;
             if (spawnOnEnable) Spawn(spawnDelay + transform.GetSiblingIndex() * staggerStep);
         }
@@ -99,7 +132,7 @@ namespace PokiClash.UI
         void LateUpdate()
         {
             float dt = Mathf.Min(0.05f, Time.unscaledDeltaTime);
-            bool active = breath || idle || spawning || punchT >= 0 || shakeT >= 0 || press > 0 || pressTo > 0;
+            bool active = breath || idle || spawning || punchT >= 0 || shakeT >= 0 || press > 0 || pressTo > 0 || SakugaBusy;
             if (!active)
             {
                 if (dirty)
@@ -124,6 +157,19 @@ namespace PokiClash.UI
             }
             s *= 1 - 0.1f * press;
             rot -= press;
+            float sx = 1, sy = 1;
+            if (sakuga)
+            {
+                if (impactWait >= 0)
+                {
+                    impactWait -= dt;
+                    if (impactWait < 0) sq.x = 1.22f;
+                }
+                float y = sq.Step(dt), p = pop.Step(dt);
+                sx = (1 + (1 - y) * pressWide) * p;
+                sy = y * p;
+                rot -= tilt.Step(dt); // repo xoay theo CSS (dương = chiều kim đồng hồ), Unity ngược lại
+            }
             if (punchT >= 0)
             {
                 punchT += dt;
@@ -170,13 +216,15 @@ namespace PokiClash.UI
                     }
                 }
             }
-            Apply(s, rot, off);
+            Apply(s * sx, s * sy, rot, off);
             dirty = true;
         }
 
-        void Apply(float s, float rot, Vector2 off)
+        void Apply(float s, float rot, Vector2 off) => Apply(s, s, rot, off);
+
+        void Apply(float sx, float sy, float rot, Vector2 off)
         {
-            rt.localScale = new Vector3(baseScale.x * s, baseScale.y * s, baseScale.z);
+            rt.localScale = new Vector3(baseScale.x * sx, baseScale.y * sy, baseScale.z);
             rt.anchoredPosition = basePos + off;
             var e = rt.localEulerAngles;
             rt.localEulerAngles = new Vector3(e.x, e.y, baseRot + rot);

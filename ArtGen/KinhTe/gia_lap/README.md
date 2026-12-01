@@ -1,15 +1,28 @@
-# Giả lập kinh tế 300 người chơi (GD_Claude/33_CanBangKinhTe.md)
+# Giả lập kinh tế 500 người chơi (GD_Claude/33_CanBangKinhTe.md)
+
+**Từ 2026-12-01: 500 người** = 5 nhóm tiền × (không ra đảo Casino / có ra đảo) × 50, mỗi khối 50 = chăm 17, vừa 17, ít 16 (`Program.Layout`;
+có ra đảo thì nửa đầu thận trọng, nửa sau máu me). Trước đó 300 người, 10 mỗi ô: bảng cũ trong `ket_qua/` vẫn so được theo trung vị nhóm.
+Runner có thêm Đảo Đấu Trường (`ArenaVisit`: chăm, vừa dùng 5 vé + vé quảng cáo, ít dùng 3 vé; thắng như Hầm đấu; đổi xu ưu tiên đá tiến
+hóa → mảnh tướng nổi bật → đá tiềm năng → đá tinh), túi bi khi hái cây ("Hái ×2" dừng ở trần túi), popup "Sắp hết bi", và "túi chặn lúc hái
+thì thả bi xong quay lại hái" (`sim.reharvest`, mặc định bật). Vòng 4: `N5_game_hai_lai` = game sáng 2026-12-01 (commit 35d8276b);
+`N1_game_1201` (không quay lại hái), đối chứng `N2_khong_dau_truong` (`sim.arena = false`), `N3_khong_tui_bi` (trần túi 100 triệu);
+`N4_game_hai_lai` bị lỗi đếm ruộng, thay bằng N5. Kết quả: `ket_qua/vong4_500_nguoi_dau_truong_tui_bi.md`.
+Vòng 5 (cùng ngày, game đổi: sàn lực chiến Đấu Trường, nhắc về Nhà, Gói Tiến Hóa; runner thêm `EvoTap` bấm Tiến hóa khi thiếu đá và bộ đếm
+thắng theo tỉ lệ lực chiến): `N6_sua_ba_viec` (sàn 0,8), `N7_san_09`, `N8_san_10`. Kết quả:
+`ket_qua/vong5_ba_viec_san_luc_chien.md`. N1–N5 chạy với lõi trước vòng 5: chạy lại phải lấy Assets ở commit 35d8276b.
+2026-12-02 cân tướng (bộ kỹ năng trong cards.json, lực chiến tính cấp thẻ; công cụ `../can_bang/`): **`N9_can_tuong` = game hiện tại**,
+so với N8 nhịp không đổi (`ket_qua/pha_dao_N8_N9_can_tuong.md`). N6–N8 chạy với cards.json trước khi cân.
 
 Chạy ngoài Unity (csc + mono đi kèm Unity 6000.0.73f1), Python `py -3 -I`. Lõi game biên dịch thẳng từ `Assets/01 Script/Core`
 (đúng như trên đĩa, không overlay), dữ liệu lấy từ `Assets/02 Data/Json`. Không ghi gì vào `Assets`.
 
 | File | Việc |
 |---|---|
-| `runner/EconSim.cs` | Một người chơi ảo: ải, AFK, cây bi, ruộng Nhà, máy bi, cửa hàng + Offer Engine, quảng cáo thưởng, đảo Casino. Luật gọi thẳng lõi game; "người chơi làm gì" là giả định (lớp `Persona`, các hàm `WantOffer`, `Shopping`, `CasinoVisit`) |
-| `runner/Program.cs` | `Make(id)`: 300 người = 3 mức chơi × 5 nhóm tiền × (không ra đảo / có ra đảo) × 10. Ghi `out/res/<bộ số>/p<id>.json` |
+| `runner/EconSim.cs` | Một người chơi ảo: ải, AFK, cây bi, ruộng Nhà, máy bi, cửa hàng + Offer Engine, quảng cáo thưởng, đảo Casino, Đảo Đấu Trường. Luật gọi thẳng lõi game; "người chơi làm gì" là giả định (lớp `Persona`, các hàm `WantOffer`, `Shopping`, `CasinoVisit`, `ArenaVisit`) |
+| `runner/Program.cs` | `Make(id)`: 500 người (cách xếp ở trên, `Layout`). Ghi `out/res/<bộ số>/p<id>.json` |
 | `bo_so/<tên>.py` | Một bộ số: hàm `patch(b)` sửa dict `balance.json`. Khối `b["sim"]` là luật cần sửa code game, runner giả lập trước (`SimRules`) |
 | `build.py` | Biên dịch Core + runner, sinh `out/data/<bộ số>/` |
-| `chay.py <bộ số> ... [--lam-lai]` | Chạy 300 người mỗi bộ, tối đa 6 tiến trình (giới hạn CPU người dùng dặn 2026-11-26), chạy tiếp được |
+| `chay.py <bộ số> ... [--lam-lai]` | Chạy 500 người mỗi bộ, tối đa 6 tiến trình (giới hạn CPU người dùng dặn 2026-11-26), chạy tiếp được |
 | `tong_hop.py <bộ số> ...` | Bảng theo nhóm: tiến độ, bi theo nguồn, đảo theo trò, mảnh, đá, quảng cáo, IAP, điểm nghẽn, popup |
 | `so_sanh.py <bộ số> ...` | So các bộ số cạnh nhau |
 | `pha_dao.py <bộ số> ...` | Thời gian xong 350 ải (bộ chạy 90 ngày) |

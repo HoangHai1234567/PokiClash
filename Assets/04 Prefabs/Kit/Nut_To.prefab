@@ -68,7 +68,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e06646e7cb1d24d42809d67075565900, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 449033f85a64dd94b95dd332506b84ae, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -93,14 +93,19 @@ MonoBehaviour:
   bg: {fileID: 1620119664382048392}
   label: {fileID: 1328139217671458495}
   round: 0
-  normal: {fileID: 21300000, guid: e06646e7cb1d24d42809d67075565900, type: 3}
-  pressed: {fileID: 21300000, guid: 24fed4ee2db52ca41aa3e6a3ecc79322, type: 3}
+  normal: {fileID: 21300000, guid: 449033f85a64dd94b95dd332506b84ae, type: 3}
+  pressed: {fileID: 21300000, guid: e73921bdea7a69f408da6202d15ca18a, type: 3}
   color: 5
   labelOutlined: {fileID: 2100000, guid: ce438c0d275110d42bb7f81e4e6163c3, type: 2}
   labelPlain: {fileID: -403860505186162647, guid: 34a30102f5c4af54a98e37ab2da58de9, type: 2}
   baseColor: {r: 0.96862745, g: 0.7882353, b: 0.28235295, a: 1}
   core: {fileID: 0}
   noMotion: 0
+  kieuMoi: 1
+  lip: 12
+  primary: 0
+  back: {fileID: 0}
+  fxScale: 1
   ClickSound: click
 --- !u!114 &1349783281554167769
 MonoBehaviour:
@@ -156,7 +161,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -3, y: 5}
+  m_AnchoredPosition: {x: -3, y: 11}
   m_SizeDelta: {x: -60, y: -18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7155147752930887935

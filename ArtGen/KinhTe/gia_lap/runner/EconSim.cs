@@ -3,6 +3,7 @@
 // "người chơi làm gì" (xem quảng cáo nào, mua gói nào, cược bao nhiêu) là giả định của persona, ghi ở Persona.
 // Mở rộng ProgressSim (Core/ProgressSim.cs): cùng cách chọn ải, tỉ lệ thắng = máy tự đánh + mức "người giỏi hơn máy".
 // Chưa mô phỏng: Đền Huy Hiệu, Hang Tiềm Năng (cộng đá gần đúng theo cấp như ProgressSim.SideEvo), công trình Nhà ngoài cây bi và ruộng.
+// Thêm 2026-12-01: Đảo Đấu Trường (ArenaVisit), túi bi khi hái cây (BallBag), popup "Sắp hết bi" khi thả còn chưa đủ một đợt.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -49,12 +50,16 @@ public sealed class SimRules
     public List<string> x2Packs = new List<string>(); // gói kèm vật phẩm "x2 EXP máy bi": lần vào máy kế tiếp EXP nhân đôi (tối đa x2Balls bi)
     public int x2Balls = 20000;
     public int piggyRotate; // Lọ Bi chỉ mở 3 ngày đầu mỗi chu kỳ N ngày (0: luôn mở)
+    public bool arena = true; // người chơi ảo ra Đảo Đấu Trường (2026-12-01); false: lượt đối chứng không có đảo
+    public bool reharvest = true; // túi bi chặn lúc hái thì thả bi xong quay lại hái (2026-12-01); false: như N1–N3
 
     public static SimRules Read(string balanceJson)
     {
         var r = new SimRules();
         var o = J.Obj(J.Obj(MiniJson.Parse(balanceJson)), "sim");
         if (o == null) return r;
+        r.arena = J.Bool(o, "arena", true);
+        r.reharvest = J.Bool(o, "reharvest", true);
         foreach (var x in J.Arr(o, "x2Packs")) if (x is string t) r.x2Packs.Add(t);
         r.x2Balls = J.Int(o, "x2Balls", r.x2Balls);
         r.piggyRotate = J.Int(o, "piggyRotate", r.piggyRotate);
@@ -117,7 +122,7 @@ public sealed class EconSim
     readonly HashSet<string> flags = new HashSet<string>();
 
     // theo ngày (chỉ số 0 = lúc mới chơi)
-    public readonly int[] level, cleared, zonesDone, owned, stars, ballsHeld, power, adsCum, sessionsCum;
+    public readonly int[] level, cleared, zonesDone, owned, stars, ballsHeld, power, adsCum, sessionsCum, arenaPts;
     public readonly double[] usdCum, droppedCum, ballsInCum, shardsCum;
     public int finishedDay = -1, maxLevelDay = -1, brokenDay = -1;
     public const int BrokenAt = 1000000; // người chơi thường không bao giờ cầm tới 1 triệu bi (gói lớn nhất 90.000)
@@ -145,7 +150,7 @@ public sealed class EconSim
         s.intro = true;
         int n = days + 1;
         level = new int[n]; cleared = new int[n]; zonesDone = new int[n]; owned = new int[n]; stars = new int[n]; ballsHeld = new int[n]; power = new int[n];
-        adsCum = new int[n]; sessionsCum = new int[n];
+        adsCum = new int[n]; sessionsCum = new int[n]; arenaPts = new int[n];
         usdCum = new double[n]; droppedCum = new double[n]; ballsInCum = new double[n]; shardsCum = new double[n];
     }
 
@@ -373,7 +378,7 @@ public sealed class EconSim
                     if (pop.id == "fund" && p.spend >= 2) bought = BuyPack("fund");
                     break;
                 case "chain": Count("popup:chain"); break;
-                case "refill": Count("popup:refill"); break;
+                case "refill": Count(pop.warn ? "popup:refill (sắp hết)" : "popup:refill"); break;
                 case "claims": break;
             }
             Offers.Closed(s, pop, bought, false, now);
@@ -640,11 +645,12 @@ public sealed class EconSim
     }
 
     // thả hết bi; nhiều bi thì thả ở mức cược cao nhất đang mở (tốn x bi, thưởng × x: kỳ vọng như nhau). Trả số bi đã thả
-    int DropAll()
+    // thả tới khi bi còn dưới stopBelow (1: thả hết)
+    int DropAll(int stopBelow = 1)
     {
         if (hitAcc == null) hitAcc = new double[cfg.ringHits.Length];
         int dropped = 0, guard = 0;
-        while (s.balls >= 1 && guard++ < 400000 && brokenDay < 0)
+        while (s.balls >= Math.Max(1, stopBelow) && guard++ < 400000 && brokenDay < 0)
         {
             if (s.balls > BrokenAt) { brokenDay = dayIdx + 1; break; }
             int x = s.balls >= 1500 ? Progress.XBest(s, cfg, 10) : 1;
@@ -696,13 +702,20 @@ public sealed class EconSim
     {
         upgradeAsked = false;
         if (s.balls < 1) { Count("vào máy không có bi"); }
-        if (Tutorial.CoreDone(s) && s.balls > 0 && s.balls < 20)
-            HandlePopups(Offers.On(s, d, new OfferCtx { e = OfferEvent.LowBalls }, now, rng));
+        // vào máy lúc bi không đủ một đợt thả đầy ở cược ×1 (như OfferHost.LowBallsCheck, enter: mới tung Ưu Đãi Bất Ngờ)
+        if (Tutorial.CoreDone(s) && s.balls > 0 && s.balls < cfg.MaxPerDrop(s.level))
+            HandlePopups(Offers.On(s, d, new OfferCtx { e = OfferEvent.LowBalls, enter = true }, now, rng));
         int total = 0, adsHere = 0;
         for (int round = 0; round < 8; round++)
         {
             int n = 0;
-            Do("máy bi (trả lại)", () => n = DropAll(), () => -n);
+            // thả tới khi còn chưa đủ một đợt đầy: game bật "Sắp hết bi!" (MachineScene.BallsCheck, 2026-11-27), rồi mới thả nốt
+            int wave = cfg.MaxPerDrop(s.level);
+            Do("máy bi (trả lại)", () => n = DropAll(wave), () => -n);
+            if (Tutorial.CoreDone(s) && s.balls > 0) HandlePopups(Offers.On(s, d, new OfferCtx { e = OfferEvent.LowBalls }, now, rng));
+            int n2 = 0;
+            Do("máy bi (trả lại)", () => n2 = DropAll(), () => -n2);
+            n += n2;
             total += n;
             Ledger.Add(L.ballsOut, "máy bi (thả)", n);
             if (flags.Remove("jackpot")) HandlePopups(Offers.On(s, d, new OfferCtx { e = OfferEvent.Jackpot }, now, rng));
@@ -759,7 +772,124 @@ public sealed class EconSim
                 if (Progress.NextStep(s, d, h.id) == Progress.StarStep.Evolve && s.level >= Progress.EvolveCost(s, d, h.id).level) break;
             }
         }
+        EvoTap();
         SoPhep.AutoBuy(s, cfg);
+    }
+
+    // Gói Tiến Hóa (game 2026-12-01): kẹt đá ở tướng mạnh nhất đang chờ tiến hóa thì mỗi ngày người chơi bấm Tiến hóa một lần (hộp chi
+    // tiết tướng), bộ máy ưu đãi chào gói đúng số đá thiếu; mua theo WantOffer như ưu đãi khác, mua rồi thì tiến hóa luôn
+    int evoTapDay = -1;
+
+    void EvoTap()
+    {
+        if (evoTapDay == dayIdx || !Tutorial.CoreDone(s)) return;
+        var h = d.Heroes.Where(x => s.Hero(x.id).owned && Offers.EvoShort(s, d, x.id) > 0).OrderByDescending(x => Strength(d, s, x)).FirstOrDefault();
+        if (h == null) return;
+        evoTapDay = dayIdx;
+        Count("bấm Tiến hóa khi thiếu đá");
+        HandlePopups(Offers.On(s, d, new OfferCtx { e = OfferEvent.EvolveShort, hero = h.id }, now, rng));
+        if (Progress.Evolve(s, d, h.id))
+        {
+            Count("tiến hóa");
+            Count("tiến hóa nhờ Gói Tiến Hóa");
+            while (Progress.StarUp(s, d, h.id)) Count("lên sao");
+        }
+    }
+
+    // ---------- Đảo Đấu Trường (Core/Arena, GD_Claude/40, 2026-11-30) ----------
+    // Giả định (người dùng chọn 2026-12-01 "theo mức chơi"): chăm và vừa dùng hết 5 vé miễn phí, người xem quảng cáo lấy thêm vé quảng cáo;
+    // chơi ít dùng 3 vé. Một lượt ra đảo mỗi ngày, ở phiên đầu đã mở đảo. Thắng = máy tự đánh thắng, hoặc thua mà người giỏi hơn máy
+    // (p.skill × 0,5, như Hầm đấu). Đổi xu theo thứ tự ưu tiên, để dành xu cho món đứng trước: đá tiến hóa, mảnh tướng nổi bật (tướng đã
+    // có trước, rồi tướng nhiều mảnh), đá tiềm năng, đá tinh.
+
+    int arenaDay = -1;
+
+    void ArenaVisit()
+    {
+        if (!Rules.arena || arenaDay == dayIdx || !Tutorial.CoreDone(s) || !Arena.Open(s, d)) return;
+        arenaDay = dayIdx;
+        var c = Arena.C(d);
+        Arena.Roll(s, d, now);
+        Count("lượt ra Đấu Trường");
+        if (Arena.SeasonPending(s, d, now))
+            Do("đấu trường:quà mùa", () =>
+            {
+                var r = Arena.ClaimSeason(s, d, now, rng);
+                if (r == null) return;
+                Count("đấu trường: mùa đã chốt");
+                Count("đấu trường: bậc mùa (cộng dồn)", r.tier);
+                Count("đấu trường: xu nhận", r.coins);
+            });
+        int want = p.sessions >= 3 ? c.tickets : Math.Min(3, c.tickets);
+        bool ads = p.sessions >= 3;
+        int fought = 0;
+        for (int guard = 0; guard < 20; guard++)
+        {
+            if (fought >= want || Arena.Tickets(s, d, now) <= 0)
+            {
+                // đã dùng hết vé miễn phí định dùng: người chăm, vừa (có xem quảng cáo) lấy thêm vé quảng cáo, mỗi vé một trận
+                if (!ads || Arena.Tickets(s, d, now) > 0) break;
+                if (Arena.AdLeft(s, d, now) <= 0 || !TryAd(Arena.AdKey)) break;
+                Arena.AddAdTicket(s, d, now);
+            }
+            var f = Arena.Match(s, d, now);
+            if (f == null || !Arena.Start(s, d, now, out _)) break;
+            fought++;
+            var r = Arena.Ref(s, d, f, now);
+            var mine = Teams.Player(s, Arena.Team(s), d);
+            mine.ai = true;
+            var stg = Arena.Stage(d, f);
+            uint seed = (uint)(rng.Next() * uint.MaxValue);
+            var bt = Battle.Create(d, mine, Arena.Enemy(d, f), seed, s.level, Math.Max(s.level, stg.enemies[0].level));
+            // như BattleController: tung đồng xu chọn bên đi trước, bên đi trước lượt đầu chỉ openPicks lần chọn
+            if (c.randomFirst) bt.first = new Rng(seed ^ 0x9E3779B9u).Chance(0.5) ? 1 : 0;
+            bt.openPicks = c.openPicks;
+            BattleSim.Run(bt);
+            bool won = bt.winner == 0 || rng.Chance(p.skill * 0.5);
+            Count(won ? "đấu trường thắng" : "đấu trường thua");
+            if (won && bt.winner != 0) Count("đấu trường thắng nhờ người giỏi hơn máy");
+            // lực chiến bot / đội mình (soát sàn lực chiến): đếm trận và trận thắng theo khoảng tỉ lệ
+            double ratio = f.power / (double)Math.Max(1, Arena.MyPower(s, d));
+            string bin = ratio < 0.8 ? "<0,8" : ratio < 1.0 ? "0,8-1" : ratio < 1.25 ? "1-1,25" : ">=1,25";
+            Count("đấu trường lực chiến " + bin + ": trận");
+            if (won) Count("đấu trường lực chiến " + bin + ": thắng");
+            ArenaOutcome o = null;
+            Do("đấu trường:trận + mốc ngày", () => o = Arena.Finish(s, d, r, won, now, rng));
+            if (o != null) Count("đấu trường: xu nhận", o.coins);
+        }
+        ArenaShop();
+    }
+
+    void ArenaShop()
+    {
+        var st = Arena.Of(s);
+        int Rank(ArenaWare w)
+        {
+            if (w.items.Any(it => it.k == "evo")) return 0;
+            if (w.items.Any(it => it.k == "shards")) return 1;
+            if (w.items.Any(it => it.k == "stones")) return 2;
+            return 3;
+        }
+        double HeroKey(ArenaWare w)
+        {
+            var h = Arena.WareHero(d, w, now);
+            var hp = h != null ? s.Hero(h) : null;
+            return hp == null ? 0 : (hp.owned ? 100000 : 0) + hp.shards;
+        }
+        var order = Arena.C(d).shop.OrderBy(Rank).ThenByDescending(HeroKey).ToList();
+        foreach (var w in order)
+        {
+            while (Arena.Left(s, d, w, now) > 0 && st.coins >= w.price)
+            {
+                bool ok = false;
+                var id = w.id;
+                Do("đấu trường:quầy xu", () => ok = Arena.Buy(s, d, id, now, rng, out _, out _));
+                if (!ok) break;
+                Count("đấu trường: đổi " + id);
+                Count("đấu trường: xu tiêu", w.price);
+            }
+            if (Arena.Left(s, d, w, now) > 0) break; // món ưu tiên còn mà chưa đủ xu: để dành
+        }
     }
 
     // ---------- đảo Casino ----------
@@ -965,10 +1095,17 @@ public sealed class EconSim
         Prof("open+shop", sw0);
 
         // cây bi, AFK, rương AFK
+        // túi bi (BallBag, 2026-11-27): chỉ hái tới đầy túi, phần thừa nằm lại trên cây; nút "Hái ×2" chỉ bật khi túi chưa đầy
+        // (TreePanel) và hái ×2 cũng dừng ở trần túi (Trees.Harvest mult 2)
         int ripe = Trees.Stock(s, cfg, now);
-        bool x2 = ripe > 0 && TryAd(AdGate.TreeDouble);
-        Do("cây bi", () => Trees.Harvest(s, cfg, now, 1));
-        if (x2) Do("qc:cây bi ×2", () => s.balls += ripe);
+        bool bagFull = BallBag.Full(s, cfg, now);
+        if (ripe > 0 && bagFull) Count("túi bi đầy lúc hái cây");
+        bool x2 = ripe > 0 && !bagFull && TryAd(AdGate.TreeDouble);
+        int got = 0;
+        Do("cây bi", () => got = Trees.Harvest(s, cfg, now, x2 ? 2 : 1), () => x2 ? got / 2 : 0);
+        if (x2) Ledger.Add(L.ballsIn, "qc:cây bi ×2", got / 2);
+        if (ripe > 0) Count("bi để lại trên cây (túi đầy)", Trees.Stock(s, cfg, now));
+        bool bagHit = ripe > 0 && Trees.Stock(s, cfg, now) > 0;
         Do("AFK (mảnh)", () => Afk.Claim(s, d, now, 1, rng));
         var afkAt = AfkTarget();
         if (afkAt == null)
@@ -994,13 +1131,26 @@ public sealed class EconSim
                     if (f.spots[i].hero != null && f.spots[i].energy <= 0) Farm.Remove(s, d, now, i);
                 Farm.Auto(s, d, now);
             });
+        if (Home.Open(s, cfg) && FarmStock() > 0) bagHit = true;
 
         var sw = System.Diagnostics.Stopwatch.StartNew();
         Battles();
         Prof("battles", sw);
+        ArenaVisit();
+        Prof("arena", sw);
         CasinoVisit();
         Prof("casino", sw);
         Machine();
+        // túi bi chặn lúc hái đầu phiên: thả bi xong quay lại hái cây, ruộng rồi thả tiếp (2026-12-01; sim.reharvest = false: không quay lại,
+        // như các lượt N1–N3). Chỉ chạy khi phiên này bị túi chặn nên người không chạm trần túi không đổi gì
+        if (bagHit && Rules.reharvest)
+        {
+            Count("quay lại hái sau khi thả bi");
+            Do("cây bi", () => Trees.Harvest(s, cfg, now, 1));
+            if (Home.Open(s, cfg)) Do("Nhà (ruộng)", () => Farm.Harvest(s, d, now));
+            if (Trees.Stock(s, cfg, now) > 0 || Home.Open(s, cfg) && FarmStock() > 0) Count("vẫn còn bi trên cây / ruộng sau khi hái lại");
+            Machine();
+        }
         Prof("machine", sw);
 
         foreach (var z in Elements.All)
@@ -1024,6 +1174,10 @@ public sealed class EconSim
         Count("phiên");
     }
 
+    // bi đang tích (phần nguyên) ở ruộng của Nhà, làm tròn đúng như Farm.Harvest (không cộng epsilon: N4 cộng 1e-9 nên phần lẻ 0,999...
+    // bị đếm là còn bi, hái lại oan)
+    int FarmStock() => Farm.Of(s, cfg, now).spots.Sum(sp => (int)Math.Floor(sp.stock));
+
     public static readonly SortedDictionary<string, double> ProfT = new SortedDictionary<string, double>();
     static void Prof(string k, System.Diagnostics.Stopwatch sw)
     {
@@ -1039,6 +1193,7 @@ public sealed class EconSim
         owned[day] = s.heroes.Count(kv => kv.Value.owned);
         stars[day] = s.heroes.Where(kv => kv.Value.owned).Sum(kv => kv.Value.star);
         ballsHeld[day] = s.balls;
+        arenaPts[day] = s.arena?.pts ?? 0;
         var team = s.team.Where(h => s.Hero(h)?.owned == true).ToList();
         power[day] = team.Count > 0 ? TeamPower.Of(cfg, d, Teams.Player(s, team, d)) : 0;
         usdCum[day] = usdTotal;
@@ -1089,7 +1244,7 @@ public sealed class EconSim
                 for (int k = day + 2; k <= days; k++)
                 {
                     level[k] = level[day + 1]; cleared[k] = cleared[day + 1]; zonesDone[k] = zonesDone[day + 1]; owned[k] = owned[day + 1]; stars[k] = stars[day + 1];
-                    ballsHeld[k] = ballsHeld[day + 1]; power[k] = power[day + 1]; adsCum[k] = adsCum[day + 1]; sessionsCum[k] = sessionsCum[day + 1];
+                    ballsHeld[k] = ballsHeld[day + 1]; arenaPts[k] = arenaPts[day + 1]; power[k] = power[day + 1]; adsCum[k] = adsCum[day + 1]; sessionsCum[k] = sessionsCum[day + 1];
                     usdCum[k] = usdCum[day + 1]; droppedCum[k] = droppedCum[day + 1]; ballsInCum[k] = ballsInCum[day + 1]; shardsCum[k] = shardsCum[day + 1];
                 }
                 break;

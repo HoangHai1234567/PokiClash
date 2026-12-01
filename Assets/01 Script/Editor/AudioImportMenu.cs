@@ -22,6 +22,8 @@ namespace PokiClash.EditorTools
             ("click", "ui_click.ogg"), ("pick", "ui_pick.ogg"), ("buff", "ui_buff.ogg"), ("error", "ui_error.ogg"),
             ("card", "ui_card.ogg"), ("open", "ui_open.ogg"), ("close", "ui_close.ogg"), ("toggle", "ui_toggle.ogg"),
             ("drop", "ui_drop.ogg"),
+            // nút chính bộ UI mới nhả ra (BAM!): con dấu giấy đập bàn gỗ + pop (gen Magnific 2026-12-02, người dùng chọn bản 1; Web/sakuga_kit)
+            ("bam", "ui_bam.mp3"),
             ("peg", "maybi_dinh.mp3"), ("launch", "maybi_phong_bi.mp3"), ("xp", "maybi_xp.mp3"), ("balls", "maybi_them_bi.mp3"),
             ("giftPeg", "maybi_dinh_qua.mp3"), ("prize", "maybi_trung_ruong.mp3"), ("jackpot", "maybi_jackpot.mp3"),
             ("bet", "maybi_doi_cuoc.mp3"), ("counter", "maybi_dem_so.mp3"), ("machineLevel", "maybi_len_cap.mp3"),

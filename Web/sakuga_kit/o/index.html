@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ô thẻ, ô tướng, ô thưởng · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Ô thẻ, ô tướng, ô thưởng <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Thẻ bài và ô tướng bấm được nên theo luật nút: viền 6, có khối mỏng, đè thì lún. Ô thưởng chỉ để xem: viền 4, không khối, hiện ra bằng cách nảy vào từng ô một.</p>
+
+  <h2 class="lam">Thẻ bài</h2>
+  <div class="san" style="align-items:flex-end">
+    <div class="o"><poki-the ten="Sóng Dữ" mo-ta="Gây 120 sát thương, đẩy lùi địch" gia="3" hiem="hiem" icon="sword"></poki-the><small>thường</small></div>
+    <div class="o"><poki-the ten="Lá Chắn" mo-ta="Chặn 80 sát thương trong 2 lượt" gia="2" hiem="kha" icon="shield" chon id="chon"></poki-the><small>đang chọn (bấm để bỏ chọn)</small></div>
+    <div class="o"><poki-the ten="Hồi Sinh" gia="5" hiem="huyen_thoai" icon="heart" mini></poki-the><small>nhỏ (200 × 292)</small></div>
+    <div class="o"><poki-the ten="Bão Lửa" mo-ta="Chưa mở" hiem="su_thi" icon="flame" khoa mini></poki-the><small>khoá (bấm thì lắc)</small></div>
+  </div>
+
+  <h2 class="la">Ô tướng</h2>
+  <div class="san" style="align-items:flex-start">
+    <poki-o-tuong ten="Tí Tách" hinh="ti_tach" he="thuy" hiem="hiem" sao="3" luc="12,4k" trong-doi cham></poki-o-tuong>
+    <poki-o-tuong ten="Cầu Gai" hinh="cau_gai" he="moc" hiem="su_thi" sao="2" luc="9,8k"></poki-o-tuong>
+    <poki-o-tuong ten="Thiết Tinh" hinh="thiet_tinh" he="kim" hiem="huyen_thoai" chua-co></poki-o-tuong>
+  </div>
+  <p class="chu-thich">Khung ngoài mang màu độ hiếm (Sử thi, Huyền thoại có vân sáp); giấy lót bên trong mang trạng thái: kem là đã có, vàng là trong đội, xám là chưa có (chân dung thành bóng sẫm, có ổ khoá).</p>
+
+  <h2 class="hong">Ô thưởng</h2>
+  <div class="san" style="flex-direction:column">
+    <div id="thuong" style="display:flex;gap:calc(var(--u)*24);flex-wrap:wrap;justify-content:center">
+      <poki-o-thuong icon="ball" so="200" hiem="thuong"></poki-o-thuong><poki-o-thuong icon="exp" so="350" hiem="kha"></poki-o-thuong>
+      <poki-o-thuong icon="shard" so="5" hiem="hiem"></poki-o-thuong><poki-o-thuong icon="potion" so="2" hiem="su_thi"></poki-o-thuong><poki-o-thuong icon="crown" so="1" hiem="huyen_thoai"></poki-o-thuong>
+    </div>
+    <poki-nut mau="la" co="nho" id="hien">Hiện lại</poki-nut>
+  </div>
+
+  <h2>Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Thẻ bài</th><th>Ô tướng</th><th>Ô thưởng</th></tr>
+    <tr><td>Cỡ</td><td class="so">320 × 464 / nhỏ 200 × 292</td><td class="so">232 × 330</td><td class="so">132 × 132</td></tr>
+    <tr><td>Viền, khối</td><td>6, khối 10</td><td>6, khối 10 (màu độ hiếm tối 22 %)</td><td>4, không khối</td></tr>
+    <tr><td>Bo góc</td><td class="so">7,5 % bề rộng</td><td class="so">22–25</td><td class="so">20</td></tr>
+    <tr><td>Phần trên</td><td>dải màu độ hiếm có vân sáp, tên Baloo trắng viền mực 4; giá mana tròn xanh góc trái</td><td>icon hệ góc trái, chân dung 150 có viền giấy trắng</td><td>nền màu độ hiếm nhạt (32 %)</td></tr>
+    <tr><td>Phần dưới</td><td>ô hình tròn, mô tả Pangolin, dòng độ hiếm</td><td>tên Baloo 30, sao cỡ tí, lực chiến</td><td>số lượng "×n" Baloo 32 trắng viền mực 4 góc dưới phải</td></tr>
+    <tr><td>Bấm</td><td colspan="2">lún 0,86 (lò xo như nút), nhả có 3 nêm góc trên phải; khoá / chưa có thì lắc + tiếng lỗi</td><td>—</td></tr>
+    <tr><td>Chọn / trạng thái</td><td>nhấc lên 28, dấu tích xanh góc phải</td><td>"Trong đội" là băng keo vàng trên đầu; chấm đỏ khi có việc</td><td>hiện: nảy từ 0,35 có xoay, bụi, lấp lánh</td></tr>
+    <tr><td>Tiếng</td><td colspan="2"><code>ui_card</code></td><td><code>ui_pick</code> cao dần theo thứ tự</td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="../nut/nut.js"></script>
+<script src="../sao/sao.js"></script>
+<script src="o.js"></script>
+<script src="../core/trang.js"></script>
+<script>
+const chon = document.getElementById('chon');
+chon.addEventListener('click', () => chon.toggleAttribute('chon'));
+const hien = () => document.querySelectorAll('#thuong poki-o-thuong').forEach((o, i) => o.hien(0.1 + i * 0.16, i));
+document.getElementById('hien').addEventListener('click', hien);
+</script>
+</body>
+</html>

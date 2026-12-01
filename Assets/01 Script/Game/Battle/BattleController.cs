@@ -104,8 +104,10 @@ namespace PokiClash
             if (ug != null) slots = Math.Min(slots, Underground.TeamLimit(ugEntry)); // luật ngày "mỗi bên một tướng"
             team = (args.team ?? save.team).Take(slots).ToList(); // chỉ mang đủ số ô đội đã mở
             int unlock = save.level;
-            // thử thách huy hiệu: hạt giống cố định theo (hệ, bậc, trận), thua đánh lại vẫn gặp cùng trận
-            uint seed = badge != null ? Badges.Seed(d, badge.zone, badge.tier, badge.i) : Rng.RandomSeed();
+            // hạt giống ngẫu nhiên mọi trận. Thử thách huy hiệu trước dùng hạt giống cố định theo (hệ, bậc, trận) nên đánh lại gặp y hệt bài
+            // rút, chí mạng: giả lập 2026-12-02 đội Kim ~50k thắng trận Đền Hỏa Bạc 2 trung bình 82% mà với hạt giống đó 36/90 đội thua mãi
+            // khi Tự chơi; người dùng chọn ngẫu nhiên mỗi lần. Đội địch của trận vẫn cố định (Badges.Stage tính từ công thức)
+            uint seed = Rng.RandomSeed();
             var mine = Teams.Player(save, team, d);
             if (args.boost > 0)
                 foreach (var mb in mine.members)

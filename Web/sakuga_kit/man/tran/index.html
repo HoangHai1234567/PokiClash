@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn Trận · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../../core/kit.css">
+<link rel="stylesheet" href="../../core/man.css">
+<style>
+  .may.nen { background-image: url(../../assets/vat/nen_tran.png); }
+  .may.nen::before { content: ""; position: absolute; inset: 0; background: var(--mo); }
+  .doi-thu { display: flex; align-items: center; gap: calc(var(--u) * 18); }
+  .mat { width: calc(var(--u) * 116); height: calc(var(--u) * 116); border: var(--v-khung) solid var(--muc); border-radius: 50%; background: #f6d8cf; display: grid; place-items: center; overflow: hidden; }
+  .mat img { width: 92%; }
+  .mat.boss { width: calc(var(--u) * 150); height: calc(var(--u) * 150); background: #f3c3b6; }
+  .luc { margin-left: auto; text-align: right; font: 700 calc(var(--u) * 26)/1.3 var(--chu-tieu-de); color: var(--muc2); }
+  .luc b { display: block; font-size: calc(var(--u) * 40); color: var(--do); }
+  .o-doi-hang { display: flex; justify-content: space-between; gap: calc(var(--u) * 14); }
+  .o-doi { position: relative; width: calc(var(--u) * 160); height: calc(var(--u) * 186); border: var(--v-bam) solid var(--muc); border-radius: calc(var(--u) * 18); background: var(--kem);
+    box-shadow: inset 0 calc(var(--u) * -8) 0 0 var(--giay3); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+  .o-doi img.cd { width: calc(var(--u) * 120); height: calc(var(--u) * 120); object-fit: contain; }
+  .o-doi img.he { position: absolute; left: calc(var(--u) * -10); top: calc(var(--u) * -10); width: calc(var(--u) * 46); }
+  .o-doi.trong { background: var(--giay2); border-style: dashed; box-shadow: none; font: 800 calc(var(--u) * 70)/1 var(--chu-tieu-de); color: var(--muc3); }
+  .o-doi small { font: 700 calc(var(--u) * 22)/1 var(--chu-tieu-de); color: var(--muc); }
+  .dong-luc { display: flex; align-items: center; justify-content: space-between; margin-top: calc(var(--u) * 28); }
+  .con-dau { position: absolute; z-index: 4; left: 50%; top: calc(var(--u) * 150); translate: -50% 0; padding: calc(var(--u) * 10) calc(var(--u) * 46) calc(var(--u) * 2); border: calc(var(--u) * 10) double var(--do);
+    border-radius: calc(var(--u) * 20); font: 800 calc(var(--u) * 96)/1 var(--chu-tieu-de); color: var(--do); letter-spacing: .04em; background: rgba(255,250,240,.6); transform: rotate(-8deg) scale(0); will-change: transform; }
+  .ket-qua-sao { display: flex; justify-content: center; margin-top: calc(var(--u) * 300); } /* chừa chỗ cho POP! của sao cuối, không đè con dấu */
+  .thuong-hang { display: flex; justify-content: center; gap: calc(var(--u) * 20); flex-wrap: wrap; }
+  .hien-dan { opacity: 0; transition: opacity .01s; } .hien-dan.on { opacity: 1; }
+</style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../../"></div>
+  <h1>Màn Trận <span class="trang-thai">chờ duyệt</span></h1>
+  <p class="sub">Hai hộp quanh một trận: hộp chuẩn bị (đối thủ, ô đội, lực chiến, Xuất trận) và hộp kết quả (con dấu, sao lần lượt, thưởng nảy vào từng ô, nút nhận). Nền là ảnh nền trận phủ tối như khi hộp mở.</p>
+
+  <h2 class="la">Chuẩn bị trận</h2>
+  <div class="may nen" style="--cao:1500">
+    <poki-thong-bao id="tb1"></poki-thong-bao>
+    <div class="to-giay" style="top:calc(var(--u)*160)">
+      <span class="chi"></span><span class="keo"></span><h2 class="td">Ải 12 · Đảo Hỏa</h2>
+      <div class="muc-nho">Đối thủ</div>
+      <div class="doi-thu">
+        <span class="mat boss"><img src="../../assets/tuong/quy_lava_1.png" alt=""></span>
+        <span class="mat"><img src="../../assets/tuong/hoa_ho_1.png" alt=""></span>
+        <span class="mat"><img src="../../assets/tuong/quy_lava_1.png" alt=""></span>
+        <div class="luc">Lực chiến đề nghị<b>4.200</b></div>
+      </div>
+      <div class="muc-nho">Đội của bạn</div>
+      <div class="o-doi-hang">
+        <div class="o-doi"><img class="he" src="../../assets/icon/e_thuy.png" alt=""><img class="cd" src="../../assets/tuong/ti_tach_1.png" alt=""><small>Tí Tách</small></div>
+        <div class="o-doi"><img class="he" src="../../assets/icon/e_moc.png" alt=""><img class="cd" src="../../assets/tuong/tien_la_1.png" alt=""><small>Cầu Gai Nhí</small></div>
+        <div class="o-doi"><img class="he" src="../../assets/icon/e_kim.png" alt=""><img class="cd" src="../../assets/tuong/tinh_sat_1.png" alt=""><small>Thiết Tinh Nhi</small></div>
+        <div class="o-doi trong">+</div>
+        <div class="o-doi trong">+</div>
+      </div>
+      <div class="dong-luc">
+        <poki-chip icon="sword" so="3980"></poki-chip>
+        <poki-goi-y text="Hệ Thủy khắc hệ Hỏa: đưa tướng Thủy vào đội để đánh dễ hơn."><poki-nut tron icon="info" mau="duong" co="nho"></poki-nut></poki-goi-y>
+      </div>
+      <div class="hang-nut">
+        <poki-nut mau="duong" co="vua" id="doi-doi">Đổi đội</poki-nut>
+        <poki-nut loai="chinh" mau="la" co="to" tho id="xuat">Xuất trận</poki-nut>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="hong">Kết quả trận</h2>
+  <div class="may nen" style="--cao:1500">
+    <div class="to-giay" style="top:calc(var(--u)*160)" id="kq">
+      <span class="chi"></span><span class="keo"></span><h2 class="td">Ải 12</h2>
+      <div class="con-dau" id="dau">THẮNG!</div>
+      <div class="ket-qua-sao"><poki-sao id="sao" max="3" co="to"></poki-sao></div>
+      <div class="muc-nho" style="text-align:center">Phần thưởng</div>
+      <div class="thuong-hang" id="thuong">
+        <poki-o-thuong icon="ball" so="120" hiem="thuong"></poki-o-thuong><poki-o-thuong icon="exp" so="350" hiem="kha"></poki-o-thuong>
+        <poki-o-thuong icon="shard" so="3" hiem="hiem"></poki-o-thuong><poki-o-thuong icon="chest" so="1" hiem="su_thi"></poki-o-thuong>
+      </div>
+      <div class="hang-nut hien-dan" id="nut-kq">
+        <poki-nut mau="tim" co="vua" icon="tv">Nhận ×2</poki-nut>
+        <poki-nut loai="chinh" mau="la" co="vua">Nhận</poki-nut>
+      </div>
+    </div>
+  </div>
+  <div class="nut-xem-lai"><poki-nut mau="giay" co="nho" id="lai">Xem lại kết quả</poki-nut></div>
+
+  <h2 class="lam">Ghi chú</h2>
+  <ul class="luat">
+    <li>Ô đội là thứ bấm được (mở hộp chọn tướng) nên viền 6 và có khối; ô trống viền đứt, không khối, dấu "+".</li>
+    <li>Nút Xuất trận là nút chính: thở khi đội đủ điều kiện, bấm thì BAM!. Gợi ý khắc hệ là bóng thoại từ nút "i".</li>
+    <li>Kết quả: con dấu THẮNG! đóng xuống (nảy từ 2,2 về 1, sao nổ + bụi), 0,5 giây sau sao sáng lần lượt (mỗi sao 0,28 giây), rồi ô thưởng nảy vào từng ô, cuối cùng mới hiện nút nhận. Thưởng bay về ô chứa lúc rời hộp (như game hiện có).</li>
+    <li>Nhận ×2 (xem quảng cáo) dùng màu tím theo bảng vai trò.</li>
+  </ul>
+</main>
+<script src="../../core/poki-core.js"></script>
+<script src="../../core/am.js"></script>
+<script src="../../nut/nut.js"></script>
+<script src="../../chip/chip.js"></script>
+<script src="../../sao/sao.js"></script>
+<script src="../../o/o.js"></script>
+<script src="../../thong-bao/thong-bao.js"></script>
+<script src="../../core/trang.js"></script>
+<script>
+const fx = SakugaFX, $ = (id) => document.getElementById(id);
+$('doi-doi').addEventListener('click', () => $('tb1').show('Mở hộp chọn đội', 'team'));
+// kết quả: con dấu đóng xuống, sao, thưởng, nút
+const dau = $('dau'), s = new fx.Spring(0, 520, 16); let chay = false;
+fx.define('poki-dong-ho-dau', class extends fx.Base { frame(dt) { const y = s.step(dt); dau.style.transform = `rotate(-8deg) scale(${Math.max(0, y).toFixed(3)})`; } });
+document.body.append(document.createElement('poki-dong-ho-dau'));
+function ketQua() {
+  $('nut-kq').classList.remove('on'); $('sao').set(0, true); document.querySelectorAll('#thuong poki-o-thuong').forEach((o) => o.an());
+  s.x = 2.2; s.v = 0; s.to = 1; dau.style.transform = 'rotate(-8deg) scale(2.2)';
+  fx.later(170, () => { const c = fx.at(dau), k = fx.S(); window.PokiAm && PokiAm.play('nut_chinh'); fx.burst(c.x, c.y, { r: 110, spikes: 17, life: 0.45 });
+    fx.puff(c.x - c.w / 2, c.y + c.h / 2, { size: 14, n: 5, vx: -40, life: 0.8 }); fx.puff(c.x + c.w / 2, c.y + c.h / 2, { size: 14, n: 5, vx: 40, life: 0.8 }); });
+  fx.later(700, () => $('sao').hien(3));
+  fx.later(1900, () => document.querySelectorAll('#thuong poki-o-thuong').forEach((o, i) => o.hien(i * 0.16, i)));
+  fx.later(2700, () => $('nut-kq').classList.add('on'));
+}
+$('lai').addEventListener('click', ketQua);
+// chạy khi cuộn tới hộp kết quả lần đầu
+new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); ketQua(); } }, { threshold: 0.4 }).observe($('kq'));
+</script>
+</body>
+</html>

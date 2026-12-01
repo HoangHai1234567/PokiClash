@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanh tiến độ · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+<style> .hang { display: flex; flex-direction: column; gap: calc(var(--u) * 30); align-items: center; } .nut-hang { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; } </style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Thanh tiến độ <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Hai loại. Thanh tiến độ (tải, nâng cấp, mở khoá) có mây giông cưỡi trên mép đầy, sỏi nhấc lên, chữ RUMBLE, đầy thì BAM!. Thanh chỉ số trong trận (máu, mana, nộ, XP) thì yên lặng: chỉ lùi, hồi và vệt vàng.</p>
+
+  <h2 class="lam">Thanh tiến độ</h2>
+  <div class="san" style="flex-direction:column">
+    <poki-tien-do id="td" mau="la" label="Đang tải" demo></poki-tien-do>
+  </div>
+  <p class="chu-thich">Thanh tự chạy từng đợt, đầy thì nổ BAM!, 3,6 giây sau chạy lại. Chạm vào thanh để chạy lại từ đầu. Mây to dần theo tiến độ và bị kéo lùi khi thanh tăng vọt. Thanh tải lúc mở game và lúc đi tàu vẫn giữ bản "tướng lướt sóng" đang có trong game.</p>
+
+  <h2 class="la">Thanh chỉ số</h2>
+  <div class="san">
+    <div class="hang">
+      <poki-thanh id="hp" loai="mau" value="0.8" so="820/1000"></poki-thanh>
+      <poki-thanh id="mp" loai="mana" value="0.45" cao="30"></poki-thanh>
+      <poki-thanh loai="no" value="0.9" cao="30"></poki-thanh>
+      <poki-thanh loai="xp" value="0.3" cao="30"></poki-thanh>
+      <div class="nut-hang"><poki-nut mau="do" co="ti" id="dau">Trúng đòn</poki-nut><poki-nut mau="la" co="ti" id="hoi">Hồi máu</poki-nut></div>
+    </div>
+  </div>
+  <p class="chu-thich">Trúng đòn: phần đầy lùi nhanh, vệt vàng đứng lại 0,35 giây rồi mới lùi theo, thanh lắc nhẹ. Hồi máu: phần đầy lên trên lò xo, có lấp lánh ở mép.</p>
+
+  <h2 class="hong">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Thanh tiến độ</th><th>Thanh chỉ số</th></tr>
+    <tr><td>Rãnh</td><td>kem, viền 4, cao 60, bo tròn</td><td>kem <code>#fff8e8</code>, viền 4, cao 40 (máu) / 30 (mana, nộ, XP)</td></tr>
+    <tr><td>Phần đầy</td><td>màu theo việc (mặc định xanh lá), vân sáp; không vệt sáng trắng</td><td>máu <code>#5cc04a</code>, mana <code>#4a9be8</code>, nộ <code>#f2702a</code>, XP <code>#b783e6</code>; vân sáp, mép phải nét 2,5</td></tr>
+    <tr><td>Chữ</td><td>nhãn % Baloo 32 trong ô kem viền 4 nghiêng −12°, nảy mỗi 5 %</td><td>số Baloo 24 trắng viền mực 4 giữa thanh</td></tr>
+    <tr><td>Hiệu ứng</td><td>mây giông, mây vụn, vạch tốc độ, sỏi, RUMBLE (30–90 %); đầy: sao nổ sau thanh, 7 cụm mây, BAM!, dấu tích, 2 cụm mây ở lại</td><td>vệt vàng <code>#f7d48a</code> trễ 0,35 giây; lắc khi mất; lấp lánh khi hồi</td></tr>
+    <tr><td>Tiếng</td><td>đầy: <code>ui_bam</code></td><td>không có (trận đã có tiếng đòn)</td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="../nut/nut.js"></script>
+<script src="thanh.js"></script>
+<script src="../core/trang.js"></script>
+<script>
+const hp = document.getElementById('hp'); let mau = 820;
+document.getElementById('dau').addEventListener('click', () => { mau = Math.max(0, mau - 170); hp.set(mau / 1000, mau + '/1000'); });
+document.getElementById('hoi').addEventListener('click', () => { mau = Math.min(1000, mau + 220); hp.set(mau / 1000, mau + '/1000'); });
+</script>
+</body>
+</html>

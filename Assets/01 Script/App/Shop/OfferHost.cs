@@ -95,6 +95,29 @@ namespace PokiClash
         // bản dev: đưa thẳng một popup vào hàng (menu thử)
         public static void Push(Popup p) => queue.Add(p);
 
+        // ưu đãi do người chơi tự bấm (nút Tiến hóa khi thiếu đá, 2026-12-01): hiện ngay, đè lên hộp đang mở, không chờ màn rảnh như hàng
+        // popup. false: bộ máy không chào gói nào (trần chung, đã chào hôm nay, vừa đóng...). onClosed(bought) gọi khi tờ ưu đãi đóng
+        public static bool ShowNow(OfferCtx x, System.Action<bool> onClosed = null)
+        {
+            if (App.Save == null) return false;
+            var p = Offers.On(S, D, x, Now, new Rng(Rng.RandomSeed())).Find(q => q.kind == "offer");
+            App.Save.Save();
+            if (p == null || !Valid(p)) return false;
+            Debug.Log($"[Ưu đãi] {x.e} (bấm): {p}");
+            Offers.Shown(S, D, p, Now);
+            App.Save.Save();
+            ShopLog.Event("offer_shown", p.ToString(), 0);
+            ShopSheet.OpenPopup(p, (bought, mute) =>
+            {
+                Offers.Closed(S, p, bought, mute, Now);
+                App.Save.Save();
+                ShopLog.Event(bought ? "offer_bought" : "offer_closed", p.ToString(), 0);
+                if (mute) queue.RemoveAll(q => !q.free);
+                onClosed?.Invoke(bought);
+            });
+            return true;
+        }
+
         bool CanShow()
         {
             if (!App.I || App.Booting || App.Covered || App.Modals.Count > 0 || App.Router == null || App.Router.Busy) return false;

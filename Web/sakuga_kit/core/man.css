@@ -1,0 +1,38 @@
+/* Dùng chung cho các màn ghép (man/*): khung máy đúng khung 1080 của game, mặt bàn gỗ, biển, thanh trên, kệ gỗ đáy, tờ giấy. */
+.may { position: relative; width: calc(var(--u) * 1080); height: calc(var(--u) * var(--cao, 1920)); margin: 10px auto 0; border-radius: 14px; overflow: hidden; }
+.may.go { background: repeating-linear-gradient(90deg, #8a5a37 0 calc(var(--u) * 176), #7c5031 calc(var(--u) * 176) calc(var(--u) * 180)); }
+.may.bien { background-color: #a9d8ea;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='120'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.45' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 30q10-8 20 0t20 0'/%3E%3Cpath d='M92 88q10-8 20 0t20 0'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: calc(var(--u) * 320) calc(var(--u) * 240); }
+.may.nen { background: #3a281d center / cover no-repeat; }
+.may .tuyet { position: absolute; }
+
+/* thanh trên */
+.thanh-tren { position: absolute; z-index: 20; left: calc(var(--u) * 30); right: calc(var(--u) * 30); top: calc(var(--u) * 30); display: flex; align-items: center; gap: calc(var(--u) * 24); }
+.thanh-tren .gian { flex: 1; }
+.tieu-de-keo { position: relative; padding: calc(var(--u) * 10) calc(var(--u) * 40) calc(var(--u) * 2); background: var(--keo-vang); transform: rotate(-1.5deg);
+  font: 800 calc(var(--u) * 56)/1.1 var(--chu-tieu-de); color: #fff; -webkit-text-stroke: calc(var(--u) * 12) var(--muc); paint-order: stroke fill;
+  clip-path: polygon(0 8%, 3% 0, 97% 4%, 100% 14%, 98% 30%, 100% 50%, 97% 70%, 100% 88%, 97% 100%, 3% 96%, 0 84%, 2% 66%, 0 48%, 3% 30%); }
+
+/* kệ gỗ đáy (hàng nút điều hướng) */
+.ke-go { position: absolute; z-index: 15; left: 0; right: 0; bottom: 0; height: calc(var(--u) * 200); border-top: var(--v-khung) solid var(--muc);
+  background: repeating-linear-gradient(0deg, #a06b40 0 calc(var(--u) * 46), #8e5d36 calc(var(--u) * 46) calc(var(--u) * 50)); }
+.ke-go .hang { position: absolute; left: 0; right: 0; bottom: calc(var(--u) * 46); display: flex; justify-content: space-evenly; align-items: flex-end; }
+.ke-go .giua { margin-bottom: calc(var(--u) * 20); transform: scale(1.4); transform-origin: 50% 100%; }
+
+/* tờ giấy (hộp thoại / màn trong) đặt tĩnh trong khung máy */
+.to-giay { position: absolute; left: calc(var(--u) * 40); right: calc(var(--u) * 40); padding: calc(var(--u) * 130) calc(var(--u) * 40) calc(var(--u) * 44); background-color: var(--kem);
+  background-image: linear-gradient(rgba(74,144,217,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(74,144,217,.12) 1px, transparent 1px); background-size: calc(var(--u) * 40) calc(var(--u) * 40);
+  border: var(--v-khung) solid var(--muc); border-radius: calc(var(--u) * 28) calc(var(--u) * 26) calc(var(--u) * 29) calc(var(--u) * 27); }
+.to-giay > .chi { position: absolute; inset: calc(var(--u) * 14); border: var(--v-chi) dashed rgba(43,33,24,.3); border-radius: calc(var(--u) * 18); pointer-events: none; }
+.to-giay > .keo { position: absolute; left: 16%; right: 16%; top: calc(var(--u) * 24); height: calc(var(--u) * 48); background: var(--keo-vang); transform: rotate(-1.2deg);
+  clip-path: polygon(0 8%, 3% 0, 97% 4%, 100% 14%, 98% 30%, 100% 50%, 97% 70%, 100% 88%, 97% 100%, 3% 96%, 0 84%, 2% 66%, 0 48%, 3% 30%); }
+.to-giay > h2.td { position: absolute; left: 0; right: 0; top: calc(var(--u) * 46); margin: 0; padding: 0; transform: none; background: none; text-align: center;
+  font: 800 calc(var(--u) * 66)/1.1 var(--chu-tieu-de); color: #fff; -webkit-text-stroke: calc(var(--u) * 12) var(--muc); paint-order: stroke fill; }
+.muc-nho { margin: calc(var(--u) * 26) 0 calc(var(--u) * 12); font: 800 calc(var(--u) * 36)/1.2 var(--chu-tieu-de); color: var(--muc); }
+.hang-nut { display: flex; justify-content: center; gap: calc(var(--u) * 24); flex-wrap: wrap; margin-top: calc(var(--u) * 36); }
+.chu-man { font: calc(var(--u) * 32)/1.35 var(--chu-thuong); color: var(--muc2); }
+
+/* thông báo nổi trên đầu khung máy */
+.may > poki-thong-bao { position: absolute; z-index: 30; left: 50%; top: calc(var(--u) * 170); translate: -50% 0; }
+.nut-xem-lai { display: flex; justify-content: center; margin: 12px 0 0; }

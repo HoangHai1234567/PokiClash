@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quy chuẩn · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+<style>
+  .luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 8px 0; }
+  .mau { border: var(--v-khung) solid var(--muc); border-radius: 12px; overflow: hidden; background: var(--kem); font-size: 14px; }
+  .mau i { display: block; height: 44px; border-bottom: var(--v-khung) solid var(--muc); }
+  .mau div { padding: 4px 8px 6px; line-height: 1.3; } .mau b { font: 700 15px/1.3 var(--chu-tieu-de); } .mau code { font-size: 12px; padding: 0 3px; }
+  .vien-o { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+  .vien-o > div { width: 150px; text-align: center; font-size: 14px; }
+  .vien-o span { display: block; height: 70px; margin-bottom: 6px; border-style: solid; border-color: var(--muc); border-radius: 18px; background: var(--kem); }
+  .san > .dung-sai, .san > .vien-o, .san > .khoi-so { width: 100%; }
+  .dung .mau-nut { box-shadow: inset 0 -7px 0 #54953e; } /* chỉ để vẽ mẫu khối trong viền */
+  .dung-sai { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+  .dung-sai > div { text-align: center; font-size: 14px; }
+  .mau-nut { display: inline-flex; align-items: center; justify-content: center; width: 130px; height: 56px; margin: 10px auto 8px; border: 3px solid var(--muc); border-radius: 17px;
+    font: 800 22px/1 var(--chu-tieu-de); color: #fff; -webkit-text-stroke: 6px var(--muc); paint-order: stroke fill; background: var(--sap), var(--la); }
+  .sai .mau-nut { border-color: transparent; }
+  .nhan-dung, .nhan-sai { display: inline-block; padding: 0 8px; border: 2px solid var(--muc); border-radius: 6px; font: 700 13px/1.5 var(--chu-tieu-de); }
+  .nhan-dung { background: var(--la); color: #fff; } .nhan-sai { background: var(--do); color: #fff; }
+  .chu-mau { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+  .chu-mau > div { padding: 10px 12px; border: var(--v-khung) solid var(--muc); border-radius: 12px; background: var(--kem); }
+  .sticker { font-family: var(--chu-tieu-de); font-weight: 800; color: #fff; -webkit-text-stroke: 8px var(--muc); paint-order: stroke fill; }
+  .tu { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+  .tu > div { padding: 8px 10px; border: var(--v-khung) solid var(--muc); border-radius: 12px; background: var(--kem); font-size: 14px; text-align: center; }
+  .tu img { display: block; width: 150px; margin: 2px auto 4px; }
+  .khoi-so { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; align-items: flex-end; }
+</style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Quy chuẩn <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Luật chung cho mọi thành phần UI của PokiClash. Thành phần nào cũng theo đúng các số ở đây, nên đổi một số là đổi cho cả bộ. Hình lấy từ màn Cài đặt (giấy kem, mực nâu, sáp chéo, băng keo); chuyển động lấy từ repo sakuga-vfx.</p>
+
+  <h2 class="la">6 luật</h2>
+  <ul class="luat">
+    <li><b>Giấy, mực, sáp. Không bóng.</b> Các lớp tách nhau bằng viền mực nâu. Không có bóng đổ, bóng lệch, quầng sáng hay gradient.</li>
+    <li><b>Đứng yên thì trơn, dùng tới mới động.</b> Đè thì lún, nhả thì nảy trên lò xo. Hiệu ứng chỉ xuất hiện đúng lúc có thay đổi, rời đi bằng cách co nhỏ hoặc mảnh dần, không mờ dần. Ngoại lệ: nút chính đang chờ bấm và chấm đỏ được thở.</li>
+    <li><b>Thứ bấm được thì viền dày và có khối.</b> Viền 6, khối mỏng ở đáy. Khung chỉ để chứa thì viền 4, không có khối. Nhìn là biết chỗ nào bấm được.</li>
+    <li><b>Mỗi màu nút một nghĩa.</b> Xanh lá tiến lên, vàng tiêu bi, xanh dương xem, cam nâng cấp, tím quảng cáo, đỏ nguy hiểm, giấy lùi.</li>
+    <li><b>Mỗi phản ứng tối đa một chữ tượng thanh.</b> BAM! chỉ cho xác nhận lớn. Nút thường không có chữ.</li>
+    <li><b>Thứ gì có chức năng như nút thì phản hồi như nút.</b> Đảo, công trình, con tàu, cây, thú… chạm vào cũng có tiếng click và nhún nhẹ từ chân vật (xem trang <a href="../vat/">Vật bấm được</a>). Kéo bản đồ thì không tính là bấm.</li>
+  </ul>
+
+  <h2 class="lam">Màu</h2>
+  <h3>Nền và mực</h3>
+  <div class="luoi">
+    <div class="mau"><i style="background:var(--giay)"></i><div><b>Giấy</b> <code>#fbf4e2</code><br>nền trang, nút lùi</div></div>
+    <div class="mau"><i style="background:var(--giay2)"></i><div><b>Giấy sẫm 1</b> <code>#f3e7c9</code><br>rãnh, ô trống</div></div>
+    <div class="mau"><i style="background:var(--giay3)"></i><div><b>Giấy sẫm 2</b> <code>#e6d4a8</code><br>khối nút giấy, bụi mây</div></div>
+    <div class="mau"><i style="background:var(--kem)"></i><div><b>Kem</b> <code>#fffaf0</code><br>mặt thẻ, núm, khung hộp</div></div>
+    <div class="mau"><i style="background:var(--muc)"></i><div><b>Mực</b> <code>#2b2118</code><br>mọi viền, chữ thường</div></div>
+    <div class="mau"><i style="background:var(--muc2)"></i><div><b>Mực nhạt</b> <code>#5a4636</code><br>chữ phụ</div></div>
+    <div class="mau"><i style="background:var(--muc3)"></i><div><b>Mực mờ</b> <code>#8a7560</code><br>chú thích, nét đứt, chữ nút tắt</div></div>
+    <div class="mau"><i style="background:var(--ban)"></i><div><b>Bàn gỗ</b> <code>#3a281d</code><br>ngoài tờ giấy</div></div>
+  </div>
+  <h3>Màu vai trò (chỉ dùng cho nút)</h3>
+  <div class="luoi">
+    <div class="mau"><i style="background:var(--sap),var(--la)"></i><div><b>Xanh lá</b> <code>#6cbf4f</code><br>tiến lên, xác nhận</div></div>
+    <div class="mau"><i style="background:var(--sap),var(--vang)"></i><div><b>Vàng</b> <code>#f7c948</code><br>tiêu bi, mua</div></div>
+    <div class="mau"><i style="background:var(--sap),var(--duong)"></i><div><b>Xanh dương</b> <code>#4a90d9</code><br>xem, thông tin</div></div>
+    <div class="mau"><i style="background:var(--sap),var(--cam)"></i><div><b>Cam</b> <code>#f39a2d</code><br>nâng cấp</div></div>
+    <div class="mau"><i style="background:var(--sap),var(--tim)"></i><div><b>Tím</b> <code>#9a6ad6</code><br>quảng cáo, đặc biệt</div></div>
+    <div class="mau"><i style="background:var(--sap),var(--do)"></i><div><b>Đỏ</b> <code>#e8553f</code><br>nguy hiểm</div></div>
+    <div class="mau"><i style="background:var(--sap),var(--giay)"></i><div><b>Giấy</b> <code>#fbf4e2</code><br>lùi, đóng, huỷ</div></div>
+  </div>
+  <h3>Màu hệ và độ hiếm (chỉ dùng cho nhãn, khung thẻ, ô tướng; không dùng cho nút)</h3>
+  <div class="luoi">
+    <div class="mau"><i style="background:var(--sap),#4a90d9"></i><div><b>Thủy</b> <code>#4a90d9</code></div></div>
+    <div class="mau"><i style="background:var(--sap),#e8553f"></i><div><b>Hỏa</b> <code>#e8553f</code></div></div>
+    <div class="mau"><i style="background:var(--sap),#6cbf4f"></i><div><b>Mộc</b> <code>#6cbf4f</code></div></div>
+    <div class="mau"><i style="background:var(--sap),#b8c4cf"></i><div><b>Kim</b> <code>#b8c4cf</code></div></div>
+    <div class="mau"><i style="background:var(--sap),#e2a93b"></i><div><b>Thổ</b> <code>#e2a93b</code></div></div>
+  </div>
+  <div class="luoi">
+    <div class="mau"><i style="background:var(--sap),#b9b1a3"></i><div><b>Thường</b> <code>#b9b1a3</code></div></div>
+    <div class="mau"><i style="background:var(--sap),#6cbf4f"></i><div><b>Khá</b> <code>#6cbf4f</code></div></div>
+    <div class="mau"><i style="background:var(--sap),#4a90d9"></i><div><b>Hiếm</b> <code>#4a90d9</code></div></div>
+    <div class="mau"><i style="background:var(--sap),#9a6ad6"></i><div><b>Sử thi</b> <code>#9a6ad6</code></div></div>
+    <div class="mau"><i style="background:var(--sap),#f39a2d"></i><div><b>Huyền thoại</b> <code>#f39a2d</code></div></div>
+  </div>
+  <p class="chu-thich">Màu hệ và độ hiếm trùng giá trị với vài màu vai trò (xanh lá, xanh dương, đỏ, tím, cam). Vì vậy chúng không được dùng trên nút, để một nút xanh lá luôn mang nghĩa "tiến lên" chứ không phải "hệ Mộc".</p>
+
+  <h2 class="hong">Viền mực: 3 bậc</h2>
+  <div class="san">
+    <div class="vien-o">
+      <div><span style="border-width:var(--v-bam)"></span><b>6</b> · thứ bấm được<br><small>nút mọi cỡ, công tắc, núm, ô chọn, tab, ô tướng chạm được</small></div>
+      <div><span style="border-width:var(--v-khung)"></span><b>4</b> · khung chứa<br><small>thẻ giấy màu, hộp thoại, ô thông tin, rãnh thanh, chấm đỏ</small></div>
+      <div><span style="border-width:var(--v-chi);border-style:dashed"></span><b>2,5</b> · chi tiết<br><small>gạch ngăn đứt, chỉ khâu, mép phải phần đầy thanh, viền chấm radio</small></div>
+    </div>
+  </div>
+  <p class="chu-thich">Chỉ có ba độ dày này, tính theo đơn vị UI của khung 1080. Màu luôn là mực <code>#2b2118</code>. Chữ trắng viền mực: viền 6 với chữ từ 40 trở lên, viền 4 với chữ nhỏ hơn.</p>
+
+  <h2>Bo góc</h2>
+  <table class="bang">
+    <tr><th>Loại</th><th>Bo góc</th></tr>
+    <tr><td>Nút chữ nhật</td><td class="so">~30 % chiều cao (38 / 30 / 23 / 18), 4 góc lệch nhau vài phần trăm</td></tr>
+    <tr><td>Nút tròn, núm, chấm đỏ, chip, viên nhãn</td><td class="so">tròn hẳn</td></tr>
+    <tr><td>Hộp thoại, tờ giấy lớn</td><td class="so">28</td></tr>
+    <tr><td>Thẻ giấy màu (nhóm dòng ở Cài đặt), thẻ bài, ô tướng</td><td class="so">20</td></tr>
+    <tr><td>Ô nhỏ (ô thưởng, ô đội)</td><td class="so">14</td></tr>
+  </table>
+
+  <h2 class="la">Khối</h2>
+  <div class="san">
+    <div class="khoi-so">
+      <div class="o"><poki-nut mau="la" co="to">Có khối</poki-nut><small>nút: khối bám theo cạnh cong, dày nhất giữa đáy<br>(~10 % chiều cao), màu mặt tối đi 22 %, nằm trong viền</small></div>
+      <div class="o"><poki-nut tron icon="gear" mau="duong" co="to"></poki-nut><small>nút tròn: khối hình trăng khuyết, không vành giấy</small></div>
+    </div>
+  </div>
+  <ul class="luat">
+    <li>Có khối: nút mọi loại, ô tướng và thẻ chạm được, tab đang nằm (tab đang chọn thì mất khối vì đang "được đè").</li>
+    <li>Không khối: khung, hộp thoại, thẻ giấy màu, rãnh thanh, chip tài nguyên, nhãn.</li>
+    <li><b>Khối bám theo cạnh cong</b> (người dùng dặn 2026-12-02, theo ảnh mẫu casual UI): khối là chính hình mặt dời lên, phần lộ ra dày nhất ở giữa đáy rồi mỏng dần theo góc bo lên tới cạnh bên. Không cắt một dải phẳng ngang đáy (nút tròn sẽ thành hình cái chén, góc bo lộ mép thẳng).</li>
+    <li>Đè: khối thu về 0, chữ tụt xuống đúng bằng độ cao khối. Không dùng cách làm tối cả nút.</li>
+    <li>Không có khối nào lồi ra ngoài viền, vì như vậy sẽ thành bóng lệch.</li>
+    <li>Nút không có vành giấy trắng (kiểu sticker) bao ngoài: viền mực bao thẳng mặt màu, nút tròn cũng vậy. Vành giấy chỉ có ở icon và chân dung tướng (do hình vẽ sẵn).</li>
+  </ul>
+
+  <h2 class="hong">Bóng: không có</h2>
+  <div class="san">
+    <div class="dung-sai">
+      <div class="dung"><span class="mau-nut">Đánh</span><br><span class="nhan-dung">Đúng</span><br><small>viền mực, khối trong viền</small></div>
+      <div class="sai"><span class="mau-nut" style="border-color:var(--muc);box-shadow:0 8px 14px rgba(0,0,0,.35)">Đánh</span><br><span class="nhan-sai">Sai</span><br><small>bóng đổ mềm</small></div>
+      <div class="sai"><span class="mau-nut" style="border-color:var(--muc);box-shadow:6px 7px 0 #b8b3ff">Đánh</span><br><span class="nhan-sai">Sai</span><br><small>bóng lệch cứng (repo có, game bỏ)</small></div>
+      <div class="sai"><span class="mau-nut" style="border-color:var(--muc);background:linear-gradient(#a6e58a,#3f8f33)">Đánh</span><br><span class="nhan-sai">Sai</span><br><small>gradient</small></div>
+      <div class="sai"><span class="mau-nut" style="border-color:var(--muc);box-shadow:0 0 18px 6px rgba(255,220,90,.9)">Đánh</span><br><span class="nhan-sai">Sai</span><br><small>quầng sáng</small></div>
+    </div>
+  </div>
+
+  <h2 class="lam">Mặt tô: vân sáp</h2>
+  <p>Mọi mặt màu (nút chữ nhật và nút tròn, chấm đỏ, phần đầy của thanh) đều là một màu phẳng phủ vân sáp sáng chéo: chu kỳ 18, vệt sáng rộng 33 %, trắng 22 %, nghiêng như shader <code>UIInkBoil</code>. Mặt tối của hiệu ứng có vân tối mảnh (22 %, tối 7 %). Khung giấy, thẻ giấy màu thì phẳng, không vân.</p>
+
+  <h2>Chữ</h2>
+  <div class="chu-mau">
+    <div><div class="sticker" style="font-size:36px;line-height:1.1">Cài đặt</div><small>Baloo 2 ExtraBold · tiêu đề hộp 72 · chữ trắng viền mực 6</small></div>
+    <div><div style="font:800 28px/1.2 var(--chu-tieu-de)">Nhóm, số, nhãn</div><small>Baloo 2 · tiêu đề mục 44, số trên chip 36</small></div>
+    <div><div style="font:400 20px/1.3 var(--chu-thuong)">Âm thanh, Rung, Ngôn ngữ</div><small>Pangolin · chữ dòng 36, chữ phụ 30</small></div>
+    <div><div style="font:400 15px/1.3 var(--chu-thuong);color:var(--muc2)">Không bán bi, đá tiềm năng…</div><small>Pangolin · chú thích 26 (tối thiểu 24)</small></div>
+  </div>
+  <table class="bang">
+    <tr><th>Bậc</th><th>Cỡ</th><th>Phông</th><th>Kiểu</th></tr>
+    <tr><td>Tiêu đề hộp</td><td class="so">72</td><td>Baloo 2 ExtraBold</td><td>trắng viền mực 6</td></tr>
+    <tr><td>Chữ nút to</td><td class="so">56</td><td>Baloo 2 ExtraBold</td><td>theo màu nút</td></tr>
+    <tr><td>Tiêu đề mục, chữ nút vừa</td><td class="so">44 / 40</td><td>Baloo 2 ExtraBold</td><td>mực, hoặc theo màu nút</td></tr>
+    <tr><td>Chữ dòng, số trên chip</td><td class="so">36</td><td>Pangolin / Baloo 2</td><td>mực</td></tr>
+    <tr><td>Chữ phụ, chữ nút nhỏ</td><td class="so">30</td><td>Pangolin / Baloo 2</td><td>mực nhạt</td></tr>
+    <tr><td>Chú thích</td><td class="so">26</td><td>Pangolin</td><td>mực nhạt; không nhỏ hơn 24</td></tr>
+  </table>
+  <p class="chu-thich">TMP Baloo cần khung cao ≥ 1,6 lần cỡ chữ (bài học từ thanh trên v2). Không viết hoa toàn bộ chữ tiếng Việt.</p>
+
+  <h2 class="la">Chuyển động</h2>
+  <table class="bang">
+    <tr><th>Cái gì</th><th>Lò xo / nhịp</th></tr>
+    <tr><td>Đè nút chính / nút thường</td><td class="so">dẹt còn 0,5 / 0,72 · k 520, d 15</td></tr>
+    <tr><td>Nảy khi nhả</td><td class="so">k 300, d 12 · nghiêng k 260, d 10</td></tr>
+    <tr><td>Mặt nút tụt (khối)</td><td class="so">k 1400, d 40</td></tr>
+    <tr><td>Lắc khi bấm nút tắt</td><td class="so">k 900, d 14</td></tr>
+    <tr><td>Chữ tượng thanh đáp xuống</td><td class="so">từ 0,2 lên 1 · k 520, d 17 · rung nhẹ khi đứng</td></tr>
+    <tr><td>Thở (nút chính chờ bấm)</td><td class="so">1 → 1,045 · 2,2 giây</td></tr>
+    <tr><td>Thở nhanh (chấm đỏ)</td><td class="so">1 → 1,12 · 1,1 giây</td></tr>
+  </table>
+  <ul class="luat">
+    <li>Thứ tay điều khiển thì chạy bằng lò xo, không dùng easing. Kéo nhanh thì giãn, kéo chậm thì không.</li>
+    <li>Hiệu ứng to bắn ra lúc nhả, lúc chạm đích, lúc đổi trạng thái. Lúc kéo chậm thì yên.</li>
+    <li>Hiệu ứng rời đi bằng cách co nhỏ hoặc mảnh dần, không đổi độ trong suốt.</li>
+    <li>Không hiệu ứng nào che chữ cần đọc. Thời gian chạy không phụ thuộc timeScale của game.</li>
+    <li>Cỡ hiệu ứng theo cỡ thành phần: to ×1, vừa ×0,85, nhỏ ×0,7, tí ×0,6.</li>
+  </ul>
+
+  <h2 class="hong">Chữ tượng thanh</h2>
+  <div class="tu">
+    <div><img src="../assets/chu/chu_bam.png" alt="BAM!"><b>BAM!</b> · va chạm<br>nút xác nhận lớn, thanh tải xong</div>
+    <div><img src="../assets/chu/chu_click.png" alt="CLICK!"><b>CLICK!</b> · tách<br>công tắc, gợi ý bật ra</div>
+    <div><img src="../assets/chu/chu_pop.png" alt="POP!"><b>POP!</b> · bụp<br>radio, sao đánh giá</div>
+    <div><img src="../assets/chu/chu_whoosh.png" alt="WHOOSH!"><b>WHOOSH!</b> · vút<br>thanh trượt kéo nhanh</div>
+    <div><img src="../assets/chu/chu_skid.png" alt="SKID!"><b>SKID!</b> · trượt<br>ô đánh dấu, thông báo đáp</div>
+    <div><img src="../assets/chu/chu_rumble.png" alt="RUMBLE"><b>RUMBLE</b> · rền<br>thanh tải đang chạy</div>
+  </div>
+  <p class="chu-thich">Chữ đã tô theo theme ở <code>Assets/03 Art/Kit/Resources/Sakuga</code>. Mỗi phản ứng tối đa một chữ, hiện đúng lúc va chạm.</p>
+
+  <h2 class="lam">Màu hiệu ứng</h2>
+  <div class="luoi">
+    <div class="mau"><i style="background:var(--sap),#fffaf0"></i><div><b>Kem</b> <code>#fffaf0</code><br>mặt sáng của mây, sao, mảnh</div></div>
+    <div class="mau"><i style="background:var(--sap-toi),#f7d48a"></i><div><b>Vàng sáp</b> <code>#f7d48a</code><br>mặt tối của sao, mảnh, lưỡi chém</div></div>
+    <div class="mau"><i style="background:var(--sap-toi),#e6d4a8"></i><div><b>Giấy sẫm</b> <code>#e6d4a8</code><br>mặt tối của mây, vòng khói</div></div>
+    <div class="mau"><i style="background:var(--sap-toi),#8cc4ef"></i><div><b>Nước</b> <code>#8cc4ef</code><br>vương miện nước, giọt</div></div>
+    <div class="mau"><i style="background:#e8553f"></i><div><b>Nhấn</b> <code>#e8553f</code><br>nêm, kim, lấp lánh</div></div>
+  </div>
+
+  <h2>Tiếng</h2>
+  <table class="bang" id="bang-tieng"><tr><th>Thao tác</th><th>Tiếng</th><th></th></tr></table>
+  <p class="chu-thich">Mỗi thao tác một tiếng cố định, thành phần nào cùng thao tác thì cùng tiếng. Dòng đỏ: đang mượn tạm, sẽ gen trên Magnific (project PokiWar) rồi chọn.</p>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="../nut/nut.js"></script>
+<script src="../core/trang.js"></script>
+<script>
+const bang = document.getElementById('bang-tieng');
+for (const [k, [ten, ghi, tam]] of Object.entries(PokiAm.TIENG)) {
+  const tr = document.createElement('tr');
+  const f = PokiAm.TEP[ten].includes('.') ? PokiAm.TEP[ten] : PokiAm.TEP[ten] + '.ogg';
+  tr.innerHTML = `<td${tam ? ' class="tam"' : ''}>${ghi}</td><td class="so">${f}</td><td><button class="nghe">Nghe</button></td>`;
+  tr.querySelector('button').onclick = () => { const o = PokiAm.on; PokiAm.on = true; PokiAm.play(k); PokiAm.on = o; };
+  bang.append(tr);
+}
+</script>
+</body>
+</html>

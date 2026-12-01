@@ -1278,7 +1278,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: thach_giai
-    effectsJson: '[{"k":"dmg","mult":0.9},{"k":"buff","stat":"atk","v":-0.15,"turns":1,"until":"end","on":"foe"}]'
+    effectsJson: '[{"k":"dmg","mult":1},{"k":"buff","stat":"atk","v":-0.15,"turns":1,"until":"end","on":"foe"}]'
   - id: thach_giai_ult
     name: "\u0110\xE1 Ng\u1EA7m Tr\u1ED3i"
     rarity: 1
@@ -1310,7 +1310,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: thach_giai
-    effectsJson: '[{"k":"heal","pct":0.04}]'
+    effectsJson: '[{"k":"heal","pct":0.06}]'
   - id: bo_cap_skill
     name: "M\u01B0a Tinh Th\u1EC3"
     rarity: 0
@@ -1678,7 +1678,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: tam_kiem
-    effectsJson: '[{"k":"dmg","mult":0.95,"hits":3}]'
+    effectsJson: '[{"k":"dmg","mult":1.05,"hits":3}]'
   - id: tam_kiem_pas
     name: "B\u1EA5t T\u1EED Nguy\u1EC1n"
     rarity: 2
@@ -1710,7 +1710,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: ung_thep
-    effectsJson: '[{"k":"dmg","mult":1.4,"pierce":0.2}]'
+    effectsJson: '[{"k":"dmg","mult":1.5,"pierce":0.2}]'
   - id: ung_thep_ult
     name: "L\xF4i Ph\xE1o \u0110\u1EA1i C\u1EA7u"
     rarity: 3
@@ -1758,7 +1758,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: kim_nghe
-    effectsJson: '[{"k":"dmg","mult":1.4},{"k":"buff","stat":"def","v":-0.2,"turns":2,"until":"end","on":"foe"}]'
+    effectsJson: '[{"k":"dmg","mult":1.5},{"k":"buff","stat":"def","v":-0.2,"turns":2,"until":"end","on":"foe"}]'
   - id: kim_nghe_ult
     name: "Nh\u1EADt Th\u1EF1c Thi\xEAn Gi\xE1ng"
     rarity: 4
@@ -1790,7 +1790,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: kim_nghe
-    effectsJson: '[{"k":"rage","v":8},{"k":"shield","pct":0.04}]'
+    effectsJson: '[{"k":"rage","v":8},{"k":"shield","pct":0.06}]'
   - id: phong_linh_skill
     name: "V\xF2i Phun"
     rarity: 1
@@ -1854,7 +1854,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: ca_den
-    effectsJson: '[{"k":"dmg","mult":0.9},{"k":"buff","stat":"atk","v":-0.15,"turns":1,"until":"end","on":"foe"}]'
+    effectsJson: '[{"k":"dmg","mult":1},{"k":"buff","stat":"atk","v":-0.15,"turns":1,"until":"end","on":"foe"}]'
   - id: ca_den_ult
     name: "Th\u1EE7y Ph\xE1o"
     rarity: 1
@@ -1886,7 +1886,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: ca_den
-    effectsJson: '[{"k":"heal","pct":0.04}]'
+    effectsJson: '[{"k":"heal","pct":0.06}]'
   - id: ti_tach_skill
     name: "S\xFAng N\u01B0\u1EDBc"
     rarity: 0
@@ -1902,7 +1902,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: ti_tach
-    effectsJson: '[{"k":"dmg","mult":0.9},{"k":"buff","stat":"atk","v":-0.15,"turns":1,"until":"end","on":"foe"}]'
+    effectsJson: '[{"k":"dmg","mult":1},{"k":"buff","stat":"atk","v":-0.15,"turns":1,"until":"end","on":"foe"}]'
   - id: ti_tach_ult
     name: "M\u01B0a R\xE0o"
     rarity: 1
@@ -1934,7 +1934,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: ti_tach
-    effectsJson: '[{"k":"heal","pct":0.05}]'
+    effectsJson: '[{"k":"heal","pct":0.07}]'
   - id: han_ngac_skill
     name: "H\xE0n Phong"
     rarity: 2
@@ -1966,7 +1966,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: han_ngac
-    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.25}]'
+    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.15}]'
   - id: han_ngac_pas
     name: "H\xE0m B\u0103ng"
     rarity: 2
@@ -1982,7 +1982,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: han_ngac
-    effectsJson: '[{"k":"mana","v":8},{"k":"rage","v":4}]'
+    effectsJson: '[{"k":"mana","v":3},{"k":"rage","v":2}]'
   - id: ha_ba_skill
     name: "Ph\u1EE5t Ng\u1ECDc"
     rarity: 0
@@ -1998,7 +1998,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: ha_ba
-    effectsJson: '[{"k":"dmg","mult":0.9},{"k":"buff","stat":"atk","v":-0.15,"turns":1,"until":"end","on":"foe"}]'
+    effectsJson: '[{"k":"dmg","mult":1},{"k":"buff","stat":"atk","v":-0.15,"turns":1,"until":"end","on":"foe"}]'
   - id: ha_ba_ult
     name: "L\u01B0\u1EE1i Qu\u1EADt"
     rarity: 1
@@ -2030,7 +2030,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: ha_ba
-    effectsJson: '[{"k":"heal","pct":0.04}]'
+    effectsJson: '[{"k":"heal","pct":0.06}]'
   - id: so_ngoc_skill
     name: "B\xF3ng M\u1EF1c"
     rarity: 1
@@ -2062,7 +2062,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: so_ngoc
-    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.25}]'
+    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.15}]'
   - id: so_ngoc_pas
     name: "T\xFAi M\u1EF1c"
     rarity: 2
@@ -2078,7 +2078,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: so_ngoc
-    effectsJson: '[{"k":"mana","v":8},{"k":"rage","v":4}]'
+    effectsJson: '[{"k":"mana","v":3},{"k":"rage","v":2}]'
   - id: giong_bao_skill
     name: "B\u1EA7u Phun"
     rarity: 1
@@ -2110,7 +2110,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: giong_bao
-    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.25}]'
+    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.15}]'
   - id: giong_bao_pas
     name: "B\u1EA7u H\u1EE9ng M\u01B0a"
     rarity: 2
@@ -2126,7 +2126,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: giong_bao
-    effectsJson: '[{"k":"mana","v":8},{"k":"rage","v":4}]'
+    effectsJson: '[{"k":"mana","v":3},{"k":"rage","v":2}]'
   - id: uyen_xa_skill
     name: "Th\u1EE7y Th\u01B0\u01A1ng"
     rarity: 1
@@ -2158,7 +2158,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: uyen_xa
-    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.25}]'
+    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.15}]'
   - id: uyen_xa_pas
     name: "\u0110\xE8n V\u1EF1c S\xE2u"
     rarity: 2
@@ -2174,7 +2174,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: uyen_xa
-    effectsJson: '[{"k":"mana","v":8},{"k":"rage","v":4}]'
+    effectsJson: '[{"k":"mana","v":3},{"k":"rage","v":2}]'
   - id: lien_kinh_skill
     name: "Qu\u1EADt \u0110u\xF4i \u0110\xE1"
     rarity: 1
@@ -2206,7 +2206,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: lien_kinh
-    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.25}]'
+    effectsJson: '[{"k":"dmg","mult":2.5},{"k":"heal","pct":0.15}]'
   - id: lien_kinh_pas
     name: "Nu\u1ED1t \u0110\xF2n"
     rarity: 2
@@ -2222,7 +2222,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: lien_kinh
-    effectsJson: '[{"k":"mana","v":8},{"k":"rage","v":4}]'
+    effectsJson: '[{"k":"mana","v":3},{"k":"rage","v":2}]'
   - id: su_tu_lua_skill
     name: "Gi\xE1o Phun L\u1EEDa"
     rarity: 0
@@ -2350,7 +2350,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: tien_la
-    effectsJson: '[{"k":"dmg","mult":0.8},{"k":"heal","pct":0.08}]'
+    effectsJson: '[{"k":"dmg","mult":0.9},{"k":"heal","pct":0.1}]'
   - id: tien_la_ult
     name: "L\u0103n Gai"
     rarity: 1
@@ -2382,7 +2382,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: tien_la
-    effectsJson: '[{"k":"heal","pct":0.04}]'
+    effectsJson: '[{"k":"heal","pct":0.06}]'
   - id: mam_u_skill
     name: "Phun L\xE1"
     rarity: 0
@@ -2430,7 +2430,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: mam_u
-    effectsJson: '[{"k":"mana","v":6},{"k":"rage","v":4}]'
+    effectsJson: '[{"k":"mana","v":2},{"k":"rage","v":2}]'
   - id: gac_da_skill
     name: "Quy\u1EC1n \u0110\xE1 Bay"
     rarity: 0
@@ -2670,7 +2670,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: tho_hoang
-    effectsJson: '[{"k":"rage","v":10}]'
+    effectsJson: '[{"k":"rage","v":10},{"k":"buff","stat":"dmgTaken","v":-0.08,"turns":99}]'
   - id: moc_tinh_skill
     name: "Tia S\u1EEBng H\u1ED5 Ph\xE1ch"
     rarity: 2
@@ -2734,7 +2734,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: thanh_long
-    effectsJson: '[{"k":"dmg","mult":1.4},{"k":"status","id":"regen","turns":3,"v":0.06,"on":"self"}]'
+    effectsJson: '[{"k":"dmg","mult":1.5},{"k":"status","id":"regen","turns":3,"v":0.06,"on":"self"}]'
   - id: thanh_long_ult
     name: "L\xF4i Long Gi\xE1ng Th\u1EBF"
     rarity: 4
@@ -2766,7 +2766,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: thanh_long
-    effectsJson: '[{"k":"heal","pct":0.05}]'
+    effectsJson: '[{"k":"heal","pct":0.07}]'
   - id: hoa_nhan_skill
     name: "H\u1ECFa Nh\xE3n X\u1EA1"
     rarity: 0
@@ -3022,7 +3022,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: huyen_viem
-    effectsJson: '[{"k":"dmg","mult":1.3,"lifesteal":0.2}]'
+    effectsJson: '[{"k":"dmg","mult":1.4,"lifesteal":0.2}]'
   - id: huyen_viem_ult
     name: "Ng\u0169 Ki\u1EBFm T\u1EC1 Phi"
     rarity: 3
@@ -3054,7 +3054,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: huyen_viem
-    effectsJson: '[{"k":"buff","stat":"atk","v":0.2,"turns":99}]'
+    effectsJson: '[{"k":"buff","stat":"atk","v":0.25,"turns":99}]'
   - id: hoa_tinh_skill
     name: "H\u1ED5 G\u1EA7m Ch\u1EA5n Vi\xEAm"
     rarity: 2
@@ -3118,7 +3118,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: lan_hoa
-    effectsJson: '[{"k":"dmg","mult":1.4},{"k":"status","id":"burn","turns":3,"v":0.06,"on":"foe"}]'
+    effectsJson: '[{"k":"dmg","mult":1.5},{"k":"status","id":"burn","turns":3,"v":0.06,"on":"foe"}]'
   - id: lan_hoa_ult
     name: "V\u1EA1n Vi\xEAm Truy K\xEDch"
     rarity: 4
@@ -3150,7 +3150,7 @@ MonoBehaviour:
     repeat: 0
     flavor: 
     owner: lan_hoa
-    effectsJson: '[{"k":"heal","pct":0.04},{"k":"rage","v":5}]'
+    effectsJson: '[{"k":"heal","pct":0.07},{"k":"rage","v":5}]'
   - id: nguu_quyen_skill
     name: "H\u1ECFa C\u1EA7u"
     rarity: 1

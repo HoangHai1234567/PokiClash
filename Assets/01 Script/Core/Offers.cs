@@ -3,13 +3,15 @@
 // tối đa perOpen mỗi lần vào game, perDay mỗi ngày, ngày đầu firstDay, cách nhau gapMin phút, không bật trong 10 phút sau khi mua, mỗi
 // gói bị đóng thì 24 giờ (3 lần: 72 giờ) mới tự bật lại, tích "Hôm nay không hiện nữa" thì thôi tới hôm sau. Không bán gì trước khi xong
 // chuỗi hướng dẫn bắt buộc. Quà miễn phí (nhận quà ngày) không tính vào trần. Lớp app (OfferHost) hiện popup khi màn rảnh.
+// Gói Tiến Hóa (mẫu "evo", 2026-12-01): bấm Tiến hóa khi đủ cấp mà thiếu đá (EvolveShort) thì chào đúng số đá còn thiếu, mỗi ngày một gói mới.
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
 namespace PokiClash.Core
 {
-    public enum OfferEvent { BattleLost, BattleWon, OutOfBalls, LowBalls, Jackpot, LegendChest }
+    // EvolveShort (2026-12-01): bấm Tiến hóa ở hộp chi tiết tướng khi đủ cấp mà thiếu đá: chào Gói Tiến Hóa đúng số đá còn thiếu
+    public enum OfferEvent { BattleLost, BattleWon, OutOfBalls, LowBalls, Jackpot, LegendChest, EvolveShort }
 
     public sealed class OfferCtx
     {
@@ -18,6 +20,7 @@ namespace PokiClash.Core
         public bool boss; // thắng boss đảo
         public bool freeFix; // thua mà còn cách mạnh lên miễn phí làm ngay được
         public bool enter; // LowBalls: lúc vào máy bi (chỉ lúc này mới tung Ưu Đãi Bất Ngờ, mục 7.5); false: vừa thả xong một đợt
+        public string hero; // EvolveShort: tướng đang chờ tiến hóa
     }
 
     // một popup cần hiện. kind: claims (quà hôm nay), piggy (Lọ Bi đầy), offer (ưu đãi id = uid), chain (đợt Chuỗi Quà mới), intro (giới
@@ -58,6 +61,20 @@ namespace PokiClash.Core
             if (!Tutorial.CoreDone(s) || b.muteDay == day) return 0;
             if (now - b.lastBuy < c.afterBuyMin * M || now - b.lastAd < c.afterAdSec * 1000) return 0;
             if (b.autoCount > 0 && now - b.lastAuto < c.gapMin * M) return 0;
+            int cap = day == Shop.Today(st.installAt) ? c.firstDay : c.perDay;
+            return Math.Max(0, cap - b.autoCount);
+        }
+
+        // popup do người chơi tự bấm (Gói Tiến Hóa, 2026-12-01): vẫn tính trần ngày và "Hôm nay không hiện nữa", không chờ nhịp gapMin, sau
+        // khi mua, sau quảng cáo (các nhịp đó để popup tự bật không dồn dập, không phải để chặn nút người chơi bấm)
+        public static int TapRoom(SaveData s, GameData d, double now)
+        {
+            var c = C(d).caps;
+            var st = Shop.Of(s);
+            var b = st.offers;
+            int day = Shop.Today(now);
+            RollDay(b, day);
+            if (!Tutorial.CoreDone(s) || b.muteDay == day) return 0;
             int cap = day == Shop.Today(st.installAt) ? c.firstDay : c.perDay;
             return Math.Max(0, cap - b.autoCount);
         }
@@ -358,8 +375,40 @@ namespace PokiClash.Core
                         }
                     }
                     break;
+                case OfferEvent.EvolveShort:
+                {
+                    // Gói Tiến Hóa (người dùng chọn 2026-12-01 sau giả lập 500 người: đá tiến hóa là nút kẹt thật). Còn gói tiến hóa của
+                    // tướng này chưa hết hạn thì hiện lại (người chơi tự bấm nên không tính trần); không thì mỗi ngày tối đa một gói mới,
+                    // theo trần ngày chung (TapRoom: không chờ nhịp gapMin), đóng thì dismissH giờ mới chào lại
+                    var live = Shop.Live(s, now).FirstOrDefault(o => o.tpl == "evo" && o.hero == x.hero);
+                    if (live != null)
+                    {
+                        outL.Add(new Popup { kind = "offer", id = live.uid, key = "evo", free = true });
+                        break;
+                    }
+                    int day = Shop.Today(now);
+                    if (b.evoDay != day && EvoShort(s, d, x.hero) > 0 && TapRoom(s, d, now) > 0 && Cooled(s, d, "evo", now))
+                    {
+                        var o = Build(s, d, "evo", x.hero, now, rng);
+                        if (o != null)
+                        {
+                            b.evoDay = day;
+                            outL.Add(new Popup { kind = "offer", id = o.uid, key = "evo" });
+                        }
+                    }
+                    break;
+                }
             }
             return outL;
+        }
+
+        // số đá tiến hóa còn thiếu để tiến hóa tướng hero ngay (đang ở sao cuối bậc, đủ cấp); 0: không thiếu hoặc chưa tới lúc tiến hóa
+        public static int EvoShort(SaveData s, GameData d, string hero)
+        {
+            var hp = hero != null ? s.Hero(hero) : null;
+            if (hp == null || !hp.owned || Progress.NextStep(s, d, hero) != Progress.StarStep.Evolve) return 0;
+            var cost = Progress.EvolveCost(s, d, hero);
+            return s.level < cost.level ? 0 : Math.Max(0, cost.stones - s.evoStones);
         }
 
         // popup "Sắp hết bi!" (bán refill_1..3): là popup bán nên theo trần chung (perDay, gapMin, sau khi mua), đóng thì 24 giờ mới bật lại;
@@ -571,6 +620,24 @@ namespace PokiClash.Core
                 case "newisle":
                     Add(new ShopItem { k = Shop.Ticket, n = 1, r = (int)Rarity.Epic, h = ctx });
                     break;
+                case "evo":
+                {
+                    // Gói Tiến Hóa: đúng số đá còn thiếu để tiến hóa tướng ctx; giá là bậc thấp nhất của evoPrices mà gói đạt × value của
+                    // mẫu (như Gói Vượt Mốc), phần giá trị dư thành bi
+                    hero = ctx;
+                    int need = EvoShort(s, d, hero);
+                    if (need <= 0) return null;
+                    var core = new ShopItem { k = "evo", n = need };
+                    double cv = Shop.Value(c, d, core);
+                    price = 0;
+                    foreach (double step in c.caps.evoPrices)
+                        if (price <= 0 && step * c.valuePerUsd * t.value >= cv * 0.9) price = step;
+                    if (price <= 0) price = c.caps.evoPrices[c.caps.evoPrices.Length - 1];
+                    ladder = false;
+                    v = Math.Max(cv, t.value * price * c.valuePerUsd);
+                    Add(core);
+                    break;
+                }
                 case "comeback":
                     foreach (var it in Shop.Resolve(s, d, t.items, true, null)) Add(it);
                     break;

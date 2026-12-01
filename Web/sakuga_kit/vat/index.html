@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vật bấm được · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+<style>
+  .san.bien { background: #c4e3f1; align-items: flex-end; }
+  .san.dat { background: #e9dcb4; align-items: flex-end; }
+  poki-vat.dao-lon img { width: calc(var(--u) * 430); }
+  poki-vat.dao-doc img { width: calc(var(--u) * 280); }
+  poki-vat.dao-nho img { width: calc(var(--u) * 300); }
+  poki-vat.nha img { width: calc(var(--u) * 280); }
+  poki-vat.cong-trinh img { width: calc(var(--u) * 210); }
+  poki-vat.nho img { width: calc(var(--u) * 150); }
+  .doi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .doi .san { min-height: 0; }
+  @media (max-width: 620px) { .doi { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Vật bấm được <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Luật chung: bất cứ thứ gì có chức năng như nút (đảo, công trình, con tàu, cây, thú…) thì chạm vào cũng có tiếng và nhún nhẹ. Đè thì lún xuống từ chân vật, nhả thì nảy lại một lần rồi đứng, kêu tiếng click như nút. Kéo bản đồ thì không tính là bấm.</p>
+
+  <h2 class="lam">Đảo trên bản đồ (cỡ lớn, bẹp 2,5 %)</h2>
+  <div class="san bien">
+    <div class="o"><poki-vat class="dao-lon" co="lon"><img src="../assets/vat/dao_thuy.png" alt="Đảo Thủy"></poki-vat><small>đảo Thủy</small></div>
+    <div class="o"><poki-vat class="dao-doc" co="lon"><img src="../assets/vat/dao_moc.png" alt="Đảo Mộc"></poki-vat><small>đảo Mộc</small></div>
+    <div class="o"><poki-vat class="dao-nho" co="lon" khoa><img src="../assets/vat/dao_casino.png" alt="Đảo Casino"></poki-vat><small>đảo Casino (khoá: bấm thì lắc)</small></div>
+  </div>
+  <p class="chu-thich">Thử đè giữ rồi kéo chuột ra xa hơn 12 px: đảo bật về, không kêu, không tính là bấm (giống lúc người chơi kéo bản đồ).</p>
+
+  <h2 class="la">Công trình ở Nhà, đảo Casino (cỡ vừa, bẹp 4 %)</h2>
+  <div class="san dat">
+    <div class="o"><poki-vat class="nha" co="vua"><img src="../assets/vat/nha_chinh.png" alt="Nhà chính"></poki-vat><small>nhà chính</small></div>
+    <div class="o"><poki-vat class="cong-trinh" co="vua"><img src="../assets/vat/lo_ren.png" alt="Lò rèn"></poki-vat><small>lò rèn</small></div>
+    <div class="o"><poki-vat class="cong-trinh" co="vua"><img src="../assets/vat/ao.png" alt="Ao"></poki-vat><small>ao</small></div>
+  </div>
+
+  <h2 class="hong">Vật nhỏ (bẹp 6 %)</h2>
+  <div class="san dat">
+    <div class="o"><poki-vat class="nho" co="nho"><img src="../assets/vat/cay.png" alt="Cây"></poki-vat><small>cây</small></div>
+    <div class="o"><poki-vat class="nho" co="nho"><img src="../assets/vat/thuyen.png" alt="Con tàu"></poki-vat><small>con tàu ở bến</small></div>
+    <div class="o"><poki-vat class="nho" co="nho"><img src="../assets/tuong/ti_tach.png" alt="Tí Tách"></poki-vat><small>thú (chỗ chưa có phản ứng riêng)</small></div>
+  </div>
+
+  <h2>So với bản nhún cũ đã bỏ (26/11)</h2>
+  <div class="doi">
+    <div><div class="san bien"><poki-vat class="dao-doc" kieu="cu"><img src="../assets/vat/dao_moc.png" alt="Đảo Mộc, bản cũ"></poki-vat></div>
+      <p class="chu-thich"><b>Bản cũ:</b> bấm rồi mới rung, rung kiểu thạch 3 nhịp trong 0,45 giây, bẹp 5,5 %, không có tiếng. Bạn đã dặn bỏ ngày 2026-11-26.</p></div>
+    <div><div class="san bien"><poki-vat class="dao-doc" co="lon"><img src="../assets/vat/dao_moc.png" alt="Đảo Mộc, bản mới"></poki-vat></div>
+      <p class="chu-thich"><b>Bản mới:</b> lún ngay lúc đè (biết là đã chạm trúng), nhả thì nảy lại đúng một lần trên lò xo, bẹp 2,5 %, có tiếng click.</p></div>
+  </div>
+
+  <h2 class="la">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Quy định</th></tr>
+    <tr><td>Gốc nhún</td><td>chân vật (giữa mép dưới), vì vật đứng trên đất / mặt biển</td></tr>
+    <tr><td>Đè</td><td>đích bẹp theo cỡ: lớn 2,5 % (đảo), vừa 4 % (công trình), nhỏ 6 % (cây, tàu, thú, đồ trang trí); lò xo vượt nên đỉnh đo được 3,3 / 5,3 / 7,9 %; phình ngang bằng nửa độ bẹp</td></tr>
+    <tr><td>Lò xo</td><td class="so">k 520, d 15 (như nút): nảy quá đà một lần rồi đứng</td></tr>
+    <tr><td>Nhả</td><td>tiếng <code>ui_click</code> (như nút); lò xo nảy quá đà nhẹ (đo được 0,8 / 1,3 / 2 %) rồi đứng sau ~0,5 giây; không chữ tượng thanh, không hiệu ứng</td></tr>
+    <tr><td>Kéo</td><td>ngón đi quá 12 px (khung 1080: ~24 đơn vị) thì huỷ: bật về, không tiếng, không bấm</td></tr>
+    <tr><td>Khoá</td><td>không lún; bấm thì lắc ngang (k 900 d 14) + <code>ui_error</code>, có thể kèm giấy nhớ điều kiện mở</td></tr>
+    <tr><td>Vùng chạm</td><td>theo đúng hình vật (mặt nạ), không theo khung chữ nhật</td></tr>
+    <tr><td>Vật có phản ứng riêng</td><td>giữ phản ứng riêng nếu phong phú hơn (thú Trang trại bật lên thả tim, easter egg sảnh), nhưng vẫn phải có tiếng</td></tr>
+  </table>
+
+  <h2 class="lam">Chỗ trong game cần áp (khi làm Unity)</h2>
+  <table class="bang">
+    <tr><th>Chỗ</th><th>Hiện nay</th><th>Sẽ làm</th></tr>
+    <tr><td>Sảnh: 5 đảo hệ + đảo Casino (<code>HubIslandArt</code>)</td><td>không nhún (bỏ 26/11), không tiếng</td><td>nhún cỡ lớn + tiếng</td></tr>
+    <tr><td>Sảnh: bảng tên đảo (<code>HubZone</code>)</td><td>chạm không tiếng</td><td>nhún nhỏ + tiếng</td></tr>
+    <tr><td>Sảnh: con tàu ở bến</td><td>chưa rõ</td><td>nhún cỡ nhỏ + tiếng</td></tr>
+    <tr><td>Đảo hệ: cờ ải, rương mốc (<code>ZoneNode</code>)</td><td>đã là nút kit (lún nảy + click / lỗi)</td><td>giữ, chỉ kiểm theo chuẩn</td></tr>
+    <tr><td>Nhà: công trình, cây (<code>HomeObject.Bounce</code>)</td><td>nhún + sáng nhẹ khi chọn</td><td>đổi nhún về chuẩn cỡ vừa, kiểm có tiếng</td></tr>
+    <tr><td>Đảo Casino: công trình (<code>CasinoSpot.OnTapFx</code>)</td><td>có nhún công trình</td><td>đổi về chuẩn cỡ vừa + tiếng</td></tr>
+    <tr><td>Trường đua (<code>RaceTap</code>), cầu tàu máy bi (<code>MachinePierTap</code>)</td><td>chưa có nhún, chưa có tiếng</td><td>nhún + tiếng</td></tr>
+    <tr><td>Trang trại: thú (<code>FarmPet</code>), easter egg sảnh (<code>IslandAnim</code>)</td><td>có phản ứng và tiếng riêng</td><td>giữ</td></tr>
+  </table>
+  <p class="chu-thich">Bảng này lập từ việc đọc code, chưa chạy thử trong game. Khi làm Unity sẽ thêm một component chung (kiểu <code>UiMotion</code>) để mọi chỗ dùng cùng số.</p>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="vat.js"></script>
+<script src="../core/trang.js"></script>
+</body>
+</html>

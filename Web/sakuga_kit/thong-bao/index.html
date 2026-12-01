@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thông báo, gợi ý · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Thông báo, gợi ý <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Thông báo là tờ giấy nhớ vàng lao vào từ bên trái, đáp trong đám bụi với chữ SKID!, rồi tự rời đi bằng cách co nhỏ. Gợi ý là bóng thoại bật ra từ nút, kèm chữ CLICK!.</p>
+
+  <h2 class="lam">Thông báo (giấy nhớ)</h2>
+  <div class="san" style="flex-direction:column">
+    <poki-thong-bao id="tb"></poki-thong-bao>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <poki-nut mau="duong" co="nho" id="b1">Đã lưu</poki-nut>
+      <poki-nut mau="cam" co="nho" id="b2">Cần thêm bi</poki-nut>
+    </div>
+  </div>
+  <p class="chu-thich">Tờ giấy tự đi sau 2,6 giây; chạm vào thì đi ngay. Trong game giấy nhớ nằm ở giữa mép trên màn, dưới thanh trên.</p>
+
+  <h2 class="la">Gợi ý (bóng thoại)</h2>
+  <div class="san" style="gap:calc(var(--u)*120);padding-top:calc(var(--u)*200)">
+    <poki-goi-y text="Hệ Thủy khắc hệ Hỏa: gây thêm 30 % sát thương."></poki-goi-y>
+    <poki-goi-y text="Lực chiến: tổng sức mạnh của đội."><poki-nut tron icon="info" mau="duong" co="nho"></poki-nut></poki-goi-y>
+  </div>
+  <p class="chu-thich">Rê chuột, chạm hoặc Tab tới nút thì hiện; chạm ra ngoài hoặc Esc thì đóng.</p>
+
+  <h2 class="hong">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Thông báo</th><th>Gợi ý</th></tr>
+    <tr><td>Hình</td><td>giấy nhớ vàng <code>#fbe38b</code> có vân sáp, 460 × 104, viền 4, bo lệch 9–12, nghiêng −1,5°, băng keo hồng giữa mép trên</td><td>bóng thoại kem, viền 4, bo 22, rộng 200–440, đuôi nhọn chỉ xuống nút</td></tr>
+    <tr><td>Chữ</td><td>Pangolin 32, icon sticker 60 bên trái</td><td>Pangolin 30, căn giữa</td></tr>
+    <tr><td>Vào</td><td>lao từ −280 với vận tốc 1000 (×cỡ hiệu ứng), lò xo k 280 d 18, giãn theo tốc độ, vạch tốc độ phía sau</td><td>nảy từ 0 lên 1 (k 460 d 15), xoay −10° về 0</td></tr>
+    <tr><td>Chạm đích</td><td>9 vạch, 3 cụm bụi dưới, mảnh, 2 nêm, vạch rung, SKID!</td><td>sau 0,12 giây: 3 cụm bụi, 3 nêm, vòng trên nút, CLICK!</td></tr>
+    <tr><td>Ra</td><td>co nhỏ (k 500 d 26), phụt bụi</td><td>co về 0 (d 34), không hiệu ứng</td></tr>
+    <tr><td>Tiếng</td><td>đáp: <code>ui_drop</code></td><td>tiếng của nút bấm</td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="../nut/nut.js"></script>
+<script src="thong-bao.js"></script>
+<script src="../core/trang.js"></script>
+<script>
+const tb = document.getElementById('tb');
+document.getElementById('b1').addEventListener('click', () => tb.show('Đã lưu tiến trình!', 'check'));
+document.getElementById('b2').addEventListener('click', () => tb.show('Cần thêm 300 bi để quay.', 'ball'));
+</script>
+</body>
+</html>

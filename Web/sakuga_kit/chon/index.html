@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio và ô đánh dấu · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Radio và ô đánh dấu <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Radio: chấm bật nảy vào, quạt nêm, hai cụm bụi trôi đi, chữ POP!. Ô đánh dấu: hai lưỡi chém quét quanh ô, mảnh văng, dấu tích tự vẽ, chữ SKID!. Bỏ dấu thì chỉ phụt bụi nhỏ.</p>
+
+  <h2 class="lam">Radio</h2>
+  <div class="san" style="gap:calc(var(--u)*120)">
+    <poki-radio label="Ngôn ngữ"><option value="vi" selected>Tiếng Việt</option><option value="en">English</option></poki-radio>
+    <poki-radio label="Độ khó" ngang><option>Dễ</option><option selected>Vừa</option><option>Khó</option></poki-radio>
+  </div>
+
+  <h2 class="la">Ô đánh dấu</h2>
+  <div class="san" style="flex-direction:column;align-items:flex-start;padding-left:calc(var(--u)*120)">
+    <poki-danh-dau>Tự xuất trận lại khi thua</poki-danh-dau>
+    <poki-danh-dau checked>Bỏ qua đoạn đi tàu</poki-danh-dau>
+    <poki-danh-dau disabled>Mở khi đạt cấp 20</poki-danh-dau>
+  </div>
+
+  <h2 class="hong">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Radio</th><th>Ô đánh dấu</th></tr>
+    <tr><td>Hình</td><td>vòng 54, kem, viền 6</td><td>ô 62, bo 16, kem, viền 6, khối 6 ở đáy</td></tr>
+    <tr><td>Bật</td><td>chấm 28 màu bật <code>#5a9cdd</code> có vân sáp, viền mảnh 2,5; nảy vào trên lò xo k 520 d 14</td><td>dấu tích mực tự vẽ trong 0,24 giây; ô nảy từ 0,68 (k 600 d 13), xoay 20°</td></tr>
+    <tr><td>Chữ</td><td colspan="2">Pangolin 34, cách ô 18; các dòng radio cách nhau 22</td></tr>
+    <tr><td>Hiệu ứng</td><td>4 nêm, 3 vạch, 2 cụm bụi, POP!</td><td>2 lưỡi chém, 6 vạch, 6 mảnh, lấp lánh sau 0,38 giây, SKID!</td></tr>
+    <tr><td>Khoá</td><td colspan="2">ô xám giấy, chữ mực mờ, không bấm được</td></tr>
+    <tr><td>Tiếng</td><td><code>ui_pick</code></td><td>đánh dấu <code>ui_but_chi</code> (tiếng bút chì, hợp với dấu tích tự vẽ); bỏ dấu <code>ui_click</code></td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="chon.js"></script>
+<script src="../core/trang.js"></script>
+</body>
+</html>

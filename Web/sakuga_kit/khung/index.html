@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khung và hộp thoại · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+<style> .cot { display: grid; gap: calc(var(--u) * 46); width: min(calc(var(--u) * 900), 100%); } </style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Khung và hộp thoại <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Khung chỉ để chứa nên viền mực 4, không có khối, không lún. Hộp thoại là tờ giấy kẻ ô: mở ra thì nảy lên trên lò xo, đóng lại thì co nhỏ đi.</p>
+
+  <h2 class="lam">Thẻ nhóm (như màn Cài đặt)</h2>
+  <div class="san">
+    <div class="cot">
+      <poki-khung mau="lam" keo="lam">
+        <div class="poki-dong"><img src="../assets/icon/cd/icon_cd_loa.png" alt=""><span>Âm thanh</span><span class="gian"></span><poki-cong-tac checked></poki-cong-tac></div>
+        <div class="poki-dong"><img src="../assets/icon/cd/icon_cd_nhac.png" alt=""><span>Nhạc</span><span class="gian"></span><poki-thanh-truot value="80" rong="380"></poki-thanh-truot></div>
+      </poki-khung>
+      <poki-khung mau="la" keo="la" keo-cho="phai">
+        <div class="poki-dong"><img src="../assets/icon/cd/icon_cd_rung.png" alt=""><span>Rung</span><span class="gian"></span><poki-cong-tac></poki-cong-tac></div>
+        <div class="poki-dong"><img src="../assets/icon/cd/icon_cd_den.png" alt=""><span>Gợi ý trong trận</span><span class="gian"></span><poki-cong-tac checked></poki-cong-tac></div>
+      </poki-khung>
+      <poki-khung mau="hong" keo="hong" keo-cho="phai">
+        <div class="poki-dong"><img src="../assets/icon/cd/icon_cd_sach.png" alt=""><span>Cách chơi</span><span class="gian"></span><poki-nut mau="duong" co="nho">Xem</poki-nut></div>
+      </poki-khung>
+    </div>
+  </div>
+  <p class="chu-thich">4 màu giấy pastel lấy đúng từ màn Cài đặt: lam <code>#def0fa</code>, lá <code>#e6f5db</code>, vàng <code>#fff5d6</code>, hồng <code>#ffebed</code>. Băng keo cùng tông, xé hai đầu, đè lên mép trên. Mỗi dòng cao 116, icon 60, chữ Pangolin 36; giữa các dòng là gạch đứt 2,5.</p>
+
+  <h2>Khung giấy</h2>
+  <div class="san">
+    <div class="cot">
+      <poki-khung chi-khau keo="vang" keo-cho="giua"><p style="margin:0;font:calc(var(--u)*34)/1.4 var(--chu-thuong)">Khung kem có chỉ khâu: dùng cho tờ lớn (Sổ tay, bảng thông tin tướng). Chỉ khâu là nét đứt 2,5 lùi vào 10 so với viền.</p></poki-khung>
+      <poki-khung mau="vang"><p style="margin:0;font:calc(var(--u)*34)/1.4 var(--chu-thuong)">Khung không băng keo, không chỉ khâu: dùng cho ô thông tin nhỏ bên trong một tờ khác.</p></poki-khung>
+    </div>
+  </div>
+
+  <h2 class="hong">Hộp thoại</h2>
+  <div class="san">
+    <div class="o"><poki-nut mau="do" id="mo-xoa">Xoá dữ liệu</poki-nut><small>hộp xác nhận 2 nút</small></div>
+    <div class="o"><poki-nut loai="chinh" mau="la" id="mo-cap">Lên cấp</poki-nut><small>hộp có thưởng</small></div>
+  </div>
+  <p class="chu-thich">Mở: nền tối hiện ngay, tờ giấy nảy từ 0,4 lên (lò xo k 380, d 16, nghiêng −4° rồi về 0). Lúc chạm đích có bụi ở hai góc dưới và vạch rung hai bên. Đóng: co nhỏ trên lò xo cứng (k 500, d 26), phụt bụi ở giữa. Bấm nút đỏ ở góc hoặc phím Esc để đóng; chỉ hộp có cờ <code>dong-ngoai</code> mới đóng khi chạm ra ngoài.</p>
+
+  <poki-hop id="hop-xoa" tieu-de="Xoá dữ liệu?" rong="820">
+    <p style="text-align:center;margin:0">Toàn bộ tướng, thẻ và bi sẽ mất, không lấy lại được.</p>
+    <div slot="chan"><poki-nut mau="giay" id="huy">Để sau</poki-nut> <poki-nut mau="do">Xoá hết</poki-nut></div>
+  </poki-hop>
+  <poki-hop id="hop-cap" tieu-de="Lên cấp 13!" rong="860" dong-ngoai>
+    <p style="text-align:center;margin:0 0 calc(var(--u)*24)">Mở khoá ô đội thứ 4 và nhận:</p>
+    <div style="display:flex;justify-content:center;gap:calc(var(--u)*24)" id="thuong">
+      <poki-o-thuong icon="ball" so="200" hiem="kha"></poki-o-thuong><poki-o-thuong icon="shard" so="5" hiem="hiem"></poki-o-thuong><poki-o-thuong icon="chest" so="1" hiem="su_thi"></poki-o-thuong>
+    </div>
+    <div slot="chan"><poki-nut loai="chinh" mau="la" co="to" id="nhan">Nhận</poki-nut></div>
+  </poki-hop>
+
+  <h2 class="la">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Thẻ nhóm / khung</th><th>Hộp thoại</th></tr>
+    <tr><td>Viền</td><td colspan="2">mực 4 (khung chứa), không khối, không bóng</td></tr>
+    <tr><td>Bo góc</td><td class="so">20 (4 góc lệch 18–21)</td><td class="so">28 (4 góc lệch 26–29)</td></tr>
+    <tr><td>Nền</td><td>kem hoặc 4 giấy pastel, phẳng (không vân sáp)</td><td>kem kẻ ô xanh mờ, ô 40</td></tr>
+    <tr><td>Lề trong</td><td class="so">26 trên dưới, 30 hai bên</td><td class="so">92 trên (chỗ tiêu đề), 44 hai bên, 40 dưới</td></tr>
+    <tr><td>Tiêu đề</td><td>—</td><td>Baloo 72, chữ trắng viền mực 6, trên dải băng keo vàng nghiêng −1,4°</td></tr>
+    <tr><td>Nút đóng</td><td>—</td><td>nút tròn đỏ cỡ nhỏ (76), lấn ra ngoài góc trên phải 30</td></tr>
+    <tr><td>Nút cuối hộp</td><td>—</td><td>cách nhau 24, cách mép dưới 40; nút chính bên phải</td></tr>
+    <tr><td>Bề rộng</td><td>theo chỗ đặt</td><td class="so">mặc định 920 (khung 1080 chừa 80 mỗi bên)</td></tr>
+    <tr><td>Tiếng</td><td>—</td><td>mở <code>ui_open</code>, đóng <code>ui_close</code></td></tr>
+    <tr><td>Mở từ nút chính</td><td>—</td><td>hộp mở sau 0,75 giây, khi BAM! của nút đã co gần hết (hiệu ứng nằm trên mọi lớp, mở sớm thì BAM! đè tiêu đề)</td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="../nut/nut.js"></script>
+<script src="../cong-tac/cong-tac.js"></script>
+<script src="../thanh-truot/thanh-truot.js"></script>
+<script src="../o/o.js"></script>
+<script src="khung.js"></script>
+<script src="../core/trang.js"></script>
+<script>
+const hx = document.getElementById('hop-xoa'), hc = document.getElementById('hop-cap');
+document.getElementById('mo-xoa').addEventListener('click', () => hx.mo());
+document.getElementById('huy').addEventListener('click', () => hx.dong());
+document.getElementById('mo-cap').addEventListener('click', () => SakugaFX.later(750, () => { hc.mo(); document.querySelectorAll('#thuong poki-o-thuong').forEach((o, i) => o.hien(0.35 + i * 0.18, i)); }));
+document.getElementById('nhan').addEventListener('click', () => SakugaFX.later(500, () => hc.dong()));
+</script>
+</body>
+</html>

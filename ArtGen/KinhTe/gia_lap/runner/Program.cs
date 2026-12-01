@@ -1,7 +1,8 @@
 // sim.exe pop <bộ số> <từ> <tới> [ngày=30] [simN=6]   : chạy người chơi ảo id trong [từ, tới), ghi res/<bộ số>/p<id>.json
 // sim.exe time                                        : đo ProgressSim sẵn có (đối chiếu)
-// 300 người = 3 mức chơi × 5 nhóm tiền × 2 (không ra đảo / có ra đảo) × 10 người. Mỗi ô 10 người khác hạt giống; cặp "không đảo / có đảo"
-// dùng chung hạt giống để so trực tiếp tác động của đảo Casino.
+// 500 người (từ 2026-12-01; trước đó 300 = 10 người mỗi ô) = 5 nhóm tiền × 2 (không ra đảo Casino / có ra đảo) × 50 người, 50 = chăm 17,
+// vừa 17, ít 16 (Layout). Mỗi ô 16–17 người khác hạt giống; cặp "không đảo / có đảo" dùng chung hạt giống để so trực tiếp tác động của
+// đảo Casino. Người có ra đảo: nửa đầu thận trọng, nửa sau máu me. chay.py chia khúc theo đúng cách xếp này.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -26,9 +27,19 @@ static class Program
     public static readonly string[] Eng = { "chăm", "vừa", "ít" };
     public static readonly string[] Mon = { "F0 không QC", "FA xem QC", "P1 chi ít", "P2 chi vừa", "P3 chi lớn" };
 
+    public const int Pop = 500;
+    public static readonly int[] EngStart = { 0, 17, 34, 50 }; // trong khối 50 người: chăm [0, 17), vừa [17, 34), ít [34, 50)
+
+    // id -> (mức chơi e, nhóm tiền m, có ra đảo c, số thứ tự trong ô r, số người của ô k)
+    public static (int e, int m, int c, int r, int k) Layout(int id)
+    {
+        int m = id / 100 % 5, c = id / 50 % 2, j = id % 50, e = j < EngStart[1] ? 0 : j < EngStart[2] ? 1 : 2;
+        return (e, m, c, j - EngStart[e], EngStart[e + 1] - EngStart[e]);
+    }
+
     public static Persona Make(int id)
     {
-        int r = id % 10, c = id / 10 % 2, m = id / 20 % 5, e = id / 100;
+        var (e, m, c, r, k) = Layout(id);
         var p = new Persona { id = id, eng = Eng[e], mon = Mon[m] };
         switch (e)
         {
@@ -41,7 +52,7 @@ static class Program
         {
             case 0: break;
             case 1:
-                // xem ít / xem nhiều xen kẽ theo r chẵn lẻ (không trùng với cách chia đảo thận trọng r < 5 / máu me r >= 5)
+                // xem ít / xem nhiều xen kẽ theo r chẵn lẻ (không trùng với cách chia đảo thận trọng r < k/2 / máu me r >= k/2)
                 if (r % 2 == 0) { p.adRate = 0.5; p.adCap = 6; p.mon += " (ít)"; }
                 else { p.adRate = 0.95; p.adCap = 25; p.mon += " (nhiều)"; }
                 break;
@@ -49,9 +60,9 @@ static class Program
             case 3: p.adRate = 0.8; p.adCap = 15; p.spend = 2; p.budget = 80; break;
             case 4: p.adRate = 0.5; p.adCap = 10; p.spend = 3; p.budget = 600; break;
         }
-        p.casino = c == 0 ? 0 : r < 5 ? 1 : 2;
+        p.casino = c == 0 ? 0 : r < k / 2 ? 1 : 2;
         p.cas = p.casino == 0 ? "không ra đảo" : p.casino == 1 ? "đảo thận trọng" : "đảo máu me";
-        p.seed = (uint)(1000003 * (e * 50 + m * 10 + r) + 12345);
+        p.seed = (uint)(1000003 * (e * 100 + m * 20 + r) + 12345);
         p.startShift = (r + m * 3) % 14;
         return p;
     }
@@ -72,6 +83,7 @@ static class Program
         sb.Append($"\"sessions\":{p.sessions},\"battles\":{p.battles},\"adCap\":{p.adCap},\"starter\":{Str(s.starter)},");
         sb.Append($"\"finishedDay\":{e.finishedDay},\"maxLevelDay\":{e.maxLevelDay},\"brokenDay\":{e.brokenDay},\"stoppedDay\":{e.stoppedDay},\"timedOut\":{(e.timedOut ? "true" : "false")},\"sec\":{Num(sec)},\"cache\":{cacheN},");
         sb.Append($"\"level\":{Arr(e.level)},\"cleared\":{Arr(e.cleared)},\"zonesDone\":{Arr(e.zonesDone)},\"owned\":{Arr(e.owned)},\"stars\":{Arr(e.stars)},");
+        sb.Append($"\"arenaPts\":{Arr(e.arenaPts)},\"arenaCoinsLeft\":{s.arena?.coins ?? 0},");
         sb.Append($"\"ballsHeld\":{Arr(e.ballsHeld)},\"power\":{Arr(e.power)},\"adsCum\":{Arr(e.adsCum)},\"sessionsCum\":{Arr(e.sessionsCum)},");
         sb.Append($"\"usdCum\":{Arr(e.usdCum)},\"droppedCum\":{Arr(e.droppedCum)},\"ballsInCum\":{Arr(e.ballsInCum)},\"shardsCum\":{Arr(e.shardsCum)},");
         sb.Append($"\"evoLeft\":{s.evoStones},\"stonesLeft\":{s.potentialStones},\"crystalsLeft\":{s.potentialCrystals},");

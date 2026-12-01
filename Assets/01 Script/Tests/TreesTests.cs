@@ -150,6 +150,43 @@ namespace PokiClash.Tests
         }
 
         // cây bi mở cùng Nhà (2026-11-23): cho bản lưu đủ tướng để mở Nhà (Farm.Open)
+        // nhắc về Nhà (2026-12-01): túi còn chỗ mà cây đã đầy (ngừng ra bi) thì nhắc; túi đầy, cây chưa đầy, chưa xong hướng dẫn thì không
+        [Test]
+        public void TuiBi_NhacVeNha_KhiCayDayMaTuiConCho()
+        {
+            var d = TestData.Load();
+            var s = SaveData.New(d, 0);
+            s.zones[(int)Elem.Thuy] = 1;
+            OpenHome(s, d);
+            Tutorial.Skip(s);
+            s.level = 1;
+            double full = d.Cfg.trees.cap / d.Cfg.trees.perHour;
+            Trees.Tick(s, d.Cfg, 0);
+            double half = full / 2 * H;
+            Assert.IsFalse(BallBag.Stopped(s, d, half), "cây chưa đầy: còn đang ra bi");
+            Assert.IsFalse(BallBag.Remind(s, d, half));
+            Assert.Greater(BallBag.Waiting(s, d, half), 0);
+
+            double at = (full + 1) * H;
+            Assert.IsTrue(Trees.Full(s, d.Cfg, at));
+            Assert.IsTrue(BallBag.Stopped(s, d, at));
+            Assert.IsTrue(BallBag.Remind(s, d, at), "cây đầy, túi trống: nhắc");
+            Assert.AreEqual(Trees.Stock(s, d.Cfg, at), BallBag.Waiting(s, d, at), "chưa có công trình ra bi: bi chờ là bi trên cây");
+
+            s.balls = BallBag.Cap(s, d.Cfg, at);
+            Assert.IsFalse(BallBag.Remind(s, d, at), "túi đầy: chưa nhắc (phải thả bi trước)");
+            s.balls = 0;
+            Trees.Harvest(s, d.Cfg, at);
+            Assert.IsFalse(BallBag.Remind(s, d, at), "hái rồi: thôi nhắc");
+
+            var n = SaveData.New(d, 0);
+            Tutorial.Begin(n); // người mới (bản lưu không cờ coi như bản cũ đã xong hướng dẫn)
+            n.zones[(int)Elem.Thuy] = 1;
+            OpenHome(n, d);
+            Trees.Tick(n, d.Cfg, 0);
+            Assert.IsFalse(BallBag.Remind(n, d, at), "chưa xong hướng dẫn: không nhắc");
+        }
+
         internal static void OpenHome(SaveData s, GameData d)
         {
             foreach (var h in d.Heroes)

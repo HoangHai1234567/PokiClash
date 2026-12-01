@@ -7815,7 +7815,7 @@
    "i": 3,
    "foeLevel": 10,
    "winner": 0,
-   "round": 4
+   "round": 3
   },
   {
    "i": 4,
@@ -7827,7 +7827,7 @@
    "i": 5,
    "foeLevel": 16,
    "winner": 1,
-   "round": 3
+   "round": 4
   }
  ],
  "steps": [

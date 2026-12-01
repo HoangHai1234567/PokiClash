@@ -125,13 +125,13 @@
    "size": 0.86,
    "forms": [
     {
-     "name": "Thiết Cưa",
+     "name": "Thiết Cưa Nhi",
      "aola": "cua_xich_1",
      "size": 0.86
     },
     {
      "name": "Thiết Cưa",
-     "aola": "cua_xich_1",
+     "aola": "cua_xich_2",
      "size": 1.11
     }
    ]
@@ -1066,11 +1066,6 @@
      "name": "Hiệp Sĩ Dung Nham",
      "aola": "quy_lava_2",
      "size": 0.54
-    },
-    {
-     "name": "Hiệp Sĩ Dung Nham",
-     "aola": "quy_lava_2",
-     "size": 0.66
     }
    ]
   },
@@ -1387,9 +1382,9 @@
   },
   {
    "id": "thach_nhan",
-   "name": "Thạch Giáp",
-   "title": "Tatu mai đá hổ phách",
-   "aola": "cong_da_1",
+   "name": "Sọ Thạch",
+   "title": "Khủng long sừng mai sọ sa thạch",
+   "aola": "so_thach_1",
    "elem": "tho",
    "rarity": "uncommon",
    "stats": [
@@ -1404,18 +1399,18 @@
    "ult": "thach_nhan_ult",
    "passive": "thach_nhan_pas",
    "shards": 15,
-   "line": "Dòng Thạch Giáp",
-   "size": 0.77,
+   "line": "Dòng Sọ Thạch",
+   "size": 0.8,
    "forms": [
     {
-     "name": "Thạch Giáp Nhi",
-     "aola": "cong_da_1",
-     "size": 0.77
+     "name": "Sọ Thạch Nhi",
+     "aola": "so_thach_1",
+     "size": 0.8
     },
     {
-     "name": "Thạch Giáp",
-     "aola": "cong_da_2",
-     "size": 0.95
+     "name": "Sọ Thạch",
+     "aola": "so_thach_2",
+     "size": 1.0
     }
    ]
   },
@@ -1525,7 +1520,7 @@
    "id": "phu_van",
    "name": "Sơn Viên",
    "title": "Vượn núi đá bốn tay",
-   "aola": "quy_nui_1",
+   "aola": "quy_nui_non",
    "elem": "tho",
    "rarity": "rare",
    "stats": [
@@ -1544,8 +1539,8 @@
    "size": 0.71,
    "forms": [
     {
-     "name": "Sơn Viên",
-     "aola": "quy_nui_1",
+     "name": "Sơn Viên Nhi",
+     "aola": "quy_nui_non",
      "size": 0.71
     },
     {
@@ -1627,7 +1622,7 @@
    "id": "ho_kim_cuong",
    "name": "Bùn Ngoạm",
    "title": "Quái bùn nuốt chửng",
-   "aola": "quai_bun_1",
+   "aola": "quai_bun_non",
    "elem": "tho",
    "rarity": "epic",
    "stats": [
@@ -1643,8 +1638,13 @@
    "passive": "ho_kim_cuong_pas",
    "shards": 30,
    "line": "Dòng Bùn Ngoạm",
-   "size": 1.08,
+   "size": 0.78,
    "forms": [
+    {
+     "name": "Bùn Ngoạm Nhi",
+     "aola": "quai_bun_non",
+     "size": 0.78
+    },
     {
      "name": "Bùn Ngoạm",
      "aola": "quai_bun_1",

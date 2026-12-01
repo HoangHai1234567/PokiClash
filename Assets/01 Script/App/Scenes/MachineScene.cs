@@ -1640,7 +1640,27 @@ namespace PokiClash
         public override void OnBack()
         {
             if (Busy) return;
+            if (HomeRemind()) return;
             base.OnBack();
+        }
+
+        // túi bi (người dùng chọn 2026-12-01 sau giả lập 500 người): thả bi xong mà túi còn chỗ, ở Nhà có cây / công trình ra bi đã đầy
+        // (đang ngừng ra bi) thì lúc thoát hỏi về Nhà hái. Mỗi lần mở game hỏi tối đa một lần mỗi RemindGapH giờ; "Để sau" ở lại máy,
+        // bấm quay lại lần nữa thì đi như thường
+        const double RemindGapH = 3;
+        static double remindAt = double.MinValue;
+
+        bool HomeRemind()
+        {
+            var s = S;
+            double now = Game.SaveService.Now();
+            if (now - remindAt < RemindGapH * 3600000 || !BallBag.Remind(s, D, now)) return false;
+            remindAt = now;
+            int n = Mathf.Min(BallBag.Waiting(s, D, now), BallBag.Room(s, D.Cfg, now));
+            App.Modals.Confirm(Loc.T("Nhà có bi chờ hái"),
+                Loc.F("Ở Nhà có chỗ đã đầy bi nên đang ngừng ra bi. Túi còn chỗ: về hái được {0} bi.", n),
+                Loc.T("Về Nhà"), () => App.Router.Go(SceneIds.Home), Loc.T("Để sau"), BtnColor.Green);
+            return true;
         }
 
         public override void Exit()

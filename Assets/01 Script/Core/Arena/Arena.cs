@@ -335,11 +335,15 @@ namespace PokiClash.Core
 
         // đội của một người chơi bình thường ở cấp LevelAt(cups): tướng của bot (theo số ô đội của cấp đó), sao / thẻ như địch ở ải cùng cấp;
         // cúp rất cao (trên starFrom) thêm sao: người nuôi kỹ
-        public static ArenaFoe FoeAt(GameData d, ArenaBot b, int cups, int maxLv = int.MaxValue)
+        public static ArenaFoe FoeAt(GameData d, ArenaBot b, int cups, int maxLv = int.MaxValue) =>
+            FoeLv(d, b, cups, Math.Min(C(d).LevelAt(cups), Math.Max(1, maxLv)));
+
+        // đội bot như người chơi bình thường ở cấp lv (cúp vẫn là cups); addStar, addCard: nuôi kỹ hơn mức thường (sàn lực chiến ở cấp tối đa)
+        static ArenaFoe FoeLv(GameData d, ArenaBot b, int cups, int lv, int addStar = 0, int addCard = 0)
         {
-            int lv = Math.Min(C(d).LevelAt(cups), Math.Max(1, maxLv));
             int size = Math.Max(1, Math.Min(3, Progress.SlotsAt(lv)));
-            int star = Math.Min(StarTier.MaxStar, Teams.EnemyStar(lv) + C(d).StarBonus(cups)), card = Teams.EnemyCard(lv);
+            int star = Math.Min(StarTier.MaxStar, Teams.EnemyStar(lv) + C(d).StarBonus(cups) + addStar);
+            int card = Math.Min(Math.Max(1, d.Cfg.cardMax), Teams.EnemyCard(lv) + addCard);
             var ids = b.team.Where(h => d.Hero(h) != null).Take(size).ToList();
             if (ids.Count == 0) ids = ArenaBots.Pool(d).Take(1).Select(h => h.id).ToList();
             var f = new ArenaFoe
@@ -370,7 +374,29 @@ namespace PokiClash.Core
             var pick = rng.Pick(near);
             int jitter = rng.Int(-c.cupSpread / 4, c.cupSpread / 4);
             int cups = Math.Max(0, Math.Min(st.pts + c.cupSpread, Math.Max(st.pts - c.cupSpread, pick.p + jitter)));
-            return FoeAt(d, pick.b, cups, FirstFight(s, d) ? Math.Max(1, s.level - FirstFoeGap) : int.MaxValue);
+            if (FirstFight(s, d)) return FoeAt(d, pick.b, cups, Math.Max(1, s.level - FirstFoeGap));
+            return Floor(d, pick.b, FoeAt(d, pick.b, cups), (int)Math.Ceiling(MyPower(s, d) * c.powerFloor));
+        }
+
+        // sàn lực chiến (ArenaConfig.powerFloor, 2026-12-01): đội bot yếu hơn want thì lên cấp tới cấp thấp nhất đạt want (không quá maxLv);
+        // tới maxLv vẫn chưa đạt thì thêm sao (tới sao tối đa), rồi thêm cấp thẻ (tới cardMax): bot nuôi kỹ như người chi tiền. Hết cả hai
+        // vẫn chưa đạt thì để mức cao nhất (người nuôi vượt mọi bot)
+        public static ArenaFoe Floor(GameData d, ArenaBot b, ArenaFoe f, int want)
+        {
+            if (f == null || want <= 0 || f.power >= want) return f;
+            int lo = f.level + 1, hi = Math.Max(lo, C(d).maxLv);
+            while (lo < hi)
+            {
+                int mid = (lo + hi) / 2;
+                if (FoeLv(d, b, f.pts, mid).power < want) lo = mid + 1;
+                else hi = mid;
+            }
+            var g = FoeLv(d, b, f.pts, lo);
+            if (g.power >= want) return g;
+            for (int k = 1; k <= StarTier.MaxStar && g.team[0].star < StarTier.MaxStar && g.power < want; k++) g = FoeLv(d, b, f.pts, lo, k);
+            int addStar = g.team[0].star - FoeLv(d, b, f.pts, lo).team[0].star;
+            for (int k = 1; k <= d.Cfg.cardMax && g.team[0].card < d.Cfg.cardMax && g.power < want; k++) g = FoeLv(d, b, f.pts, lo, addStar, k);
+            return g;
         }
 
         // cúp được khi thắng / mất khi thua trước đối thủ có foeCups (chưa tính chuỗi thắng; mất đã tính bảo hộ bậc nếu bật tierFloor)

@@ -2,7 +2,8 @@
 // đầu của một đảo bất kỳ; dãy hệ X mở khi thắng mini boss đầu của Đảo X (ải 20 ở đảo 70 ải: Islands.MiniAt).
 // - Mỗi dãy 10 bậc (Đồng … Thần Thoại); bậc k là chuỗi trận sinh từ công thức, thua thì đánh lại đúng trận đó, không mất tiến độ.
 //   Cấp địch từ cấp mini boss mở dãy lên tới khoảng cấp 205 ở trận cuối bậc 10. Địch quy về sức tướng Khá (như đảo 70 ải) để độ khó
-//   các dãy không lệch theo tướng hiếm của hệ.
+//   các dãy không lệch theo tướng hiếm của hệ. Tướng địch theo tiến trình (2026-11-30, Pool): chỉ tướng ra mắt trên Đảo X ở ải có cấp
+//   không quá cấp trận, và (có bản lưu) người chơi đã gặp; trận cuối bậc boss là tướng mới nhất trong nhóm. Hang Tiềm Năng dùng chung.
 // - Mỗi trận chấm 1–3 sao (thắng; không tướng nào gục; thắng trong starRounds hiệp mỗi địch), giữ số sao cao nhất; trận đã thắng đánh lại được
 //   để lấy thêm sao. Tổng sao cả đền qua mỗi giftEvery sao là một mốc quà (rương, đá tiến hóa, đá tinh, đá tiềm năng).
 // - Tướng hệ X được cộng Máu, Công, Thủ theo bậc cao nhất (không cộng dồn các bậc), áp qua StatMods vào HeroStats.Compute; bậc cao
@@ -120,20 +121,78 @@ namespace PokiClash.Core
             return Math.Round(norm * (1 + extra) - 1, 2);
         }
 
-        // trận i (từ 1) của bậc tier: trận lẻ 1 boss; trận chẵn 2 tướng (tướng đầu là boss); trận cuối 3 tướng, boss là tướng hiếm nhất.
-        // Tướng hệ X lấy theo vòng trong danh sách tướng của hệ (hệ chỉ có 2 tướng thì trận cuối lặp tướng).
-        public static StageDef Stage(GameData d, Elem z, int tier, int i)
+        // ---------- tướng theo tiến trình (người dùng 2026-11-30) ----------
+        // Đền và Hang mở theo mốc sức mạnh (cấp địch của bậc / tầng) thì tướng ra sân cũng theo tiến trình đảo: tướng hệ X xếp theo ải đầu
+        // tiên nó ra trận trên Đảo X (ải 1, 5, 10, 15, 20, 30 … 70); trận cấp L chỉ dùng tướng ra mắt ở ải có cấp ≤ L + PoolSlack. Có bản
+        // lưu thì lọc thêm tướng người chơi đã gặp (đã có, hoặc ở ải đã qua / ải đang mở của đảo, như sân tập Đấu Trường) để không lộ tướng
+        // chưa chơi tới. Không bản lưu (golden, công cụ cân bằng): chỉ lọc theo cấp.
+
+        // tướng ra mắt ở ải cấp cao hơn cấp trận tối đa chừng này vẫn được dùng (tướng mới của ải 30 cấp 93–95 vào bậc Vàng 93–99)
+        public const int PoolSlack = 5;
+
+        sealed class Intro
+        {
+            public readonly Dictionary<string, (int idx, int level)> at = new Dictionary<string, (int, int)>();
+            public readonly Dictionary<Elem, List<HeroDef>> order = new Dictionary<Elem, List<HeroDef>>();
+        }
+
+        static readonly System.Runtime.CompilerServices.ConditionalWeakTable<GameData, Intro> intros =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<GameData, Intro>();
+
+        // ải ra mắt của mọi tướng (ải nhỏ nhất trên đảo cùng hệ có tướng đó làm địch, cấp địch cao nhất của ải đó) và thứ tự tướng mỗi hệ
+        static Intro IntroOf(GameData d) => intros.GetValue(d, dd =>
+        {
+            var r = new Intro();
+            foreach (var h in dd.Heroes)
+            {
+                var st = dd.ZoneStages(h.elem).Where(x => x.enemies.Any(e => e.hero == h.id)).OrderBy(x => x.idx).FirstOrDefault();
+                r.at[h.id] = st != null ? (st.idx, st.enemies.Max(e => e.level)) : (int.MaxValue, int.MaxValue);
+            }
+            foreach (var e in Elements.All)
+                r.order[e] = dd.Heroes.Where(h => h.elem == e).Select((h, k) => (h, k)).OrderBy(x => r.at[x.h.id].idx).ThenBy(x => x.k)
+                    .Select(x => x.h).ToList();
+            return r;
+        });
+
+        // ải ra mắt của tướng trên đảo cùng hệ: (số ải, cấp); tướng không ra trận ở ải nào: (int.MaxValue, int.MaxValue)
+        public static (int idx, int level) IntroAt(GameData d, string hero) =>
+            IntroOf(d).at.TryGetValue(hero, out var v) ? v : (int.MaxValue, int.MaxValue);
+
+        // người chơi đã gặp tướng: đã có, hoặc tướng ra mắt ở ải đã qua / ải đang mở của đảo cùng hệ
+        public static bool Met(SaveData s, GameData d, HeroDef h)
+        {
+            if (s.Hero(h.id)?.owned == true) return true;
+            int z = (int)h.elem;
+            return z >= 0 && z < s.zones.Length && IntroAt(d, h.id).idx <= s.zones[z] + 1;
+        }
+
+        // tướng hệ z dùng được cho trận cấp level, theo thứ tự ra mắt (tướng mới nhất cuối danh sách); s null thì không lọc theo bản lưu.
+        // Luôn có ít nhất một tướng (tướng ra mắt sớm nhất của hệ, tức tướng khởi đầu của hệ ở ải 1)
+        public static List<HeroDef> Pool(GameData d, Elem z, int level, SaveData s = null)
+        {
+            var all = IntroOf(d).order[z];
+            var pool = all.Where(h => IntroAt(d, h.id).level <= level + PoolSlack).ToList();
+            if (s != null) pool = pool.Where(h => Met(s, d, h)).ToList();
+            if (pool.Count == 0 && all.Count > 0) pool.Add(all[0]);
+            return pool;
+        }
+
+        // trận i (từ 1) của bậc tier: trận lẻ 1 boss; trận chẵn 2 tướng (tướng đầu là boss); trận cuối 3 tướng, boss là tướng mới nhất của
+        // nhóm dùng được (Pool), hai tướng phụ theo vòng trong số còn lại. Trận khác lấy theo vòng trong cả nhóm (nhóm ít tướng thì lặp).
+        // s: bản lưu của người chơi để chỉ dùng tướng đã gặp; null (golden, công cụ) thì chỉ theo cấp
+        public static StageDef Stage(GameData d, Elem z, int tier, int i, SaveData s = null)
         {
             var cfg = d.Cfg;
             int n = Count(cfg, tier);
-            var hs = d.Heroes.Where(h => h.elem == z).ToList();
-            string Pick(int j) => hs[(i + tier + j) % hs.Count].id;
             int level = Level(d, z, tier, i);
+            var hs = Pool(d, z, level, s);
+            string Pick(int j) => hs[(i + tier + j) % hs.Count].id;
             List<string> ids;
             if (i == n)
             {
-                var rarest = hs.Aggregate((a, b) => (int)b.rarity > (int)a.rarity ? b : a);
-                ids = new List<string> { rarest.id, Pick(0), Pick(1) };
+                var top = hs[hs.Count - 1];
+                var rest = hs.Count > 1 ? hs.Take(hs.Count - 1).ToList() : hs;
+                ids = new List<string> { top.id, rest[(i + tier) % rest.Count].id, rest[(i + tier + 1) % rest.Count].id };
             }
             else ids = i % 2 == 0 ? new List<string> { Pick(0), Pick(1) } : new List<string> { Pick(0) };
             double extra = cfg.badges.foeBuff + cfg.badges.foeTierBuff * (tier - 1) + (i == n ? cfg.badges.foeLastBuff : 0);

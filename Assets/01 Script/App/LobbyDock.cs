@@ -296,7 +296,9 @@ namespace PokiClash
             else
             {
                 bool homeOpen = Home.Open(s, d.Cfg);
-                MainButton(4, () => GoHome(false), homeOpen && Home.Alert(s, d, now) ? 1 : 0, "hub.home", Tutorial.Shows(s, d, Tutorial.HubPart.Home, now), "!");
+                // chấm "!": Nhà cần chăm, hoặc túi bi còn chỗ mà cây / công trình ra bi đã đầy, đang ngừng ra bi (BallBag.Remind, 2026-12-01)
+                bool homeAlert = homeOpen && (Home.Alert(s, d, now) || BallBag.Remind(s, d, now));
+                MainButton(4, () => GoHome(false), homeAlert ? 1 : 0, "hub.home", Tutorial.Shows(s, d, Tutorial.HubPart.Home, now), "!");
             }
         }
 

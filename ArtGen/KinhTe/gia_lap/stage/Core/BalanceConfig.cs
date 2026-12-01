@@ -152,6 +152,8 @@ namespace PokiClash.Core
     public class TreesConfig
     {
         public double perHour = 5, cap = 50;
+        // túi bi (BallBag, 2026-11-27): trần bi nhận từ nguồn tự sinh ở Nhà = ballCap + ballCapPerTree × (số cây mở − 1)
+        public int ballCap = 400, ballCapPerTree = 100;
         public List<int> unlockLevels = new List<int>();
     }
 
@@ -254,6 +256,7 @@ namespace PokiClash.Core
         public int benchMana;
         public int maxMana;
         public int maxRage;
+        public int ragePerTurn; // nộ tướng đang ra sân nhận đầu mỗi lượt (2026-12-01)
         public int rageOnAttack;
         public double rageOnHit; // nộ nhận thêm = phần máu mất / máu tối đa × số này
 
@@ -280,6 +283,9 @@ namespace PokiClash.Core
         // máu phải đánh như cũ (Battle.EvoMult)
         public double bossEvoEarly = 1;
         public double cardLvStep; // mỗi cấp thẻ tăng số của thẻ thêm 15 %
+        // lực chiến tính cả cấp thẻ (2026-12-02): × (1 + cardPower × (cấp thẻ trung bình − 1)). Giả lập: thẻ cấp 2 / 3 / 5 ngang ×1,04 /
+        // ×1,07 / ×1,10 máu và công; 0: không tính
+        public double cardPower = 0.025;
         public int maxRounds; // giới hạn an toàn số hiệp của một trận
 
         // tiến trình (progression.ts)
@@ -340,6 +346,7 @@ namespace PokiClash.Core
         public HomeConfig home = new HomeConfig(); // Nhà (2026-11-18, HomeConfig.cs)
         public ShopConfig shop = new ShopConfig(); // cửa hàng, ưu đãi (2026-11-23, ShopConfig.cs)
         public CasinoConfig casino = new CasinoConfig(); // đảo Casino (2026-11-25, CasinoConfig.cs, GD_Claude/29_DaoCasino.md)
+        public ArenaConfig arena = ArenaConfig.Default(); // Đảo Đấu Trường (2026-11-30, Core/Arena, GD_Claude/40_DaoDauTruong_PvP.md)
 
         public SimTeam SimTeamOf(Elem z) => simTeams.Find(t => t.zone == z);
 
@@ -402,6 +409,7 @@ namespace PokiClash.Core
                 benchMana = J.Int(o, "benchMana"),
                 maxMana = J.Int(o, "maxMana"),
                 maxRage = J.Int(o, "maxRage"),
+                ragePerTurn = J.Int(o, "ragePerTurn"),
                 rageOnAttack = J.Int(o, "rageOnAttack"),
                 rageOnHit = J.Num(o, "rageOnHit"),
                 critBase = J.Num(o, "critBase"),
@@ -420,6 +428,7 @@ namespace PokiClash.Core
                 bossEvoAtk = J.Num(o, "bossEvoAtk"),
                 bossEvoEarly = J.Num(o, "bossEvoEarly", 1),
                 cardLvStep = J.Num(o, "cardLvStep"),
+                cardPower = J.Num(o, "cardPower", 0.025),
                 maxRounds = J.Int(o, "maxRounds", 60),
                 saveVersion = J.Int(p, "saveVersion"),
                 maxLevel = J.Int(p, "maxLevel"), expBase = J.Num(p, "expBase"), expPow = J.Num(p, "expPow"), expLateBase = J.Num(p, "expLateBase"), expLatePow = J.Num(p, "expLatePow", 1),
@@ -480,7 +489,10 @@ namespace PokiClash.Core
             var tr = J.Obj(root, "trees");
             if (tr != null)
             {
-                c.trees = new TreesConfig { perHour = J.Num(tr, "perHour"), cap = J.Num(tr, "cap") };
+                c.trees = new TreesConfig
+                {
+                    perHour = J.Num(tr, "perHour"), cap = J.Num(tr, "cap"), ballCap = (int)J.Num(tr, "ballCap", 400), ballCapPerTree = (int)J.Num(tr, "ballCapPerTree", 100),
+                };
                 foreach (var lv in J.Arr(tr, "unlockLevels")) c.trees.unlockLevels.Add((int)(double)lv);
             }
             var sb = J.Obj(root, "stageBalls");
@@ -650,6 +662,7 @@ namespace PokiClash.Core
             c.home = HomeConfig.Parse(J.Obj(root, "home"), Rolls);
             c.shop = ShopConfig.FromJson(J.Obj(root, "shop"));
             c.casino = CasinoConfig.Parse(J.Obj(root, "casino"), Rolls);
+            c.arena = ArenaConfig.Parse(J.Obj(root, "arena"));
             return c;
         }
 

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn Sảnh · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../../core/kit.css">
+<link rel="stylesheet" href="../../core/man.css">
+<style>
+  .dao { position: absolute; z-index: 5; display: flex; flex-direction: column; align-items: center; }
+  .dao poki-vat img { width: 100%; }
+  .bang { position: relative; z-index: 6; display: inline-flex; align-items: center; gap: calc(var(--u) * 10); margin-top: calc(var(--u) * -18); padding: calc(var(--u) * 8) calc(var(--u) * 20) calc(var(--u) * 4) calc(var(--u) * 12);
+    background: var(--kem); border: var(--v-khung) solid var(--muc); border-radius: 999px; font: 800 calc(var(--u) * 28)/1 var(--chu-tieu-de); color: var(--muc); white-space: nowrap; }
+  .bang img { width: calc(var(--u) * 44); height: calc(var(--u) * 44); }
+  .bang small { font: 700 calc(var(--u) * 22)/1 var(--chu-tieu-de); color: var(--muc2); }
+  .bang.khoa { background: var(--giay2); color: var(--muc3); }
+  .cot { position: absolute; z-index: 12; top: calc(var(--u) * 210); display: flex; flex-direction: column; gap: calc(var(--u) * 50); }
+  .cot.trai { left: calc(var(--u) * 26); } .cot.phai { right: calc(var(--u) * 26); }
+</style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../../"></div>
+  <h1>Màn Sảnh <span class="trang-thai">chờ duyệt</span></h1>
+  <p class="sub">Bản đồ thế giới ghép từ thành phần chuẩn: thanh trên (huy hiệu cấp, nút rương AFK, bánh răng), các đảo là vật bấm được (chạm có tiếng, nhún nhẹ), cột ưu đãi và cột công trình là nút tròn, kệ gỗ đáy là nút vuông có nhãn băng keo, Máy Bi ở giữa to hơn và thở.</p>
+
+  <div class="may bien" style="--cao:1920">
+    <div class="thanh-tren">
+      <poki-cap so="12" xp="0.55"></poki-cap>
+      <span class="gian"></span>
+      <poki-nut tron icon="chest" mau="vang" co="vua" cham="!" id="afk"></poki-nut>
+      <poki-nut tron icon="gear" mau="giay" co="vua" id="caidat"></poki-nut>
+    </div>
+    <poki-thong-bao id="tb"></poki-thong-bao>
+
+    <div class="cot trai">
+      <poki-nut tron icon="chest" mau="cam" co="vua" nhan="Quà 12:30" cham="1"></poki-nut>
+      <poki-nut tron icon="crown" mau="tim" co="vua" nhan="Vượt mốc"></poki-nut>
+    </div>
+    <div class="cot phai">
+      <poki-nut tron icon="fist" mau="do" co="vua" nhan="Hầm đấu"></poki-nut>
+      <poki-nut tron icon="star" mau="duong" co="vua" nhan="Sổ Phép" cham="2"></poki-nut>
+    </div>
+
+    <div class="dao" style="left:calc(var(--u)*170);top:calc(var(--u)*230);width:calc(var(--u)*430)"><poki-vat co="lon" data-ten="đảo Thủy"><img src="../../assets/vat/dao_thuy.png" alt="Đảo Thủy"></poki-vat><span class="bang"><img src="../../assets/icon/e_thuy.png" alt="">Thủy <small>70/70</small></span></div>
+    <div class="dao" style="left:calc(var(--u)*640);top:calc(var(--u)*300);width:calc(var(--u)*250)"><poki-vat co="lon" data-ten="đảo Mộc"><img src="../../assets/vat/dao_moc.png" alt="Đảo Mộc"></poki-vat><span class="bang"><img src="../../assets/icon/e_moc.png" alt="">Mộc <small>34/70</small></span></div>
+    <div class="dao" style="left:calc(var(--u)*120);top:calc(var(--u)*700);width:calc(var(--u)*380)"><poki-vat co="lon" data-ten="đảo Hỏa"><img src="../../assets/vat/dao_hoa.png" alt="Đảo Hỏa"></poki-vat><span class="bang"><img src="../../assets/icon/e_hoa.png" alt="">Hỏa <small>12/70</small></span></div>
+    <div class="dao" style="left:calc(var(--u)*580);top:calc(var(--u)*780);width:calc(var(--u)*370)"><poki-vat co="lon" khoa data-ten="đảo Kim"><img src="../../assets/vat/dao_kim.png" alt="Đảo Kim"></poki-vat><span class="bang khoa"><img src="../../assets/icon/lock.png" alt="">Mở ở cấp 15</span></div>
+    <div class="dao" style="left:calc(var(--u)*170);top:calc(var(--u)*1110);width:calc(var(--u)*290)"><poki-vat co="lon" khoa data-ten="đảo Thổ"><img src="../../assets/vat/dao_tho.png" alt="Đảo Thổ"></poki-vat><span class="bang khoa"><img src="../../assets/icon/lock.png" alt="">Mở ở cấp 25</span></div>
+    <div class="dao" style="left:calc(var(--u)*600);top:calc(var(--u)*1240);width:calc(var(--u)*340)"><poki-vat co="lon" data-ten="đảo Casino"><img src="../../assets/vat/dao_casino.png" alt="Đảo Casino"></poki-vat><span class="bang"><img src="../../assets/icon/dice.png" alt="">Casino</span></div>
+
+    <div class="ke-go">
+      <div class="hang">
+        <poki-nut vuong icon="shop" mau="giay" co="to" nhan="Cửa hàng"></poki-nut>
+        <poki-nut vuong icon="team" mau="giay" co="to" nhan="Tướng" cham="2"></poki-nut>
+        <span class="giua"><poki-nut tron icon="machine" mau="vang" co="to" nhan="Máy Bi" tho cham="3"></poki-nut></span>
+        <poki-nut vuong icon="cards" mau="giay" co="to" nhan="Sổ thẻ"></poki-nut>
+        <poki-nut vuong icon="house" mau="giay" co="to" nhan="Nhà" cham="!"></poki-nut>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="lam">Ghi chú</h2>
+  <ul class="luat">
+    <li>Đảo đã mở: chạm thì nhún nhẹ cỡ lớn + tiếng click, rồi vào đảo (ở đây hiện giấy nhớ). Đảo chưa mở: lắc + tiếng lỗi, bảng tên ghi điều kiện mở.</li>
+    <li>Bảng tên đảo là viên giấy viền 4 (chỉ để xem), icon hệ + tên + số ải đã qua.</li>
+    <li>Kệ gỗ đáy: 4 nút vuông nền giấy (nút điều hướng, trung tính) có nhãn băng keo; Máy Bi ở giữa là nút tròn vàng phóng 1,4, nhô khỏi mép kệ và thở. Thứ tự giữ như game: Cửa hàng, Tướng, Máy Bi, Sổ thẻ, Nhà.</li>
+    <li>Chấm đỏ: số khi đếm được (quà, việc), "!" khi chỉ cần chú ý.</li>
+  </ul>
+</main>
+<script src="../../core/poki-core.js"></script>
+<script src="../../core/am.js"></script>
+<script src="../../nut/nut.js"></script>
+<script src="../../chip/chip.js"></script>
+<script src="../../vat/vat.js"></script>
+<script src="../../thong-bao/thong-bao.js"></script>
+<script src="../../core/trang.js"></script>
+<script>
+const tb = document.getElementById('tb');
+document.querySelectorAll('.may poki-vat:not([khoa])').forEach((v) => v.addEventListener('click', () => SakugaFX.later(150, () => tb.show('Vào ' + v.dataset.ten + '…', 'map'))));
+document.querySelectorAll('.ke-go poki-nut, .cot poki-nut').forEach((n) => n.addEventListener('click', () => tb.show('Mở ' + (n.getAttribute('nhan') || ''), 'check')));
+document.getElementById('afk').addEventListener('click', () => tb.show('Nhận rương AFK', 'chest'));
+document.getElementById('caidat').addEventListener('click', () => { location.href = '../cai-dat/'; });
+</script>
+</body>
+</html>

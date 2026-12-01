@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ UI PokiClash</title>
+<link rel="stylesheet" href="core/kit.css">
+<style>
+  .the-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 10px 0; }
+  .the { position: relative; display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; border: var(--v-khung) solid var(--muc); border-radius: 16px; background: var(--kem); color: var(--muc); text-decoration: none; }
+  .the.chua { background: var(--giay2); color: var(--muc2); }
+  .the b { font: 800 19px/1.25 var(--chu-tieu-de); }
+  .the small { font-size: 14px; line-height: 1.35; color: var(--muc2); }
+  .the .demo { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 92px; margin: 4px 0; }
+  .the .trang-thai { position: absolute; top: -12px; right: 10px; margin: 0; }
+  .the:not(.chua):hover { transform: rotate(-.6deg); }
+</style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="./"></div>
+  <h1>Bộ UI PokiClash</h1>
+  <p class="sub">Một bộ UI chung cho cả game. Hình theo màn Cài đặt (giấy kem, mực nâu, sáp chéo, băng keo, không bóng); chuyển động theo repo <a href="https://github.com/finktheartist/sakuga-vfx">sakuga-vfx</a> (MIT): đứng yên thì trơn, dùng tới thì lún nảy trên lò xo và văng hiệu ứng vẽ tay. Mỗi thành phần một trang, có thông số; bạn duyệt xong thành phần nào thì mới đưa thành phần đó vào Unity.</p>
+
+  <h2 class="la">Thành phần</h2>
+  <div class="the-luoi">
+    <a class="the" href="quy-chuan/"><span class="trang-thai duyet">đã duyệt</span><b>Quy chuẩn</b><small>Màu, 3 bậc viền (6 / 4 / 2,5), bo góc, khối, không bóng, vân sáp, chữ, lò xo, chữ tượng thanh, tiếng.</small></a>
+    <a class="the" href="nut/"><span class="trang-thai duyet">đã duyệt</span><b>Nút</b>
+      <span class="demo"><poki-nut loai="chinh" mau="la" co="nho">Nhận</poki-nut><poki-nut tron icon="gear" mau="duong" co="nho"></poki-nut></span>
+      <small>Nút chính có BAM!, nút thường, 7 màu vai trò, 4 cỡ, nút giá, nút tròn (không vành giấy), chấm đỏ, nút tắt.</small></a>
+    <a class="the" href="khung/"><span class="trang-thai duyet">đã duyệt</span><b>Khung và hộp thoại</b><small>Thẻ nhóm giấy pastel như màn Cài đặt, khung kem có chỉ khâu, hộp thoại nảy lên trên lò xo, đóng thì co nhỏ.</small></a>
+    <a class="the" href="tab/"><span class="trang-thai">đã sửa, chờ xem</span><b>Tab</b>
+      <span class="demo"><poki-tab><option>Tướng</option><option>Thẻ</option><option>Đá</option></poki-tab></span>
+      <small>Tab nổi trượt sang, giãn theo tốc độ, đáp có nêm và bụi.</small></a>
+    <a class="the" href="cong-tac/"><span class="trang-thai duyet">đã duyệt</span><b>Công tắc</b><small>43 khung vẽ tay đang có ở màn Cài đặt, thêm trạng thái khoá.</small></a>
+    <a class="the" href="thanh-truot/"><span class="trang-thai duyet">đã duyệt</span><b>Thanh trượt</b><small>Núm giãn theo tốc độ, mây, WHOOSH!, lưỡi chém khi thả nhanh.</small></a>
+    <a class="the" href="chon/"><span class="trang-thai duyet">đã duyệt</span><b>Radio và ô đánh dấu</b><small>POP! cho radio, SKID! và dấu tích tự vẽ cho ô đánh dấu.</small></a>
+    <a class="the" href="thanh/"><span class="trang-thai duyet">đã duyệt</span><b>Thanh tiến độ</b><small>Thanh tiến độ có mây giông, RUMBLE, BAM! khi đầy; thanh máu, mana, nộ, XP có vệt vàng.</small></a>
+    <a class="the" href="chip/"><span class="trang-thai duyet">đã duyệt</span><b>Chip tài nguyên, huy hiệu cấp</b><small>Số đếm chạy rồi nảy, "+n" bay lên; vòng XP đầy thì lên cấp có BAM!.</small></a>
+    <a class="the" href="thong-bao/"><span class="trang-thai duyet">đã duyệt</span><b>Thông báo, gợi ý</b><small>Giấy nhớ lao vào có bụi + SKID!; bóng thoại gợi ý bật ra + CLICK!.</small></a>
+    <a class="the" href="sao/"><span class="trang-thai duyet">đã duyệt</span><b>Sao, nhãn, chấm đỏ</b><small>Sao sáng lần lượt (POP!), nhãn hệ, nhãn độ hiếm, chấm đỏ.</small></a>
+    <a class="the" href="o/"><span class="trang-thai duyet">đã duyệt</span><b>Ô thẻ, ô tướng, ô thưởng</b><small>Thẻ bài và ô tướng bấm được (viền 6, khối), ô thưởng nảy vào từng ô.</small></a>
+    <a class="the" href="vat/"><span class="trang-thai duyet">đã duyệt</span><b>Vật bấm được</b><small>Đảo, công trình, con tàu, cây, thú: chạm có tiếng click và nhún nhẹ từ chân vật; kéo bản đồ không tính là bấm.</small></a>
+  </div>
+
+  <h2 class="lam">Màn</h2>
+  <p class="chu-thich">Ghép các thành phần đã duyệt vào màn thật trên web để xem cả bộ đi với nhau thế nào, trước khi làm vào Unity.</p>
+  <div class="the-luoi">
+    <a class="the" href="man/cai-dat/"><span class="trang-thai duyet">đã duyệt</span><b>Cài đặt</b><small>Màn gốc của style, dựng lại bằng thành phần chuẩn, đặt cạnh ảnh màn hiện tại trong game để so.</small></a>
+    <a class="the" href="man/sanh/"><span class="trang-thai">chờ duyệt</span><b>Sảnh</b><small>Thanh trên, các đảo là vật bấm được, cột ưu đãi, cột công trình, kệ gỗ đáy với Máy Bi ở giữa.</small></a>
+    <a class="the" href="man/tran/"><span class="trang-thai">chờ duyệt</span><b>Chuẩn bị trận, kết quả trận</b><small>Đối thủ, ô đội, lực chiến, Xuất trận; con dấu THẮNG!, sao lần lượt, thưởng nảy vào, nút nhận.</small></a>
+    <a class="the" href="man/tuong/"><span class="trang-thai">chờ duyệt</span><b>Tướng, cửa hàng</b><small>Tab, lọc hệ, lưới ô tướng; quà miễn phí, lưới gói có nút giá, gói vượt mốc.</small></a>
+  </div>
+  <p class="chu-thich" style="margin-top:28px">Chuyển động, hiệu ứng và khung công tắc học từ sakuga-vfx của Justin Finkelman, giấy phép MIT (<a href="LICENSE_sakuga-vfx.txt">LICENSE_sakuga-vfx.txt</a>). Khi phát hành game phải ghi thông báo bản quyền này ở trang credits.</p>
+</main>
+<script src="core/poki-core.js"></script>
+<script src="core/am.js"></script>
+<script src="nut/nut.js"></script>
+<script src="tab/tab.js"></script>
+<script src="core/trang.js"></script>
+</body>
+</html>

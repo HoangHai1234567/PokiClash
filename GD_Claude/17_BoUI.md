@@ -187,3 +187,25 @@ Người dùng: "từ giờ khi thu thập được cái gì thì biểu tượn
   - hộp kết quả trận (cả Hầm đấu), lúc rời hộp; ô chứa đoán theo nội dung ô;
   - màn quà hôm nay: quà toả thành icon bay về ô chứa, thay cảnh quà bay lên góc trái cố định.
   - các trò đảo Casino: bi thắng ván và quà kèm ở lều Đêm Bài / Vòng Xoay / Máy Quả (bay từ giữa bàn), bán cá ở Bến câu và Chợ đen, món mua và đổi thẻ thừa ở Chợ đen, bi về đích (lúc rời bảng kết quả) và quà tuần ở Trường đua, quà việc ở Quán trọ; trang trí mua ở Chợ đen bay về ô Nhà.
+
+## Bộ UI mới theo bản web Web/sakuga_kit: đợt 1 là nút (2026-12-02)
+
+Người dùng duyệt bộ UI trên web (`Web/sakuga_kit`: quy chuẩn, 12 thành phần, 4 màn; artifact "Bộ UI PokiClash") rồi dặn "apply thẳng vào game". Bố cục các màn giữ như game (cửa hàng kiểu Critters, Sổ thẻ kệ theo độ hiếm); chỉ thay thành phần. Làm theo đợt: 1 nút, 2 các thành phần còn lại, 3 vật bấm được (đảo, công trình… có tiếng + nhún nhẹ).
+
+Đợt 1 (nút):
+- Sprite mới `Assets/03 Art/Baked/Sketch2/sk_Nut2_<To|Vua|Nho|Ti>[_Nhan].png`, `sk_Tron2_…` (vẽ bằng `ArtGen/UIKit/ve_nut_v2.py`, mã hoá kênh như sk_ cũ):
+  - viền mực 6 với mọi cỡ (Image `pixelsPerUnitMultiplier = 1`; cũ Nut_Vua 4,8, Nut_Nho / Nut_Ti 3,75);
+  - bo góc ~30 % chiều cao (38 / 30 / 23 / 18), 4 góc lệch nhẹ;
+  - khối bám cạnh cong (hình mặt dời lên 12 / 10 / 8 / 6, mặt tối 22 %, không vân sáp); nút tròn khối trăng khuyết;
+  - bản `_Nhan` (đè) không khối; chữ tụt đúng độ cao khối (`SketchButton.lip`);
+  - nút tròn không vành giấy (ẩn lõi "loi", mặt tô màu vai trò).
+- `SketchButton` (`kieuMoi`): lún kiểu sakuga qua `UiMotion.sakuga` (lò xo k 520 d 15; nút thường dẹt 0,72, nút chính 0,5); nhả nút thường có 3 nêm ở góc trên phải (thay 5 gạch mực `InkBurst`).
+- Nút chính (`primary`; đang thở hoặc chữ Xuất trận / Nhận / Nhận thưởng / Lên cấp / Tiến hóa / Đánh):
+  - nhả thì khung đảo màu 190 ms, sao nổ sau nút (lớp `sakuga_sau`, `SakugaFx.sau`, anh em liền trước nút), mảnh, 4 cụm mây, BAM!, tiếng `bam` (`ui_bam.mp3`);
+  - việc của nút chạy trễ `SketchButton.PrimaryDelay` = 0,22 giây để cú va chạm kịp hiện trước khi hộp đóng.
+- Dựng / dựng lại: menu `PokiClash/Prefab/Giao diện chung/Bộ UI mới: nút (viền 6, khối cong, tròn không vành giấy)` (`Editor/NutV2Menu.cs`). Lần chạy đầu đổi 329 nút trong 72 prefab (75 nút tròn, 16 nút chính); giữ 38 nút có hình riêng (máy bi…).
+- Soi: menu `PokiClash/Thử/Giao diện/Bộ UI mới: chụp cú bấm nút (đang Play)` (`Editor/NutV2Tour.cs`), ảnh ra `Temp/PokiShots/nut_v2`.
+- Còn lại của đợt 1:
+  - bỏ viết hoa toàn bộ chữ nút: chờ, vì bảng tiếng Anh có 190 khoá viết hoa, phải sửa kèm `Resources/Loc/en` và `LocTests`;
+  - chữ trên nút chưa đổi độ dày viền theo quy chuẩn (6 với chữ ≥ 40, 4 với chữ nhỏ hơn);
+  - BAM! đè dòng chữ nằm sát ngay trên nút (hộp Lên cấp) khoảng 1 giây.

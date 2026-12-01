@@ -82,6 +82,10 @@ namespace PokiClash.UI
         // tắt hết hiệu ứng (giữ lò xo và đổi trạng thái), như prefers-reduced-motion của repo
         public static bool Calm;
 
+        // lớp "sau": đặt ngay trước một nút chính (anh em liền trước) để vẽ sao nổ SAU nút như back layer của repo; For() bỏ qua lớp này
+        [Tooltip("Lớp vẽ sau một nút (sao nổ của nút chính), không phải lớp hiệu ứng chung của màn")]
+        public bool sau;
+
         public int LastVerts { get; private set; } // số đỉnh của lưới vừa dựng (phép thử ép tải)
         public int LiveCount => live.Count;
 
@@ -151,9 +155,12 @@ namespace PokiClash.UI
             var canvas = c.GetComponentInParent<Canvas>();
             var root = canvas ? canvas.rootCanvas : null;
             for (int i = layers.Count - 1; i >= 0; i--)
-                if (layers[i] && layers[i].canvas && layers[i].canvas.rootCanvas == root)
+                if (layers[i] && !layers[i].sau && layers[i].canvas && layers[i].canvas.rootCanvas == root)
                     return layers[i];
-            return layers.Count > 0 ? layers[layers.Count - 1] : null;
+            for (int i = layers.Count - 1; i >= 0; i--)
+                if (layers[i] && !layers[i].sau)
+                    return layers[i];
+            return null;
         }
 
         protected override void OnEnable()

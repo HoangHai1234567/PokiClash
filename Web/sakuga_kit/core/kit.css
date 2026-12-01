@@ -1,0 +1,100 @@
+/* Bộ UI PokiClash (Sakuga theo theme game): token dùng chung + khung trang demo.
+   Mọi cỡ ghi theo đơn vị UI của game (khung 1080). JS (poki-core.js) đặt --u = số px CSS cho 1 đơn vị, nên calc(var(--u) * 128)
+   là đúng 128 đơn vị trong game. Đổi số ở đây là đổi cho mọi thành phần. */
+@font-face { font-family: 'Baloo 2'; font-weight: 700; src: url(../assets/fonts/Baloo2-Bold.ttf) format('truetype'); font-display: block; }
+@font-face { font-family: 'Baloo 2'; font-weight: 800; src: url(../assets/fonts/Baloo2-ExtraBold.ttf) format('truetype'); font-display: block; }
+@font-face { font-family: 'Pangolin'; font-weight: 400; src: url(../assets/fonts/Pangolin-Regular.ttf) format('truetype'); font-display: block; }
+
+:root {
+  --u: 0.5px;
+
+  /* ── màu (Theme.cs) ── */
+  --muc: #2b2118;   /* mực nâu: mọi viền, chữ thường */
+  --muc2: #5a4636;  /* mực nhạt: chữ phụ */
+  --muc3: #8a7560;  /* mực mờ: chữ chú thích, nét đứt */
+  --giay: #fbf4e2;  /* giấy kem: nền trang */
+  --giay2: #f3e7c9; /* giấy sẫm 1: rãnh, ô trống */
+  --giay3: #e6d4a8; /* giấy sẫm 2: bụi mây, khối của nút giấy */
+  --kem: #fffaf0;   /* kem sáng: mặt thẻ, núm, chữ trên nền mực */
+  --do: #e8553f; --cam: #f39a2d; --vang: #f7c948; --la: #6cbf4f; --duong: #4a90d9; --tim: #9a6ad6; --hong: #f07fa6;
+  --nhan: #e8553f;  /* màu nhấn hiệu ứng: nêm, kim, dấu tích (đỏ cam) */
+  --bat: #5a9cdd;   /* trạng thái bật / phần đầy: nước của công tắc, chấm radio, phần đầy thanh trượt */
+  /* giấy pastel của thẻ nhóm (màn Cài đặt) và băng keo */
+  --the-lam: #def0fa; --the-la: #e6f5db; --the-vang: #fff5d6; --the-hong: #ffebed;
+  --keo-vang: rgba(255,236,170,.88); --keo-lam: rgba(170,214,255,.85); --keo-hong: rgba(255,190,214,.88); --keo-la: rgba(190,236,170,.88);
+  --mo: rgba(43,33,24,.55); /* nền tối sau hộp thoại */
+  --ban: #3a281d;   /* bàn gỗ ngoài khung */
+
+  /* ── viền mực: 3 bậc, không bậc nào khác ── */
+  --v-bam: calc(var(--u) * 6);    /* thứ bấm được: nút mọi cỡ, công tắc, núm, ô chọn, tab */
+  --v-khung: calc(var(--u) * 4);  /* khung chứa: thẻ giấy màu, hộp thoại, ô thông tin, rãnh thanh */
+  --v-chi: calc(var(--u) * 2.5);  /* chi tiết: gạch ngăn đứt, chỉ khâu, nét icon nhỏ */
+
+  /* ── vân sáp: vệt sáng chéo, chu kỳ 18 đơn vị, vệt 33 %, trắng 22 % (shader UIInkBoil) ── */
+  --sap: repeating-linear-gradient(35deg, rgba(255,255,255,.22) 0 calc(var(--u) * 5.94), transparent calc(var(--u) * 5.94) calc(var(--u) * 18));
+  --sap-toi: repeating-linear-gradient(35deg, rgba(0,0,0,.07) 0 calc(var(--u) * 3.96), transparent calc(var(--u) * 3.96) calc(var(--u) * 18));
+
+  --chu-tieu-de: 'Baloo 2', 'Segoe UI', sans-serif;
+  --chu-thuong: 'Pangolin', 'Segoe UI', sans-serif;
+}
+
+/* ───────── khung trang demo (giống bố cục trang của repo: tiêu đề, sân khấu, ghi chú) ───────── */
+html { overflow-x: clip; background: var(--ban); }
+body {
+  margin: 0; min-height: 100vh; color: var(--muc); overflow-x: clip;
+  font: 17px/1.5 var(--chu-thuong);
+  background-color: var(--giay);
+  background-image: linear-gradient(rgba(74,144,217,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(74,144,217,.10) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+main { width: min(760px, 100vw - 32px); margin: 0 auto; padding: 18px 0 80px; }
+a { color: var(--duong); }
+code { font: 14px/1.4 Consolas, monospace; background: var(--giay2); padding: 1px 5px; border-radius: 4px; }
+
+.thanh { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 0 14px; border-bottom: 2px dashed var(--muc3); font-size: 15px; }
+.thanh a.ve { font-family: var(--chu-tieu-de); font-weight: 800; text-decoration: none; color: var(--muc); }
+.thanh .gian { flex: 1; }
+.thanh label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; user-select: none; }
+
+h1 { margin: 22px 0 0; font: 800 34px/1.1 var(--chu-tieu-de); }
+.sub { margin: 4px 0 0; color: var(--muc2); }
+.trang-thai { display: inline-block; margin-left: 8px; padding: 0 10px; border: 2px solid var(--muc); border-radius: 999px; font: 700 14px/1.6 var(--chu-tieu-de); vertical-align: middle; background: var(--vang); }
+.trang-thai.duyet { background: var(--la); color: #fff; }
+.trang-thai.chua { background: var(--giay2); color: var(--muc3); }
+
+/* tiêu đề mục: băng keo có chữ, hơi nghiêng */
+h2 { position: relative; display: inline-block; margin: 40px 0 6px; padding: 2px 16px; font: 800 21px/1.4 var(--chu-tieu-de); transform: rotate(-1.2deg); background: rgba(255,236,170,.85); }
+h2.lam { background: rgba(170,214,255,.8); } h2.hong { background: rgba(255,190,214,.85); } h2.la { background: rgba(190,236,170,.85); }
+h3 { margin: 18px 0 4px; font: 700 18px/1.3 var(--chu-tieu-de); }
+p { margin: 6px 0; }
+.chu-thich { color: var(--muc2); font-size: 15px; }
+
+/* sân khấu: tờ giấy viền khung, chứa thành phần ở đúng cỡ game */
+.san { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: calc(var(--u) * 48) calc(var(--u) * 40);
+  min-height: calc(var(--u) * 300); padding: calc(var(--u) * 90) 16px; margin: 8px 0; background: var(--kem); border: var(--v-khung) solid var(--muc); border-radius: calc(var(--u) * 28); }
+.san.toi { background: var(--ban); }
+.o { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.o > small { color: var(--muc2); font-size: 13px; text-align: center; line-height: 1.3; }
+
+/* bảng thông số */
+table.bang { width: 100%; border-collapse: separate; border-spacing: 0; margin: 8px 0; background: var(--kem); border: var(--v-khung) solid var(--muc); border-radius: 10px; overflow: hidden; font-size: 15px; }
+.bang th, .bang td { padding: 6px 10px; text-align: left; vertical-align: top; border-bottom: 1.5px dashed rgba(43,33,24,.25); }
+.bang tr:last-child td { border-bottom: 0; }
+.bang th { font: 700 15px/1.3 var(--chu-tieu-de); background: var(--giay2); }
+.bang td.so { font-family: Consolas, monospace; font-size: 14px; white-space: nowrap; }
+.bang .tam { color: var(--do); font-weight: 700; }
+@media (max-width: 620px) { table.bang { display: block; overflow-x: auto; font-size: 14px; } }
+
+.mau-o { display: inline-block; width: 18px; height: 18px; border: 2px solid var(--muc); border-radius: 5px; vertical-align: -4px; margin-right: 6px; }
+button.nghe { font: 700 13px/1 var(--chu-tieu-de); padding: 4px 10px; border: 2px solid var(--muc); border-radius: 8px; background: var(--vang); color: var(--muc); cursor: pointer; }
+button.nghe:active { transform: translateY(1px); }
+
+/* dòng trong thẻ nhóm (như màn Cài đặt): icon + chữ bên trái, control bên phải, gạch đứt ngăn dòng (bậc viền chi tiết) */
+.poki-dong { display: flex; align-items: center; gap: calc(var(--u) * 20); min-height: calc(var(--u) * 116); padding: calc(var(--u) * 8) 0;
+  font: calc(var(--u) * 36)/1.25 var(--chu-thuong); color: var(--muc); }
+.poki-dong + .poki-dong { border-top: var(--v-chi) dashed rgba(43,33,24,.28); }
+.poki-dong > img { width: calc(var(--u) * 60); height: calc(var(--u) * 60); object-fit: contain; }
+.poki-dong > .gian { flex: 1; }
+
+.said { min-height: 1.5em; margin-top: 8px; font-size: 14px; color: var(--muc2); text-align: center; }
+ul.luat { margin: 6px 0; padding-left: 22px; } ul.luat li { margin: 3px 0; }

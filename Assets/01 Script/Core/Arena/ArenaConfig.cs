@@ -89,6 +89,11 @@ namespace PokiClash.Core
         public double thinkMin = 1.2, thinkMax = 3.2, pickMin = 0.5, pickMax = 1.6, slowChance = 0.12, slowMin = 5, slowMax = 11;
         // sân tập: lực chiến đội tập / đội mình (Yếu, Ngang, Mạnh)
         public double[] practice = { 0.85, 1.0, 1.15 };
+        // sàn lực chiến (người dùng chọn 2026-12-01 sau giả lập 500 người: ghép chỉ theo cúp thì người mạnh mà ít đánh, cúp thấp, thắng
+        // 85–95%): đội bot xếp hạng không yếu hơn powerFloor × lực chiến đội mình, thiếu thì bot lên cấp (người chơi bình thường ở cấp cao
+        // hơn). Vẫn chọn đối thủ theo cúp. Thắng rất dốc theo lực chiến (bot 80–100% lực chiến mình: vẫn thắng 87–99%) nên 0,8 gần như
+        // không tác dụng; 1,0: người chi nhiều còn thắng 67–78%, người không chi gần như không đổi (người dùng chốt 1,0). 0: tắt
+        public double powerFloor = 1.0;
         public List<ArenaTier> tiers = new List<ArenaTier>();
         public List<ArenaGift> daily = new List<ArenaGift>();
         public List<ArenaPlace> places = new List<ArenaPlace>();
@@ -223,6 +228,7 @@ namespace PokiClash.Core
                 c.botRateMax = J.Num(o, "botRateMax", c.botRateMax);
                 c.botSkew = J.Num(o, "botSkew", c.botSkew);
                 c.practice = Nums(o, "practice", c.practice);
+                c.powerFloor = J.Num(o, "powerFloor", c.powerFloor);
                 c.turnSeconds = Math.Max(5, J.Int(o, "turnSeconds", c.turnSeconds));
                 c.warnSeconds = J.Int(o, "warnSeconds", c.warnSeconds);
                 c.randomFirst = J.Bool(o, "randomFirst", c.randomFirst);

@@ -669,7 +669,13 @@ namespace PokiClash
                     string caption = atGate
                         ? Loc.F("{0}/{1} đá", s.evoStones, evoCost.stones) + (s.level < evoCost.level ? Loc.F(" · cấp {0}", evoCost.level) : "")
                         : Loc.F("cần {0} 5 sao", StarTier.Name(tier));
-                    p.evolution.ShowEvolve(tier + 1, caption, can, can, () => DoEvolve(hero));
+                    // đủ cấp mà thiếu đá (2026-12-01): nút vẫn bấm được (không nhịp phồng) để chào Gói Tiến Hóa đúng số đá còn thiếu
+                    bool shortStones = atGate && !can && Offers.EvoShort(s, d, id) > 0;
+                    p.evolution.ShowEvolve(tier + 1, caption, can || shortStones, can, () =>
+                    {
+                        if (Progress.CanEvolve(App.Save.Data, App.Data, id)) DoEvolve(hero);
+                        else EvoShortTap();
+                    });
                 }
                 else p.evolution.ShowEvolve(-1, "", false, false, null);
             }
@@ -743,6 +749,26 @@ namespace PokiClash
         }
 
         const float StarSize = 44; // cỡ sao cạnh tên tướng
+
+        // bấm Tiến hóa khi đủ cấp mà thiếu đá (người dùng chọn 2026-12-01 sau giả lập 500 người: đá tiến hóa là nút kẹt thật): chào Gói
+        // Tiến Hóa đúng số đá còn thiếu (bộ máy ưu đãi: trần popup chung, mỗi ngày một gói mới, còn hạn thì hiện lại); không chào được thì
+        // hỏi sang mục Trứng tướng của Cửa hàng (gói đá ngày, gói đá tuần)
+        void EvoShortTap()
+        {
+            var s = App.Save.Data;
+            var d = App.Data;
+            int need = Offers.EvoShort(s, d, id);
+            if (need <= 0) return;
+            if (OfferHost.ShowNow(new OfferCtx { e = OfferEvent.EvolveShort, hero = id }, bought =>
+                {
+                    if (!bought) return;
+                    onChange?.Invoke();
+                    Render(null);
+                }))
+                return;
+            App.Modals.Confirm(Loc.T("Thiếu đá tiến hóa"), Loc.F("Còn thiếu {0} đá tiến hóa. Xem gói đá ở Cửa hàng?", need), Loc.T("Cửa hàng"),
+                () => ShopPage.Open("eggs"), null, BtnColor.Green);
+        }
 
         // tiến hóa (nút trên thanh tiến hóa): đá + cấp, sang bậc sau, đổi hình
         void DoEvolve(HeroDef hero)

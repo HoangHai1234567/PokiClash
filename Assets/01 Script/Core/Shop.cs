@@ -39,6 +39,7 @@ namespace PokiClash.Core
         public Dictionary<string, int> dismiss = new Dictionary<string, int>();
         public Dictionary<string, double> dismissAt = new Dictionary<string, double>();
         public int autoDay, autoCount, muteDay = -1, flashDay, flashCount, nearDay = -1, seenZones = -1, seq;
+        public int evoDay = -1; // ngày đã chào Gói Tiến Hóa mới (mẫu "evo", 2026-12-01)
         public double lastAuto, lastBuy, lastAd, lastFlash, lastRelief, lastRefill;
         public int lossStage, lossStreak;
         public bool refillSeen; // đã gặp popup Hết bi lần nào chưa (lần đầu chỉ có quảng cáo và Cây bi)
@@ -853,7 +854,7 @@ namespace PokiClash.Core
                     }).ToList(),
                     ["dismiss"] = IntMap(b.dismiss), ["dismissAt"] = NumMap(b.dismissAt),
                     ["autoDay"] = b.autoDay, ["autoCount"] = b.autoCount, ["muteDay"] = b.muteDay, ["flashDay"] = b.flashDay, ["flashCount"] = b.flashCount,
-                    ["nearDay"] = b.nearDay, ["seenZones"] = b.seenZones, ["seq"] = b.seq,
+                    ["nearDay"] = b.nearDay, ["evoDay"] = b.evoDay, ["seenZones"] = b.seenZones, ["seq"] = b.seq,
                     ["lastAuto"] = b.lastAuto, ["lastBuy"] = b.lastBuy, ["lastAd"] = b.lastAd, ["lastFlash"] = b.lastFlash, ["lastRelief"] = b.lastRelief,
                     ["lastRefill"] = b.lastRefill, ["lossStage"] = b.lossStage, ["lossStreak"] = b.lossStreak, ["refillSeen"] = b.refillSeen,
                     ["seenOwned"] = b.seenOwned?.Cast<object>().ToList(), ["done"] = b.done.Cast<object>().ToList(),
@@ -911,6 +912,7 @@ namespace PokiClash.Core
                 b.flashDay = J.Int(bo, "flashDay");
                 b.flashCount = J.Int(bo, "flashCount");
                 b.nearDay = J.Int(bo, "nearDay", -1);
+                b.evoDay = J.Int(bo, "evoDay", -1);
                 b.seenZones = J.Int(bo, "seenZones", -1);
                 b.seq = J.Int(bo, "seq");
                 b.lastAuto = J.Num(bo, "lastAuto");

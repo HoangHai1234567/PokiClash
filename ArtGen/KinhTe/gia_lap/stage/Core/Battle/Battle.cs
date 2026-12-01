@@ -31,6 +31,10 @@ namespace PokiClash.Core
         public bool resumeTurn; // hộp chọn tướng thay xong thì: false = tiến trận, true = chạy tiếp lượt
         public int winner = -1;
         public int turns;
+        // bên đi trước mỗi hiệp: 0 người chơi (chốt 2026-10-31, mọi trận thường); Đảo Đấu Trường xếp hạng tung đồng xu (2026-11-30)
+        public int first;
+        // bù cho bên đi sau (đấu trường): lượt đầu của bên đi trước chỉ được openPicks lần chọn (0: như thường)
+        public int openPicks;
         public double[] dmgDealt = { 0, 0 };
         // trận hướng dẫn người mới (Tutorial.BattleFor): thẻ rút sẵn cho phe 0, máu phe 0 không xuống dưới script.floor. null = trận thường
         public BattleScript script;
@@ -77,6 +81,7 @@ namespace PokiClash.Core
                 idx = idx, side = side, hero = hero, level = m.level, star = m.star,
                 cardSkill = m.cardSkill, cardUlt = m.cardUlt, cardPassive = m.cardPassive, boss = m.boss,
                 evo = m.evo, form = m.evo ? 0 : hero.FormIndex(Cfg.formStars, m.star), partner = m.partner, trait = m.trait,
+                look = m.look, // dạng hiển thị: chỉ phần vẽ dùng, mô phỏng không đọc
                 maxHp = hp, hp = hp, atk = m.evo ? Js.Round(s.atk * k.atk) : s.atk, def = s.def, spd = s.spd,
                 mana = st != null ? Math.Min(Cfg.maxMana, st.mana) : 0, rage = st != null ? Math.Min(Cfg.maxRage, st.rage) : 0,
             };
@@ -214,8 +219,7 @@ namespace PokiClash.Core
                     return;
                 }
                 round++;
-                // người chơi luôn đi trước mỗi hiệp (chốt 2026-10-31)
-                const int first = 0;
+                // người chơi đi trước mỗi hiệp (chốt 2026-10-31), trừ khi trận đặt first (đấu trường tung đồng xu)
                 order = new[] { first, Other(first) };
                 step = 0;
                 Emit(new BattleEvent { t = EvType.Round, round = round, first = first });
@@ -226,6 +230,7 @@ namespace PokiClash.Core
         void BeginTurn(int s)
         {
             turn = EmptyTurn(s);
+            if (openPicks > 0 && round == 1 && s == first) turn.picksTotal = turn.picksLeft = Math.Min(turn.picksTotal, openPicks);
             turns++;
             Emit(new BattleEvent { t = EvType.Turn, side = s });
             var f = ActiveOf(s);
@@ -275,6 +280,7 @@ namespace PokiClash.Core
             CheckLow(f);
             RunPassive(f, PassiveTrigger.TurnStart);
             AddMana(f, Cfg.manaPerTurn, false);
+            AddRage(f, Cfg.ragePerTurn, false); // nộ đầu lượt (2026-12-01), như mana: choáng vẫn nhận, dự bị không nhận
             foreach (var o in sides[s].fighters)
                 if (o != f && !o.dead) o.mana = Math.Min(Cfg.maxMana, o.mana + BenchMana(s));
             if (f.Has(StatusId.Stun))

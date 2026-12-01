@@ -123,5 +123,22 @@ namespace PokiClash.Core
                 if (star == TierEnd(tf, cfg.formStars, k)) return true;
             return false;
         }
+
+        // ---------- dạng hiển thị (người dùng dặn 2026-11-30) ----------
+        // Tướng đã tiến hóa vẫn hiện được hình của bậc trước nếu người chơi thích (chạm mốc trên thanh tiến hóa của hộp chi tiết
+        // tướng): HeroProg.look = bậc + 1 của hình chọn, 0 = theo sao. Chỉ đổi phần vẽ (rig, chân dung, ảnh thẻ, mặt, thoại, cỡ và hạt
+        // chiêu trên sân theo dạng); chỉ số, sao, bậc, tên dòng vẫn theo sao thật. Bậc chưa tới thì không hiện (look cao hơn bậc đang ở
+        // coi như theo sao). Sao để vẽ bậc k là sao đầu bậc (TierStartStar): HeroDef.FormIndex ở sao đó là dạng mở đầu bậc.
+        public static int ShowStar(BalanceConfig cfg, HeroDef h, HeroProg p)
+        {
+            if (p == null) return 1;
+            int star = System.Math.Max(1, p.star);
+            if (p.look <= 0 || cfg == null || h == null) return star;
+            int k = p.look - 1;
+            return k < TierOf(cfg, h, star) ? TierStartStar(cfg, h, k) : star;
+        }
+
+        // bậc có hình đang hiện (0..Tiers − 1) theo dạng hiển thị đã chọn
+        public static int ShownTier(BalanceConfig cfg, HeroDef h, HeroProg p) => TierOf(cfg, h, ShowStar(cfg, h, p));
     }
 }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tab · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Tab <span class="trang-thai">đã sửa, chờ xem</span></h1>
+  <p class="sub">Chính cái tab nổi trượt sang tab bạn chọn, giãn dài ra theo tốc độ, rồi đáp xuống có 3 nêm bên trên, bụi ở phía nó đi tới và vạch tốc độ phía sau. Chuyển động lấy từ tabs của repo.</p>
+
+  <h2 class="lam">Hàng tab</h2>
+  <div class="san" style="flex-direction:column">
+    <poki-tab id="t1"><option>Tướng</option><option data-cham>Thẻ bài</option><option>Đá</option></poki-tab>
+    <poki-tab><option>Ngày</option><option>Tuần</option><option>Sự kiện</option><option>Mốc</option></poki-tab>
+    <p class="said" id="said"></p>
+  </div>
+  <p class="chu-thich">Bấm tab xa (Tướng → Đá) sẽ thấy tab nổi giãn dài hơn bấm tab kế bên. Phím mũi tên trái phải, Home, End cũng chuyển được. Tab có việc cần làm thì có chấm đỏ nhỏ (không số).</p>
+
+  <h2 class="la">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Quy định</th></tr>
+    <tr><td>Rãnh</td><td>giấy sẫm <code>#f3e7c9</code>, viền mực 6 (thứ bấm được), bo 24, cao 88, khối 8 ở đáy (giấy sẫm 2)</td></tr>
+    <tr><td>Tab đang chọn</td><td>tờ giấy kem nổi cao 20 trên rãnh, viền 6, không viền đáy, che mất khối (đang "được đè")</td></tr>
+    <tr><td>Chữ</td><td>Baloo 32; tab thường mực nhạt đậm 700, tab chọn mực đậm 800 và nhấc lên 7</td></tr>
+    <tr><td>Ngăn tab</td><td>nét 2,5 mực mờ 35 %</td></tr>
+    <tr><td>Lò xo</td><td class="so">trượt k 320 d 23 · bề rộng k 320 d 26 · nhấc k 420 d 13 · giãn thêm tối đa 46 × cỡ hiệu ứng</td></tr>
+    <tr><td>Tiếng</td><td><code>ui_card</code> lúc bấm</td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="tab.js"></script>
+<script src="../core/trang.js"></script>
+<script>document.querySelectorAll('poki-tab').forEach((t) => t.addEventListener('change', (e) => { document.getElementById('said').textContent = 'change: ' + e.detail.label; }));</script>
+</body>
+</html>

@@ -34,7 +34,7 @@ namespace PokiClash.Core
         public Elem elem; // hệ hợp (prod)
         public string output; // prod: balls, wood, ore, fish, stones, bread
         public double rate; // sản lượng gốc mỗi giờ của một tướng
-        public string need; // "ore": chỉ đặt trên mạch quặng; "stream": phải sát suối
+        public string need; // "ore": chỉ đặt trên mạch quặng; "water": phải sát hồ hoặc ô lát nước ("stream" cũ: như "water")
         public bool irrigable; // ăn cộng năng suất của giếng, cối nước, đất màu
         public int home = 1; // Nhà chính cấp mấy thì mở
         public int[] count = new int[0]; // số tối đa theo cấp Nhà (rỗng: 1; trang trí, đường không giới hạn)
@@ -60,7 +60,7 @@ namespace PokiClash.Core
         public string kind;
     }
 
-    // điểm cố định trên lưới: lake, stream, rock (chặn), ore (mạch quặng: chỉ Mỏ), fertile (đất màu)
+    // điểm cố định trên lưới: lake, rock (chặn), ore (mạch quặng: chỉ Mỏ), fertile (đất màu); stream (chặn) đã bỏ khỏi bản đồ 2026-11-30
     [Serializable]
     public class HomeFeature
     {

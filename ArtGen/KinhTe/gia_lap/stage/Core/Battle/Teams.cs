@@ -19,7 +19,16 @@ namespace PokiClash.Core
                 mods = h != null ? Potential.Mods(s, d, h) : null, // huy hiệu + tiềm năng
                 start = h != null ? Potential.Start(s, d, hero) : null,
                 partner = hero == s.starter,
+                look = LookOf(d, h, p),
             };
+        }
+
+        // sao để vẽ khác sao thật (người chơi chọn hình bậc trước, StarTier.ShowStar), 0 = vẽ theo sao
+        static int LookOf(GameData d, HeroDef h, HeroProg p)
+        {
+            if (d?.Cfg == null || h == null || p == null) return 0;
+            int show = StarTier.ShowStar(d.Cfg, h, p);
+            return show != p.star ? show : 0;
         }
 
         public static TeamSetup Player(SaveData s, IEnumerable<string> team = null, GameData d = null)
@@ -57,8 +66,9 @@ namespace PokiClash.Core
         // sao ứng với dạng thứ form của dòng (dạng 1 là sao 1, dạng sau ở mốc formStars)
         public static int FormStar(BalanceConfig cfg, int form) => form <= 0 ? 1 : cfg.formStars[System.Math.Min(form, cfg.formStars.Length) - 1];
 
-        // sao để vẽ tướng đang trên sân: boss tiến hóa theo dạng trong trận, còn lại theo sao
-        public static int LookStar(BalanceConfig cfg, Fighter f) => f.evo ? FormStar(cfg, f.form) : f.star;
+        // sao để vẽ tướng đang trên sân: boss tiến hóa theo dạng trong trận, tướng mình theo dạng hiển thị đã chọn (Fighter.look),
+        // còn lại theo sao
+        public static int LookStar(BalanceConfig cfg, Fighter f) => f.evo ? FormStar(cfg, f.form) : f.look > 0 ? f.look : f.star;
 
         // tướng chính của ải (đứng trên nút ải ở màn đảo; chép stageLead): boss, không có thì địch cấp cao nhất, bằng cấp thì độ hiếm
         // cao hơn

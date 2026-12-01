@@ -85,6 +85,10 @@ namespace PokiClash
         bool locked; // ải đảo chưa mở: chỉ xem
         bool badgeReplay; // Đền Huy Hiệu: đánh lại trận đã thắng (chỉ lấy sao)
         int foePower;
+        TeamSetup foeTeam; // đội địch (khắc hệ ở dòng lực chiến)
+        bool lowLevel; // thiếu cấp so với địch
+        string levelWarn; // câu cảnh báo thiếu cấp (null: đủ cấp)
+        float wSize0; // cỡ chữ gốc của ô cảnh báo
 
         const float FoePad = 12, FoeGap = 10; // lề trong khung đối thủ, khe giữa các hàng
         const float FoeTitleH = 40; // cao đầu mục đối thủ một dòng (LayoutElement trong prefab)
@@ -129,13 +133,16 @@ namespace PokiClash
 
             // cấp địch là cấp người chơi cần có (thang cấp 200, 2026-11-04): thiếu 3 cấp thì cửa ải còn khoảng 1/4 trận thắng,
             // thiếu 6 cấp thì ải khó gần như không qua
-            p.warn.SetActive(!locked && s.level < maxLv - 2);
-            p.warnText.text = Loc.F("Địch cấp {0}, bạn cấp {1}: nên lên thêm cấp", maxLv, s.level);
+            lowLevel = !locked && s.level < maxLv - 2;
+            levelWarn = lowLevel ? Loc.F("Địch cấp {0}, bạn cấp {1}: nên lên thêm cấp", maxLv, s.level) : null;
+            p.warn.SetActive(lowLevel);
+            p.warnText.text = levelWarn ?? "";
 
             // đối thủ, mỗi con kèm chỉ số khi vào trận; tướng tiến hóa trong trận (ải tướng, boss) chỉ hiện dạng đầu, lực chiến tính cả
             // dòng (như số "Địch" ở dòng lực chiến)
             Clear(p.foes);
             var enemy = Teams.Enemy(st, d);
+            foeTeam = enemy;
             foePower = TeamPower.Of(d.Cfg, d, enemy);
             var evo = st.enemies.Any(e => e.evo && d.Hero(e.hero).forms.Length > 1);
             var foes = enemy.members;
@@ -225,7 +232,7 @@ namespace PokiClash
                     Loc.F("{0} bị hệ {1} khắc: đánh ×0,75, chịu đòn ×1,5. Chạm ô để đổi sang tướng hệ {2}.", d.Hero(team[weak]).name,
                         Elements.Name(lead.elem), Elements.Name(Progress.CounterOf(lead.elem))), 8))
                 return;
-            if (p.warn && p.warn.activeSelf && Guide.Hint(Tutorial.Underlevel, "prep.warn", Loc.T("Lên cấp ở Máy Bi, hoặc đánh ải dễ ở đảo khác.")))
+            if (lowLevel && p.warn && p.warn.activeSelf && Guide.Hint(Tutorial.Underlevel, "prep.warn", Loc.T("Lên cấp ở Máy Bi, hoặc đánh ải dễ ở đảo khác.")))
                 return;
             if (evo && Guide.Note(Tutorial.EvoFoe, "prep.foes", Loc.T("Địch này tiến hóa khi gục: đánh tiếp tới dạng cuối."), 4.5f))
                 return;
@@ -360,19 +367,45 @@ namespace PokiClash
 
         public static Rarity ChestRarity(SlotKind k) => k == SlotKind.ChestGold ? Rarity.Legend : k == SlotKind.ChestSilver ? Rarity.Rare : Rarity.Common;
 
-        // lực chiến đội đang chọn so với địch: nhãn mức khó theo tỉ lệ
+        // lực chiến đội đang chọn so với địch: nhãn mức khó theo tỉ lệ, có tính khắc hệ (2026-12-02: Kim 50k gặp Hỏa 36k ghi "Dễ" mà máy tự
+        // đánh 1 đấu 1 chỉ thắng khoảng 50%; khắc hệ quy ra hệ số lực chiến TeamPower.ElemFactor). Bị khắc thì ô cảnh báo ghi rõ thiệt bao
+        // nhiêu và hệ nên mang
         void ShowPower()
         {
-            if (!power.root) return;
             var d = App.Data;
-            int mine = TeamPower.Of(d.Cfg, d, Teams.Player(App.Save.Data, team, d));
+            var s = App.Save.Data;
+            var mineTeam = Teams.Player(s, team, d);
+            double ef = foeTeam != null && team.Count > 0 ? TeamPower.ElemFactor(d.Cfg, d, mineTeam, foeTeam) : 1;
+            ElemWarn(ef);
+            if (!power.root) return;
+            int mine = TeamPower.Of(d.Cfg, d, mineTeam);
             power.foe.text = NumFmt.Short(foePower);
             power.mine.text = NumFmt.Short(mine);
-            double r = foePower > 0 ? mine / (double)foePower : 9;
+            double r = foePower > 0 ? mine * ef / foePower : 9;
             var (label, color) = r >= 1.25 ? (Loc.T("Dễ"), Theme.Green) : r >= 0.95 ? (Loc.T("Vừa"), Theme.Yellow) : r >= 0.75 ? (Loc.T("Khó"), Theme.Orange) : (Loc.T("Rất khó"), Theme.Red);
             power.verdict.text = label;
             power.verdictBg.color = color;
             power.mine.color = r >= 0.95 ? Theme.GreenD : Theme.RedD;
+        }
+
+        // ô cảnh báo: thiếu cấp (đặt ở Show) và bị khắc hệ (theo đội đang chọn)
+        void ElemWarn(double ef)
+        {
+            if (!p.warn) return;
+            string elem = null;
+            if (!locked && ef < 0.95 && leadEnemy != null)
+                elem = Loc.F("Bị hệ {0} khắc: chịu ×1,5, đánh ×0,75 (như −{1}% lực chiến). Nên mang hệ {2}.",
+                    Elements.Name(leadEnemy.elem), Mathf.RoundToInt((float)((1 - ef) * 100)), Elements.Name(Progress.CounterOf(leadEnemy.elem)));
+            string text = levelWarn == null ? elem : elem == null ? levelWarn : levelWarn + "\n" + elem;
+            p.warn.SetActive(text != null);
+            if (!p.warnText) return;
+            p.warnText.text = text ?? "";
+            // hai câu (thiếu cấp + khắc hệ) thì co chữ cho vừa ô (prefab cỡ 28, không tự co)
+            if (wSize0 <= 0) wSize0 = p.warnText.fontSize;
+            p.warnText.enableAutoSizing = elem != null;
+            p.warnText.fontSizeMax = wSize0;
+            p.warnText.fontSizeMin = Mathf.Min(wSize0, 18);
+            if (elem == null) p.warnText.fontSize = wSize0;
         }
 
         // đội hình: ô đã mở chạm để mở bể tướng, ô khoá ghi điều kiện mở

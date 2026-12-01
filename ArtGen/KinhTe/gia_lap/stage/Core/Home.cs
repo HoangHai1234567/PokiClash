@@ -60,13 +60,14 @@ namespace PokiClash.Core
 
     public enum HomeErr
     {
-        Ok, NotFound, OutOfMap, Locked, Blocked, Overlap, NeedOre, NeedStream, HomeLevel, PlayerLevel, Count, Cost, Builder, Busy,
+        Ok, NotFound, OutOfMap, Locked, Blocked, Overlap, NeedOre, NeedWater, HomeLevel, PlayerLevel, Count, Cost, Builder, Busy,
         MaxLevel, NotAdjacent, Slot, HeroBusy, TotalSlots, BallSlots,
     }
 
     public sealed class HomeYield
     {
         public int balls, wood, ore, evo, stones, bread;
+        public bool bagFull; // bi còn nằm lại vì túi bi đầy (BallBag)
         public List<Reward> other = new List<Reward>(); // câu cá: thẻ, kinh nghiệm
         public List<string> deco = new List<string>(); // câu cá: cúp
         public bool Any => balls + wood + ore + evo + stones + bread > 0 || other.Count > 0 || deco.Count > 0;
@@ -186,7 +187,8 @@ namespace PokiClash.Core
         {
             var f = s.farm;
             if (f == null) return;
-            Farm.Harvest(s, d, now); // bi đang tích của trang trại về túi
+            Farm.Harvest(s, d, now); // bi đang tích của trang trại về túi, tới đầy (BallBag)
+            int left = f.spots.Sum(sp => (int)Math.Floor(sp.stock + 1e-9)); // phần túi không chứa nổi: nằm lại ở công trình ra bi
             var h = s.home;
             for (int i = 0; i < f.spots.Count && i < d.Cfg.farm.spots.Count; i++)
             {
@@ -206,7 +208,31 @@ namespace PokiClash.Core
             }
             foreach (var kv in f.rest) h.rest[kv.Key] = kv.Value;
             h.boostUntil = f.boostUntil;
+            if (left > 0)
+            {
+                // quét Nhà 2026-11-28: trước đây phần này mất khi farm = null (túi bi có trần từ 2026-11-27)
+                var keep = h.buildings.FirstOrDefault(x => Def(d.Cfg, x.def)?.output == "balls" && x.slots.Count > 0);
+                if (keep != null) keep.slots[0].stock += left;
+                else s.balls += left;
+            }
             s.farm = null;
+        }
+
+        // tướng trong ô công trình hoặc đang nghỉ mà không còn trong dữ liệu (đã bỏ / gộp, bản lưu cũ): bỏ khỏi ô, đồ đang tích giữ lại.
+        // Gọi sau FillMissingHeroes lúc đọc bản lưu (quét Nhà 2026-11-28: Rate, Hours, hộp chọn tướng văng lỗi với id lạ)
+        public static void DropUnknownHeroes(SaveData s, GameData d)
+        {
+            var h = s.home;
+            if (h == null) return;
+            bool Known(string id) => d.Hero(id) != null && s.Hero(id) != null;
+            foreach (var b in h.buildings)
+            foreach (var sl in b.slots)
+                if (sl.hero != null && !Known(sl.hero))
+                {
+                    sl.hero = null;
+                    sl.energy = 0;
+                }
+            foreach (var k in h.rest.Keys.Where(k => !Known(k)).ToList()) h.rest.Remove(k);
         }
 
         // bản lưu của lưới khác (đảo 48 x 48 trước 2026-11-19): ô rừng giữ chỉ số (vẫn 6 x 6), công trình dời theo tâm nhân tỉ lệ, ô lát
@@ -324,9 +350,12 @@ namespace PokiClash.Core
                 if (TileBlocks(h, c, x, y)) return HomeErr.Blocked; // ô lát nước
                 if (At(h, d.Cfg, x, y, ignore) != null) return HomeErr.Overlap;
             }
-            if (df.need == "stream" && !NextToStream(c, gx, gy, n)) return HomeErr.NeedStream;
+            if (NeedsWater(df) && !NextToWater(h, c, gx, gy, n)) return HomeErr.NeedWater;
             return HomeErr.Ok;
         }
+
+        // công trình phải sát nước (Cối nước). "stream" là tên cũ: suối đã bỏ khỏi bản đồ (người dùng 2026-11-30), số liệu cũ vẫn hiểu
+        public static bool NeedsWater(HomeBuildingDef df) => df != null && (df.need == "water" || df.need == "stream");
 
         // quái đi được (màn Nhà cho tướng rảnh đi lang thang): ô rừng đã mở, không công trình, không hồ, suối, đá, không ô lát nước
         public static bool Walkable(HomeState h, BalanceConfig cfg, int gx, int gy)
@@ -335,13 +364,17 @@ namespace PokiClash.Core
             return InMap(c, gx, gy) && LotOpenAt(h, c, gx, gy) && !Blocks(FeatureAt(c, gx, gy)) && !TileBlocks(h, c, gx, gy) && At(h, cfg, gx, gy) == null;
         }
 
-        static bool NextToStream(HomeConfig c, int gx, int gy, int n)
+        // sát nước: một ô vòng ngoài chân thoi là hồ (hay suối của số liệu cũ) hoặc thuộc ô lát nước (người chơi tự lát được)
+        static bool NextToWater(HomeState h, HomeConfig c, int gx, int gy, int n)
         {
+            int t = Math.Max(1, c.tile);
             for (int x = gx - 1; x <= gx + n; x++)
             for (int y = gy - 1; y <= gy + n; y++)
             {
                 bool inside = x >= gx && x < gx + n && y >= gy && y < gy + n;
-                if (!inside && FeatureAt(c, x, y)?.kind == "stream") return true;
+                if (inside || !InMap(c, x, y)) continue;
+                var k = FeatureAt(c, x, y)?.kind;
+                if (k == "lake" || k == "stream" || TileAt(h, c, x / t, y / t) == "water") return true;
             }
             return false;
         }
@@ -893,7 +926,7 @@ namespace PokiClash.Core
             Tick(s, d, now);
             var y = new HomeYield();
             var b = Find(s.home, id);
-            if (b != null) Collect(s, d, b, y);
+            if (b != null) Collect(s, d, b, y, now);
             return y;
         }
 
@@ -901,14 +934,14 @@ namespace PokiClash.Core
         {
             Tick(s, d, now);
             var y = new HomeYield();
-            foreach (var b in s.home.buildings) Collect(s, d, b, y);
+            foreach (var b in s.home.buildings) Collect(s, d, b, y, now);
             return y;
         }
 
         // đồ đang tích (phần nguyên) của công trình b
         public static int Stock(HomeBuilding b) => b.slots.Sum(sl => (int)Math.Floor(sl.stock + 1e-9));
 
-        static void Collect(SaveData s, GameData d, HomeBuilding b, HomeYield y)
+        static void Collect(SaveData s, GameData d, HomeBuilding b, HomeYield y, double now)
         {
             var df = Def(d.Cfg, b.def);
             if (df.kind != "prod") return;
@@ -919,6 +952,13 @@ namespace PokiClash.Core
                 if (df.output == "wood") n = Math.Min(n, (int)Math.Floor(WoodCap(h, d.Cfg) - h.wood));
                 else if (df.output == "ore") n = Math.Min(n, (int)Math.Floor(OreCap(h, d.Cfg) - h.ore));
                 else if (df.output == "bread") n = Math.Min(n, d.Cfg.home.breadCap - h.bread);
+                else if (df.output == "balls")
+                {
+                    // túi bi: chỉ lấy tới đầy, phần thừa nằm lại công trình
+                    int room = BallBag.Room(s, d.Cfg, now);
+                    if (n > room) y.bagFull = true;
+                    n = Math.Min(n, room);
+                }
                 if (n <= 0) continue;
                 sl.stock -= n;
                 switch (df.output)

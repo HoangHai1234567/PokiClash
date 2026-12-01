@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sao, nhãn, chấm đỏ · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Sao, nhãn, chấm đỏ <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Sao sáng lần lượt, mỗi sao nảy vào có xoay. Sao cuối có quạt nêm và chữ POP!; đủ sao thì thêm sao nổ phía sau. Nhãn hệ và nhãn độ hiếm chỉ để xem nên viền 4, không có khối.</p>
+
+  <h2 class="la">Sao</h2>
+  <div class="san" style="flex-direction:column">
+    <poki-sao id="kq" max="3" co="to"></poki-sao>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+      <poki-nut mau="la" co="ti" id="s2">Thắng 2 sao</poki-nut><poki-nut mau="la" co="ti" id="s3">Thắng 3 sao</poki-nut>
+    </div>
+    <poki-sao max="5" value="3" co="vua" chon></poki-sao>
+    <small class="chu-thich">hàng 5 sao bên trên bấm chọn được (như rating của repo)</small>
+  </div>
+  <p class="chu-thich">Kết quả trận: mỗi sao cách 0,28 giây, tiếng "chọn" cao dần theo từng sao. Bấm chọn: cách 0,06 giây như repo.</p>
+
+  <h2 class="lam">Nhãn hệ, nhãn độ hiếm</h2>
+  <div class="san">
+    <poki-nhan he="thuy"></poki-nhan><poki-nhan he="hoa"></poki-nhan><poki-nhan he="moc"></poki-nhan><poki-nhan he="kim"></poki-nhan><poki-nhan he="tho"></poki-nhan>
+  </div>
+  <div class="san">
+    <poki-nhan hiem="thuong"></poki-nhan><poki-nhan hiem="kha"></poki-nhan><poki-nhan hiem="hiem"></poki-nhan><poki-nhan hiem="su_thi"></poki-nhan><poki-nhan hiem="huyen_thoai"></poki-nhan>
+  </div>
+
+  <h2 class="hong">Chấm đỏ</h2>
+  <div class="san"><poki-cham so="3"></poki-cham><poki-cham so="!"></poki-cham><poki-cham so="12"></poki-cham></div>
+
+  <h2>Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Quy định</th></tr>
+    <tr><td>Sao</td><td>sao sticker của game (<code>star</code>, <code>starOff</code>); cỡ 84 / 60 / 40 / 30; cách nhau 8 % cỡ; nảy từ 0,35 (k 560 d 12), xoay −34°</td></tr>
+    <tr><td>Hiệu ứng sao</td><td>mỗi sao phụt bụi nhỏ; sao cuối 9 nêm, POP!, lấp lánh sau 0,3 giây; đủ sao thêm sao nổ phía sau và 6 mảnh</td></tr>
+    <tr><td>Nhãn</td><td>viên cao 50, viền 4, vân sáp, chữ Baloo 26 trắng viền mực 4; nhãn hệ có icon 62 lấn mép trái 18</td></tr>
+    <tr><td>Màu</td><td>hệ: Thủy <code>#4a90d9</code>, Hỏa <code>#e8553f</code>, Mộc <code>#6cbf4f</code>, Kim <code>#b8c4cf</code>, Thổ <code>#e2a93b</code>; độ hiếm theo <code>Elements.RarityColor</code></td></tr>
+    <tr><td>Chấm đỏ</td><td>cao 46, viền 4, đỏ có vân sáp, số Baloo 28 trắng viền mực 4, thở 1 → 1,12 trong 1,1 giây</td></tr>
+    <tr><td>Tiếng</td><td>mỗi sao <code>ui_pick</code>, cao độ 1 → 1,12 → 1,24</td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="../nut/nut.js"></script>
+<script src="sao.js"></script>
+<script src="../core/trang.js"></script>
+<script>
+const kq = document.getElementById('kq');
+document.getElementById('s2').addEventListener('click', () => kq.hien(2));
+document.getElementById('s3').addEventListener('click', () => kq.hien(3));
+</script>
+</body>
+</html>

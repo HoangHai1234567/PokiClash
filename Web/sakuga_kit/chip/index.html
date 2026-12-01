@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chip tài nguyên · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+<style> .nut-hang { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; } </style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Chip tài nguyên, huy hiệu cấp <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Viên giấy có icon to lấn ra mép trái. Khi nhận thêm thì số đếm chạy rồi chip nảy, chữ "+n" bay lên rồi co nhỏ đi. Huy hiệu cấp có vòng XP; đầy vòng thì lên cấp với BAM!.</p>
+
+  <h2 class="lam">Chip</h2>
+  <div class="san">
+    <poki-chip id="bi" icon="ball" so="1250" cong></poki-chip>
+    <poki-chip id="da" icon="shard" so="38"></poki-chip>
+    <poki-chip icon="exp" so="12400"></poki-chip>
+    <div class="nut-hang"><poki-nut mau="vang" co="ti" id="them-bi">+120 bi</poki-nut><poki-nut mau="duong" co="ti" id="them-da">+5 đá</poki-nut><poki-nut mau="do" co="ti" id="tieu-bi">−300 bi</poki-nut></div>
+  </div>
+
+  <h2 class="la">Huy hiệu cấp</h2>
+  <div class="san">
+    <poki-cap id="cap" so="12" xp="0.55"></poki-cap>
+    <div class="nut-hang"><poki-nut mau="tim" co="ti" id="them-xp">+25 % XP</poki-nut></div>
+  </div>
+
+  <h2 class="hong">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Chip</th><th>Huy hiệu cấp</th></tr>
+    <tr><td>Hình</td><td>viên kem cao 64, rộng tối thiểu 210, viền 4, không khối</td><td>tròn 132, vòng XP dày 16 trên rãnh giấy sẫm, lõi kem viền 4</td></tr>
+    <tr><td>Icon / số</td><td>icon sticker 88 lấn mép trái 26; số Baloo 36, ngăn nghìn bằng dấu chấm</td><td>chữ "Cấp" Baloo 20 mực nhạt, số Baloo 46</td></tr>
+    <tr><td>Nút mua thêm</td><td>nút tròn xanh lá cỡ tí "+" lấn mép phải 26</td><td>—</td></tr>
+    <tr><td>Khi đổi</td><td>số chạy trên lò xo k 70 d 16; xong thì chip nảy 1,18 (k 500 d 13) + 3 nêm; "+n" bay lên 60 rồi co nhỏ</td><td>vòng chạy k 90 d 15; đầy: số nảy 1,6 có xoay, sao nổ, 9 mảnh, BAM!, lấp lánh, bụi hai bên; phần dư chạy tiếp</td></tr>
+    <tr><td>Tiếng</td><td>không (thưởng bay tới ô chứa đã kêu <code>ui_pick</code>)</td><td>lên cấp: <code>ui_bam</code></td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="../nut/nut.js"></script>
+<script src="chip.js"></script>
+<script src="../core/trang.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+$('them-bi').addEventListener('click', () => $('bi').them(120));
+$('them-da').addEventListener('click', () => $('da').them(5));
+$('tieu-bi').addEventListener('click', () => $('bi').them(-300));
+$('them-xp').addEventListener('click', () => $('cap').them(0.25));
+</script>
+</body>
+</html>

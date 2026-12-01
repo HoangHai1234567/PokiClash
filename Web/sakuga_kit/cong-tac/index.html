@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công tắc · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Công tắc <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Cú lật là một đoạn vẽ tay 43 khung, không phải mô phỏng. Bật: núm lướt sang kéo vệt rách, đập vào đầu rãnh, tung vương miện nước, rãnh ngập nước rồi lắng có lấp lánh. Tắt: phát ngược đoạn lướt. Đây là bản đang chạy ở màn Cài đặt, giữ nguyên.</p>
+
+  <h2 class="lam">Công tắc</h2>
+  <div class="san" style="gap:calc(var(--u)*80)">
+    <div class="o"><poki-cong-tac></poki-cong-tac><small>tắt</small></div>
+    <div class="o"><poki-cong-tac checked></poki-cong-tac><small>bật</small></div>
+    <div class="o"><poki-cong-tac disabled></poki-cong-tac><small>khoá (bấm thì lắc)</small></div>
+  </div>
+  <p class="chu-thich">Bật Chậm ×4 ở thanh trên để xem từng khung. Rung máy ở khung 13 (lúc núm đập đầu rãnh).</p>
+
+  <h2 class="la">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Quy định</th></tr>
+    <tr><td>Cỡ nút</td><td class="so">173 × 86 (repo 108 × 54 px × 1,6)</td></tr>
+    <tr><td>Tranh</td><td class="so">240 × 260, tâm nút cách mép trên tranh 185; tràn ra ngoài nút, không bắt chạm</td></tr>
+    <tr><td>Khung</td><td>43 khung, 30 khung / giây; bật chạy 0 → 42, tắt chạy 11 → 0</td></tr>
+    <tr><td>Màu</td><td>mực nâu, rãnh giấy sẫm, nước xanh <code>#5a9cdd</code> (màu "bật" của cả bộ), chữ CLICK! cam</td></tr>
+    <tr><td>Viền</td><td>vẽ sẵn trong tranh, dày tương đương 6 (thứ bấm được)</td></tr>
+    <tr><td>Khoá</td><td>tranh xám đi, bấm thì lắc + tiếng lỗi, không đổi trạng thái</td></tr>
+    <tr><td>Tiếng</td><td><code>ui_toggle</code></td></tr>
+    <tr><td>Trong Unity</td><td>đã có: <code>SakugaToggle</code>, prefab <code>Kit/SakugaCongTac</code>; chỉ cần thêm trạng thái khoá</td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="cong-tac.js"></script>
+<script src="../core/trang.js"></script>
+</body>
+</html>

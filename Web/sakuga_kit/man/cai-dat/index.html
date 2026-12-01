@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn Cài đặt · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../../core/kit.css">
+<style>
+  /* khung máy: đúng khung 1080 của game, trên mặt bàn gỗ */
+  .may { position: relative; width: calc(var(--u) * 1080); margin: 10px auto 0; padding: calc(var(--u) * 150) calc(var(--u) * 50) calc(var(--u) * 60); border-radius: 14px; overflow: hidden;
+    background: repeating-linear-gradient(90deg, #8a5a37 0 calc(var(--u) * 176), #7c5031 calc(var(--u) * 176) calc(var(--u) * 180)); }
+  .may > .ve { position: absolute; left: calc(var(--u) * 36); top: calc(var(--u) * 34); }
+  .to { position: relative; padding: calc(var(--u) * 150) calc(var(--u) * 44) calc(var(--u) * 50); background-color: var(--kem);
+    background-image: linear-gradient(rgba(74,144,217,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(74,144,217,.12) 1px, transparent 1px); background-size: calc(var(--u) * 40) calc(var(--u) * 40);
+    border: var(--v-khung) solid var(--muc); border-radius: calc(var(--u) * 28) calc(var(--u) * 26) calc(var(--u) * 29) calc(var(--u) * 27); }
+  .to > .chi { position: absolute; inset: calc(var(--u) * 14); border: var(--v-chi) dashed rgba(43,33,24,.3); border-radius: calc(var(--u) * 18); pointer-events: none; }
+  .to > .keo { position: absolute; left: 16%; right: 16%; top: calc(var(--u) * 26); height: calc(var(--u) * 48); background: var(--keo-vang); transform: rotate(-1.2deg);
+    clip-path: polygon(0 8%, 3% 0, 97% 4%, 100% 14%, 98% 30%, 100% 50%, 97% 70%, 100% 88%, 97% 100%, 3% 96%, 0 84%, 2% 66%, 0 48%, 3% 30%); }
+  .tieu-de { position: absolute; left: 0; right: 0; top: calc(var(--u) * 52); margin: 0; text-align: center; font: 800 calc(var(--u) * 72)/1.1 var(--chu-tieu-de); color: #fff;
+    -webkit-text-stroke: calc(var(--u) * 12) var(--muc); paint-order: stroke fill; }
+  .nhom { display: grid; gap: calc(var(--u) * 44); }
+  .ngon-ngu { display: flex; align-items: center; gap: calc(var(--u) * 20); min-height: calc(var(--u) * 150); font: calc(var(--u) * 36)/1.25 var(--chu-thuong); }
+  .ngon-ngu img { width: calc(var(--u) * 60); }
+  h3.muc { margin: calc(var(--u) * 70) 0 calc(var(--u) * 10); text-align: center; font: 800 calc(var(--u) * 56)/1.1 var(--chu-tieu-de); color: #fff; -webkit-text-stroke: calc(var(--u) * 12) var(--muc); paint-order: stroke fill; }
+  .phu { margin: 0; text-align: center; font: calc(var(--u) * 28)/1.4 var(--chu-thuong); color: var(--muc2); }
+  .giua { display: flex; justify-content: center; margin-top: calc(var(--u) * 50); }
+  .ban { margin: calc(var(--u) * 40) 0 0; text-align: center; font: calc(var(--u) * 26)/1 var(--chu-thuong); color: var(--muc3); }
+  .thong-bao { position: absolute; left: 50%; top: calc(var(--u) * 40); translate: -50% 0; z-index: 5; }
+  .so-sanh { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .so-sanh img { width: 100%; border: 3px solid var(--muc); border-radius: 10px; }
+  @media (max-width: 700px) { .so-sanh { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../../"></div>
+  <h1>Màn Cài đặt <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Màn gốc của style, dựng lại hoàn toàn bằng các thành phần chuẩn: tờ giấy hộp thoại, thẻ nhóm, công tắc, thanh trượt, radio, nút, thông báo, hộp xác nhận. Khung máy đúng tỉ lệ 1080 của game.</p>
+
+  <div class="may">
+    <poki-nut class="ve" tron icon="back" mau="giay" co="nho"></poki-nut>
+    <poki-thong-bao class="thong-bao" id="tb"></poki-thong-bao>
+    <div class="to">
+      <span class="chi"></span><span class="keo"></span><h2 class="tieu-de">Cài đặt</h2>
+      <div class="nhom">
+        <poki-khung mau="lam" keo="lam">
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_loa.png" alt=""><span>Âm thanh</span><span class="gian"></span><poki-cong-tac id="am" checked></poki-cong-tac></div>
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_nhac.png" alt=""><span>Nhạc</span><span class="gian"></span><poki-thanh-truot value="100" rong="340" label="Nhạc"></poki-thanh-truot></div>
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_chuong.png" alt=""><span>Tiếng động</span><span class="gian"></span><poki-thanh-truot value="100" rong="340" label="Tiếng động"></poki-thanh-truot></div>
+        </poki-khung>
+        <poki-khung mau="la" keo="la" keo-cho="phai">
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_rung.png" alt=""><span>Rung</span><span class="gian"></span><poki-cong-tac checked></poki-cong-tac></div>
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_mat.png" alt=""><span>Giảm nhấp nháy</span><span class="gian"></span><poki-cong-tac></poki-cong-tac></div>
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_den.png" alt=""><span>Gợi ý trong trận</span><span class="gian"></span><poki-cong-tac checked></poki-cong-tac></div>
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_tau.png" alt=""><span>Bỏ qua đi tàu</span><span class="gian"></span><poki-cong-tac></poki-cong-tac></div>
+        </poki-khung>
+        <poki-khung mau="vang" keo="vang">
+          <div class="ngon-ngu"><img src="../../assets/icon/cd/icon_cd_ngon_ngu.png" alt=""><span>Ngôn ngữ</span><span class="gian" style="flex:1"></span>
+            <poki-radio id="nn" label="Ngôn ngữ"><option value="vi" selected>Tiếng Việt</option><option value="en">English</option></poki-radio></div>
+        </poki-khung>
+        <poki-khung mau="hong" keo="hong" keo-cho="phai">
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_sach.png" alt=""><span>Cách chơi</span><span class="gian"></span><poki-nut mau="duong" co="nho">Xem</poki-nut></div>
+          <div class="poki-dong"><img src="../../assets/icon/cd/icon_cd_cuon.png" alt=""><span>Cốt truyện mở đầu</span><span class="gian"></span><poki-nut mau="duong" co="nho">Xem</poki-nut></div>
+        </poki-khung>
+      </div>
+      <h3 class="muc">Gói hỗ trợ</h3>
+      <p class="phu">Không bán bi, đá tiềm năng hay lượt quay máy bi.</p>
+      <div class="giua"><poki-nut mau="do" co="vua" id="xoa">Xoá dữ liệu</poki-nut></div>
+      <p class="ban">PokiClash · bản lưu v3 · 0.1.0</p>
+    </div>
+  </div>
+
+  <poki-hop id="hop-xoa" tieu-de="Xoá dữ liệu?" rong="820">
+    <p style="text-align:center;margin:0">Toàn bộ tướng, thẻ và bi sẽ mất, không lấy lại được.</p>
+    <div slot="chan"><poki-nut mau="giay" id="de-sau">Để sau</poki-nut> <poki-nut mau="do" id="xoa-het">Xoá hết</poki-nut></div>
+  </poki-hop>
+
+  <h2 class="lam">So với màn hiện tại trong game</h2>
+  <div class="so-sanh">
+    <div><img src="../../assets/so-sanh/cai_dat_game.png" alt="Màn Cài đặt hiện tại trong game"><p class="chu-thich">Hiện tại (ảnh chụp trong Unity, 2026-11-29)</p></div>
+    <ul class="luat">
+      <li>Viền thẻ nhóm: đang là nâu nhạt <code>#726556</code> dày ~3, đổi thành mực <code>#2b2118</code> dày 4 như mọi khung chứa.</li>
+      <li>Nút XEM: đang viết hoa, viền 3,75; đổi thành "Xem" (không viết hoa toàn bộ), viền 6, có khối mỏng.</li>
+      <li>Nút Xoá dữ liệu: đang dải tối 35 %; đổi sang khối mỏng, và bấm vào thì mở hộp xác nhận (2 nút Để sau / Xoá hết) chứ không xoá ngay.</li>
+      <li>Radio Ngôn ngữ: đang chưa có chấm bật nào; thêm chấm xanh màu bật cho lựa chọn đang dùng.</li>
+      <li>Thanh trượt: rãnh viền 4, phần đầy màu bật; giữ nguyên chuyển động đang có.</li>
+      <li>Thêm nút quay lại tròn ở góc trên trái trên mặt bàn (như các màn bên trong khác).</li>
+      <li>Bật / tắt, đổi ngôn ngữ thì giấy nhớ "Đã lưu" lao vào ở mép trên.</li>
+    </ul>
+  </div>
+</main>
+<script src="../../core/poki-core.js"></script>
+<script src="../../core/am.js"></script>
+<script src="../../nut/nut.js"></script>
+<script src="../../khung/khung.js"></script>
+<script src="../../cong-tac/cong-tac.js"></script>
+<script src="../../thanh-truot/thanh-truot.js"></script>
+<script src="../../chon/chon.js"></script>
+<script src="../../thong-bao/thong-bao.js"></script>
+<script src="../../core/trang.js"></script>
+<script>
+const $ = (id) => document.getElementById(id), tb = $('tb');
+document.querySelectorAll('.may poki-cong-tac').forEach((c) => c.addEventListener('change', () => tb.show(c.checked ? 'Đã bật' : 'Đã tắt', 'check')));
+$('nn').addEventListener('change', () => tb.show($('nn').value === 'en' ? 'Language: English' : 'Đã đổi sang Tiếng Việt', 'check'));
+$('am').addEventListener('change', () => { PokiAm.on = $('am').checked; });
+$('xoa').addEventListener('click', () => SakugaFX.later(250, () => $('hop-xoa').mo()));
+$('de-sau').addEventListener('click', () => $('hop-xoa').dong());
+$('xoa-het').addEventListener('click', () => { $('hop-xoa').dong(); SakugaFX.later(400, () => tb.show('(Bản thử: không xoá gì)', 'info')); });
+</script>
+</body>
+</html>

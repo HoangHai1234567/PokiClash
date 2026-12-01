@@ -42,6 +42,13 @@ cao thì đối thủ càng cao cấp, quái càng mạnh**. (Bản đầu cùng
 - **Đội đối thủ** = một người chơi bình thường ở cấp L(cúp của đối thủ): tướng cấp L, sao / thẻ như địch ở ải cùng cấp
   (`Teams.EnemyStar` / `EnemyCard`), số tướng theo ô đội của cấp L (1 tướng tới cấp 59, 2 tướng từ 60, 3 tướng từ 200). Trên 2.900 cúp
   đối thủ đã cấp 200 thì thêm 1 sao mỗi 150 cúp (người nuôi kỹ, tối đa 20 sao): cấp người chơi tối đa 200 nên không cho đối thủ "cấp 215".
+- **Sàn lực chiến** (người dùng chọn 2026-12-01 sau giả lập 500 người, `ArtGen/KinhTe/gia_lap/ket_qua/vong4_500_nguoi_dau_truong_tui_bi.md`):
+  ghép chỉ theo cúp thì người mạnh mà ít đánh (cúp thấp) thắng 85–95%. Từ trận thứ hai, đội bot không yếu hơn `powerFloor` = 1,0 × lực
+  chiến đội mình: thiếu thì bot lên cấp (vẫn là người chơi bình thường ở cấp đó), tới cấp 200 vẫn thiếu thì thêm sao, rồi thêm cấp thẻ.
+  Cúp của đối thủ giữ nguyên nên cúp được / mất không đổi. Trận khởi động đầu tiên giữ luật cũ (`Arena.Floor`).
+  Đo (500 người, 90 ngày): thắng rất dốc theo lực chiến (bot 80–100% lực chiến mình thì vẫn thắng 87–99%, 100–125% thì 25–69%), nên sàn
+  0,8 gần như không tác dụng. Tỉ lệ thắng theo sàn không / 0,8 / 0,9 / 1,0: người chơi ít chi 600 USD 94 / 92 / 83 / 67%, chi 80 USD
+  90 / 89 / 86 / 71%, người chăm chi 600 USD 84 / 82 / 82 / 78%, người chăm không chi 57 / 57 / 57 / 56%. Người dùng chốt 1,0.
 
 | Cúp | 0 | 200 | 500 | 900 | 1.400 | 2.000 | 2.700 | 3.000 |
 |---|---|---|---|---|---|---|---|---|
@@ -194,7 +201,7 @@ Một tuần chơi đủ (~800–1.000 xu kể cả quà mùa) mua được kho�
 | Trận | `BattleArgs.arena` (`ArenaRef`; `slot` = độ "epic": xếp hạng theo bậc, sân tập theo độ mạnh), `BattleController` (đội địch, đồng xu, đồng hồ lượt, đối thủ suy nghĩ, kết trận `ArenaResult`), `Battle.first` / `Battle.openPicks` (bên đi trước, bù lượt đầu; mặc định 0 = như cũ), `App/Scenes/Arena/ArenaBattleHud.cs` |
 | Màn | `App/Scenes/Arena/ArenaScene.cs`, `ArenaFightScene.cs`, `ArenaTrainingScene.cs`, `ArenaSquad.cs` (đội rig trên sân, dùng chung), `ArenaResult.cs`, `ArenaDialogs.cs` |
 | Dựng | `Editor/ArenaSceneMenu.cs` (đảo), `Editor/ArenaFightMenu.cs` (sân đấu, sân tập, hộp, kệ sảnh) |
-| Test | `Tests/ArenaTests.cs` (12 ca) |
+| Test | `Tests/ArenaTests.cs` (thêm `TimTran_SanLucChien` 2026-12-01) |
 
 ## 7. Tiến độ
 
@@ -217,7 +224,10 @@ Một tuần chơi đủ (~800–1.000 xu kể cả quà mùa) mua được kho�
   người dẫn trận gà trống MC; sân tập chỉ tướng đã biết. 4 ảnh Magnific (380 credit). 13 test.
 - 2026-11-30 (bản 6, người dùng dặn): FTUE đấu trường do gà MC dẫn (mục 8), trận xếp hạng đầu là trận khởi động, đồng hồ lượt đứng khi
   lớp hướng dẫn chặn chạm, trang Cách chơi "Đấu trường". 14 test Đấu trường.
-- Còn: giả lập kinh tế 300 người có đấu trường (`ArtGen/KinhTe/gia_lap`); người dẫn trận mới là 4 tư thế đổi ảnh, có thể làm rig sau; công trình đảo tách lớp để nhún khi chạm; bảng vàng / quầy hiện là hộp danh sách, có thể dựng thành sân khấu riêng sau.
+- 2026-12-01: giả lập kinh tế 500 người có đấu trường (`ArtGen/KinhTe/gia_lap`, vòng 4): người không chi thắng 55–60%, nhanh phá đảo 4–5
+  ngày; người mạnh mà cúp thấp thắng 85–95% → người dùng chọn sàn lực chiến (mục 3, `Arena.Floor`, test `TimTran_SanLucChien`); đo
+  0,8 / 0,9 / 1,0 rồi chốt 1,0.
+- Còn: người dẫn trận mới là 4 tư thế đổi ảnh, có thể làm rig sau; công trình đảo tách lớp để nhún khi chạm; bảng vàng / quầy hiện là hộp danh sách, có thể dựng thành sân khấu riêng sau.
 
 ## 8. Hướng dẫn người mới (FTUE)
 

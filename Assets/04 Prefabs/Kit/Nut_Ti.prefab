@@ -34,7 +34,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -3, y: 5}
+  m_AnchoredPosition: {x: -3, y: 8}
   m_SizeDelta: {x: -32, y: -18}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3626131863796304735
@@ -205,7 +205,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: e06646e7cb1d24d42809d67075565900, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5d426d235f71dfd4f8eb2453895e9422, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -214,7 +214,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1.6
+  m_PixelsPerUnitMultiplier: 1
 --- !u!114 &5749544103200889759
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,14 +230,19 @@ MonoBehaviour:
   bg: {fileID: 4458266486896133508}
   label: {fileID: 3697475891973446563}
   round: 0
-  normal: {fileID: 21300000, guid: e06646e7cb1d24d42809d67075565900, type: 3}
-  pressed: {fileID: 21300000, guid: 24fed4ee2db52ca41aa3e6a3ecc79322, type: 3}
+  normal: {fileID: 21300000, guid: 5d426d235f71dfd4f8eb2453895e9422, type: 3}
+  pressed: {fileID: 21300000, guid: 3f9a8aae9d4665340a51d16891c53966, type: 3}
   color: 5
   labelOutlined: {fileID: 2100000, guid: ce438c0d275110d42bb7f81e4e6163c3, type: 2}
   labelPlain: {fileID: -403860505186162647, guid: 34a30102f5c4af54a98e37ab2da58de9, type: 2}
   baseColor: {r: 0.96862745, g: 0.7882353, b: 0.28235295, a: 1}
   core: {fileID: 0}
   noMotion: 0
+  kieuMoi: 1
+  lip: 6
+  primary: 0
+  back: {fileID: 0}
+  fxScale: 0.6
   ClickSound: click
 --- !u!114 &694197962666293451
 MonoBehaviour:

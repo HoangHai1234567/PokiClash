@@ -6,6 +6,7 @@
   "benchMana": 10,
   "maxMana": 100,
   "maxRage": 100,
+  "ragePerTurn": 10,
   "rageOnAttack": 10,
   "rageOnHit": 80,
   "critBase": 0.05,
@@ -24,6 +25,7 @@
   "bossEvoAtk": 0.1,
   "bossEvoEarly": 0.75,
   "cardLvStep": 0.15,
+  "cardPower": 0.025,
   "maxRounds": 60
  },
  "progression": {
@@ -969,6 +971,8 @@
  "trees": {
   "perHour": 4,
   "cap": 96,
+  "ballCap": 400,
+  "ballCapPerTree": 100,
   "unlockLevels": [
    10,
    25,
@@ -999,8 +1003,7 @@
    "battle_retry": 3,
    "win_double": 5,
    "chest_upgrade": 3,
-   "daily_gift": 1
-  },
+   "daily_gift": 1, "arena_ticket": 3},
   "pass": {
    "days": 30,
    "treeMult": 1.5,
@@ -1061,7 +1064,6 @@
   "features": [
    {"kind": "lake", "gx": 13, "gy": 12, "w": 7, "d": 9},
    {"kind": "lake", "gx": 7, "gy": 65, "w": 4, "d": 5},
-   {"kind": "stream", "gx": 16, "gy": 21, "w": 1, "d": 51},
    {"kind": "ore", "gx": 27, "gy": 63, "w": 6, "d": 6},
    {"kind": "ore", "gx": 51, "gy": 15, "w": 6, "d": 6},
    {"kind": "fertile", "gx": 38, "gy": 62, "w": 8, "d": 8}
@@ -1107,10 +1109,12 @@
    {"b": "dirt", "gx": 29, "gy": 29}
   ],
   "tiles": [
-   {"id": "dirt", "name": "Đất", "wood": 1},
-   {"id": "sand", "name": "Cát", "wood": 1},
-   {"id": "stone", "name": "Đường đá", "wood": 2, "ore": 1},
-   {"id": "water", "name": "Nước", "wood": 3, "block": true}
+   {"id": "co", "name": "Cỏ", "wood": 0},
+   {"id": "tuyet", "name": "Tuyết", "wood": 0},
+   {"id": "dirt", "name": "Đất", "wood": 0},
+   {"id": "sand", "name": "Cát", "wood": 0},
+   {"id": "stone", "name": "Đường đá", "wood": 0, "ore": 0},
+   {"id": "water", "name": "Nước", "wood": 0, "block": true}
   ],
   "fishDeco": "cup_fish",
   "fish": [
@@ -1305,7 +1309,7 @@
     "name": "Cối nước",
     "kind": "support",
     "size": 4,
-    "need": "stream",
+    "need": "water",
     "home": 5,
     "count": [0, 0, 0, 0, 1, 1, 1, 2, 2, 2],
     "levels": [
@@ -1410,12 +1414,13 @@
     "scale": true,
     "sort": 2,
     "group": "launch",
+    "tag": 5,
     "items": [{"k": "balls", "n": 2000}, {"k": "egg", "n": 2, "r": 2}, {"k": "egg", "n": 1, "r": 3}, {"k": "evo", "n": 5}]
    },
    {
     "id": "launch_2",
     "name": "Gói Khởi Hành Lớn",
-    "desc": "Nhiều bi, trứng, đá hơn và 1 vé chọn tướng Hiếm.",
+    "desc": "Thêm 1 vé chọn tướng Hiếm.",
     "tab": "offers",
     "price": 9.99,
     "limit": 1,
@@ -1423,12 +1428,13 @@
     "scale": true,
     "sort": 2,
     "group": "launch",
+    "tag": 10,
     "items": [{"k": "balls", "n": 4500}, {"k": "egg", "n": 3, "r": 2}, {"k": "egg", "n": 2, "r": 3}, {"k": "evo", "n": 12}, {"k": "ticket", "n": 1, "r": 2}]
    },
    {
     "id": "launch_3",
     "name": "Gói Khởi Hành Đại",
-    "desc": "Thật nhiều bi, trứng Sử Thi, đá và 1 vé chọn tướng Sử Thi.",
+    "desc": "Thêm 1 vé chọn tướng Sử Thi.",
     "tab": "offers",
     "price": 19.99,
     "limit": 1,
@@ -1436,7 +1442,8 @@
     "scale": true,
     "sort": 2,
     "group": "launch",
-    "items": [{"k": "balls", "n": 10000}, {"k": "egg", "n": 4, "r": 3}, {"k": "evo", "n": 30}, {"k": "ticket", "n": 1, "r": 3}]
+    "tag": 20,
+    "items": [{"k": "balls", "n": 10000}, {"k": "egg", "n": 5, "r": 2}, {"k": "egg", "n": 4, "r": 3}, {"k": "evo", "n": 30}, {"k": "ticket", "n": 1, "r": 3}]
    },
    {
     "id": "balls_1",
@@ -1703,6 +1710,7 @@
    {"id": "companion", "name": "Gói Đồng Hành", "hours": 24, "value": 4, "price": 2.99},
    {"id": "nearstar", "name": "Gói Sắp Lên Sao", "hours": 3, "value": 4, "price": 1.99},
    {"id": "newisle", "name": "Gói Đảo Mới", "hours": 48, "value": 4, "price": 4.99},
+   {"id": "evo", "name": "Gói Tiến Hóa", "hours": 24, "value": 4},
    {"id": "jump", "name": "Gói Vượt Mốc", "hours": 48, "value": 5},
    {
     "id": "comeback",
@@ -1720,6 +1728,7 @@
    "jumpMaxStar": 15,
    "jumpCopies": 3,
    "jumpPrices": [4.99, 9.99, 14.99, 19.99, 29.99, 49.99, 99.99],
+   "evoPrices": [0.99, 1.99, 2.99, 4.99, 9.99, 19.99],
    "perOpen": 2,
    "perDay": 4,
    "firstDay": 1,
@@ -1995,6 +2004,7 @@
   ],
   "path": ["lat_trang", "mat_tinh", "rong_don:0", "giu_net", "lat_trang", "chot_1:0", "muc_cho", "vao_rut:0", "tiep_suc", "tiep_noi", "muc_cho", "chot_2:1", "net_cuu", "mui_la:0", "chua_te", "tinh_tao", "chua_te", "chot_3:0", "trang_cuoi", "net_ket", "but_chi:0", "bia_so", "chot_4:1"]
  },
+ "arena": {"openLevel": 15, "tickets": 5, "adTickets": 3, "board": 50, "winCups": 30, "loseCups": 25, "cupDiv": 8, "cupSpread": 80, "tierFloor": false, "streakFrom": 3, "streakPts": 3, "streakMax": 9, "winCoins": 10, "tierCoins": 3, "loseCoins": 3, "resetFrom": 2000, "carry": 0.5, "curveCups": [0, 200, 500, 900, 1400, 2000, 2700, 3000], "curveLv": [12, 25, 45, 72, 105, 145, 192, 200], "maxLv": 200, "starFrom": 2900, "starStep": 150, "searchMin": 2.5, "searchMax": 5.5, "searchTier": 0.6, "featured": 3, "botSpread": 150, "botSpreadK": 0.15, "botRateMin": -40, "botRateMax": 50, "botSkew": 1.0, "practice": [0.85, 1.0, 1.15], "powerFloor": 1.0, "turnSeconds": 30, "warnSeconds": 10, "randomFirst": true, "openPicks": 1, "thinkMin": 1.2, "thinkMax": 3.2, "pickMin": 0.5, "pickMax": 1.6, "slowChance": 0.12, "slowMin": 5, "slowMax": 11},
  "casino": {
   "openLevel": 8,
   "anchor": "2026-11-23",

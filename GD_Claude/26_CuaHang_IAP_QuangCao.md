@@ -372,6 +372,7 @@ casual hơn nên để $1,99 / $4,99; sau khi có số đo thì thử A/B $2,99 
 | **Gói Đồng Hành** | vừa mở khoá một tướng | $2,99 | mảnh lên sao của tướng đó + 1 Rương Tướng | 24 giờ |
 | **Gói Sắp Lên Sao** | tướng trong đội có ≥ 80% mảnh lên sao | $1,99 | đủ mảnh còn thiếu + 1 đá tiến hóa | 3 giờ |
 | **Gói Đảo Mới** | mở một đảo mới (sau C11) | $4,99 | vé chọn tướng hệ khắc boss đảo đó + bi | 48 giờ |
+| **Gói Tiến Hóa** (2026-12-01) | bấm Tiến hóa (hộp chi tiết tướng) khi đủ cấp mà thiếu đá; mỗi ngày tối đa một gói mới, còn hạn thì bấm lại hiện lại; không chào được thì hỏi sang mục Trứng tướng (gói đá ngày, tuần) | bậc thấp nhất của $0,99 / 1,99 / 2,99 / 4,99 / 9,99 / 19,99 mà gói đạt (giá trị ×4) | đúng số đá còn thiếu + bi | 24 giờ |
 | **Quà Trở Lại** | vắng ≥ 3 ngày | miễn phí + gói $1,99 | 200 bi free; gói: 600 bi + 2 Rương Tướng | 48 giờ |
 | **Gói Hết Bi** | xem 6.2 | | | |
 
@@ -457,6 +458,7 @@ Khi bấm thả mà không đủ bi cho mức cược:
 | Mở khoá tướng | Gói Đồng Hành |
 | Mở đảo mới | Gói Đảo Mới |
 | Tướng trong đội ≥ 80% mảnh lên sao | Gói Sắp Lên Sao (tối đa 1 mỗi ngày) |
+| Bấm Tiến hóa khi đủ cấp mà thiếu đá (người chơi tự bấm: theo trần ngày, không chờ nhịp 3 phút) | Gói Tiến Hóa (tối đa 1 gói mới mỗi ngày) |
 | Mua xong một gói | không popup bán trong 10 phút; sau đó gói kế của chuỗi nếu có |
 
 ### 7.7. Trần và chặn

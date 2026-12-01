@@ -73,30 +73,79 @@ namespace PokiClash.Tests
             Assert.AreEqual(C.tickets, Arena.Tickets(s, D, At(2026, 12, 3)));
         }
 
+        // đội bot theo cúp (tắt sàn lực chiến để chỉ thử phần cúp; sàn lực chiến thử ở TimTran_SanLucChien)
         [Test]
         public void TimTran_TheoCup_CupCaoDoiManh()
         {
             double t = At(2026, 12, 2);
             int lastLv = 0, lastPower = 0;
-            foreach (int cups in new[] { 0, 500, 1400, 2700 })
+            double floor0 = C.powerFloor;
+            C.powerFloor = 0;
+            try
             {
-                var s = Save(60);
-                var st = Arena.Roll(s, D, t);
-                st.pts = st.start = cups;
-                var f = Arena.Match(s, D, t);
-                Assert.IsNotNull(f);
-                Assert.LessOrEqual(Math.Abs(f.pts - cups), C.cupSpread, "đối thủ gần cúp mình");
-                Assert.AreEqual(C.LevelAt(f.pts), f.level);
-                Assert.IsTrue(f.team.All(m => m.level == f.level && m.star == Math.Min(StarTier.MaxStar, Teams.EnemyStar(f.level) + C.StarBonus(f.pts))));
-                Assert.AreEqual(Math.Max(1, Math.Min(3, Progress.SlotsAt(f.level))), f.team.Count);
-                Assert.GreaterOrEqual(f.level, lastLv);
-                Assert.Greater(f.power, lastPower, "cúp cao thì đội mạnh hơn");
-                lastLv = f.level;
-                lastPower = f.power;
-                // huỷ tìm rồi tìm lại: cùng đối thủ
-                var g = Arena.Match(s, D, t);
-                Assert.AreEqual(f.name + f.pts + f.power, g.name + g.pts + g.power);
+                foreach (int cups in new[] { 0, 500, 1400, 2700 })
+                {
+                    var s = Save(60);
+                    var st = Arena.Roll(s, D, t);
+                    st.pts = st.start = cups;
+                    var f = Arena.Match(s, D, t);
+                    Assert.IsNotNull(f);
+                    Assert.LessOrEqual(Math.Abs(f.pts - cups), C.cupSpread, "đối thủ gần cúp mình");
+                    Assert.AreEqual(C.LevelAt(f.pts), f.level);
+                    Assert.IsTrue(f.team.All(m => m.level == f.level && m.star == Math.Min(StarTier.MaxStar, Teams.EnemyStar(f.level) + C.StarBonus(f.pts))));
+                    Assert.AreEqual(Math.Max(1, Math.Min(3, Progress.SlotsAt(f.level))), f.team.Count);
+                    Assert.GreaterOrEqual(f.level, lastLv);
+                    Assert.Greater(f.power, lastPower, "cúp cao thì đội mạnh hơn");
+                    lastLv = f.level;
+                    lastPower = f.power;
+                    // huỷ tìm rồi tìm lại: cùng đối thủ
+                    var g = Arena.Match(s, D, t);
+                    Assert.AreEqual(f.name + f.pts + f.power, g.name + g.pts + g.power);
+                }
             }
+            finally
+            {
+                C.powerFloor = floor0;
+            }
+        }
+
+        // sàn lực chiến (người dùng chọn 2026-12-01 sau giả lập 500 người): người mạnh mà cúp thấp gặp bot không yếu hơn powerFloor × lực
+        // chiến đội mình (bot lên cấp, cúp giữ nguyên); người yếu thì bot theo cúp như cũ
+        [Test]
+        public void TimTran_SanLucChien()
+        {
+            double t = At(2026, 12, 2);
+            Assert.Greater(C.powerFloor, 0);
+            Assert.LessOrEqual(C.powerFloor, 1);
+            var s = Save(120);
+            var st = Arena.Roll(s, D, t);
+            st.fights = 1; // qua trận khởi động
+            st.pts = st.start = 0;
+            int want = (int)Math.Ceiling(Arena.MyPower(s, D) * C.powerFloor);
+            var f = Arena.Match(s, D, t);
+            Assert.Greater(f.level, C.LevelAt(f.pts), "bot lên cấp");
+            Assert.GreaterOrEqual(f.power, want, "bot không yếu hơn sàn");
+            Assert.LessOrEqual(Math.Abs(f.pts - st.pts), C.cupSpread, "vẫn là đối thủ gần cúp mình");
+            Assert.IsTrue(f.team.All(m => m.level == f.level), "cả đội cùng cấp, như người chơi bình thường ở cấp đó");
+            Assert.AreEqual(f.name + f.level + f.power, Arena.Match(s, D, t).name + Arena.Match(s, D, t).level + Arena.Match(s, D, t).power, "tìm lại: cùng đối thủ");
+
+            // người yếu ở cúp cao: bot đã mạnh hơn sàn, theo cúp như cũ
+            var w = Save(C.openLevel);
+            var ws = Arena.Roll(w, D, t);
+            ws.fights = 1;
+            ws.pts = ws.start = 1400;
+            var g = Arena.Match(w, D, t);
+            Assert.AreEqual(C.LevelAt(g.pts), g.level);
+
+            // tới cấp tối đa vẫn dưới sàn: bot thêm sao, rồi thêm cấp thẻ (nuôi kỹ như người chi tiền); quá sức mọi bot thì để mức cao nhất
+            var bot = ArenaBots.Of(D, Arena.SeasonNow(t), 3)[0];
+            var top = Arena.Floor(D, bot, Arena.FoeAt(D, bot, 0), int.MaxValue);
+            Assert.AreEqual(C.maxLv, top.level);
+            Assert.IsTrue(top.team.All(m => m.star == StarTier.MaxStar && m.card == D.Cfg.cardMax), "quá sức mọi bot: sao, thẻ tối đa");
+            var near = Arena.Floor(D, bot, Arena.FoeAt(D, bot, 0), top.power - 1);
+            Assert.AreEqual(C.maxLv, near.level);
+            Assert.Greater(near.team[0].star, Teams.EnemyStar(C.maxLv), "cấp tối đa chưa đủ sàn: thêm sao");
+            Assert.GreaterOrEqual(near.power, top.power - 1);
         }
 
         [Test]
@@ -358,7 +407,9 @@ namespace PokiClash.Tests
                 Assert.IsTrue(Arena.Start(s, D, t, out var why), why);
                 Assert.IsFalse(Arena.FirstFight(s, D));
                 var g = Arena.Match(s, D, t);
-                Assert.AreEqual(C.LevelAt(g.pts), g.level, "từ trận thứ hai: cấp theo cúp");
+                // từ trận thứ hai: cấp theo cúp, có sàn lực chiến (2026-12-01: bot yếu hơn sàn thì lên cấp)
+                Assert.GreaterOrEqual(g.level, C.LevelAt(g.pts), "từ trận thứ hai: cấp theo cúp");
+                Assert.IsTrue(g.power >= (int)Math.Ceiling(Arena.MyPower(s, D) * C.powerFloor) || g.level == C.maxLv, "từ trận thứ hai: không dưới sàn lực chiến");
             }
             // đã có cúp quá bậc đầu (bản lưu cũ chưa đánh mà được cộng cúp) thì không nhường
             var s2 = Save(60);

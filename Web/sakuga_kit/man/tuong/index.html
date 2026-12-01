@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Màn Tướng, Cửa hàng · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../../core/kit.css">
+<link rel="stylesheet" href="../../core/man.css">
+<style>
+  .dau-man { position: absolute; z-index: 10; left: calc(var(--u) * 30); right: calc(var(--u) * 30); top: calc(var(--u) * 34); display: flex; align-items: center; gap: calc(var(--u) * 26); }
+  .dau-man .gian { flex: 1; }
+  .ruot { position: absolute; left: calc(var(--u) * 30); right: calc(var(--u) * 30); top: calc(var(--u) * 190); bottom: calc(var(--u) * 30); padding: calc(var(--u) * 40) calc(var(--u) * 30);
+    background: var(--giay); border: var(--v-khung) solid var(--muc); border-radius: calc(var(--u) * 28); overflow: hidden; }
+  .loc { display: flex; justify-content: space-between; margin: calc(var(--u) * 34) 0 calc(var(--u) * 30); }
+  .luoi { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; row-gap: calc(var(--u) * 34); }
+  .quà { display: flex; align-items: center; gap: calc(var(--u) * 24); }
+  .quà img { width: calc(var(--u) * 120); }
+  .quà b { display: block; font: 800 calc(var(--u) * 40)/1.1 var(--chu-tieu-de); color: var(--muc); }
+  .quà span { font: calc(var(--u) * 28)/1.3 var(--chu-thuong); color: var(--muc2); }
+  .goi-luoi { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--u) * 30); margin-top: calc(var(--u) * 36); }
+  .goi { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 10); text-align: center; }
+  .goi img { width: calc(var(--u) * 150); height: calc(var(--u) * 150); object-fit: contain; }
+  .goi b { font: 800 calc(var(--u) * 36)/1.1 var(--chu-tieu-de); color: var(--muc); }
+  .goi small { font: calc(var(--u) * 26)/1.2 var(--chu-thuong); color: var(--muc2); }
+  .moc { display: flex; align-items: center; gap: calc(var(--u) * 20); margin-top: calc(var(--u) * 36); }
+  .moc img { width: calc(var(--u) * 110); }
+  .moc div { flex: 1; } .moc b { display: block; font: 800 calc(var(--u) * 36)/1.1 var(--chu-tieu-de); } .moc span { font: calc(var(--u) * 26)/1.3 var(--chu-thuong); color: var(--muc2); }
+</style>
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../../"></div>
+  <h1>Màn Tướng, Cửa hàng <span class="trang-thai">chờ duyệt</span></h1>
+  <p class="sub">Hai màn bên trong (không có kệ đáy): đầu màn là nút quay lại + tiêu đề băng keo trên mặt bàn gỗ, ruột là tờ giấy. Tướng: tab, hàng lọc hệ, lưới ô tướng. Cửa hàng: tab, quà miễn phí, lưới gói có nút giá, gói vượt mốc.</p>
+
+  <h2 class="la">Tướng</h2>
+  <div class="may go" style="--cao:1920">
+    <poki-thong-bao id="tb1"></poki-thong-bao>
+    <div class="dau-man">
+      <poki-nut tron icon="back" mau="giay" co="vua"></poki-nut>
+      <span class="tieu-de-keo">Tướng</span>
+      <span class="gian"></span>
+      <poki-chip icon="sword" so="24600"></poki-chip>
+    </div>
+    <div class="ruot">
+      <div style="display:flex;justify-content:center"><poki-tab><option>Tướng</option><option data-cham>Thẻ bài</option><option>Đá</option></poki-tab></div>
+      <div class="loc">
+        <poki-nut tron icon="team" mau="vang" co="nho"></poki-nut>
+        <poki-nut tron icon="e_thuy" mau="giay" co="nho"></poki-nut>
+        <poki-nut tron icon="e_hoa" mau="giay" co="nho"></poki-nut>
+        <poki-nut tron icon="e_kim" mau="giay" co="nho"></poki-nut>
+        <poki-nut tron icon="e_moc" mau="giay" co="nho"></poki-nut>
+        <poki-nut tron icon="e_tho" mau="giay" co="nho"></poki-nut>
+      </div>
+      <div class="luoi">
+        <poki-o-tuong ten="Tí Tách" hinh="ti_tach_1" he="thuy" hiem="kha" sao="3" luc="4,1k" trong-doi cham></poki-o-tuong>
+        <poki-o-tuong ten="Cầu Gai Nhí" hinh="tien_la_1" he="moc" hiem="kha" sao="2" luc="3,6k" trong-doi></poki-o-tuong>
+        <poki-o-tuong ten="Thiết Tinh Nhi" hinh="tinh_sat_1" he="kim" hiem="kha" sao="2" luc="3,4k" trong-doi></poki-o-tuong>
+        <poki-o-tuong ten="Hải Long Nhi" hinh="hai_long_1" he="thuy" hiem="huyen_thoai" sao="1" luc="5,8k"></poki-o-tuong>
+        <poki-o-tuong ten="Vong Kỵ" hinh="ky_nguyen_2" he="kim" hiem="su_thi" sao="2" luc="7,2k" cham></poki-o-tuong>
+        <poki-o-tuong ten="Bạch Viêm Hổ" hinh="hoa_ho_1" he="hoa" hiem="su_thi" sao="1" luc="6,5k"></poki-o-tuong>
+        <poki-o-tuong ten="Thanh Long Con" hinh="moc_vuong_d1" he="moc" hiem="huyen_thoai" chua-co></poki-o-tuong>
+        <poki-o-tuong ten="Sọ Thạch Nhi" hinh="so_thach_1" he="tho" hiem="kha" chua-co></poki-o-tuong>
+        <poki-o-tuong ten="Thạch Giải" hinh="thach_giai_1" he="thuy" hiem="thuong" sao="4" luc="2,2k"></poki-o-tuong>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="hong">Cửa hàng</h2>
+  <div class="may go" style="--cao:1920">
+    <poki-thong-bao id="tb2"></poki-thong-bao>
+    <div class="dau-man">
+      <poki-nut tron icon="back" mau="giay" co="vua"></poki-nut>
+      <span class="tieu-de-keo">Cửa hàng</span>
+      <span class="gian"></span>
+      <poki-chip id="bi" icon="ball" so="1250" cong></poki-chip>
+    </div>
+    <div class="ruot">
+      <div style="display:flex;justify-content:center"><poki-tab><option>Ưu đãi</option><option>Bi</option><option>Trứng</option></poki-tab></div>
+      <poki-khung mau="vang" keo="hong" keo-cho="phai" style="margin-top:calc(var(--u)*44)">
+        <div class="quà"><img src="../../assets/icon/chest.png" alt=""><div style="flex:1"><b>Quà hôm nay</b><span>Miễn phí, làm mới sau 08:12:40</span></div><poki-nut loai="chinh" mau="la" co="vua" id="qua">Nhận</poki-nut></div>
+      </poki-khung>
+      <div class="goi-luoi">
+        <poki-khung><div class="goi"><img src="../../assets/icon/ball.png" alt=""><b>200 bi</b><small>Túi nhỏ</small><poki-nut loai="chinh" mau="vang" co="nho" gia="20" class="mua"></poki-nut></div></poki-khung>
+        <poki-khung><div class="goi"><img src="../../assets/icon/chest.png" alt=""><b>Rương Hiếm</b><small>1 tướng Hiếm trở lên</small><poki-nut loai="chinh" mau="vang" co="nho" gia="300" class="mua"></poki-nut></div></poki-khung>
+        <poki-khung><div class="goi"><img src="../../assets/icon/shard.png" alt=""><b>10 đá tiến hóa</b><small>Lên sao nhanh hơn</small><poki-nut loai="chinh" mau="vang" co="nho" gia="450" class="mua"></poki-nut></div></poki-khung>
+        <poki-khung><div class="goi"><img src="../../assets/icon/potion.png" alt=""><b>Thuốc hồi</b><small>Hồi đầy máu đội</small><poki-nut mau="vang" co="nho" gia="2000" disabled></poki-nut></div></poki-khung>
+      </div>
+      <poki-khung mau="hong" keo="vang" keo-cho="trai" style="margin-top:calc(var(--u)*44)">
+        <div class="moc"><img src="../../assets/icon/crown.png" alt=""><div><b>Gói Vượt Mốc</b><span>Mở thêm thưởng ở mỗi mốc cấp</span></div><poki-nut loai="chinh" mau="vang" co="nho" class="mua-that">29.000 ₫</poki-nut></div>
+      </poki-khung>
+    </div>
+  </div>
+
+  <h2 class="lam">Ghi chú</h2>
+  <ul class="luat">
+    <li>Màn bên trong không có kệ gỗ đáy; đầu màn trên mặt bàn gỗ gồm nút quay lại tròn, tiêu đề băng keo, chip tài nguyên liên quan (lực chiến ở Tướng, bi ở Cửa hàng).</li>
+    <li>Hàng lọc hệ là nút tròn nhỏ: đang chọn thì nền vàng, còn lại nền giấy.</li>
+    <li>Ô tướng: khung ngoài màu độ hiếm, giấy lót vàng là trong đội, xám là chưa có (bấm thì lắc).</li>
+    <li>Mua bằng bi và mua bằng tiền thật đều là nút chính vàng (vai trò "tiêu, mua"). Không đủ bi thì nút tắt, bấm thì lắc.</li>
+    <li>Mua thành công: chip bi trên đầu màn trừ số (đếm chạy rồi nảy).</li>
+  </ul>
+</main>
+<script src="../../core/poki-core.js"></script>
+<script src="../../core/am.js"></script>
+<script src="../../nut/nut.js"></script>
+<script src="../../chip/chip.js"></script>
+<script src="../../tab/tab.js"></script>
+<script src="../../sao/sao.js"></script>
+<script src="../../o/o.js"></script>
+<script src="../../khung/khung.js"></script>
+<script src="../../thong-bao/thong-bao.js"></script>
+<script src="../../core/trang.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+// hàng lọc: một nút vàng (đang chọn), còn lại giấy
+const loc = [...document.querySelectorAll('.loc poki-nut')];
+loc.forEach((n) => n.addEventListener('click', () => { loc.forEach((m) => { const on = m === n; const mat = m.shadowRoot.querySelector('.nut'); m.style.setProperty('--mat', on ? 'var(--vang)' : 'var(--giay)'); }); }));
+document.querySelectorAll('.luoi poki-o-tuong:not([chua-co])').forEach((o) => o.addEventListener('click', () => $('tb1').show('Mở ' + o.getAttribute('ten'), 'team')));
+document.querySelectorAll('.mua').forEach((b) => b.addEventListener('click', () => { const g = +b.getAttribute('gia'); SakugaFX.later(500, () => { $('bi').them(-g); $('tb2').show('Đã mua!', 'check'); }); }));
+document.querySelector('.mua-that').addEventListener('click', () => SakugaFX.later(500, () => $('tb2').show('(Bản thử: không thanh toán)', 'info')));
+$('qua').addEventListener('click', () => SakugaFX.later(500, () => { $('bi').them(50); $('tb2').show('Nhận 50 bi', 'ball'); }));
+</script>
+</body>
+</html>

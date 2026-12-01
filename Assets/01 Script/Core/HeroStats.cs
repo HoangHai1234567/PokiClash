@@ -86,12 +86,22 @@ namespace PokiClash.Core
             return s;
         }
 
-        // lực chiến của một tướng trong đội (cấp, sao, boss, phần cộng); boss tiến hóa gánh máu cả dòng (cfg.bossEvoHp)
+        // lực chiến của một tướng trong đội (cấp, sao, boss, phần cộng, cấp thẻ); boss tiến hóa gánh máu cả dòng (cfg.bossEvoHp)
         public static int Power(BalanceConfig cfg, HeroDef h, Member m)
         {
             var s = Compute(cfg, h, m.level, m.star, m.boss, m.mods);
             if (m.evo) s.hp *= cfg.bossEvoHp;
-            return Power(cfg, s, m.level);
+            int p = Power(cfg, s, m.level);
+            double k = CardPowerMult(cfg, m);
+            return k == 1 ? p : (int)Math.Round(p * k);
+        }
+
+        // phần lực chiến của cấp thẻ (BalanceConfig.cardPower, 2026-12-02): theo cấp trung bình ba thẻ (Chiêu, Tuyệt kỹ, Bị động)
+        public static double CardPowerMult(BalanceConfig cfg, Member m)
+        {
+            if (cfg.cardPower <= 0) return 1;
+            double avg = Math.Max(1, (m.cardSkill + m.cardUlt + m.cardPassive) / 3.0);
+            return 1 + cfg.cardPower * (avg - 1);
         }
     }
 
@@ -106,5 +116,26 @@ namespace PokiClash.Core
 
         // 12345 -> "12.345" (dấu chấm ngăn nghìn như tiếng Việt)
         public static string Text(int v) => v.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture).Replace(',', '.');
+
+        // khắc hệ quy ra hệ số lực chiến của đội mình trước đội địch (2026-12-02): giả lập 1 đấu 1 cho thấy bị khắc (×1,5 / ×0,75) phải hơn
+        // khoảng 41% lực chiến mới ngang, khắc thì ngang lực chiến đã thắng như hơn 41%, đúng bằng √(hệ số mình đánh ÷ hệ số bị đánh).
+        // Mỗi cặp (tướng mình, tướng địch) lấy hệ số đó (tính luật tướng đồng hành), trung bình nhân theo trọng số lực chiến hai bên.
+        // 1: không ai khắc ai; dưới 1: đội mình bị khắc. Chỉ để hiện (nhãn Dễ / Khó ở hộp chuẩn bị trận), không vào lực chiến
+        public static double ElemFactor(BalanceConfig cfg, GameData d, TeamSetup mine, TeamSetup foe)
+        {
+            double sumW = 0, sumL = 0;
+            foreach (var a in mine.members)
+            foreach (var b in foe.members)
+            {
+                var ha = d.Hero(a.heroId);
+                var hb = d.Hero(b.heroId);
+                if (ha == null || hb == null) continue;
+                double w = (double)HeroStats.Power(cfg, ha, a) * HeroStats.Power(cfg, hb, b);
+                double e = System.Math.Sqrt(Elements.Mult(ha.elem, hb.elem, a.partner, b.partner) / Elements.Mult(hb.elem, ha.elem, b.partner, a.partner));
+                sumW += w;
+                sumL += w * System.Math.Log(e);
+            }
+            return sumW > 0 ? System.Math.Exp(sumL / sumW) : 1;
+        }
     }
 }

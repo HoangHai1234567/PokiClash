@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nút · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Nút <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Lúc nghỉ là nút giấy trơn: viền mực, mặt tô sáp, khối mỏng trong viền. Bấm vào thì lún trên lò xo, nhả ra thì nảy. Riêng nút chính có thêm cú va chạm kiểu hoạt hình.</p>
+
+  <h2 class="la">Nút chính: có BAM!</h2>
+  <div class="san">
+    <div class="o"><poki-nut id="xuat" loai="chinh" mau="la" co="to" tho>Xuất trận</poki-nut><small>to · xanh lá · thở khi chờ bấm</small></div>
+    <div class="o"><poki-nut loai="chinh" mau="la" co="vua">Nhận</poki-nut><small>vừa · xanh lá</small></div>
+    <div class="o"><poki-nut loai="chinh" mau="vang" co="vua" gia="120"></poki-nut><small>vừa · vàng · nút giá</small></div>
+  </div>
+  <p class="chu-thich">Chỉ dùng cho hành động xác nhận lớn: Xuất trận, Nhận thưởng, Mua, Lên cấp, Tiến hóa. Nhịp như nút của repo: đè thì dẹt xuống 50 % (3 nêm bên trên, 2 vạch rung hai bên, 3 vạch tốc độ bên dưới); nhả thì có 1 khung đảo màu (mực nền, chữ kem) trong 190 ms, sao nổ sau nút, 11 mảnh, 4 cụm mây ở 4 góc, BAM! đáp phía trên; 200 ms sau nút vươn cao 1,22 rồi 3 vòng khói bay lên. Trên trang này, 0,76 giây sau khi bấm "Xuất trận" sẽ có dấu tích đáp lên nút, giống lúc game gọi <code>done()</code> khi việc đã xong.</p>
+  <p class="said" id="said"></p>
+
+  <h2 class="lam">Nút thường</h2>
+  <div class="san">
+    <div class="o"><poki-nut mau="duong">Xem</poki-nut><small>xanh dương · xem, chi tiết</small></div>
+    <div class="o"><poki-nut mau="giay">Đóng</poki-nut><small>giấy · đóng, huỷ, quay lại</small></div>
+    <div class="o"><poki-nut mau="cam">Nâng cấp</poki-nut><small>cam · nâng cấp</small></div>
+    <div class="o"><poki-nut mau="do">Xoá dữ liệu</poki-nut><small>đỏ · nguy hiểm</small></div>
+    <div class="o"><poki-nut mau="tim" icon="play">Xem QC</poki-nut><small>tím · quảng cáo, đặc biệt</small></div>
+  </div>
+  <p class="chu-thich">Đè thì lún 72 %, nhả thì nảy. Lúc nhả có 3 nêm đỏ cam bay ra từ góc trên phải (bản secondary của repo). Không có chữ, không có mây.</p>
+
+  <h2>Màu theo vai trò</h2>
+  <p class="chu-thich">Mỗi màu chỉ mang một nghĩa, người chơi nhìn màu là biết nút làm gì. Khối của nút là màu mặt nút tối đi 22 %.</p>
+  <table class="bang">
+    <tr><th>Màu</th><th>Nghĩa</th><th>Ví dụ</th><th>Chữ</th></tr>
+    <tr><td><span class="mau-o" style="background:var(--la)"></span>Xanh lá <code>#6cbf4f</code></td><td>Tiến lên, xác nhận</td><td>Xuất trận, Nhận, Đồng ý, Tiếp</td><td>trắng viền mực</td></tr>
+    <tr><td><span class="mau-o" style="background:var(--vang)"></span>Vàng <code>#f7c948</code></td><td>Tiêu bi, mua</td><td>Nút giá, Mua, Quay máy bi</td><td>mực, không viền</td></tr>
+    <tr><td><span class="mau-o" style="background:var(--duong)"></span>Xanh dương <code>#4a90d9</code></td><td>Xem, thông tin</td><td>Xem, Chi tiết, Cách chơi</td><td>trắng viền mực</td></tr>
+    <tr><td><span class="mau-o" style="background:var(--cam)"></span>Cam <code>#f39a2d</code></td><td>Nâng cấp, mạnh lên</td><td>Nâng cấp, Lên sao, Học chiêu</td><td>trắng viền mực</td></tr>
+    <tr><td><span class="mau-o" style="background:var(--tim)"></span>Tím <code>#9a6ad6</code></td><td>Quảng cáo, đặc biệt</td><td>Xem QC nhận ×2, Huyền thoại</td><td>trắng viền mực</td></tr>
+    <tr><td><span class="mau-o" style="background:var(--do)"></span>Đỏ <code>#e8553f</code></td><td>Nguy hiểm, không quay lại được</td><td>Xoá dữ liệu, Bỏ trận, Bán</td><td>trắng viền mực</td></tr>
+    <tr><td><span class="mau-o" style="background:var(--giay)"></span>Giấy <code>#fbf4e2</code></td><td>Lùi, đóng, huỷ</td><td>Đóng, Huỷ, Để sau</td><td>mực, không viền</td></tr>
+  </table>
+
+  <h2 class="hong">4 cỡ</h2>
+  <div class="san">
+    <div class="o"><poki-nut mau="la" co="to">To</poki-nut><small>to · 128</small></div>
+    <div class="o"><poki-nut mau="la" co="vua">Vừa</poki-nut><small>vừa · 100</small></div>
+    <div class="o"><poki-nut mau="la" co="nho">Nhỏ</poki-nut><small>nhỏ · 76</small></div>
+    <div class="o"><poki-nut mau="la" co="ti">Tí</poki-nut><small>tí · 60</small></div>
+  </div>
+  <table class="bang">
+    <tr><th>Cỡ</th><th>Cao</th><th>Chữ</th><th>Viền chữ</th><th>Lề ngang</th><th>Bo góc</th><th>Khối</th><th>Viền nút</th><th>Dùng ở</th></tr>
+    <tr><td>To</td><td class="so">128</td><td class="so">56</td><td class="so">6</td><td class="so">56</td><td class="so">38</td><td class="so">12</td><td class="so">6</td><td>nút chính cuối hộp, Xuất trận</td></tr>
+    <tr><td>Vừa</td><td class="so">100</td><td class="so">40</td><td class="so">6</td><td class="so">44</td><td class="so">30</td><td class="so">10</td><td class="so">6</td><td>nút trong hộp thoại, cửa hàng</td></tr>
+    <tr><td>Nhỏ</td><td class="so">76</td><td class="so">30</td><td class="so">4</td><td class="so">34</td><td class="so">23</td><td class="so">8</td><td class="so">6</td><td>nút trong dòng (XEM ở Cài đặt), thẻ</td></tr>
+    <tr><td>Tí</td><td class="so">60</td><td class="so">26</td><td class="so">4</td><td class="so">26</td><td class="so">18</td><td class="so">6</td><td class="so">6</td><td>nút phụ trong ô nhỏ (phải có vùng chạm ≥ 88)</td></tr>
+  </table>
+  <p class="chu-thich">Đơn vị là đơn vị UI của khung 1080 trong Unity. Viền nút luôn là 6, cỡ nào cũng vậy. Hiện game đang lệch: Nút_To 6, Nút_Vừa 4,8, Nút_Nhỏ và Nút_Tí 3,75, do cùng một sprite 128 px mà đặt hệ số pixelsPerUnit khác nhau.</p>
+
+  <h2 class="lam">Nút tròn</h2>
+  <div class="san">
+    <div class="o"><poki-nut tron icon="gear" mau="duong" nhan="Cài đặt"></poki-nut></div>
+    <div class="o"><poki-nut tron icon="shop" mau="vang" nhan="Cửa hàng" cham="3"></poki-nut></div>
+    <div class="o"><poki-nut tron icon="chest" mau="cam" co="to" nhan="Rương" cham="!"></poki-nut></div>
+    <div class="o"><poki-nut tron icon="pause" mau="duong" co="vua"></poki-nut><small>tạm dừng (trận)</small></div>
+    <div class="o"><poki-nut tron icon="back" mau="giay" co="nho"></poki-nut><small>quay lại · nhỏ</small></div>
+    <div class="o"><poki-nut tron icon="close" mau="do" co="nho"></poki-nut><small>đóng hộp · nhỏ</small></div>
+  </div>
+  <p class="chu-thich">Giống nút chữ nhật, chỉ khác hình tròn: viền mực 6 bao thẳng mặt màu có vân sáp (không vành giấy), khối là hình trăng khuyết ở đáy bám theo vòng tròn (màu mặt tối đi 22 %), icon ở giữa chiếm 62 % đường kính. Cùng 4 cỡ 128 / 100 / 76 / 60. Nhãn là mảnh băng keo đè lên mép dưới. Chấm đỏ: viền 4, thở nhanh 1 → 1,12 trong 1,1 giây.</p>
+
+  <h2 class="hong">Nút vuông (chỉ icon)</h2>
+  <div class="san">
+    <div class="o"><poki-nut vuong icon="pause" mau="duong" co="to"></poki-nut><small>tạm dừng · to</small></div>
+    <div class="o"><poki-nut vuong icon="sound" mau="tim"></poki-nut><small>âm thanh · vừa</small></div>
+    <div class="o"><poki-nut vuong icon="play" mau="la"></poki-nut><small>chơi tiếp · vừa</small></div>
+    <div class="o"><poki-nut vuong icon="close" mau="do" co="nho"></poki-nut><small>đóng · nhỏ</small></div>
+  </div>
+  <p class="chu-thich">Như nút chữ nhật nhưng rộng bằng cao, chỉ có icon (62 % chiều cao). Cùng viền 6, bo góc ~30 %, khối mỏng bám theo cạnh cong. Dùng cho thanh công cụ trong trận (tạm dừng, tốc độ, tự đánh) và các nút icon cạnh nút chữ.</p>
+
+  <h2>Nút tắt</h2>
+  <div class="san">
+    <div class="o"><poki-nut loai="chinh" mau="la" co="vua" disabled>Xuất trận</poki-nut><small>chưa đủ điều kiện</small></div>
+    <div class="o"><poki-nut mau="vang" co="vua" gia="300" disabled></poki-nut><small>không đủ bi</small></div>
+    <div class="o"><poki-nut tron icon="lock" mau="giay" disabled nhan="Khoá"></poki-nut></div>
+  </div>
+  <p class="chu-thich">Mặt nút đổi sang giấy xám, chữ mực mờ; viền và khối giữ nguyên để hình nút không đổi. Bấm vào thì nút lắc ngang trên lò xo kèm tiếng lỗi, không lún, không có hiệu ứng, không phát click ra ngoài. Không làm mờ cả nút bằng độ trong suốt, vì nền phía sau sẽ lộ qua.</p>
+
+  <h2 class="la">Thông số chung</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Quy định</th></tr>
+    <tr><td>Viền</td><td>Mực nâu <code>#2b2118</code>, dày 6 với mọi cỡ, mọi loại nút (bậc "thứ bấm được" của quy chuẩn). Bo góc ~30 % chiều cao, 4 góc lệch nhau vài phần trăm cho ra nét vẽ tay.</td></tr>
+    <tr><td>Bóng</td><td>Không có. Không bóng đổ, không bóng lệch, không quầng.</td></tr>
+    <tr><td>Khối</td><td>Có, nằm trong viền, <b>bám theo cạnh cong</b>: là chính hình mặt nút dời lên, phần lộ ra ở đáy dày nhất ở giữa (~10 % chiều cao: 12 / 10 / 8 / 6) rồi mỏng dần theo hai góc bo lên tới cạnh bên; nút tròn thì thành hình trăng khuyết. Màu mặt nút tối đi 22 %, không vân sáp. Đè thì khối thu về 0 và chữ tụt xuống đúng bằng độ cao khối. (Trong Unity: sprite 9 mảnh vẽ khối theo đường cong, không phải dải phẳng.)</td></tr>
+    <tr><td>Mặt nút</td><td>Một màu phẳng, phủ vân sáp sáng chéo (chu kỳ 18, vệt sáng 33 %, trắng 22 %), giống shader <code>UIInkBoil</code>. Không gradient.</td></tr>
+    <tr><td>Chữ</td><td>Baloo 2 ExtraBold. Trên nền đậm thì chữ trắng viền mực (6 với chữ ≥ 40, 4 với chữ nhỏ hơn); trên nền vàng, giấy thì chữ mực không viền. Không viết hoa toàn bộ (giữ dấu tiếng Việt dễ đọc).</td></tr>
+    <tr><td>Icon trong nút</td><td>Icon sticker của game (có vành giấy trắng), cao 1,1 lần cỡ chữ, đứng trước chữ, cách 10.</td></tr>
+    <tr><td>Khoảng cách</td><td>Hai nút cạnh nhau cách 24. Nút cuối hộp thoại cách mép dưới tờ giấy 40.</td></tr>
+    <tr><td>Vùng chạm</td><td>Tối thiểu 88 × 88. Nút Tí và nút tròn nhỏ hơn thì nới vùng chạm vô hình ra ngoài.</td></tr>
+    <tr><td>Lúc nghỉ</td><td>Đứng yên. Chỉ hai ngoại lệ được thở: nút chính đang chờ bấm (1 → 1,045, 2,2 giây) và chấm đỏ.</td></tr>
+  </table>
+
+  <h2 class="hong">Chuyển động (lò xo của repo)</h2>
+  <table class="bang">
+    <tr><th>Nhịp</th><th>Nút chính</th><th>Nút thường, nút tròn</th></tr>
+    <tr><td>Đè</td><td>dẹt còn 0,5, phình ngang 0,24 (lò xo k 520, d 15); khối tụt</td><td>dẹt còn 0,72, phình ngang 0,3; khối tụt</td></tr>
+    <tr><td>Nhả</td><td>khung đảo màu 190 ms, nảy 1,24, nghiêng −5°, sao nổ, mảnh, mây, BAM!; 200 ms sau vươn cao 1,22, vòng khói</td><td>nảy thêm (vận tốc +4), 3 nêm ở góc trên phải</td></tr>
+    <tr><td>Xong</td><td>dấu tích kem viền mực + lấp lánh, tự đi sau 1,8 giây</td><td>—</td></tr>
+    <tr><td>Bấm khi tắt</td><td colspan="2">lắc ngang (lò xo k 900, d 14), không lún</td></tr>
+    <tr><td>Cỡ hiệu ứng</td><td colspan="2">theo cỡ nút: to ×1, vừa ×0,85, nhỏ ×0,7, tí ×0,6</td></tr>
+  </table>
+
+  <h2>Tiếng</h2>
+  <table class="bang" id="bang-tieng"><tr><th>Thao tác</th><th>Tiếng</th><th></th></tr></table>
+  <p class="chu-thich">Tiếng đang có lấy từ <code>Assets/03 Art/Audio/Sfx</code> (Kenney CC0). Tiếng BAM! gen trên Magnific (project PokiWar, "con dấu giấy đập xuống bàn gỗ + pop + sột soạt giấy"), bạn chọn bản 1 ngày 2026-12-02.</p>
+
+  <h2 class="lam">Thay đổi so với game hiện tại</h2>
+  <ul class="luat">
+    <li>Viền: đang 3,75–6 tuỳ cỡ, đổi thành 6 với mọi cỡ.</li>
+    <li>Khối: đang là dải hơi tối (90 %) chiếm 35 % chiều cao, mép trên thẳng; đổi thành khối mỏng ~10 % đậm hơn (78 %) bám theo cạnh cong của nút. Đè thì khối thu lại, chữ tụt xuống (hiện nay chỉ tối đi).</li>
+    <li>Nhả nút thường: đang có 5 gạch mực bung tại chỗ chạm (<code>InkBurst</code>), đổi thành 3 nêm ở góc như repo.</li>
+    <li>Nút chính (Xuất trận, Nhận, Mua…): thêm cú va chạm có BAM!. Hiện nay chỉ lún nảy giống nút thường.</li>
+    <li>Màu: chốt mỗi màu một nghĩa như bảng trên (hiện vàng vừa là nút giá vừa là nút mặc định).</li>
+  </ul>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="nut.js"></script>
+<script src="../core/trang.js"></script>
+<script>
+// Phần nối dây riêng của trang này. Thành phần nằm hết trong nut.js.
+const say = (t) => { document.getElementById('said').textContent = t; };
+const xuat = document.getElementById('xuat');
+xuat.addEventListener('click', () => { say('click: Xuất trận'); setTimeout(() => xuat.done(), 760); });
+document.querySelectorAll('poki-nut').forEach((n) => { if (n !== xuat) n.addEventListener('click', () => say('click: ' + (n.textContent.trim() || n.getAttribute('nhan') || n.getAttribute('icon') || n.getAttribute('gia') + ' bi'))); });
+// bảng tiếng, có nút nghe
+const tep = (ten) => (PokiAm.TEP[ten].includes('.') ? PokiAm.TEP[ten] : PokiAm.TEP[ten] + '.ogg');
+const nghe = (k) => { const o = PokiAm.on; PokiAm.on = true; PokiAm.play(k); PokiAm.on = o; };
+const bang = document.getElementById('bang-tieng');
+function veBang() {
+  bang.querySelectorAll('tr.dong').forEach((t) => t.remove());
+  for (const [k, [ten, ghi, tam]] of Object.entries(PokiAm.TIENG)) {
+    const tr = document.createElement('tr'); tr.className = 'dong';
+    tr.innerHTML = `<td${tam ? ' class="tam"' : ''}>${ghi}</td><td class="so">${tep(ten)}</td><td><button class="nghe">Nghe</button></td>`;
+    tr.querySelector('button').onclick = () => nghe(k);
+    bang.append(tr);
+  }
+}
+veBang();
+</script>
+</body>
+</html>

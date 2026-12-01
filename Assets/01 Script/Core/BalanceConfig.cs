@@ -283,6 +283,9 @@ namespace PokiClash.Core
         // máu phải đánh như cũ (Battle.EvoMult)
         public double bossEvoEarly = 1;
         public double cardLvStep; // mỗi cấp thẻ tăng số của thẻ thêm 15 %
+        // lực chiến tính cả cấp thẻ (2026-12-02): × (1 + cardPower × (cấp thẻ trung bình − 1)). Giả lập: thẻ cấp 2 / 3 / 5 ngang ×1,04 /
+        // ×1,07 / ×1,10 máu và công; 0: không tính
+        public double cardPower = 0.025;
         public int maxRounds; // giới hạn an toàn số hiệp của một trận
 
         // tiến trình (progression.ts)
@@ -425,6 +428,7 @@ namespace PokiClash.Core
                 bossEvoAtk = J.Num(o, "bossEvoAtk"),
                 bossEvoEarly = J.Num(o, "bossEvoEarly", 1),
                 cardLvStep = J.Num(o, "cardLvStep"),
+                cardPower = J.Num(o, "cardPower", 0.025),
                 maxRounds = J.Int(o, "maxRounds", 60),
                 saveVersion = J.Int(p, "saveVersion"),
                 maxLevel = J.Int(p, "maxLevel"), expBase = J.Num(p, "expBase"), expPow = J.Num(p, "expPow"), expLateBase = J.Num(p, "expLateBase"), expLatePow = J.Num(p, "expLatePow", 1),

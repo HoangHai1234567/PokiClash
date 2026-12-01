@@ -452,6 +452,8 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: 1904b0c4a5f2c5043baadfbdbf5583da, type: 3}
   - name: voice_thanh_long
     clip: {fileID: 8300000, guid: d8179b21901783b429609db6681e7685, type: 3}
+  - name: bam
+    clip: {fileID: 8300000, guid: 2f8db50bede55eb4ba44210d8891d8fc, type: 3}
   music:
   - name: chude
     clip: {fileID: 8300000, guid: 277ae208646531048a97dea61d0aa06f, type: 3}

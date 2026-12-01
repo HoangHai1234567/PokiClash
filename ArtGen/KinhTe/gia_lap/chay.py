@@ -1,5 +1,6 @@
-# Chạy 300 người chơi ảo cho một hoặc nhiều bộ số, tối đa N tiến trình cùng lúc (mặc định 6: giới hạn CPU người dùng dặn), chạy tiếp
-# được (bỏ qua id đã có kết quả). Mỗi khúc 10 id liền nhau (một ô mức chơi × nhóm tiền × đảo), khúc nặng chạy trước.
+# Chạy 500 người chơi ảo cho một hoặc nhiều bộ số, tối đa N tiến trình cùng lúc (mặc định 6: giới hạn CPU người dùng dặn), chạy tiếp
+# được (bỏ qua id đã có kết quả). Mỗi khúc là một ô mức chơi × nhóm tiền × đảo (16–17 id liền nhau, cách xếp như Program.Layout),
+# khúc nặng chạy trước.
 #   py -3 -I chay.py <bộ số> [<bộ số> ...] [--n 6] [--ngay 30] [--lam-lai]
 import os, sys, subprocess, time
 sys.stdout.reconfigure(encoding="utf-8")
@@ -26,9 +27,12 @@ for st in sets:
     os.makedirs(res, exist_ok=True)
     if redo:
         for f in os.listdir(res): os.remove(os.path.join(res, f))
-    chunks = [(a, a + 10) for a in range(0, 300, 10) if not nhom or (a // 20 % 5) in nhom]
-    # nặng trước: nhóm tiền cao (m = id//20%5), có đảo
-    chunks.sort(key=lambda c: (-(c[0] // 20 % 5), -(c[0] // 10 % 2), c[0]))
+    # Program.Layout: id = m*100 + c*50 + vị trí trong khối 50 (chăm [0,17), vừa [17,34), ít [34,50))
+    ENG_START = [0, 17, 34, 50]
+    chunks = [(m * 100 + c * 50 + ENG_START[e], m * 100 + c * 50 + ENG_START[e + 1])
+              for m in range(5) for c in range(2) for e in range(3) if not nhom or m in nhom]
+    # nặng trước: nhóm tiền cao (m = id//100), có đảo (c = id//50%2), chơi chăm
+    chunks.sort(key=lambda c: (-(c[0] // 100), -(c[0] // 50 % 2), c[0]))
     for a, b in chunks:
         if all(os.path.exists(os.path.join(res, "p%03d.json" % i)) for i in range(a, b)): continue
         jobs.append((st, a, b))

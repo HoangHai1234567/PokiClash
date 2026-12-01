@@ -295,6 +295,59 @@ namespace PokiClash.Tests
             Assert.IsNull(Offers.JumpHero(s, d, ms[9]), "mốc cuối: không còn tướng đi trước");
         }
 
+        // Gói Tiến Hóa (người dùng chọn 2026-12-01 sau giả lập 500 người): bấm Tiến hóa khi đủ cấp mà thiếu đá thì chào đúng số đá còn
+        // thiếu, giá theo bậc evoPrices, giá trị khoảng ×4; còn hạn thì hiện lại (không tính trần); mỗi ngày một gói mới; nhớ ngày qua lưu / đọc
+        [Test]
+        public void TienHoa_ThieuDa_ChaoGoiDungSoDaThieu()
+        {
+            var d = TestData.Load();
+            var c = d.Cfg.shop;
+            var s = New(d);
+            s.shop = new ShopState { installAt = T0 - 10 * D, lastSeen = T0 - H, sessions = 5 };
+            string hero = s.starter;
+            var hp = s.Hero(hero);
+            hp.owned = true;
+            for (int i = 0; i < 30 && Progress.NextStep(s, d, hero) == Progress.StarStep.StarUp; i++) hp.star++;
+            Assert.AreEqual(Progress.StarStep.Evolve, Progress.NextStep(s, d, hero), "tới sao cuối bậc đầu");
+            var cost = Progress.EvolveCost(s, d, hero);
+            Assert.Greater(cost.stones, 3);
+            OfferCtx Tap() => new OfferCtx { e = OfferEvent.EvolveShort, hero = hero };
+
+            s.level = System.Math.Max(1, cost.level - 1);
+            s.evoStones = 0;
+            Assert.AreEqual(0, Offers.EvoShort(s, d, hero), "chưa đủ cấp: không tính thiếu đá");
+            Assert.IsEmpty(Offers.On(s, d, Tap(), T0, new Rng(1)), "chưa đủ cấp: không chào");
+
+            s.level = System.Math.Max(cost.level, 1);
+            s.evoStones = cost.stones - 3;
+            Assert.AreEqual(3, Offers.EvoShort(s, d, hero));
+            var pops = Offers.On(s, d, Tap(), T0, new Rng(1));
+            Assert.AreEqual(1, pops.Count);
+            Assert.AreEqual("evo", pops[0].key);
+            Assert.IsFalse(pops[0].free, "gói mới: tính trần chung");
+            var o = Shop.FindOffer(s, pops[0].id);
+            Assert.AreEqual(hero, o.hero);
+            Assert.AreEqual(3, o.items.Where(it => it.k == "evo").Sum(it => it.n), "đúng số đá còn thiếu");
+            Assert.IsTrue(c.caps.evoPrices.Any(p => System.Math.Abs(p - o.price) < 1e-6), "giá là một bậc của evoPrices");
+            Assert.GreaterOrEqual(Shop.OfferMult(s, d, o), 3.9, "giá trị khoảng ×4 như ưu đãi khác");
+            Offers.Shown(s, d, pops[0], T0);
+
+            var again = Offers.On(s, d, Tap(), T0 + H, new Rng(2));
+            Assert.AreEqual(1, again.Count);
+            Assert.AreEqual(pops[0].id, again[0].id, "còn hạn: hiện lại đúng gói đó");
+            Assert.IsTrue(again[0].free, "người chơi tự bấm lại: không tính trần");
+
+            Assert.NotNull(Shop.BuyOffer(s, d, o.uid, T0 + H, new Rng(3)));
+            Assert.IsTrue(Progress.CanEvolve(s, d, hero), "mua xong đủ đá tiến hóa");
+            Assert.AreEqual(0, Offers.EvoShort(s, d, hero));
+
+            s.evoStones = 0;
+            Assert.IsFalse(Offers.On(s, d, Tap(), T0 + 3 * H, new Rng(4)).Any(p => p.key == "evo"), "cùng ngày: không chào gói mới");
+            var back = Shop.Read(J.Obj(MiniJson.Parse(MiniJson.Write(Shop.Write(s.shop)))));
+            Assert.AreEqual(s.shop.offers.evoDay, back.offers.evoDay, "lưu / đọc lại vẫn nhớ ngày đã chào");
+            Assert.IsTrue(Offers.On(s, d, Tap(), T0 + D + 3 * H, new Rng(5)).Any(p => p.key == "evo"), "hôm sau: chào lại");
+        }
+
         [Test]
         public void VuotMoc_LucChienTuongTrongGoi_HonTuongDangCo()
         {

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanh trượt · Bộ UI PokiClash</title>
+<link rel="stylesheet" href="../core/kit.css">
+</head>
+<body>
+<main>
+  <div class="thanh" data-ve="../"></div>
+  <h1>Thanh trượt <span class="trang-thai duyet">đã duyệt</span></h1>
+  <p class="sub">Giá trị nằm trong bong bóng nghiêng theo hướng kéo. Núm giãn thành giọt nước và trễ trên lò xo. Kéo nhanh thì mây cuộn sau núm, có vạch tốc độ, mảnh và chữ WHOOSH!. Thả lúc đang nhanh thì lưỡi chém bay tiếp về phía trước. Kéo chậm thì yên.</p>
+
+  <h2 class="lam">Thanh trượt</h2>
+  <div class="san" style="flex-direction:column">
+    <poki-thanh-truot value="70" label="Nhạc"></poki-thanh-truot>
+    <poki-thanh-truot value="3" min="1" max="10" unit="" label="Tốc độ" rong="400"></poki-thanh-truot>
+    <poki-thanh-truot value="40" disabled label="Khoá"></poki-thanh-truot>
+  </div>
+  <p class="chu-thich">Kéo thật nhanh từ đầu này sang đầu kia để thấy mây, WHOOSH! và lưỡi chém khi thả.</p>
+
+  <h2 class="la">Thông số</h2>
+  <table class="bang">
+    <tr><th>Mục</th><th>Quy định</th></tr>
+    <tr><td>Rãnh</td><td>kem, viền 4 (khung chứa), cao 24, bo 12; phần đầy màu bật <code>#5a9cdd</code> có vân sáp</td></tr>
+    <tr><td>Núm</td><td>tròn 46, kem, viền 6 (thứ bấm được); núm kéo không có khối</td></tr>
+    <tr><td>Bong bóng</td><td>Baloo 24, kem, viền 4, bo 14, đuôi nhọn chỉ xuống núm; nghiêng tối đa 14° theo vận tốc</td></tr>
+    <tr><td>Bề rộng</td><td class="so">mặc định 520, vùng chạm cao thêm 12 trên dưới</td></tr>
+    <tr><td>Lò xo</td><td class="so">núm k 420 d 30; giãn tối đa ×2,5 theo vận tốc</td></tr>
+    <tr><td>Hiệu ứng</td><td>vận tốc &gt; 0,35: mây + vạch + mảnh; &gt; 1,5: WHOOSH! (tối đa 1 lần / 1,1 giây); thả khi đỉnh &gt; 1,3: lưỡi chém xanh nước, sao nổ nhỏ, 2 cụm bụi sau 0,52 giây</td></tr>
+    <tr><td>Tiếng</td><td>không có (kéo là thao tác liên tục)</td></tr>
+    <tr><td>Trong Unity</td><td>đã có: <code>SakugaSlider</code>, prefab <code>Kit/SakugaThanhTruot</code>; chỉnh viền rãnh về 4, núm về 6</td></tr>
+  </table>
+</main>
+<script src="../core/poki-core.js"></script>
+<script src="../core/am.js"></script>
+<script src="thanh-truot.js"></script>
+<script src="../core/trang.js"></script>
+</body>
+</html>

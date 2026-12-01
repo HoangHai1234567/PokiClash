@@ -93,6 +93,8 @@ namespace PokiClash.Core
         // của jumpPrices mà gói đạt × value của mẫu (thang riêng, dày hơn thang ưu đãi, để gói không phải độn nhiều bi cho đủ giá)
         public int jumpFrom = 3, jumpAhead = 3, jumpMaxStar = 15, jumpCopies = 3;
         public double[] jumpPrices = { 4.99, 9.99, 14.99, 19.99, 29.99, 49.99, 99.99 };
+        // Gói Tiến Hóa (mẫu "evo", 2026-12-01): giá là bậc thấp nhất của evoPrices mà số đá còn thiếu đạt × value của mẫu
+        public double[] evoPrices = { 0.99, 1.99, 2.99, 4.99, 9.99, 19.99 };
     }
 
     [Serializable]
@@ -320,6 +322,7 @@ namespace PokiClash.Core
                 k.jumpMaxStar = J.Int(cp, "jumpMaxStar", k.jumpMaxStar);
                 k.jumpCopies = J.Int(cp, "jumpCopies", k.jumpCopies);
                 if (J.Arr(cp, "jumpPrices").Count > 0) k.jumpPrices = Nums(J.Get(cp, "jumpPrices"));
+                if (J.Arr(cp, "evoPrices").Count > 0) k.evoPrices = Nums(J.Get(cp, "evoPrices"));
                 k.nearStarPct = J.Num(cp, "nearStarPct", k.nearStarPct);
                 k.reopenMin = J.Num(cp, "reopenMin", k.reopenMin);
             }
