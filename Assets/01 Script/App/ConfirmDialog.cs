@@ -12,6 +12,8 @@ namespace PokiClash
         [SerializeField] TextMeshProUGUI title, text;
         [SerializeField] SketchButton no, yes;
 
+        public SketchButton Yes => yes;
+
         // Dùng khi nướng prefab (Editor).
         public void Setup(TextMeshProUGUI titleText, TextMeshProUGUI bodyText, SketchButton noButton, SketchButton yesButton)
         {

@@ -63,6 +63,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 203607ea87bb60d478e1355ffae4cb5c
+    m_Address: tranh_cu_phu_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 2e45df61baac332489639745fd52d353
     m_Address: hat_de_1
     m_ReadOnly: 0
@@ -75,6 +81,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 33889cc56ef448146b3656c234f82981
+    m_Address: tranh_rua_nui_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3a658fee0a84c6e42997f1da7816e2a6
     m_Address: than_lan_cat_2
     m_ReadOnly: 0
@@ -83,6 +95,24 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 48e0404a28bba4d469326ddeac0fc0e1
     m_Address: goc_298
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b0dade120a24a24fb6a758ba1f06a68
+    m_Address: tranh_hat_de_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b36cd6933528544487ae5d23b44f6f8
+    m_Address: tranh_lung_vuong_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4b5c63797fcc6094bb4917b8f9f2b691
+    m_Address: tranh_cu_phu_ult
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho
@@ -105,8 +135,20 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5da2016b21bc81642b2017899b5fa17b
+    m_Address: tranh_hat_de_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 634fbbd426f40be49a36d7f71dc763ba
     m_Address: hat_de_2
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6565ad44a21e7714f8b8502f6b6c4b4d
+    m_Address: tranh_cao_da_pas
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho
@@ -129,8 +171,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6f46022c60e7b5b46955182121de816b
+    m_Address: tranh_cao_da_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6fdbfa7b8481af842806f23c4b92ac63
     m_Address: quai_bun_non
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 782928415ca876c41a73288eff84d7f6
+    m_Address: tranh_ho_kim_cuong_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 78ac557764c707c45b6917a09b34aae8
+    m_Address: tranh_lung_vuong_ult
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho
@@ -171,6 +231,42 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8bdab57d407c12d4fa0d9a01214d2361
+    m_Address: tranh_rua_nui_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8d496813ae88cba468541352e7737c19
+    m_Address: tranh_cao_da_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8dc2bae621abce742b3fc0255323ec10
+    m_Address: tranh_ho_khoan_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9210196e321b813418cf9048409d086f
+    m_Address: tranh_phu_van_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 969152c0a7f40954c9c716a77766b843
+    m_Address: tranh_ho_kim_cuong_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9c4abfbd9ee2de64ba404973cc42181d
+    m_Address: tranh_hat_de_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9cb2aad29f24fc44ba9512726166296c
     m_Address: be_tho
     m_ReadOnly: 0
@@ -179,6 +275,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a03870e1bf4ea42429d97c676bc24eb4
     m_Address: rong_cat_non
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a2ae450106303d742af620a7ea47f50f
+    m_Address: tranh_rua_nui_skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho
@@ -207,8 +309,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be9b60de3c61b9449a5223d949eaa25f
+    m_Address: tranh_giap_nham_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c37d68ca2cb86f64692e97573fc08815
+    m_Address: tranh_phu_van_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c49300c3ac9541f46bd3b627e0d211f5
+    m_Address: tranh_ho_kim_cuong_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: c8341f47a8c88f544b3f8b3d8c86f8ec
     m_Address: thu_da_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c84e6a8c333ce614b824849b8bf94258
+    m_Address: tranh_phu_van_skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho
@@ -219,14 +345,38 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d35eac075e462f24ab720fb647b22a89
+    m_Address: tranh_ho_khoan_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d455a7f431c977a4ca0e4294f908f4d1
     m_Address: battle_tho_c03
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da15f170951bfdb42a1e9fd4d0a6b2ba
+    m_Address: tranh_lung_vuong_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: da8b71a353522a94c991805d0c4d72d0
+    m_Address: tranh_cu_phu_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: dc67036a90ee9df47965d06cbf45cd4d
     m_Address: land_tho_bien
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e21cf8e900db8ff418c8965f5ef89490
+    m_Address: tranh_giap_nham_ult
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho
@@ -245,6 +395,18 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ede7b0bedf7067444a2998c5fb858981
     m_Address: thach_de_non
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4dfd25c1cd80c44a83e226eab6fac50
+    m_Address: tranh_giap_nham_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_tho
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f5be01e6994c1174db91edf392dd3eeb
+    m_Address: tranh_ho_khoan_pas
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_tho

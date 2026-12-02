@@ -136,13 +136,15 @@ namespace PokiClash
                     Guide.Mark("heroes.starter", tile);
                     if (Tutorial.UpCardDue(s, d))
                         Guide.Force(Tutorial.HeroTile, "heroes.starter", Loc.F("Chạm {0}.", d.Hero(id).name), null, true);
-                    // D11 (2026-11-27): sau chuỗi bắt buộc, lần đầu vào màn Tướng thì khoanh nút Tương khắc trên thẻ tướng đồng hành
-                    Guide.Mark("heroes.wheel", tile.Wheel);
-                    if (tile.Wheel && Tutorial.CoreDone(s))
-                        Guide.Hint(Tutorial.WheelTile, "heroes.wheel", Loc.T("Chạm vòng 5 chấm: xem tướng này khắc hệ nào, sợ hệ nào."), 7);
                 }
                 if (popIn && i < 24) PokiClash.UI.UiMotion.Of(tile).Spawn(popFirst + i * popStep);
             }
+            // D11 (2026-11-27): sau chuỗi bắt buộc, lần đầu vào màn Tướng thì khoanh nút Tương khắc. Từ 2026-12-02 nút ở khung đội (dưới chữ
+            // "Đội hình"), không còn trên thẻ tướng; hộp mở theo tướng đang đứng giữa đội (TeamLineup.OpenWheel)
+            var wheel = lineup ? lineup.Wheel : null;
+            Guide.Mark("heroes.wheel", wheel);
+            if (wheel && Tutorial.CoreDone(s))
+                Guide.Hint(Tutorial.WheelTile, "heroes.wheel", Loc.T("Chạm vòng 5 chấm: xem tướng này khắc hệ nào, sợ hệ nào."), 7);
             // lưới ngắn lại (lọc hệ): ẩn ô thừa, giữ để dùng lại
             for (int i = list.Count; i < tiles.Count; i++) tiles[i].gameObject.SetActive(false);
             if (emptyText)

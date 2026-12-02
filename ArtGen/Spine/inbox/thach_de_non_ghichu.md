@@ -66,3 +66,21 @@ Claude soi: cả hai đúng dáng, đủ sáu lưỡi / mảnh và ba vệ tinh,
 - Sửa sau tour (`StageViewThoTinh.cs`): ảnh tướng co quanh CHÂN (pivot `AolaSticker.FootV`) nên phải dời LÊN 0,45·H·(1−c) (bản agent dời xuống:
   đối thủ lòi ra dưới quả cầu đá); co thêm một nấc (×1,15 phần co, ~0,32) cho đối thủ bè ngang không lòi mai hai bên. Đã soi lại: nằm gọn trong vỏ.
 - Ảnh soi trong game: `inbox/thach_de_non/trong_game_{danh,mana,ult}.jpg` (dạng 2: `inbox/thach_de_1/fx/trong_game_*.jpg`).
+
+## 7. Sửa chân (2026-12-02, cả hai dạng; `thach_de_rig.py` dùng chung)
+
+- Người dùng: "chân con orbitan dạng 1 lỗi rồi, layer phải sau đùi để liên kết với đùi, chân bên trái còn lệch hẳn so với đùi, kiểm tra cả dạng 2".
+- Nguyên nhân: (1) chân phải (giữa, `P_L_*`) giữ thứ tự vẽ con gốc: bàn chân `ban_2` đè lên đùi `dui_2`; (2) chân trái (`P_R_*`): ống chân con
+  gốc chĩa chéo xuống trái (gối 561, 809 → bàn 488, 873 px concept), bản cũ đặt bàn chân `ban_1` giữa ống chéo nên cổ chân lệch 56 px khỏi gối,
+  quả gối nằm chơ vơ giữa. Dạng 2 cùng lỗi nhưng nắm đấm to che gần hết chân trái.
+- Sửa: bàn chân vẽ SAU đùi (đổi chỗ hai slot đứng yên kề nhau); `ban_1` dời về (578, 821): trục cổ chân đi qua gối, mép trên nấp sau đùi; quả gối
+  về (563, 804) ngay trên trục gối. Ống cổ chân nối kiểu búp bê giấy (`ONG`, `ong_co_chan`): vành miệng ống (elip sáng) thay bằng thân ống (lặp
+  MỘT hàng sạch, hàng 45), đầu ống BO TRÒN đồng tâm với gối, viền mực; `ban_2` nối thêm 24 hàng cho đủ chỗ vòng tròn, đế giữ chỗ.
+  Đã thử và bỏ: đầu ống cắt phẳng kéo dài 12 hàng (gối gập mạnh là góc ống thò ra cạnh đùi thành vạch đen); giữ vành miệng (lòi vạch sáng
+  dưới đùi khi gối gập ~20°). Gối (gốc xương ống) nằm sát mép dưới đùi nên chỉ đầu ống tròn quanh gối mới tự che ở mọi góc.
+- Soi: tờ cận chân mọi clip (cả con + chỉ còn mảnh chân) và cận gối ở khung gập mạnh nhất hai chiều mỗi clip, cả hai dạng. Dựng lại nguyên trạng
+  trước khi sửa ra JSON / PNG trùng từng byte bản trong game; sau khi sửa khác đúng hai slot đổi chỗ, hình `ban_1/2`, `goi_1`, uv do atlas xếp lại.
+  Chiều cao trận giữ 572 / 800.
+- Vào game: `.atomik` nay nằm ở `Assets/03 Art/Heroes/Forms/<dạng>/` (gói tải sau), KHÔNG chạy `doi_thach_de.py chep` / `chep_non` (chép vào
+  Resources, làm trùng); chép tay `inbox/thach_de_1/rig/thach_de_1.atomik` và `inbox/thach_de_non/rig/thach_de_non_th.atomik` đè file trong Forms
+  (giữ .meta), chân dung vào `Resources/<dạng>/<dạng>_portrait.png`.

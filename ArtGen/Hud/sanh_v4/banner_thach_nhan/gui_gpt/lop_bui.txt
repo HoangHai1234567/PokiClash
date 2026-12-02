@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\concept_a.png: the approved key art of our animated banner "Boulder rush" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\lop_bui.png
+If a file with that name already exists, save as lop_bui_2.png, lop_bui_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE DUST AVALANCHE LAYER.
+Redraw ONLY the huge billowing dust avalanche of image 1, at exactly its place and size: the towering rolling cloud of pale lilac-grey dust built from big round puffs that fills the left part of the picture and arches over the top, with its curling front reaching over the hero, plus the cream-coloured dust puffs along the bottom left behind the boulder. Draw it as ONE continuous mass of dust puffs that touches the left edge and the top edge of the picture and goes down to the bottom-left corner (cover the orange slope at the bottom left with more dust puffs). Do NOT draw the slate rocks tumbling inside the dust: where they were, draw dust puffs instead. Complete the dust naturally where the hero, the bandana and the boulder covered it. Everything else (the sky, the hero (its skull, body, legs, crystals and red bandana), the boulder, the slope, the small flying pebbles and orange crystal shards, the vulture, the clouds, the mesas) is NOT drawn: paint all of that as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the dust.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

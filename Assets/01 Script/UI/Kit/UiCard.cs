@@ -4,6 +4,7 @@
 // Thẻ bấm được: đè ngón thì lún ngay (phản hồi lúc chạm xuống, GameFeel 3.1), kéo ra ngoài hay nhả thì bật về; chọn lúc nhả.
 // Tranh thẻ (GD_Claude/36, 2026-11-27): thẻ có ảnh "tranh_<mã>" (ArtLibrary.CardArt, 75 thẻ chung vẽ bằng GPT) thì ô tròn + icon
 // nhường chỗ cho ô tranh 16:10 (o_tranh, 272 x 170; viền mực rung nằm sẵn trong ảnh); thẻ chưa có tranh giữ ô tròn như cũ.
+// Thẻ riêng của tướng (2026-12-02) có tranh riêng; tướng ngoài dòng khởi đầu thì tranh ở gói tải sau, chưa nạp thì ô tròn tới khi gói sẵn.
 using System;
 using PokiClash.Core;
 using TMPro;
@@ -17,6 +18,9 @@ namespace PokiClash.UI
     {
         public static readonly Vector2 NormalSize = new Vector2(320, 464);
         public static readonly Vector2 MiniSize = new Vector2(200, 292);
+        // nhãn giá mana / nộ đeo giữa mép dưới thẻ (2026-12-02, menu "PokiClash/Thẻ: nhãn giá đeo mép dưới"): thò ra dưới thẻ chừng này
+        // (thẻ thường, cao 52 / 2 + tâm 12 dưới mép; mini nhân 0,625); chỗ đặt thẻ cần chừa
+        public const float CostTagOut = 38;
         // thẻ khoá (người dùng 2026-11-30, Sổ thẻ nền tối: "thẻ nào chưa mở để tối hẳn đi nhưng vẫn thể hiện được rarity"): giấy, hình, chữ
         // nhân LockDark (giấy kem còn ~0,1, gần đen; chữ mực chìm hẳn); tên LockName; dải đầu thẻ giữ màu độ hiếm hơi trầm (LockBand), dòng độ hiếm
         // chữ màu độ hiếm sáng trên giấy tối
@@ -43,6 +47,8 @@ namespace PokiClash.UI
         Action onClick;
         float shineT;
         bool pressed;
+        string waitPack; // hệ của gói chứa tranh thẻ chưa nạp lúc Bind (OnPack thay tranh khi gói sẵn)
+        bool lockedNow;
 
         // Dùng khi nướng prefab (Editor).
         public void Setup(bool isMini, Parts parts)
@@ -77,17 +83,9 @@ namespace PokiClash.UI
             Theme.SetSprite(p.icon, icon != null ? icon : Sketch.InkDot);
             p.icon.color = icon != null ? Color.white : Theme.Ink3;
             var tranh = ArtLibrary.Current ? ArtLibrary.Current.CardArt(c.id) : null;
-            bool coTranh = tranh && p.tranh;
-            p.art.gameObject.SetActive(!coTranh);
-            if (p.tranh)
-            {
-                p.tranh.gameObject.SetActive(coTranh);
-                if (coTranh)
-                {
-                    Theme.SetSprite(p.tranh, tranh);
-                    p.tranh.color = Color.white;
-                }
-            }
+            SetArt(tranh);
+            // tranh thẻ riêng nằm trong gói tải sau chưa nạp (CardArt đã xin nạp): giữ ô tròn, gói sẵn thì thay bằng tranh
+            WaitPack(!tranh && p.tranh && ArtLibrary.Current ? ArtLibrary.Current.PackOf("tranh_" + c.id) : null);
             p.desc.text = CardText.Text(c, lv);
             p.desc.color = Theme.Ink;
             string rar = (showKind || c.kind != CardKind.Pool ? Elements.KindName(c.kind) + " · " : "") + Elements.RarityName(c.rarity) + (lv > 1 ? Loc.F(" · cấp {0}", lv) : "");
@@ -125,7 +123,43 @@ namespace PokiClash.UI
             }
             p.lockPanel.gameObject.SetActive(isLocked);
             if (isLocked) p.lockText.text = locked;
+            lockedNow = isLocked;
         }
+
+        // ô tranh 16:10 khi có tranh, không thì ô tròn + icon
+        void SetArt(Sprite tranh)
+        {
+            bool coTranh = tranh && p.tranh;
+            p.art.gameObject.SetActive(!coTranh);
+            if (!p.tranh) return;
+            p.tranh.gameObject.SetActive(coTranh);
+            if (coTranh)
+            {
+                Theme.SetSprite(p.tranh, tranh);
+                p.tranh.color = Color.white;
+            }
+        }
+
+        // chờ gói tải sau elem nạp xong (null: thôi chờ)
+        void WaitPack(string elem)
+        {
+            if (waitPack == elem) return;
+            if (waitPack != null) PokiClash.Game.ContentPacks.Changed -= OnPack;
+            waitPack = elem;
+            if (elem != null) PokiClash.Game.ContentPacks.Changed += OnPack;
+        }
+
+        void OnPack(string elem, PokiClash.Game.ContentPacks.State st)
+        {
+            if (!this || elem != waitPack || st != PokiClash.Game.ContentPacks.State.Ready || Card == null) return;
+            WaitPack(null);
+            var tranh = ArtLibrary.Current ? ArtLibrary.Current.CardArt(Card.id) : null;
+            if (!tranh) return;
+            SetArt(tranh);
+            if (lockedNow) Dim(p.tranh, LockDark);
+        }
+
+        void OnDestroy() => WaitPack(null);
 
         static void Dim(Graphic g, float k)
         {

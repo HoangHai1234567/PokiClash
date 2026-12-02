@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\concept_a4.png: the approved key art of our animated banner "Beetle rodeo" (1536x1024). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\lop_bo_than.png
+If a file with that name already exists, save as lop_bo_than_2.png, lop_bo_than_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE BEETLE BODY PART.
+Redraw ONLY the BODY of the violet rhinoceros beetle of image 1, at exactly its place, size and angle: its two lifted violet shell halves (the wing cases), the lilac belly underneath, the thorax just behind the head, and its middle and back legs. Draw the whole body complete, also the top of the shell under where the hero sits and the parts the dust and grass covered. Do NOT draw: the beetle's HEAD (the front part with the eye, the mandibles and the horn), the two FRONT legs that reach forward, the two thin pale-lilac membrane WINGS, the cactus hero, the vines, the grass, the sky. Where the head joined the body, end the thorax with a smooth rounded front edge (the head will be stacked on top of it). Everything else is NOT drawn: paint it all as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the kept part.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

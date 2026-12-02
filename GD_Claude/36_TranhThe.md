@@ -50,9 +50,8 @@ Người dùng 2026-11-27: "lên concept gen lại ảnh các thẻ bài bằng 
   - Một ý chính to rõ (60–70% ô), có chút động (vệt bay, tia, bụi). Thú hay bộ phận thú chỉ vẽ khi tên thẻ cần, ví dụ cặp nanh của Cắn Xé.
   - Nền: giấy kem, một mảng gạch chì màu nhạt sau vật chính.
   - Cảnh từng thẻ ở `ArtGen/Cards/canh_the_chung.json`, bộ ký hiệu ở `build.py` (mục VISUAL LANGUAGE).
-- **Thẻ riêng, bị động boss, thẻ quái** (256 thẻ): không gen tranh. Ô tranh hiện chân dung chủ thẻ (`HeroPortrait`, tự đổi theo dạng sao).
-  - Nền là vệt màu theo loại thẻ: Chiêu xanh dương, Tuyệt kỹ hồng, Bị động xanh lá, trùng màu băng keo hiện nay.
-  - Góc thẻ có icon chiêu nhỏ.
+- **Thẻ riêng của 50 tướng** (150 thẻ, người dùng 2026-12-02: "gen riêng cho từng tướng, 1 dạng thôi"): có tranh riêng, xem mục 7.
+- **Bị động boss, thẻ quái, thẻ Tiến Hóa của boss** (`boss_evo`): chưa có tranh, giữ ô tròn + icon.
 
 ## 4. Gói gen
 
@@ -75,7 +74,8 @@ Người dùng 2026-11-27: "lên concept gen lại ảnh các thẻ bài bằng 
 | Lượt 1 (Mài Vuốt … Đứng Tấn) | bản đầu `tai_ve/luot_01.png` bị chê nhiều thú. **Bản 2 `tai_ve/luot_01_2.png`** theo bộ ký hiệu, người dùng duyệt 2026-11-27 ("ok ổn làm hết đi rồi thay vào game") |
 | Lượt 2–9 (66 thẻ còn lại) | **xong 2026-11-27** (`tai_ve/luot_02.png` … `luot_09.png`, mặt thẻ mẫu `xem/`). Cả bộ tốn 10 × 95 = 950 credit |
 | Đưa vào Unity | **2026-11-27**: 75 ảnh `Assets/03 Art/Cards/tranh_<id>.png`, `ArtLibrary.CardArt`, `UiCard` (ô tranh `p.tranh`), menu `PokiClash/Thẻ: thêm ô tranh` (`Editor/CardArtMenu.cs`) sửa prefab `Kit/The`, `Kit/TheMini`. Đã chụp kiểm không cần Play bằng menu `PokiClash/Thử/Thẻ: chụp mặt thẻ có tranh` (`Temp/PokiShots/the_tranh.png`). Chưa thử trong trận khi Play. Xem mục 6 |
-| Thẻ riêng dùng chân dung | **chưa làm**: chưa có ảnh chân dung tĩnh cho tướng .atomik (`HeroFaces` trống, `HeroPortrait` chỉ có ảnh aola, `AolaSticker` là rig sống quá nặng cho cả trăm thẻ). Cần nướng một ảnh chân dung mỗi dạng tướng trước |
+| Thẻ riêng dùng chân dung | **bỏ**, thay bằng tranh riêng (mục 7, 2026-12-02) |
+| Tranh thẻ riêng 50 tướng | **xong 2026-12-02**: 150 tranh, 50 lượt Codex (không tốn credit Magnific), Claude soi đủ 50 tờ, không tờ nào gen lại. Mục 7 |
 | 43 icon cùng nét (góc thẻ riêng, Sổ thẻ, rương) | chưa dựng gói; làm sau khi đủ tranh thẻ chung |
 
 Ghi chú nét:
@@ -97,6 +97,26 @@ Ghi chú nét:
 4. **`UiCard.Bind`:** thẻ có tranh thì tắt `o_hinh` (ô tròn và icon) và bật `o_tranh`; không có thì giữ như cũ. Thẻ khoá làm mờ cả tranh.
    - **Hàng thẻ trong trận** (ô `TranO`, `BattleView.RenderQueue`, sửa 2026-11-27 sau khi người dùng báo thẻ chọn mới mà lên hàng lại thành icon cũ): thẻ có tranh thì ô dùng tranh, `QueueTile.FitIcon` nới ô hình thành 100 × 76 (tranh giữ tỉ lệ, khoảng 100 × 62); thẻ không tranh giữ icon 76 × 76. Ô bay lên đầu tướng chép cả cỡ. Menu chụp thử có thêm một hàng ô.
 5. **Còn lại:**
-   - Thẻ riêng, bị động boss, thẻ quái dùng chân dung: cần nướng chân dung tĩnh mỗi dạng tướng trước (mục 5).
+   - Bị động boss, thẻ quái: chưa có tranh.
    - Soát bằng tour `UiFullAudit`: Sổ thẻ, chọn thẻ trong trận, rương, chi tiết thẻ.
    - Golden không đổi vì không đổi luật.
+
+## 7. Tranh thẻ riêng của tướng (2026-12-02)
+
+Người dùng 2026-12-02 hỏi dung lượng nếu gen tranh riêng cho 3 thẻ của mỗi tướng (một dạng), rồi bảo "làm đi, gen bằng gpt".
+
+- **Dạng vẽ:** dạng mang tên chính của tướng (`forms[i].name` trùng `heroes.json` `name`, là tên hiện ở "Thẻ bài của <tên>"; 44/50 tướng là dạng 2). Không khớp tên thì dạng 2, tướng một dạng thì dạng đầu.
+- **Nội dung:** tướng làm đúng đòn của thẻ, cùng bộ ký hiệu và hình nộm rơm như thẻ chung (mục 3), cùng nét (ảnh mẫu là tấm `luot_01_2.png` đã duyệt). Tuyệt kỹ hoành tráng nhất; thẻ chỉ giúp mình thì không có hình nộm.
+- **Gói gen** `ArtGen/Cards/rieng/`:
+  - `prep.py` → `_vao/<hệ>.json`: hình tướng (`look` của `ArtGen/Heroes/the_tuong/mo_ta`), chân dung `the_tuong/mau/<dạng>_game.png`, tác dụng thẻ dịch từ `effects` sang tiếng Anh;
+  - `canh/<hệ>.json`: cảnh từng thẻ (luật viết ở `LUAT_CANH.md`; 5 agent viết song song, `canh/thu.json` là lượt thử 2 tướng);
+  - `build.py` → `gui_gpt/<mã tướng>.txt`: mỗi tướng một tấm 1536 × 1024, 3 ô 16:10 (ô 1 Chiêu, ô 2 Tuyệt kỹ trên; ô 3 Bị động dưới giữa), `bo_cuc_3.png`;
+  - `chay.py`: nhiều luồng Codex (`ArtGen/Heroes/tools/gen_codex.py`), 3 lượt liền hỏng thì chuyển Magnific; ảnh ở `tai_ve/<mã tướng>.png`. Đợt này 10 luồng, ~100–170 giây một tấm;
+  - `cat.py` → `cat/<mã thẻ>.png` 448 × 280: dò ô theo khe trắng (không theo điểm tối như `ArtGen/Cards/cat.py`, ô dưới từng dính viền hàng trên). GPT hay vẽ ô cao hơn (1,40–1,56) hoặc ô dưới rộng hơn (1,8): ép tối đa 8%, lệch hơn thì cắt giữa rồi dán lại viền mực;
+  - `xem.py`: tờ soi chân dung + tấm GPT (`xem/soi_*.png`), `--cat` tờ ô đã cắt;
+  - `chep_vao_game.py` → `Assets/03 Art/Cards/tranh_<mã thẻ>.png` (cùng luật nhập với thẻ chung: sprite, ASTC 6x6, không mipmap).
+- **Dung lượng:** ~57 KB một tranh, 150 tranh ~8,3 MB trước nén (tranh kín khung, LZ4HC ép ít).
+- **Gói tải sau:** tranh thẻ của tướng ngoài dòng khởi đầu vào gói `noi_dung_<hệ>` của tướng (`ContentPackSetup.CardPack`, theo `owner` của thẻ trong `cards.json`, đánh dấu lúc `PokiClash/Dựng lại danh mục ảnh`); 15 tranh của 5 tướng khởi đầu ở bản cài.
+  - `ArtLibrary.CardArt`: tranh trong gói lấy qua `ContentPacks.Get<Sprite>`; gói chưa nạp thì xin nạp và trả null.
+  - `UiCard`: lúc Bind gói chưa nạp thì giữ ô tròn và nghe `ContentPacks.Changed`, gói sẵn thì thay bằng tranh (không Bind lại, giữ trạng thái bấm / khoá).
+  - Hàng thẻ trong trận (`BattleView`) không nghe: vào trận thì gói của tướng đã nạp.

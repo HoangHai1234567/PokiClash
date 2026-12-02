@@ -65,7 +65,45 @@ namespace PokiClash
             p.buy.gameObject.SetActive(false);
             p.extra.gameObject.SetActive(false);
             for (int i = p.items.childCount - 1; i >= 0; i--) Destroy(p.items.GetChild(i).gameObject);
+            bannerH = 0;
+            var slot = transform.Find(BannerSlot);
+            if (slot) slot.gameObject.SetActive(false);
             until = 0;
+            Fit();
+            return this;
+        }
+
+        // ô một banner hồ sơ (popup bộ banner động, popup "Banner mới!"): banner to ngang phần trên ô (động nếu có rig), tên và nút ở dải đáy
+        const string BannerSlot = "khung_banner";
+        float bannerH;
+
+        public PackCell Banner(BannerDef b)
+        {
+            var slot = transform.Find(BannerSlot) as RectTransform;
+            if (!slot)
+            {
+                slot = new GameObject(BannerSlot, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<RectTransform>();
+                slot.SetParent(transform, false);
+                slot.SetSiblingIndex(Mathf.Min(2, transform.childCount - 1)); // trên nền, mảng phải, sao nổ; dưới chữ và nút
+                var frame = slot.GetComponent<Image>();
+                frame.color = Theme.Hex("#2b1d14"); // viền mực quanh banner
+                frame.raycastTarget = false;
+                var inner = new GameObject("long", typeof(RectTransform)).GetComponent<RectTransform>();
+                inner.SetParent(slot, false);
+                inner.anchorMin = Vector2.zero;
+                inner.anchorMax = Vector2.one;
+                inner.offsetMin = new Vector2(5, 5);
+                inner.offsetMax = new Vector2(-5, -5);
+            }
+            slot.gameObject.SetActive(true);
+            float w = Rect.rect.width > 10 ? Rect.rect.width : 900;
+            bannerH = (w - 52) / 3.4f;
+            slot.anchorMin = new Vector2(0, 1);
+            slot.anchorMax = new Vector2(1, 1);
+            slot.pivot = new Vector2(0.5f, 1);
+            slot.offsetMin = new Vector2(26, -20 - bannerH);
+            slot.offsetMax = new Vector2(-26, -20);
+            BannerArt.Attach((RectTransform)slot.Find("long"), b);
             Fit();
             return this;
         }
@@ -147,6 +185,7 @@ namespace PokiClash
         {
             p.buy.gameObject.SetActive(true);
             p.buy.name = "nut_" + label;
+            Ads.Mark(p.buy, false);
             ShopHue.Paint(p.buy, role);
             p.buy.SetText(label);
             p.buy.Interactable = on;
@@ -172,6 +211,7 @@ namespace PokiClash
         {
             p.extra.gameObject.SetActive(true);
             p.extra.name = "nut2_" + label;
+            Ads.Mark(p.extra, false);
             ShopHue.Paint(p.extra, role);
             p.extra.SetText(label);
             p.extra.Interactable = on;
@@ -202,7 +242,8 @@ namespace PokiClash
             float itemsH = rows == 0 ? 0 : (rows * g.cellSize.y + (rows - 1) * g.spacing.y) * ItemScale;
             var le = p.items.GetComponent<LayoutElement>();
             if (le) le.preferredHeight = itemsH;
-            float top = 24 + (p.desc.gameObject.activeSelf ? 66 : 0) + (itemsH > 0 ? itemsH + 10 : 0) + (p.note.gameObject.activeSelf ? 46 : 0);
+            float top = bannerH > 0 ? 20 + bannerH + 14 // ô banner: chỉ banner trên dải tên
+                : 24 + (p.desc.gameObject.activeSelf ? 66 : 0) + (itemsH > 0 ? itemsH + 10 : 0) + (p.note.gameObject.activeSelf ? 46 : 0);
             float h = top + Strip;
             if (p.extra.gameObject.activeSelf) h = Mathf.Max(h, Strip + 116);
             if (p.layout) p.layout.preferredHeight = Mathf.Max(h, 200);

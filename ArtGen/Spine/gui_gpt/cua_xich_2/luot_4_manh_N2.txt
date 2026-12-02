@@ -1,0 +1,15 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\L5_dauA.png: the APPROVED picture of OUR character (cub form), 1536x1024, white background: a small fierce iron beast facing right: ONE sleek dark gunmetal hood over its head that sweeps back to a point at the upper left, its front edge with a rust-orange lining cutting across the top of one big amber slit-pupil eye, a pale round face with a small fang, three iron-ore crystals with rusty tips standing behind the hood, small slate paws holding a ring-pull cord, and a tail with a saw housing and a toothed disc. It gives the PLACE and the SIZE of every piece.
+image 2 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\L3_dauA.png: the APPROVED picture of the EVOLVED form of OUR character, 1536x1024, white background, drawn at a different place and scale: take ONLY the new LOOK of the pieces from it (shapes, colours), not their position.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\M_N2.png
+If a file with that name already exists, save as M_N2_2.png, M_N2_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw ONLY the ONE piece described below on a pure-white 1536x1024 canvas, in the SAME POSITION and at the SAME SIZE as in image 1 (if your picture were laid over image 1, the piece must sit exactly on its place). REMOVE everything else and leave pure white there. COMPLETE the piece into ONE CLOSED SHAPE with the ink outline all the way round: the parts of it that are hidden behind other things in image 1 are drawn too, continuing its shape naturally.
+
+THE PIECE:
+the FACE of the EVOLVED form (image 2), drawn at the PLACE and SIZE of the cub's face in image 1: the pale grey round head ball #D2CAC2 with a short closed mouth line low on the right and TWO white fangs pointing down, and the TWO rust-orange war-paint marks #C8642B on the cheek. Draw the WHOLE round head ball complete: its top, hidden under the hood, is plain pale skin continuing the round shape. WITHOUT THE EYE: where the eye is just paint plain pale skin (no eye, no eye outline). Without the hood, the crystals, the paws and the ring.
+
+STYLE: exactly the style of image 2: wobbly dark-brown ink outline (#2B2118, about 9 px), thin ink lines for the few inner lines, every area ONE flat colour with visible crayon hatching; the same colours. No shading, no highlights, no gradients, no glow, no shadows. Simple: no rivets, bolts, cracks, scratches or extra spikes.
+
+CANVAS: landscape 1536x1024, pure-white background (#FFFFFF), no ground line, no labels, no frame, nothing added.

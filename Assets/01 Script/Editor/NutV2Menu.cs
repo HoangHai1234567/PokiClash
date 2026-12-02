@@ -7,7 +7,8 @@
 //      (cũ: Nut_Vua 4,8, Nut_Nho / Nut_Ti 3,75 do cùng sprite 128 px mà hệ số khác);
 //    - khối bám cạnh cong; đè thì sprite không khối và chữ tụt đúng độ cao khối (SketchButton.lip);
 //    - nút tròn bỏ vành giấy: ẩn lõi "loi", mặt nút tô thẳng màu vai trò;
-//    - chữ nhấc lên nửa khối cho nằm giữa mặt nút (chỉ lần đầu);
+//    - chữ về giữa mặt nút: bỏ phần bù (-3, +5) của sprite cũ, nhấc lên nửa khối (chỉ lần đầu; nút đổi bằng bản đầu bị nhấc chồng
+//      thì menu "căn chữ giữa nút" sửa, CanChu);
 //    - nút chính (đang thở, hoặc chữ Xuất trận / Nhận / Nhận thưởng / Lên cấp / Tiến hóa / Đánh) có cú va chạm BAM!; thêm lớp "sakuga_sau"
 //      (SakugaFx.sau) làm anh em liền trước để vẽ sao nổ sau nút như back layer của repo.
 // Nút có sprite riêng (máy bi, nút vẽ tay riêng) và nút noMotion giữ nguyên hình.
@@ -171,8 +172,13 @@ namespace PokiClash.EditorTools
             }
             if (!thuong || !nhan) return 0;
             bg.pixelsPerUnitMultiplier = 1;
-            // chữ nằm giữa mặt nút (trên khối): nhấc lên nửa khối, chỉ lần đầu dựng
-            if (!b.KieuMoi && b.Label) b.Label.rectTransform.anchoredPosition += new Vector2(0, c.khoi * 0.5f);
+            // chữ nằm giữa mặt nút (trên khối): bỏ phần bù mép lệch của sprite cũ, nhấc lên nửa khối (lần đầu dựng); nút đã đổi trước
+            // 2026-12-02 bị nhấc chồng thì CanChu sửa
+            if (b.Label)
+            {
+                if (!b.KieuMoi) b.Label.rectTransform.anchoredPosition += new Vector2(-CuBu.x, c.khoi * 0.5f - CuBu.y);
+                else CanChu(b.Label.rectTransform, c.khoi);
+            }
             bool noMotion = b.NoMotion;
             var um = b.GetComponent<UiMotion>();
             string chu = b.Label ? b.Label.text.Trim().ToUpperInvariant() : "";
@@ -183,6 +189,95 @@ namespace PokiClash.EditorTools
             EditorUtility.SetDirty(bg);
             if (chinh) log.AppendLine($"  nút chính: {Path.GetFileNameWithoutExtension(path)} / {b.name} \"{chu}\" ({c.ten})");
             return 1;
+        }
+
+        // Chữ nút của sprite cũ sk_Button / sk_Round đặt lệch (-3, +5) để bù mép vẽ lệch (phải 11 / trái 5, dưới 13 / trên 5 px). Sprite bản 2
+        // cân hai bên, mặt nút cao hơn tâm khung đúng nửa khối. Bản đầu menu này (2026-12-02 sáng) nhấc thêm nửa khối mà quên bỏ phần bù cũ:
+        // chữ mọi nút cao hơn mặt nút 5 đơn vị, lệch trái 3 (người dùng: "rất nhiều nút chưa căn chỉnh chính giữa", chữ DONE, dấu X).
+        static readonly Vector2 CuBu = new Vector2(-3, 5);
+
+        // chữ còn ở chỗ nhấc chồng (y = 5 + nửa khối) thì về giữa mặt nút: y = nửa khối, x bỏ -3. Chữ đặt riêng (y khác) chỉ sửa x khi x
+        // đúng -3. Chạy lại không đổi gì thêm. Trả true nếu có đổi.
+        static bool CanChu(RectTransform rt, float khoi)
+        {
+            var p = rt.anchoredPosition;
+            var q = p;
+            if (Mathf.Abs(p.y - (CuBu.y + khoi * 0.5f)) < 0.05f)
+            {
+                q.y = khoi * 0.5f;
+                q.x = p.x - CuBu.x;
+            }
+            else if (Mathf.Abs(p.x - CuBu.x) < 0.05f) q.x = 0;
+            if (q == p) return false;
+            Undo.RecordObject(rt, "NutV2 căn chữ");
+            rt.anchoredPosition = q;
+            EditorUtility.SetDirty(rt);
+            return true;
+        }
+
+        // độ cao khối theo sprite nút đang dùng (sk_Nut2_<cỡ> / sk_Tron2_<cỡ>[_Nhan]); sprite cũ thì đoán theo chiều cao như lúc đổi
+        static float KhoiCua(SketchButton b)
+        {
+            var tex = b.Bg.sprite ? b.Bg.sprite.texture : null;
+            if (tex)
+            {
+                string n = tex.name.Replace("_Nhan", "");
+                foreach (var x in Co)
+                    if (n == "sk_Nut2_" + x.ten || n == "sk_Tron2_" + x.ten) return x.khoi;
+            }
+            var r = b.Bg.rectTransform.rect;
+            float h = b.IsRound ? Mathf.Min(r.width, r.height) : r.height;
+            if (h <= 0) h = b.IsRound ? Mathf.Min(b.Bg.rectTransform.sizeDelta.x, b.Bg.rectTransform.sizeDelta.y) : b.Bg.rectTransform.sizeDelta.y;
+            var c = Co[0];
+            float best = float.MaxValue;
+            foreach (var x in Co)
+                if (Mathf.Abs(x.cao - h) < best)
+                {
+                    best = Mathf.Abs(x.cao - h);
+                    c = x;
+                }
+            return c.khoi;
+        }
+
+        // Chỉ căn chữ các nút đã đổi sang bộ mới (không nhập sprite, không đụng phần khác); lưu prefab nào có đổi.
+        [MenuItem("PokiClash/Prefab/Giao diện chung/Bộ UI mới: căn chữ giữa nút (sửa chữ cao, lệch trái)")]
+        public static void CanChuMoiNut()
+        {
+            var log = new System.Text.StringBuilder();
+            int prefabs = 0, nut = 0, rieng = 0;
+            string guidNut = AssetDatabase.AssetPathToGUID("Assets/01 Script/UI/Kit/SketchButton.cs");
+            foreach (var g in AssetDatabase.FindAssets("t:Prefab", new[] { "Assets/04 Prefabs" }))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(g);
+                if (!File.ReadAllText(path).Contains(guidNut)) continue;
+                var root = PrefabUtility.LoadPrefabContents(path);
+                bool doi = false;
+                foreach (var b in root.GetComponentsInChildren<SketchButton>(true))
+                {
+                    if (!b.KieuMoi || !b.Label || !b.Bg || !LaSpriteNut(b.Bg.sprite)) continue;
+                    float k = KhoiCua(b);
+                    if (CanChu(b.Label.rectTransform, k))
+                    {
+                        doi = true;
+                        nut++;
+                    }
+                    else if (Mathf.Abs(b.Label.rectTransform.anchoredPosition.y - k * 0.5f) > 0.05f)
+                    {
+                        rieng++;
+                        var lr = b.Label.rectTransform;
+                        log.AppendLine($"  chữ đặt riêng (giữ): {Path.GetFileNameWithoutExtension(path)} / {b.name} \"{b.Label.text}\" sprite {b.Bg.sprite.texture.name} " +
+                                       $"khoi {k} pos {lr.anchoredPosition} neo {lr.anchorMin}-{lr.anchorMax} co {lr.sizeDelta} nut {b.Rect.rect.size}");
+                    }
+                }
+                if (doi)
+                {
+                    PrefabUtility.SaveAsPrefabAsset(root, path);
+                    prefabs++;
+                }
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[NutV2] Căn chữ {nut} nút trong {prefabs} prefab; {rieng} nút chữ đặt riêng giữ nguyên.\n" + log);
         }
 
         // lớp vẽ sao nổ sau nút chính: anh em liền trước nút, khung 0, không chiếm chỗ trong layout, không bắt chạm

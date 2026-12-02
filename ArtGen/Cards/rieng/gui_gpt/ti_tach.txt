@@ -1,0 +1,45 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\mau\ti_tach_1_game.png: our HERO exactly as it looks in the game (820x1024, white background, standing). This is the design to keep in all three pictures: a round cyan-blue water slime: a soft, slightly lopsided dome of jelly, no limbs, no mouth, white oval eyes with thick dark-blue rims and no pupils, soft blue blush marks under the eyes, a cluster of pale blue round spots on the lower left side, two small floating water bubbles above its head
+image 2 = C:\Atomik\PokiWar\ArtGen\Cards\tai_ve\luot_01_2.png: an approved sheet of nine OTHER cards of this same card game (1536x1024). Match its rendering EXACTLY: the wobbly dark-brown ink outlines, flat coloured-pencil and crayon fills, the cream paper background with one loose oval patch of coloured hatching, the thin wobbly ink border around each picture, and the exact look of its symbols (red heart, green plus, blue shield, green up-arrow, impact star, the straw training dummy). Ignore its subjects.
+image 3 = C:\Atomik\PokiWar\ArtGen\Cards\rieng\gui_gpt\bo_cuc_3.png: the layout of the image you draw now: 3 numbered picture rectangles (1536x1024); follow it exactly.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Cards\rieng\tai_ve\ti_tach.png
+If a file with that name already exists, save as ti_tach_2.png, ti_tach_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+WHAT THIS IS: the three card illustrations of ONE hero (image 1, a water-element creature) in a vertical mobile monster-battle card game: its SKILL card, its ULTIMATE card and its PASSIVE card. Each picture sits in the art window of one card, above the card's name and rules text, and is shown only about 272 x 170 px on a phone, so it must read instantly at that small size.
+
+LAYOUT: one 1536 x 1024 image on a plain pure white (#FFFFFF) background with 3 picture rectangles exactly where image 3 shows them, each 704 x 440 px (16:10, landscape): picture 1 top-left, picture 2 top-right, picture 3 bottom-centre. Each picture fills its whole rectangle edge to edge and has a thin wobbly dark-brown ink border (about 5 px). Nothing crosses a rectangle's border or touches the white gutters. Do not draw the numbers, the grey guide fill or any text.
+
+THE MOST IMPORTANT RULES:
+1. A player who glances at a picture must understand, or at least guess, what the card DOES (hits hard, burns, stuns, shields, heals, gains rage...). Show the hero DOING the move and show the EFFECT with the shared symbols below, big and clear.
+2. The hero is unmistakably the hero of image 1 in every picture: same head and body shape, face, eyes, mouth, horns / ears / crest, colours, markings, weapon and accessories, same number of limbs, same low level of detail. Only the pose, the camera angle and the expression change. Do not add armour, jewellery, scars, extra horns, spikes, patterns, weapons, arms or anything image 1 does not have. It is a cute but fierce battle creature: determined, ready-to-fight expression, never a happy mascot, never scary or gory.
+3. The hero is BIG: its body spans at least half of the picture height (the ultimate picture may crop it at the picture edge). When it attacks, it sits on the left part of the picture, turned three-quarters toward the right, and the attack flies to the right.
+
+VISUAL LANGUAGE (use exactly these looks every time, as in image 2):
+- health = a red heart; healing = a green plus sign; a health bar = a short horizontal red bar in an ink frame;
+- mana = a blue water drop; rage = an orange flame;
+- attack = a steel sword; defense = a blue kite shield; a shield barrier = a light-blue bubble dome around the hero;
+- more / increase = a chunky green up-arrow; less / decrease = a chunky red down-arrow;
+- lasts several turns = a small hourglass; stun = yellow stars circling the enemy's head; burn = small orange flames licking the enemy; poison = green bubbles; lower defense = a cracked blue shield with a red down-arrow; lower attack = a snapped sword with a red down-arrow;
+- critical hit = a big jagged yellow impact star; dodge = the hero leaning aside while a projectile whizzes past along a dashed line;
+- THE ENEMY = always the same cute straw training dummy of image 2: round burlap-sack head with two stitched dot eyes and a stitched frown, straw tufts at the neck and arms, a patch on the body, standing on a wooden post. Anything done TO the enemy (hit, burned, stunned, armour broken) is drawn ON this dummy, on the right side of the picture, smaller than the hero. When the card only helps the hero itself, do not draw the dummy. Never draw any other creature or person.
+
+EVERY PICTURE:
+- one big, clear idea filling the rectangle: chunky simple shapes with bold silhouettes; the effect symbols big enough to read at 272 x 170 px; action lines, sparks, puffs, small flying pieces; nothing tiny or fussy.
+- the ULTIMATE (picture 2) is the most dramatic of the three: the biggest pose and the biggest effect, the move clearly stronger than the skill.
+- background: cream paper (#FBF4E2) with one loose oval patch of light coloured-pencil hatching behind the subject, in a pale colour that contrasts with the hero; nothing else, no scenery, no ground line unless the scene needs it.
+
+RENDERING: bold dark-brown ink outlines (#2B2118), about 7 px, slightly wobbly like a real pen, thinner (3 px) on small inner details. Fill every area with ONE flat colour with a soft colour-pencil and crayon grain, as in image 2; the grain is texture only, never light and dark modelling. Keep the hero's own colours from image 1.
+NO SHADOWS: no drop shadow, no hard offset shadow, no cast shadow, no shadow under the feet or on the ground or background.
+Shade only with colour-pencil hatching inside the shapes; the game adds shadows itself where needed.
+No glow, no halo, no soft light, no gradient, no white shine spots (only a small white catchlight dot in each eye), no glossy or 3D look, no shine on metal. Energy (flames, lightning, magic, rays, water jets, explosions) is drawn as flat solid shapes with ink outlines.
+No text, no letters, no numbers, no runes, no readable symbols anywhere.
+
+THE 3 PICTURES (number = rectangle in image 3; the card's kind, name and what it does in the game, then what to draw):
+1. SKILL "Squirt Gun" (deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn): the cyan water slime sits on the left, three-quarter turned right, squashed flat like a squeezed water balloon, eyes narrowed in focus; it fires three fast flat blue water bullets in a row from the front of its jelly dome, with short dashed trails, and they hit the straw dummy on the right with a big yellow impact star and a splash; beside the dummy floats a snapped sword with a chunky red down-arrow (its attack is lowered).
+2. ULT "Downpour" (deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health): the slime bounces high at the top-left, stretched into a giant teardrop shape, and hurls itself down along a long dashed arc like a falling raindrop bomb, a curtain of chunky blue raindrops pouring down alongside it; it crashes onto the straw dummy on the right in a huge flat blue splash with a huge yellow impact star, drops and straw flying; a red heart and a green plus sign float beside the splash (it heals).
+3. PASSIVE "First Rain" (at the start of each turn: heals itself 7% of max health): the slime sits front-on in the middle, eyes half-closed and calm, as a few big blue raindrops fall from the top of the picture and plop into its jelly dome with tiny ripple rings, its body swelling slightly rounder; its two small bubbles float above it; a big red heart with a green plus sign and a small hourglass float beside it on the right (it heals every turn).
+
+CANVAS: 1536x1024, landscape.
+
+Remember: save the image to C:\Atomik\PokiWar\ArtGen\Cards\rieng\tai_ve\ti_tach.png

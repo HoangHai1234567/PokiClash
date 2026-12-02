@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_b.png: the approved key art of our animated banner "Lantern dragon dance" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\mr_quy_than.png
+If a file with that name already exists, save as mr_quy_than_2.png, mr_quy_than_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE IMP BODY PART.
+Redraw ONLY the BODY of the little red lava imp of image 1, at exactly its place, size and angle: the egg-shaped brick-red body with the lighter salmon belly and its soft wavy top edge, the three small dark-red spots, the face, the two thick dark-stone horns with orange lava cracks, and the two stubby dark-stone feet. Keep the face EXACTLY as drawn in image 1, including its EXPRESSION: fierce, half-lidded yellow eyes with thick dark-brown rims and dark pupils looking toward the fire ball, the slanted top edges of the eyes like angry brows, the confident grin with two little white fangs. Draw the WHOLE body COMPLETE, including the parts hidden behind its two stone fists and the bamboo pole (the lower body, the belly, both sides): the body simply continues there (no arms). Do NOT draw the flame hair, the two stone fists, the bamboo pole, the fire ball, the moon, the railing or anything else: paint it all as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the imp.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

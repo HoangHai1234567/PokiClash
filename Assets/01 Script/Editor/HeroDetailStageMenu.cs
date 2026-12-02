@@ -32,7 +32,14 @@ namespace PokiClash.EditorTools
         // sân khấu: chiều cao, đáy ô xem, hàng clip, chỗ đầu hộp (vùng chạm bắt đầu dưới đó)
         const float StageH = 900, ViewPad = 160, ViewY = 64, ClipY = 8, ClipH = 52, HeaderH = 210;
         // hàng ngay dưới đầu hộp (tính từ mép trên sân khấu): viên lực chiến góc trái, nút Chỉ số góc phải; lề hai bên
-        const float Side = 20, ChipY = 214, ChipH = 60, ToggleY = 214, ToggleH = 60;
+        const float Side = 20, ToggleY = 214, ToggleH = 60;
+        // viên lực chiến (người dùng 2026-12-02: "chỗ lực chiến căn chỉnh chưa hợp lý, hơi sát viền, tăng size phần bao quanh lên"): cao 60 → 72,
+        // tâm ngang tâm hàng nút; lề trong 12/18 → 24/30 (icon, số không chạm đầu tròn của viên), icon 44 → 52, số 40 → 48, khe 6 → 10
+        const float ChipH = 72, ChipY = ToggleY - (ChipH - ToggleH) / 2, ChipIcon = 52, ChipFont = 48, ChipGap = 10;
+        const int ChipPadL = 24, ChipPadR = 30;
+        // chữ đầu hộp (cùng lời dặn: "thông tin ở đây text hơi nhỏ"): độ hiếm / nhãn bậc 30 → 36, danh hiệu 28 → 34, dòng tiến hóa 24 → 30,
+        // nhãn hệ cao 44 → 50 (UiElemTag.SetHeight: chữ 0,62 chiều cao); tên giữ 34–52 tự co
+        const float HeadRarity = 36, HeadTitle = 34, HeadLine = 30, HeadElem = 50;
         // tờ chỉ số (ngay dưới nút): rộng, cách mép trên, cao; dòng chỉ số đầu, cao mỗi dòng; chỗ chữ sau icon
         const float NoteW = 430, NoteTop = 286, NoteH = 480, RowTop = 80, RowH = 88, TextX = 106;
 
@@ -203,9 +210,8 @@ namespace PokiClash.EditorTools
                 }
 
                 // ---------- dưới đầu hộp: lực chiến (trái), nút Chỉ số (phải) ----------
-                Remove(stage, "luc_chien");
-                var power = IconNumber(stage, "luc_chien", art.Icon("sword"), 44, 40, Theme.RedD, Sketch.Pill, out var chip);
-                Place(chip, new Vector2(0, 1), new Vector2(0, 1), new Vector2(Side + 4, -ChipY), new Vector2(160, ChipH));
+                var power = PowerChip(stage, art, out var chip);
+                HeadText(so);
 
                 // góc phải: hàng nút Thẻ bài + Chỉ số, dồn phải (nút đổi chữ Chỉ số / Đóng thì nút Thẻ bài tự dời)
                 Remove(stage, "nut_chi_so"); // bản trước: nút nằm thẳng trong sân khấu
@@ -389,6 +395,86 @@ namespace PokiClash.EditorTools
             if (es.FindProperty("note").objectReferenceValue is TextMeshProUGUI one)
                 one.rectTransform.anchoredPosition = new Vector2(one.rectTransform.anchoredPosition.x, -(EvoStars + EvoName) / 2);
             es.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // viên lực chiến góc trái hàng dưới đầu hộp (dựng lại thì xoá bản cũ); trả chữ số
+        static TextMeshProUGUI PowerChip(RectTransform stage, ArtLibrary art, out RectTransform chip)
+        {
+            Remove(stage, "luc_chien");
+            var power = IconNumber(stage, "luc_chien", art.Icon("sword"), ChipIcon, ChipFont, Theme.RedD, Sketch.Pill, out chip);
+            var hl = chip.GetComponent<HorizontalLayoutGroup>();
+            hl.padding = new RectOffset(ChipPadL, ChipPadR, 0, 0);
+            hl.spacing = ChipGap;
+            Place(chip, new Vector2(0, 1), new Vector2(0, 1), new Vector2(Side + 4, -ChipY), new Vector2(180, ChipH));
+            return power;
+        }
+
+        // cỡ chữ đầu hộp (giá trị tuyệt đối, chạy lại được); nhãn bậc chép từ nhãn độ hiếm nên cùng cỡ
+        static void HeadText(SerializedObject so)
+        {
+            void Size(string path, float size)
+            {
+                var t = so.FindProperty(path).objectReferenceValue as TextMeshProUGUI;
+                if (!t) return;
+                t.enableAutoSizing = false;
+                t.fontSize = size;
+                var rt = t.rectTransform;
+                if (rt.anchorMin.y == rt.anchorMax.y && rt.sizeDelta.y < size + 8) rt.sizeDelta = new Vector2(rt.sizeDelta.x, size + 8);
+                EditorUtility.SetDirty(t);
+            }
+            Size("p.rarity", HeadRarity);
+            Size("p.tierLabel", HeadRarity);
+            Size("p.title", HeadTitle);
+            Size("p.line", HeadLine);
+            if (so.FindProperty("p.elemTag").objectReferenceValue is UiElemTag tag)
+            {
+                tag.SetHeight(HeadElem);
+                var le = tag.GetComponent<LayoutElement>();
+                if (le)
+                {
+                    le.preferredWidth = HeadElem * 2.4f;
+                    le.preferredHeight = HeadElem;
+                }
+                EditorUtility.SetDirty(tag);
+            }
+        }
+
+        // Chỉ chỉnh chữ đầu hộp + viên lực chiến (không dựng lại sân khấu, tờ chỉ số, lớp thẻ bài)
+        [MenuItem("PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: chữ đầu hộp to + viên lực chiến", priority = 66)]
+        public static void BuildHead()
+        {
+            var assets = Load<UiAssets>();
+            var art = Load<ArtLibrary>();
+            if (!assets || !art)
+            {
+                Debug.LogError("[Sân khấu] Không thấy UiAssets / ArtLibrary.");
+                return;
+            }
+            Theme.Init(assets);
+            var root = PrefabUtility.LoadPrefabContents(DetailPath);
+            try
+            {
+                var dlg = root.GetComponentInChildren<HeroDetailDialog>(true);
+                if (!dlg)
+                {
+                    Debug.LogError("[Sân khấu] ChiTietTuong thiếu HeroDetailDialog.");
+                    return;
+                }
+                var so = new SerializedObject(dlg);
+                var stage = (RectTransform)((Component)so.FindProperty("p.viewer").objectReferenceValue).transform.parent;
+                var btnRow = Find(stage, "hang_nut_phai");
+                var power = PowerChip(stage, art, out var chip);
+                if (btnRow) chip.SetSiblingIndex(btnRow.GetSiblingIndex()); // ngay trước hàng nút (như Build)
+                so.FindProperty("p.power").objectReferenceValue = power;
+                HeadText(so);
+                so.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(root, DetailPath);
+                Debug.Log($"[Sân khấu] Đầu hộp: độ hiếm {HeadRarity}, danh hiệu {HeadTitle}, dòng tiến hóa {HeadLine}, nhãn hệ {HeadElem}; viên lực chiến cao {ChipH}, lề {ChipPadL}/{ChipPadR}, icon {ChipIcon}, số {ChipFont}.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
 
         // ---------- công cụ dựng ----------

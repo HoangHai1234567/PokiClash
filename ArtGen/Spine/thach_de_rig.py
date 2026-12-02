@@ -84,11 +84,64 @@ BANG = {
     "P_tou1": ("dau", 925, 452, 352, 0),
     "P_kua03": ("hong", 662, 748, 112, 0),
     "P_R_datui06": ("dui_1", 572, 750, 118, 0),
-    "P_R_xiaotui02": ("ban_1", 522, 838, 86, 0),
-    "P_R_xigai": ("goi_1", 560, 806, 46, 0),
+    # bàn chân trái (người dùng 2026-12-02: "chân bên trái còn lệch hẳn so với đùi"): ống chân con gốc chĩa chéo xuống trái nên bản cũ
+    # đặt bàn chân giữa ống chéo (522, 838), cổ chân lệch 56 px khỏi gối. Nay cổ chân thẳng dưới đùi như chân phải: trục ống cổ chân đi
+    # qua gối (x 561), mép trên nấp sau mép dưới đùi; vẫn bám ống chân nên quay quanh gối, luôn dính đùi (ONG: đầu ống bo tròn quanh gối)
+    "P_R_xiaotui02": ("ban_1", 578, 821, 86, 0),
+    "P_R_xigai": ("goi_1", 563, 804, 46, 0),    # quả gối ngay trên trục gối (2026-12-02; bản cũ 560, 806 lòi bên hông cổ chân)
     "P_L_datui05": ("dui_2", 812, 764, 104, 0),
     "P_L_xiaotui02": ("ban_2", 834, 826, 80, 0),
 }
+# Ống cổ chân nối gối kiểu búp bê giấy (2026-12-02). Bàn chân bám xương ống, quay quanh gối (gốc xương ống) so với đùi tới ±40° ở idle,
+# nên phần ống nấp sau đùi phải tự che được ở mọi góc:
+# - vành miệng ống (elip sáng, hàng 12–40 ảnh) lòi ra thành vạch sáng dưới đùi khi gối gập: thay phần trên hàng CAT_ONG bằng thân ống (MỘT
+#   hàng sạch dưới vành, viền hai bên còn thẳng đứng, lặp lên; lặp dải nhiều hàng thì dính vệt đáy vành, viền răng cưa);
+# - đầu ống BO TRÒN đồng tâm với gối (bán kính = nửa bề ngang ống, viền mực): xoay quanh gối thì đầu ống chỉ quay trong chính vòng đó,
+#   chỗ lòi khỏi mép đùi là vai tròn của ống. Đầu ống cắt phẳng hay kéo dài thì gối gập mạnh là góc ống thò ra cạnh đùi (đã thử);
+# - gối gần đỉnh ảnh (chân phải) thì nối thêm `them` hàng cho đủ chỗ vòng tròn; đế bàn chân giữ chỗ (dat_ong).
+# ảnh → (slot, số hàng nối thêm, gối = gốc xương ống ở khung 0 idle con gốc, px khung concept: bone66, bone63)
+ONG = {"ban_1": ("P_R_xiaotui02", 0, (561.0, 809.0)), "ban_2": ("P_L_xiaotui02", 24, (831.0, 797.0))}
+CAT_ONG = 45                 # hàng sạch dưới vành miệng ống (hai ảnh bàn chân)
+VIEN_ONG = 6.0               # bề dày viền mực vòng đầu ống (px ảnh, như viền ống)
+
+
+def ong_co_chan(a):
+    sl, them, (gx, gy) = ONG[a]
+    _, px, py, cao = BANG[sl][:4]
+    g = Image.open(p_anh(a)).convert("RGBA")
+    w, h = g.size
+    k = cao / h
+    A = np.asarray(g)
+    xs = np.nonzero(A[35, :, 3] > 128)[0]                    # bề ngang ống ở giữa vành (viền hai bên còn thẳng đứng)
+    cx, r = (xs.min() + xs.max()) / 2.0, (xs.max() - xs.min()) / 2.0
+    hp = (gy - (py - h * k / 2)) / k + them                  # hàng của gối trong ảnh mới
+    e = CAT_ONG + them
+    out = Image.new("RGBA", (w, h + them), (0, 0, 0, 0))
+    dai = g.crop((0, CAT_ONG, w, CAT_ONG + 1))
+    for y in range(e):
+        out.paste(dai, (0, y))
+    out.paste(g.crop((0, CAT_ONG, w, h)), (0, e))
+    B = np.asarray(out).astype(np.float32)
+    lum = A[..., :3].mean(-1)
+    muc = np.median(A[(A[..., 3] > 220) & (lum < 70)][:, :3], axis=0)          # màu mực viền của chính ảnh
+    yy, xx = np.mgrid[0:h + them, 0:w]
+    d = np.hypot(xx - cx, yy - hp)
+    tren = yy < hp
+    B[..., 3] = np.where(tren, B[..., 3] * np.clip(r + 0.5 - d, 0, 1), B[..., 3])
+    t = np.where(tren, np.clip(d - (r - VIEN_ONG), 0, 1), 0)[..., None]
+    B[..., :3] = B[..., :3] * (1 - t) + muc[None, None, :] * t
+    return Image.fromarray(np.clip(B, 0, 255).astype(np.uint8), "RGBA")
+
+
+def dat_ong(spec):
+    """spec BANG của bàn chân → spec cho ảnh đã nối ống: cùng tỉ lệ, đế giữ chỗ."""
+    a, px, py, cao, goc = spec[:5]
+    them = ONG[a][1]
+    h = Image.open(p_anh(a)).height
+    k = cao / h
+    return (a, px, py - them * k / 2, (h + them) * k, goc)
+
+
 # lưỡi trăng trên lưng: mười mảnh lưng của họ (sau → trước) → lưỡi đứng trên vành hành tinh, toả từ 152° tới 30°
 LUNG = ["P_R_beiji10", "P_R_beiji09", "P_R_beiji08", "P_R_beiji07", "P_R_beiji06", "P_R_beiji05", "P_R_beiji04", "P_R_beiji03",
         "P_R_beiji02", "P_R_beiji01"]
@@ -248,6 +301,9 @@ def dung():
             bam[sl] = a["bone"]
 
     bang = dict(BANG)
+    for sl_, sp_ in BANG.items():
+        if sp_[0] in ONG:
+            bang[sl_] = dat_ong(sp_)
     DS = dau_spec()
     bang["P_tou1"] = DS["dau_tren"]
     if NON:                                                  # lõi bọc vỏ nứt: đĩa đặt trùng đĩa hành tinh dạng 2 (đường kính 2 RHT)
@@ -265,6 +321,8 @@ def dung():
 
     def them_anh(a, cao_px):
         g = Image.open(p_anh(a))
+        if a in ONG:
+            g = ong_co_chan(a)
         k = cao_px / g.height * PXU / s_
         key = f"{a}_{int(round(cao_px))}"
         if key not in sk.images:
@@ -369,6 +427,14 @@ def dung():
                 sk.slot(f"ve_{q['j']}_f", f"dao_{q['j']}", key)
                 sk.manh(f"ve_{q['j']}_f", key, Dat(p[0], p[1], ti=TI))
     them_dong(len(tinh))
+    # bàn chân vẽ SAU đùi (người dùng 2026-12-02: "layer phải sau đùi để liên kết với đùi"): con gốc vẽ ống chân trái của họ trên đùi, ở
+    # mình thì cổ chân phải nấp dưới mép dưới đùi cho chân liền một khối (như concept). Hai slot đứng yên, kề nhau: đổi chỗ không đụng
+    # chỗ chèn của slot di động
+    for sau, truoc in (("P_L_xiaotui02", "P_L_datui05"),):
+        ten_s = [q["name"] for q in sk.slots]
+        i_s, i_t = ten_s.index(sau), ten_s.index(truoc)
+        if i_s > i_t:
+            sk.slots.insert(i_t, sk.slots.pop(i_s))
     sk.info["quy"] = quy
     # mặt đất: đáy đốt tay ở khung 0 idle; mặt nạ cắt (mặc định nằm sâu, clip appear nâng lên mặt đất)
     dat_y = float(tg(0, 914)[1] * KG)

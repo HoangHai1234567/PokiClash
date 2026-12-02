@@ -78,11 +78,13 @@ namespace PokiClash
             return d.Modal;
         }
 
-        // Hộp xác nhận hai nút (prefab Dialogs/XacNhan).
-        public Modal Confirm(string title, string text, string yes, Action onYes, string no = null, BtnColor yesColor = BtnColor.Red)
+        // Hộp xác nhận hai nút (prefab Dialogs/XacNhan). ad: nút đồng ý là xem quảng cáo thưởng (huy hiệu TV góc phải, Ads.Mark).
+        public Modal Confirm(string title, string text, string yes, Action onYes, string no = null, BtnColor yesColor = BtnColor.Red,
+            bool ad = false)
         {
             var d = Open<ConfirmDialog>();
             d.Show(title, text, yes, onYes, no ?? Loc.T("Thôi"), yesColor);
+            Ads.Mark(d.Yes, ad);
             return d.Modal;
         }
 

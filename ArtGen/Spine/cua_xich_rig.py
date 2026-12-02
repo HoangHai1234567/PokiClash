@@ -119,6 +119,16 @@ if TAI and not GOC:
     # theo lưới MẶT to_01 (xương đầu) → đi cứng theo đầu. Gắn theo lưới tai của họ (bone9 đung đưa) thì lúc cúi đầu sừng xa văng xuống ngang
     # mõm như cái móc. CX_TAI_GAN=youerduo để thử lại kiểu cũ.
     DOI[TAI] = os.environ.get("CX_TAI_GAN", "to_01")
+# ĐẦU MỚI (người dùng 2026-12-02: "đầu của tướng này ở cả 2 dạng xấu quá, xem lại con gốc..." → chọn A "mũ thép vuốt" cho cả hai dạng;
+# cua_xich_dau_moi.py): mũ MỘT mảnh (mai_truoc, thay to_02; mũi vuốt sau nằm chỗ sừng cũ), mặt tròn không mõm (mat), ba / năm tinh thể quặng
+# (quang, thay tofa) đặt ĐÚNG như concept (CHINH_R rỗng: các số dời ở trên chỉnh cho cột quặng thô cũ). Bỏ đốt mai sau, sừng, tai xa
+# (youerduo): đầu A dựng như con gốc, không cần lớp đầu sau. Đầu cũ: manh/_truoc_1202/ + CX_DAU=cu.
+DAU_MOI = os.environ.get("CX_DAU", "moi") != "cu"
+if DAU_MOI and not GOC:
+    CHINH_R = {k: v for k, v in CHINH_R.items() if k not in ("quang", "tai_xa")}
+    THU_TU = [s for s in THU_TU if s not in ("mai_sau", "zuoerduo", "youerduo")]
+    for _kv in filter(None, os.environ.get("CX_CHINH", "").split(";")):      # vẫn cho thử chỉnh tay
+        CHINH_R[_kv.split("=")[0]] = tuple(float(x) for x in _kv.split("=")[1].split(","))
 
 
 # ---------------------------------------------------------------- chuyển động của họ (mẫu khung, đã áp ràng buộc)

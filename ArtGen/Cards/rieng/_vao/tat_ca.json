@@ -1,0 +1,2052 @@
+[
+ {
+  "hero_id": "bo_cap",
+  "name": "Thiết Tinh",
+  "name_en": "Ironglint",
+  "title": "Tinh linh tinh thể sắt",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": true,
+  "form": "tinh_sat_2",
+  "look": "a round ball of layered blue faceted crystal plates with a cream-white face patch in the middle: narrowed angry amber eyes with navy outlines under heavy navy brows, the lower face covered by a pale teal crystal plate like a mask (no mouth visible), a tall blue crystal spike on top flanked by two smaller spikes, four long purple crystal blades floating around the body, and small blue crystal feet; no arms",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tinh_sat_2_game.png",
+  "cards": [
+   {
+    "id": "bo_cap_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Mưa Tinh Thể",
+    "name_en": "Crystal Rain",
+    "does": "deals solid damage (80% of attack) to the enemy; lowers the enemy's defense by 15% for 2 turns",
+    "icon": "rock"
+   },
+   {
+    "id": "bo_cap_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Thiết Tinh Dập",
+    "name_en": "Ironglint Slam",
+    "does": "deals heavy damage (200% of attack) to the enemy; 30% chance to stun the enemy (it skips its turn)",
+    "icon": "hammer"
+   },
+   {
+    "id": "bo_cap_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Tinh Thể",
+    "name_en": "Crystal Armor",
+    "does": "at battle start: takes 10% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "bo_ngua",
+  "name": "Thiết Khoáng",
+  "name_en": "Oreborer",
+  "title": "Tinh linh quặng sắt chui đất",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "quang_sat_2",
+  "look": "a dome-shaped ore creature: dark charcoal grey body with orange wavy line markings across the face and along the sides, a black mask band with two round bright cyan eyes, a heavy grey V-shaped brow plate above them, two small rust-red dots on the forehead, no mouth, a crest of rust-red faceted crystals with silver facet lines on top, the middle one tallest, and two big rust-red crystals floating low at the sides like fists; no arms or legs",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quang_sat_2_game.png",
+  "cards": [
+   {
+    "id": "bo_ngua_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Song Quyền Quặng",
+    "name_en": "Twin Ore Fists",
+    "does": "deals solid damage (60% of attack) to the enemy",
+    "icon": "fist2"
+   },
+   {
+    "id": "bo_ngua_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Độn Thổ Húc",
+    "name_en": "Burrow Charge",
+    "does": "deals heavy damage (220% of attack) to the enemy",
+    "icon": "crack"
+   },
+   {
+    "id": "bo_ngua_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mắt Dò Mạch",
+    "name_en": "Vein Seeker",
+    "does": "at battle start: raises its own critical-hit chance by 10% for the whole battle",
+    "icon": "eye"
+   }
+  ]
+ },
+ {
+  "hero_id": "doc_giac",
+  "name": "Thiết Vệ",
+  "name_en": "Ironwarden",
+  "title": "Chiến binh sắt khiên giáo",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "chien_sat_2",
+  "look": "a chibi knight in darker steel with no visible face: a charcoal grey bucket helmet with three dark visor slots, a big red plume and a silver wing crest, a layered steel pauldron, a red tunic with white trim, a large dark grey heater shield with a pale V-shaped border, a cone spike in the centre and four rivets on the viewer's left, and a leaf-bladed spear with a red tassel and white band on the viewer's right",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\chien_sat_2_game.png",
+  "cards": [
+   {
+    "id": "doc_giac_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phóng Giáo",
+    "name_en": "Javelin Toss",
+    "does": "deals solid damage (90% of attack) to the enemy; gains 10 rage",
+    "icon": "trident"
+   },
+   {
+    "id": "doc_giac_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Vạn Kim Sắt",
+    "name_en": "Myriad Steel",
+    "does": "deals heavy damage (200% of attack) to the enemy",
+    "icon": "fang"
+   },
+   {
+    "id": "doc_giac_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Khiên Thép",
+    "name_en": "Steel Shield",
+    "does": "at battle start: raises its own defense by 12% for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "phi_thuong",
+  "name": "Thiết Cưa",
+  "name_en": "Buzztail",
+  "title": "Tinh linh đuôi máy cưa",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "cua_xich_2",
+  "look": "a dark charcoal critter with bright orange accents: a pale grey face with a pointed snout, a black nose and two white fangs, a big amber slit-pupil eye under a dark brow plate, two orange cheek stripes, a jagged grey saw-tooth ruff, two big dark crescent horns with orange inner stripes, tall orange-topped dark hexagonal crystals on the back, a white-clawed paw gripping a gold ring, and a big chainsaw tail with an orange-striped bar and an orange-tipped gear",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\cua_xich_2_game.png",
+  "cards": [
+   {
+    "id": "phi_thuong_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Quật Cưa",
+    "name_en": "Saw Lash",
+    "does": "deals solid damage (110% of attack) to the enemy; lowers the enemy's defense by 15% for 2 turns",
+    "icon": "wheel"
+   },
+   {
+    "id": "phi_thuong_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cưa Liên Hồi",
+    "name_en": "Buzzsaw Frenzy",
+    "does": "deals solid damage (75% of attack) to the enemy",
+    "icon": "crack"
+   },
+   {
+    "id": "phi_thuong_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mai Quặng",
+    "name_en": "Ore Shell",
+    "does": "25% chance, each time it is hit: gains a shield worth 6% of max health",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "khien_bac",
+  "name": "Quỷ Xích",
+  "name_en": "Chainfiend",
+  "title": "Quỷ béo móc xích lửa",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "quy_xich_2",
+  "look": "a chubby red imp in heavy armour: a grey riveted helmet with two curved cream horns, a red face with narrowed yellow eyes and a grumpy mouth with one fang, a spiked grey pauldron, a banded dark grey plate over the belly, grey chains crossed over the chest with a big padlock, two red bat wings, a red devil tail with an arrow tip, and a big notched grey hook on a chain in the fist on the viewer's right",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_xich_2_game.png",
+  "cards": [
+   {
+    "id": "khien_bac_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Ném Móc Xích",
+    "name_en": "Chain Hook",
+    "does": "deals solid damage (100% of attack) to the enemy; gains a shield worth 12% of max health",
+    "icon": "claw"
+   },
+   {
+    "id": "khien_bac_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Xích Lửa Thiêu",
+    "name_en": "Searing Chains",
+    "does": "deals heavy damage (220% of attack) to the enemy; gains a shield worth 20% of max health",
+    "icon": "flame"
+   },
+   {
+    "id": "khien_bac_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Bụng Thép",
+    "name_en": "Steel Belly",
+    "does": "20% chance, each time it is hit: deals solid damage (40% of attack) to the enemy",
+    "icon": "fist"
+   }
+  ]
+ },
+ {
+  "hero_id": "chien_than",
+  "name": "Sói Giáp",
+  "name_en": "Steelhowl",
+  "title": "Sói chiến binh khiên búa",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "soi_giap_2",
+  "look": "a grown wolf warrior in dark armour: charcoal grey fur, white cheek tufts, a pale muzzle, a dark helmet with two curved dark horns and a gold band, pointed ears, a narrow amber eye, a black nose, a small fang, a big round spiked pauldron with gold bands, a gold medallion on the chest plate, gold-banded gauntlets, a torn brown loincloth, a dark gold-banded hammer with a horn spike, and a tall dark tower shield with gold trim",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\soi_giap_2_game.png",
+  "cards": [
+   {
+    "id": "chien_than_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Ném Búa Sắt",
+    "name_en": "Iron Hammer Toss",
+    "does": "deals solid damage (120% of attack) to the enemy; 15% chance to stun the enemy (it skips its turn)",
+    "icon": "hammer"
+   },
+   {
+    "id": "chien_than_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Khiên Xé Gió",
+    "name_en": "Galecutter Shield",
+    "does": "deals huge damage (250% of attack) to the enemy",
+    "icon": "shield"
+   },
+   {
+    "id": "chien_than_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Sắt",
+    "name_en": "Iron Armor",
+    "does": "at battle start: takes 10% less damage for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "thiet_phu",
+  "name": "Thần Cơ",
+  "name_en": "Cogtitan",
+  "title": "Cỗ máy hủy diệt cổ đại",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "robot_co_2",
+  "look": "a heavy ancient war robot in dark grey steel with orange rust patches: a dome head with a tall curved horn fin, a face plate with one big round orange eye and three dark grille slots (no mouth), a riveted neck ring, four cannon barrels on the shoulders, huge riveted shoulder plates, an orange core gem in the chest, a tattered rust-brown waist cloth, and huge arms with spiked forearms and dark stubby fingers around orange-ringed palms",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\robot_co_2_game.png",
+  "cards": [
+   {
+    "id": "thiet_phu_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Thiên Cầu Giáng",
+    "name_en": "Celestial Orb",
+    "does": "deals solid damage (150% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "sun"
+   },
+   {
+    "id": "thiet_phu_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Hỏa Tiễn Liên Hoàn",
+    "name_en": "Rocket Barrage",
+    "does": "deals huge damage (270% of attack) to the enemy; 50% chance to stun the enemy (it skips its turn)",
+    "icon": "flame"
+   },
+   {
+    "id": "thiet_phu_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Thép Cổ",
+    "name_en": "Ancient Plating",
+    "does": "at battle start: takes 12% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "tam_kiem",
+  "name": "Vong Kỵ",
+  "name_en": "Cursader",
+  "title": "Kỵ sĩ cổ đại bị nguyền",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "ky_nguyen_2",
+  "look": "a ruined cursed knight with no legs: a rusty bucket helm with a jagged crown-like top and a cross-shaped visor slit with two green eyes, lime-green ghost flames on top, dark armour with gold trim, many arrows and a spearhead stuck in it, a green crack on the chest, a green rune on the arm, a torn red cape with ragged edges, a broken rusty sword with a gold ring crossguard and green gem pommel, and an open gauntlet",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ky_nguyen_2_game.png",
+  "cards": [
+   {
+    "id": "tam_kiem_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hồn Binh Cổ Chiến",
+    "name_en": "Spectral Legion",
+    "does": "deals solid damage (75% of attack) to the enemy",
+    "icon": "ghost"
+   },
+   {
+    "id": "tam_kiem_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Kiếm Hồn Phục Sinh",
+    "name_en": "Risen Soulblades",
+    "does": "deals solid damage (105% of attack) to the enemy",
+    "icon": "sword"
+   },
+   {
+    "id": "tam_kiem_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Bất Tử Nguyền",
+    "name_en": "Undying Curse",
+    "does": "at battle start: raises its own critical-hit chance by 12% for the whole battle",
+    "icon": "skull"
+   }
+  ]
+ },
+ {
+  "hero_id": "ung_thep",
+  "name": "Pháo Giáp",
+  "name_en": "Mortarmor",
+  "title": "Thú giáp pháo công thành",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "thu_phao_2",
+  "look": "a bigger armoured siege beast on four blocky legs: pale silver armour with gold trim and gold rivets, a round knight helmet head with a T-shaped visor and narrow gold eyes, two tall pale horns edged in gold and a gold crest, heavy square shoulder plates, a larger box-shaped silver cannon on its back with a gold arched muzzle, two small gold winged ornaments, a gold sun-wheel medallion, layered tail plates and gold claws",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thu_phao_2_game.png",
+  "cards": [
+   {
+    "id": "ung_thep_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Pháo Tán Hỏa Tiễn",
+    "name_en": "Scatter Rockets",
+    "does": "deals solid damage (150% of attack) to the enemy",
+    "icon": "crack"
+   },
+   {
+    "id": "ung_thep_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lôi Pháo Đại Cầu",
+    "name_en": "Thunder Cannonball",
+    "does": "deals huge damage (270% of attack) to the enemy; raises its own attack by 25% for 2 turns",
+    "icon": "bolt"
+   },
+   {
+    "id": "ung_thep_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Hiệp Sĩ",
+    "name_en": "Knight's Armor",
+    "does": "at battle start: raises its own dodge chance by 12% for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "kim_nghe",
+  "name": "Nhật Vương",
+  "name_en": "Solarch",
+  "title": "Vua robot quyền trượng Mặt Trời",
+  "elem": "kim",
+  "elem_en": "metal",
+  "starter": false,
+  "form": "vua_may_2",
+  "look": "a robot king in full majesty: a grey metal face with a big curled grey moustache and a long pointed beard, narrow yellow eyes under heavy brows, a tall gold castle-tower crown with a laurel wreath and white pearls, four large spread white-and-yellow feathered wings on grey metal frames, gold armour over a grey body, gold gauntlets and boots, a red cape with a globe ornament, a blue shoulder sash with a gold gear, and a gold sun-topped scepter",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\vua_may_2_game.png",
+  "cards": [
+   {
+    "id": "kim_nghe_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Tam Tinh Quang Pháo",
+    "name_en": "Tri-Star Cannon",
+    "does": "deals solid damage (150% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "sun"
+   },
+   {
+    "id": "kim_nghe_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Nhật Thực Thiên Giáng",
+    "name_en": "Eclipse Descent",
+    "does": "deals huge damage (300% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "moon"
+   },
+   {
+    "id": "kim_nghe_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Hào Quang Hộ Thể",
+    "name_en": "Halo Ward",
+    "does": "at the start of each turn: gains 8 rage; gains a shield worth 6% of max health",
+    "icon": "crown"
+   }
+  ]
+ },
+ {
+  "hero_id": "tien_la",
+  "name": "Cầu Gai",
+  "name_en": "Pricklechomp",
+  "title": "Xương rồng tròn háu đớp",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": true,
+  "form": "tien_la_2",
+  "look": "a round cactus brute: a bigger green ball body with dark green ribs, tiny cream prickles and larger cream cone spikes, a tall crest of sharp magenta-red leaf blades on top, no eyes, a huge mouth across the front with sharp zigzag cream teeth that interlock over a flat dark magenta inside, thick segmented green arms bristling with long cream spikes, short stumpy legs with cream toenails",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tien_la_2_game.png",
+  "cards": [
+   {
+    "id": "tien_la_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Gồng Gai",
+    "name_en": "Bristle Up",
+    "does": "deals solid damage (90% of attack) to the enemy; heals itself 10% of max health",
+    "icon": "sun"
+   },
+   {
+    "id": "tien_la_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lăn Gai",
+    "name_en": "Spiny Roll",
+    "does": "deals heavy damage (200% of attack) to the enemy; regenerates health every turn for 3 turns",
+    "icon": "leaf"
+   },
+   {
+    "id": "tien_la_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mọng Nước",
+    "name_en": "Succulent",
+    "does": "at the start of each turn: heals itself 6% of max health",
+    "icon": "seed"
+   }
+  ]
+ },
+ {
+  "hero_id": "mam_u",
+  "name": "Mầm Ú",
+  "name_en": "Chubsprout",
+  "title": "Tinh linh hạt mầm bụng bự",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "mam_u_2",
+  "look": "a pear-shaped sprout sprite: a light green body that is head and body in one, two big dark green rounded leaves on a short stem rising from a little rosette of pale green leaves on top, two large white hollow eyes ringed in dark green with no pupils, pink blush marks, no mouth, a stubby rounded arm on the viewer's left, a cracked brown seed mark with a two-leaf sprout outline on the belly, pale green circle spots",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\mam_u_2_game.png",
+  "cards": [
+   {
+    "id": "mam_u_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phun Lá",
+    "name_en": "Leaf Spit",
+    "does": "deals solid damage (90% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "leaf"
+   },
+   {
+    "id": "mam_u_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Húc Bụng",
+    "name_en": "Belly Bump",
+    "does": "deals heavy damage (180% of attack) to the enemy; 50% chance to stun the enemy (it skips its turn)",
+    "icon": "fist"
+   },
+   {
+    "id": "mam_u_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Bụng Nảy",
+    "name_en": "Bouncy Belly",
+    "does": "each time it is hit: gains 2 mana; gains 2 rage",
+    "icon": "seed"
+   }
+  ]
+ },
+ {
+  "hero_id": "gac_da",
+  "name": "Gạc Đá",
+  "name_en": "Antlith",
+  "title": "Tượng cổ giữ rừng",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "gac_da_2",
+  "look": "a bigger stone guardian of floating parts, no face (no eyes, no mouth): a cream stone head like a cracked flower pot with a carved spiral, thick moss and two brown branch antlers with leaves; a dark spiral stone neck; a cream ring body crossed by a tilted ring, holding a sprouting green egg-heart in brown root clamps; big floating shoulder shells with moss, vines and dark rock undersides; big dark grey rock fists bound with twisted roots, pebble knuckles",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\gac_da_2_game.png",
+  "cards": [
+   {
+    "id": "gac_da_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Quyền Đá Bay",
+    "name_en": "Flying Stone Fist",
+    "does": "deals solid damage (120% of attack) to the enemy; gains 10 rage",
+    "icon": "crack"
+   },
+   {
+    "id": "gac_da_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cầu Tim Rừng",
+    "name_en": "Forest Heart Orb",
+    "does": "deals heavy damage (220% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "hammer"
+   },
+   {
+    "id": "gac_da_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Da Đá Rêu",
+    "name_en": "Mossy Stone Skin",
+    "does": "at battle start: raises its own defense by 15% for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "bom_la",
+  "name": "Lộc Phong",
+  "name_en": "Maplestag",
+  "title": "Hươu gỗ rừng phong",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "bom_la_2",
+  "look": "a tall wooden deer facing the viewer's right: pale cream wood with grain lines and brown hexagon spots, a skull-like face with no drawn eyes (a hexagon spot sits where the eye would be), a hinged jaw with a zigzag tooth line, yellow-orange leaf ears, huge branching brown antlers with teal veins, a big mane of orange-red maple leaves, teal crystals with moss on the back, a pale tail tipped with maple leaves, slender legs with grey hooves",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\bom_la_2_game.png",
+  "cards": [
+   {
+    "id": "bom_la_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Tia Gạc Phong",
+    "name_en": "Maple Antler Beam",
+    "does": "deals solid damage (60% of attack) to the enemy",
+    "icon": "claw"
+   },
+   {
+    "id": "bom_la_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cầu Rừng Thu",
+    "name_en": "Autumn Forest Orb",
+    "does": "deals heavy damage (220% of attack) to the enemy; lowers the enemy's attack by 20% for 2 turns",
+    "icon": "rage"
+   },
+   {
+    "id": "bom_la_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Bờm Dựng",
+    "name_en": "Bristling Mane",
+    "does": "when its health gets low: raises its own attack by 20% for the whole battle",
+    "icon": "rage"
+   }
+  ]
+ },
+ {
+  "hero_id": "phong_linh",
+  "name": "Lâm Tượng",
+  "name_en": "Grovetusk",
+  "title": "Ma mút cõng rừng",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "phong_linh_2",
+  "look": "an adult mammoth facing the viewer's right: slate blue-grey skin, a huge shaggy coat of deep green layered leaves with a lime green hem and small cream dots, a heavy leafy fringe low over the brow, one narrowed orange eye under an angry frown, a long hanging trunk, two long curved cream-orange tusks with wood-grain lines and leaf tufts at their base, mouth hidden, thick legs with peach toenails, a leaf tuft at the tail tip",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\phong_linh_2_game.png",
+  "cards": [
+   {
+    "id": "phong_linh_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Vòi Phun",
+    "name_en": "Trunk Spray",
+    "does": "deals solid damage (75% of attack) to the enemy",
+    "icon": "leaf"
+   },
+   {
+    "id": "phong_linh_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Dậm Rừng",
+    "name_en": "Forest Stomp",
+    "does": "deals heavy damage (240% of attack) to the enemy; raises its own attack by 30% for 2 turns",
+    "icon": "crack"
+   },
+   {
+    "id": "phong_linh_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Áo Lá Dày",
+    "name_en": "Thick Leaf Coat",
+    "does": "at battle start: raises its own dodge chance by 15% for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "gio_loc",
+  "name": "Linh Điểu",
+  "name_en": "Sylphawk",
+  "title": "Chim thần giữ rừng",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "gio_loc_2",
+  "look": "a grown forest bird facing the viewer's right: cream-white body and head, a sage green hood, a tall crest of green leaves, a brown twig across the brow like a stern eyebrow, an orange eye, an orange hooked beak, a light green leaf ruff with a grey stone pendant holding a pink gem, big green leaf-feather wings with brown branches bearing pink blossoms, orange scaly legs with dark talons, mossy rock chunks with tiny sprouts floating around the lower body",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\gio_loc_2_game.png",
+  "cards": [
+   {
+    "id": "gio_loc_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Lông Lá Găm",
+    "name_en": "Leaf-Feather Darts",
+    "does": "deals solid damage (50% of attack) to the enemy",
+    "icon": "leaf"
+   },
+   {
+    "id": "gio_loc_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Thiên Thạch Giáng",
+    "name_en": "Meteor Strike",
+    "does": "deals huge damage (250% of attack) to the enemy",
+    "icon": "rock"
+   },
+   {
+    "id": "gio_loc_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Cánh Lá Nhẹ",
+    "name_en": "Light Leafwings",
+    "does": "at battle start: raises its own dodge chance by 12% for the whole battle",
+    "icon": "wing"
+   }
+  ]
+ },
+ {
+  "hero_id": "long_vuot",
+  "name": "Long Vuốt",
+  "name_en": "Clawdrake",
+  "title": "Rồng lá vuốt sắc",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "long_vuot_2",
+  "look": "a bigger leafy plant brawler: a squarish green head topped with jagged dark green leaves, a dark green headband over a black mask band, glaring red-orange eyes, a wide open snarl with a row of cream teeth and fangs, huge mossy bush shoulders with Y-shaped twigs, a collar and skirt of jagged dark and light green leaves, a vine sash and belt, wooden forearms and big wooden fists studded with cream thorns and wrapped in vines, no weapon",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\long_vuot_2_game.png",
+  "cards": [
+   {
+    "id": "long_vuot_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Trảo Long",
+    "name_en": "Dragon Talon",
+    "does": "deals solid damage (150% of attack) to the enemy",
+    "icon": "claw"
+   },
+   {
+    "id": "long_vuot_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Long Trảo Phá Giáp",
+    "name_en": "Armor-Rending Talon",
+    "does": "deals huge damage (280% of attack) to the enemy; lowers the enemy's defense by 25% for 2 turns",
+    "icon": "fang"
+   },
+   {
+    "id": "long_vuot_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vảy Rồng",
+    "name_en": "Dragon Scales",
+    "does": "at battle start: takes 10% less damage for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "tho_hoang",
+  "name": "Voọc Tướng",
+  "name_en": "Langurai",
+  "title": "Kiếm khách giáp lá",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "tho_hoang_2",
+  "look": "a langur samurai facing the viewer's right: dark brown-grey fur, a fluffy cream-white mane, a peach face with an amber eye under a stern brow and a small lower fang, a dark green helmet with gold bands and a big green leaf crest, a green chin cord tied in a bow, huge green shoulder plates laced with gold crosses, a leaf emblem and gold tassels, a sword with a black-and-gold diamond-wrapped hilt, a flower-shaped guard and a banded scabbard",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tho_hoang_2_game.png",
+  "cards": [
+   {
+    "id": "tho_hoang_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Bạt Kiếm Trảm",
+    "name_en": "Quickdraw Slash",
+    "does": "deals solid damage (45% of attack) to the enemy",
+    "icon": "sword"
+   },
+   {
+    "id": "tho_hoang_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Ảo Ảnh Loạn Trảm",
+    "name_en": "Mirage Slashes",
+    "does": "deals heavy damage (240% of attack) to the enemy; stuns the enemy for 1 turn",
+    "icon": "wind"
+   },
+   {
+    "id": "tho_hoang_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Tĩnh Tâm Kiếm",
+    "name_en": "Serene Blade",
+    "does": "at the start of each turn: gains 10 rage; takes 8% less damage for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "moc_tinh",
+  "name": "Giác Mộc",
+  "name_en": "Timbercorn",
+  "title": "Thú cổ thụ một sừng",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "giac_moc_2",
+  "look": "a grown four-legged tree beast facing the viewer's right: grained brown bark body with a spiral knot and moss, a tall wooden horn sweeping up from the brow with a long faceted amber tip, a mane of long green leaves, a narrowed yellow-orange eye, cream bark plates on the cheek and jaw with one upward fang, orange-edged cream plates along the neck and spine, a belly shell of dark brown plates with amber seams, brown paws with amber claws",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\giac_moc_2_game.png",
+  "cards": [
+   {
+    "id": "moc_tinh_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Tia Sừng Hổ Phách",
+    "name_en": "Amber Horn Beam",
+    "does": "deals solid damage (110% of attack) to the enemy; gains a shield worth 12% of max health",
+    "icon": "rock"
+   },
+   {
+    "id": "moc_tinh_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Tim Cổ Thụ Khai Quang",
+    "name_en": "Heartwood Radiance",
+    "does": "deals huge damage (260% of attack) to the enemy; gains a shield worth 20% of max health",
+    "icon": "crack"
+   },
+   {
+    "id": "moc_tinh_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vỏ Cây Ngàn Năm",
+    "name_en": "Thousand-Year Bark",
+    "does": "at battle start: takes 12% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "thanh_long",
+  "name": "Thanh Long",
+  "name_en": "Azuryu",
+  "title": "Thần thú phương Đông",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "moc_vuong_d2",
+  "look": "a young dragon facing the viewer's right: charcoal-black furry scales, a narrowed amber-yellow eye, a smirk with one fang, a green leaf on the brow, a wild cream-white mane, tall black horns wrapped in gold bands, a gold throat plate, pale cream leaf armour with a teal leaf gem on the chest, big green leaf wings over golden feather under-wings, long dark green leaf-ribbon tails with red curled tips wrapped in front, gold-striped legs and gold claws",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\moc_vuong_d2_game.png",
+  "cards": [
+   {
+    "id": "thanh_long_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Long Phong",
+    "name_en": "Dragon Gale",
+    "does": "deals solid damage (150% of attack) to the enemy; regenerates health every turn for 3 turns",
+    "icon": "wind"
+   },
+   {
+    "id": "thanh_long_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lôi Long Giáng Thế",
+    "name_en": "Thunder Dragon Fall",
+    "does": "deals huge damage (300% of attack) to the enemy; heals itself 20% of max health",
+    "icon": "bolt"
+   },
+   {
+    "id": "thanh_long_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mộc Long Hộ Thể",
+    "name_en": "Wood Dragon Ward",
+    "does": "at the start of each turn: heals itself 7% of max health",
+    "icon": "leaf"
+   }
+  ]
+ },
+ {
+  "hero_id": "thach_giai",
+  "name": "Thạch Giải",
+  "name_en": "Hermirock",
+  "title": "Cua ẩn sĩ nhà đá",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "thach_giai_1",
+  "look": "a chubby round green frog sitting squat: bright grass-green skin with darker green round spots on the back, a cream belly and throat, big bulging yellow eyes with black pupils under angry slanted lids, two dot nostrils, a wide mouth line with a long red two-lobed tongue hanging down over the belly, four stubby legs with round-tipped toes, no tail",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thach_giai_1_game.png",
+  "cards": [
+   {
+    "id": "thach_giai_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Bọt Nước",
+    "name_en": "Bubble Spray",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "bubble"
+   },
+   {
+    "id": "thach_giai_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Đá Ngầm Trồi",
+    "name_en": "Rising Reef",
+    "does": "deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "rock"
+   },
+   {
+    "id": "thach_giai_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vũng Triều",
+    "name_en": "Tide Pool",
+    "does": "at the start of each turn: heals itself 6% of max health",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "ca_den",
+  "name": "Hải Đăng",
+  "name_en": "Beaconfin",
+  "title": "Cá đèn lồng vực sâu",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "ca_den_2",
+  "look": "a bigger, wider blue anglerfish monster on two stubby legs with cream claws: royal blue body with darker spots, a tall spiky periwinkle dorsal fin, small spikes along the curled tail, a side fin, a huge cream lower jaw with a row of upward cream fangs, cream eyes with dark pupils under a heavy angry brow, and a forehead stalk ending in an orange-yellow lantern bulb with a spiky blue cap",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ca_den_2_game.png",
+  "cards": [
+   {
+    "id": "ca_den_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Vòi Nước",
+    "name_en": "Water Jet",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "wave"
+   },
+   {
+    "id": "ca_den_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Thủy Pháo",
+    "name_en": "Water Cannon",
+    "does": "deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "bubble"
+   },
+   {
+    "id": "ca_den_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vụng San Hô",
+    "name_en": "Coral Cove",
+    "does": "at the start of each turn: heals itself 6% of max health",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "ti_tach",
+  "name": "Tí Tách",
+  "name_en": "Pitterpunch",
+  "title": "Võ sĩ giọt mưa",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": true,
+  "form": "ti_tach_1",
+  "look": "a round cyan-blue water slime: a soft, slightly lopsided dome of jelly, no limbs, no mouth, white oval eyes with thick dark-blue rims and no pupils, soft blue blush marks under the eyes, a cluster of pale blue round spots on the lower left side, two small floating water bubbles above its head",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ti_tach_1_game.png",
+  "cards": [
+   {
+    "id": "ti_tach_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Súng Nước",
+    "name_en": "Squirt Gun",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "drop"
+   },
+   {
+    "id": "ti_tach_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Mưa Rào",
+    "name_en": "Downpour",
+    "does": "deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "wave"
+   },
+   {
+    "id": "ti_tach_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mưa Đầu Mùa",
+    "name_en": "First Rain",
+    "does": "at the start of each turn: heals itself 7% of max health",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "hai_long",
+  "name": "Hải Long Tam Thủ",
+  "name_en": "Trihydrake",
+  "title": "Rồng biển nhiều đầu",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "hai_long_2",
+  "look": "a sea dragon, head and long serpent neck: jade green skin, long yellow-orange horns swept back, pointed ear fins, a flame-shaped coral-red mane and coral frills down the neck, an orange eye under a heavy brow ridge, a long snout with a cream lip line, open jaws with sharp cream fangs and a pink inside, long cream whiskers drooping from the mouth corner, cream segmented belly scales; no arms visible",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hai_long_2_game.png",
+  "cards": [
+   {
+    "id": "hai_long_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hải Long Phun",
+    "name_en": "Hydrake Spout",
+    "does": "deals solid damage (140% of attack) to the enemy; 30% chance to stun the enemy (it skips its turn)",
+    "icon": "wave"
+   },
+   {
+    "id": "hai_long_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Hải Long Gầm",
+    "name_en": "Hydrake Roar",
+    "does": "deals huge damage (300% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "rage"
+   },
+   {
+    "id": "hai_long_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vảy Ngọc",
+    "name_en": "Jade Scales",
+    "does": "at the start of each turn: gains a shield worth 5% of max health; gains 6 mana",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "han_ngac",
+  "name": "Hàn Ngạc Vương",
+  "name_en": "Glaciator Rex",
+  "title": "Cá sấu băng vực sâu",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "han_ngac_2",
+  "look": "a royal blue sea serpent with a long arched neck and coiled body: a hooked black beak, a narrowed orange eye with a slit pupil, big curved black horns with grey bands, small fin ears, three peach-orange scallop shells on its back, a long cream segmented belly, big ragged teal-aqua fins with dark blue rays, long finned limbs with cream oval spots instead of legs or arms",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\han_ngac_2_game.png",
+  "cards": [
+   {
+    "id": "han_ngac_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hàn Phong",
+    "name_en": "Frost Gale",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "wind"
+   },
+   {
+    "id": "han_ngac_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cọc Băng",
+    "name_en": "Ice Pillar",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "crack"
+   },
+   {
+    "id": "han_ngac_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Hàm Băng",
+    "name_en": "Frost Jaws",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "fang"
+   }
+  ]
+ },
+ {
+  "hero_id": "ha_ba",
+  "name": "Sò Ngoạm",
+  "name_en": "Clamchomp",
+  "title": "Sò đột biến lưỡi dài",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "ha_ba_2",
+  "look": "a bigger round spiky clam monster with no limbs: deep navy upper shell with teal stripes, orange cone spikes with red tips, four cream barnacles, a red zigzag crack across the shell, angry yellow eyes with slit pupils under thick dark brows, wavy orange lip rims, a gaping mouth with big cream fangs, a dark navy inside and a flat pink tongue, a lavender lower shell with purple ribs, a light blue drool drop",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ha_ba_2_game.png",
+  "cards": [
+   {
+    "id": "ha_ba_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phụt Ngọc",
+    "name_en": "Pearl Spit",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "drop"
+   },
+   {
+    "id": "ha_ba_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lưỡi Quật",
+    "name_en": "Tongue Lash",
+    "does": "deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "wave"
+   },
+   {
+    "id": "ha_ba_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Hồn Nước",
+    "name_en": "Water Soul",
+    "does": "at the start of each turn: heals itself 6% of max health",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "so_ngoc",
+  "name": "Bát Trảo",
+  "name_en": "Octoclutch",
+  "title": "Bạch tuộc quái vật gọi bầy",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "so_ngoc_2",
+  "look": "a bigger red-orange octopus: a big round head with darker red spots, three dark red horn-like spikes on top, a jagged scar across one spot, one big yellow eye with a horizontal black bar pupil under a heavy dark red eyelid that half closes it, a small ring beside the eye, thick curled tentacles bunched under the head with cream undersides and pink-ringed suckers; no visible mouth",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\so_ngoc_2_game.png",
+  "cards": [
+   {
+    "id": "so_ngoc_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Bóng Mực",
+    "name_en": "Ink Bomb",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "bubble"
+   },
+   {
+    "id": "so_ngoc_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Gọi Bầy",
+    "name_en": "Call the Swarm",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "fang"
+   },
+   {
+    "id": "so_ngoc_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Túi Mực",
+    "name_en": "Ink Sac",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "moon"
+   }
+  ]
+ },
+ {
+  "hero_id": "giong_bao",
+  "name": "Giông Bão",
+  "name_en": "Stormander",
+  "title": "Kỳ giông gọi mưa",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "giong_bao_2",
+  "look": "a taller robed water mage with a hidden face: a tall floppy indigo pointed hat with an orange pompom, long streaming pale blue ribbons and an orange droplet charm, only flat dark navy shadow under the brim (no eyes, no mouth), a pale blue high collar, a long teal robe, a pale blue droplet stole, an indigo cape with an orange scalloped hem, a wooden crescent staff with a light blue orb, a small top orb and orange shell tassels",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\giong_bao_2_game.png",
+  "cards": [
+   {
+    "id": "giong_bao_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Bầu Phun",
+    "name_en": "Gourd Spray",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "drop"
+   },
+   {
+    "id": "giong_bao_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cầu Mưa",
+    "name_en": "Summon Rain",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "wave"
+   },
+   {
+    "id": "giong_bao_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Bầu Hứng Mưa",
+    "name_en": "Rain Gourd",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "uyen_xa",
+  "name": "Uyên Xà",
+  "name_en": "Abyssnake",
+  "title": "Rắn đèn vực sâu",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "uyen_xa_2",
+  "look": "a deep navy blue snake coiled up: light blue round spots, a pale blue belly and chin, a spiky blue dorsal frill down the back of the neck, two big curved black horns with extra side prongs and grey stripes, big orange eyes under half lids, two long cream fangs hanging from the closed mouth, no limbs, and a tail ending in a large black barbed spearhead blade with a grey midline",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\uyen_xa_2_game.png",
+  "cards": [
+   {
+    "id": "uyen_xa_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Thủy Thương",
+    "name_en": "Tide Lance",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "trident"
+   },
+   {
+    "id": "uyen_xa_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Mưa Bọt",
+    "name_en": "Bubble Rain",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "bubble"
+   },
+   {
+    "id": "uyen_xa_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Đèn Vực Sâu",
+    "name_en": "Abyss Lantern",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "torch"
+   }
+  ]
+ },
+ {
+  "hero_id": "lien_kinh",
+  "name": "Thôn Kình",
+  "name_en": "Mawhale",
+  "title": "Cá voi vô diện đuôi đá",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "lien_kinh_2",
+  "look": "a long, heavy navy blue whale monster with no eyes and no face except a huge mouth: a lighter blue band, a small blowhole slit on top, three cream bumps on the side, a giant mouth crowded with big jagged cream teeth (one cracked) and a magenta-pink inside, a pale blue-white belly, two thick front legs with dark grey stone claws, a long tail with stone spikes ending in a large dark grey faceted stone fluke",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\lien_kinh_2_game.png",
+  "cards": [
+   {
+    "id": "lien_kinh_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Quật Đuôi Đá",
+    "name_en": "Stone Tail Lash",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "rock"
+   },
+   {
+    "id": "lien_kinh_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Thôn Hải Pháo",
+    "name_en": "Tidegulp Cannon",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "wave"
+   },
+   {
+    "id": "lien_kinh_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Nuốt Đòn",
+    "name_en": "Swallow Blows",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "fang"
+   }
+  ]
+ },
+ {
+  "hero_id": "su_tu_lua",
+  "name": "Tiểu Quỷ Lava",
+  "name_en": "Lavimp",
+  "title": "Quỷ lửa cầm khiên",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": true,
+  "form": "quy_lava_1",
+  "look": "a small egg-shaped dark red imp with a lighter red wavy belly patch, three darker spots on the head, two dark brown curved horns with orange lava cracks, a big red-orange-yellow flame crest behind the head, angry slanted yellow eyes, a zigzag mouth with two tiny white fangs, chunky dark brown rock fists with orange cracks, a spear with a dark leaf-shaped rock end and an orange lava blade, a tall dark brown rock shield with an orange crack",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_lava_1_game.png",
+  "cards": [
+   {
+    "id": "su_tu_lua_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Giáo Phun Lửa",
+    "name_en": "Firespit Spear",
+    "does": "deals solid damage (90% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "torch"
+   },
+   {
+    "id": "su_tu_lua_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Giáo Nham Giáng Thế",
+    "name_en": "Lava Spear Descent",
+    "does": "deals heavy damage (220% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "sword"
+   },
+   {
+    "id": "su_tu_lua_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Khiên Than Hồng",
+    "name_en": "Ember Shield",
+    "does": "35% chance, each time it attacks: sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "hoa_nhan",
+  "name": "Hỏa Nhãn",
+  "name_en": "Blazeye",
+  "title": "Mắt lửa giáp nham",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "hoa_nhan_2",
+  "look": "a bulkier rock golem: dark purple-grey rock plates with bright orange-and-yellow Y-shaped lava cracks, a helmet plate with a pointed rock horn on top, large red, orange and yellow flames behind, one big round eye with an orange-yellow iris and a red slit pupil, a jaw plate with a ring of dark pointed rock fangs rising around the bottom of the eye, a small hexagonal rock chip beside the eye, two huge rock fists, no other mouth",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hoa_nhan_2_game.png",
+  "cards": [
+   {
+    "id": "hoa_nhan_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hỏa Nhãn Xạ",
+    "name_en": "Blazeye Beam",
+    "does": "deals solid damage (100% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "fist"
+   },
+   {
+    "id": "hoa_nhan_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Quyền Chong Chóng",
+    "name_en": "Pinwheel Punch",
+    "does": "deals heavy damage (200% of attack) to the enemy; lowers the enemy's defense by 15% for 2 turns",
+    "icon": "hammer"
+   },
+   {
+    "id": "hoa_nhan_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Nham",
+    "name_en": "Molten Plate",
+    "does": "at battle start: takes 10% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "kim_su",
+  "name": "Hỏa Cung",
+  "name_en": "Flarcher",
+  "title": "Quỷ lửa bắn cung",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "kim_su_2",
+  "look": "a chibi armoured archer: a brown bucket helmet with a dark visor frame and four vertical yellow slits (no visible face, no mouth), two tall dark curved horns on top, a large red-orange-yellow flame plume sweeping back, brown plate armour with dark trim and orange-yellow lava cracks on the round shoulder plate and chest, spiky dark skirt plates, a quiver of yellow arrows, a dark brown recurve bow with an orange-yellow flame stripe and an orange string",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\kim_su_2_game.png",
+  "cards": [
+   {
+    "id": "kim_su_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Tam Tiễn",
+    "name_en": "Three Arrows",
+    "does": "deals solid damage (60% of attack) to the enemy",
+    "icon": "claw"
+   },
+   {
+    "id": "kim_su_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Hỏa Tiễn Phá Không",
+    "name_en": "Skyrend Fire Arrow",
+    "does": "deals heavy damage (220% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "rage"
+   },
+   {
+    "id": "kim_su_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mắt Lửa",
+    "name_en": "Flame Eye",
+    "does": "at battle start: raises its own critical-hit chance by 10% for the whole battle",
+    "icon": "crown"
+   }
+  ]
+ },
+ {
+  "hero_id": "nham_than",
+  "name": "Nham Thần",
+  "name_en": "Magmajesty",
+  "title": "Chúa tể dung nham",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "nham_than_2",
+  "look": "a hunched golem of pale beige-grey boulders: huge rounded shoulders whose dark crater vents all erupt big red-orange-yellow flames, more flames on the dark upper arm (viewer's left) and the belly, a small skull-like rock head on the viewer's right with one heavy-lidded yellow eye, a big flame from a vent above it, a jagged rocky lower jaw, a large magma core on the chest, enormous stone paws with long dark grey claws, orange lava knee joints",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nham_than_2_game.png",
+  "cards": [
+   {
+    "id": "nham_than_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phun Nham",
+    "name_en": "Lava Spew",
+    "does": "deals solid damage (90% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "flame"
+   },
+   {
+    "id": "nham_than_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cầu Lửa Lăn",
+    "name_en": "Rolling Fireball",
+    "does": "deals heavy damage (200% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "crack"
+   },
+   {
+    "id": "nham_than_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Thân Nham",
+    "name_en": "Molten Body",
+    "does": "30% chance, each time it is hit: sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "rock"
+   }
+  ]
+ },
+ {
+  "hero_id": "hong_lien",
+  "name": "Viêm Sư",
+  "name_en": "Flamagus",
+  "title": "Pháp sư gọi cầu lửa",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "phap_lua_1",
+  "look": "a hooded fire mage: a dark charcoal pointed hood with gold trim and a gold diamond gem, a black empty face with two angry orange-yellow eyes (no mouth), a huge billowing cream smoke mane behind the hood, a red cape with a gold braided clasp and dark collar spikes, a long gold-edged dark cape tail, a lower body of big flames (no legs), a tall spiky dark staff holding a big fireball, a clawed hand on a cream smoke arm",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\phap_lua_1_game.png",
+  "cards": [
+   {
+    "id": "hong_lien_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hỏa Châm",
+    "name_en": "Fire Needles",
+    "does": "deals solid damage (50% of attack) to the enemy",
+    "icon": "flame"
+   },
+   {
+    "id": "hong_lien_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Đại Hỏa Cầu",
+    "name_en": "Great Fireball",
+    "does": "deals heavy damage (240% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "sun"
+   },
+   {
+    "id": "hong_lien_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Thân Khói",
+    "name_en": "Smoke Form",
+    "does": "at battle start: raises its own dodge chance by 12% for the whole battle",
+    "icon": "ghost"
+   }
+  ]
+ },
+ {
+  "hero_id": "giap_long",
+  "name": "Viêm Đao",
+  "name_en": "Cinderglaive",
+  "title": "Quỷ lửa vác đại đao",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "quy_dao_1",
+  "look": "a demon swordsman: a dark charcoal helmet-head with a jagged crown-like top and two very long curved black horns, narrow yellow eyes, a huge wild mane of red-orange-yellow fire that curls in front of the lower face like a flaming beard (no visible mouth), a big round dark grey shoulder pauldron, a cream-white body with dark red cloth, cream bony clawed hands, a huge grey cleaver greatsword with an orange edge, red-wrapped hilt and ring pommel",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_dao_1_game.png",
+  "cards": [
+   {
+    "id": "giap_long_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Địa Hỏa Trảm",
+    "name_en": "Earthfire Slash",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "flame"
+   },
+   {
+    "id": "giap_long_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Liên Hoàn Đao",
+    "name_en": "Relentless Blade",
+    "does": "deals huge damage (280% of attack) to the enemy",
+    "icon": "sword"
+   },
+   {
+    "id": "giap_long_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Vai Sắt",
+    "name_en": "Iron Pauldrons",
+    "does": "at battle start: takes 12% less damage for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "huyen_viem",
+  "name": "Viêm Dũng",
+  "name_en": "Kilnguard",
+  "title": "Tượng binh đất nung lõi dung nham",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "dat_nung_1",
+  "look": "a bigger terracotta warrior of orange-brown clay with orange lava cracks: a square head with a V-shaped brow ridge, two dark-tipped curved horns, narrow angry yellow eyes, a mouth plate with a row of square teeth, a collar of dark spikes, shoulder plates with big dark spikes, a fan of tall lava-cracked dark rock shards behind, a gold chest disc, a carved studded gauntlet holding a tall dark sword with a winding orange-yellow lava pattern, broken clay slabs",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\dat_nung_1_game.png",
+  "cards": [
+   {
+    "id": "huyen_viem_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Xuyên Tâm Liên Trảm",
+    "name_en": "Heart-Piercing Slash",
+    "does": "deals solid damage (140% of attack) to the enemy",
+    "icon": "crack"
+   },
+   {
+    "id": "huyen_viem_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Ngũ Kiếm Tề Phi",
+    "name_en": "Five Flying Swords",
+    "does": "deals huge damage (260% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "sword"
+   },
+   {
+    "id": "huyen_viem_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Lõi Nham Bùng Cháy",
+    "name_en": "Blazing Magma Core",
+    "does": "when its health gets low: raises its own attack by 25% for the whole battle",
+    "icon": "flame"
+   }
+  ]
+ },
+ {
+  "hero_id": "hoa_tinh",
+  "name": "Bạch Viêm Hổ",
+  "name_en": "Whiteblaze",
+  "title": "Bạch hổ cưỡi mây lửa",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "hoa_ho_1",
+  "look": "a grown white tiger: cream-white fur with dark grey stripes, a mane of red, orange and yellow swirl-curl flames along the neck, back and shoulders, red flame-shaped brow markings, a red diamond on the nose bridge, a red spiral cheek mark, narrow yellow eyes, pink ears and nose, two long cream saber fangs, a white beard ruff, gold bands on all four legs, big paws with dark claws, a long striped tail wrapped in flame swirls",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hoa_ho_1_game.png",
+  "cards": [
+   {
+    "id": "hoa_tinh_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hổ Gầm Chấn Viêm",
+    "name_en": "Blazing Tiger Roar",
+    "does": "deals solid damage (120% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "fang"
+   },
+   {
+    "id": "hoa_tinh_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Ảnh Trảo Liên Hoàn",
+    "name_en": "Afterimage Claws",
+    "does": "deals huge damage (260% of attack) to the enemy; gains a shield worth 20% of max health",
+    "icon": "claw"
+   },
+   {
+    "id": "hoa_tinh_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mây Lửa Hộ Thân",
+    "name_en": "Fire Cloud Ward",
+    "does": "at battle start: takes 12% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "lan_hoa",
+  "name": "Hỏa Sơn Long",
+  "name_en": "Calderex",
+  "title": "Khủng long núi lửa hai sừng",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "nui_lua_1",
+  "look": "a massive four-legged volcano dinosaur with dark mauve-purple cracked rock skin: a low heavy head with two long curved cream horns, a small narrow yellow eye under a rocky brow, a cream bone-like jaw plate with jagged yellow teeth, a back crowded with many mauve volcano chimneys with orange rings and lava rims around a big dark central volcano dripping orange lava, rock plates with cream spikes, cream rocky toe claws",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nui_lua_1_game.png",
+  "cards": [
+   {
+    "id": "lan_hoa_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hỏa Cầu Phún Viêm",
+    "name_en": "Erupting Fireball",
+    "does": "deals solid damage (150% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "flame"
+   },
+   {
+    "id": "lan_hoa_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Vạn Viêm Truy Kích",
+    "name_en": "Homing Inferno",
+    "does": "deals huge damage (300% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "sun"
+   },
+   {
+    "id": "lan_hoa_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Lõi Dung Nham",
+    "name_en": "Lava Core",
+    "does": "at the start of each turn: heals itself 7% of max health; gains 5 rage",
+    "icon": "torch"
+   }
+  ]
+ },
+ {
+  "hero_id": "nguu_quyen",
+  "name": "Hỏa Quy",
+  "name_en": "Pyrapace",
+  "title": "Rùa đá cõng lửa",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "rua_lua_1",
+  "look": "a bigger blue-grey stone turtle: a domed shell with dark plate lines and a light blue rim band, a row of red-orange-yellow flames along the shell, several tall dark charcoal hexagonal basalt columns, a cream bone skull mask with two big curved horns, a crack and a zigzag teeth line, one narrowed yellow eye in a dark socket, stubby blue-grey legs with larger orange crystal shards, cream spikes on the tail",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\rua_lua_1_game.png",
+  "cards": [
+   {
+    "id": "nguu_quyen_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hỏa Cầu",
+    "name_en": "Fireball",
+    "does": "deals solid damage (60% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "flame"
+   },
+   {
+    "id": "nguu_quyen_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Sừng Tụ Hỏa Cầu",
+    "name_en": "Horn Fireball",
+    "does": "deals heavy damage (240% of attack) to the enemy; 30% chance to stun the enemy (it skips its turn)",
+    "icon": "sun"
+   },
+   {
+    "id": "nguu_quyen_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mai Nung Đỏ",
+    "name_en": "Red-Hot Shell",
+    "does": "when its health gets low: raises its own attack by 25% for the whole battle",
+    "icon": "rage"
+   }
+  ]
+ },
+ {
+  "hero_id": "thach_nhan",
+  "name": "Sọ Thạch",
+  "name_en": "Skullhorn",
+  "title": "Khủng long sừng mai sọ sa thạch",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": true,
+  "form": "so_thach_2",
+  "look": "a big, low-crouching four-legged beast: chocolate-brown body with tan square speckles, a huge forest of tall faceted amber-orange crystal shards on its back, a smaller cream sandstone skull covering the head with thin cracks, amber crystal horns on the skull, a small brown eye glaring from the dark socket and a jagged zigzag row of skull teeth along the jaw. Amber crystal claws on all four feet and an amber crystal tail tip.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\so_thach_2_game.png",
+  "cards": [
+   {
+    "id": "thach_nhan_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Tinh Thể Phóng",
+    "name_en": "Crystal Volley",
+    "does": "deals solid damage (100% of attack) to the enemy; gains a shield worth 10% of max health",
+    "icon": "star"
+   },
+   {
+    "id": "thach_nhan_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Địa Chấn Tinh Thể",
+    "name_en": "Crystal Quake",
+    "does": "deals heavy damage (220% of attack) to the enemy; lowers the enemy's attack by 20% for 2 turns",
+    "icon": "crack"
+   },
+   {
+    "id": "thach_nhan_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mai Sọ Sa Thạch",
+    "name_en": "Sandstone Skull",
+    "does": "at battle start: takes 8% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "lung_vuong",
+  "name": "Sa Tích",
+  "name_en": "Sandskink",
+  "title": "Thằn lằn áo choàng đất nung",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "than_lan_cat_2",
+  "look": "an upright sitting lizard: sandy khaki skin, a cream segmented belly, a cream stone helmet plate over the brow, yellow slit-pupil eyes, small fangs, two tall pointed horn plates rising behind the head, a cape of leaf-shaped rust-orange tile plates with cream rims fanning out behind its back, large matching tile armour plates over both arms and the thighs, small dark brown claws on hands and feet, a tail tip with ringed plates.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\than_lan_cat_2_game.png",
+  "cards": [
+   {
+    "id": "lung_vuong_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phiến Gốm Bay",
+    "name_en": "Flying Clay Shards",
+    "does": "deals solid damage (90% of attack) to the enemy; gains 10 rage",
+    "icon": "feather"
+   },
+   {
+    "id": "lung_vuong_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lốc Cát",
+    "name_en": "Sand Twister",
+    "does": "deals solid damage (65% of attack) to the enemy",
+    "icon": "wind"
+   },
+   {
+    "id": "lung_vuong_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Áo Phiến Gốm",
+    "name_en": "Clay Shard Cloak",
+    "does": "at battle start: raises its own defense by 12% for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "cao_da",
+  "name": "Tê Thiềm",
+  "name_en": "Rhinoad",
+  "title": "Cóc tê giác đất nung",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "thu_da_2",
+  "look": "a bigger, muscular toad-rhino: red-terracotta skin, cream belly and jaw, a mouth with cream teeth and a pink tongue, a cream rhino horn plus an amber crystal horn on the head, a small orange eye, a cluster of huge amber crystal shards on its back (one very tall), small amber crystals on the brow and on the front forearm, a grey stone-block belt around the waist, cream toe claws.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thu_da_2_game.png",
+  "cards": [
+   {
+    "id": "cao_da_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phun Đá",
+    "name_en": "Rock Spit",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's defense by 15% for 2 turns",
+    "icon": "rock"
+   },
+   {
+    "id": "cao_da_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lăn Nện",
+    "name_en": "Rolling Slam",
+    "does": "deals heavy damage (210% of attack) to the enemy; 25% chance to stun the enemy (it skips its turn)",
+    "icon": "wheel"
+   },
+   {
+    "id": "cao_da_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Sừng Đá",
+    "name_en": "Stone Horn",
+    "does": "at battle start: raises its own critical-hit chance by 10% for the whole battle",
+    "icon": "fang"
+   }
+  ]
+ },
+ {
+  "hero_id": "ho_khoan",
+  "name": "Sa Long",
+  "name_en": "Sandrake",
+  "title": "Rồng giáp sa thạch",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "rong_cat_1",
+  "look": "a hulking, low-crouched sand dragon: brown skin, very long cream horns sweeping back over the body, two small dark brown horns at the brow, an amber crystal nose horn, a yellow eye, a zigzag row of cream teeth, huge rounded cream armour plates with orange stripes on its back and shoulders, a big striped plate on the near forearm, long dark brown sickle claws on the front feet, a striped tail.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\rong_cat_1_game.png",
+  "cards": [
+   {
+    "id": "ho_khoan_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Lưỡi Cát",
+    "name_en": "Sand Blade",
+    "does": "deals solid damage (100% of attack) to the enemy",
+    "icon": "claw"
+   },
+   {
+    "id": "ho_khoan_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cột Sa Thạch",
+    "name_en": "Sandstone Pillars",
+    "does": "deals solid damage (75% of attack) to the enemy",
+    "icon": "crack"
+   },
+   {
+    "id": "ho_khoan_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Gai",
+    "name_en": "Spiked Armor",
+    "does": "20% chance, each time it is hit: deals solid damage (35% of attack) to the enemy",
+    "icon": "mirror"
+   }
+  ]
+ },
+ {
+  "hero_id": "phu_van",
+  "name": "Sơn Viên",
+  "name_en": "Gorillith",
+  "title": "Vượn núi đá bốn tay",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "quy_nui_1",
+  "look": "a massive four-armed stone gorilla: body built of rounded tan-brown rock blocks outlined in dark ink, a gorilla head with a crest of three rock spikes, a heavy brow, orange-yellow eyes, broad nostrils, two small white lower tusks, two upper arms raised high with dark brown clawed hands, two huge lower arms with giant rock fists planted on the ground, an amber crystal sash across the chest, a small orange stone loin tab.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_nui_1_game.png",
+  "cards": [
+   {
+    "id": "phu_van_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Chấn Địa",
+    "name_en": "Tremor",
+    "does": "deals solid damage (100% of attack) to the enemy; gains a shield worth 12% of max health",
+    "icon": "fist"
+   },
+   {
+    "id": "phu_van_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cự Thạch",
+    "name_en": "Giant Boulder",
+    "does": "deals heavy damage (240% of attack) to the enemy; 30% chance to stun the enemy (it skips its turn)",
+    "icon": "rock"
+   },
+   {
+    "id": "phu_van_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Da Đá Núi",
+    "name_en": "Mountain Hide",
+    "does": "at battle start: takes 10% less damage for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "hat_de",
+  "name": "Cổ Vương",
+  "name_en": "Relicrown",
+  "title": "Tượng vua cổ cầm trụ",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "hat_de_2",
+  "look": "a hulking grey stone block golem: a small head with a tiered cone stone crown, a stern carved face with green eyes, heavy brow and flat frowning mouth, a green crystal cluster in the chest framed by brown roots, brown roots with green leaf sprouts twisting around both arms and the pillar, a giant square grey stone pillar on the shoulder on the viewer's right, a blocky stone fist, no legs: loose dark grey rocks float under the body.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hat_de_2_game.png",
+  "cards": [
+   {
+    "id": "hat_de_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Rễ Trói Đất",
+    "name_en": "Binding Roots",
+    "does": "deals solid damage (60% of attack) to the enemy",
+    "icon": "seed"
+   },
+   {
+    "id": "hat_de_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Thần Trụ Giáng Thế",
+    "name_en": "Pillar of the Gods",
+    "does": "deals solid damage (80% of attack) to the enemy",
+    "icon": "rock"
+   },
+   {
+    "id": "hat_de_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Đá Cổ",
+    "name_en": "Ancient Stone Armor",
+    "does": "25% chance, each time it is hit: gains a shield worth 7% of max health",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "rua_nui",
+  "name": "Sa Trùng",
+  "name_en": "Dunemaw",
+  "title": "Sâu cát khổng lồ",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "sau_dat_1",
+  "look": "a bigger sand worm bursting from jagged dark brown rocks with orange cracks: thick orange-amber armour rings over the head and back, an ochre body with brown bands and a cream ringed belly, many pink worm-like legs, five brown antennae with jagged orange crystal tips, tan striped blade-like side spikes, a small angry yellow eye, a round mouth full of sharp cream teeth with dark red inside, two cream tusks.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\sau_dat_1_game.png",
+  "cards": [
+   {
+    "id": "rua_nui_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Gai Ngầm",
+    "name_en": "Buried Spikes",
+    "does": "deals solid damage (130% of attack) to the enemy; gains a shield worth 12% of max health",
+    "icon": "crack"
+   },
+   {
+    "id": "rua_nui_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Miệng Sa Mạc",
+    "name_en": "Desert Maw",
+    "does": "deals huge damage (250% of attack) to the enemy; gains a shield worth 20% of max health",
+    "icon": "fang"
+   },
+   {
+    "id": "rua_nui_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Vòng Đốt",
+    "name_en": "Ringed Carapace",
+    "does": "at the start of each turn: gains a shield worth 5% of max health",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "ho_kim_cuong",
+  "name": "Bùn Ngoạm",
+  "name_en": "Gulpmire",
+  "title": "Quái bùn nuốt chửng",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "quai_bun_1",
+  "look": "a bigger, towering mud monster: brown mud body with a dripping puddle base, many wavy mud tendrils sprouting from its back and head like wild hair, taller grey stone horns, small narrow amber eyes under a heavy brow, an enormous gaping mouth ringed with cream teeth and a bright orange inside, a tan belly bulge, two huge fists made of clustered grey boulders, bubble holes on the back.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quai_bun_1_game.png",
+  "cards": [
+   {
+    "id": "ho_kim_cuong_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Đấm Bùn Trồi",
+    "name_en": "Mud Uppercut",
+    "does": "deals solid damage (140% of attack) to the enemy",
+    "icon": "fist"
+   },
+   {
+    "id": "ho_kim_cuong_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Nuốt Chửng",
+    "name_en": "Swallow Whole",
+    "does": "deals huge damage (270% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "fang"
+   },
+   {
+    "id": "ho_kim_cuong_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Thân Bùn",
+    "name_en": "Mud Body",
+    "does": "at battle start: takes 12% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "cu_phu",
+  "name": "Thiên Thạch Thú",
+  "name_en": "Meteoroth",
+  "title": "Quái thú lưng rừng tinh thể",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "tinh_hach_1",
+  "look": "a bigger dark charcoal-plum dino beast: a dense forest of large teal crystal prisms mixed with orange crystals on its back, orange crystal studs ringing the armoured head, orange zigzag crack lines on the flank, a small amber eye, a jaw snarling open with many cream fangs and a dark red inside, big front paws with long cream claws, a fan of teal crystals at the tail tip.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tinh_hach_1_game.png",
+  "cards": [
+   {
+    "id": "cu_phu_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Thiên Thạch Xoáy",
+    "name_en": "Whirling Meteor",
+    "does": "deals solid damage (140% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "rock"
+   },
+   {
+    "id": "cu_phu_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Quả Cầu Thiên Thạch",
+    "name_en": "Meteor Orb",
+    "does": "deals huge damage (280% of attack) to the enemy",
+    "icon": "crack"
+   },
+   {
+    "id": "cu_phu_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Rừng Tinh Thể",
+    "name_en": "Crystal Grove",
+    "does": "at battle start: raises its own critical-hit chance by 12% for the whole battle",
+    "icon": "star"
+   }
+  ]
+ },
+ {
+  "hero_id": "giap_nham",
+  "name": "Thổ Tinh",
+  "name_en": "Orbitan",
+  "title": "Hành tinh đá gọi mặt trời",
+  "elem": "tho",
+  "elem_en": "earth",
+  "starter": false,
+  "form": "thach_de_1",
+  "look": "a colossal planet beast: a huge sphere body striped in wavy bands of cream, amber, orange-red, rust and dark brown, a great arc of lilac crater-spotted crescent blades curving over the top like a ring, two massive lilac crater-spotted arms ending in round block knuckles on the ground, a small lilac head set in front of the sphere with a brown-tipped crescent-moon crest, angry yellow eyes, zigzag teeth, two cream tusks, one tiny stubby foot.",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thach_de_1_game.png",
+  "cards": [
+   {
+    "id": "giap_nham_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Nguyệt Nhận",
+    "name_en": "Lunar Blade",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "moon"
+   },
+   {
+    "id": "giap_nham_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Hằng Tinh Diệt",
+    "name_en": "Stellar Doom",
+    "does": "deals huge damage (300% of attack) to the enemy; 50% chance to stun the enemy (it skips its turn)",
+    "icon": "sun"
+   },
+   {
+    "id": "giap_nham_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vệ Tinh Hộ Thể",
+    "name_en": "Satellite Ward",
+    "does": "at the start of each turn: gains 6 rage; gains a shield worth 5% of max health",
+    "icon": "shield"
+   }
+  ]
+ }
+]

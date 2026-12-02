@@ -25,7 +25,8 @@
 // - Mây vành rời của màn (CloudRing) không nằm trong ảnh chụp: lớp này mang từng đám sang dải thế giới đúng chỗ, đúng độ toả, để chúng
 //   tiếp tục toả quanh tàu; lúc tới thì trả độ toả về mây của màn mới.
 // - Màn tải (App gọi BeginBoot khi mở thẳng vào sảnh): biển mở, tàu đi lên, logo, thanh tải, mẹo. Tải xong (đủ 2,4 giây) thì dải mây
-//   hiện ra phía trước, tàu đi qua rồi vào bến sảnh như trên.
+//   hiện ra phía trước, tàu đi qua rồi vào bến sảnh như trên. Lúc thanh trên hiện lên trên mây, giao diện sảnh lướt vào từ hai bên,
+//   phanh gấp (App/HudSwoosh.cs, người dùng 2026-12-02).
 // Theo giờ (DayCycle, như sảnh, đảo; người dùng 2026-11-19 "mây và thời tiết ở loading cũng phải đổi theo giờ"): lớp nhuộm
 // (day_multiply) và tia nắng (day_rays) phủ biển, dưới ảnh chụp màn (ảnh đã nhuộm sẵn); biển tối thêm về đêm (DayCycle.SeaNight);
 // mây nhân CloudTint × màu cảnh như mây sảnh; tàu nhân màu cảnh, đêm thắp đèn lồng.
@@ -599,6 +600,7 @@ namespace PokiClash
                 yield return null;
             }
             if (bootUi) bootUi.alpha = 0;
+            HudSwoosh.Play(); // giao diện sảnh lướt vào từ hai bên, phanh gấp (đặt ngoài màn ngay khung này, trước khi thanh trên hiện)
             if (view && view.Canvas) view.Canvas.sortingOrder = OrderVoyage; // thanh trên của sảnh hiện trên mây
         }
 

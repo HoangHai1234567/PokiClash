@@ -88,7 +88,8 @@ Claude chạy bằng `py -3 -I ArtGen/Spine/gen.py <file prompt>` (từng file m
 | Thổ | Bùn Ngoạm | Bùn Ngoạm (2) | sử thi | dusty teal #5E8C8A | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\quai_bun_1.txt` |
 | Thổ | Sa Tích | Sa Tích Nhi (1) | thường | seafoam grey #7FA39A | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\than_lan_cat_1.txt` |
 | Thổ | Sa Tích | Sa Tích (2) | thường | seafoam grey #7FA39A | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\than_lan_cat_2.txt` |
-| Thổ | Sơn Viên | Sơn Viên (1) | hiếm | dusty violet #6E5E99 | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\quy_nui_1.txt` |
+| Thổ | Sơn Viên | Sơn Viên Nhi (1) | hiếm | dusty violet #6E5E99 | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\quy_nui_non.txt` |
+| Thổ | Sơn Viên | Sơn Viên (2) | hiếm | dusty violet #6E5E99 | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\quy_nui_1.txt` |
 | Thổ | Sa Trùng | Sa Trùng Nhi (1) | sử thi | pine green #4A6E5A | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\sau_dat_non.txt` |
 | Thổ | Sa Trùng | Sa Trùng (2) | sử thi | pine green #4A6E5A | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\sau_dat_1.txt` |
 | Thổ | Sọ Thạch | Sọ Thạch Nhi (1) | không thường | lavender grey #8E89A8 | `C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\gui_gpt\so_thach_1.txt` |

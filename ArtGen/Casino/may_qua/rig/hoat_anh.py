@@ -3,6 +3,7 @@
 # File này viết DÁNG theo giờ (hàm c_<tên>(t) trả bảng tham số); phần "cao su" do bộ nướng ở cuối file lo:
 #   * ba khối thân (hông, tấm khung cuộn, vòm đầu) nhận nén giãn và độ nghiêng TRỄ dần lên trên (0 / 0,035 / 0,075 s);
 #   * hông hạ xuống khi nén, hai ống chân phình cong ra ngoài (dài ống giữ nguyên), giày ghim đất; rời đất thì giày treo theo lò xo;
+#     ống 8 đốt: đốt cuối luôn thẳng theo trục giày, cắm vào miệng cổ giày; các đốt trên phình gù chuông (leg_points);
 #   * cần gạt và lò xo ăng ten: đầu mút là lò xo tắt dần đuổi theo dáng động học (trễ, vượt quá, rung dư).
 # Nướng 30 khung/giây thành khoá AtomSpine (`key ...`), rồi `anim.reduce`. Mọi clip một lần kết thúc ở dáng nghỉ (= idle giây 0),
 # trừ pull / stop_1 / stop_2 (nối vào spin) và tease / spin (lặp).
@@ -407,22 +408,66 @@ def wrap(a):
     return (a + 180.0) % 360.0 - 180.0
 
 
-def leg_points(S, A, side):
-    """Ống chân từ gốc S tới cổ chân A: thẳng nếu đủ xa, ngắn hơn độ dài ống thì phình cong ra ngoài (dài ống giữ nguyên)."""
-    dx, dy = A[0] - S[0], A[1] - S[1]
-    d = max(1.0, math.hypot(dx, dy))
-    h = 0.0
-    if d < LEG_L:
-        h = min(0.62 * LEG_L, d * math.sqrt(0.375 * (LEG_L / d - 1.0)))
-    nx, ny = -dy / d, dx / d
+def _dir(a):
+    return math.cos(math.radians(a)), math.sin(math.radians(a))
+
+
+GU_TO, GU_MAX = 1.0, 0.32       # hệ số độ phình (1 = giữ đúng dài ống), độ phình tối đa theo khoảng cách gốc -> đầu đốt cuối
+GU_A, GU_B = 3.0, 2.5            # gù f^A (1 − f)^B: đỉnh ở A / (A + B) dọc ống (dưới mép thân một chút), hai đầu dốc 0
+
+
+def _gu(f):
+    """Hình gù chuông: 0 ở hai đầu, dốc 0 ở hai đầu (ra khỏi thân và vào đốt cuối đều không gãy), đỉnh 1."""
+    if f <= 0.0 or f >= 1.0:
+        return 0.0
+    a, b = GU_A, GU_B
+    return f ** a * (1.0 - f) ** b / ((a / (a + b)) ** a * (b / (a + b)) ** b)
+
+
+def leg_points(S, E, side, a_shoe):
+    """NLEG + 1 khớp ống chân từ gốc S (trong thân) tới đầu ống E (trong cổ giày). Người dùng chê 2026-12-02 "chân và giày chưa có
+    độ liên kết" (bản cũ: bốn đốt trên một đường cong bậc hai S -> E, đầu ống đâm xiên 22–80 độ vào cổ giày), rồi "đoạn gần giày hơi
+    cong gãy, làm nó cong ra ngoài vòng vào hoặc thẳng" (bản 4 đốt: đốt cuối thẳng nhưng khúc quay về dồn vào một khớp):
+      * đốt cuối luôn thẳng theo trục giày (a_shoe: góc trục đứng của giày), dài đúng một đốt: ống cắm đúng miệng cổ giày;
+      * các đốt trên là một gù chuông lệch ra ngoài, đo vuông góc với trục giày: hai đầu tiếp tuyến với dây cung, thêm một thành phần
+        xoay sao cho tới đầu đốt cuối ống đi đúng hướng trục giày (giày nghiêng, hông lệch vẫn không gãy);
+      * độ phình giải bằng chia đôi cho tổng dài các đốt bằng dài ống (GU_TO), không quá GU_MAX dây cung; đủ xa thì thẳng và giãn."""
+    n = R.NLEG
+    up = _dir(a_shoe)
+    Q = (E[0] + SEG * up[0], E[1] + SEG * up[1])             # đầu đốt cuối
+    nx, ny = up[1], -up[0]                                    # ngang trục giày, quay ra ngoài
     if nx * side < 0:
         nx, ny = -nx, -ny
-    cx, cy = (S[0] + A[0]) / 2 + nx * 2 * h, (S[1] + A[1]) / 2 + ny * 2 * h
-    pts = []
-    for i in range(R.NLEG + 1):
-        u = i / R.NLEG
-        pts.append(((1 - u) ** 2 * S[0] + 2 * u * (1 - u) * cx + u * u * A[0], (1 - u) ** 2 * S[1] + 2 * u * (1 - u) * cy + u * u * A[1]))
-    return pts
+    cx, cy = Q[0] - S[0], Q[1] - S[1]
+    chord = math.hypot(cx, cy)
+    lat = cx * nx + cy * ny                                   # phần lệch ngang của dây cung so với trục giày
+
+    def pts_for(A):
+        out = []
+        for k in range(n):
+            f = k / (n - 1)
+            h = f * f * (f - 1.0)                             # h(0) = h(1) = 0, h'(1) = 1: xoay tiếp tuyến cuối về trục giày
+            w = A * _gu(f) - lat * h
+            out.append((S[0] + cx * f + nx * w, S[1] + cy * f + ny * w))
+        return out
+
+    def plen(p):
+        return sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(p, p[1:]))
+    need = (n - 1) * SEG
+    lo, hi = 0.0, GU_MAX * chord
+    if plen(pts_for(0.0)) >= need:
+        A = 0.0
+    elif plen(pts_for(hi)) <= need:
+        A = hi
+    else:
+        for _ in range(40):
+            mid = (lo + hi) / 2
+            if plen(pts_for(mid)) < need:
+                lo = mid
+            else:
+                hi = mid
+        A = hi
+    return pts_for(A * GU_TO if A * GU_TO <= GU_MAX * chord else GU_MAX * chord) + [E]
 
 
 def bake(name):
@@ -534,7 +579,8 @@ def bake(name):
             srot = f[2] + SIDE[s] * min(20.0, max(0.0, lift - f[1]) * 0.25) + (-p["tilt"] if lift > 2 else 0.0)   # rời đất: mũi giày (đầu ngoài) chúc xuống
             add("giay_" + s, "translate", t, (Apos[0] - ANK[s][0], lift))
             add_rot("giay_" + s, t, srot)
-            pts = leg_points(K["sock_" + s], (Apos[0], Apos[1] + 6.0), SIDE[s])
+            up = _dir(90.0 + srot)            # trục đứng của giày; đầu ống cao hơn cổ chân 6 px theo trục này
+            pts = leg_points(K["sock_" + s], (Apos[0] + 6.0 * up[0], Apos[1] + 6.0 * up[1]), SIDE[s], 90.0 + srot)
             S0 = (-SOCK[s][1], HIP_Y + SOCK[s][0])
             add(f"chan_{s}1", "translate", t, (pts[0][0] - S0[0], pts[0][1] - S0[1]))
             pa = -90.0

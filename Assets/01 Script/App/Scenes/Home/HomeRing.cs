@@ -21,6 +21,7 @@ namespace PokiClash
         public bool on;
         public Action act, denied;
         public string guide; // khoá chỗ khoanh của hướng dẫn (Guide.Mark) cho nút này, vd. "home.ring.team" (FTUE Nhà 2026-11-29)
+        public bool ad; // bấm là xem quảng cáo thưởng: huy hiệu TV góc phải (Ads.Mark)
 
         public RingItem(Sprite icon, string label, BtnColor color, Action act, string cost = null, bool on = true, Action denied = null)
         {
@@ -32,6 +33,13 @@ namespace PokiClash
             this.on = on;
             this.denied = denied;
             guide = null;
+            ad = false;
+        }
+
+        public RingItem Ad()
+        {
+            ad = true;
+            return this;
         }
 
         public RingItem Key(string k)
@@ -103,6 +111,7 @@ namespace PokiClash
                 var it = items[i];
                 s.Set(it.icon, it.label, it.cost, it.color, it.on, it.act, it.denied);
                 s.Dot(false);
+                Ads.Mark(s.Button, it.ad);
                 if (!string.IsNullOrEmpty(it.guide)) Guide.Mark(it.guide, s);
             }
             if (tag)

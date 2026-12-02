@@ -1,0 +1,21 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_b.png: the animated banner these little effect sprites will fly over (hand-drawn, coloured pencil, a little lava imp with a fire ball at a night lantern festival). Match its line and colours.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\mr_fx.png
+If a file with that name already exists, save as mr_fx_2.png, mr_fx_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a SHEET OF SIX small separate FIRE EFFECT SPRITES for this animated banner (the game moves, spins and fades them). Simple, bold, readable when small.
+
+LAYOUT: landscape 1536x1024 split into a grid of 3 columns x 2 rows of 512x512 cells (no grid lines). One sprite per cell, centred, filling about 70 percent of the cell, never touching the cell edges (at least 50 px of background around it).
+- cell 1 (x 0..512, y 0..512): one SPARK: a slim fire streak shaped like an upside-down teardrop, its round bright-yellow head at the BOTTOM, an orange rim, tapering to a long pointed tail at the TOP (vertical).
+- cell 2 (x 512..1024, y 0..512): one FLAME PETAL: a small curved flame tongue, red outside, orange, a yellow core, pointed tip curling up, exactly like the loose flame bits flying around the fire ball in image 1.
+- cell 3 (x 1024..1536, y 0..512): one EMBER: a small round hot coal, orange with a yellow centre and a few dark crust specks.
+- cell 4 (x 0..512, y 512..1024): one SMOKE PUFF: a cluster of three round puffs, soft lilac-grey with one cream curl line inside.
+- cell 5 (x 512..1024, y 512..1024): one FIREWORK BURST: a ring of short radiating strokes in pink, cream and mint around a small empty centre, like the small fireworks in image 1, evenly spaced all around.
+- cell 6 (x 1024..1536, y 512..1024): one four-point SPARKLE star, cream-yellow, like the stars in image 1.
+
+STYLE: exactly like image 1: hand-drawn with an ink pen, a wobbly DARK-BROWN outline (about #3A2A1E), bold on the silhouette (about 12 px at this size); coloured pencil and wax crayon grain; every area ONE even colour. No shading, no shadows, no highlights, no gloss, no glow, no gradients, no text.
+
+BACKGROUND: perfectly flat solid MAGENTA (#FF00FF) everywhere outside the sprites: no texture, no shadow, no gradient. Never use that magenta inside a sprite.
+
+CANVAS: landscape 1536x1024. No frame, no border, no labels.

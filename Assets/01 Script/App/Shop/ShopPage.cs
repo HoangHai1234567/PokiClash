@@ -156,6 +156,7 @@ namespace PokiClash
             DrawFree();
             DrawEggs();
             DrawBalls();
+            DrawBanners();
             DrawPerks();
             Finish(keep);
         }
@@ -174,7 +175,7 @@ namespace PokiClash
 
         System.Collections.IEnumerator DrawRest()
         {
-            foreach (var draw in new Action[] { DrawFree, DrawEggs, DrawBalls, DrawPerks })
+            foreach (var draw in new Action[] { DrawFree, DrawEggs, DrawBalls, DrawBanners, DrawPerks })
             {
                 yield return null;
                 draw();
@@ -492,6 +493,22 @@ namespace PokiClash
                 if (first) t.Ribbon(Loc.T("Lần đầu ×2"), Theme.Red);
                 PackButton(t, pk);
             }
+        }
+
+        // banner động của tướng khởi đầu: MỘT thẻ đại diện (người dùng 2026-12-02: "không nên dàn hết ra trong shop mà hiện đại diện 1 cái,
+        // click vào hiện ra pop up 1 dàn cùng loại"): banner chưa có đầu tiên chạy động; nút mở popup cả bộ (ShopSheet.OpenBanners). Mục không
+        // có nút ở cột trái (nằm giữa Bi và Đặc quyền)
+        void DrawBanners()
+        {
+            var all = BannerArt.Animated();
+            if (all.Count == 0) return;
+            var b = BannerArt.Featured(S);
+            int own = all.Count(x => Profile.Owned(S, x));
+            Section("banner", Loc.T("Banner"));
+            var pk = BannerArt.Pack(b);
+            string title = own >= all.Count ? Loc.T("Banner động: đã đủ bộ")
+                : pk != null ? Loc.F("Banner động · {0}", ShopService.Price(pk.price)) : Loc.T("Banner động");
+            Card(title, null, ShopHue.Grape).Banner(b).Button(Loc.F("Xem bộ {0}/{1}", own, all.Count), BtnColor.Green, () => ShopSheet.OpenBanners());
         }
 
         void DrawPerks()

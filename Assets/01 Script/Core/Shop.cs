@@ -380,6 +380,9 @@ namespace PokiClash.Core
                         AdGate.Buy(s, d.Cfg, "no_ads", now);
                         outL.Add(new Reward { k = RewardKind.Perk, n = 1, id = "no_ads" });
                         break;
+                    case "banner": // banner hồ sơ (h: mã BannerDef; gói "banner_<mã>", người dùng 2026-12-02)
+                        if (Profile.Grant(s, it.h)) outL.Add(new Reward { k = RewardKind.Banner, n = 1, id = it.h });
+                        break;
                 }
             }
             return outL;
@@ -422,6 +425,7 @@ namespace PokiClash.Core
             if (p.kind == "piggy" && !PiggyCanBreak(s, d.Cfg.shop, now)) return false;
             if (p.kind == "fund" && Of(s).fund) return false;
             if (p.kind == "days" && Of(s).days.ContainsKey(p.id)) return false;
+            if (p.kind == "banner" && p.items.Count > 0 && Profile.Owned(s, Profile.Banner(p.items[0].h))) return false; // đã có (mua, quà khởi đầu)
             return true;
         }
 

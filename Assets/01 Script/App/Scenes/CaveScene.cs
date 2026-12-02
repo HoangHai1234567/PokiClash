@@ -440,6 +440,7 @@ namespace PokiClash
             wins.text = left > 0 ? Loc.F("Lượt {0}/{1}", left, total) : Loc.T("Hết lượt");
             wins.color = left > 0 ? Theme.Ink : Theme.RedD;
             ad.gameObject.SetActive(showAd);
+            Ads.Mark(ad, showAd);
             if (showAd)
                 ad.SetOnClick(() =>
                     Ads.Show(Ads.CaveExtra, ok =>

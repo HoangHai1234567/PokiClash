@@ -1,0 +1,352 @@
+{
+ "su_tu_lua": {
+  "ok": true,
+  "engine": "codex",
+  "s": 83,
+  "code": 0,
+  "t": "10:36:54"
+ },
+ "thiet_phu": {
+  "ok": true,
+  "engine": "codex",
+  "s": 93,
+  "code": 0,
+  "t": "10:37:01"
+ },
+ "ca_den": {
+  "ok": true,
+  "engine": "codex",
+  "s": 94,
+  "code": 0,
+  "t": "10:42:00"
+ },
+ "thach_giai": {
+  "ok": true,
+  "engine": "codex",
+  "s": 101,
+  "code": 0,
+  "t": "10:42:05"
+ },
+ "ti_tach": {
+  "ok": true,
+  "engine": "codex",
+  "s": 102,
+  "code": 0,
+  "t": "10:42:12"
+ },
+ "bo_ngua": {
+  "ok": true,
+  "engine": "codex",
+  "s": 117,
+  "code": 0,
+  "t": "10:42:40"
+ },
+ "han_ngac": {
+  "ok": true,
+  "engine": "codex",
+  "s": 128,
+  "code": 0,
+  "t": "10:42:44"
+ },
+ "hai_long": {
+  "ok": true,
+  "engine": "codex",
+  "s": 168,
+  "code": 0,
+  "t": "10:43:21"
+ },
+ "so_ngoc": {
+  "ok": true,
+  "engine": "codex",
+  "s": 168,
+  "code": 0,
+  "t": "10:43:29"
+ },
+ "bo_cap": {
+  "ok": true,
+  "engine": "codex",
+  "s": 175,
+  "code": 0,
+  "t": "10:43:35"
+ },
+ "lien_kinh": {
+  "ok": true,
+  "engine": "codex",
+  "s": 132,
+  "code": 0,
+  "t": "10:44:17"
+ },
+ "giong_bao": {
+  "ok": true,
+  "engine": "codex",
+  "s": 217,
+  "code": 0,
+  "t": "10:44:22"
+ },
+ "uyen_xa": {
+  "ok": true,
+  "engine": "codex",
+  "s": 148,
+  "code": 0,
+  "t": "10:44:29"
+ },
+ "hoa_nhan": {
+  "ok": true,
+  "engine": "codex",
+  "s": 148,
+  "code": 0,
+  "t": "10:44:40"
+ },
+ "kim_su": {
+  "ok": true,
+  "engine": "codex",
+  "s": 138,
+  "code": 0,
+  "t": "10:45:02"
+ },
+ "doc_giac": {
+  "ok": true,
+  "engine": "codex",
+  "s": 164,
+  "code": 0,
+  "t": "10:45:25"
+ },
+ "nham_than": {
+  "ok": true,
+  "engine": "codex",
+  "s": 151,
+  "code": 0,
+  "t": "10:45:52"
+ },
+ "hong_lien": {
+  "ok": true,
+  "engine": "codex",
+  "s": 156,
+  "code": 0,
+  "t": "10:46:05"
+ },
+ "phi_thuong": {
+  "ok": true,
+  "engine": "codex",
+  "s": 168,
+  "code": 0,
+  "t": "10:46:23"
+ },
+ "hoa_tinh": {
+  "ok": true,
+  "engine": "codex",
+  "s": 124,
+  "code": 0,
+  "t": "10:46:33"
+ },
+ "lan_hoa": {
+  "ok": true,
+  "engine": "codex",
+  "s": 114,
+  "code": 0,
+  "t": "10:46:33"
+ },
+ "huyen_viem": {
+  "ok": true,
+  "engine": "codex",
+  "s": 134,
+  "code": 0,
+  "t": "10:46:36"
+ },
+ "nguu_quyen": {
+  "ok": true,
+  "engine": "codex",
+  "s": 109,
+  "code": 0,
+  "t": "10:46:50"
+ },
+ "tien_la": {
+  "ok": true,
+  "engine": "codex",
+  "s": 98,
+  "code": 0,
+  "t": "10:47:01"
+ },
+ "khien_bac": {
+  "ok": true,
+  "engine": "codex",
+  "s": 108,
+  "code": 0,
+  "t": "10:47:13"
+ },
+ "phong_linh": {
+  "ok": true,
+  "engine": "codex",
+  "s": 116,
+  "code": 0,
+  "t": "10:47:31"
+ },
+ "mam_u": {
+  "ok": true,
+  "engine": "codex",
+  "s": 131,
+  "code": 0,
+  "t": "10:47:37"
+ },
+ "bom_la": {
+  "ok": true,
+  "engine": "codex",
+  "s": 134,
+  "code": 0,
+  "t": "10:47:45"
+ },
+ "gio_loc": {
+  "ok": true,
+  "engine": "codex",
+  "s": 134,
+  "code": 0,
+  "t": "10:47:52"
+ },
+ "chien_than": {
+  "ok": true,
+  "engine": "codex",
+  "s": 112,
+  "code": 0,
+  "t": "10:48:15"
+ },
+ "giap_long": {
+  "ok": true,
+  "engine": "codex",
+  "s": 245,
+  "code": 0,
+  "t": "10:48:22"
+ },
+ "gac_da": {
+  "ok": true,
+  "engine": "codex",
+  "s": 180,
+  "code": 0,
+  "t": "10:48:28"
+ },
+ "long_vuot": {
+  "ok": true,
+  "engine": "codex",
+  "s": 92,
+  "code": 0,
+  "t": "10:48:32"
+ },
+ "tam_kiem": {
+  "ok": true,
+  "engine": "codex",
+  "s": 105,
+  "code": 0,
+  "t": "10:48:58"
+ },
+ "tho_hoang": {
+  "ok": true,
+  "engine": "codex",
+  "s": 106,
+  "code": 0,
+  "t": "10:49:18"
+ },
+ "moc_tinh": {
+  "ok": true,
+  "engine": "codex",
+  "s": 105,
+  "code": 0,
+  "t": "10:49:22"
+ },
+ "thach_nhan": {
+  "ok": true,
+  "engine": "codex",
+  "s": 104,
+  "code": 0,
+  "t": "10:49:36"
+ },
+ "thanh_long": {
+  "ok": true,
+  "engine": "codex",
+  "s": 120,
+  "code": 0,
+  "t": "10:49:45"
+ },
+ "lung_vuong": {
+  "ok": true,
+  "engine": "codex",
+  "s": 98,
+  "code": 0,
+  "t": "10:50:07"
+ },
+ "ung_thep": {
+  "ok": true,
+  "engine": "codex",
+  "s": 112,
+  "code": 0,
+  "t": "10:50:07"
+ },
+ "cao_da": {
+  "ok": true,
+  "engine": "codex",
+  "s": 107,
+  "code": 0,
+  "t": "10:50:19"
+ },
+ "ha_ba": {
+  "ok": true,
+  "engine": "codex",
+  "s": 604,
+  "code": 0,
+  "t": "10:50:43"
+ },
+ "kim_nghe": {
+  "ok": true,
+  "engine": "codex",
+  "s": 111,
+  "code": 0,
+  "t": "10:50:49"
+ },
+ "phu_van": {
+  "ok": true,
+  "engine": "codex",
+  "s": 91,
+  "code": 0,
+  "t": "10:50:54"
+ },
+ "hat_de": {
+  "ok": true,
+  "engine": "codex",
+  "s": 121,
+  "code": 0,
+  "t": "10:51:37"
+ },
+ "ho_kim_cuong": {
+  "ok": true,
+  "engine": "codex",
+  "s": 92,
+  "code": 0,
+  "t": "10:51:39"
+ },
+ "ho_khoan": {
+  "ok": true,
+  "engine": "codex",
+  "s": 148,
+  "code": 0,
+  "t": "10:51:46"
+ },
+ "rua_nui": {
+  "ok": true,
+  "engine": "codex",
+  "s": 124,
+  "code": 0,
+  "t": "10:51:49"
+ },
+ "cu_phu": {
+  "ok": true,
+  "engine": "codex",
+  "s": 100,
+  "code": 0,
+  "t": "10:51:59"
+ },
+ "giap_nham": {
+  "ok": true,
+  "engine": "codex",
+  "s": 114,
+  "code": 0,
+  "t": "10:52:47"
+ }
+}

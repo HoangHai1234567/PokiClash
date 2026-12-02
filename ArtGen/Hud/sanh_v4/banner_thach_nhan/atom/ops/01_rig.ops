@@ -1,0 +1,263 @@
+project.set name=phi_bui fps=30
+bone.add bui_goc x=0 y=-72 world=true
+bone.add ghim_trai parent=bui_goc x=0 y=-72 rot=90 len=523 world=true
+bone.add ghim_tren parent=bui_goc x=0 y=451 rot=0 len=778 world=true
+bone.add ghim_day parent=bui_goc x=0 y=-72 rot=0 len=778 world=true
+bone.add b1 parent=bui_goc x=250 y=-30 len=30 world=true
+bone.add b2 parent=bui_goc x=228 y=60 len=30 world=true
+bone.add b3 parent=bui_goc x=190 y=135 len=30 world=true
+bone.add b4 parent=bui_goc x=148 y=205 len=30 world=true
+bone.add b5 parent=bui_goc x=186 y=280 len=30 world=true
+bone.add b6 parent=bui_goc x=262 y=336 len=30 world=true
+bone.add b7 parent=bui_goc x=500 y=392 len=30 world=true
+bone.add bl1 parent=bui_goc x=401.5 y=344.0 world=true
+bone.add bl2 parent=bui_goc x=301.0 y=297.5 world=true
+bone.add may1 x=1100 y=262 world=true
+bone.add may2 x=1100 y=214 world=true
+bone.add nui1 x=1160 y=26 world=true
+bone.add nui2 x=1160 y=22 world=true
+bone.add nui3 x=1160 y=25 world=true
+bone.add dai_bang x=1210 y=240 world=true
+bone.add lan x=500.0 y=-31.8 world=true
+bone.add da parent=lan x=500.0 y=-31.8 world=true
+bone.add chay parent=lan x=517.5 y=68.2 world=true
+bone.add than parent=chay x=462.2 y=129.8 rot=5.16 len=67.9 world=true
+bone.add nguc parent=than x=529.8 y=135.9 rot=-7.07 len=49.6 world=true
+bone.add bung parent=than x=505.2 y=136.2 rot=0 len=40 world=true
+bone.add duoi parent=than x=440.0 y=146.4 rot=153.9 len=22.3 world=true
+bone.add so parent=nguc x=517.5 y=139.0 rot=0 len=60 world=true
+bone.add mat parent=so x=573.3 y=178.8 world=true
+bone.add chan_s1 parent=than x=467.9 y=121.1 rot=-142.7 len=50.2 world=true
+bone.add chan_s2 parent=than x=495.3 y=141.6 rot=-100.59 len=26.7 world=true
+bone.add chan_t1 parent=nguc x=568.7 y=120.6 rot=-17.21 len=42.9 world=true
+bone.add chan_t2 parent=nguc x=521.8 y=108.6 rot=-110.17 len=36.5 world=true
+bone.add khan parent=nguc x=517.5 y=147.0 world=true
+bone.add ka1 parent=khan x=508.3 y=155.6 rot=158.79 len=56.1 world=true
+bone.add ka2 parent=ka1 x=456.0 y=175.9 rot=167.32 len=75.6 world=true
+bone.add ka3 parent=ka2 x=382.2 y=192.5 rot=170.16 len=93.6 world=true
+bone.add kb1 parent=khan x=486.8 y=145.1 rot=171.26 len=80.9 world=true
+bone.add kb2 parent=kb1 x=406.8 y=157.4 rot=177.94 len=86.2 world=true
+bone.add k0 x=0 y=0
+bone.add k1 x=0 y=0
+bone.add k2 x=0 y=0
+bone.add k3 x=0 y=0
+bone.add k4 x=0 y=0
+bone.add k5 x=0 y=0
+bone.add k6 x=0 y=0
+bone.add k7 x=0 y=0
+bone.add k8 x=0 y=0
+bone.add k9 x=0 y=0
+bone.add k10 x=0 y=0
+bone.add k11 x=0 y=0
+bone.add p0 x=0 y=0
+bone.add p1 x=0 y=0
+bone.add p2 x=0 y=0
+bone.add p3 x=0 y=0
+bone.add p4 x=0 y=0
+bone.add p5 x=0 y=0
+bone.add t0 x=0 y=0
+bone.add t1 x=0 y=0
+bone.add t2 x=0 y=0
+bone.add t3 x=0 y=0
+bone.add d0 x=0 y=0
+bone.add d1 x=0 y=0
+bone.add d2 x=0 y=0
+bone.add n0 x=0 y=0
+bone.add n1 x=0 y=0
+bone.add n2 x=0 y=0
+bone.add n3 x=0 y=0
+bone.add n4 x=0 y=0
+bone.add n5 x=0 y=0
+bone.add n6 x=0 y=0
+bone.add n7 x=0 y=0
+part.add troi path=images/troi.png at=0,0 canvas=1152,339 origin=0,339 bone=root
+image.add may_1 path=images/may_1.png
+slot.add may1 bone=may1
+att.region may1 may_1 image=may_1
+image.add may_2 path=images/may_2.png
+slot.add may2 bone=may2
+att.region may2 may_2 image=may_2
+image.add nui_1 path=images/nui_1.png
+slot.add nui1 bone=nui1
+att.region nui1 nui_1 image=nui_1 x=76.2 y=28.2 sx=0.6 sy=0.6
+image.add nui_2 path=images/nui_2.png
+slot.add nui2 bone=nui2
+att.region nui2 nui_2 image=nui_2 x=128.4 y=46.8 sx=0.6 sy=0.6
+image.add nui_3 path=images/nui_3.png
+slot.add nui3 bone=nui3
+att.region nui3 nui_3 image=nui_3 x=92.7 y=37.5 sx=0.6 sy=0.6
+image.add fx_dai_bang_1 path=images/fx_dai_bang_1.png
+image.add fx_dai_bang_2 path=images/fx_dai_bang_2.png
+image.add fx_dai_bang_3 path=images/fx_dai_bang_3.png
+slot.add dai_bang bone=dai_bang
+att.region dai_bang db1 image=fx_dai_bang_1 x=-47.7 y=8.0 use=false
+att.region dai_bang db2 image=fx_dai_bang_2 x=-34.7 y=-14.6 use=false
+att.region dai_bang db3 image=fx_dai_bang_3 x=-36.8 y=-33.1 use=false
+image.add fx_da_1 path=images/fx_da_1.png
+image.add fx_da_2 path=images/fx_da_2.png
+image.add fx_soi path=images/fx_soi.png
+image.add fx_dat path=images/fx_dat.png
+image.add fx_tt_1 path=images/fx_tt_1.png
+image.add fx_tt_2 path=images/fx_tt_2.png
+image.add fx_bui_kem path=images/fx_bui_kem.png
+image.add fx_bui_tim path=images/fx_bui_tim.png
+part.add bui path=images/bui.png at=0,-112 canvas=1152,339 origin=0,339 bone=bui_goc
+att.mesh bui bui from=bui edge=30 inner=56 maxVerts=520
+part.add bui_le_1 path=images/bui_le_1.png at=371,-32 canvas=1152,339 origin=0,339 bone=bl1
+part.add bui_le_2 path=images/bui_le_2.png at=277,19 canvas=1152,339 origin=0,339 bone=bl2
+slot.add t0 bone=t0
+att.region t0 bui_tim image=fx_bui_tim use=false
+slot.add t1 bone=t1
+att.region t1 bui_tim image=fx_bui_tim use=false
+slot.add t2 bone=t2
+att.region t2 bui_tim image=fx_bui_tim use=false
+slot.add t3 bone=t3
+att.region t3 bui_tim image=fx_bui_tim use=false
+slot.add d0 bone=d0
+att.region d0 da_1 image=fx_da_1 use=false
+att.region d0 da_2 image=fx_da_2 use=false
+slot.add d1 bone=d1
+att.region d1 da_1 image=fx_da_1 use=false
+att.region d1 da_2 image=fx_da_2 use=false
+slot.add d2 bone=d2
+att.region d2 da_1 image=fx_da_1 use=false
+att.region d2 da_2 image=fx_da_2 use=false
+slot.add p0 bone=p0
+att.region p0 bui_kem image=fx_bui_kem use=false
+slot.add p1 bone=p1
+att.region p1 bui_kem image=fx_bui_kem use=false
+slot.add p2 bone=p2
+att.region p2 bui_kem image=fx_bui_kem use=false
+slot.add p3 bone=p3
+att.region p3 bui_kem image=fx_bui_kem use=false
+slot.add p4 bone=p4
+att.region p4 bui_kem image=fx_bui_kem use=false
+slot.add p5 bone=p5
+att.region p5 bui_kem image=fx_bui_kem use=false
+part.add da path=images/da.png at=352,222 canvas=1152,339 origin=0,339 bone=da
+slot.add k0 bone=k0
+att.region k0 soi image=fx_soi use=false
+att.region k0 dat image=fx_dat use=false
+att.region k0 tt_1 image=fx_tt_1 use=false
+att.region k0 tt_2 image=fx_tt_2 use=false
+slot.add k1 bone=k1
+att.region k1 soi image=fx_soi use=false
+att.region k1 dat image=fx_dat use=false
+att.region k1 tt_1 image=fx_tt_1 use=false
+att.region k1 tt_2 image=fx_tt_2 use=false
+slot.add k2 bone=k2
+att.region k2 soi image=fx_soi use=false
+att.region k2 dat image=fx_dat use=false
+att.region k2 tt_1 image=fx_tt_1 use=false
+att.region k2 tt_2 image=fx_tt_2 use=false
+slot.add k3 bone=k3
+att.region k3 soi image=fx_soi use=false
+att.region k3 dat image=fx_dat use=false
+att.region k3 tt_1 image=fx_tt_1 use=false
+att.region k3 tt_2 image=fx_tt_2 use=false
+slot.add k4 bone=k4
+att.region k4 soi image=fx_soi use=false
+att.region k4 dat image=fx_dat use=false
+att.region k4 tt_1 image=fx_tt_1 use=false
+att.region k4 tt_2 image=fx_tt_2 use=false
+slot.add k5 bone=k5
+att.region k5 soi image=fx_soi use=false
+att.region k5 dat image=fx_dat use=false
+att.region k5 tt_1 image=fx_tt_1 use=false
+att.region k5 tt_2 image=fx_tt_2 use=false
+slot.add k6 bone=k6
+att.region k6 soi image=fx_soi use=false
+att.region k6 dat image=fx_dat use=false
+att.region k6 tt_1 image=fx_tt_1 use=false
+att.region k6 tt_2 image=fx_tt_2 use=false
+slot.add k7 bone=k7
+att.region k7 soi image=fx_soi use=false
+att.region k7 dat image=fx_dat use=false
+att.region k7 tt_1 image=fx_tt_1 use=false
+att.region k7 tt_2 image=fx_tt_2 use=false
+slot.add k8 bone=k8
+att.region k8 soi image=fx_soi use=false
+att.region k8 dat image=fx_dat use=false
+att.region k8 tt_1 image=fx_tt_1 use=false
+att.region k8 tt_2 image=fx_tt_2 use=false
+slot.add k9 bone=k9
+att.region k9 soi image=fx_soi use=false
+att.region k9 dat image=fx_dat use=false
+att.region k9 tt_1 image=fx_tt_1 use=false
+att.region k9 tt_2 image=fx_tt_2 use=false
+slot.add k10 bone=k10
+att.region k10 soi image=fx_soi use=false
+att.region k10 dat image=fx_dat use=false
+att.region k10 tt_1 image=fx_tt_1 use=false
+att.region k10 tt_2 image=fx_tt_2 use=false
+slot.add k11 bone=k11
+att.region k11 soi image=fx_soi use=false
+att.region k11 dat image=fx_dat use=false
+att.region k11 tt_1 image=fx_tt_1 use=false
+att.region k11 tt_2 image=fx_tt_2 use=false
+slot.add n0 bone=n0
+att.region n0 soi image=fx_soi use=false
+att.region n0 dat image=fx_dat use=false
+att.region n0 tt_1 image=fx_tt_1 use=false
+att.region n0 tt_2 image=fx_tt_2 use=false
+att.region n0 bui_kem image=fx_bui_kem use=false
+slot.add n1 bone=n1
+att.region n1 soi image=fx_soi use=false
+att.region n1 dat image=fx_dat use=false
+att.region n1 tt_1 image=fx_tt_1 use=false
+att.region n1 tt_2 image=fx_tt_2 use=false
+att.region n1 bui_kem image=fx_bui_kem use=false
+slot.add n2 bone=n2
+att.region n2 soi image=fx_soi use=false
+att.region n2 dat image=fx_dat use=false
+att.region n2 tt_1 image=fx_tt_1 use=false
+att.region n2 tt_2 image=fx_tt_2 use=false
+att.region n2 bui_kem image=fx_bui_kem use=false
+slot.add n3 bone=n3
+att.region n3 soi image=fx_soi use=false
+att.region n3 dat image=fx_dat use=false
+att.region n3 tt_1 image=fx_tt_1 use=false
+att.region n3 tt_2 image=fx_tt_2 use=false
+att.region n3 bui_kem image=fx_bui_kem use=false
+slot.add n4 bone=n4
+att.region n4 soi image=fx_soi use=false
+att.region n4 dat image=fx_dat use=false
+att.region n4 tt_1 image=fx_tt_1 use=false
+att.region n4 tt_2 image=fx_tt_2 use=false
+att.region n4 bui_kem image=fx_bui_kem use=false
+slot.add n5 bone=n5
+att.region n5 soi image=fx_soi use=false
+att.region n5 dat image=fx_dat use=false
+att.region n5 tt_1 image=fx_tt_1 use=false
+att.region n5 tt_2 image=fx_tt_2 use=false
+att.region n5 bui_kem image=fx_bui_kem use=false
+slot.add n6 bone=n6
+att.region n6 soi image=fx_soi use=false
+att.region n6 dat image=fx_dat use=false
+att.region n6 tt_1 image=fx_tt_1 use=false
+att.region n6 tt_2 image=fx_tt_2 use=false
+att.region n6 bui_kem image=fx_bui_kem use=false
+slot.add n7 bone=n7
+att.region n7 soi image=fx_soi use=false
+att.region n7 dat image=fx_dat use=false
+att.region n7 tt_1 image=fx_tt_1 use=false
+att.region n7 tt_2 image=fx_tt_2 use=false
+att.region n7 bui_kem image=fx_bui_kem use=false
+part.add chan_s2 path=images/chan_s2.png at=468,182 canvas=1152,339 origin=0,339 bone=chan_s2
+part.add chan_t2 path=images/chan_t2.png at=477,210 canvas=1152,339 origin=0,339 bone=chan_t2
+part.add chan_s1 path=images/chan_s1.png at=406,194 canvas=1152,339 origin=0,339 bone=chan_s1
+part.add chan_t1 path=images/chan_t1.png at=548,197 canvas=1152,339 origin=0,339 bone=chan_t1
+part.add than path=images/than.png at=418,68 canvas=1152,339 origin=0,339 bone=than
+att.mesh than than from=than edge=16 inner=28 maxVerts=220
+part.add khan path=images/khan.png at=268,114 canvas=1152,339 origin=0,339 bone=khan
+att.mesh khan khan from=khan edge=14 inner=26 maxVerts=260
+part.add so path=images/so.png at=483,43 canvas=1152,339 origin=0,339 bone=so
+part.add mi_1 path=images/mi_1.png at=557,141 canvas=1152,339 origin=0,339 bone=mat slot=mi
+part.add mi_2 path=images/mi_2.png at=556,142 canvas=1152,339 origin=0,339 bone=mat slot=mi
+part.add mi_3 path=images/mi_3.png at=552,135 canvas=1152,339 origin=0,339 bone=mat slot=mi
+slot.set mi att=-
+att.weights bui bui bones=ghim_trai,ghim_tren,ghim_day,b1,b2,b3,b4,b5,b6,b7 mode=geodesic max=4
+att.weights.smooth bui bui iterations=1
+att.weights.prune bui bui max=4
+att.weights than than bones=bung,nguc,duoi mode=geodesic max=3
+att.weights khan khan bones=khan,ka1,ka2,ka3,kb1,kb2 mode=geodesic max=3

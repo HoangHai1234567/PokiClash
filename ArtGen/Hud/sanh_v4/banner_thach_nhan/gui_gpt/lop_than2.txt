@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\concept_a.png: the approved key art of our animated banner "Boulder rush" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\lop_than2.png
+If a file with that name already exists, save as lop_than2_2.png, lop_than2_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE HERO'S BODY PART.
+Redraw ONLY the hero's dark-brown BODY (torso) of image 1, at exactly its place, size and angle: the stocky dark-brown torso (the same dark brown as image 1) with its small light-tan square speckles, its short stubby tail at the back left, and the ROW OF AMBER-ORANGE CRYSTALS ALONG ITS BACK exactly as BIG as in image 1: right behind the skull a LARGE crystal about 90 px tall leaning back, then a medium one about 65 px, then a smaller one about 45 px, then a small one near the tail, each with flat two-tone facets (deep orange and golden) and a dark-brown outline, overlapping like a row of spikes. Draw the body COMPLETE as one closed shape, including the parts the skull, the red bandana and the legs covered: a full closed outline, with the belly drawn as a smooth rounded bottom edge. Do NOT draw the legs (no legs at all), the skull and the crystals growing on the skull (the big front horn, the small top crystal, the big crystal at the back top of the skull), the red bandana, the boulder or anything else: paint all of that as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the body.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

@@ -1,0 +1,15 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\L5_dauA.png: the APPROVED picture of OUR character (cub form), 1536x1024, white background: a small fierce iron beast facing right: ONE sleek dark gunmetal hood over its head that sweeps back to a point at the upper left, its front edge with a rust-orange lining cutting across the top of one big amber slit-pupil eye, a pale round face with a small fang, three iron-ore crystals with rusty tips standing behind the hood, small slate paws holding a ring-pull cord, and a tail with a saw housing and a toothed disc. It gives the PLACE and the SIZE of every piece.
+image 2 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\L3_dauA.png: the APPROVED picture of the EVOLVED form of OUR character, 1536x1024, white background, drawn at a different place and scale: take ONLY the new LOOK of the pieces from it (shapes, colours), not their position.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\M_N1.png
+If a file with that name already exists, save as M_N1_2.png, M_N1_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw ONLY the ONE piece described below on a pure-white 1536x1024 canvas, in the SAME POSITION and at the SAME SIZE as in image 1 (if your picture were laid over image 1, the piece must sit exactly on its place). REMOVE everything else and leave pure white there. COMPLETE the piece into ONE CLOSED SHAPE with the ink outline all the way round: the parts of it that are hidden behind other things in image 1 are drawn too, continuing its shape naturally.
+
+THE PIECE:
+the HOOD of the EVOLVED form (image 2), drawn at the PLACE and SIZE of the cub's hood in image 1: ONE single smooth piece of dark gunmetal iron over the top and back of the head, a sleek wedge sweeping backward into ONE long pointed tip at the upper left (a bit longer than the cub's tip), its FRONT EDGE one crisp curved line over the eye with a deep downward V NOTCH right above the eye (it crosses the eye at the same place as in image 1), a rust-orange band #C8642B lining the underside of that front edge, and along the hood's BACK edge (upper left, not the front) a row of FOUR small, even, neat saw teeth of the same dark iron. Complete as ONE closed shape; nothing else on it.
+
+STYLE: exactly the style of image 2: wobbly dark-brown ink outline (#2B2118, about 9 px), thin ink lines for the few inner lines, every area ONE flat colour with visible crayon hatching; the same colours. No shading, no highlights, no gradients, no glow, no shadows. Simple: no rivets, bolts, cracks, scratches or extra spikes.
+
+CANVAS: landscape 1536x1024, pure-white background (#FFFFFF), no ground line, no labels, no frame, nothing added.

@@ -2,10 +2,15 @@
 // khung giấy, icon, tên, chấm đỏ báo việc. Chưa mở thì phác chì (khung mờ, icon và chữ xám).
 // Kiểu huy hiệu (badge, menu "PokiClash/Prefab/Sảnh và đảo/Nút sảnh: huy hiệu", người dùng 2026-11-27: icon "bị chìm vào phần back,
 // không đẹp và nhỏ quá"): khung giấy trong suốt (giữ làm vùng chạm), icon là huy hiệu vành vàng lòng màu đậm, tên chữ sáng trên băng tối.
+// Độ nhún khi bấm (người dùng 2026-12-02: "các nút dọc bên phải này click vào chưa cho độ nhún"): như nút SketchButton kiểu thường của cột
+// ưu đãi bên trái, đè thì cả ô lún (UiMotion.Press), nhả thì nảy (UiMotion.Punch) kèm nét mực bung; ô chưa mở thì không lún, chạm thì lắc.
+// Tiếng "click" / "error" do việc của ô phát (LobbyDock). Vùng chạm là lòng ô (ClickCatcher ở con "nen"), nên HubBuildingPress gắn lúc
+// Awake vào đúng vật đó: không phải dựng lại App.prefab.
 using System;
 using PokiClash.UI;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace PokiClash
@@ -27,6 +32,15 @@ namespace PokiClash
 
         public bool Badge => badge;
         public bool Tile => tile;
+
+        bool open = true, pressed; // theo lần Bind gần nhất; đang đè
+
+        void Awake()
+        {
+            if (click && !click.TryGetComponent<HubBuildingPress>(out _)) click.gameObject.AddComponent<HubBuildingPress>().Owner = this;
+        }
+
+        void OnDisable() => pressed = false; // UiMotion tự trả dáng gốc khi tắt
 
         // Dùng khi nướng prefab (Editor).
         public void Setup(Image bgImg, Image iconImg, TextMeshProUGUI text, Image alertDot, ClickCatcher catcher)
@@ -60,6 +74,7 @@ namespace PokiClash
         // alert: chấm đỏ (dãy huy hiệu mới, trang trại cần chăm, cây bi đầy)
         public void Bind(string title, bool open, bool alert, Action onClick)
         {
+            this.open = open;
             label.text = title;
             if (tile)
             {
@@ -83,6 +98,62 @@ namespace PokiClash
             }
             dot.gameObject.SetActive(alert);
             click.OnClick = onClick;
+        }
+
+        // đè / nhả trên lòng ô: cả ô lún 0,9 rồi bật về (ô chưa mở: không lún, như nút SketchButton tắt)
+        internal void Press(bool down)
+        {
+            if (down)
+            {
+                if (!open || click == null || click.OnClick == null) return;
+                pressed = true;
+                UiMotion.Of(this).Press(true);
+                return;
+            }
+            if (!pressed) return;
+            pressed = false;
+            if (TryGetComponent<UiMotion>(out var m)) m.Press(false);
+        }
+
+        // chạm xong (ClickCatcher cùng vật gọi việc của ô): ô mở thì nảy + nét mực bung, chưa mở thì lắc
+        internal void Tapped(PointerEventData e)
+        {
+            if (click == null || click.OnClick == null) return;
+            var m = UiMotion.Of(this);
+            if (!open)
+            {
+                m.Shake();
+                return;
+            }
+            m.Punch();
+            if (e != null) InkBurst.At(this, e);
+        }
+    }
+
+    // Nhận đè / nhả / chạm trên lòng ô (cùng vật với ClickCatcher, để vật nhận đè cũng là vật nhận chạm: click không bị huỷ), chuyển cho
+    // HubBuilding. Cột công trình nằm ở canvas thanh trên (LobbyDock), không nằm trên bản đồ kéo được.
+    public sealed class HubBuildingPress : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler, IPointerClickHandler
+    {
+        [NonSerialized] public HubBuilding Owner;
+
+        public void OnPointerDown(PointerEventData e)
+        {
+            if (Owner) Owner.Press(true);
+        }
+
+        public void OnPointerUp(PointerEventData e)
+        {
+            if (Owner) Owner.Press(false);
+        }
+
+        public void OnPointerExit(PointerEventData e)
+        {
+            if (Owner) Owner.Press(false);
+        }
+
+        public void OnPointerClick(PointerEventData e)
+        {
+            if (Owner) Owner.Tapped(e);
         }
     }
 }

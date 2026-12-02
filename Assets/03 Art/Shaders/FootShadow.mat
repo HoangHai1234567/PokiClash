@@ -29,6 +29,8 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
+    - _Boil: 1
+    - _BoilFps: 8
     - _ColorMask: 15
     - _Core: 0.35
     - _Grain: 0.12

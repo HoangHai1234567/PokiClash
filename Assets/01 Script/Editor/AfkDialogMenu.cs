@@ -62,16 +62,6 @@ namespace PokiClash.EditorTools
             return b;
         }
 
-        // hình TV bên trái chữ của nút quảng cáo (Ads.Bind bật / tắt con tên "tv")
-        static void Tv(SketchButton b, Sprite tv, float size)
-        {
-            var img = HomeSceneMenu.Img(b.transform, "tv", tv, Color.white);
-            img.preserveAspect = true;
-            HomeSceneMenu.At(img.rectTransform, new Vector2(0, 0.5f), new Vector2(18, 3), new Vector2(size, size), new Vector2(0, 0.5f));
-            var lr = b.Label.rectTransform;
-            lr.offsetMin = new Vector2(lr.offsetMin.x + size + 8, lr.offsetMin.y);
-        }
-
         [MenuItem("PokiClash/Prefab/Hộp thoại và màn/AFK: hộp Đội tự đi ải", priority = 66)]
         public static void Build()
         {
@@ -232,13 +222,12 @@ namespace PokiClash.EditorTools
                 }
                 var openNow = Btn(kit.buttonSmall, open, "nut_mo_ngay", "Mở ngay", BtnColor.Orange, top,
                     new Vector2(slots[0].Rect.anchoredPosition.x, TrayY - SlotH - 14), new Vector2(270, 84), top);
-                Tv(openNow, art.Icon("tv"), 50);
+                // hình TV của nút quảng cáo: huy hiệu góc phải trên do Ads.Bind gắn lúc chạy (AdBadge, 2026-12-02)
 
                 // hàng nút cuối: TV Tăng tốc ×2 (phụ), Nhận mảnh (chính)
                 var bottom = new Vector2(0.5f, 0);
                 var boost = Btn(kit.buttonSmall, open, "nut_tang_toc", "Tăng tốc ×2", BtnColor.Orange, bottom, new Vector2(-230, 52),
                     new Vector2(400, 116), bottom);
-                Tv(boost, art.Icon("tv"), 62);
                 var claim = Btn(kit.buttonBig, open, "nut_nhan", "Nhận mảnh", BtnColor.Green, bottom, new Vector2(220, 46), new Vector2(440, 132), bottom);
 
                 // tờ luật: phủ nội dung dưới tiêu đề, chạm để tắt

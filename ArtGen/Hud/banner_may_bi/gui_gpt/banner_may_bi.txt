@@ -1,0 +1,17 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the game's drawing style (a hand-drawn world map, 1024x1536). Use it for the line and colouring style (ink outline, coloured-pencil and crayon hatching) and its cheerful colours; do not copy its layout.
+image 2 = C:\Atomik\PokiWar\ArtGen\Pachinko\v4\concept_C.png: the game's pachinko machine screen (portrait 752x1344). Use it for the look of the machine cabinet: red, teal and gold body, rope trim, brass pipes, golden pins on a dark blue board, round life-buoy bumpers, sea and pier around it. Do not copy the screen layout, the buttons, the numbers or any text.
+image 3 = C:\Atomik\PokiWar\Assets\03 Art\Islands\sanh_dao_casino.png: the casino island of the game's world map (760x459). Use it only for the tall pachinko TOWER in its centre: red and gold dome roof with a little red flag, glass front with coloured balls.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\banner_may_bi\tai_ve\banner_may_bi.png
+If a file with that name already exists, save as banner_may_bi_2.png, banner_may_bi_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a decorative PLAYER BANNER for the profile of a mobile monster-battler game: a wide panoramic strip the player shows off next to their name in the lobby and on their profile page. It is a collectible reward from the game's pachinko (ball machine) milestones. Theme "Tháp Máy Bi": a big PACHINKO MACHINE TOWER standing on a wooden pier by the sea, a little left of the centre and taller than the window: a tall cabinet with a red and gold dome roof and a small red flag on top, a glass front full of golden pins with big bright balls (red, blue, yellow, green) bouncing between them, rope trim and brass pipes on its sides; a few big coloured balls rolling on the pier planks in front; on the right a turquoise sea, a small striped lighthouse on a rock, two seagulls; a light blue sky with two round clouds.
+
+LAYOUT: landscape 1536x1024, but the game shows only the wide window from y=272 to y=752 (the full width, 1536x480, 3.2:1). Compose the whole scene for that window: the main shapes big and readable even when the banner is shown small (about 560x175 on a phone), only a few large elements, no small busy details. The bottom quarter of the window (y 632..752) stays simple (plain planks, sand, sea or ground) because the game lays a dark strip with the player's name over it. Above y=272 and below y=752 just continue the scene (it gets cut off).
+
+STYLE: hand-drawn on paper with an ink pen: a wobbly DARK-BROWN outline (about #3A2A1E, not pure black), bold on big shapes, thin inside lines; every area coloured with coloured pencil and wax crayon so the crayon grain is clearly visible (like image 1), bright cheerful colours. Flat colouring: every area ONE even colour, the strokes are only grain. No shading, no shadows (no drop shadow, no cast shadow on the ground), no light rays, no highlights, no gloss, no glow, no gradients, no vignette.
+
+NO TEXT AT ALL: no words, letters, numbers, logos or signs anywhere (no numbers on the machine either). No characters, no people, no monsters: only the scene.
+
+CANVAS: landscape 1536x1024. No frame, no border, no ribbon, no UI.

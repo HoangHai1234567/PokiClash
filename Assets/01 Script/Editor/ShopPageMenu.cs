@@ -854,23 +854,21 @@ namespace PokiClash.EditorTools
             title.rectTransform.Place(new Vector2(0.5f, 0.5f), center + new Vector2(0, 480), new Vector2(980, 120));
             Outline(title, 0.28f);
 
-            // nút ×2 to (bọc trong khung thở, viền sáng bám mép nút) neo đáy; nút thường nhỏ bên dưới, nhóm mờ dần.
-            // Viền sáng: Image không ảnh, cỡ và số shader do DailyGiftView.FitGlow đặt theo cỡ nút lúc chạy (người dùng 2026-11-27 bỏ quầng to)
+            // nút ×2 to (bọc trong khung thở, quầng toả sau nút) neo đáy; nút thường nhỏ bên dưới, nhóm mờ dần.
+            // Quầng: Image không ảnh, cỡ và số shader do DailyGiftView.FitGlow đặt theo cỡ nút lúc chạy (2026-11-27 bỏ quầng ảnh to "lố quá";
+            // 2026-12-02 viền sáng bám mép UIEdgeGlow "bám viền vuông" → quầng toả UIRadiantGlow)
             var wrap = Rt("nut_x2_khung", root.transform);
             wrap.Place(new Vector2(0.5f, 0), new Vector2(0, 440), new Vector2(640, 160));
             var btnGlow = Img("vien_sang_nut", wrap, null, gold);
-            btnGlow.rectTransform.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(660, 200));
-            var edgeGlow = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/UIEdgeGlow.mat");
-            if (edgeGlow) btnGlow.material = edgeGlow;
+            btnGlow.rectTransform.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1000, 410));
+            var radiant = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/UIRadiantGlow.mat");
+            if (radiant) btnGlow.material = radiant;
             var x2 = Ui.Spawn(kit.buttonBig, wrap);
             x2.name = "nut_x2";
             x2.Rect.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(600, Mathf.Max(x2.Rect.sizeDelta.y, 140)));
             x2.SetRole(BtnColor.Orange);
             x2.SetText("Nhận ×2");
-            var tv = Img("tv", x2.transform, Icon("tv"), Color.white);
-            tv.rectTransform.Place(new Vector2(0, 0.5f), new Vector2(86, 4), new Vector2(84, 84));
-            var lr = x2.Label.rectTransform;
-            lr.offsetMin = new Vector2(lr.offsetMin.x + 120, lr.offsetMin.y);
+            // hình TV quảng cáo: huy hiệu góc phải trên do Ads.Bind gắn lúc chạy (AdBadge, 2026-12-02), không vẽ TV bên trái chữ nữa
 
             var plainGroup = Rt("nut_thuong_nhom", root.transform, typeof(CanvasGroup));
             plainGroup.Place(new Vector2(0.5f, 0), new Vector2(0, 250), new Vector2(420, 120));
@@ -882,7 +880,6 @@ namespace PokiClash.EditorTools
 
             foreach (var gr in root.GetComponentsInChildren<Graphic>(true))
                 if (gr != dim && !gr.transform.IsChildOf(x2.transform) && !gr.transform.IsChildOf(plain.transform)) gr.raycastTarget = false;
-            tv.raycastTarget = false;
             root.AddComponent<DailyGiftView>().Setup(new DailyGiftView.Parts
             {
                 dim = dim, rays = rays, rays2 = rays2, halo = halo, haloCore = core, flare = flare, ring = ring, flash = flash, art = art, btnGlow = btnGlow,

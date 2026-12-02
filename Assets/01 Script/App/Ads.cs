@@ -2,6 +2,7 @@
 // Cổng AdGate giữ giới hạn mỗi ngày: xem xong mới trừ lượt rồi done(true); bỏ ngang thì done(false), không trừ lượt.
 // Đã mua "Bỏ quảng cáo" thì trao thưởng ngay (vẫn trừ lượt). SDK thật gắn vào Ads.Current / Store.Current;
 // bản dev dùng quảng cáo và cửa hàng giả lập (App/Dev/FakeMonetization.cs). Chưa có SDK thì Ready = false: các nút ẩn.
+// Mọi nút xem quảng cáo thưởng có huy hiệu TV ở góc phải trên (Mark / AdBadge, người dùng dặn 2026-12-02).
 using System;
 using PokiClash.Core;
 using PokiClash.Game;
@@ -91,8 +92,38 @@ namespace PokiClash
             }
             b.SetText(left <= 0 ? Loc.T("Hết lượt hôm nay") : left >= AdGate.Unlimited ? label : $"{label} ({left})");
             b.Interactable = left > 0 && can;
-            var tv = b.transform.Find("tv"); // hết lượt: không còn quảng cáo để xem, bỏ hình TV cho chữ đủ chỗ
-            if (tv) tv.gameObject.SetActive(left > 0);
+            Mark(b, left > 0); // hết lượt: không còn quảng cáo để xem, bỏ huy hiệu TV
+        }
+
+        // huy hiệu TV góc phải trên (AdBadge) cho nút xem quảng cáo thưởng: mọi nút gọi Ads.Show phải có (người dùng dặn 2026-12-02:
+        // "bất kì button nào xem ad reward bạn phải để icon xem ad ở góc phải"). Bind tự gọi; nút không qua Bind thì gọi thẳng.
+        // on = false: ẩn (hết lượt, hoặc nút / hộp được dùng lại cho việc không phải quảng cáo).
+        public static void Mark(SketchButton b, bool on = true)
+        {
+            if (!b) return;
+            DropOldTv(b);
+            var t = b.transform.Find(AdBadge.Name);
+            if (!on)
+            {
+                if (t) t.gameObject.SetActive(false);
+                return;
+            }
+            if (!t) t = AdBadge.Make(b.Rect).transform;
+            t.gameObject.SetActive(true);
+            t.SetAsLastSibling(); // nằm trên chữ
+        }
+
+        // hình TV cũ bên trái chữ (prefab Afk, CayBi, Farm, QuaNgay dựng trước 2026-12-02): ẩn, đổi tên cho khỏi bị tìm lại (CenterX2 của
+        // quà hôm nay tìm con "tv"), trả lề trái của chữ bằng lề phải (lúc dựng, lề trái bị nới ra chừa chỗ TV)
+        static void DropOldTv(SketchButton b)
+        {
+            var tv = b.transform.Find("tv");
+            if (!tv) return;
+            tv.gameObject.SetActive(false);
+            tv.name = "tv_cu";
+            var lr = b.Label ? b.Label.rectTransform : null;
+            if (lr && lr.anchorMin.x == 0 && lr.anchorMax.x == 1 && lr.offsetMin.x > -lr.offsetMax.x)
+                lr.offsetMin = new Vector2(-lr.offsetMax.x, lr.offsetMin.y);
         }
     }
 

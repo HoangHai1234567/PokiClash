@@ -8,7 +8,8 @@
 // xa hơn khung (AtomikAsset.fit) thì camera lùi ra trong lúc clip chạy, viền giấy chia lại cho dày như cũ. Rect là khung ngoài cho nơi
 // gọi đặt chỗ, đổi tỉ lệ, bật tắt; ảnh là con của nó, sticker tự dời.
 // Bóng dưới chân (người dùng 2026-11-30): ô bóng shader PokiClash/UIFootShadow (UI/FootShadow) là con đầu của Rect, nằm sau ảnh, tâm ở chân;
-// rộng theo thân ở dáng đứng (đo một lần lúc dựng), đi theo thân trên mặt đất (xương move), co và nhạt khi thân rời đất. Bóng vẽ sẵn
+// rộng theo thân ở dáng đứng (đo một lần lúc dựng), đi theo thân trên mặt đất (xương move), co và nhạt khi thân rời đất; thân thở,
+// nhún, nổi, vươn thì bóng loang / co / lệch theo mỗi khung (TrackBody, 2026-12-02; sân đấu đọc ShadowW / A / X). Bóng vẽ sẵn
 // trong rig (hình aola) luôn tắt để không có hai bóng và bóng không bị viền giấy. Nơi có bóng riêng (sân đấu, đội hình, thú ở Nhà) hoặc
 // không muốn bóng (màn boot, màn mở khoá, màn VS) gọi HideShadow.
 using System.Collections.Generic;
@@ -73,6 +74,10 @@ namespace PokiClash
         bool shadowOff;
         float shadowW = ShadowDefW, shadowX;
         const float ShadowDefW = 0.85f, ShadowMinW = 0.45f, ShadowMaxW = 1.5f, ShadowK = 0.85f, ShadowMaxX = 0.25f;
+        // bóng bám thân (TrackBody): khung thân trung bình của clip đứng (rộng, cao, tâm ngang và đáy so với xương move), hệ số đang dùng
+        bool bodyRest;
+        float restW, restH, restCx, restBot;
+        float bodyW = 1, bodyA = 1, bodyX;
 
         // clip đi bộ của rig .atomik (màn Nhà: tướng đi lại; dạng chưa có clip này thì nơi gọi dùng dáng đứng)
         public const string Walk = "walk";
@@ -157,12 +162,34 @@ namespace PokiClash
 
         // ô bóng dưới chân (con đầu của Rect, tâm ở chân). Rộng theo thân ở dáng đứng: dựng một khung idle để đo hình vẽ (rig .atomik);
         // thân lệch khỏi chân (đuôi dài một bên) thì bóng lệch theo một nửa chừng đó. Hình aola: rộng mặc định.
+        // Khung thân ở dáng đứng khung 0 đo cả khi nơi gọi tắt bóng này (sân đấu dùng bóng riêng nhưng vẫn đọc ShadowW / A / X).
         void MakeShadow()
         {
             shadow = FootShadow.Create(Rect, new Vector2(0.5f, FootV));
-            if (!shadow) return;
             if (actor.IsAtomik)
             {
+                // khung thân trung bình qua clip đứng (8 mẫu): bóng dao động quanh cỡ gốc, không lệch một phía khi khung 0 đang hít vào
+                float dur = actor.Duration(AolaActor.Idle), sw = 0, sh = 0, sc = 0, sb = 0;
+                int n = 0;
+                for (int i = 0; i < 8; i++)
+                {
+                    actor.ShowTime(AolaActor.Idle, dur * i / 8f, true);
+                    if (!actor.Body(out var blo, out var bhi)) continue;
+                    var f = actor.Follow;
+                    sw += bhi.x - blo.x;
+                    sh += bhi.y - blo.y;
+                    sc += (blo.x + bhi.x) / 2 - f.x;
+                    sb += blo.y - f.y;
+                    n++;
+                }
+                if (n > 0)
+                {
+                    restW = Mathf.Max(0.2f, sw / n);
+                    restH = Mathf.Max(0.2f, sh / n);
+                    restCx = sc / n;
+                    restBot = sb / n;
+                    bodyRest = true;
+                }
                 actor.ShowTime(AolaActor.Idle, 0, true);
                 if (actor.Drawn(out var lo, out var hi) && hi.y < AolaActor.FxLift * 0.5f)
                 {
@@ -173,16 +200,51 @@ namespace PokiClash
             PlaceShadow(1);
         }
 
-        // bóng nằm trên mặt đất dưới thân (theo xương move như ảnh, cùng giới hạn MaxFollowX); thân rời đất thì co và nhạt
+        // Bóng bám thân (người dùng 2026-12-02: "shader bóng hơi tĩnh"): trước đây bóng chỉ co / nhạt khi xương move nhấc lên, còn lúc
+        // thân thở, nhún, nổi bồng bềnh, vươn người ra đánh thì đứng im như dán. Giờ đo khung thân vừa vẽ (AolaActor.Body) mỗi khung,
+        // so với khung thân trung bình của clip đứng (MakeShadow):
+        // - nén (thân thấp xuống): bóng loang rộng và đậm hơn; giãn (vươn cao): hẹp, nhạt; cả thân thu nhỏ (hiện ra): bóng nhỏ theo;
+        // - đáy thân nổi lên khỏi chỗ xương move (cá, chim, con bay bồng bềnh): bóng co, nhạt; hạ thấp hơn dáng đứng: rộng, đậm;
+        // - thân bè ra (dang tay, vươn tới): bóng rộng thêm một phần; tâm thân lệch sang bên: bóng lệch theo một nửa.
+        // Phần do xương move (nhảy, lao) vẫn ở RigLift / follow như cũ, ở đây chỉ phần riêng của thân. Làm mượt ~0,05 giây để mảnh bật
+        // tắt (đổi hình, hiệu ứng trong rig) không làm bóng giật. Hình aola không có số đo: giữ hệ số 1.
+        void TrackBody()
+        {
+            if (!bodyRest || !actor.Body(out var lo, out var hi)) return;
+            var f = actor.Follow;
+            float sw = Mathf.Clamp((hi.x - lo.x) / restW, 0.05f, 2f), sh = Mathf.Clamp((hi.y - lo.y) / restH, 0.05f, 2f);
+            // cả thân thu nhỏ (clip hiện ra phóng từ 0, tiến hóa): bóng nhỏ theo, không tính là nén
+            float size = Mathf.Min(1, Mathf.Max(sw, sh));
+            sw /= size;
+            sh /= size;
+            // nén: thấp xuống là chính, bè ngang tính một phần (vươn tay ra đánh không làm bóng loang quá)
+            float squash = Mathf.Clamp(1 - sh + 0.35f * (sw - 1), -0.3f, 0.3f);
+            float rise = Mathf.Clamp(lo.y - f.y - restBot, -0.2f, 0.8f);
+            float w = size * Mathf.Clamp(1 + 1.5f * squash - 1.4f * rise, 0.65f, 1.4f);
+            float a = Mathf.Sqrt(size) * Mathf.Clamp(1 + 2f * squash - 2f * rise, 0.5f, 1.3f);
+            float x = Mathf.Clamp(((lo.x + hi.x) / 2 - f.x - restCx) * 0.5f, -ShadowMaxX, ShadowMaxX);
+            float k = 1 - Mathf.Exp(-Mathf.Min(0.1f, Time.unscaledDeltaTime) / 0.05f);
+            bodyW += (w - bodyW) * k;
+            bodyA += (a - bodyA) * k;
+            bodyX += (x - bodyX) * k;
+        }
+
+        // hệ số bóng theo thân (TrackBody) cho nơi có bóng riêng (sân đấu): nhân rộng, nhân độ đậm, dời ngang (chiều cao dáng đứng)
+        public float ShadowW => bodyW;
+        public float ShadowA => bodyA;
+        public float ShadowX => bodyX;
+
+        // bóng nằm trên mặt đất dưới thân (theo xương move như ảnh, cùng giới hạn MaxFollowX); thân rời đất thì co và nhạt; thân thở,
+        // nhún, nổi, vươn thì bóng đổi theo (TrackBody)
         void PlaceShadow(float alpha)
         {
             if (!shadow || shadowOff) return;
             float lift = follow.y;
-            float w = shadowW * uiHeight * FootShadow.Shrink(lift);
+            float w = shadowW * uiHeight * FootShadow.Shrink(lift) * bodyW;
             var r = shadow.rectTransform;
             r.sizeDelta = new Vector2(w, w * FootShadow.Flat);
-            r.anchoredPosition = new Vector2((Mathf.Clamp(follow.x, -MaxFollowX, MaxFollowX) + shadowX) * uiHeight, 0);
-            shadow.color = FootShadow.Tint(alpha * FootShadow.Fade(lift));
+            r.anchoredPosition = new Vector2((Mathf.Clamp(follow.x, -MaxFollowX, MaxFollowX) + shadowX + bodyX) * uiHeight, 0);
+            shadow.color = FootShadow.Tint(alpha * FootShadow.Fade(lift) * bodyA);
         }
 
         // độ cao thân rời đất do chính clip của rig (xương move nhấc lên), theo chiều cao dáng đứng: sân đấu cộng vào cú nhảy của sân
@@ -539,6 +601,7 @@ namespace PokiClash
             Fit(actor.HasClip(shown) ? shown : AolaActor.Idle, t);
             Frame();
             SyncCamera();
+            TrackBody();
             PlaceShadow(alpha);
             img.color = new Color(Tint, Tint, Tint, alpha);
             if (mat)

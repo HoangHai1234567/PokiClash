@@ -1,0 +1,26 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\L1_duyet.png: OUR HERO (evolved form, bigger and tougher), 1536x1024, white background: a wild iron beast facing right, one big amber slit-pupil eye, clawed paws with long claws, a ring-pull cord on the belly, a body of two armour plates, two strong dark legs, and a big tail with an oblong housing plate, a hub and a toothed disc with rust-orange teeth. Its HEAD is the part we redraw: KEEP everything else of it.
+image 2 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\mau\goc_ca_con.png: the creature our rig is based on (another game's design, painted digitally), 1536x1024, white background. Study ONLY how its HEAD is CONSTRUCTED, because that head reads well at small size: ONE single sleek hood over the top and back of the head, a crisp front edge of the hood that cuts across the top of the big eye, a smooth round face below with no snout, and a tidy crown of crystals standing behind the hood. Do NOT copy its shapes, colours or crystals; our head is our own iron design described below.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\L3_dauA.png
+If a file with that name already exists, save as L3_dauA_2.png, L3_dauA_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: EDIT image 1 (our hero). Redraw it on the same 1536x1024 canvas, same pose, every piece in the same place and at the same size: if the new picture were laid over image 1, everything below the head must coincide exactly. Redraw ONLY the HEAD with a NEW design (described under NEW HEAD), cleaner and better-looking than the old one. The new head sits in the same place and has about the same size as the old head (not bigger, not smaller), still facing right.
+
+REMOVE (old head pieces, draw none of them): the shell bands with saw-tooth edges over the head, the two big crescent horns, the spiky pale fur collar around the head and neck, the snout with its nostril and two fangs, the three ore bars behind the head.
+
+KEEP IDENTICAL (as in image 1): the whole tail (oblong housing plate, hub, disc with rust-orange teeth); the body with its two armour plates; both legs; both paws with their long claws; the ring of the pull cord and its short cord down to a hole low on the belly; the single big round amber eye with its vertical slit pupil and small white dot (same place and size); all body colours; the drawing style of image 1 (wobbly dark-brown ink outline #2B2118, visible coloured-pencil and crayon hatching, flat colours, no shading, no highlights except the one small white dot in the eye, no glow, no gradients).
+
+NEW HEAD:
+- HOOD: ONE single smooth piece of dark gunmetal iron, bigger and sharper than a cub's: a sleek wedge covering the top and back of the head that sweeps BACKWARD into ONE long pointed tip at the upper left of the head (where the old left horn grew). Its FRONT EDGE is one crisp curved line from high at the back down across the TOP THIRD of the eye to the front of the face, with a deep downward V NOTCH right above the eye (an angry frown). A rust-orange (#C8642B) band lines the underside of that front edge. Along the hood's BACK edge (not the front) a row of four small, even saw teeth, the same dark iron. Nothing else on it.
+- FACE: the pale grey face is a smooth ROUND ball: no snout, no nose, no muzzle. A short closed mouth line low on the right side of the face with TWO white fangs pointing down. Keep the two rust-orange war-paint marks on the cheek.
+- ORE CROWN: behind the hood, a tidy fan of FIVE sharp iron-ore crystals (flat-sided, pointed, dark iron grey with bright rust-orange tips), rising from the back of the head and leaning backward: the middle one tallest (a bit taller than the hood), two medium ones beside it, two small ones at the outside, spreading like a crown. One ink line down the middle of each crystal, nothing else. Their bases hide behind the hood.
+- FAR SIDE: a thin darker sliver of the far side of the hood shows behind the head, so the head reads as one solid helmet.
+
+The head must read as ONE clear, strong shape at small size, like a sleek helmet: few pieces, big simple areas of colour. Palette for the head: dark gunmetal iron, pale grey face, rust-orange accents, amber eye. Very simple design, few details: add nothing that is not listed (no scars, no cracks, no bolts, no rivets, no extra spikes, no fur).
+
+Every leg, paw and the tail base stay JOINED to the body; the head sits firmly on the body; every piece whole and unbroken.
+
+Mood: a tough, fierce wild iron beast ready to fight (a game hero), not a cute mascot, not scary.
+
+CANVAS: landscape 1536x1024, pure-white background (#FFFFFF), no ground line, no cast shadow, no labels, no frame, no text.

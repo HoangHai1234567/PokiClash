@@ -2603,7 +2603,7 @@ namespace PokiClash
                 {
                     int lotC = selLot;
                     ShowSel(mk, Loc.T("Đang dọn rừng"), Loc.F("Còn {0}", Clock((until - now) / 60000)), null,
-                        new RingItem(Icon("tv"), Loc.T("Nhanh 30'"), BtnColor.Purple, () => SpeedUp(-1, lotC)));
+                        new RingItem(Icon("speed"), Loc.T("Nhanh 30'"), BtnColor.Purple, () => SpeedUp(-1, lotC)).Ad());
                     return;
                 }
                 var e = Home.CanClear(s, d, selLot);
@@ -2692,7 +2692,7 @@ namespace PokiClash
                 if (empty >= 0) items.Add(new RingItem(Icon("team"), Loc.T("Giao tướng"), BtnColor.Blue, () => Picker(bid, empty)).Key("home.ring.team"));
                 else if (tired >= 0) items.Add(new RingItem(Icon("team"), Loc.T("Đổi ca"), BtnColor.Blue, () => Picker(bid, tired)));
             }
-            if (b.job != 0) items.Add(new RingItem(Icon("tv"), Loc.T("Nhanh 30'"), BtnColor.Purple, () => SpeedUp(bid, -1)));
+            if (b.job != 0) items.Add(new RingItem(Icon("speed"), Loc.T("Nhanh 30'"), BtnColor.Purple, () => SpeedUp(bid, -1)).Ad());
             else if (Home.IsDeco(df)) items.Add(new RingItem(Icon("down"), Loc.T("Cất"), BtnColor.Yellow, () => StoreDeco(bid)));
             else if (up != null)
             {

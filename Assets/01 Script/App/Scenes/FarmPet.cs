@@ -424,7 +424,8 @@ namespace PokiClash
             p.body.anchoredPosition = new Vector2(0, l);
             p.body.localScale = new Vector3(sx, sy, 1);
             p.body.localEulerAngles = new Vector3(0, 0, rot);
-            float shadow = Mathf.Clamp01(1 - l / 160);
+            // bóng co theo độ cao nhảy; rig chạy thì loang / co thêm theo thân (AolaSticker.TrackBody, 2026-12-02)
+            float shadow = Mathf.Clamp01(1 - l / 160) * (RigOn ? sticker.ShadowW : 1);
             p.shadow.rectTransform.localScale = new Vector3(shadow * sizeK * (State == Mode.Sleep ? 1.25f : 1), shadow * sizeK, 1);
 
             // cảm xúc nổi trên đầu

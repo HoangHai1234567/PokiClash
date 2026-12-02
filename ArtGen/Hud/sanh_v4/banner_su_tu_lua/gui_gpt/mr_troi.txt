@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_b.png: the approved key art of our animated banner "Lantern dragon dance" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\mr_troi.png
+If a file with that name already exists, save as mr_troi_2.png, mr_troi_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE NIGHT-SKY BACKGROUND PLATE.
+Redraw image 1 with ONLY the background left: the deep plum-violet night sky with its crayon hatching, the big round cream full moon (exactly the same place and size) and the small cream four-point stars. REMOVE completely: the little red lava imp, its stone fists, the bamboo pole, the fire ball with all its flames and flying flame bits, the green dragon (head, mane, whiskers, body), the string of paper lanterns across the top, every floating sky lantern, every firework burst, and the wooden stage and railing at the bottom. Where they were, simply continue the plum sky (and the moon where the imp covered it), same colours and hatching. The result is an opaque full picture with no holes.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

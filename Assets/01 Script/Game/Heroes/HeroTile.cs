@@ -3,7 +3,8 @@
 // Tướng đã có: lực chiến (icon kiếm + số gọn 57.6k) cạnh hàng sao bậc (Đồng, Bạc, Vàng, Kim Cương) ở đáy thẻ (menu "PokiClash/Prefab/Popup
 // gọn (ô thưởng, đội hình, lực chiến)" thêm).
 // Nút tròn icon vòng 5 chấm góc trên phải (menu "PokiClash/Prefab/Hộp thoại và màn/Tương khắc: hộp và icon ô tướng", 2026-11-27): chạm mở
-// hộp Tương khắc của hệ tướng này (ElementWheelDialog), không mở chi tiết tướng.
+// hộp Tương khắc của hệ tướng này (ElementWheelDialog), không mở chi tiết tướng. Từ 2026-12-02 prefab không còn nút này (người dùng: để ở
+// khung đội màn Tướng, không để trong thẻ tướng; TeamLineup.wheel); trường wheel trống thì bỏ qua.
 // Độ hiếm (người dùng dặn 2026-11-17, menu "PokiClash/Prefab/Hộp thoại và màn/Màn Tướng: độ hiếm, lọc và xếp" thêm): thẻ là khung ngoài tô màu độ hiếm,
 // giấy lót "giay" lùi vào Theme.RarityInset px mang màu trạng thái (kem, vàng khi trong đội, xám khi chưa có); nhãn độ hiếm là viên màu
 // chữ trắng; Sử thi, Huyền thoại khung gạch sáp; Huyền thoại khung dày nhất, vương miện thay băng keo. Prefab chưa chạy menu thì như cũ.
@@ -120,8 +121,42 @@ namespace PokiClash
         // ~9% ảnh, phóng to thì nét dày ~9 px), bỏ viền thêm; hình sao ~84 px (~27% bề ngang thẻ), chờm nhau, hai sao ngoài tràn nhẹ ra mép khung
         const float StarY = 44, StarPad = 6, StarScale = 1.55f;
         static Sprite cardStar;
-        static readonly Vector2 IconAt = new Vector2(38, -40); // tâm icon hệ (từ góc trên trái thẻ)
-        const float IconSize = 60;
+        // tâm icon hệ (từ góc trên trái thẻ) và cỡ: 60 → 76 ngày 2026-12-02 (icon hệ là thứ người chơi nhìn để biết hệ, phải to, dễ hiểu)
+        static readonly Vector2 IconAt = new Vector2(46, -48);
+        const float IconSize = 76;
+        const float IconFill = 0.74f; // hình icon / đĩa
+        Image elemDisc, elemIcon;
+
+        // đĩa giấy kem viền mực (Sketch.InkDot) + icon hệ (e_hoa, e_thuy... có nét mực và màu hệ riêng) ở góc trên trái: đĩa giấy cho icon
+        // nổi trên ảnh thẻ (thỏi kim loại xám của hệ Kim chìm trên ảnh sẫm nếu đặt trần). Dựng lúc chạy, con của khung thẻ, ngay sau nhãn hệ
+        // (cùng lớp vẽ: dưới băng TRONG ĐỘI, huy hiệu hệ)
+        void ElemDisc(Elem e)
+        {
+            if (!elemDisc)
+            {
+                var go = new GameObject("icon_he", typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(p.elemTag.transform.parent, false);
+                go.transform.SetSiblingIndex(p.elemTag.transform.GetSiblingIndex() + 1);
+                elemDisc = go.GetComponent<Image>();
+                elemDisc.raycastTarget = false;
+                Theme.SetSprite(elemDisc, Sketch.InkDot);
+                var ic = new GameObject("hinh", typeof(RectTransform), typeof(Image));
+                ic.transform.SetParent(go.transform, false);
+                elemIcon = ic.GetComponent<Image>();
+                elemIcon.raycastTarget = false;
+                elemIcon.preserveAspect = true;
+            }
+            elemDisc.gameObject.SetActive(true);
+            elemDisc.color = Theme.CardFill;
+            var rt = elemDisc.rectTransform;
+            Place(rt, new Vector2(0, 1), IconAt);
+            rt.sizeDelta = new Vector2(IconSize, IconSize);
+            rt.localScale = Vector3.one;
+            var irt = elemIcon.rectTransform;
+            Place(irt, new Vector2(0.5f, 0.5f), Vector2.zero);
+            irt.sizeDelta = new Vector2(IconSize * IconFill, IconSize * IconFill);
+            if (App.Art) Theme.SetSprite(elemIcon, App.Art.Icon(ElemIcon(e)));
+        }
         static readonly Color StarEmptyOnArt = new Color(0.17f, 0.13f, 0.2f, 0.88f);
 
         void CompactLayout(HeroDef hero)
@@ -170,8 +205,15 @@ namespace PokiClash
                     if (img && App.Art) Theme.SetSprite(img, App.Art.Icon(ElemIcon(hero.elem)));
                 }
                 p.elemTag.gameObject.SetActive(false);
+                if (elemDisc) elemDisc.gameObject.SetActive(false);
             }
-            else Place((RectTransform)p.elemTag.transform, new Vector2(0, 1), IconAt + new Vector2(20, 0)); // prefab chưa có nút: nhãn chữ ở góc
+            else
+            {
+                // không có nút Tương khắc (prefab từ 2026-12-02 dời nút lên khung đội): icon hệ to trên đĩa giấy thay nhãn chữ "Metal"
+                // (người dùng 2026-12-02: "phần hệ này nên để thành icon to cho người chơi nhìn dễ hiểu")
+                p.elemTag.gameObject.SetActive(false);
+                ElemDisc(hero.elem);
+            }
 
             // băng TRONG ĐỘI ở góc trên phải (người dùng 2026-11-30), ngang hàng icon hệ
             var team = (RectTransform)p.team.transform;

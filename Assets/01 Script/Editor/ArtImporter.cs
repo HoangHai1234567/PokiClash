@@ -50,7 +50,10 @@ namespace PokiClash.EditorTools
             bool mip = assetPath.Contains("/Fallback/Icons/") || assetPath.StartsWith(ArtImporter.ArtDir + "/Icons/")
                 || assetPath.StartsWith(ArtImporter.ArtDir + "/Shop/")
                 || assetPath.Contains("/Pachinko/pk_ruong_") || assetPath.Contains("/Pachinko/pk_keo_")
-                || assetPath.Contains("/Den/den_huy_hieu_"); // huy hiệu 10 bậc (ArtGen/Den): ~300 px, hiện từ 60 px (ô hệ, thanh) tới 330 px (hốc đền)
+                || assetPath.Contains("/Den/den_huy_hieu_") // huy hiệu 10 bậc (ArtGen/Den): ~300 px, hiện từ 60 px (ô hệ, thanh) tới 330 px (hốc đền)
+                // banner người chơi 1020 x 300: KHÔNG mipmap (cạnh không lũy thừa 2 + mipmap thì Unity để RGBA32, 1,3 MB / ảnh trong APK; hiện
+                // 680 / 920 / 1040 nên thu nhỏ không quá ~2 lần, song tuyến đủ); chỉ hạt fx/ (thu nhỏ 3–4 lần) giữ mipmap
+                || assetPath.Contains("/PlayerBanners/fx/");
             ti.mipmapEnabled = mip;
             if (mip)
             {

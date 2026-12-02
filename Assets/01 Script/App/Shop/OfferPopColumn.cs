@@ -151,6 +151,7 @@ namespace PokiClash
         public OfferPopColumn Button(string text, Action click)
         {
             p.buy.gameObject.SetActive(true);
+            Ads.Mark(p.buy, false); // ô từng là nút xem quảng cáo (cột Miễn phí)
             ShopHue.Paint(p.buy, BtnColor.Green);
             p.buy.SetText(text);
             p.buy.SetOnClick(click);

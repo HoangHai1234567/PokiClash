@@ -3,8 +3,9 @@
 // (UiKit.dailyGift, menu "PokiClash/Prefab/Hộp thoại và màn/Cửa hàng: dựng hết" hoặc "Cửa hàng: chỉ màn quà ngày"), canvas riêng mở chồng mọi màn.
 // Nhịp: nền tối dần sang đen · chữ "Quà hôm nay" rơi xuống · loé trắng, vệt loé ngang, vòng toả, quầng vàng mềm bung rồi thở, hai lớp tia quay
 // ngược nhau (ánh sáng mềm cộng sáng pk_g_* của màn mở rương máy bi; người dùng chọn glow ở màn nhận quà) · hình quà bật ra, dập dềnh, sao vẽ
-// tay lấp lánh quanh · số "+N" · 1,0 s nút "Nhận ×2" (quảng cáo) bật ra to rồi thở 1,0 ↔ 1,1, viền sáng mỏng bám mép nút (shader
-// PokiClash/UIEdgeGlow, thay quầng mềm to sau nút: người dùng 2026-11-27 "lố quá") · 2,6 s nút "Nhận thường" mờ hiện
+// tay lấp lánh quanh · số "+N" · 1,0 s nút "Nhận ×2" (quảng cáo) bật ra to rồi thở 1,0 ↔ 1,1, quầng toả vừa phải sau nút (shader
+// PokiClash/UIRadiantGlow, 2026-12-02; trước là quầng mềm to "lố quá" 2026-11-27, rồi viền sáng bám mép UIEdgeGlow "bám viền vuông") ·
+// 2,6 s nút "Nhận thường" mờ hiện
 // dưới. Chưa có quảng cáo (hay hết lượt) thì không có ×2, nút Nhận hiện ngay. Bấm ×2 xem xong: dấu ×2 đập xuống, số đếm lên gấp đôi; rồi quà bay
 // lên góc phải trên (chỗ chip bi) và màn tắt.
 // Quà thẻ tuần / tháng, gói nhận theo ngày đang chờ nhận cùng lúc (hàng nhỏ "Kèm quà thẻ"); ×2 chỉ nhân quà hôm nay (Shop.ClaimGift).
@@ -41,7 +42,8 @@ namespace PokiClash
 
         // nền đen hẳn (người dùng: "nền đen thôi"; khoảng màu Linear: 0,93 rồi 0,98 vẫn thấy rõ sảnh, soi 2026-11-27)
         const float DimA = 1f, X2At = 1.0f, PlainAfter = 1.6f;
-        const float GlowA = 0.6f; // độ sáng viền nút ×2 lúc thở nhỏ nhất (to nhất GlowA + 0,25)
+        const float GlowA = 0.6f; // độ sáng quầng nút ×2 lúc thở nhỏ nhất (to nhất GlowA + 0,25)
+        const float BreathPeriod = 1.1f; // nhịp thở nút ×2 (giây), cũng là nhịp gợn sóng của quầng
 
         public static bool Playing { get; private set; }
 
@@ -104,15 +106,17 @@ namespace PokiClash
             if (glowMat) Destroy(glowMat);
         }
 
-        // viền sáng bám mép nút ×2: Image không ảnh phủ nút, tràn GlowReach px mỗi bên, shader PokiClash/UIEdgeGlow (material
-        // Resources/UIEdgeGlow). Mép vẽ của ảnh nút sk_Button (128 px, cắt 9 ô viền 52 px, không phóng) lùi vào trong khung: trái 5,
-        // phải 11, trên 5, dưới 13 px. Đặt theo cỡ nút thật nên prefab dựng trước đổi (quầng ảnh to) vẫn ra viền mới.
-        const float GlowReach = 30;
+        // quầng toả sau nút ×2 (người dùng 2026-12-02: viền sáng bám mép "bám viền vuông", "nên làm nó toả ra"): Image không ảnh sau nút,
+        // tràn GlowPad mỗi bên, shader PokiClash/UIRadiantGlow (material Resources/UIRadiantGlow): quầng elip có vân tia + gợn sóng theo nhịp
+        // thở, tắt dần theo elip nên không lộ khung. Sprite nút bản 2 (Sketch2/sk_Nut2_*) lấp đủ khung và cân hai bên, bo góc ~36: hình nút =
+        // cả khung, tâm trùng tâm (bản UIEdgeGlow cũ lệch (-3, +4) theo mép sprite cũ nên quầng dày ở trên trái). Đặt theo cỡ nút thật nên
+        // prefab dựng trước đổi vẫn ra quầng mới.
+        static readonly Vector2 GlowPad = new Vector2(200, 135);
 
         void FitGlow()
         {
             var g = p.btnGlow;
-            var src = Resources.Load<Material>("UIEdgeGlow");
+            var src = Resources.Load<Material>("UIRadiantGlow");
             if (!src)
             {
                 g.gameObject.SetActive(false);
@@ -122,14 +126,44 @@ namespace PokiClash
             var rt = g.rectTransform;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
             rt.anchoredPosition = p.x2.Rect.anchoredPosition;
-            rt.sizeDelta = size + 2 * GlowReach * Vector2.one;
+            rt.sizeDelta = size + 2 * GlowPad;
             rt.localScale = Vector3.one;
             g.sprite = null;
+            g.raycastTarget = false;
             if (!glowMat) glowMat = new Material(src);
             g.material = glowMat;
-            glowMat.SetVector("_Box", new Vector4(size.x * 0.5f - 8, size.y * 0.5f - 9, -3, 4));
+            glowMat.SetVector("_Box", new Vector4(size.x * 0.5f, size.y * 0.5f, 0, 0));
             glowMat.SetVector("_Size", new Vector4(rt.sizeDelta.x, rt.sizeDelta.y, 0, 0));
-            glowMat.SetFloat("_Width", GlowReach);
+            glowMat.SetVector("_Pad", new Vector4(GlowPad.x, GlowPad.y, 0, 0));
+            glowMat.SetFloat("_Period", BreathPeriod);
+        }
+
+        // chữ nút ×2 về giữa nút (chữ tự co theo độ dài, tiếng Việt / Anh dài khác nhau; trước đây chữ neo cố định lệch phải 57 nên lệch theo
+        // ngôn ngữ). Từ 2026-12-02 nút quảng cáo không còn TV bên trái: Ads.Bind ẩn con "tv" cũ (đổi tên "tv_cu"), huy hiệu TV ở góc phải
+        // ("qc_goc", AdBadge), nên thường không thấy "tv" và chữ nằm giữa. Nút nào còn con "tv" thì TV + chữ thành một cụm giữa nút, TV cùng
+        // độ cao với tâm chữ (giữa mặt nút).
+        const float TvGap = 22;
+
+        void CenterX2()
+        {
+            var lab = p.x2.Label;
+            if (!lab) return;
+            var lr = lab.rectTransform;
+            var tv = p.x2.transform.Find("tv") as RectTransform;
+            bool hasTv = tv && tv.gameObject.activeSelf;
+            lab.ForceMeshUpdate(true, true);
+            float tw = lab.textBounds.size.x;
+            if (float.IsNaN(tw) || tw <= 0) return;
+            float iw = hasTv ? tv.rect.width : 0, gap = hasTv ? TvGap : 0;
+            float left = -(iw + gap + tw) * 0.5f;
+            // chữ neo giãn hai mép, pivot giữa: tâm khung chữ = anchoredPosition.x; chữ căn giữa khung nên tâm chữ = đó + textBounds.center.x
+            var ap = lr.anchoredPosition;
+            lr.anchoredPosition = new Vector2(left + iw + gap + tw * 0.5f - lab.textBounds.center.x, ap.y);
+            if (hasTv)
+            {
+                tv.anchorMin = tv.anchorMax = new Vector2(0.5f, 0.5f);
+                tv.anchoredPosition = new Vector2(left + iw * 0.5f, ap.y);
+            }
         }
 
         // ---------- dữ liệu ----------
@@ -205,6 +239,7 @@ namespace PokiClash
             p.plain.SetRole(canX2 ? BtnColor.Paper : BtnColor.Green);
             p.plain.SetOnClick(() => Choose(false, closed));
             if (!canX2) p.plain.Rect.localScale = Vector3.one * 1.3f;
+            CenterX2();
             FitGlow();
 
             // trạng thái đầu
@@ -304,6 +339,7 @@ namespace PokiClash
                     // quảng cáo hỏng / bỏ giữa chừng: giữ màn, bấm lại được
                     chosen = false;
                     Ads.Bind(p.x2, Loc.T("Nhận ×2"), Ads.DailyGiftAd);
+                    CenterX2();
                     p.plainGroup.alpha = 1;
                     p.plainGroup.interactable = p.plainGroup.blocksRaycasts = true;
                     return;
@@ -389,10 +425,12 @@ namespace PokiClash
             p.halo.rectTransform.localScale = Vector3.one * (1 + 0.07f * Mathf.Sin(tt * 2.6f));
             SetA(p.halo, 0.62f + 0.18f * Mathf.Sin(tt * 2.6f));
             p.item.anchoredPosition = itemHome + new Vector2(0, 10 * Mathf.Sin(tt * 2.2f));
-            // nút ×2 thở to nhỏ 1,0 ↔ 1,1; viền sáng (con của khung thở nên to nhỏ theo nút) chỉ sáng tối nhẹ theo nhịp
+            // nút ×2 thở to nhỏ 1,0 ↔ 1,1; quầng toả (con của khung thở nên to nhỏ theo nút) sáng tối nhẹ theo nhịp, gợn sóng bật ra lúc nút
+            // to nhất (shader đọc đồng hồ _T)
+            if (glowMat) glowMat.SetFloat("_T", tt);
             if (p.x2Wrap.gameObject.activeSelf && !chosen)
             {
-                float b = 0.5f - 0.5f * Mathf.Cos(tt * Mathf.PI * 2 / 1.1f);
+                float b = 0.5f - 0.5f * Mathf.Cos(tt * Mathf.PI * 2 / BreathPeriod);
                 p.x2Wrap.localScale = Vector3.one * (1 + 0.1f * b);
                 SetA(p.btnGlow, GlowA + 0.25f * b);
             }

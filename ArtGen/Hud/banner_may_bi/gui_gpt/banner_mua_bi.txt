@@ -1,0 +1,16 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the game's drawing style (a hand-drawn world map, 1024x1536). Use it for the line and colouring style (ink outline, coloured-pencil and crayon hatching) and its cheerful colours; do not copy its layout.
+image 2 = C:\Atomik\PokiWar\Assets\03 Art\Islands\sanh_dao_casino.png: the casino island of the game's world map (760x459). Use it for the theme and colours: sandy paths, palm trees, colourful bunting, wooden crates, coloured balls.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\banner_may_bi\tai_ve\banner_mua_bi.png
+If a file with that name already exists, save as banner_mua_bi_2.png, banner_mua_bi_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a decorative PLAYER BANNER for the profile of a mobile monster-battler game: a wide panoramic strip the player shows off next to their name in the lobby and on their profile page. It is a collectible reward from the game's pachinko (ball machine) milestones. Theme "Mưa Bi Vàng": a SHOWER OF GOLDEN BALLS raining down from the sky onto a sandy beach of a casino island: big round flat-yellow balls falling everywhere (all the same simple size, some still in the air, some bouncing on the sand), an open wooden treasure chest on the left overflowing with golden and coloured balls, a few piles of balls on the sand, two palm trees on the right, a string of colourful triangle bunting flags across the top, a warm yellow-orange sky.
+
+LAYOUT: landscape 1536x1024, but the game shows only the wide window from y=272 to y=752 (the full width, 1536x480, 3.2:1). Compose the whole scene for that window: the main shapes big and readable even when the banner is shown small (about 560x175 on a phone), only a few large elements, no small busy details. The bottom quarter of the window (y 632..752) stays simple (plain planks, sand, sea or ground) because the game lays a dark strip with the player's name over it. Above y=272 and below y=752 just continue the scene (it gets cut off).
+
+STYLE: hand-drawn on paper with an ink pen: a wobbly DARK-BROWN outline (about #3A2A1E, not pure black), bold on big shapes, thin inside lines; every area coloured with coloured pencil and wax crayon so the crayon grain is clearly visible (like image 1), bright cheerful colours. Flat colouring: every area ONE even colour, the strokes are only grain. No shading, no shadows (no drop shadow, no cast shadow on the ground), no light rays, no highlights, no gloss, no glow, no gradients, no vignette.
+
+NO TEXT AT ALL: no words, letters, numbers, logos or signs anywhere (no numbers on the machine either). No characters, no people, no monsters: only the scene.
+
+CANVAS: landscape 1536x1024. No frame, no border, no ribbon, no UI.

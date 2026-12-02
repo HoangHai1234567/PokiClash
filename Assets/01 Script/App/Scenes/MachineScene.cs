@@ -109,6 +109,8 @@ namespace PokiClash
         int autoLeft;
         int lvFrom = -1; // cấp lúc bắt đầu đợt / lúc mở rương, để báo "Lên cấp!" một lần sau cùng
         Reward bigReward; // mốc Huyền thoại vừa vượt trong đợt
+        // banner vừa nhận ở mốc quà (người dùng 2026-12-02: mốc máy bi tặng banner tĩnh): popup "Banner mới!" cuối đợt, sau hộp "Huyền thoại!"
+        readonly List<string> newBanners = new List<string>();
         bool ending, opening, leaving, dirty;
         float slowT; // còn bao lâu chạy chậm (rương vàng)
         int giftBusy; // quà mốc đang nhận: thanh giữ đầy, ô quà chưa đổi sang quà kế
@@ -921,6 +923,7 @@ namespace PokiClash
             bool first = giftShown == null;
             giftShown = key;
             bool chest = g != null && g.k.StartsWith("chest");
+            bool banner = g is BannerGiftStep; // mốc banner: cờ, không số
             if (p.giftChest)
             {
                 p.giftChest.gameObject.SetActive(chest);
@@ -929,12 +932,13 @@ namespace PokiClash
             if (p.giftIcon)
             {
                 p.giftIcon.gameObject.SetActive(!chest);
-                if (!chest) p.giftIcon.sprite = App.Art.Icon(g == null ? "star" : g.k == "balls" ? "ball" : "exp");
+                if (banner) p.giftIcon.sprite = App.Art.HasArt("v4_flag") ? App.Art.Get("v4_flag") : App.Art.Icon("crown");
+                else if (!chest) p.giftIcon.sprite = App.Art.Icon(g == null ? "star" : g.k == "balls" ? "ball" : "exp");
             }
             if (p.giftCount)
             {
-                p.giftCount.gameObject.SetActive(g != null && !chest);
-                if (g != null && !chest) p.giftCount.text = "+" + g.v;
+                p.giftCount.gameObject.SetActive(g != null && !chest && !banner);
+                if (g != null && !chest && !banner) p.giftCount.text = "+" + g.v;
             }
             if (!first) giftPopT = 0;
         }
@@ -953,12 +957,18 @@ namespace PokiClash
             if (cfg.gifts.Count == 0) return;
             var parts = new List<string>();
             int left = 0;
+            bool bannerNear = false;
             for (int i = 0; i < Mathf.Min(3, cfg.gifts.Count); i++)
             {
                 var g = Pachinko.GiftAt(s, cfg, i);
                 left += i == 0 ? g.n - s.gift : g.n;
                 parts.Add(Loc.F("{0} sau {1} bi", Pachinko.GiftName(g), left));
+                bannerNear |= g is BannerGiftStep;
             }
+            // banner mốc kế (còn xa): báo mốc thứ mấy
+            var nb = Profile.MachineLeft(s).FirstOrDefault();
+            if (nb != null && !bannerNear)
+                parts.Add(Loc.F("Banner {0} ở mốc quà thứ {1} (đang ở mốc {2})", Loc.T(nb.name), nb.machine, s.giftTier + 1));
             App.Toasts.Show(Loc.T("Mốc quà: ") + string.Join(" · ", parts), App.Art.Icon("chest"));
         }
 
@@ -1439,7 +1449,8 @@ namespace PokiClash
             giftPopT = 0;
             giftPunchT = 0;
             if (p.expBar) p.expBar.Burst(from, true);
-            App.Audio.Play(g.k == RewardKind.Chest ? "prize" : g.k == RewardKind.Balls ? "balls" : "xp", 0.9f);
+            App.Audio.Play(g.k == RewardKind.Chest || g.k == RewardKind.Banner ? "prize" : g.k == RewardKind.Balls ? "balls" : "xp", 0.9f);
+            if (g.k == RewardKind.Banner) newBanners.Add(g.id);
             Haptics.Play(Haptic.LandSilver);
             yield return new WaitForSecondsRealtime(0.3f);
             if (!leaving)
@@ -1496,6 +1507,15 @@ namespace PokiClash
                 var r = bigReward;
                 bigReward = null;
                 yield return Legend(r);
+            }
+            // banner mốc quà: "Banner mới!" (Dùng ngay / Để sau)
+            while (newBanners.Count > 0 && !leaving)
+            {
+                string id = newBanners[0];
+                newBanners.RemoveAt(0);
+                bool shut = false;
+                ShopSheet.OpenBannerGot(id, Loc.F("Quà ở mốc quà Máy Bi thứ {0}.", Profile.Banner(id)?.machine ?? 0), () => shut = true);
+                while (!shut && !leaving) yield return null;
             }
             if (!leaving) LevelUp();
             ending = false;
@@ -1561,7 +1581,7 @@ namespace PokiClash
                         {
                             if (ok) wood.kind = "chest_silver";
                             decided = true;
-                        }), Loc.T("Thôi"), BtnColor.Blue).OnClose += () => App.I.StartCoroutine(DecideLater());
+                        }), Loc.T("Thôi"), BtnColor.Blue, ad: true).OnClose += () => App.I.StartCoroutine(DecideLater());
                     IEnumerator DecideLater()
                     {
                         yield return new WaitForSecondsRealtime(0.2f);

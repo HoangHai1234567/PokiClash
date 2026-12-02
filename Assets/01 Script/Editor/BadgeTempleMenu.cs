@@ -9,6 +9,8 @@
 //   sao dưới nút, mũi tên trận đang xem, rương xong bậc + đá ở cuối rãnh), dải đáy (5 ô hệ: huy hiệu, chữ bậc, ổ khoá, chấm mới; thẻ 3 sao
 //   của trận, nút chính danh_tran, thẻ thưởng trận).
 // Phần màn dài hơn ảnh tô màu đáy ảnh đền (nen_hai_ben, đổi theo đền lúc chạy). Dựng xong mở scene Badges gỡ phần đè của bản sao prefab.
+// Bản 2026-12-02: thanh trên cao hơn, nút đổi bậc 92 nền vàng chevron mực (bản 60 chữ "<" nhỏ, sợ người chơi không thấy); băng màu hệ sau
+// tên bảng đá; cụm "chon" (quầng UIRadiantGlow + viền sáng) sau ô hệ đang chọn ở dải đáy; mũi tên đổi đền cũng dùng chevron.
 // Cờ Temp/badge_temple_build.flag: dựng khi Unity rảnh (không Play, không biên dịch). Hộp danh sách trận, bệ, hàng trận bản cũ
 // (BadgeListDialog, BadgePedestal, BadgeStageRow) không còn màn nào mở; giữ prefab cho UiFullAudit / SideMetaUiMenu.
 using System.Collections.Generic;
@@ -34,13 +36,15 @@ namespace PokiClash.EditorTools
 
         const float ImgW = 1144, ImgH = 2048, K = 1080f / ImgW;
         // thanh trên (khung an toàn, y tính từ đỉnh thanh): đỉnh, rộng, cao, dòng đầu, tâm nút, mũi tên, khoảng sao dưới nút
-        const float BandTop = 152, BandW = 1048, BandH = 206, HeadY = 30, NodeY = 122, MarkY = 68, StarDy = 50;
+        const float BandTop = 152, BandW = 1048, BandH = 250, HeadY = 54, NodeY = 170, MarkY = 116, StarDy = 50;
+        // nút đổi bậc (cỡ, tâm x nút trước / sau), huy hiệu nhỏ, chữ bậc
+        const float TierBtn = 92, TierPrevX = 62, TierNextX = 512, HeadMedalX = 160, HeadTextX = 204, HeadTextW = 256;
         const float RailL = -464, RailR = 354, PrizeX = 444; // khớp BadgesScene.RailL / RailR
         const int Nodes = 12; // bậc nhiều trận nhất (Thần Thoại 12)
         // sân (y sân khấu): vùng vuốt, mũi tên, thẻ khoá
         const float SwipeTop = 960, SwipeH = 560, ArrowY = 1110, ArrowX = 476, LockCardY = 1215;
         // dải đáy (khung an toàn, tính từ đáy): hàng hệ, hàng nút
-        const float TabsY = 14, TabsH = 166, TabW = 192, TabH = 148, TabGap = 204, RowY = 204;
+        const float TabsY = 14, TabsH = 166, TabW = 192, TabH = 148, TabGap = 204, RowY = 214;
         static readonly Color Cream = new Color32(0xff, 0xf6, 0xdf, 0xff), Band = new Color(0.13f, 0.11f, 0.21f, 0.92f);
 
         static readonly Vector2 Top = new Vector2(0.5f, 1), Bottom = new Vector2(0.5f, 0), Mid = new Vector2(0.5f, 0.5f),
@@ -188,6 +192,20 @@ namespace PokiClash.EditorTools
             return b;
         }
 
+        // nút mũi tên tròn: chevron mực (icon "back", lật cho hướng sau) thay chữ "<" ">"; CanvasGroup để BadgesScene làm mờ hẳn khi không đi được
+        static SketchButton Arrow(UiKit kit, Transform p, string n, int dir, Vector2 anchor, Vector2 pos, float size, BtnColor role, Sprite chevron)
+        {
+            var b = Round(kit, p, n, "", anchor, pos, size);
+            b.SetRole(role);
+            if (!b.GetComponent<CanvasGroup>()) b.gameObject.AddComponent<CanvasGroup>();
+            float s = size * 0.5f;
+            var ic = Icon(b.transform, "mui", chevron, s);
+            At(ic.rectTransform, Mid, Vector2.zero, new Vector2(s, s), Mid);
+            ic.raycastTarget = false;
+            if (dir > 0) ic.rectTransform.localScale = new Vector3(-1, 1, 1);
+            return b;
+        }
+
         static Color Hex(string h) => ColorUtility.TryParseHtmlString(h, out var c) ? c : Color.gray;
 
         static float[] Nums(object o) => J.Arr(o).Select(System.Convert.ToSingle).ToArray();
@@ -280,6 +298,8 @@ namespace PokiClash.EditorTools
                 At(sign, Top, new Vector2(((signR[0] + signR[2]) / 2 - ImgW / 2) * K, -(signR[1] + signR[3]) / 2 * K),
                     new Vector2((signR[2] - signR[0]) * K, (signR[3] - signR[1]) * K), Mid);
                 var signTap = Hit(sign, "cham", sign.sizeDelta);
+                var signBand = Img(sign, "bang_mau", Sketch.Pill, Theme.Of(Elem.Thuy), false, true);
+                At(signBand.rectTransform, Top, new Vector2(0, -10), new Vector2(sign.sizeDelta.x - 96, 64), Top);
                 var signTitle = Auto(Txt(sign, "ten", 48, Color.white), 26);
                 signTitle.font = Theme.Title;
                 if (outline) signTitle.fontSharedMaterial = outline;
@@ -324,8 +344,8 @@ namespace PokiClash.EditorTools
                 var swipeImg = Img(stage, "vuot", null, new Color(1, 1, 1, 0), true);
                 At(swipeImg.rectTransform, Top, new Vector2(0, -SwipeTop), new Vector2(1080, SwipeH), Top);
                 var swipe = swipeImg.gameObject.AddComponent<SwipeArea>();
-                var prev = Round(kit, stage, "den_truoc", "<", Top, new Vector2(-ArrowX, -ArrowY), 96);
-                var next = Round(kit, stage, "den_sau", ">", Top, new Vector2(ArrowX, -ArrowY), 96);
+                var prev = Arrow(kit, stage, "den_truoc", -1, Top, new Vector2(-ArrowX, -ArrowY), 96, BtnColor.Paper, Ic("back"));
+                var next = Arrow(kit, stage, "den_sau", 1, Top, new Vector2(ArrowX, -ArrowY), 96, BtnColor.Paper, Ic("back"));
 
                 // ---------- khung an toàn ----------
                 var page = HomeSceneMenu.Fill(N(safe, "den"));
@@ -334,14 +354,14 @@ namespace PokiClash.EditorTools
                 var band = Img(page, "thanh_tren", Sketch.PanelThin, Band, false, true);
                 At(band.rectTransform, Top, new Vector2(0, -BandTop), new Vector2(BandW, BandH), Top);
                 var bt = band.transform;
-                var tierPrev = Round(kit, bt, "bac_truoc", "<", LeftTop, new Vector2(40, -HeadY), 60);
+                var tierPrev = Arrow(kit, bt, "bac_truoc", -1, LeftTop, new Vector2(TierPrevX, -HeadY), TierBtn, BtnColor.Yellow, Ic("back"));
                 var headHolder = N(bt, "huy_hieu_nho");
-                At(headHolder, LeftTop, new Vector2(108, -HeadY - 2), Vector2.zero, Mid);
+                At(headHolder, LeftTop, new Vector2(HeadMedalX, -HeadY - 2), Vector2.zero, Mid);
                 var headMedal = Medal(headHolder, "huy_hieu", Vector2.zero, medals[0], out var headElem);
-                var headText = Auto(Light(bt, "bac", 34, outline, Theme.Title), 22);
+                var headText = Auto(Light(bt, "bac", 42, outline, Theme.Title), 24);
                 headText.alignment = TextAlignmentOptions.MidlineLeft;
-                At(headText.rectTransform, LeftTop, new Vector2(146, -HeadY), new Vector2(232, 50), Left);
-                var tierNext = Round(kit, bt, "bac_sau", ">", LeftTop, new Vector2(410, -HeadY), 60);
+                At(headText.rectTransform, LeftTop, new Vector2(HeadTextX, -HeadY), new Vector2(HeadTextW, 58), Left);
+                var tierNext = Arrow(kit, bt, "bac_sau", 1, LeftTop, new Vector2(TierNextX, -HeadY), TierBtn, BtnColor.Yellow, Ic("back"));
                 // thẻ sao cả đền: sao, "đã có / mốc kế", icon quà của mốc
                 var starPill = Img(bt, "sao_den", Sketch.Pill, Cream, false, true);
                 At(starPill.rectTransform, LeftTop, new Vector2(BandW - 160, -HeadY), new Vector2(270, 48), Mid);
@@ -393,6 +413,15 @@ namespace PokiClash.EditorTools
                 // hàng hệ: ô trơn tô màu hệ lúc chạy, huy hiệu bậc cao nhất của dãy, chữ bậc sáng viền mực
                 var tabsBg = Img(page, "hang_he", Sketch.PanelThin, Band, false, true);
                 At(tabsBg.rectTransform, Bottom, new Vector2(0, TabsY), new Vector2(BandW, TabsH), Bottom);
+                // cụm làm nổi ô hệ đang chọn: quầng toả (material đặt lúc chạy) + viền sáng; nằm trước các ô trong cây nên vẽ sau ô
+                var tabSel = N(tabsBg.transform, "chon");
+                At(tabSel, Mid, Vector2.zero, Vector2.zero, Mid);
+                var tabGlow = Img(tabSel, "quang", null, Theme.Of(Elem.Thuy));
+                At(tabGlow.rectTransform, Mid, Vector2.zero, new Vector2(TabW + 254, TabH + 314), Mid);
+                var radiant = AssetDatabase.LoadAssetAtPath<Material>("Assets/Resources/UIRadiantGlow.mat");
+                if (radiant) tabGlow.material = radiant;
+                var tabRim = Img(tabSel, "vien_sang", Sketch.PanelThin, Color.white, false, true);
+                At(tabRim.rectTransform, Mid, Vector2.zero, new Vector2(TabW * 1.12f + 14, TabH * 1.12f + 14), Mid);
                 var tabs = new BadgesScene.Tab[5];
                 for (int k = 0; k < tabs.Length; k++)
                 {
@@ -443,6 +472,7 @@ namespace PokiClash.EditorTools
                 scene.SetupSquad(squad, squadCg, spots, lockCard.gameObject, lockText, swipe, prev, next);
                 scene.SetupBottom(tabs, go, starsBg.gameObject, fightStars, starsTap, rewardBg.gameObject, rewardIcon, rewardText);
                 scene.SetupIcons(Ic("ball"), Ic("star"), evoSp, crystalSp, Ic("boss"));
+                scene.SetupHighlight(signBand, tabSel, tabGlow, tabRim);
                 PrefabUtility.SaveAsPrefabAsset(root, ScreenPath);
             }
             finally

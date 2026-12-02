@@ -10,6 +10,10 @@
 // Bản ô vuông (người dùng 2026-11-27: "to rõ ràng, hình vuông bo tròn và có viền trắng" như cột icon máy bi của Clash of Critters; dựng ở
 // Editor/ShopMenu.cs BuildHub): mỗi nút là ô vuông viền trắng giấy (Shop/v3/o_san_vien), lòng ô (o_san_nen) tô màu của gói (ShopHue),
 // hình gói to tràn mép trên và vẫn thở; đồng hồ chữ trắng viền mực ở đáy ô (dưới 1 giờ chữ vàng); Lọ Bi giữ thanh đầy trong đáy ô.
+// Sảnh bản 4 (người dùng 2026-12-02: "các icon ấn nhận quà ... đang hơi nhiều chi tiết, khó nhìn"; menu "Sảnh bản 4", Editor/HubHudMenu.cs):
+// ô ở cột sảnh dùng icon đơn giản riêng (hubIcons: Assets/03 Art/Icons/v4_<mã>.png, ArtGen/Hud/sanh_v4) theo mã mẫu ưu đãi (flash, hot,
+// relief...), gói (nhap_mon, khoi_hanh, lo_bi) hoặc "chain"; mã chưa có icon thì "offer" (thẻ giá). Cửa hàng, popup vẫn dùng hình gói bản 2.
+// Bảng trống (prefab chưa chạy menu) thì như cũ.
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -43,6 +47,39 @@ namespace PokiClash
         [SerializeField] Image piggyFill;
         [SerializeField] TextMeshProUGUI piggyText;
         [SerializeField] Bubble[] bubbles = new Bubble[3];
+
+        [Serializable]
+        public struct HubIcon
+        {
+            public string key;
+            public Sprite sprite;
+        }
+
+        [SerializeField] HubIcon[] hubIcons = new HubIcon[0];
+
+        // Dùng khi dựng prefab (Editor): icon đơn giản của cột sảnh
+        public void SetHubIcons(HubIcon[] icons) => hubIcons = icons;
+
+        Sprite HubIconOf(string key)
+        {
+            foreach (var h in hubIcons)
+                if (h.key == key && h.sprite)
+                    return h.sprite;
+            return null;
+        }
+
+        // icon ở cột sảnh: icon đơn giản theo mã, không có thì icon "offer", bảng trống thì hình cũ
+        Sprite Pick(string key, Func<Sprite> old) => hubIcons.Length == 0 ? old() : HubIconOf(key) ?? HubIconOf("offer") ?? old();
+
+        // mã icon của một ưu đãi: gói cố định theo mã gói, ưu đãi động theo mã mẫu
+        static string KeyOf(ActiveOffer o)
+        {
+            if (o.pack == null) return o.tpl ?? "offer";
+            if (o.pack == "starter3") return "nhap_mon";
+            if (o.pack.StartsWith("launch")) return "khoi_hanh";
+            if (o.pack == "piggy") return "lo_bi";
+            return "offer";
+        }
 
         float next;
         readonly string[] bound = new string[3];
@@ -102,11 +139,11 @@ namespace PokiClash
                 var grp = o.pack != null ? App.Data.Cfg.shop.Pack(o.pack)?.group : null;
                 if (!string.IsNullOrEmpty(grp) && grp != o.pack) continue;
                 var offer = o;
-                Bind(i++, o.uid, () => OfferArt(offer), o.until, () => ShopSheet.OpenPopup(new Popup { kind = "offer", id = offer.uid, free = true }, null),
+                Bind(i++, o.uid, () => Pick(KeyOf(offer), () => OfferArt(offer)), o.until, () => ShopSheet.OpenPopup(new Popup { kind = "offer", id = offer.uid, free = true }, null),
                     ShopHue.Offer(o).fill);
             }
             if (i < bubbles.Length && Shop.ChainLive(S, now))
-                Bind(i++, "chain", ChainArt, st.chainUntil, () => ShopSheet.OpenPopup(new Popup { kind = "chain", free = true }, null), ShopHue.Grape.fill);
+                Bind(i++, "chain", () => Pick("chain", ChainArt), st.chainUntil, () => ShopSheet.OpenPopup(new Popup { kind = "chain", free = true }, null), ShopHue.Grape.fill);
             for (; i < bubbles.Length; i++)
             {
                 bound[i] = null;

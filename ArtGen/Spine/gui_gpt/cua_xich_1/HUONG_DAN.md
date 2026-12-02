@@ -149,3 +149,31 @@ hai tay nhỏ có vuốt (đúng chỗ như D3, trước mặt) → `C:\Atomik\P
 Kiểm: tờ K giữ đúng hình bóng từng mảnh gốc, đổi da theo D3 (đĩa vẫn 8 răng vuông); mảnh R đúng chỗ, đúng cỡ như concept, vẽ đủ phần khuất, mặt KHÔNG có mắt; tô phẳng; nền trắng. Cắt: `py -3 -I ArtGen/Spine/cua_xich_manh.py cat`.
 
 Câu sửa nhanh: "keep every part exactly on its old silhouette"; "remove the eye from the face, plain pale skin there"; "flat colour only, no shading".
+
+## Đầu mới (luot_5_dau, 2026-12-02)
+
+Người dùng: "đầu của tướng này ở cả 2 dạng xấu quá, xem lại con gốc trong sword x staff và gen lại cho tôi phần đầu". Vẽ lại CHỈ đầu trên concept đã duyệt; hai phương án, mỗi file một phương án:
+
+| Ảnh mẫu | Đường dẫn | Trông như thế nào |
+|---|---|---|
+| 1 | `C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\L1_duyet.png` | Concept dạng 1 đã duyệt (1536×1024, nền trắng; cả con, nhìn sang phải): giữ mọi thứ trừ đầu |
+| 2 | `C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\mau\goc_ca_con.png` | Hình con gốc 3374 (1536×1024, nền trắng, vẽ số): chỉ học CÁCH DỰNG đầu (một mũ liền, mép trước sắc qua mắt, mặt tròn, vương miện sau), không chép hình |
+
+- **A** (mũ thép vuốt: một mũ liền vuốt ra sau một mũi, khấc nhíu mày, mặt tròn không mõm, miệng ngậm một nanh; ba tinh thể quặng xoè sau đầu): chỉ gửi GPT đường dẫn `C:\Atomik\PokiWar\ArtGen\Spine\gui_gpt\cua_xich_1\luot_5_dau_A.txt`; ảnh lưu vào `C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\L5_dauA.png` (trùng tên thì `_2`, `_3`…).
+- **B** (mào quặng: mũ tròn liền, mép trước khấc; một hàng gai quặng dọc đỉnh như mào; hàm bạnh hai nanh nhỏ chĩa lên): chỉ gửi GPT đường dẫn `C:\Atomik\PokiWar\ArtGen\Spine\gui_gpt\cua_xich_1\luot_5_dau_B.txt`; ảnh lưu vào `C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\L5_dauB.png` (trùng tên thì `_2`, `_3`…).
+
+Kiểm: chồng lên ảnh mẫu 1 thì mọi thứ dưới đầu (thân, chân, tay, đuôi, dây) phải trùng; đầu cùng chỗ, cùng cỡ; một mắt, mép mũ cắt phần trên mắt; không còn mõm dài, mũ khúc, sừng cũ, bờm gai.
+Sửa nhanh: "keep the head the same size as in image 1" (đầu to / nhỏ ra); "the hood is ONE piece, no bands" (mũ còn khúc); "no snout, the face is a round ball" (còn mõm).
+
+## Mảnh đầu mới A (luot_6_manh, 2026-12-02)
+
+Người dùng chọn A cho cả hai dạng. Claude tự gen và cắt (người dùng không cần làm gì).
+
+| Ảnh mẫu | Đường dẫn | Trông như thế nào |
+|---|---|---|
+| 1 | `C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\L5_dauA.png` | Concept mới dạng 1 (A, 1536×1024, nền trắng) |
+
+- `C:\Atomik\PokiWar\ArtGen\Spine\gui_gpt\cua_xich_1\luot_6_manh_N2.txt`: mat (thay `to_01`), lưu `C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\M_N2.png` (trùng tên thì `_2`, `_3`…).
+- `C:\Atomik\PokiWar\ArtGen\Spine\gui_gpt\cua_xich_1\luot_6_manh_N3.txt`: quang (thay `tofa`), lưu `C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_1\tai_ve\M_N3.png` (trùng tên thì `_2`, `_3`…).
+
+Kiểm: ghép lại khung 0 idle (`cua_xich_rig.py ghep`, dạng 2 `CX_DANG=2`) phải trùng concept mới; mặt tròn đủ, chân tinh thể nấp sau mũ, không hở.

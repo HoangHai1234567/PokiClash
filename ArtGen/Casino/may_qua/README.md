@@ -7,6 +7,18 @@ Kế hoạch dealer liên quan: `GD_Claude/31_LaoMuc_Dealer.md` mốc D5; lõi t
 **Trạng thái (2026-11-26): rig có viền + 12 clip, đã vào game, chạy thử bằng tour trong Unity.** Trang xem: `xem_rig.html` (ảnh chụp trong
 game, ảnh động từng clip). Chưa thử máy Android thật.
 
+**2026-12-02, chân nối giày** (người dùng chê "chân và giày của slot machine chưa có độ liên kết"): trước đó ống chân không có viền (lỗi
+`ve_vien.py`: đường bao đã giản lược chỉ còn hai đầu mút cạnh thẳng nên bộ lọc bỏ trọn hai mép), cổ giày bị viền chạy ngang miệng như
+cái nắp, và ống là đường cong bậc hai S -> E nên đâm xiên 22–80 độ vào cổ giày. Đã sửa: ống có viền hai mép (ảnh thêm lề 7 px); miệng cổ
+giày khoét chữ U đúng bề rộng ống, viền theo vành trước (`chuan_bi.khoet_co_giay`); đốt cuối bám trọn một xương (`dung_rig.w_leg`) và luôn
+thẳng theo trục giày (`hoat_anh.leg_points`). Ảnh sạch hiện có vá bằng `rig/va_chan_giay.py` (chạy một lần).
+Lượt 2 cùng ngày ("đoạn gần giày hơi cong gãy, làm nó cong ra ngoài vòng vào hoặc thẳng"): bản 4 đốt dồn khúc quay về thẳng vào một khớp
+ngay trên cổ giày (đốt 1 khuất trong thân nên phần thấy được chỉ có hai khớp). Đổi ống thành **8 đốt** (`dung_rig.NLEG`, dựng lại rig từ
+đầu theo thứ tự ở dưới): bảy đốt trên là gù chuông f^3 (1 − f)^2,5 lệch ra ngoài, hai đầu dốc 0, có thành phần xoay để tới đốt cuối ống đi
+đúng trục giày; độ phình giữ đúng dài ống, tối đa 0,32 dây cung. Góc nhảy mỗi khung ngang bản cũ (idle 17°, tiếp đất 46–48°); nối clip
+không đổi; `duong_num.json` không đổi (không phải nướng lại tay Lão Mực). Đã thử và bỏ: kẹp thẳng cả hai đầu với 4 đốt (gập nhọn, thắt lưới
+dưới thân); 4 đốt cong bậc hai + đốt cuối thẳng (gãy ở khớp cuối). Ảnh so trước / sau: `xem/so_chan_giay.png`.
+
 ## Concept (đã duyệt)
 
 `xem.html`: ba hướng, cảnh thử, thử nhịp. `build_concept.py` sinh `concept/luot_1_huong_{A,B,C}.txt`; ảnh `concept/huong_*.png`,
@@ -28,7 +40,8 @@ game, ảnh động từng clip). Chưa thử máy Android thật.
 
 | Script | Việc |
 |---|---|
-| `rig/chuan_bi.py` | tách nền, cắt mảnh vào `atom/images/`, dựng lại ống chân, đèn sáng; ghi `atom/geo.json` |
+| `rig/chuan_bi.py` | tách nền, cắt mảnh vào `atom/images/`, dựng lại ống chân, khoét miệng cổ giày, đèn sáng; ghi `atom/geo.json` |
+| `rig/va_chan_giay.py` | (đã chạy 2026-12-02, một lần) vá ảnh sạch cũ: lề ống chân + miệng cổ giày như `chuan_bi.py` bản mới |
 | `rig/ghep_thu.py` | ghép mảnh lại cạnh L1 → `rig/soi/ghep_thu.png` |
 | `rig/dung_rig.py` | xương, mảnh, lưới, trọng số (dựng lại project AtomSpine từ đầu); `--luoi`: chỉ dựng lại lưới + trọng số (sau khi vẽ viền) |
 | `rig/hoat_anh.py [clip]` | dáng theo giờ + bộ nướng (khối thân trễ, chân ống cao su, lò xo cần / ăng ten) → khoá AtomSpine; nướng `pull` thì ghi `atom/duong_num.json` (đường núm cần) |

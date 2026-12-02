@@ -1,0 +1,13 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\concept_a4.png: our approved banner art. Copy the drawing style of its flying autumn leaves, loose pink petals and tan dust cloud.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\lop_hat.png
+If a file with that name already exists, save as lop_hat_2.png, lop_hat_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a SPRITE SHEET of small separate particles for an animated banner, on a perfectly flat solid MAGENTA (#FF00FF) background with no texture. Draw 12 items in a grid of 4 columns x 3 rows (each item centred in its own cell of 384x341 px, about 150 to 220 px big, far apart, never touching each other or the cell edges):
+row 1: an ORANGE autumn leaf, a RED autumn leaf, a YELLOW autumn leaf, a small ORANGE autumn leaf seen from the side (thin, curled);
+row 2: four loose hot-pink flower PETALS (pointed, each with one darker vein line), in four different turns and slight curls;
+row 3: three puffy tan-cream DUST CLOUD puffs (round, bumpy, different shapes) and one small cluster of three little round dust puffs.
+Each item: wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours; no shading, no shadows, no glow, no gradients. Never use magenta inside an item. NO TEXT.
+
+CANVAS: landscape 1536x1024. No frame, no border, no grid lines.

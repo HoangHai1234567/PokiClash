@@ -9,6 +9,9 @@
 // - thanh mốc tiến hóa theo bậc (EvolutionStrip), khung mảnh và nơi rơi (tướng chưa có);
 // - 3 thẻ riêng không nằm trong hộp nữa (người dùng dặn 2026-11-29): nút "Thẻ bài" (phồng nhịp khi có thẻ lên cấp được) mở lớp phủ
 //   đen mờ, 3 thẻ bay từ nút ra giữa màn; chạm nền thì thẻ bay về. Mỗi thẻ chạm mở ChiTietThe, dưới thẻ là nút "Lên cấp n", thanh bản sao hoặc "Cấp tối đa".
+//   Người dùng 2026-12-02: thẻ to hơn, xếp tam giác ngược (Chiêu + Tuyệt kỹ hàng trên, Bị động giữa hàng dưới; LayoutCards tự phóng vừa
+//   lớp phủ từng máy), thanh bản sao to, chữ rõ; thẻ Hiếm trở lên có viền lửa độ hiếm như thẻ trong trận (Items/VienHiemThe + the_aura_<độ
+//   hiếm>, lớp vien_hiem đầu hàng thẻ; menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: viền độ hiếm thẻ bài").
 //   Hướng dẫn C10 (nâng Chiêu tướng đồng hành): ép bấm nút Thẻ bài trước (bước "c10a", lặp tới khi C10 xong), thẻ bay ra xong mới
 //   khoanh nút Lên cấp;
 // - thanh mảnh của lần lên sao kế, dòng điều kiện và hàng nút Tiềm năng, "Lên sao" (chỉ tốn mảnh; bước đi qua mốc bậc cũ cần cấp
@@ -117,9 +120,151 @@ namespace PokiClash
             NoteStep(Time.unscaledDeltaTime);
             CardsStep(Time.unscaledDeltaTime);
         }
-        const float CardH = 292, SlotH = 84; // thẻ mini và chỗ nút/thanh dưới thẻ
+        // thẻ mini và chỗ nút/thanh dưới thẻ; nhãn giá đeo mép dưới thẻ thò ra TagOut (UiCard.CostTagOut cỡ mini)
+        const float CardH = 292, SlotH = 104, TagOut = UiCard.CostTagOut * 0.625f;
+
+        void LateUpdate() => FollowAuras();
+
+        // Dùng khi nướng prefab (Editor, HeroCardsAuraMenu).
+        public void SetupAura(RectTransform layer, Image prefab, Material[] mats)
+        {
+            auraLayer = layer;
+            auraPrefab = prefab;
+            auraMats = mats;
+        }
+
+        // ---------- hàng thẻ tam giác ngược + viền độ hiếm (2026-12-02) ----------
+        // Đơn vị trong hàng thẻ (thẻ mini 200 x 292); cả hàng phóng s lần, vừa lớp phủ: chừa lề hai bên (viền lửa tràn ra ~60 đơn vị
+        // mỗi bên thẻ) và chỗ tiêu đề + "Chạm để đóng" trên dưới. Thanh bản sao rộng bằng thẻ, cao hơn, chữ to.
+        const float FanColW = 210, FanGapX = 30, FanGapY = 40, FanMaxScale = 2.05f, FanMinScale = 1.2f, FanMarginX = 90, FanReserveY = 330;
+        const float FanY = 20, FanTitleGap = 34, FanHintGap = 30;
+        const float BarW = 200, BarH = 38, BarFont = 23, UpW = 200, UpH = 64;
+        readonly RectTransform[] auras = new RectTransform[3];
+
+        void LayoutCards(float rowH)
+        {
+            if (!p.cardsFan || !p.cardsLayer || p.cards == null || p.cards.Length != 3) return;
+            float w = 2 * FanColW + FanGapX, h = 2 * rowH + FanGapY;
+            var fan = p.cardsFan;
+            fan.sizeDelta = new Vector2(w, h);
+            var area = ((RectTransform)p.cardsLayer.transform).rect.size;
+            float s = FanMaxScale;
+            if (area.x > 1 && area.y > 1)
+                s = Mathf.Clamp(Mathf.Min((area.x - 2 * FanMarginX) / w, (area.y - FanReserveY) / h), FanMinScale, FanMaxScale);
+            fan.anchorMin = fan.anchorMax = fan.pivot = new Vector2(0.5f, 0.5f);
+            fan.anchoredPosition = new Vector2(0, FanY);
+            fan.localScale = new Vector3(s, s, 1);
+            fan.localEulerAngles = Vector3.zero;
+            if (p.cardsTitle) p.cardsTitle.rectTransform.anchoredPosition = new Vector2(0, FanY + h * s / 2 + FanTitleGap);
+            var hint = p.cardsLayer.transform.Find("goi_y") as RectTransform;
+            if (hint) hint.anchoredPosition = new Vector2(0, FanY - (h + TagOut) * s / 2 - FanHintGap);
+            // đang bay ra / về hay lớp đang đóng (cột nằm ở nút): giữ dáng hiện tại, CardsPose đặt theo chỗ mới
+            bool keep = cardsT >= 0 || !cardsOpen;
+            cardsHome = new Vector3[3];
+            cardsCenter = new Vector3[3];
+            for (int i = 0; i < 3; i++)
+            {
+                var c = p.cards[i];
+                var col = c.col;
+                var pos = col.localPosition;
+                var rot = col.localRotation;
+                var sc = col.localScale;
+                col.anchorMin = col.anchorMax = new Vector2(0.5f, 1);
+                col.pivot = new Vector2(0.5f, 1);
+                col.sizeDelta = new Vector2(FanColW, rowH);
+                // Chiêu trái, Tuyệt kỹ phải hàng trên; Bị động giữa hàng dưới
+                float x = i == 2 ? 0 : (i == 0 ? -1 : 1) * (FanColW + FanGapX) / 2;
+                float y = i == 2 ? -(rowH + FanGapY) : 0;
+                col.anchoredPosition = new Vector2(x, y);
+                col.localScale = Vector3.one;
+                col.localRotation = Quaternion.identity;
+                cardsHome[i] = col.localPosition;
+                var card = (RectTransform)c.card.transform;
+                cardsCenter[i] = fan.InverseTransformPoint(card.TransformPoint(card.rect.center)) - col.localPosition;
+                if (keep)
+                {
+                    col.localPosition = pos;
+                    col.localRotation = rot;
+                    col.localScale = sc;
+                }
+                // nút / thanh / "Cấp tối đa" ở giữa phần dưới nhãn giá
+                float slotY = -(CardH + TagOut + (SlotH - TagOut) / 2);
+                if (c.up)
+                {
+                    var ur = (RectTransform)c.up.transform;
+                    ur.anchoredPosition = new Vector2(0, slotY);
+                    ur.sizeDelta = new Vector2(UpW, UpH);
+                }
+                if (c.max) c.max.rectTransform.anchoredPosition = new Vector2(c.max.rectTransform.anchoredPosition.x, slotY);
+                if (c.bar)
+                {
+                    var br = (RectTransform)c.bar.transform;
+                    br.anchoredPosition = new Vector2(0, slotY);
+                    br.sizeDelta = new Vector2(BarW, BarH);
+                    if (c.bar.Label)
+                    {
+                        c.bar.Label.enableAutoSizing = false;
+                        c.bar.Label.fontSize = BarFont;
+                    }
+                }
+            }
+        }
+
+        // viền lửa sau thẻ Hiếm trở lên (như DraftDeck.TakeAura, CardsScene.AddAura): khung DraftDeck.AuraSize co theo cỡ thẻ mini,
+        // màu là dữ liệu cho shader (r = pha bung, 0 là không bung; a = độ hiện)
+        void BindAura(int i, CardDef card)
+        {
+            int k = card != null ? (int)card.rarity - (int)Rarity.Rare : -1;
+            bool want = auraLayer && auraPrefab && auraMats != null && k >= 0 && k < auraMats.Length && auraMats[k];
+            var a = auras[i];
+            if (!want)
+            {
+                if (a) a.gameObject.SetActive(false);
+                return;
+            }
+            if (!a)
+            {
+                var img = Ui.Spawn(auraPrefab, auraLayer);
+                img.name = "vien_" + i;
+                img.raycastTarget = false;
+                a = img.rectTransform;
+                a.anchorMin = a.anchorMax = a.pivot = new Vector2(0.5f, 0.5f);
+                auras[i] = a;
+            }
+            a.gameObject.SetActive(true);
+            var im = a.GetComponent<Image>();
+            im.material = auraMats[k];
+            im.color = new Color(0, 0, 0, 1);
+            var cr = ((RectTransform)p.cards[i].card.transform).rect.size;
+            a.sizeDelta = Vector2.Scale(DraftDeck.AuraSize, new Vector2(cr.x / UiCard.NormalSize.x, cr.y / UiCard.NormalSize.y));
+            FollowAuras();
+        }
+
+        // viền bám tâm, góc, cỡ thẻ (thẻ bay ra, nhún khi chạm); chỉ ghi khi lệch để canvas không dựng lại mỗi khung
+        void FollowAuras()
+        {
+            if (!auraLayer || p.cards == null) return;
+            var ps = auraLayer.lossyScale;
+            for (int i = 0; i < auras.Length && i < p.cards.Length; i++)
+            {
+                var a = auras[i];
+                if (!a || !a.gameObject.activeSelf || !p.cards[i].card) continue;
+                var card = (RectTransform)p.cards[i].card.transform;
+                var lp = (Vector2)auraLayer.InverseTransformPoint(card.TransformPoint(card.rect.center));
+                if (((Vector2)a.localPosition - lp).sqrMagnitude > 1e-4f) a.localPosition = lp;
+                var ls = card.lossyScale;
+                var sc = new Vector3(ls.x / Mathf.Max(1e-5f, ps.x), ls.y / Mathf.Max(1e-5f, ps.y), 1);
+                if ((a.localScale - sc).sqrMagnitude > 1e-8f) a.localScale = sc;
+                if (Quaternion.Angle(a.rotation, card.rotation) > 0.05f) a.rotation = card.rotation;
+            }
+        }
 
         [SerializeField] Parts p;
+        // viền lửa độ hiếm của 3 thẻ (menu "Hộp chi tiết tướng: viền độ hiếm thẻ bài"): lớp nằm đầu hàng thẻ (sau mọi cột), khung
+        // Items/VienHiemThe, material the_aura_Rare / _Epic / _Legend; thiếu thì không có viền
+        [SerializeField] RectTransform auraLayer;
+        [SerializeField] Image auraPrefab;
+        [SerializeField] Material[] auraMats = new Material[3];
         [SerializeField] float viewSize = 740; // cạnh ô xem tướng trên sân khấu (sân khấu nửa hộp: FitStage tính lại theo máy)
 
         // ---------- sân khấu co giãn theo máy ----------
@@ -404,7 +549,7 @@ namespace PokiClash
             upGuide = null;
         }
         [SerializeField] CardDetailDialog cardDetail; // prefab Dialogs/ChiTietThe
-        [SerializeField] SketchButton wheel; // nút Tương khắc (menu Tương khắc: hộp và icon ô tướng); trống thì như cũ
+        [SerializeField] SketchButton wheel; // nút Tương khắc; từ 2026-12-02 gỡ khỏi prefab (nút ở khung đội màn Tướng), trống thì như cũ
 
         // Dùng khi dựng nút Tương khắc (Editor).
         public void SetupWheel(SketchButton button) => wheel = button;
@@ -574,6 +719,7 @@ namespace PokiClash
             // ---------- 3 thẻ riêng: dưới thẻ là nút lên cấp (đủ bản sao), thanh bản sao hoặc "Cấp tối đa" ----------
             float rowH = hp.owned ? CardH + SlotH : CardH;
             p.cardRow.preferredHeight = rowH;
+            LayoutCards(rowH);
             bool anyUp = false;
             if (p.cardsTitle) p.cardsTitle.text = Loc.F("Thẻ bài của {0}", hero.name);
             for (int i = 0; i < p.cards.Length; i++)
@@ -585,6 +731,7 @@ namespace PokiClash
                 c.col.sizeDelta = new Vector2(c.col.sizeDelta.x, rowH);
                 int lv = cp.lv;
                 c.card.Bind(card, lv, Icon(card.icon), null, () => App.Modals.Open(cardDetail).Show(card, lv));
+                if (i < auras.Length) BindAura(i, card);
                 bool maxLv = cp.lv >= cfg.cardMax;
                 bool canUp = hp.owned && Progress.CanUpCard(s, cfg, id, slot);
                 c.max.gameObject.SetActive(hp.owned && maxLv);

@@ -1,0 +1,24 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\concept_bo_cap_c.png: the treasure-cave banner these little effect sprites will move on top of (hand-drawn, coloured pencil). Match its line and colours.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\lop_fx.png
+If a file with that name already exists, save as lop_fx_2.png, lop_fx_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a SHEET OF NINE small separate EFFECT SPRITES for the animated treasure-cave banner of image 1 (the game moves them over the banner). Simple, bold, readable when small.
+
+LAYOUT: landscape 1536x1024 split into a grid of 3 columns x 3 rows of cells 512 wide and about 341 tall (no grid lines). One sprite per cell, centred, filling about 65 percent of the cell, never touching the cell edges (at least 40 px of background around it).
+- cell 1 (top left): a small purple BAT flying, seen from the front, WINGS UP, like the bats in image 1.
+- cell 2 (top middle): the same BAT, same size and position, WINGS DOWN.
+- cell 3 (top right): one round GOLD COIN seen face-on, like the coins of image 1 (gold with a darker ring inside).
+- cell 4 (middle left): the same GOLD COIN tilted, seen at a steep angle (a narrow upright ellipse showing its thickness).
+- cell 5 (middle middle): a four-point SPARKLE star, pale cream-yellow, like the sparkles of image 1.
+- cell 6 (middle right): one small faceted periwinkle-blue CRYSTAL SHARD like the hero's crystals in image 1.
+- cell 7 (bottom left): a round cream SMOKE PUFF cloud (three or four bumps), like the snore puffs coming out of the dragon's nose in image 1.
+- cell 8 (bottom middle): one pale-blue SWEAT DROP (a cartoon drop shape).
+- cell 9 (bottom right): one small faceted RED GEM chip like a tiny piece of the ruby.
+
+STYLE: exactly like image 1: hand-drawn with an ink pen, a wobbly DARK-BROWN outline (about #3A2A1E), bold on the silhouette (about 12 px at this size); coloured pencil and wax crayon grain; every area ONE even colour. No shading, no shadows, no highlights, no gloss, no glow, no gradients, no text.
+
+BACKGROUND: perfectly flat solid MAGENTA (#FF00FF) everywhere outside the sprites: no texture, no shadow, no gradient. Never use that magenta inside a sprite.
+
+CANVAS: landscape 1536x1024. No frame, no border, no labels.

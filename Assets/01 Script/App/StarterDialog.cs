@@ -323,6 +323,12 @@ namespace PokiClash
             yield return new WaitForSecondsRealtime(1.3f);
             Close();
             onPicked?.Invoke(sel);
+            // quà khởi đầu (người dùng 2026-12-02: "ở ftue người chơi chọn tướng nào thì được tặng banner tướng đó"): banner động của tướng
+            // vừa chọn đã thuộc về người chơi (Profile.Owned theo save.starter); popup "Banner mới!" cho xem và Dùng ngay / Để sau (để sau thì
+            // giữ banner tĩnh mặc định). Hướng dẫn kế tiếp chờ hộp này đóng (HubScene.TutorLater chờ App.Modals.Count == 0)
+            var gift = Profile.GiftOf(sel);
+            if (gift != null && Profile.Owned(App.Save.Data, gift))
+                ShopSheet.OpenBannerGot(gift.id, Loc.F("Quà khởi đầu: banner động của {0}.", App.Data.Hero(sel)?.name ?? sel));
         }
 
 #if UNITY_EDITOR

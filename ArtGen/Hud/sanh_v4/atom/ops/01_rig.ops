@@ -1,0 +1,239 @@
+project.set name=luot_song fps=30
+bone.add song_goc x=1152 y=-60 world=true
+bone.add ghim parent=song_goc x=1152 y=-60 rot=90 len=640 world=true
+bone.add ghim_day parent=song_goc x=1152 y=-58 rot=180 len=760 world=true
+bone.add s1 parent=song_goc x=1010 y=-50 rot=122.91 len=202.5 world=true
+bone.add s2 parent=s1 x=900 y=120 rot=118.3 len=147.6 world=true
+bone.add s3 parent=s2 x=830 y=250 rot=142.31 len=139.0 world=true
+bone.add s4 parent=s3 x=720 y=335 rot=-177.8 len=130.1 world=true
+bone.add s5 parent=s4 x=590 y=330 rot=-161.57 len=126.5 world=true
+bone.add bot_moi parent=s5 x=525 y=262 world=true
+bone.add chan1 parent=song_goc x=745 y=135 rot=-152.3 len=135.5 world=true
+bone.add chan2 parent=chan1 x=625 y=72 rot=-156.57 len=130.8 world=true
+bone.add ll1 parent=s2 x=905 y=205 world=true
+bone.add ll2 parent=s1 x=1010 y=95 world=true
+bone.add ll3 parent=s1 x=790 y=60 world=true
+bone.add hai_au x=-120 y=316 world=true
+bone.add may1 x=930 y=296 world=true
+bone.add may2 x=900 y=196 world=true
+bone.add may3 x=700 y=318 world=true
+bone.add luot x=360 y=30 world=true
+bone.add van parent=luot x=360 y=30 world=true
+bone.add than parent=luot x=345 y=10 rot=90.0 len=105.0 world=true
+bone.add dinh parent=than x=345 y=115 rot=82.02 len=108.0 world=true
+bone.add bong1 parent=dinh x=335.5 y=268.5 world=true
+bone.add bong2 parent=dinh x=387.5 y=245.0 world=true
+bone.add dai1 parent=than x=275 y=158 rot=-178.36 len=70.0 world=true
+bone.add dai2 parent=dai1 x=205 y=156 rot=-175.84 len=55.1 world=true
+bone.add dai3 parent=dai2 x=150 y=152 rot=-176.73 len=35.1 world=true
+bone.add dai_tren parent=than x=255 y=214 rot=171.87 len=70.7 world=true
+bone.add giot_roi parent=dai2 x=140.5 y=201.5 world=true
+bone.add mat parent=dinh x=418 y=140 world=true
+bone.add toe_goc x=545 y=-52 world=true
+bone.add toe1 parent=toe_goc x=545 y=-52 rot=177.34 len=215.2 world=true
+bone.add toe2 parent=toe1 x=330 y=-42 rot=163.14 len=172.4 world=true
+bone.add toe3 parent=toe2 x=165 y=8 rot=160.35 len=148.7 world=true
+bone.add g0 x=0 y=0
+bone.add g1 x=0 y=0
+bone.add g2 x=0 y=0
+bone.add g3 x=0 y=0
+bone.add g4 x=0 y=0
+bone.add g5 x=0 y=0
+bone.add g6 x=0 y=0
+bone.add g7 x=0 y=0
+bone.add g8 x=0 y=0
+bone.add g9 x=0 y=0
+bone.add g10 x=0 y=0
+bone.add g11 x=0 y=0
+bone.add g12 x=0 y=0
+bone.add g13 x=0 y=0
+bone.add g14 x=0 y=0
+bone.add g15 x=0 y=0
+bone.add g16 x=0 y=0
+bone.add g17 x=0 y=0
+bone.add b0 x=0 y=0
+bone.add b1 x=0 y=0
+bone.add b2 x=0 y=0
+bone.add b3 x=0 y=0
+bone.add b4 x=0 y=0
+bone.add b5 x=0 y=0
+bone.add b6 x=0 y=0
+bone.add b7 x=0 y=0
+bone.add m0 x=0 y=0
+bone.add m1 x=0 y=0
+bone.add m2 x=0 y=0
+bone.add m3 x=0 y=0
+bone.add m4 x=0 y=0
+bone.add m5 x=0 y=0
+bone.add n0 x=0 y=0
+bone.add n1 x=0 y=0
+bone.add n2 x=0 y=0
+bone.add n3 x=0 y=0
+bone.add n4 x=0 y=0
+bone.add n5 x=0 y=0
+bone.add n6 x=0 y=0
+bone.add n7 x=0 y=0
+bone.add n8 x=0 y=0
+bone.add n9 x=0 y=0
+bone.add vm1 x=0 y=0
+bone.add vm2 x=0 y=0
+part.add troi path=images/troi.png at=0,0 canvas=1152,339 origin=0,339 bone=root
+image.add may_1 path=images/may_1.png
+image.add may_2 path=images/may_2.png
+image.add may_1 path=images/may_1.png
+slot.add may3 bone=may3
+att.region may3 may_1 image=may_1 sx=0.62 sy=0.62
+slot.add may1 bone=may1
+att.region may1 may_1 image=may_1 sx=1.0 sy=1.0
+slot.add may2 bone=may2
+att.region may2 may_2 image=may_2 sx=1.0 sy=1.0
+image.add fx_hai_au_1 path=images/fx_hai_au_1.png
+image.add fx_hai_au_2 path=images/fx_hai_au_2.png
+slot.add hai_au bone=hai_au
+att.region hai_au hai_au_1 image=fx_hai_au_1 sx=0.6909 sy=0.6909 use=false
+att.region hai_au hai_au_2 image=fx_hai_au_2 sx=0.6909 sy=0.6909 use=false
+part.add song path=images/song.png at=413,-237 canvas=1152,339 origin=0,339 bone=song_goc
+att.mesh song song from=song edge=26 inner=46 maxVerts=640
+image.add fx_giot path=images/fx_giot.png
+image.add fx_bot path=images/fx_bot.png
+image.add fx_toe path=images/fx_toe.png
+image.add fx_lap_lanh path=images/fx_lap_lanh.png
+slot.add ll1 bone=ll1
+att.region ll1 lap_lanh image=fx_lap_lanh sx=0.4987 sy=0.4987 use=false
+slot.add ll2 bone=ll2
+att.region ll2 lap_lanh image=fx_lap_lanh sx=0.4987 sy=0.4987 use=false
+slot.add ll3 bone=ll3
+att.region ll3 lap_lanh image=fx_lap_lanh sx=0.4987 sy=0.4987 use=false
+slot.add m0 bone=m0
+att.region m0 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add m1 bone=m1
+att.region m1 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add m2 bone=m2
+att.region m2 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add m3 bone=m3
+att.region m3 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add m4 bone=m4
+att.region m4 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add m5 bone=m5
+att.region m5 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+part.add toe_quat path=images/toe_quat.png at=0,236 canvas=1152,339 origin=0,339 bone=toe_goc
+att.mesh toe_quat toe_quat from=toe_quat edge=20 inner=34 maxVerts=260
+slot.add b0 bone=b0
+att.region b0 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add b1 bone=b1
+att.region b1 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add b2 bone=b2
+att.region b2 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add b3 bone=b3
+att.region b3 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add b4 bone=b4
+att.region b4 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add b5 bone=b5
+att.region b5 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add b6 bone=b6
+att.region b6 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add b7 bone=b7
+att.region b7 bot image=fx_bot sx=0.3778 sy=0.3778 use=false
+slot.add g0 bone=g0
+att.region g0 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g1 bone=g1
+att.region g1 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g2 bone=g2
+att.region g2 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g3 bone=g3
+att.region g3 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g4 bone=g4
+att.region g4 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g5 bone=g5
+att.region g5 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g6 bone=g6
+att.region g6 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g7 bone=g7
+att.region g7 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g8 bone=g8
+att.region g8 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g9 bone=g9
+att.region g9 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g10 bone=g10
+att.region g10 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g11 bone=g11
+att.region g11 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g12 bone=g12
+att.region g12 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g13 bone=g13
+att.region g13 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g14 bone=g14
+att.region g14 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g15 bone=g15
+att.region g15 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g16 bone=g16
+att.region g16 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add g17 bone=g17
+att.region g17 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+part.add van path=images/van.png at=115,262 canvas=1152,339 origin=0,339 bone=van
+slot.add vm1 bone=vm1
+att.region vm1 toe image=fx_toe sx=0.9375 sy=0.9375 y=61 use=false
+slot.add vm2 bone=vm2
+att.region vm2 toe image=fx_toe sx=0.9375 sy=0.9375 y=61 use=false
+slot.add n0 bone=n0
+att.region n0 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n1 bone=n1
+att.region n1 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n2 bone=n2
+att.region n2 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n3 bone=n3
+att.region n3 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n4 bone=n4
+att.region n4 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n5 bone=n5
+att.region n5 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n6 bone=n6
+att.region n6 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n7 bone=n7
+att.region n7 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n8 bone=n8
+att.region n8 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+slot.add n9 bone=n9
+att.region n9 giot image=fx_giot sx=0.4967 sy=0.4967 use=false
+part.add giot_roi path=images/giot_roi.png at=104,116 canvas=1152,339 origin=0,339 bone=giot_roi
+part.add than path=images/than.png at=114,100 canvas=1152,339 origin=0,339 bone=than
+att.mesh than than from=than edge=13 inner=24 maxVerts=320
+att.vert.add than than x=328.0 y=158.0 world=true
+att.vert.add than than x=340.1 y=170.1 world=true
+att.vert.add than than x=357.6 y=162.2 world=true
+att.vert.add than than x=374.9 y=154.0 world=true
+att.vert.add than than x=392.0 y=145.5 world=true
+att.vert.add than than x=408.7 y=136.3 world=true
+att.vert.add than than x=410.5 y=122.5 world=true
+att.vert.add than than x=395.6 y=110.8 world=true
+att.vert.add than than x=376.8 y=108.0 world=true
+att.vert.add than than x=358.5 y=112.7 world=true
+att.vert.add than than x=343.5 y=124.5 world=true
+att.vert.add than than x=331.8 y=139.4 world=true
+att.vert.add than than x=430.0 y=128.0 world=true
+att.vert.add than than x=440.2 y=138.2 world=true
+att.vert.add than than x=451.3 y=147.4 world=true
+att.vert.add than than x=462.7 y=156.3 world=true
+att.vert.add than than x=474.0 y=165.2 world=true
+att.vert.add than than x=484.8 y=159.2 world=true
+att.vert.add than than x=488.0 y=145.6 world=true
+att.vert.add than than x=485.3 y=131.6 world=true
+att.vert.add than than x=476.4 y=120.4 world=true
+att.vert.add than than x=465.4 y=111.2 world=true
+att.vert.add than than x=451.4 y=109.5 world=true
+att.vert.add than than x=439.6 y=117.4 world=true
+part.add mi_trai_1 path=images/mi_trai_1.png at=332,173 canvas=1152,339 origin=0,339 bone=mat slot=mi_trai
+part.add mi_trai_2 path=images/mi_trai_2.png at=332,173 canvas=1152,339 origin=0,339 bone=mat slot=mi_trai
+part.add mi_trai_3 path=images/mi_trai_3.png at=325,165 canvas=1152,339 origin=0,339 bone=mat slot=mi_trai
+slot.set mi_trai att=-
+part.add mi_phai_1 path=images/mi_phai_1.png at=434,177 canvas=1152,339 origin=0,339 bone=mat slot=mi_phai
+part.add mi_phai_2 path=images/mi_phai_2.png at=436,177 canvas=1152,339 origin=0,339 bone=mat slot=mi_phai
+part.add mi_phai_3 path=images/mi_phai_3.png at=427,172 canvas=1152,339 origin=0,339 bone=mat slot=mi_phai
+slot.set mi_phai att=-
+part.add bong_1 path=images/bong_1.png at=302,39 canvas=1152,339 origin=0,339 bone=bong1
+part.add bong_2 path=images/bong_2.png at=364,71 canvas=1152,339 origin=0,339 bone=bong2
+att.weights song song bones=ghim,ghim_day,s1,s2,s3,s4,s5,chan1,chan2 mode=geodesic max=4
+att.weight song song bone=bot_moi w=1 near=525,262,40 mode=set
+att.weights.smooth song song iterations=1
+att.weights than than bones=than,dinh,dai1,dai2,dai3,dai_tren mode=geodesic max=4
+att.weights toe_quat toe_quat bones=toe1,toe2,toe3 mode=geodesic max=3

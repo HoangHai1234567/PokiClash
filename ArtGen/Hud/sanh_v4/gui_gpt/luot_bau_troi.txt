@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\concept_dong_a.png: the approved key art of our animated banner "Surf ride" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\luot_bau_troi.png
+If a file with that name already exists, save as luot_bau_troi_2.png, luot_bau_troi_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE SKY-AND-SEA BACKGROUND PLATE.
+Redraw image 1 with ONLY the background left: the clear blue sky, the round sun, the puffy clouds and the distant sea surface near the bottom. REMOVE completely: the giant curling wave and all its foam, the slime hero, the surfboard, every water splash, droplet and spray, and the seagulls. Where they were, simply continue the sky and the calm sea surface (paint them in naturally, the same colours and hatching). The result is an opaque full picture with no holes.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

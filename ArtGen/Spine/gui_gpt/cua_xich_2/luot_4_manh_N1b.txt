@@ -1,0 +1,17 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\_mu_d1.png: the CUB'S HOOD alone, 1536x1024, white background: one sleek dark gunmetal hood piece with a rust-orange lining along its lower front edge and a small notch near its right end. It gives the PLACE, the SIZE and the OUTLINE to keep.
+image 2 = C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\L3_dauA.png: the EVOLVED form of our character (approved design), drawn at a different place and scale: take from it only the tougher look (deep V notch, saw teeth on the back edge, wider orange lining).
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Spine\inbox\cua_xich_2\tai_ve\M_N1.png
+If a file with that name already exists, save as M_N1_2.png, M_N1_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: redraw the hood of image 1 on a pure-white 1536x1024 canvas, in the SAME PLACE, at the SAME SIZE and with the SAME OUTLINE (if your picture were laid over image 1, the hood must coincide with it), changing ONLY these four things:
+1. the small notch near the right end of the orange lining becomes a clear, deeper downward V notch (about 40 px deep) at the same place;
+2. along the hood's TOP / BACK edge, starting just right of the pointed tip on the left and going right for about a third of the top edge, a row of FOUR small, even, neat triangular saw teeth (each about 28 px tall) pointing up and back, the same dark gunmetal with the same ink outline;
+3. the pointed tip on the far left is about 40 px longer, still pointed, continuing the same direction;
+4. the rust-orange lining band along the lower front edge is about 1.5 times wider (grow it upward into the hood, the lower edge stays where it is).
+Everything else exactly as in image 1: the same lower front edge line, the same right end, the same dark gunmetal colour. ONE closed shape; nothing else on the canvas.
+
+STYLE: exactly the style of image 1: wobbly dark-brown ink outline (#2B2118, about 9 px), every area ONE flat colour with visible crayon hatching. No shading, no highlights, no gradients, no glow, no shadows. No rivets, cracks or scratches.
+
+CANVAS: landscape 1536x1024, pure-white background (#FFFFFF), no labels, no frame, nothing added.

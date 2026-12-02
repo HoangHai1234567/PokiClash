@@ -204,3 +204,21 @@ rộng hơn mào gốc sang trái (mảnh lưới 4 xương, gắn kiểu `gan_g
   1,5 giáo) sau đuôi, rút về khi găm; găm thì lưỡi ngập trong thân, cán + tua rung tắt dần rồi tan. Mỗi giáo găm: bông va chạm, chớp sắt, tia,
   dăm (`GiaoTrung`); giáo sau nhịp trúng phụ (`KmNhip`); giáo cuối thêm vòng sóng, bụi, rung. Xem thử không Unity:
   scratchpad `giao/xem_vfx.py` (bản chép tay phép tính của code, rig thật làm tướng).
+
+## 9. Giáo mini / kim sắt bằng ảnh giáo của rig + thêm FX (2026-12-02)
+
+- Người dùng: "tướng này chiêu mana và chiêu cuối các giáo mini và mũi kim nhìn xấu quá và hơi ít fx, cải thiện đi". Tra thư viện template (luật
+  VFX 2026-11-25), hỏi; người dùng chọn: **lấy giáo của tướng** + **vệt lướt khi bay**, **lấp lánh lúc triệu hồi**, **nổ trúng to hơn**, **gai sắt
+  trồi đất**.
+- Ảnh: `ArtGen/Spine/chien_sat_tt.py` cắt từ ảnh giáo của rig (`chien_sat_1/manh/wuqi_01.png`, `chien_sat_2/manh/giao.png`) ra
+  `Assets/03 Art/Heroes/Resources/<dạng>/<dạng>_tt_giao.png` (cả cây, 300 / 340 px) và `_tt_mui.png` (lưỡi + đai cổ, bỏ tua đỏ, kẻ viền mực đáy đai).
+  Dựng đứng mũi lên; AolaImport nhập "_tt_" thành Sprite. Đáy đai cổ ở 0,485 / 0,472 chiều cao ảnh giáo tính từ đuôi (giáo găm: Image Filled hiện
+  từ đuôi 0,55 / 0,54 → lưỡi ngập trong thân; `HatLua.Item.fillK` mới).
+- Code (`HatGiao.cs`): giáo mini dài 0,56 / 0,6 chiều cao tướng (ảnh thon nên to hơn giáo mảng liền cũ 0,42 / 0,46), hàng thưa 0,26 / 0,2, giữa nhô
+  0,04, tâm hàng 0,74 chiều cao trước mặt (soi tờ xem thử: nhô 0,1 thì hai giáo trùng cột, tâm 0,62 thì giáo đầu đè lưỡi giáo đang giơ); kim = ảnh
+  lưỡi giáo dài 0,34 (7 kim) / 0,28 (11 kim), quạt cũ. GiaoBong: hai bóng mờ trễ 0,024 / 0,048 s + hai vệt chì sáng `kr_vet`; GiaoLoe: sao bốn
+  cánh `starg` + vòng mảnh không viền + mảnh thép hút vào chỗ hiện, mỗi vật một lần loé ở mũi lúc lơ lửng; GiaoGam: + bông trắng `trung_trang` (kim:
+  một phần ba số kim + kim cuối); GiaoNoCuoi: bông trắng to, vòng sóng, vòng cung dẹt trên đất, bụi, hai cụm khói sau lưng; GiaoGaiDat (chiêu cuối,
+  dậm + 0,08 s): khung `gai_sat` cụm cao 1,2 SAU lưng + hai cụm 0,95 sau vai + hai cụm thấp 0,7 trước hai bên chân, tốc 1,35, bỏ 3 khung nứt, giữ
+  qua loạt kim rồi vỡ. Chưa có ảnh thì về giáo mảng liền / kim giọt nhọn cũ. Đòn thường (GiaoTrung) không đổi.
+- Soi: tờ xem thử tĩnh (scratchpad `cs_xem.py`: rig thật + phép tính đội hình / quạt của code). Chưa chụp trong Unity (người dùng tự thử).

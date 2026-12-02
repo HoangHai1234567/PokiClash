@@ -22,8 +22,9 @@ namespace PokiClash
 {
     public sealed class TeamLineup : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {
-        // khoảng cách ngang giữa hai ô, cao tướng giữa, tỉ lệ hai bên, độ hạ thấp của hai bên
-        public const float Gap = 330, HeroH = 330, SideScale = 0.74f, SideDrop = 70;
+        // khoảng cách ngang giữa hai ô, cao tướng giữa, tỉ lệ hai bên, độ hạ thấp của hai bên (70 → 40 ngày 2026-12-02: dải tên, viên lực
+        // chiến to ra lấn xuống dưới gốc ô; hạ 70 thì viên của ô bên chạm dòng tên con giữa bên dưới, xem PopupUiMenu.LineupPlate)
+        public const float Gap = 330, HeroH = 330, SideScale = 0.74f, SideDrop = 40;
 
         [Serializable]
         public struct Spot
@@ -53,6 +54,14 @@ namespace PokiClash
 
         [SerializeField] Parts p;
         [SerializeField] TeamPickerDialog pickerPrefab;
+        // nút Tương khắc dưới chữ "Đội hình" ở góc trên trái khung (người dùng 2026-12-02: để ở khung đội, không để trong thẻ tướng / hộp
+        // chi tiết; menu "PokiClash/Prefab/Hộp thoại và màn/Tương khắc: nút lên khung đội màn Tướng"); trống thì như cũ
+        [SerializeField] SketchButton wheel;
+
+        public SketchButton Wheel => wheel;
+
+        // Dùng khi dựng prefab (Editor).
+        public void SetupWheel(SketchButton button) => wheel = button;
 
         Action onChange;
         readonly string[] ids = new string[3];
@@ -143,6 +152,7 @@ namespace PokiClash
             bindFrame = Time.frameCount;
             p.teamPower.text = NumFmt.Short(total);
             p.edit.SetOnClick(OpenPicker);
+            if (wheel) wheel.SetOnClick(OpenWheel);
             pos = target = 0;
             Layout();
             Focus();
@@ -212,7 +222,36 @@ namespace PokiClash
                 if (Mathf.Abs(pos - target) < 0.002f) pos = target;
                 Layout();
             }
-            for (int i = 0; i < anim.Length; i++) anim[i]?.Show(HeroViewer.Idle, t + i * 0.37f, true, 1, false, 0);
+            for (int i = 0; i < anim.Length; i++)
+            {
+                anim[i]?.Show(HeroViewer.Idle, t + i * 0.37f, true, 1, false, 0);
+                BodyShadow(i);
+            }
+        }
+
+        // bóng ô đội theo thân tướng (AolaSticker.TrackBody, 2026-12-02: "shader bóng hơi tĩnh"): thân thở, nhún, nổi thì bóng loang / co
+        // / lệch theo. Cỡ và chỗ gốc của ô bóng (prefab) lấy lần đầu; ô không có sticker thì trả về gốc.
+        readonly Vector3[] shScale = new Vector3[3];
+        readonly Vector2[] shPos = new Vector2[3];
+        readonly bool[] shHas = new bool[3];
+
+        void BodyShadow(int i)
+        {
+            if (i >= p.spots.Length || i >= shHas.Length) return;
+            var s = p.spots[i].shadow;
+            if (!s || !FootShadow.Mat) return;
+            var r = s.rectTransform;
+            if (!shHas[i])
+            {
+                shScale[i] = r.localScale;
+                shPos[i] = r.anchoredPosition;
+                shHas[i] = true;
+            }
+            var a = anim[i];
+            float w = a != null ? a.ShadowW : 1;
+            r.localScale = new Vector3(shScale[i].x * w, shScale[i].y * w, shScale[i].z);
+            r.anchoredPosition = shPos[i] + new Vector2(a != null ? a.ShadowX * HeroH : 0, 0);
+            s.color = FootShadow.Tint(a != null ? a.ShadowA : 1);
         }
 
         // dựng sticker đang chờ: không trong khung Bind (khung chạm), mỗi khung một cái, ô giữa trước; LateUpdate để ô xem của hộp chi
@@ -321,6 +360,17 @@ namespace PokiClash
             double[] v = { stats.hp, stats.atk, stats.def };
             if (p.stats.Length == 4) Ui.DropLastCell(System.Array.ConvertAll(p.stats, x => (RectTransform)x.transform.parent)); // bỏ ô Tốc
             for (int i = 0; i < p.stats.Length && i < v.Length; i++) p.stats[i].text = NumFmt.Short(v[i]);
+        }
+
+        // hộp Tương khắc tô theo hệ của tướng đang đứng giữa; ô giữa trống thì tướng đầu đội, đội trống thì tướng đồng hành
+        void OpenWheel()
+        {
+            var d = App.Data;
+            var s = App.Save.Data;
+            string id = ids[Center] ?? ids.FirstOrDefault(x => x != null) ?? s.starter;
+            var h = string.IsNullOrEmpty(id) ? null : d.Hero(id);
+            if (h == null) h = d.Heroes.FirstOrDefault(x => s.Hero(x.id)?.owned == true);
+            ElementWheelDialog.Open(h);
         }
 
         void OpenPicker()

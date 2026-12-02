@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\concept_dong_a.png: the approved key art of our animated banner "Surf ride" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\luot_song.png
+If a file with that name already exists, save as luot_song_2.png, luot_song_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE GIANT WAVE LAYER.
+Redraw ONLY the giant curling turquoise wave of image 1, at exactly its place and size: the whole curl with its white foamy lip arching over, its inner tunnel, the foam at its base, and the foamy water surface running along the bottom of the picture under where the surfboard is. Everything else (sky, sun, clouds, the slime hero, the surfboard, the spray fan behind the board, the seagulls) is NOT drawn: paint it all as perfectly flat solid MAGENTA (#FF00FF). Where the hero and board covered the wave or the water, complete the wave and the water naturally (nothing missing). Never use magenta inside the wave.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

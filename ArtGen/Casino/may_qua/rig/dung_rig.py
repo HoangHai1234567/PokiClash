@@ -10,8 +10,8 @@
 #   hip_d > mieng     dau_d > mat, may_t, may_p      miệng (6 hình), mắt (8 hình), hai nửa dải mày (xoay quanh đầu ngoài)
 #   tam > can1 > can2 > can3 > num           cần gạt 3 đốt + núm (bàn tay Lão Mực bám xương num)
 #   dau > lx1 > lx2 > lx3 > sao              lò xo ăng ten 3 đốt + ngôi sao
-#   root > chan_t1..4, giay_t (và _p)        ống chân 4 đốt + giày: đặt theo toạ độ thế giới lúc nướng clip (chân ống cao su,
-#                                            giày ghim đất)
+#   root > chan_t1..8, giay_t (và _p)        ống chân 8 đốt + giày: đặt theo toạ độ thế giới lúc nướng clip (chân ống cao su,
+#                                            giày ghim đất; đốt cuối luôn thẳng theo trục giày, cắm vào miệng cổ giày)
 # Mảnh (sau -> trước): can, lo_xo, sao, chan_t, chan_p, giay_t, giay_p, than (một lưới), den_a_d, den_a_h, den_b_d, den_b_h (đèn
 #   sáng, mặc định ẩn), mieng, mat, may_t, may_p.
 # Trọng số do script này tính: thân theo chiều cao (ba khối, hai dải hoà); ống chân, cần, lò xo chia kiểu B-spline bậc hai.
@@ -42,7 +42,7 @@ CAN_PIVOT = (CAN_LO[0] + (NUM[0] - CAN_LO[0]) * _f, CAN_PIVOT_Y)
 LX = [(511, 300), (511, 255), (511, 210), (511, 168)]   # gốc lò xo (khuất sau bóng đèn đỉnh) ... chân ngôi sao
 LEG_X = geo["leg_x"]
 SOCKET_Y, ANKLE_Y = geo["socket_y"], geo["ankle_y"]
-NLEG = 4
+NLEG = 8     # 4 -> 8 (2026-12-02): bốn đốt thì khúc quay về thẳng dồn vào một khớp ngay trên cổ giày, trông gãy
 MOUTHS, EYES = 6, 8
 DEN = ["den_a_d", "den_a_h", "den_b_d", "den_b_h"]
 
@@ -193,8 +193,10 @@ def w_body(x, y):
 
 
 def w_leg(x, y, s):
+    # đốt cuối (từ khớp cuối tới cổ chân + đầu tròn) bám TRỌN xương chan_<s><NLEG>: đoạn ống trong cổ giày cứng, thẳng theo trục giày
+    # (hoat_anh.py đặt xương này theo trục giày), khớp đúng miệng cổ giày khoét chữ U
     seg = (ANKLE_Y - SOCKET_Y) / NLEG
-    ws = bspline((y - SOCKET_Y) / seg, NLEG)
+    ws = bspline((y - SOCKET_Y) / seg, NLEG, last_full=True)
     return {f"chan_{s}{k + 1}": v for k, v in ws.items()}
 
 

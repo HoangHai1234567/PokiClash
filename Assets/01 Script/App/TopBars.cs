@@ -4,6 +4,11 @@
 //   ở 2 scene kia bỏ tên và nút back đi"), đi kèm giao diện sảnh chung LobbyDock (hàng nút đáy, cột công trình, cột ưu đãi); Sổ tay mở từ
 //   màn nào thì quay lại màn đó.
 // - Back (scene con): nút quay lại, tên scene, ô cấp tròn, chip bi.
+// - Sảnh bản 4 (người dùng 2026-12-02, ảnh sảnh Clash Royale: "thiết kế lại UI phần đảo chính này cho gọn gàng"; menu "PokiClash/Prefab/
+//   Sảnh và đảo/Sảnh bản 4: thanh EXP, banner, icon gọn", Editor/HubHudMenu.cs): hàng trên là huy hiệu cấp + THANH EXP ngang (số EXP / EXP
+//   lên cấp; vòng EXP cũ quanh huy hiệu tắt lúc chạy), nút ≡ ô vuông góc phải (mở Sổ tay như nút bánh răng cũ); dưới là BANNER người
+//   chơi (ảnh banner đang dùng + tên; chỉ ở sảnh), chạm mở màn hồ sơ (ProfileDialog). Nút AFK dời thành ô đầu cột trái (ô vuông đồng hồ
+//   cát, số bi / giờ ở đáy ô); khi ô AFK hiện thì nhóm ưu đãi lùi xuống một ô.
 // Chip bi chỉ hiện ở máy bi và đảo Casino (người dùng 2026-11-27: "Phần số bi chỉ cần hiện khi ở máy pinball hoặc đảo casino"); túi bi đầy
 // (BallBag) thì số đỏ.
 using PokiClash.Core;
@@ -28,6 +33,66 @@ namespace PokiClash
         [SerializeField] TextMeshProUGUI backLvNum;
         // giao diện sảnh chung (App.prefab, nút sanh_chung; menu "PokiClash/Prefab/Sảnh và đảo/Sảnh chung: ..."): hiện cùng thanh Hud
         [SerializeField] LobbyDock lobby;
+        // sảnh bản 4 (HubHudMenu): thanh EXP ngang, ô banner người chơi, nhóm ưu đãi cột trái lùi khi có ô AFK; trống thì như cũ
+        [SerializeField] RectTransform expFill; // vạch đầy trong lòng thanh EXP (neo trái, rộng theo phần EXP)
+        [SerializeField] TextMeshProUGUI expText;
+        [SerializeField] RectTransform banner;
+        [SerializeField] Image bannerArt;
+        [SerializeField] TextMeshProUGUI bannerName;
+        [SerializeField] ClickCatcher bannerClick;
+        [SerializeField] RectTransform afkShift;
+        [SerializeField] float afkStep;
+        // sao cấp tím ở đầu thanh EXP, số cấp ở giữa (người dùng 2026-12-02: "bỏ cái icon tròn sau banner đi, thanh kinh nghiệm nên thêm 1
+        // cái icon ... kiểu ngôi sao tím rồi cho số vào đấy"): có sao thì huy hiệu cấp tròn cũ (vong_cap) ẩn lúc chạy; prefab vẫn giữ
+        // vong_cap vì menu thanh máy bi chép nó
+        [SerializeField] RectTransform levelStar;
+        [SerializeField] TextMeshProUGUI levelStarText;
+        // khiên bậc Đấu Trường ở góc phải dải tên dưới banner (người dùng 2026-12-02, ảnh sảnh Clash Royale: "tên tách hẳn ra khỏi banner,
+        // bên góc phải để rank đấu trường"): icon arena_hang_<bậc + 1> theo cúp hiện tại (chưa ra đảo Đấu Trường: bậc Đồng)
+        [SerializeField] Image bannerRank;
+        // banner hai lớp (nền + tướng tiền cảnh, BannerView; người dùng 2026-12-02 "làm như họ", "banner động nên lấy luôn các tướng")
+        [SerializeField] BannerView bannerView;
+        bool bannerIntro; // đã chạy đoạn mở đầu của banner ở sảnh trong phiên này
+
+        // Dùng khi dựng prefab (Editor): banner hai lớp
+        public void SetBannerView(BannerView view) => bannerView = view;
+
+        // Dùng khi dựng prefab (Editor): khiên bậc Đấu Trường của dải tên
+        public void SetBannerRank(Image rank) => bannerRank = rank;
+
+        // icon bậc Đấu Trường theo cúp hiện tại (dải tên banner ở sảnh, màn hồ sơ)
+        public static Sprite ArenaRankIcon(SaveData s)
+        {
+            if (!App.Art || App.Data == null) return null;
+            int tier = Arena.TierOf(App.Data, s?.arena?.pts ?? 0);
+            string n = "arena_hang_" + (tier + 1);
+            return App.Art.HasArt(n) ? App.Art.Get(n) : App.Art.Icon(n);
+        }
+
+        // Dùng khi dựng prefab (Editor): sao cấp ở đầu thanh EXP
+        public void SetLevelStar(RectTransform star, TextMeshProUGUI num)
+        {
+            levelStar = star;
+            levelStarText = num;
+        }
+
+        // Dùng khi dựng prefab (Editor): sảnh bản 4
+        public void SetupV4(RectTransform fill, TextMeshProUGUI text, RectTransform bannerRt, Image art, TextMeshProUGUI name, ClickCatcher click,
+            RectTransform shift, float step)
+        {
+            expFill = fill;
+            expText = text;
+            banner = bannerRt;
+            bannerArt = art;
+            bannerName = name;
+            bannerClick = click;
+            afkShift = shift;
+            afkStep = step;
+        }
+
+        public RectTransform Banner => banner;
+        // khoảng banner + dải tên che từ mép trên vùng an toàn (đơn vị UI; Editor/HubHudMenu: BannerY 128 + cao 264, nới thêm)
+        public const float BannerCover = 420;
 
         // Dùng khi dựng prefab (Editor).
         public void SetLobby(LobbyDock dock) => lobby = dock;
@@ -74,6 +139,17 @@ namespace PokiClash
             backBtn.SetOnClick(App.Back);
             Guide.Mark("bar.back", backBtn);
             Guide.Mark("bar.afk", afkBtn);
+            if (bannerClick)
+            {
+                bannerClick.OnClick = () =>
+                {
+                    App.Audio.Play("click");
+                    ProfileDialog.Open();
+                };
+                if (!bannerClick.GetComponent<UiPress>()) bannerClick.gameObject.AddComponent<UiPress>();
+            }
+            if (expFill && expArc) expArc.enabled = false; // thanh EXP ngang thay vòng EXP quanh huy hiệu
+            if (levelStar && expArc && expArc.transform.parent) expArc.transform.parent.gameObject.SetActive(false); // sao cấp thay huy hiệu tròn
             Show(TopBar.None, "");
         }
 
@@ -84,6 +160,15 @@ namespace PokiClash
             backTitle.text = title ?? "";
             string scene = App.Router != null ? App.Router.Current : null;
             if (lobby) lobby.Show(kind == TopBar.Hud);
+            // banner người chơi + dải tên ở mọi màn có thanh sảnh: sảnh, các đảo (Casino, Đấu Trường), Nhà (người dùng 2026-12-02: "banner và
+            // tên để sống qua các đảo và kể cả home"); màn kéo bản đồ cho kéo dư trên BannerCover để lộ công trình bị banner che
+            if (banner) banner.gameObject.SetActive(kind == TopBar.Hud);
+            // lần đầu thấy banner trong phiên: chạy đoạn mở đầu (rig AtomSpine: intro rồi loop)
+            if (bannerView && banner && banner.gameObject.activeSelf && !bannerIntro && App.Save?.Data != null)
+            {
+                bannerIntro = true;
+                bannerView.Show(App.Save.Data, true);
+            }
             bool balls = BallsHere(scene);
             Chip(ballsText).SetActive(balls);
             Chip(backBalls).SetActive(balls);
@@ -131,6 +216,7 @@ namespace PokiClash
         {
             get
             {
+                if (hud && hud.gameObject.activeInHierarchy && levelStar && levelStar.gameObject.activeInHierarchy) return levelStar;
                 if (hud && hud.gameObject.activeInHierarchy && expArc) return (RectTransform)(expArc.transform.parent ? expArc.transform.parent : expArc.transform);
                 if (back && back.gameObject.activeInHierarchy && backBadge && backBadge.activeInHierarchy) return (RectTransform)backBadge.transform;
                 return null;
@@ -167,6 +253,9 @@ namespace PokiClash
             float p = s.level >= cfg.maxLevel ? 1 : (float)s.exp / Mathf.Max(1, Progress.ExpToNext(s.level, cfg));
             expArc.fillAmount = Mathf.Clamp01(p);
             lvText.text = s.level.ToString();
+            ExpBar(s, cfg, Mathf.Clamp01(p));
+            if (levelStarText) levelStarText.text = s.level.ToString();
+            BannerChip(s);
             // số bi đổi thì đếm chạy rồi chip nảy (bộ UI Sa Bàn); trừ phần bi còn đang bay tới chip
             int balls = Mathf.Max(0, s.balls - ballsHeld);
             NumberTicker.Set(ballsText, balls, v => Fmt((int)v));
@@ -179,6 +268,7 @@ namespace PokiClash
             if (backLvNum) backLvNum.text = s.level.ToString();
             // người mới: nút AFK ẩn tới khi AFK đã có mảnh hoặc rương (GD_Claude/25_FTUE.md bước F1)
             afkBtn.gameObject.SetActive(Tutorial.Shows(s, GameData.Current, Tutorial.HubPart.Afk, PokiClash.Game.SaveService.Now()));
+            if (afkShift) afkShift.anchoredPosition = new Vector2(afkShift.anchoredPosition.x, afkBtn.gameObject.activeSelf ? -afkStep : 0);
             // nút đồng hồ: chưa qua ải nào thì ghi "AFK"; có bi trên cây thì ghi số bi, không thì số giờ AFK đã dồn
             if (Progress.TotalCleared(s) == 0)
             {
@@ -197,6 +287,36 @@ namespace PokiClash
             }
             refreshTimer = 0;
             if (lobby) lobby.Refresh();
+        }
+
+        // thanh EXP ngang: vạch đầy rộng theo phần EXP (tối thiểu một chấm tròn bằng bề cao), chữ "EXP / EXP lên cấp"
+        void ExpBar(SaveData s, BalanceConfig cfg, float p)
+        {
+            if (!expFill) return;
+            var lo = (RectTransform)expFill.parent;
+            float w = lo.rect.width, h = lo.rect.height;
+            expFill.gameObject.SetActive(p > 0.001f);
+            expFill.sizeDelta = new Vector2(Mathf.Max(h, w * p), expFill.sizeDelta.y);
+            if (expText)
+                expText.text = s.level >= cfg.maxLevel ? Loc.T("Cấp tối đa") : s.exp + " / " + Progress.ExpToNext(s.level, cfg);
+        }
+
+        // ô banner người chơi: ảnh banner đang dùng, tên
+        void BannerChip(SaveData s)
+        {
+            if (!banner) return;
+            if (bannerView) bannerView.Show(s, false); // nền + tướng tiền cảnh (dựng lại phần đổi, đổi thì chạy đoạn mở đầu)
+            else
+            {
+                var sp = PokiClash.Game.PokiArt.LoadSprite("PlayerBanners/" + Profile.Current(s).id);
+                if (sp && bannerArt && bannerArt.sprite != sp) bannerArt.sprite = sp;
+            }
+            if (bannerName) bannerName.text = ProfileDialog.DisplayName(s);
+            if (bannerRank)
+            {
+                var r = ArenaRankIcon(s);
+                if (r && bannerRank.sprite != r) bannerRank.sprite = r;
+            }
         }
 
         void Update()

@@ -1,0 +1,412 @@
+[
+ {
+  "hero_id": "tien_la",
+  "name": "Cầu Gai",
+  "name_en": "Pricklechomp",
+  "title": "Xương rồng tròn háu đớp",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": true,
+  "form": "tien_la_2",
+  "look": "a round cactus brute: a bigger green ball body with dark green ribs, tiny cream prickles and larger cream cone spikes, a tall crest of sharp magenta-red leaf blades on top, no eyes, a huge mouth across the front with sharp zigzag cream teeth that interlock over a flat dark magenta inside, thick segmented green arms bristling with long cream spikes, short stumpy legs with cream toenails",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tien_la_2_game.png",
+  "cards": [
+   {
+    "id": "tien_la_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Gồng Gai",
+    "name_en": "Bristle Up",
+    "does": "deals solid damage (90% of attack) to the enemy; heals itself 10% of max health",
+    "icon": "sun"
+   },
+   {
+    "id": "tien_la_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lăn Gai",
+    "name_en": "Spiny Roll",
+    "does": "deals heavy damage (200% of attack) to the enemy; regenerates health every turn for 3 turns",
+    "icon": "leaf"
+   },
+   {
+    "id": "tien_la_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mọng Nước",
+    "name_en": "Succulent",
+    "does": "at the start of each turn: heals itself 6% of max health",
+    "icon": "seed"
+   }
+  ]
+ },
+ {
+  "hero_id": "mam_u",
+  "name": "Mầm Ú",
+  "name_en": "Chubsprout",
+  "title": "Tinh linh hạt mầm bụng bự",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "mam_u_2",
+  "look": "a pear-shaped sprout sprite: a light green body that is head and body in one, two big dark green rounded leaves on a short stem rising from a little rosette of pale green leaves on top, two large white hollow eyes ringed in dark green with no pupils, pink blush marks, no mouth, a stubby rounded arm on the viewer's left, a cracked brown seed mark with a two-leaf sprout outline on the belly, pale green circle spots",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\mam_u_2_game.png",
+  "cards": [
+   {
+    "id": "mam_u_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phun Lá",
+    "name_en": "Leaf Spit",
+    "does": "deals solid damage (90% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "leaf"
+   },
+   {
+    "id": "mam_u_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Húc Bụng",
+    "name_en": "Belly Bump",
+    "does": "deals heavy damage (180% of attack) to the enemy; 50% chance to stun the enemy (it skips its turn)",
+    "icon": "fist"
+   },
+   {
+    "id": "mam_u_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Bụng Nảy",
+    "name_en": "Bouncy Belly",
+    "does": "each time it is hit: gains 2 mana; gains 2 rage",
+    "icon": "seed"
+   }
+  ]
+ },
+ {
+  "hero_id": "gac_da",
+  "name": "Gạc Đá",
+  "name_en": "Antlith",
+  "title": "Tượng cổ giữ rừng",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "gac_da_2",
+  "look": "a bigger stone guardian of floating parts, no face (no eyes, no mouth): a cream stone head like a cracked flower pot with a carved spiral, thick moss and two brown branch antlers with leaves; a dark spiral stone neck; a cream ring body crossed by a tilted ring, holding a sprouting green egg-heart in brown root clamps; big floating shoulder shells with moss, vines and dark rock undersides; big dark grey rock fists bound with twisted roots, pebble knuckles",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\gac_da_2_game.png",
+  "cards": [
+   {
+    "id": "gac_da_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Quyền Đá Bay",
+    "name_en": "Flying Stone Fist",
+    "does": "deals solid damage (120% of attack) to the enemy; gains 10 rage",
+    "icon": "crack"
+   },
+   {
+    "id": "gac_da_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cầu Tim Rừng",
+    "name_en": "Forest Heart Orb",
+    "does": "deals heavy damage (220% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "hammer"
+   },
+   {
+    "id": "gac_da_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Da Đá Rêu",
+    "name_en": "Mossy Stone Skin",
+    "does": "at battle start: raises its own defense by 15% for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "bom_la",
+  "name": "Lộc Phong",
+  "name_en": "Maplestag",
+  "title": "Hươu gỗ rừng phong",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "bom_la_2",
+  "look": "a tall wooden deer facing the viewer's right: pale cream wood with grain lines and brown hexagon spots, a skull-like face with no drawn eyes (a hexagon spot sits where the eye would be), a hinged jaw with a zigzag tooth line, yellow-orange leaf ears, huge branching brown antlers with teal veins, a big mane of orange-red maple leaves, teal crystals with moss on the back, a pale tail tipped with maple leaves, slender legs with grey hooves",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\bom_la_2_game.png",
+  "cards": [
+   {
+    "id": "bom_la_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Tia Gạc Phong",
+    "name_en": "Maple Antler Beam",
+    "does": "deals solid damage (60% of attack) to the enemy",
+    "icon": "claw"
+   },
+   {
+    "id": "bom_la_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cầu Rừng Thu",
+    "name_en": "Autumn Forest Orb",
+    "does": "deals heavy damage (220% of attack) to the enemy; lowers the enemy's attack by 20% for 2 turns",
+    "icon": "rage"
+   },
+   {
+    "id": "bom_la_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Bờm Dựng",
+    "name_en": "Bristling Mane",
+    "does": "when its health gets low: raises its own attack by 20% for the whole battle",
+    "icon": "rage"
+   }
+  ]
+ },
+ {
+  "hero_id": "phong_linh",
+  "name": "Lâm Tượng",
+  "name_en": "Grovetusk",
+  "title": "Ma mút cõng rừng",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "phong_linh_2",
+  "look": "an adult mammoth facing the viewer's right: slate blue-grey skin, a huge shaggy coat of deep green layered leaves with a lime green hem and small cream dots, a heavy leafy fringe low over the brow, one narrowed orange eye under an angry frown, a long hanging trunk, two long curved cream-orange tusks with wood-grain lines and leaf tufts at their base, mouth hidden, thick legs with peach toenails, a leaf tuft at the tail tip",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\phong_linh_2_game.png",
+  "cards": [
+   {
+    "id": "phong_linh_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Vòi Phun",
+    "name_en": "Trunk Spray",
+    "does": "deals solid damage (75% of attack) to the enemy",
+    "icon": "leaf"
+   },
+   {
+    "id": "phong_linh_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Dậm Rừng",
+    "name_en": "Forest Stomp",
+    "does": "deals heavy damage (240% of attack) to the enemy; raises its own attack by 30% for 2 turns",
+    "icon": "crack"
+   },
+   {
+    "id": "phong_linh_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Áo Lá Dày",
+    "name_en": "Thick Leaf Coat",
+    "does": "at battle start: raises its own dodge chance by 15% for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "gio_loc",
+  "name": "Linh Điểu",
+  "name_en": "Sylphawk",
+  "title": "Chim thần giữ rừng",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "gio_loc_2",
+  "look": "a grown forest bird facing the viewer's right: cream-white body and head, a sage green hood, a tall crest of green leaves, a brown twig across the brow like a stern eyebrow, an orange eye, an orange hooked beak, a light green leaf ruff with a grey stone pendant holding a pink gem, big green leaf-feather wings with brown branches bearing pink blossoms, orange scaly legs with dark talons, mossy rock chunks with tiny sprouts floating around the lower body",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\gio_loc_2_game.png",
+  "cards": [
+   {
+    "id": "gio_loc_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Lông Lá Găm",
+    "name_en": "Leaf-Feather Darts",
+    "does": "deals solid damage (50% of attack) to the enemy",
+    "icon": "leaf"
+   },
+   {
+    "id": "gio_loc_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Thiên Thạch Giáng",
+    "name_en": "Meteor Strike",
+    "does": "deals huge damage (250% of attack) to the enemy",
+    "icon": "rock"
+   },
+   {
+    "id": "gio_loc_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Cánh Lá Nhẹ",
+    "name_en": "Light Leafwings",
+    "does": "at battle start: raises its own dodge chance by 12% for the whole battle",
+    "icon": "wing"
+   }
+  ]
+ },
+ {
+  "hero_id": "long_vuot",
+  "name": "Long Vuốt",
+  "name_en": "Clawdrake",
+  "title": "Rồng lá vuốt sắc",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "long_vuot_2",
+  "look": "a bigger leafy plant brawler: a squarish green head topped with jagged dark green leaves, a dark green headband over a black mask band, glaring red-orange eyes, a wide open snarl with a row of cream teeth and fangs, huge mossy bush shoulders with Y-shaped twigs, a collar and skirt of jagged dark and light green leaves, a vine sash and belt, wooden forearms and big wooden fists studded with cream thorns and wrapped in vines, no weapon",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\long_vuot_2_game.png",
+  "cards": [
+   {
+    "id": "long_vuot_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Trảo Long",
+    "name_en": "Dragon Talon",
+    "does": "deals solid damage (150% of attack) to the enemy",
+    "icon": "claw"
+   },
+   {
+    "id": "long_vuot_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Long Trảo Phá Giáp",
+    "name_en": "Armor-Rending Talon",
+    "does": "deals huge damage (280% of attack) to the enemy; lowers the enemy's defense by 25% for 2 turns",
+    "icon": "fang"
+   },
+   {
+    "id": "long_vuot_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vảy Rồng",
+    "name_en": "Dragon Scales",
+    "does": "at battle start: takes 10% less damage for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "tho_hoang",
+  "name": "Voọc Tướng",
+  "name_en": "Langurai",
+  "title": "Kiếm khách giáp lá",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "tho_hoang_2",
+  "look": "a langur samurai facing the viewer's right: dark brown-grey fur, a fluffy cream-white mane, a peach face with an amber eye under a stern brow and a small lower fang, a dark green helmet with gold bands and a big green leaf crest, a green chin cord tied in a bow, huge green shoulder plates laced with gold crosses, a leaf emblem and gold tassels, a sword with a black-and-gold diamond-wrapped hilt, a flower-shaped guard and a banded scabbard",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\tho_hoang_2_game.png",
+  "cards": [
+   {
+    "id": "tho_hoang_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Bạt Kiếm Trảm",
+    "name_en": "Quickdraw Slash",
+    "does": "deals solid damage (45% of attack) to the enemy",
+    "icon": "sword"
+   },
+   {
+    "id": "tho_hoang_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Ảo Ảnh Loạn Trảm",
+    "name_en": "Mirage Slashes",
+    "does": "deals heavy damage (240% of attack) to the enemy; stuns the enemy for 1 turn",
+    "icon": "wind"
+   },
+   {
+    "id": "tho_hoang_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Tĩnh Tâm Kiếm",
+    "name_en": "Serene Blade",
+    "does": "at the start of each turn: gains 10 rage; takes 8% less damage for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "moc_tinh",
+  "name": "Giác Mộc",
+  "name_en": "Timbercorn",
+  "title": "Thú cổ thụ một sừng",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "giac_moc_2",
+  "look": "a grown four-legged tree beast facing the viewer's right: grained brown bark body with a spiral knot and moss, a tall wooden horn sweeping up from the brow with a long faceted amber tip, a mane of long green leaves, a narrowed yellow-orange eye, cream bark plates on the cheek and jaw with one upward fang, orange-edged cream plates along the neck and spine, a belly shell of dark brown plates with amber seams, brown paws with amber claws",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\giac_moc_2_game.png",
+  "cards": [
+   {
+    "id": "moc_tinh_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Tia Sừng Hổ Phách",
+    "name_en": "Amber Horn Beam",
+    "does": "deals solid damage (110% of attack) to the enemy; gains a shield worth 12% of max health",
+    "icon": "rock"
+   },
+   {
+    "id": "moc_tinh_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Tim Cổ Thụ Khai Quang",
+    "name_en": "Heartwood Radiance",
+    "does": "deals huge damage (260% of attack) to the enemy; gains a shield worth 20% of max health",
+    "icon": "crack"
+   },
+   {
+    "id": "moc_tinh_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vỏ Cây Ngàn Năm",
+    "name_en": "Thousand-Year Bark",
+    "does": "at battle start: takes 12% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "thanh_long",
+  "name": "Thanh Long",
+  "name_en": "Azuryu",
+  "title": "Thần thú phương Đông",
+  "elem": "moc",
+  "elem_en": "wood",
+  "starter": false,
+  "form": "moc_vuong_d2",
+  "look": "a young dragon facing the viewer's right: charcoal-black furry scales, a narrowed amber-yellow eye, a smirk with one fang, a green leaf on the brow, a wild cream-white mane, tall black horns wrapped in gold bands, a gold throat plate, pale cream leaf armour with a teal leaf gem on the chest, big green leaf wings over golden feather under-wings, long dark green leaf-ribbon tails with red curled tips wrapped in front, gold-striped legs and gold claws",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\moc_vuong_d2_game.png",
+  "cards": [
+   {
+    "id": "thanh_long_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Long Phong",
+    "name_en": "Dragon Gale",
+    "does": "deals solid damage (150% of attack) to the enemy; regenerates health every turn for 3 turns",
+    "icon": "wind"
+   },
+   {
+    "id": "thanh_long_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lôi Long Giáng Thế",
+    "name_en": "Thunder Dragon Fall",
+    "does": "deals huge damage (300% of attack) to the enemy; heals itself 20% of max health",
+    "icon": "bolt"
+   },
+   {
+    "id": "thanh_long_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mộc Long Hộ Thể",
+    "name_en": "Wood Dragon Ward",
+    "does": "at the start of each turn: heals itself 7% of max health",
+    "icon": "leaf"
+   }
+  ]
+ }
+]

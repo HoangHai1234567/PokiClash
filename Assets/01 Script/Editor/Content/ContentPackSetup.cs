@@ -7,6 +7,7 @@
 //    trong Resources); chân dung <dạng>_portrait.png ở lại Resources (bản cài). Prefab tướng bỏ trỏ thẳng (AolaActor.SetupPack).
 //  - Ảnh đảo, nền trận trong ArtLibrary: tên land_/zone_/be_/battle_<hệ>…, trừ nền ải đầu (battle_<hệ>_c01, _s1), ảnh sảnh (sanh_*) và ảnh
 //    nằm trong sprite atlas (atlas còn trong bản cài; chuyển cả atlas theo hệ để sau). ArtImporter.BuildLibrary gọi ArtPack + Mark.
+//  - Tranh thẻ riêng của tướng (Cards/tranh_<mã thẻ riêng>, 2026-12-02) theo gói của tướng chủ thẻ (CardPack).
 // Các menu nhập tướng (AolaImport, AtomikForms) gọi RestoreHeroes trước (dạng về Resources như cũ) và ApplyHeroes sau.
 using System;
 using System.Collections.Generic;
@@ -77,6 +78,7 @@ namespace PokiClash.EditorTools
         {
             if (string.IsNullOrEmpty(path) || !Enabled) return null;
             string dir = Path.GetDirectoryName(path)?.Replace('\\', '/');
+            if (dir == ArtImporter.ArtDir + "/Cards") return AtlasPacked().Contains(path) ? null : CardPack(Path.GetFileNameWithoutExtension(path));
             if (dir != ArtImporter.ArtDir + "/Islands" && dir != ArtImporter.ArtDir + "/BattleBG") return null;
             string name = Path.GetFileNameWithoutExtension(path);
             var m = ArtName.Match(name);
@@ -85,6 +87,29 @@ namespace PokiClash.EditorTools
             if (name == $"battle_{elem}_c01" || name == $"battle_{elem}_s1") return null; // nền ải đầu (trận đầu không cần mạng)
             if (AtlasPacked().Contains(path)) return null;
             return elem;
+        }
+
+        // Tranh thẻ riêng của tướng (ArtGen/Cards/rieng, 2026-12-02): "tranh_<mã thẻ riêng>" theo gói của tướng chủ thẻ (cards.json innate,
+        // trường owner); tướng dòng khởi đầu và tranh thẻ chung (pool) ở bản cài. Đọc lại khi ApplyAll.
+        const string CardsJson = "Assets/02 Data/Json/cards.json";
+        static Dictionary<string, string> cardPack;
+
+        static string CardPack(string name)
+        {
+            if (!name.StartsWith("tranh_")) return null;
+            if (cardPack == null)
+            {
+                cardPack = new Dictionary<string, string>();
+                var heroes = new Dictionary<string, HeroInfo>();
+                foreach (var h in Heroes()) heroes[h.id] = h;
+                var data = (Dictionary<string, object>)MiniJson.Parse(File.ReadAllText(CardsJson));
+                if (data.TryGetValue("innate", out var inn) && inn is List<object> list)
+                    foreach (var o in list)
+                        if (o is Dictionary<string, object> c && c.TryGetValue("id", out var id) && id is string cid &&
+                            c.TryGetValue("owner", out var ow) && ow is string owner && heroes.TryGetValue(owner, out var hi) && hi.Pack != null)
+                            cardPack[cid] = hi.Pack;
+            }
+            return cardPack.TryGetValue(name.Substring("tranh_".Length), out var e) ? e : null;
         }
 
         // ảnh nằm trong một sprite atlas (đọc danh sách packables của mọi .spriteatlasv2, thư mục thì lấy mọi ảnh bên trong)
@@ -542,6 +567,7 @@ namespace PokiClash.EditorTools
         {
             Enabled = true;
             atlasPacked = null;
+            cardPack = null;
             ApplyHeroes();
             ArtImporter.BuildLibrary(); // ảnh đảo, nền trận (ArtPack + Mark trong vòng dựng danh mục)
             ClearBakedPackSprites();

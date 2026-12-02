@@ -1,0 +1,412 @@
+[
+ {
+  "hero_id": "su_tu_lua",
+  "name": "Tiểu Quỷ Lava",
+  "name_en": "Lavimp",
+  "title": "Quỷ lửa cầm khiên",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": true,
+  "form": "quy_lava_1",
+  "look": "a small egg-shaped dark red imp with a lighter red wavy belly patch, three darker spots on the head, two dark brown curved horns with orange lava cracks, a big red-orange-yellow flame crest behind the head, angry slanted yellow eyes, a zigzag mouth with two tiny white fangs, chunky dark brown rock fists with orange cracks, a spear with a dark leaf-shaped rock end and an orange lava blade, a tall dark brown rock shield with an orange crack",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_lava_1_game.png",
+  "cards": [
+   {
+    "id": "su_tu_lua_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Giáo Phun Lửa",
+    "name_en": "Firespit Spear",
+    "does": "deals solid damage (90% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "torch"
+   },
+   {
+    "id": "su_tu_lua_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Giáo Nham Giáng Thế",
+    "name_en": "Lava Spear Descent",
+    "does": "deals heavy damage (220% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "sword"
+   },
+   {
+    "id": "su_tu_lua_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Khiên Than Hồng",
+    "name_en": "Ember Shield",
+    "does": "35% chance, each time it attacks: sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "hoa_nhan",
+  "name": "Hỏa Nhãn",
+  "name_en": "Blazeye",
+  "title": "Mắt lửa giáp nham",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "hoa_nhan_2",
+  "look": "a bulkier rock golem: dark purple-grey rock plates with bright orange-and-yellow Y-shaped lava cracks, a helmet plate with a pointed rock horn on top, large red, orange and yellow flames behind, one big round eye with an orange-yellow iris and a red slit pupil, a jaw plate with a ring of dark pointed rock fangs rising around the bottom of the eye, a small hexagonal rock chip beside the eye, two huge rock fists, no other mouth",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hoa_nhan_2_game.png",
+  "cards": [
+   {
+    "id": "hoa_nhan_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hỏa Nhãn Xạ",
+    "name_en": "Blazeye Beam",
+    "does": "deals solid damage (100% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "fist"
+   },
+   {
+    "id": "hoa_nhan_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Quyền Chong Chóng",
+    "name_en": "Pinwheel Punch",
+    "does": "deals heavy damage (200% of attack) to the enemy; lowers the enemy's defense by 15% for 2 turns",
+    "icon": "hammer"
+   },
+   {
+    "id": "hoa_nhan_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Nham",
+    "name_en": "Molten Plate",
+    "does": "at battle start: takes 10% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "kim_su",
+  "name": "Hỏa Cung",
+  "name_en": "Flarcher",
+  "title": "Quỷ lửa bắn cung",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "kim_su_2",
+  "look": "a chibi armoured archer: a brown bucket helmet with a dark visor frame and four vertical yellow slits (no visible face, no mouth), two tall dark curved horns on top, a large red-orange-yellow flame plume sweeping back, brown plate armour with dark trim and orange-yellow lava cracks on the round shoulder plate and chest, spiky dark skirt plates, a quiver of yellow arrows, a dark brown recurve bow with an orange-yellow flame stripe and an orange string",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\kim_su_2_game.png",
+  "cards": [
+   {
+    "id": "kim_su_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Tam Tiễn",
+    "name_en": "Three Arrows",
+    "does": "deals solid damage (60% of attack) to the enemy",
+    "icon": "claw"
+   },
+   {
+    "id": "kim_su_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Hỏa Tiễn Phá Không",
+    "name_en": "Skyrend Fire Arrow",
+    "does": "deals heavy damage (220% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "rage"
+   },
+   {
+    "id": "kim_su_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mắt Lửa",
+    "name_en": "Flame Eye",
+    "does": "at battle start: raises its own critical-hit chance by 10% for the whole battle",
+    "icon": "crown"
+   }
+  ]
+ },
+ {
+  "hero_id": "nham_than",
+  "name": "Nham Thần",
+  "name_en": "Magmajesty",
+  "title": "Chúa tể dung nham",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "nham_than_2",
+  "look": "a hunched golem of pale beige-grey boulders: huge rounded shoulders whose dark crater vents all erupt big red-orange-yellow flames, more flames on the dark upper arm (viewer's left) and the belly, a small skull-like rock head on the viewer's right with one heavy-lidded yellow eye, a big flame from a vent above it, a jagged rocky lower jaw, a large magma core on the chest, enormous stone paws with long dark grey claws, orange lava knee joints",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nham_than_2_game.png",
+  "cards": [
+   {
+    "id": "nham_than_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phun Nham",
+    "name_en": "Lava Spew",
+    "does": "deals solid damage (90% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "flame"
+   },
+   {
+    "id": "nham_than_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cầu Lửa Lăn",
+    "name_en": "Rolling Fireball",
+    "does": "deals heavy damage (200% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "crack"
+   },
+   {
+    "id": "nham_than_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Thân Nham",
+    "name_en": "Molten Body",
+    "does": "30% chance, each time it is hit: sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "rock"
+   }
+  ]
+ },
+ {
+  "hero_id": "hong_lien",
+  "name": "Viêm Sư",
+  "name_en": "Flamagus",
+  "title": "Pháp sư gọi cầu lửa",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "phap_lua_1",
+  "look": "a hooded fire mage: a dark charcoal pointed hood with gold trim and a gold diamond gem, a black empty face with two angry orange-yellow eyes (no mouth), a huge billowing cream smoke mane behind the hood, a red cape with a gold braided clasp and dark collar spikes, a long gold-edged dark cape tail, a lower body of big flames (no legs), a tall spiky dark staff holding a big fireball, a clawed hand on a cream smoke arm",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\phap_lua_1_game.png",
+  "cards": [
+   {
+    "id": "hong_lien_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hỏa Châm",
+    "name_en": "Fire Needles",
+    "does": "deals solid damage (50% of attack) to the enemy",
+    "icon": "flame"
+   },
+   {
+    "id": "hong_lien_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Đại Hỏa Cầu",
+    "name_en": "Great Fireball",
+    "does": "deals heavy damage (240% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "sun"
+   },
+   {
+    "id": "hong_lien_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Thân Khói",
+    "name_en": "Smoke Form",
+    "does": "at battle start: raises its own dodge chance by 12% for the whole battle",
+    "icon": "ghost"
+   }
+  ]
+ },
+ {
+  "hero_id": "giap_long",
+  "name": "Viêm Đao",
+  "name_en": "Cinderglaive",
+  "title": "Quỷ lửa vác đại đao",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "quy_dao_1",
+  "look": "a demon swordsman: a dark charcoal helmet-head with a jagged crown-like top and two very long curved black horns, narrow yellow eyes, a huge wild mane of red-orange-yellow fire that curls in front of the lower face like a flaming beard (no visible mouth), a big round dark grey shoulder pauldron, a cream-white body with dark red cloth, cream bony clawed hands, a huge grey cleaver greatsword with an orange edge, red-wrapped hilt and ring pommel",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\quy_dao_1_game.png",
+  "cards": [
+   {
+    "id": "giap_long_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Địa Hỏa Trảm",
+    "name_en": "Earthfire Slash",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "flame"
+   },
+   {
+    "id": "giap_long_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Liên Hoàn Đao",
+    "name_en": "Relentless Blade",
+    "does": "deals huge damage (280% of attack) to the enemy",
+    "icon": "sword"
+   },
+   {
+    "id": "giap_long_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Giáp Vai Sắt",
+    "name_en": "Iron Pauldrons",
+    "does": "at battle start: takes 12% less damage for the whole battle",
+    "icon": "helmet"
+   }
+  ]
+ },
+ {
+  "hero_id": "huyen_viem",
+  "name": "Viêm Dũng",
+  "name_en": "Kilnguard",
+  "title": "Tượng binh đất nung lõi dung nham",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "dat_nung_1",
+  "look": "a bigger terracotta warrior of orange-brown clay with orange lava cracks: a square head with a V-shaped brow ridge, two dark-tipped curved horns, narrow angry yellow eyes, a mouth plate with a row of square teeth, a collar of dark spikes, shoulder plates with big dark spikes, a fan of tall lava-cracked dark rock shards behind, a gold chest disc, a carved studded gauntlet holding a tall dark sword with a winding orange-yellow lava pattern, broken clay slabs",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\dat_nung_1_game.png",
+  "cards": [
+   {
+    "id": "huyen_viem_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Xuyên Tâm Liên Trảm",
+    "name_en": "Heart-Piercing Slash",
+    "does": "deals solid damage (140% of attack) to the enemy",
+    "icon": "crack"
+   },
+   {
+    "id": "huyen_viem_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Ngũ Kiếm Tề Phi",
+    "name_en": "Five Flying Swords",
+    "does": "deals huge damage (260% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "sword"
+   },
+   {
+    "id": "huyen_viem_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Lõi Nham Bùng Cháy",
+    "name_en": "Blazing Magma Core",
+    "does": "when its health gets low: raises its own attack by 25% for the whole battle",
+    "icon": "flame"
+   }
+  ]
+ },
+ {
+  "hero_id": "hoa_tinh",
+  "name": "Bạch Viêm Hổ",
+  "name_en": "Whiteblaze",
+  "title": "Bạch hổ cưỡi mây lửa",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "hoa_ho_1",
+  "look": "a grown white tiger: cream-white fur with dark grey stripes, a mane of red, orange and yellow swirl-curl flames along the neck, back and shoulders, red flame-shaped brow markings, a red diamond on the nose bridge, a red spiral cheek mark, narrow yellow eyes, pink ears and nose, two long cream saber fangs, a white beard ruff, gold bands on all four legs, big paws with dark claws, a long striped tail wrapped in flame swirls",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hoa_ho_1_game.png",
+  "cards": [
+   {
+    "id": "hoa_tinh_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hổ Gầm Chấn Viêm",
+    "name_en": "Blazing Tiger Roar",
+    "does": "deals solid damage (120% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "fang"
+   },
+   {
+    "id": "hoa_tinh_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Ảnh Trảo Liên Hoàn",
+    "name_en": "Afterimage Claws",
+    "does": "deals huge damage (260% of attack) to the enemy; gains a shield worth 20% of max health",
+    "icon": "claw"
+   },
+   {
+    "id": "hoa_tinh_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mây Lửa Hộ Thân",
+    "name_en": "Fire Cloud Ward",
+    "does": "at battle start: takes 12% less damage for the whole battle",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "lan_hoa",
+  "name": "Hỏa Sơn Long",
+  "name_en": "Calderex",
+  "title": "Khủng long núi lửa hai sừng",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "nui_lua_1",
+  "look": "a massive four-legged volcano dinosaur with dark mauve-purple cracked rock skin: a low heavy head with two long curved cream horns, a small narrow yellow eye under a rocky brow, a cream bone-like jaw plate with jagged yellow teeth, a back crowded with many mauve volcano chimneys with orange rings and lava rims around a big dark central volcano dripping orange lava, rock plates with cream spikes, cream rocky toe claws",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\nui_lua_1_game.png",
+  "cards": [
+   {
+    "id": "lan_hoa_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hỏa Cầu Phún Viêm",
+    "name_en": "Erupting Fireball",
+    "does": "deals solid damage (150% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "flame"
+   },
+   {
+    "id": "lan_hoa_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Vạn Viêm Truy Kích",
+    "name_en": "Homing Inferno",
+    "does": "deals huge damage (300% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 3 turns",
+    "icon": "sun"
+   },
+   {
+    "id": "lan_hoa_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Lõi Dung Nham",
+    "name_en": "Lava Core",
+    "does": "at the start of each turn: heals itself 7% of max health; gains 5 rage",
+    "icon": "torch"
+   }
+  ]
+ },
+ {
+  "hero_id": "nguu_quyen",
+  "name": "Hỏa Quy",
+  "name_en": "Pyrapace",
+  "title": "Rùa đá cõng lửa",
+  "elem": "hoa",
+  "elem_en": "fire",
+  "starter": false,
+  "form": "rua_lua_1",
+  "look": "a bigger blue-grey stone turtle: a domed shell with dark plate lines and a light blue rim band, a row of red-orange-yellow flames along the shell, several tall dark charcoal hexagonal basalt columns, a cream bone skull mask with two big curved horns, a crack and a zigzag teeth line, one narrowed yellow eye in a dark socket, stubby blue-grey legs with larger orange crystal shards, cream spikes on the tail",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\rua_lua_1_game.png",
+  "cards": [
+   {
+    "id": "nguu_quyen_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hỏa Cầu",
+    "name_en": "Fireball",
+    "does": "deals solid damage (60% of attack) to the enemy; sets the enemy on fire (burn damage every turn) for 2 turns",
+    "icon": "flame"
+   },
+   {
+    "id": "nguu_quyen_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Sừng Tụ Hỏa Cầu",
+    "name_en": "Horn Fireball",
+    "does": "deals heavy damage (240% of attack) to the enemy; 30% chance to stun the enemy (it skips its turn)",
+    "icon": "sun"
+   },
+   {
+    "id": "nguu_quyen_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mai Nung Đỏ",
+    "name_en": "Red-Hot Shell",
+    "does": "when its health gets low: raises its own attack by 25% for the whole battle",
+    "icon": "rage"
+   }
+  ]
+ }
+]

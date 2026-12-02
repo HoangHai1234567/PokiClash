@@ -679,7 +679,14 @@ namespace PokiClash.Core
     // Stones: đá tiềm năng; EvoStones: đá tiến hóa (khoá "evo" trong bảng rương). Cửa hàng (Shop, 2026-11-23): Crystal đá tinh, HeroChest /
     // GoldChest Rương Tướng cũ (không còn trao), Ticket vé chọn tướng, Perk quyền lợi (id: week, month, no_ads, fund), Egg trứng capsule vào túi
     // (id: egg_<bậc>, 2026-11-23)
-    public enum RewardKind { Exp, Balls, Card, Shards, Hero, LegendCopies, Chest, Stones, EvoStones, Crystal, HeroChest, GoldChest, Ticket, Perk, Egg, Bait, Deco } // Deco: trang trí Nhà vào túi (id = mã công trình; Chợ đen đảo Casino)
+    // Deco: trang trí Nhà vào túi (id = mã công trình; Chợ đen đảo Casino); Banner: banner hồ sơ (id = mã BannerDef; mốc quà Máy Bi, mua ở cửa hàng)
+    public enum RewardKind { Exp, Balls, Card, Shards, Hero, LegendCopies, Chest, Stones, EvoStones, Crystal, HeroChest, GoldChest, Ticket, Perk, Egg, Bait, Deco, Banner }
+
+    // mốc quà Máy Bi mà banner thay quà (Pachinko.GiftAt): k = "banner", n = số bi của mốc gốc
+    public sealed class BannerGiftStep : GiftStep
+    {
+        public string banner;
+    }
 
     public sealed class Reward
     {
@@ -804,10 +811,25 @@ namespace PokiClash.Core
         // Đủ n thì nhận quà rồi sang mốc kế, phần dư chuyển sang mốc kế. Quà rương trả về để người gọi đưa vào hàng chờ mở
         // (như rương ở ô); bi và EXP cộng ngay.
 
-        public static GiftStep GiftNow(SaveData s, BalanceConfig cfg) => cfg.gifts.Count == 0 ? null : cfg.gifts[s.giftTier % cfg.gifts.Count];
+        public static GiftStep GiftNow(SaveData s, BalanceConfig cfg) => GiftAt(s, cfg, 0);
 
-        // mốc thứ i tính từ mốc đang chạy (0 = đang chạy)
-        public static GiftStep GiftAt(SaveData s, BalanceConfig cfg, int i) => cfg.gifts.Count == 0 ? null : cfg.gifts[(s.giftTier + i) % cfg.gifts.Count];
+        // mốc thứ i tính từ mốc đang chạy (0 = đang chạy). Banner mốc Máy Bi (BannerDef.machine, người dùng 2026-12-02 "thêm các mốc trong
+        // máy pachinko cho người chơi thu thập 1 vài banner tĩnh") thay quà ở mốc đầu tiên từ mốc của nó trở đi mà người chơi chưa có banner
+        // đó, mỗi mốc một banner (bản lưu cũ đã qua mốc thì nhận ở các mốc kế tiếp); số bi của mốc giữ như mốc gốc
+        public static GiftStep GiftAt(SaveData s, BalanceConfig cfg, int i)
+        {
+            if (cfg.gifts.Count == 0) return null;
+            var left = Profile.MachineLeft(s);
+            int k = 0;
+            for (int j = 0; ; j++)
+            {
+                int tier = s.giftTier + j;
+                var g = cfg.gifts[tier % cfg.gifts.Count];
+                bool banner = k < left.Count && tier + 1 >= left[k].machine;
+                if (j == i) return banner ? new BannerGiftStep { n = g.n, k = "banner", banner = left[k].id } : g;
+                if (banner) k++;
+            }
+        }
 
         // số bi của lần thả vừa rồi tính vào mốc quà: lần thả vượt mốc Huyền thoại (legend khác null) chỉ tính phần dư
         public static int GiftCredit(SaveData s, BalanceConfig cfg, int x, Reward legend) =>
@@ -830,6 +852,12 @@ namespace PokiClash.Core
 
         static Reward GiftGive(SaveData s, BalanceConfig cfg, GiftStep g)
         {
+            if (g is BannerGiftStep bg)
+            {
+                if (Profile.Grant(s, bg.banner)) return new Reward { k = RewardKind.Banner, id = bg.banner };
+                s.balls += 10; // không xảy ra (GiftAt chỉ đưa banner chưa có); phòng hờ vẫn có quà
+                return new Reward { k = RewardKind.Balls, n = 10 };
+            }
             switch (g.k)
             {
                 case "balls":
@@ -862,6 +890,7 @@ namespace PokiClash.Core
 
         // "Rương Bạc", "+10 bi", "+120 XP"
         public static string GiftName(GiftStep g) =>
-            g.k == "balls" ? Loc.F("+{0} bi", g.v) : g.k == "exp" ? $"+{g.v} XP" : ChestName(FromKey(g.k));
+            g is BannerGiftStep bg ? Loc.F("Banner {0}", Loc.T(Profile.Banner(bg.banner)?.name ?? bg.banner))
+            : g.k == "balls" ? Loc.F("+{0} bi", g.v) : g.k == "exp" ? $"+{g.v} XP" : ChestName(FromKey(g.k));
     }
 }

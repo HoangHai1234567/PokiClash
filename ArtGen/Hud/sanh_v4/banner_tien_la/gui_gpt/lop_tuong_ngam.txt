@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\lop_tuong_than.png: the BODY layer of our cactus hero (no arms, no petal crown) on flat magenta, 1536x1024. This is the exact drawing to keep.
+image 2 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\concept_a4.png: the approved banner art, for the drawing style only.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\lop_tuong_ngam.png
+If a file with that name already exists, save as lop_tuong_ngam_2.png, lop_tuong_ngam_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: redraw image 1 EXACTLY (same place, same size, same angle, every rib line, dot, thorn, leg and the same outline of the mouth opening), changing ONLY what is inside the mouth: the jaws are now CLOSED in a fierce clenched bite. The upper row and the lower row of cream-yellow pointed fangs bite together and interlock along a zigzag line across the middle of the mouth, so the teeth fill the whole mouth opening; only a few tiny dark-crimson triangles show between the fang tips. Each row is a band of pointed fangs with a dark-brown outline (like the teeth in image 1, but the two rows now meet); no gums, no tongue, no lips. The outline of the mouth opening keeps exactly the same size and shape as in image 1. Everything outside the body stays perfectly flat solid MAGENTA (#FF00FF).
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, exactly the same framing as image 1. No frame, no border.

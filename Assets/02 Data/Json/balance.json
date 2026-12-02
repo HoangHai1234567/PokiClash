@@ -1701,6 +1701,61 @@
     "kind": "piggy",
     "price": 4.99,
     "sort": 3
+   },
+   {
+    "id": "banner_luot_song",
+    "name": "Tí Tách lướt sóng",
+    "desc": "Banner động cho hồ sơ: hiện ở sảnh cạnh tên bạn và trên màn hồ sơ.",
+    "tab": "banner",
+    "kind": "banner",
+    "price": 2.99,
+    "limit": 1,
+    "sort": 60,
+    "items": [{"k": "banner", "n": 1, "h": "luot_song"}]
+   },
+   {
+    "id": "banner_mua_rong",
+    "name": "Tiểu Quỷ múa rồng",
+    "desc": "Banner động cho hồ sơ: hiện ở sảnh cạnh tên bạn và trên màn hồ sơ.",
+    "tab": "banner",
+    "kind": "banner",
+    "price": 2.99,
+    "limit": 1,
+    "sort": 61,
+    "items": [{"k": "banner", "n": 1, "h": "mua_rong"}]
+   },
+   {
+    "id": "banner_trom_ngoc",
+    "name": "Thiết Tinh trộm ngọc",
+    "desc": "Banner động cho hồ sơ: hiện ở sảnh cạnh tên bạn và trên màn hồ sơ.",
+    "tab": "banner",
+    "kind": "banner",
+    "price": 2.99,
+    "limit": 1,
+    "sort": 62,
+    "items": [{"k": "banner", "n": 1, "h": "trom_ngoc"}]
+   },
+   {
+    "id": "banner_cuoi_bo",
+    "name": "Cầu Gai cưỡi bọ",
+    "desc": "Banner động cho hồ sơ: hiện ở sảnh cạnh tên bạn và trên màn hồ sơ.",
+    "tab": "banner",
+    "kind": "banner",
+    "price": 2.99,
+    "limit": 1,
+    "sort": 63,
+    "items": [{"k": "banner", "n": 1, "h": "cuoi_bo"}]
+   },
+   {
+    "id": "banner_phi_bui",
+    "name": "Sọ Thạch phi nước đại",
+    "desc": "Banner động cho hồ sơ: hiện ở sảnh cạnh tên bạn và trên màn hồ sơ.",
+    "tab": "banner",
+    "kind": "banner",
+    "price": 2.99,
+    "limit": 1,
+    "sort": 64,
+    "items": [{"k": "banner", "n": 1, "h": "phi_bui"}]
    }
   ],
   "offers": [

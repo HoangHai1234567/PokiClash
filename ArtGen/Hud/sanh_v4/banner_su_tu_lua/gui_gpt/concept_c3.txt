@@ -1,0 +1,24 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_c2.png: our draft of this banner key art ("AURORA WHALE VOYAGE"). Redraw THIS picture with only the changes listed below.
+image 2 = C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\mau\quy_lava_1_game.png: our HERO, the little lava imp, exactly as it looks in the game. Keep this design: a small chubby LAVA IMP: one egg-shaped body (head and body in one, wider at the bottom) of deep brick red, with a lighter salmon-red belly patch whose top edge is a soft wavy line, and three small darker-red round spots on the upper left of its head; two thick curved horns of dark-brown stone with branching bright-orange lava-crack lines, growing from the top of the head; a big blazing FLAME of hair rising from the crown and back of the head, taller than the head, red outside, orange then yellow inside, with a few loose flame tongues; fierce slanted yellow eyes with thick dark-brown rims; a small straight mouth with two little white fangs pointing down; very short arms almost hidden by two HUGE blocky fists of dark-brown cracked stone (like boulder gauntlets, rounded knuckles, orange lava cracks); short stubby dark-brown stone feet with round toes. In the game it carries a tall dark-stone shield with an orange lava crack and a weapon with a long pointed bright-orange molten blade (yellow stripe) and a dark cracked-stone hilt.
+image 3 = C:\Atomik\PokiWar\Assets\03 Art\HeroCards\Resources\HeroCards\quy_lava_1.png: the same hero drawn big in our style on its collectible card. Use it to see how it looks drawn large; do not copy the pose or background.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_c3.png
+If a file with that name already exists, save as concept_c3_2.png, concept_c3_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: redraw image 1 (the key art of an animated player banner for a mobile monster-battler game) with these changes:
+- Make the imp about 1.3 times bigger, growing from its feet (feet stay on the whale's back at about y=680, the tip of its flame hair at about y=290), body centred around x=450; keep its pose, rope rein, raised lava blade with the trail of embers, and the mint-and-cream scarf streaming back.
+- Make the whale bigger and rounder: a fuller, taller body and a big round head (head at about x=780..1180, y=470..740) with the same smiling closed eye, smiling mouth line, white flipper and cream grooved belly; the puff of frosty mist from its blowhole.
+- Each aurora ribbon is ONE flat colour (mint green, teal or soft pink) with visible crayon grain; no colour blending between ribbons, no gradient. Make the ribbons wider and wavier, rippling like curtains, one passing behind the imp's head and horns.
+- Add a few slow round snowflakes, two small icebergs and snowy peaks low on the horizon (inside the window only at its bottom left), and little puffs of white steam where the imp's stone feet touch the whale.
+- Keep everything else as in image 1: the dark teal-blue night sky with crayon stars, the two white snow birds, the colours, the wobbly dark-brown ink outline and crayon texture, flat colouring with no shading.
+
+LAYOUT: landscape 1536x1024; the game shows only the window y=286..738 (full width, about 3.4:1), so the whole hero, including the tip of its flame hair, must be inside that window. The left edge (x<108) is hidden; the lower-right corner right of the slanted line from (x=1536, y=286) to (x=1137, y=738) is cut away, so nothing important there.
+
+KEEP THE HERO DESIGN: same egg-shaped brick-red body, salmon belly with the wavy edge, the three dark spots, the two dark-stone horns with orange lava cracks, the tall red-orange-yellow flame hair, the fierce yellow eyes, the two little fangs, the huge dark-stone fists and the stubby stone feet, same colours and proportions as images 2 and 3. Cute but fierce and battle-ready, not a human, not scary.
+
+STYLE: same as image 1: hand-drawn with a wobbly DARK-BROWN ink outline (about #3A2A1E), coloured with coloured pencil and wax crayon with visible grain. Flat colouring: every area ONE even colour. No shading, no shadows, no light rays, no highlights, no gloss, no glow, no gradients, no vignette.
+
+NO TEXT AT ALL: no words, letters, numbers, logos or signs.
+
+CANVAS: landscape 1536x1024. No frame, no border, no UI.

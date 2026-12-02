@@ -1,0 +1,317 @@
+project.set name=cuoi_bo fps=30
+bone.add mat_troi x=903.8 y=233.2 world=true
+bone.add may1 x=1250 y=292 world=true
+bone.add may2 x=1250 y=215 world=true
+bone.add co_ghim x=576 y=-80 world=true
+bone.add co1 parent=co_ghim x=0 y=-51 rot=90 len=48 world=true
+bone.add co2 parent=co_ghim x=230 y=-46 rot=90 len=48 world=true
+bone.add co3 parent=co_ghim x=460 y=-63 rot=90 len=48 world=true
+bone.add co4 parent=co_ghim x=690 y=-44 rot=90 len=48 world=true
+bone.add co5 parent=co_ghim x=920 y=3 rot=90 len=48 world=true
+bone.add co6 parent=co_ghim x=1152 y=25 rot=90 len=48 world=true
+bone.add bo x=441.4 y=-2.8 world=true
+bone.add bo_than parent=bo x=441.4 y=-2.8 world=true
+bone.add canh parent=bo_than x=310 y=0.8 rot=140.98 len=204.9 world=true
+bone.add chan_gan parent=bo_than x=612.8 y=9.8 rot=-7.8 len=166.5 world=true
+bone.add chan_xa parent=bo_than x=729 y=69 rot=-4.13 len=145.9 world=true
+bone.add bo_dau parent=bo_than x=601.2 y=67.2 rot=48.03 len=283.8 world=true
+bone.add mat_bo parent=bo_dau x=701.5 y=91 world=true
+bone.add cuong_dau parent=bo_dau x=784.8 y=194.3 world=true
+bone.add tuong parent=bo_than x=450 y=73.5 world=true
+bone.add than parent=tuong x=450 y=68.2 rot=90.0 len=178.8 world=true
+bone.add dinh parent=than x=450 y=235.2 world=true
+bone.add hoa_goc parent=dinh x=428 y=235.2 world=true
+bone.add hoa_l parent=hoa_goc x=428 y=235.2 rot=-179.14 len=80.0 world=true
+bone.add hoa_t parent=hoa_goc x=428 y=235.2 rot=62.68 len=57.7 world=true
+bone.add hoa_r parent=hoa_goc x=428 y=235.2 rot=14.81 len=71.6 world=true
+bone.add mieng parent=than x=461.5 y=147.9 world=true
+bone.add rang_tren parent=mieng x=461.5 y=147.9 world=true
+bone.add rang_duoi parent=mieng x=461.5 y=147.9 world=true
+bone.add vai_trai parent=than x=373.6 y=158 rot=154.88 len=85.3 world=true
+bone.add thong_long parent=vai_trai x=296.4 y=194.2 rot=147.81 len=97.6 world=true
+bone.add vai_phai parent=than x=539 y=135.2 rot=-6.33 len=49.9 world=true
+bone.add cuong_tay parent=vai_phai x=583.9 y=131.2 world=true
+bone.add la0 x=0 y=0
+bone.add la1 x=0 y=0
+bone.add la2 x=0 y=0
+bone.add la3 x=0 y=0
+bone.add la4 x=0 y=0
+bone.add la5 x=0 y=0
+bone.add la6 x=0 y=0
+bone.add la7 x=0 y=0
+bone.add la8 x=0 y=0
+bone.add la9 x=0 y=0
+bone.add cv0 x=0 y=0
+bone.add cv1 x=0 y=0
+bone.add cv2 x=0 y=0
+bone.add cv3 x=0 y=0
+bone.add cv4 x=0 y=0
+bone.add cv5 x=0 y=0
+bone.add bu0 x=0 y=0
+bone.add bu1 x=0 y=0
+bone.add bu2 x=0 y=0
+bone.add bu3 x=0 y=0
+bone.add bu4 x=0 y=0
+bone.add bu5 x=0 y=0
+bone.add bu6 x=0 y=0
+bone.add bu7 x=0 y=0
+bone.add nb0 x=0 y=0
+bone.add nb1 x=0 y=0
+bone.add nb2 x=0 y=0
+bone.add nb3 x=0 y=0
+bone.add nb4 x=0 y=0
+bone.add nb5 x=0 y=0
+bone.add nb6 x=0 y=0
+bone.add nb7 x=0 y=0
+bone.add nl0 x=0 y=0
+bone.add nl1 x=0 y=0
+bone.add nl2 x=0 y=0
+bone.add nl3 x=0 y=0
+part.add troi path=images/troi.png at=0,0 canvas=1152,339 origin=0,339 bone=root
+image.add mat_troi path=images/mat_troi.png
+slot.add mat_troi bone=mat_troi
+att.region mat_troi mat_troi image=mat_troi
+image.add may path=images/may.png
+slot.add may2 bone=may2
+att.region may2 may image=may sx=-0.62 sy=0.62
+slot.add may1 bone=may1
+att.region may1 may image=may sx=0.92 sy=0.92
+part.add co path=images/co.png at=0,251 canvas=1152,339 origin=0,339 bone=co_ghim
+att.mesh co co from=co edge=40 inner=70 maxVerts=220
+image.add fx_bui_1 path=images/fx_bui_1.png
+image.add fx_bui_2 path=images/fx_bui_2.png
+image.add fx_bui_3 path=images/fx_bui_3.png
+image.add fx_bui_4 path=images/fx_bui_4.png
+image.add fx_la_cam path=images/fx_la_cam.png
+image.add fx_la_do path=images/fx_la_do.png
+image.add fx_la_vang path=images/fx_la_vang.png
+image.add fx_la_nghieng path=images/fx_la_nghieng.png
+image.add fx_canh_1 path=images/fx_canh_1.png
+image.add fx_canh_2 path=images/fx_canh_2.png
+image.add fx_canh_3 path=images/fx_canh_3.png
+image.add fx_canh_4 path=images/fx_canh_4.png
+slot.add bu0 bone=bu0
+att.region bu0 bui_1 image=fx_bui_1 use=false
+att.region bu0 bui_2 image=fx_bui_2 use=false
+att.region bu0 bui_3 image=fx_bui_3 use=false
+att.region bu0 bui_4 image=fx_bui_4 use=false
+slot.add bu1 bone=bu1
+att.region bu1 bui_1 image=fx_bui_1 use=false
+att.region bu1 bui_2 image=fx_bui_2 use=false
+att.region bu1 bui_3 image=fx_bui_3 use=false
+att.region bu1 bui_4 image=fx_bui_4 use=false
+slot.add bu2 bone=bu2
+att.region bu2 bui_1 image=fx_bui_1 use=false
+att.region bu2 bui_2 image=fx_bui_2 use=false
+att.region bu2 bui_3 image=fx_bui_3 use=false
+att.region bu2 bui_4 image=fx_bui_4 use=false
+slot.add bu3 bone=bu3
+att.region bu3 bui_1 image=fx_bui_1 use=false
+att.region bu3 bui_2 image=fx_bui_2 use=false
+att.region bu3 bui_3 image=fx_bui_3 use=false
+att.region bu3 bui_4 image=fx_bui_4 use=false
+slot.add bu4 bone=bu4
+att.region bu4 bui_1 image=fx_bui_1 use=false
+att.region bu4 bui_2 image=fx_bui_2 use=false
+att.region bu4 bui_3 image=fx_bui_3 use=false
+att.region bu4 bui_4 image=fx_bui_4 use=false
+slot.add bu5 bone=bu5
+att.region bu5 bui_1 image=fx_bui_1 use=false
+att.region bu5 bui_2 image=fx_bui_2 use=false
+att.region bu5 bui_3 image=fx_bui_3 use=false
+att.region bu5 bui_4 image=fx_bui_4 use=false
+slot.add bu6 bone=bu6
+att.region bu6 bui_1 image=fx_bui_1 use=false
+att.region bu6 bui_2 image=fx_bui_2 use=false
+att.region bu6 bui_3 image=fx_bui_3 use=false
+att.region bu6 bui_4 image=fx_bui_4 use=false
+slot.add bu7 bone=bu7
+att.region bu7 bui_1 image=fx_bui_1 use=false
+att.region bu7 bui_2 image=fx_bui_2 use=false
+att.region bu7 bui_3 image=fx_bui_3 use=false
+att.region bu7 bui_4 image=fx_bui_4 use=false
+slot.add nb0 bone=nb0
+att.region nb0 bui_1 image=fx_bui_1 use=false
+att.region nb0 bui_2 image=fx_bui_2 use=false
+att.region nb0 bui_3 image=fx_bui_3 use=false
+att.region nb0 bui_4 image=fx_bui_4 use=false
+slot.add nb1 bone=nb1
+att.region nb1 bui_1 image=fx_bui_1 use=false
+att.region nb1 bui_2 image=fx_bui_2 use=false
+att.region nb1 bui_3 image=fx_bui_3 use=false
+att.region nb1 bui_4 image=fx_bui_4 use=false
+slot.add nb2 bone=nb2
+att.region nb2 bui_1 image=fx_bui_1 use=false
+att.region nb2 bui_2 image=fx_bui_2 use=false
+att.region nb2 bui_3 image=fx_bui_3 use=false
+att.region nb2 bui_4 image=fx_bui_4 use=false
+slot.add nb3 bone=nb3
+att.region nb3 bui_1 image=fx_bui_1 use=false
+att.region nb3 bui_2 image=fx_bui_2 use=false
+att.region nb3 bui_3 image=fx_bui_3 use=false
+att.region nb3 bui_4 image=fx_bui_4 use=false
+slot.add nb4 bone=nb4
+att.region nb4 bui_1 image=fx_bui_1 use=false
+att.region nb4 bui_2 image=fx_bui_2 use=false
+att.region nb4 bui_3 image=fx_bui_3 use=false
+att.region nb4 bui_4 image=fx_bui_4 use=false
+slot.add nb5 bone=nb5
+att.region nb5 bui_1 image=fx_bui_1 use=false
+att.region nb5 bui_2 image=fx_bui_2 use=false
+att.region nb5 bui_3 image=fx_bui_3 use=false
+att.region nb5 bui_4 image=fx_bui_4 use=false
+slot.add nb6 bone=nb6
+att.region nb6 bui_1 image=fx_bui_1 use=false
+att.region nb6 bui_2 image=fx_bui_2 use=false
+att.region nb6 bui_3 image=fx_bui_3 use=false
+att.region nb6 bui_4 image=fx_bui_4 use=false
+slot.add nb7 bone=nb7
+att.region nb7 bui_1 image=fx_bui_1 use=false
+att.region nb7 bui_2 image=fx_bui_2 use=false
+att.region nb7 bui_3 image=fx_bui_3 use=false
+att.region nb7 bui_4 image=fx_bui_4 use=false
+part.add canh path=images/canh.png at=146,202 canvas=1152,339 origin=0,339 bone=canh
+part.add bo_than path=images/bo_than.png at=148,219 canvas=1152,339 origin=0,339 bone=bo_than
+part.add nguc path=images/nguc.png at=586,261 canvas=1152,339 origin=0,339 bone=bo_than
+part.add chan_xa path=images/chan_xa.png at=725,213 canvas=1152,339 origin=0,339 bone=chan_xa
+part.add chan_gan path=images/chan_gan.png at=608,276 canvas=1152,339 origin=0,339 bone=chan_gan
+part.add bo_dau path=images/bo_dau.png at=560,42 canvas=1152,339 origin=0,339 bone=bo_dau
+part.add mi_bo_1 path=images/mi_bo_1.png at=674,230 canvas=1152,339 origin=0,339 bone=mat_bo slot=mi_bo
+part.add mi_bo_2 path=images/mi_bo_2.png at=674,230 canvas=1152,339 origin=0,339 bone=mat_bo slot=mi_bo
+part.add mi_bo_3 path=images/mi_bo_3.png at=671,222 canvas=1152,339 origin=0,339 bone=mat_bo slot=mi_bo
+slot.set mi_bo att=-
+part.add cuong path=images/cuong.png at=519,109 canvas=1152,339 origin=0,339 bone=cuong_tay
+att.mesh cuong cuong from=cuong edge=14 inner=26 maxVerts=120
+slot.add la0 bone=la0
+att.region la0 la_cam image=fx_la_cam use=false
+att.region la0 la_do image=fx_la_do use=false
+att.region la0 la_vang image=fx_la_vang use=false
+att.region la0 la_nghieng image=fx_la_nghieng use=false
+slot.add la1 bone=la1
+att.region la1 la_cam image=fx_la_cam use=false
+att.region la1 la_do image=fx_la_do use=false
+att.region la1 la_vang image=fx_la_vang use=false
+att.region la1 la_nghieng image=fx_la_nghieng use=false
+slot.add la2 bone=la2
+att.region la2 la_cam image=fx_la_cam use=false
+att.region la2 la_do image=fx_la_do use=false
+att.region la2 la_vang image=fx_la_vang use=false
+att.region la2 la_nghieng image=fx_la_nghieng use=false
+slot.add la3 bone=la3
+att.region la3 la_cam image=fx_la_cam use=false
+att.region la3 la_do image=fx_la_do use=false
+att.region la3 la_vang image=fx_la_vang use=false
+att.region la3 la_nghieng image=fx_la_nghieng use=false
+slot.add la4 bone=la4
+att.region la4 la_cam image=fx_la_cam use=false
+att.region la4 la_do image=fx_la_do use=false
+att.region la4 la_vang image=fx_la_vang use=false
+att.region la4 la_nghieng image=fx_la_nghieng use=false
+part.add thong_long path=images/thong_long.png at=119,41 canvas=1152,339 origin=0,339 bone=thong_long
+part.add hoa path=images/hoa.png at=343,48 canvas=1152,339 origin=0,339 bone=hoa_goc
+att.mesh hoa hoa from=hoa edge=12 inner=20 maxVerts=140
+part.add long_mieng path=images/long_mieng.png at=398,138 canvas=1152,339 origin=0,339 bone=mieng
+part.add rang_tren path=images/rang_tren.png at=401,106 canvas=1152,339 origin=0,339 bone=rang_tren
+part.add rang_duoi path=images/rang_duoi.png at=401,187 canvas=1152,339 origin=0,339 bone=rang_duoi
+part.add mieng_ngam path=images/mieng_ngam.png at=398,138 canvas=1152,339 origin=0,339 bone=mieng
+slot.set mieng_ngam att=-
+part.add tuong_than path=images/tuong_than.png at=345,86 canvas=1152,339 origin=0,339 bone=than
+part.add tay_trai path=images/tay_trai.png at=268,113 canvas=1152,339 origin=0,339 bone=vai_trai
+part.add tay_phai path=images/tay_phai.png at=523,171 canvas=1152,339 origin=0,339 bone=vai_phai
+slot.add la5 bone=la5
+att.region la5 la_cam image=fx_la_cam use=false
+att.region la5 la_do image=fx_la_do use=false
+att.region la5 la_vang image=fx_la_vang use=false
+att.region la5 la_nghieng image=fx_la_nghieng use=false
+slot.add la6 bone=la6
+att.region la6 la_cam image=fx_la_cam use=false
+att.region la6 la_do image=fx_la_do use=false
+att.region la6 la_vang image=fx_la_vang use=false
+att.region la6 la_nghieng image=fx_la_nghieng use=false
+slot.add la7 bone=la7
+att.region la7 la_cam image=fx_la_cam use=false
+att.region la7 la_do image=fx_la_do use=false
+att.region la7 la_vang image=fx_la_vang use=false
+att.region la7 la_nghieng image=fx_la_nghieng use=false
+slot.add la8 bone=la8
+att.region la8 la_cam image=fx_la_cam use=false
+att.region la8 la_do image=fx_la_do use=false
+att.region la8 la_vang image=fx_la_vang use=false
+att.region la8 la_nghieng image=fx_la_nghieng use=false
+slot.add la9 bone=la9
+att.region la9 la_cam image=fx_la_cam use=false
+att.region la9 la_do image=fx_la_do use=false
+att.region la9 la_vang image=fx_la_vang use=false
+att.region la9 la_nghieng image=fx_la_nghieng use=false
+slot.add cv0 bone=cv0
+att.region cv0 canh_1 image=fx_canh_1 use=false
+att.region cv0 canh_2 image=fx_canh_2 use=false
+att.region cv0 canh_3 image=fx_canh_3 use=false
+att.region cv0 canh_4 image=fx_canh_4 use=false
+slot.add cv1 bone=cv1
+att.region cv1 canh_1 image=fx_canh_1 use=false
+att.region cv1 canh_2 image=fx_canh_2 use=false
+att.region cv1 canh_3 image=fx_canh_3 use=false
+att.region cv1 canh_4 image=fx_canh_4 use=false
+slot.add cv2 bone=cv2
+att.region cv2 canh_1 image=fx_canh_1 use=false
+att.region cv2 canh_2 image=fx_canh_2 use=false
+att.region cv2 canh_3 image=fx_canh_3 use=false
+att.region cv2 canh_4 image=fx_canh_4 use=false
+slot.add cv3 bone=cv3
+att.region cv3 canh_1 image=fx_canh_1 use=false
+att.region cv3 canh_2 image=fx_canh_2 use=false
+att.region cv3 canh_3 image=fx_canh_3 use=false
+att.region cv3 canh_4 image=fx_canh_4 use=false
+slot.add cv4 bone=cv4
+att.region cv4 canh_1 image=fx_canh_1 use=false
+att.region cv4 canh_2 image=fx_canh_2 use=false
+att.region cv4 canh_3 image=fx_canh_3 use=false
+att.region cv4 canh_4 image=fx_canh_4 use=false
+slot.add cv5 bone=cv5
+att.region cv5 canh_1 image=fx_canh_1 use=false
+att.region cv5 canh_2 image=fx_canh_2 use=false
+att.region cv5 canh_3 image=fx_canh_3 use=false
+att.region cv5 canh_4 image=fx_canh_4 use=false
+slot.add nl0 bone=nl0
+att.region nl0 la_cam image=fx_la_cam use=false
+att.region nl0 la_do image=fx_la_do use=false
+att.region nl0 la_vang image=fx_la_vang use=false
+att.region nl0 la_nghieng image=fx_la_nghieng use=false
+att.region nl0 canh_1 image=fx_canh_1 use=false
+att.region nl0 canh_2 image=fx_canh_2 use=false
+att.region nl0 canh_3 image=fx_canh_3 use=false
+att.region nl0 canh_4 image=fx_canh_4 use=false
+slot.add nl1 bone=nl1
+att.region nl1 la_cam image=fx_la_cam use=false
+att.region nl1 la_do image=fx_la_do use=false
+att.region nl1 la_vang image=fx_la_vang use=false
+att.region nl1 la_nghieng image=fx_la_nghieng use=false
+att.region nl1 canh_1 image=fx_canh_1 use=false
+att.region nl1 canh_2 image=fx_canh_2 use=false
+att.region nl1 canh_3 image=fx_canh_3 use=false
+att.region nl1 canh_4 image=fx_canh_4 use=false
+slot.add nl2 bone=nl2
+att.region nl2 la_cam image=fx_la_cam use=false
+att.region nl2 la_do image=fx_la_do use=false
+att.region nl2 la_vang image=fx_la_vang use=false
+att.region nl2 la_nghieng image=fx_la_nghieng use=false
+att.region nl2 canh_1 image=fx_canh_1 use=false
+att.region nl2 canh_2 image=fx_canh_2 use=false
+att.region nl2 canh_3 image=fx_canh_3 use=false
+att.region nl2 canh_4 image=fx_canh_4 use=false
+slot.add nl3 bone=nl3
+att.region nl3 la_cam image=fx_la_cam use=false
+att.region nl3 la_do image=fx_la_do use=false
+att.region nl3 la_vang image=fx_la_vang use=false
+att.region nl3 la_nghieng image=fx_la_nghieng use=false
+att.region nl3 canh_1 image=fx_canh_1 use=false
+att.region nl3 canh_2 image=fx_canh_2 use=false
+att.region nl3 canh_3 image=fx_canh_3 use=false
+att.region nl3 canh_4 image=fx_canh_4 use=false
+att.weights co co bones=co_ghim,co1,co2,co3,co4,co5,co6 mode=euclid max=3
+att.weight co co bone=co_ghim w=1 near=0,-131,160 mode=set
+att.weight co co bone=co_ghim w=1 near=1152,-55,160 mode=set
+att.weights cuong cuong bones=cuong_tay,cuong_dau mode=euclid max=2
+att.weights.smooth cuong cuong iterations=2
+att.weights hoa hoa bones=hoa_goc,hoa_l,hoa_t,hoa_r mode=geodesic max=3

@@ -113,13 +113,23 @@ namespace PokiClash
             return iconMap.TryGetValue("star", out s) ? s : null;
         }
 
-        // Tranh thẻ chung (ArtGen/Cards, GD_Claude/36): ảnh gen "tranh_<mã thẻ>" (03 Art/Cards) nếu có, không thì null để thẻ giữ ô tròn
-        // + icon (thẻ riêng tướng, boss, quái chưa có tranh). Không cảnh báo: thiếu tranh là chuyện thường.
+        // Tranh thẻ (ArtGen/Cards, GD_Claude/36): ảnh gen "tranh_<mã thẻ>" (03 Art/Cards) nếu có, không thì null để thẻ giữ ô tròn + icon
+        // (boss, quái chưa có tranh). Không cảnh báo: thiếu tranh là chuyện thường. Tranh thẻ riêng của tướng ngoài dòng khởi đầu
+        // (ArtGen/Cards/rieng, 2026-12-02) nằm trong gói tải sau của tướng: gói chưa nạp thì xin nạp và tạm trả null (UiCard nghe
+        // ContentPacks.Changed rồi thay tranh khi gói sẵn).
         public Sprite CardArt(string cardId)
         {
             Index();
             if (string.IsNullOrEmpty(cardId)) return null;
-            return artMap.TryGetValue("tranh_" + cardId, out var s) ? s : null;
+            string name = "tranh_" + cardId;
+            if (artMap.TryGetValue(name, out var s)) return s;
+            if (packMap.TryGetValue(name, out var elem))
+            {
+                s = PokiClash.Game.ContentPacks.Get<Sprite>(name);
+                if (s) return s;
+                PokiClash.Game.ContentPacks.Request(elem);
+            }
+            return null;
         }
 
         void Warn(string name, string what)

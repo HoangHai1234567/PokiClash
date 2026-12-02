@@ -1,5 +1,56 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &86407920196775494
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 369856240793940012}
+  - component: {fileID: 901755991821387843}
+  m_Layer: 5
+  m_Name: mat_na_sang
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &369856240793940012
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86407920196775494}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7530495651259654595}
+  m_Father: {fileID: 4209348801335835124}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &901755991821387843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 86407920196775494}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding: {x: 6, y: 10, z: 12, w: 6}
+  m_Softness: {x: 0, y: 0}
 --- !u!1 &128070310049001646
 GameObject:
   m_ObjectHideFlags: 0
@@ -105,7 +156,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 4209348801335835124}
+  m_Father: {fileID: 369856240793940012}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
@@ -449,7 +500,6 @@ GameObject:
   - component: {fileID: 4209348801335835124}
   - component: {fileID: 4392093317630232421}
   - component: {fileID: 5751350512649469894}
-  - component: {fileID: 2280614656977895116}
   - component: {fileID: 5339551882710513135}
   m_Layer: 5
   m_Name: The
@@ -478,7 +528,7 @@ RectTransform:
   - {fileID: 1190955827535752592}
   - {fileID: 1634302860900310476}
   - {fileID: 2156676717073525107}
-  - {fileID: 7530495651259654595}
+  - {fileID: 369856240793940012}
   - {fileID: 3473242423061889712}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -525,20 +575,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1.1
---- !u!114 &2280614656977895116
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2516164889670191201}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Padding: {x: 6, y: 10, z: 12, w: 6}
-  m_Softness: {x: 0, y: 0}
 --- !u!114 &5339551882710513135
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -567,7 +603,7 @@ MonoBehaviour:
     rarity: {fileID: 8580027113918538336}
     costText: {fileID: 6511707789226563889}
     lockText: {fileID: 3117455963504059484}
-    mask: {fileID: 2280614656977895116}
+    mask: {fileID: 901755991821387843}
 --- !u!1 &4695191783252030436
 GameObject:
   m_ObjectHideFlags: 0
@@ -601,11 +637,11 @@ RectTransform:
   - {fileID: 365367433054323227}
   m_Father: {fileID: 4209348801335835124}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 1}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 24, y: -208}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: -12}
   m_SizeDelta: {x: 80, y: 52}
-  m_Pivot: {x: 1, y: 0.5}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3767660914362359837
 CanvasRenderer:
   m_ObjectHideFlags: 0

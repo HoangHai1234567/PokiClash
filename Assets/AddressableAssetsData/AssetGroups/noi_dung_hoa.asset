@@ -27,14 +27,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0ec8c8ef3a8ad004dbbe6efca42c3d47
+    m_Address: tranh_hong_lien_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1228fa88f30a9744ea77367decc878d4
     m_Address: hoa_nhan_1
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 134858d4d5d69e549a6af99d42fe5094
+    m_Address: tranh_hoa_tinh_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 160da67859ca88b41b11286d30466920
     m_Address: nham_than_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 18d47c3cfd16e49458abd284a446332c
+    m_Address: tranh_giap_long_skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -57,8 +75,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 31cd68a40f36919489ea090d391d1595
+    m_Address: tranh_giap_long_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 33b4d71548e8b5146a497605c0cab411
     m_Address: goc_13_atlas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 347f3dadd86ca4b40981c52979f0e56b
+    m_Address: tranh_huyen_viem_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 350db450e657926419bd617081fc96aa
+    m_Address: tranh_hong_lien_skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -71,6 +107,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 3a13388671121414c9c7f2c0064f8df0
     m_Address: kim_su_2_tt_ten_lua
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3c32d1d1b069c5f4983b4673203f5654
+    m_Address: tranh_hoa_tinh_skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -99,6 +141,12 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4968656ff8a10ec4aa2c1d2d0e7c3472
+    m_Address: tranh_nguu_quyen_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 4e3bac0ac1800b845be28f660d453c48
     m_Address: kim_su_1_tt_ten
     m_ReadOnly: 0
@@ -107,6 +155,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 55e3882f9b322cc47a55d9f3ae9c7470
     m_Address: battle_hoa_c06
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 5761f407839ca1c4fa61092307a7ac9d
+    m_Address: tranh_lan_hoa_pas
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -135,8 +189,26 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d0097ff622017f42b52e12e035b89d0
+    m_Address: tranh_kim_su_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6d9a5807b65c678498b9253fd2ff9848
+    m_Address: tranh_giap_long_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 6e57de06c04fc6c48a8cc3c67cf56598
     m_Address: land_hoa
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6eae4d926efe5c6429222bbc42aaa652
+    m_Address: tranh_hoa_nhan_pas
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -153,6 +225,18 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8418fd5d6da2d444dbdd9628eb86e6f5
+    m_Address: tranh_hoa_tinh_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8488bcc35b51d4e44af26876ee719d45
+    m_Address: tranh_hoa_nhan_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 86b536e34da55e349aca3754ecc86b0d
     m_Address: hoa_ho_1
     m_ReadOnly: 0
@@ -161,6 +245,12 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 875e2f07574be1940bdfb068d711c588
     m_Address: kim_su_1_tt_ten_lua
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88655a9bf6ccb7648bcc89dcc6faf3af
+    m_Address: tranh_kim_su_skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -183,14 +273,50 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a406c3a2acb43894480d54f961c192a6
+    m_Address: tranh_nham_than_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: a49c4ceb1a6bd4e4d82f7f97036dc33a
     m_Address: quy_dao_1
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a6b925c1deb7ba84c9b227825587fd75
+    m_Address: tranh_nguu_quyen_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a81edaa9fc0bd9445bc202bfdf2d2383
+    m_Address: tranh_nham_than_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad5db786b9278b24e9e42ed0c50401ab
     m_Address: phap_lua_1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ada589a844bddba4e984bcc6af3f09a9
+    m_Address: tranh_kim_su_pas
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: adb3563cd6791244ebd2d4168dd3c0fe
+    m_Address: tranh_hoa_nhan_skill
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b955d9ed553ac754d991b2098e833c9d
+    m_Address: tranh_huyen_viem_pas
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -219,14 +345,32 @@ MonoBehaviour:
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cabd13a1a83b7db4fbd1d201829b7ce8
+    m_Address: tranh_nguu_quyen_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: cb08edc5508cefc438a670ac4e84be6b
     m_Address: rua_lua_non
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cf040a2acb150f74a9b4277a98e290b7
+    m_Address: tranh_lan_hoa_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d322e1a619529df4592fc50d0e3eb51c
     m_Address: goc_13
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d450c50a7f6e30349bdcc0b9675e873b
+    m_Address: tranh_lan_hoa_skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa
@@ -263,6 +407,24 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: e67fe40bab34844458ccbc8291303f9d
     m_Address: quai_hoa
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e8a76587e7c20d449bc641ae1026b2cb
+    m_Address: tranh_hong_lien_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f38acbcf785abe746a6f9acc789fc635
+    m_Address: tranh_huyen_viem_ult
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - pack_hoa
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f6ef61ffe4225534184338aa4f830239
+    m_Address: tranh_nham_than_skill
     m_ReadOnly: 0
     m_SerializedLabels:
     - pack_hoa

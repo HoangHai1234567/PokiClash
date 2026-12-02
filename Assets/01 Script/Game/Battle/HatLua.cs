@@ -49,6 +49,7 @@ namespace PokiClash
             public Color color;
             public Vector2 pos;
             public int fill; // 0 thường; 1 nửa trên (Vertical, gốc trên); 2 nửa dưới
+            public float fillK; // fill ≠ 0: phần ảnh hiện tính từ gốc (0: nửa, như cũ). HatGiao.cs: giáo găm chỉ còn cán + tua thò ra
             public bool flip; // lật ngang ảnh (HatSat.cs: tinh thể của rig khi tướng quay trái)
         }
 
@@ -405,7 +406,7 @@ namespace PokiClash
                     if (img.type != Image.Type.Filled) img.type = Image.Type.Filled;
                     img.fillMethod = Image.FillMethod.Vertical;
                     img.fillOrigin = it.fill == 1 ? (int)Image.OriginVertical.Top : (int)Image.OriginVertical.Bottom;
-                    img.fillAmount = 0.5f;
+                    img.fillAmount = it.fillK > 0 ? it.fillK : 0.5f;
                 }
                 img.enabled = true;
                 var rt = img.rectTransform;
@@ -533,9 +534,9 @@ namespace PokiClash
         }
 
         void Put(List<Item> buf, int g, float layer, Sprite s, Color c, Vector2 pos, float size, float stretch = 1, float ang = 0,
-            float alpha = 1, int fill = 0, bool flip = false) =>
+            float alpha = 1, int fill = 0, bool flip = false, float fillK = 0) =>
             buf.Add(new Item { group = g, layer = layer, sprite = s, color = c, pos = pos, w = size * stretch, h = size, ang = ang, alpha = alpha, fill = fill,
-                flip = flip });
+                flip = flip, fillK = fillK });
 
         // ---------- vật liệu ----------
         static void Radii(float k, float r, float heat, float[] o)

@@ -1,0 +1,17 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\to_icon_d.png: our matching set of lobby icons (on a magenta background). Draw the new icon in exactly this style: same outline thickness, same crayon grain, same simple flat colouring.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\sao_cap.png
+If a file with that name already exists, save as sao_cap_2.png, sao_cap_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw ONE game icon: the PLAYER LEVEL STAR shown at the left end of the experience bar of a mobile game lobby. The game prints the level number (up to three digits) in white on top of it, so the middle must stay plain.
+
+THE ICON: a big, chunky, plump FIVE-POINT STAR with softly rounded tips, seen straight from the front: a rich PURPLE star (about #8B4FD8) with a slightly lighter purple inner star inset inside it (about #A877EE), following the same shape, leaving a wide plain area in the middle for the number. Nothing else: no number, no letters, no face, no sparkles, no ribbon, no gems.
+
+STYLE: exactly like image 1: hand-drawn with an ink pen, a wobbly DARK-BROWN outline (about #3A2A1E), bold on the silhouette (about 22 px at this size), a thin inner line; colours laid in with coloured pencil and wax crayon so a light crayon grain shows, but every area stays ONE even colour. No shading, no shadows, no highlights, no gloss, no glow, no gradients. No white sticker border around it: the outline is the outer edge.
+
+LAYOUT: square canvas 1024x1024, the star centred and filling about 80 percent of the canvas, not touching the edges.
+
+BACKGROUND: perfectly flat solid MAGENTA (#FF00FF) everywhere outside the star: no texture, no shadow, no gradient. Never use that magenta inside the star.
+
+CANVAS: square 1024x1024. No frame, no border, no text.

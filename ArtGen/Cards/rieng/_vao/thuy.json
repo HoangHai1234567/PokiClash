@@ -1,0 +1,412 @@
+[
+ {
+  "hero_id": "thach_giai",
+  "name": "Thạch Giải",
+  "name_en": "Hermirock",
+  "title": "Cua ẩn sĩ nhà đá",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "thach_giai_1",
+  "look": "a chubby round green frog sitting squat: bright grass-green skin with darker green round spots on the back, a cream belly and throat, big bulging yellow eyes with black pupils under angry slanted lids, two dot nostrils, a wide mouth line with a long red two-lobed tongue hanging down over the belly, four stubby legs with round-tipped toes, no tail",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\thach_giai_1_game.png",
+  "cards": [
+   {
+    "id": "thach_giai_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Bọt Nước",
+    "name_en": "Bubble Spray",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "bubble"
+   },
+   {
+    "id": "thach_giai_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Đá Ngầm Trồi",
+    "name_en": "Rising Reef",
+    "does": "deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "rock"
+   },
+   {
+    "id": "thach_giai_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vũng Triều",
+    "name_en": "Tide Pool",
+    "does": "at the start of each turn: heals itself 6% of max health",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "ca_den",
+  "name": "Hải Đăng",
+  "name_en": "Beaconfin",
+  "title": "Cá đèn lồng vực sâu",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "ca_den_2",
+  "look": "a bigger, wider blue anglerfish monster on two stubby legs with cream claws: royal blue body with darker spots, a tall spiky periwinkle dorsal fin, small spikes along the curled tail, a side fin, a huge cream lower jaw with a row of upward cream fangs, cream eyes with dark pupils under a heavy angry brow, and a forehead stalk ending in an orange-yellow lantern bulb with a spiky blue cap",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ca_den_2_game.png",
+  "cards": [
+   {
+    "id": "ca_den_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Vòi Nước",
+    "name_en": "Water Jet",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "wave"
+   },
+   {
+    "id": "ca_den_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Thủy Pháo",
+    "name_en": "Water Cannon",
+    "does": "deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "bubble"
+   },
+   {
+    "id": "ca_den_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vụng San Hô",
+    "name_en": "Coral Cove",
+    "does": "at the start of each turn: heals itself 6% of max health",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "ti_tach",
+  "name": "Tí Tách",
+  "name_en": "Pitterpunch",
+  "title": "Võ sĩ giọt mưa",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": true,
+  "form": "ti_tach_1",
+  "look": "a round cyan-blue water slime: a soft, slightly lopsided dome of jelly, no limbs, no mouth, white oval eyes with thick dark-blue rims and no pupils, soft blue blush marks under the eyes, a cluster of pale blue round spots on the lower left side, two small floating water bubbles above its head",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ti_tach_1_game.png",
+  "cards": [
+   {
+    "id": "ti_tach_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Súng Nước",
+    "name_en": "Squirt Gun",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "drop"
+   },
+   {
+    "id": "ti_tach_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Mưa Rào",
+    "name_en": "Downpour",
+    "does": "deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "wave"
+   },
+   {
+    "id": "ti_tach_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Mưa Đầu Mùa",
+    "name_en": "First Rain",
+    "does": "at the start of each turn: heals itself 7% of max health",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "hai_long",
+  "name": "Hải Long Tam Thủ",
+  "name_en": "Trihydrake",
+  "title": "Rồng biển nhiều đầu",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "hai_long_2",
+  "look": "a sea dragon, head and long serpent neck: jade green skin, long yellow-orange horns swept back, pointed ear fins, a flame-shaped coral-red mane and coral frills down the neck, an orange eye under a heavy brow ridge, a long snout with a cream lip line, open jaws with sharp cream fangs and a pink inside, long cream whiskers drooping from the mouth corner, cream segmented belly scales; no arms visible",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\hai_long_2_game.png",
+  "cards": [
+   {
+    "id": "hai_long_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hải Long Phun",
+    "name_en": "Hydrake Spout",
+    "does": "deals solid damage (140% of attack) to the enemy; 30% chance to stun the enemy (it skips its turn)",
+    "icon": "wave"
+   },
+   {
+    "id": "hai_long_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Hải Long Gầm",
+    "name_en": "Hydrake Roar",
+    "does": "deals huge damage (300% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "rage"
+   },
+   {
+    "id": "hai_long_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Vảy Ngọc",
+    "name_en": "Jade Scales",
+    "does": "at the start of each turn: gains a shield worth 5% of max health; gains 6 mana",
+    "icon": "shield"
+   }
+  ]
+ },
+ {
+  "hero_id": "han_ngac",
+  "name": "Hàn Ngạc Vương",
+  "name_en": "Glaciator Rex",
+  "title": "Cá sấu băng vực sâu",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "han_ngac_2",
+  "look": "a royal blue sea serpent with a long arched neck and coiled body: a hooked black beak, a narrowed orange eye with a slit pupil, big curved black horns with grey bands, small fin ears, three peach-orange scallop shells on its back, a long cream segmented belly, big ragged teal-aqua fins with dark blue rays, long finned limbs with cream oval spots instead of legs or arms",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\han_ngac_2_game.png",
+  "cards": [
+   {
+    "id": "han_ngac_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Hàn Phong",
+    "name_en": "Frost Gale",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "wind"
+   },
+   {
+    "id": "han_ngac_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cọc Băng",
+    "name_en": "Ice Pillar",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "crack"
+   },
+   {
+    "id": "han_ngac_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Hàm Băng",
+    "name_en": "Frost Jaws",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "fang"
+   }
+  ]
+ },
+ {
+  "hero_id": "ha_ba",
+  "name": "Sò Ngoạm",
+  "name_en": "Clamchomp",
+  "title": "Sò đột biến lưỡi dài",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "ha_ba_2",
+  "look": "a bigger round spiky clam monster with no limbs: deep navy upper shell with teal stripes, orange cone spikes with red tips, four cream barnacles, a red zigzag crack across the shell, angry yellow eyes with slit pupils under thick dark brows, wavy orange lip rims, a gaping mouth with big cream fangs, a dark navy inside and a flat pink tongue, a lavender lower shell with purple ribs, a light blue drool drop",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\ha_ba_2_game.png",
+  "cards": [
+   {
+    "id": "ha_ba_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Phụt Ngọc",
+    "name_en": "Pearl Spit",
+    "does": "deals solid damage (100% of attack) to the enemy; lowers the enemy's attack by 15% for 1 turn",
+    "icon": "drop"
+   },
+   {
+    "id": "ha_ba_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Lưỡi Quật",
+    "name_en": "Tongue Lash",
+    "does": "deals heavy damage (200% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "wave"
+   },
+   {
+    "id": "ha_ba_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Hồn Nước",
+    "name_en": "Water Soul",
+    "does": "at the start of each turn: heals itself 6% of max health",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "so_ngoc",
+  "name": "Bát Trảo",
+  "name_en": "Octoclutch",
+  "title": "Bạch tuộc quái vật gọi bầy",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "so_ngoc_2",
+  "look": "a bigger red-orange octopus: a big round head with darker red spots, three dark red horn-like spikes on top, a jagged scar across one spot, one big yellow eye with a horizontal black bar pupil under a heavy dark red eyelid that half closes it, a small ring beside the eye, thick curled tentacles bunched under the head with cream undersides and pink-ringed suckers; no visible mouth",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\so_ngoc_2_game.png",
+  "cards": [
+   {
+    "id": "so_ngoc_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Bóng Mực",
+    "name_en": "Ink Bomb",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "bubble"
+   },
+   {
+    "id": "so_ngoc_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Gọi Bầy",
+    "name_en": "Call the Swarm",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "fang"
+   },
+   {
+    "id": "so_ngoc_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Túi Mực",
+    "name_en": "Ink Sac",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "moon"
+   }
+  ]
+ },
+ {
+  "hero_id": "giong_bao",
+  "name": "Giông Bão",
+  "name_en": "Stormander",
+  "title": "Kỳ giông gọi mưa",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "giong_bao_2",
+  "look": "a taller robed water mage with a hidden face: a tall floppy indigo pointed hat with an orange pompom, long streaming pale blue ribbons and an orange droplet charm, only flat dark navy shadow under the brim (no eyes, no mouth), a pale blue high collar, a long teal robe, a pale blue droplet stole, an indigo cape with an orange scalloped hem, a wooden crescent staff with a light blue orb, a small top orb and orange shell tassels",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\giong_bao_2_game.png",
+  "cards": [
+   {
+    "id": "giong_bao_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Bầu Phun",
+    "name_en": "Gourd Spray",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "drop"
+   },
+   {
+    "id": "giong_bao_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Cầu Mưa",
+    "name_en": "Summon Rain",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "wave"
+   },
+   {
+    "id": "giong_bao_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Bầu Hứng Mưa",
+    "name_en": "Rain Gourd",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "drop"
+   }
+  ]
+ },
+ {
+  "hero_id": "uyen_xa",
+  "name": "Uyên Xà",
+  "name_en": "Abyssnake",
+  "title": "Rắn đèn vực sâu",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "uyen_xa_2",
+  "look": "a deep navy blue snake coiled up: light blue round spots, a pale blue belly and chin, a spiky blue dorsal frill down the back of the neck, two big curved black horns with extra side prongs and grey stripes, big orange eyes under half lids, two long cream fangs hanging from the closed mouth, no limbs, and a tail ending in a large black barbed spearhead blade with a grey midline",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\uyen_xa_2_game.png",
+  "cards": [
+   {
+    "id": "uyen_xa_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Thủy Thương",
+    "name_en": "Tide Lance",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "trident"
+   },
+   {
+    "id": "uyen_xa_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Mưa Bọt",
+    "name_en": "Bubble Rain",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "bubble"
+   },
+   {
+    "id": "uyen_xa_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Đèn Vực Sâu",
+    "name_en": "Abyss Lantern",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "torch"
+   }
+  ]
+ },
+ {
+  "hero_id": "lien_kinh",
+  "name": "Thôn Kình",
+  "name_en": "Mawhale",
+  "title": "Cá voi vô diện đuôi đá",
+  "elem": "thuy",
+  "elem_en": "water",
+  "starter": false,
+  "form": "lien_kinh_2",
+  "look": "a long, heavy navy blue whale monster with no eyes and no face except a huge mouth: a lighter blue band, a small blowhole slit on top, three cream bumps on the side, a giant mouth crowded with big jagged cream teeth (one cracked) and a magenta-pink inside, a pale blue-white belly, two thick front legs with dark grey stone claws, a long tail with stone spikes ending in a large dark grey faceted stone fluke",
+  "portrait": "C:\\Atomik\\PokiWar\\ArtGen\\Heroes\\the_tuong\\mau\\lien_kinh_2_game.png",
+  "cards": [
+   {
+    "id": "lien_kinh_skill",
+    "kind": "skill",
+    "kind_en": "SKILL (costs mana, used often)",
+    "name": "Quật Đuôi Đá",
+    "name_en": "Stone Tail Lash",
+    "does": "deals solid damage (140% of attack) to the enemy; lowers the enemy's defense by 20% for 2 turns",
+    "icon": "rock"
+   },
+   {
+    "id": "lien_kinh_ult",
+    "kind": "ult",
+    "kind_en": "ULTIMATE (the hero's biggest move, costs rage)",
+    "name": "Thôn Hải Pháo",
+    "name_en": "Tidegulp Cannon",
+    "does": "deals huge damage (250% of attack) to the enemy; heals itself 15% of max health",
+    "icon": "wave"
+   },
+   {
+    "id": "lien_kinh_pas",
+    "kind": "passive",
+    "kind_en": "PASSIVE (always on / triggers by itself)",
+    "name": "Nuốt Đòn",
+    "name_en": "Swallow Blows",
+    "does": "each time it is hit: gains 3 mana; gains 2 rage",
+    "icon": "fang"
+   }
+  ]
+ }
+]

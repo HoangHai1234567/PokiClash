@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\concept_a.png: the approved key art of our animated banner "Boulder rush" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\lop_troi.png
+If a file with that name already exists, save as lop_troi_2.png, lop_troi_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE SKY BACKGROUND PLATE.
+Redraw image 1 with ONLY the clear deep-blue sky left: the same blue and the same diagonal crayon hatching over the WHOLE picture. REMOVE completely: the lilac dust avalanche and the rocks in it, the hero (its skull, body, legs, crystals and red bandana), the big grey boulder, the orange slope with its grass and grey rocks, every flying pebble and orange crystal shard, the motion lines, the vulture, the white clouds and the far violet mesas. Where they were, simply continue the plain sky. The result is an opaque full picture of plain sky, no holes, nothing else.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

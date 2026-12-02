@@ -93,6 +93,8 @@ namespace PokiClash
         {
             HookPier();
             Chrome(true, false);
+            // banner người chơi che góc trên trái: cho kéo bản đồ xuống thêm để chạm được công trình nằm dưới banner (người dùng 2026-12-02)
+            if (pan) pan.SetPadTop(TopBars.BannerCover);
             if (spots != null)
                 foreach (var sp in spots)
                     if (sp)

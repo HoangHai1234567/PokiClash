@@ -1,0 +1,15 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\concept_a4.png: the approved key art of our animated banner "Beetle rodeo" (1536x1024). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\lop_bo_chan2.png
+If a file with that name already exists, save as lop_bo_chan2_2.png, lop_bo_chan2_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE BEETLE FRONT LEGS PART.
+Redraw ONLY the two FRONT LEGS of the violet beetle of image 1, at their places, sizes and angles, as TWO SEPARATE LEGS WITH A CLEAR GAP BETWEEN THEM (they must not touch or overlap anywhere):
+(1) the NEAR front leg: it starts with a rounded joint under the back of the beetle's head at about (790, 735), its upper segment goes right to the knee at about (900, 705), then its curved claw hooks down to the tip at about (1000, 800);
+(2) the FAR front leg: it starts with a rounded joint under the beetle's jaw at about (950, 690), its upper segment goes up-right to the knee at about (1075, 670), then its curved claw hooks down to the tip at about (1135, 745).
+Each leg: violet segments with a dark-brown outline, a rounded joint at its root end, a curved pointed claw at its tip. Do NOT draw the head, the body, the other legs, the wings, the hero, the grass or the sky. Everything else is NOT drawn: paint it all as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the kept part.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

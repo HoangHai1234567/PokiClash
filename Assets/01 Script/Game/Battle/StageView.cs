@@ -1806,13 +1806,21 @@ namespace PokiClash
                 a.emblem.color = gray;
                 a.flashImg.color = new Color(1, 1, 1, Mathf.Min(1, a.flash * 5) * 0.65f * alpha);
             }
-            // bóng đứng yên ở chân khi lao; rời đất (rơi xuống lúc ra sân, nhảy đè, rig tự nhấc thân) thì co và nhạt theo độ cao
+            // bóng đứng yên ở chân khi lao; rời đất (rơi xuống lúc ra sân, nhảy đè, rig tự nhấc thân) thì co và nhạt theo độ cao;
+            // thân rig thở, nhún, nổi, vươn thì bóng loang / co / lệch theo (AolaSticker.TrackBody, 2026-12-02: "shader bóng hơi tĩnh")
             float lift = Mathf.Max(0, p.y - y - oy) / Mathf.Max(1f, a.H) + (a.aola != null ? a.aola.RigLift : 0);
+            float bw = 1, ba = 1, bx = 0;
+            if (a.aola != null && FootShadow.Mat)
+            {
+                bw = a.aola.ShadowW;
+                ba = a.aola.ShadowA;
+                bx = a.aola.ShadowX * a.H;
+            }
             var sc = a.view.Shadow;
-            sc.color = FootShadow.Mat ? FootShadow.Tint(alpha * FootShadow.Fade(lift)) : new Color(Theme.Ink.r, Theme.Ink.g, Theme.Ink.b, 0.35f * alpha);
-            float ss = FootShadow.Mat ? FootShadow.Shrink(lift) : 1;
+            sc.color = FootShadow.Mat ? FootShadow.Tint(alpha * FootShadow.Fade(lift) * ba) : new Color(Theme.Ink.r, Theme.Ink.g, Theme.Ink.b, 0.35f * alpha);
+            float ss = (FootShadow.Mat ? FootShadow.Shrink(lift) : 1) * bw;
             a.shadow.localScale = new Vector3(ss, ss, 1);
-            a.shadow.anchoredPosition = new Vector2(-ox * K, (y + oy - p.y - 2) * K);
+            a.shadow.anchoredPosition = new Vector2((bx - ox) * K, (y + oy - p.y - 2) * K);
         }
     }
 }

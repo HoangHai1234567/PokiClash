@@ -5,8 +5,8 @@
 #   mieng_*     viền ngoài (vành môi)                    mat_*      đã có vành mắt, không vẽ thêm
 #   may_t / _p  viền ngoài, trừ đầu chờm qua giữa (hai nửa chồng nhau ở đó)
 #   sao         viền ngoài                               lo_xo      dây lò xo vốn sẫm, không viền
-#   can         viền ngoài, trừ đoạn đuôi khuất sau thân  giay_*     viền ngoài
-#   chan_*      hai mép dọc ống (hai đầu ống khuất trong thân và trong cổ giày)
+#   can         viền ngoài, trừ đoạn đuôi khuất sau thân  giay_*     viền ngoài (cả vành trước + hai thành miệng cổ giày)
+#   chan_*      hai mép dọc ống (hai đầu ống khuất trong thân và trong cổ giày); trùng đúng hai thành miệng cổ giày
 #   den_*       vành từng bóng đèn (lớp đèn sáng phủ lên vành của thân)
 # Ảnh sạch (chưa viền) giữ ở ../atom/images_khong_vien/ (chụp lần đầu chạy); mỗi lần chạy trả ảnh sạch rồi vẽ lại từ đầu.
 # chuan_bi.py chạy lại thì xoá thư mục đó + các .ora rồi chạy lại script này.
@@ -36,8 +36,12 @@ def load(name):
     return np.asarray(Image.open(src).convert("RGBA")).astype(np.float32)
 
 
-def wobble(pts, closed, step=7.0, amp=0.8):
+rng_chan = np.random.default_rng(11)   # riêng cho ống chân (thêm 2026-12-02): nét các mảnh khác giữ y như lần vẽ đầu
+
+
+def wobble(pts, closed, step=7.0, amp=0.8, gen=None):
     """Lấy mẫu lại đường gấp khúc mỗi `step` px và cho rung nhẹ theo pháp tuyến (nét bút tay)."""
+    rng_ = gen if gen is not None else rng
     pts = np.asarray(pts, np.float32)
     if closed:
         pts = np.vstack([pts, pts[:1]])
@@ -48,7 +52,7 @@ def wobble(pts, closed, step=7.0, amp=0.8):
     n = max(4, int(L / step))
     acc = np.concatenate([[0], np.cumsum(seg)])
     out = []
-    ph = rng.uniform(0, 6.28, 3)
+    ph = rng_.uniform(0, 6.28, 3)
     for i in range(n + (0 if closed else 1)):
         s = L * i / n
         k = min(len(seg) - 1, int(np.searchsorted(acc, s, side="right") - 1))
@@ -161,8 +165,12 @@ def strokes_for(name):
         ycut = 745 + 26 - top          # dưới trục cần 26 px là khuất sau thân / bệ cần
         keep = lambda x, y: y < ycut
     elif name.startswith("chan_"):
+        # hai mép dọc ống (đường thẳng; lọc điểm trên đường bao đã giản lược thì mất trọn hai cạnh thẳng: lỗi trước 2026-12-02)
         r = geo["leg_w"] / 2
-        keep = lambda x, y: r * 0.9 < y < h - r * 0.9
+        cx = w / 2 - 0.5
+        for x in (cx - r, cx + r):
+            S.append((wobble([(x, r * 0.9), (x, h - r * 0.9)], False, gen=rng_chan), W_SMALL))
+        return S
     for c in contours(mask):
         if keep is None:
             S.append((wobble(c, True), W_SMALL))

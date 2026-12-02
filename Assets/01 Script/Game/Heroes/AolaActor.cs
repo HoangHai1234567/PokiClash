@@ -165,6 +165,37 @@ namespace PokiClash.Game
             }
         }
 
+        // Khung bao THÂN vừa vẽ (2026-12-02, bóng chân bám thân: AolaSticker.TrackBody): chỉ lớp chính, chỉ đỉnh cách xương move theo
+        // ngang dưới BodyR lần chiều cao dáng đứng (bỏ hiệu ứng ở chỗ đối thủ, đạn bay, lớp hạt). Cùng hệ toạ độ với Drawn (đã lật, gốc ở
+        // chân, gồm chỗ xương move). false: hình aola hoặc chưa vẽ gì trong vùng đó.
+        public const float BodyR = 1.2f;
+        public bool Body(out Vector2 min, out Vector2 max)
+        {
+            min = bodyMin;
+            max = bodyMax;
+            return atk != null && bodyMax.x >= bodyMin.x;
+        }
+        Vector2 bodyMin = new(1, 1), bodyMax = new(-1, -1);
+
+        void MeasureBody(int n, float mx)
+        {
+            float r = BodyR * loadedHeight;
+            var lo = new Vector2(float.MaxValue, float.MaxValue);
+            var hi = new Vector2(float.MinValue, float.MinValue);
+            for (int i = 0; i < n; i++)
+            {
+                if (ac[i].a < 8) continue;
+                var p = av[i];
+                if (Mathf.Abs(p.x - mx) > r) continue;
+                if (p.x < lo.x) lo.x = p.x;
+                if (p.x > hi.x) hi.x = p.x;
+                if (p.y < lo.y) lo.y = p.y;
+                if (p.y > hi.y) hi.y = p.y;
+            }
+            bodyMin = lo;
+            bodyMax = hi;
+        }
+
         public bool Extent(string clip, out float mx, out float top, out float bot)
         {
             mx = top = bot = 0;
@@ -501,6 +532,7 @@ namespace PokiClash.Game
             int nv = apose.Skin(passMain, split ? atkPlain : null, false, av, au, ac, unit, flip, hs, out bool trisChanged);
             ClearDrawn();
             GrowDrawn(nv);
+            MeasureBody(nv, flip ? -mp.x * unit : mp.x * unit);
             FillMesh(atkMesh, nv, trisChanged, passMain.Tris);
             block.SetTexture("_MainTex", atlas);
             block.SetColor("_Add", Color.clear);

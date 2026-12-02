@@ -1,0 +1,25 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_a.png: our draft of this banner key art ("VOLCANO BASEBALL"). Redraw THIS picture with only the changes listed below.
+image 2 = C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\mau\quy_lava_1_game.png: our HERO, the little lava imp, exactly as it looks in the game. Keep this design: a small chubby LAVA IMP: one egg-shaped body (head and body in one, wider at the bottom) of deep brick red, with a lighter salmon-red belly patch whose top edge is a soft wavy line, and three small darker-red round spots on the upper left of its head; two thick curved horns of dark-brown stone with branching bright-orange lava-crack lines, growing from the top of the head; a big blazing FLAME of hair rising from the crown and back of the head, taller than the head, red outside, orange then yellow inside, with a few loose flame tongues; fierce slanted yellow eyes with thick dark-brown rims; a small straight mouth with two little white fangs pointing down; very short arms almost hidden by two HUGE blocky fists of dark-brown cracked stone (like boulder gauntlets, rounded knuckles, orange lava cracks); short stubby dark-brown stone feet with round toes. In the game it carries a tall dark-stone shield with an orange lava crack and a weapon with a long pointed bright-orange molten blade (yellow stripe) and a dark cracked-stone hilt.
+image 3 = C:\Atomik\PokiWar\Assets\03 Art\HeroCards\Resources\HeroCards\quy_lava_1.png: the same hero drawn big in our style on its collectible card. Use it to see how it looks drawn large; do not copy the pose or background.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_a3.png
+If a file with that name already exists, save as concept_a3_2.png, concept_a3_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: redraw image 1 (the key art of an animated player banner for a mobile monster-battler game) with these changes:
+- Make the imp about 1.25 times bigger, growing from its feet (feet stay on the grass at about y=700, the tip of its flame hair at about y=300), its body centred around x=430.
+- Make its pose a real baseball swing: both huge stone fists held close together at the bottom of the grip, the bat swept wide to the right with its tip hitting the lava ball, body twisted toward the right, three curved swoosh lines behind the bat. The bat is its long bright-orange molten blade with a yellow stripe and a short dark cracked-stone grip.
+- The lava balls are dark-brown crusty rock with a few branching bright-orange lava cracks (like the cracks on the hero's horns), NOT a football or honeycomb pattern.
+- Every outline is one continuous wobbly dark-brown ink line: the clouds, smoke and hills must have solid outlines, never dashed or dotted.
+- The imp has NO wings and no extra limbs: only its egg body, two horns, flame hair, two huge stone fists and two stubby stone feet.
+- Keep everything else as in image 1: the turquoise sky, the lilac volcano with its billowing cream-grey smoke and lava spurts, the two lava balls arcing in with smoke trails, the hit burst, the mint hill, clouds and birds, the colours and the crayon texture.
+
+LAYOUT: landscape 1536x1024; the game shows only the window y=286..738 (full width, about 3.4:1), so the whole hero, including the tip of its flame hair, must be inside that window. The left edge (x<108) is hidden; the lower-right corner right of the slanted line from (x=1536, y=286) to (x=1137, y=738) is cut away, so nothing important there.
+
+KEEP THE HERO DESIGN: same egg-shaped brick-red body, salmon belly with the wavy edge, the three dark spots, the two dark-stone horns with orange lava cracks, the tall red-orange-yellow flame hair, the fierce yellow eyes, the two little fangs, the huge dark-stone fists and the stubby stone feet, same colours and proportions as images 2 and 3. Cute but fierce and battle-ready, not a human, not scary.
+
+STYLE: same as image 1: hand-drawn with a wobbly DARK-BROWN ink outline (about #3A2A1E), coloured with coloured pencil and wax crayon with visible grain. Flat colouring: every area ONE even colour. No shading, no shadows, no light rays, no highlights, no gloss, no glow, no gradients, no vignette.
+
+NO TEXT AT ALL: no words, letters, numbers, logos or signs.
+
+CANVAS: landscape 1536x1024. No frame, no border, no UI.

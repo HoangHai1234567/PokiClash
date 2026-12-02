@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\concept_a.png: the approved key art of our animated banner "Boulder rush" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\lop_khan2.png
+If a file with that name already exists, save as lop_khan2_2.png, lop_khan2_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE RED BANDANA PART.
+Redraw ONLY the hero's RED BANDANA of image 1, at exactly its place, size and angle: (1) the round knot at the front of the neck, just under the back lower edge of the skull (around x=640, y=565 of image 1), with two small rounded loops on either side of the knot; (2) a LARGE TRIANGLE of red cloth hanging DOWN from the knot over the chest, its point at the bottom (down to about y=610), slightly to the right of the knot; (3) the two long wide red tails streaming far back to the left in the wind, like a short cape, exactly as long and wide as in image 1. Draw it COMPLETE, including the parts the skull or body covered. Do NOT draw the hero, the dust, the boulder or anything else: paint all of that as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the bandana.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

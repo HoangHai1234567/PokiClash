@@ -7,7 +7,8 @@
 #   mat_01..08  trung tính, nhìn xuống, lồi, nhắm chặt, cười nhắm, chớp, buồn, mắt sao (co về cỡ mắt của L1)
 #   mieng_01..06 cười, nghiến, rớt hàm, chữ o, mếu, cười to
 #   may_t, may_p hai nửa dải mày                 can  cần + núm            lo_xo, sao  ăng ten
-#   chan_t, chan_p ống chân DỰNG LẠI bằng mã (dải thẳng, hai đầu tròn, vân lấy từ ống chân gen)   giay_t, giay_p  cổ giày + giày
+#   chan_t, chan_p ống chân DỰNG LẠI bằng mã (dải thẳng, hai đầu tròn, vân lấy từ ống chân gen; lề LEG_PAD cho nét viền)
+#   giay_t, giay_p cổ giày + giày, miệng cổ giày khoét chữ U đúng bề rộng ống chân (khoet_co_giay)
 # Chạy: py -3 -I chuan_bi.py
 import json, os, sys
 import numpy as np
@@ -27,7 +28,11 @@ REEL = {"cols": [(275, 418), (433, 571), (588, 726)], "top": 605, "bot": 935}   
 BULBS = [(242, 400), (303, 311), (407, 262), (510, 250), (612, 262), (717, 311), (770, 400), (226, 1030), (770, 1030)]
 LEG_X = {"t": 329, "p": 636}    # trục ống chân
 LEG_W = 66                      # bề rộng ống chân
+LEG_PAD = 7                     # lề trong suốt mỗi bên ảnh ống chân (chỗ cho nửa ngoài nét viền, ve_vien.py)
 SOCKET_Y, ANKLE_Y = 1085, 1300  # gốc ống (trong thân) và cổ chân (trong cổ giày)
+# miệng cổ giày (người dùng chê 2026-12-02 "chân và giày chưa có độ liên kết"): khoét hình chữ U rộng đúng ống chân ở đỉnh cổ giày
+# để ống chân (vẽ SAU giày) thụt hẳn vào trong; vành trước cong xuống như mép vòng nhìn hơi từ trên
+MIENG_HAI_BEN, MIENG_VONG = 10, 10   # px: thành đứng hai bên dưới đỉnh cổ giày, độ võng giữa vành trước
 
 
 def bleed(rgb, solid, iters=10):
@@ -85,6 +90,54 @@ def save(name, rgb, al, left=None, top=None, pad=4):
     Image.fromarray(out).save(os.path.join(IMG, name + ".png"))
     PARTS[name] = {"left": int(x0 if left is None else left + x0), "top": int(y0 if top is None else top + y0), "w": int(x1 - x0), "h": int(y1 - y0)}
     return out
+
+
+def khoet_co_giay(path, cxl):
+    """Khoét miệng cổ giày trên ảnh giày đã lưu: vùng chữ U tâm cxl (px ảnh, trục ống chân), rộng đúng ống chân, từ đỉnh cổ giày
+    xuống tới vành trước (cong võng) thành trong suốt; vết ống chân cũ còn sót dưới vành (mảng nâu do loang màu) tô lại màu kem
+    bằng vân kem ngay bên dưới. Nét viền theo mép ảnh nên vẽ luôn vành trước và hai thành."""
+    a = np.asarray(Image.open(path).convert("RGBA")).astype(np.float32)
+    h, w = a.shape[:2]
+    al = a[..., 3] / 255.0
+    hw = LEG_W / 2.0
+
+    def top_at(x):
+        return float(np.argmax(al[:, int(round(x))] > 0.5))
+    y0 = max(top_at(cxl - hw), top_at(cxl + hw)) + MIENG_HAI_BEN
+
+    def lip(x):
+        d = np.clip((x - cxl) / hw, -1.0, 1.0)
+        return y0 + MIENG_VONG * np.sqrt(1.0 - d * d)
+    ss = 4
+    yy, xx = np.mgrid[0:h * ss, 0:w * ss]
+    X, Y = (xx + 0.5) / ss - 0.5, (yy + 0.5) / ss - 0.5
+    notch = (np.abs(X - cxl) < hw) & (Y < lip(X))
+    cover = notch.reshape(h, ss, w, ss).mean((1, 3))
+    rgb = a[..., :3]
+    gy, gx = np.mgrid[0:h, 0:w]
+    cream = (rgb[..., 0] > 235) & (rgb[..., 1] > 205) & (rgb[..., 2] > 150)
+    fix = (np.abs(gx - cxl) < hw + 8) & (gy < y0 + MIENG_VONG + 12) & ~cream & (al > 0.05)
+    out = rgb.copy()
+    for y, x in zip(*np.where(fix)):
+        for k in range(2, 40):
+            ys = y + k
+            if ys < h and cream[ys, x] and not fix[ys, x]:
+                out[y, x] = rgb[ys, x]
+                break
+    a[..., :3] = out
+    a[..., 3] = al * (1.0 - cover) * 255.0
+    Image.fromarray(a.clip(0, 255).astype(np.uint8)).save(path)
+    return y0
+
+
+def dem_ngang(path, n):
+    """Thêm n cột trong suốt mỗi bên ảnh (màu loang ra lề để mép không lẫn đen)."""
+    a = np.asarray(Image.open(path).convert("RGBA"))
+    b = np.zeros((a.shape[0], a.shape[1] + 2 * n, 4), np.uint8)
+    b[:, n:n + a.shape[1]] = a
+    b[:, :n, :3] = a[:, :1, :3]
+    b[:, n + a.shape[1]:, :3] = a[:, -1:, :3]
+    Image.fromarray(b).save(path)
 
 
 def resize(rgb, al, k):
@@ -177,6 +230,8 @@ def main():
         shoe = shoe | (hull > 0)
         col = bleed(np.where(tube[..., None], 0, rgb3), cuff | (shoe & ~tube & (al3 > 0.97)), 40)
         save("giay_" + s, col, cv2.GaussianBlur(shoe.astype(np.float32), (0, 0), 0.8))
+        # trục ống chân trên ảnh giày: tâm ảnh ống chân nằm ở LEG_X − 0,5
+        khoet_co_giay(os.path.join(IMG, f"giay_{s}.png"), cx - 0.5 - PARTS["giay_" + s]["left"])
         ys, xs = np.where(cuff)
         geo["co_giay_" + s] = [float(xs.mean()), float(ys.min()), float(ys.max())]
         ys, xs = np.where(shoe)
@@ -184,12 +239,13 @@ def main():
         # ống: dải thẳng, vân từ đoạn ống sạch (y 940..1250)
         tex = rgb3[940:1250, cx - LEG_W // 2:cx + LEG_W // 2]
         Lt = ANKLE_Y - SOCKET_Y
-        hh, ww = Lt + LEG_W, LEG_W + 2
+        hh, ww = Lt + LEG_W, LEG_W + 2 + 2 * LEG_PAD
         img = np.zeros((hh, ww, 3), np.float32)
+        x1 = 1 + LEG_PAD
         for y in range(hh):
-            img[y, 1:1 + LEG_W] = tex[(y * 7 + (40 if s == "p" else 0)) % tex.shape[0] if False else y % tex.shape[0]]
-        img[:, 0] = img[:, 1]
-        img[:, -1] = img[:, -2]
+            img[y, x1:x1 + LEG_W] = tex[y % tex.shape[0]]
+        img[:, :x1] = img[:, x1:x1 + 1]
+        img[:, x1 + LEG_W:] = img[:, x1 + LEG_W - 1:x1 + LEG_W]
         gy, gx = np.mgrid[0:hh, 0:ww]
         r = LEG_W / 2
         cxm = ww / 2 - 0.5

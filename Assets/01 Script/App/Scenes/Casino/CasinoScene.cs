@@ -159,6 +159,8 @@ namespace PokiClash
             HookPier();
             HookBob();
             Chrome(true, false);
+            // banner người chơi che góc trên trái: cho kéo bản đồ xuống thêm để chạm được công trình nằm dưới banner (người dùng 2026-12-02)
+            if (pan) pan.SetPadTop(TopBars.BannerCover);
             // hộp các trò mở trên đảo (trò có scene riêng đi qua CasinoGames.SceneOf)
             CasinoGames.Register(Casino.Inn, close =>
             {

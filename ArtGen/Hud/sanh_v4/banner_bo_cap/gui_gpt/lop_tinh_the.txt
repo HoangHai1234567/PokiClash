@@ -1,0 +1,13 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\concept_bo_cap_c.png: the approved key art of our animated banner "Treasure heist" (1536x1024; the game shows the window y 266..718). This is the exact composition to keep.
+image 2 = C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\mau\tinh_sat_1_game.png: the same hero in the game, whole body on white, to see the shape of every crystal shard (including the right wing crystal). Do not copy its pose or position.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\lop_tinh_the.png
+If a file with that name already exists, save as lop_tinh_the_2.png, lop_tinh_the_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE HERO'S CRYSTALS PART.
+Redraw ONLY the hero's floating crystal shards of image 1, at exactly their places, sizes and angles: the three periwinkle-blue crown crystals on top of its head (a big one leaning left, a small one in the middle, a big one on the right), the long pointed periwinkle wing crystal sticking out on the left side, the matching long wing crystal on the RIGHT side (in image 1 it is hidden behind the red ruby: draw it complete, sticking out to the right at the same height, like the right wing in image 2), the two small pale-aqua shards low on both sides of the body, and the lilac-purple tail shards lying on the coins below the hero. Draw every shard COMPLETE with its full outline and facet lines, including the parts hidden behind the body or the ruby. Do NOT draw the hero's body, face, hands or feet, the ruby, the coins, the dragon or anything else: paint all of that as perfectly flat solid MAGENTA (#FF00FF). Never use magenta inside a crystal.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

@@ -1,0 +1,10 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\concept_a.png: the approved key art of our animated banner "Boulder rush" (1536x1024). Use it for the look of the pieces and the drawing style.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\lop_nui.png
+If a file with that name already exists, save as lop_nui_2.png, lop_nui_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw THE FAR MESAS SPRITE SHEET for the animation of this banner.
+Draw THREE separate far-away flat-topped mesas in the style and colours of the two mesas in image 1 (violet rock with vertical crack lines, a pale pink flat top, and a pale pink strip of ground along the base), in one row with clear gaps between them, each COMPLETE and closed (both side slopes and the whole base drawn, nothing cut by the picture edges): left = a small mesa about 300 px wide and 130 px tall; middle = a big wide mesa about 480 px wide and 190 px tall; right = a medium mesa about 360 px wide and 150 px tall with a slightly different top. Their bases on the same horizontal line around y=640. Background: perfectly flat solid MAGENTA (#FF00FF) everywhere else, with no texture.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT. CANVAS: landscape 1536x1024. No frame, no border.

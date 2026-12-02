@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\concept_a.png: the approved key art of our animated banner "Boulder rush" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\lop_khan4.png
+If a file with that name already exists, save as lop_khan4_2.png, lop_khan4_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE RED BANDANA PART.
+Redraw ONLY the hero's RED BANDANA of image 1, at exactly its place, size and angle, and copy its SHAPE from image 1 as exactly as you can: it is a BIG, BULKY red scarf, not a thin ribbon. (1) The round knot at the front of the neck (around x=695, y=562), with two small rounded loops beside it, and the large triangle of red cloth hanging down from the knot over the chest (point at the bottom, about y=615). (2) From the knot a BROAD BAND of red cloth runs back over the hero's back to the left: the band is THICK everywhere, about 50 px from its top edge to its bottom edge (look at image 1: between x=450 and x=600 the red band covers from about y=470 down to y=530). (3) Behind the hero the band opens into TWO LARGE, WIDE FLAPS like a small cape blowing in the wind: the upper flap about 65 px wide with its pointed tip near x=300, y=478; the lower flap about 50 px wide with its tip near x=318, y=548; a deep notch between them. Wavy edges, two or three soft fold lines, flat red with crayon grain, dark-brown outline. Draw it COMPLETE, including the parts the skull or body covered. Do NOT draw the hero, the dust, the boulder or anything else: paint all of that as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the bandana.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

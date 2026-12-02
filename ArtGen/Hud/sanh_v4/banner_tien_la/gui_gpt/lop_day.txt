@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\concept_a4.png: the approved key art of our animated banner "Beetle rodeo" (1536x1024). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\lop_day.png
+If a file with that name already exists, save as lop_day_2.png, lop_day_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE VINES PART.
+Redraw ONLY the two green vines of image 1, at exactly their places, sizes and angles: (1) the flowering vine LASSO above the hero on the left (the round loop of twisted green vine with small pink flowers and leaves, and the short vine running down from the loop into the hero's raised fist), and (2) the vine REIN: the twisted green vine with a few leaves running from the hero's other fist to the beetle's horn, ending in the vine loop knotted around the horn. Draw both vines complete and continuous, also where the fists and the horn covered them (the rein loop around the horn is drawn whole as a closed ring). Do NOT draw the hero, the beetle, the horn, the leaves flying in the air, the grass or the sky. Everything else is NOT drawn: paint it all as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the kept part.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

@@ -5,8 +5,12 @@
 // - Dialogs/TuongKhac (ElementWheelDialog) = bản sao tờ giấy gốc Dialogs/HopThoai rộng 980, cỡ cố định: băng tiêu đề nâu sẫm chữ kem viền
 //   mực, dòng tướng; vòng 5 hệ (đĩa tròn màu hệ, icon hệ, vòng sáng, tên hệ) và 5 mũi tên cung (nét mực dưới, nét màu trên); hai dòng
 //   KHẮC / BỊ KHẮC (nền, viên nhãn, icon hệ → icon hệ, chữ hệ số); câu chiến thuật; nút "Hiểu rồi!" (chỉ hiện ở bài học).
-// - Nút tròn giấy "nut_tuong_khac" (kit.buttonRound, icon Fallback/Icons/tuong_khac.png) vào: Items/TheTuong (góc trên phải),
-//   Items/OChonDoi (đáy phải dải hệ), Dialogs/ChiTietTuong (bên phải nhãn hệ, sau huy hiệu), Dialogs/ChonTuongKhoiDau (cuối hàng tên).
+// - Nút tròn giấy "nut_tuong_khac" (kit.buttonRound, icon Fallback/Icons/tuong_khac.png) vào: Screens/Heroes (khung đội "doi_hinh",
+//   dưới chữ "Đội hình" ở góc trên trái), Items/OChonDoi (đáy phải dải hệ), Dialogs/ChonTuongKhoiDau (cuối hàng tên).
+// - 2026-12-02 người dùng: nút xem khắc hệ "để ở góc trái chỗ team này, dưới chữ Team hoặc bên phải chứ không phải để trong thẻ tướng":
+//   gỡ nút khỏi Items/TheTuong (góc trên phải thẻ) và Dialogs/ChiTietTuong (cạnh nhãn hệ), đặt một nút ở khung đội màn Tướng (hộp mở theo
+//   tướng đang đứng giữa). Menu riêng "Tương khắc: nút lên khung đội màn Tướng" (cờ Temp/tuong_khac_doi.flag) chỉ sửa ba prefab đó,
+//   không dựng lại hộp TuongKhac / OChonDoi / ChonTuongKhoiDau.
 using System.IO;
 using System.Linq;
 using PokiClash.Core;
@@ -27,6 +31,7 @@ namespace PokiClash.EditorTools
         const string CellPath = "Assets/04 Prefabs/Items/OChonDoi.prefab";
         const string DetailPath = "Assets/04 Prefabs/Dialogs/ChiTietTuong.prefab";
         const string StarterPath = "Assets/04 Prefabs/Dialogs/ChonTuongKhoiDau.prefab";
+        const string HeroesPath = "Assets/04 Prefabs/Screens/Heroes.prefab";
         const string BtnName = "nut_tuong_khac";
 
         // tờ giấy: rộng, cao khi có nút "Hiểu rồi!" và khi không; vòng: tâm (từ đỉnh tờ), bán kính, cỡ đĩa
@@ -62,12 +67,41 @@ namespace PokiClash.EditorTools
                 return;
             }
             BuildDialog(kit, art);
-            Edit(TilePath, root => PatchTile(root, kit, icon));
             Edit(CellPath, root => PatchCell(root, kit, icon));
-            Edit(DetailPath, root => PatchDetail(root, kit, icon));
             Edit(StarterPath, root => PatchStarter(root, kit, icon));
+            TeamButton(kit, icon);
             AssetDatabase.SaveAssets();
-            Debug.Log($"[Tương khắc] Đã dựng {DialogPath} (UiKit.dialogs) và nút {BtnName} ở TheTuong, OChonDoi, ChiTietTuong, ChonTuongKhoiDau.");
+            Debug.Log($"[Tương khắc] Đã dựng {DialogPath} (UiKit.dialogs) và nút {BtnName} ở khung đội màn Tướng, OChonDoi, ChonTuongKhoiDau.");
+        }
+
+        // chỉ dời nút: gỡ khỏi thẻ tướng + hộp chi tiết, đặt ở khung đội màn Tướng
+        [MenuItem("PokiClash/Prefab/Hộp thoại và màn/Tương khắc: nút lên khung đội màn Tướng", priority = 68)]
+        public static void BuildTeamButton()
+        {
+            var assets = Load<UiAssets>();
+            if (!assets)
+            {
+                Debug.LogError("[Tương khắc] thiếu UiAssets");
+                return;
+            }
+            Theme.Init(assets);
+            var kit = assets.prefabs;
+            var icon = AssetDatabase.LoadAssetAtPath<Sprite>(IconPath);
+            if (!kit.buttonRound || !icon)
+            {
+                Debug.LogError("[Tương khắc] UiKit thiếu nút tròn hoặc chưa nhập icon " + IconPath);
+                return;
+            }
+            TeamButton(kit, icon);
+            AssetDatabase.SaveAssets();
+            Debug.Log($"[Tương khắc] Đã gỡ nút {BtnName} khỏi TheTuong, ChiTietTuong; đặt nút ở khung đội màn Tướng (Screens/Heroes).");
+        }
+
+        static void TeamButton(UiKit kit, Sprite icon)
+        {
+            Edit(TilePath, UnpatchTile);
+            Edit(DetailPath, UnpatchDetail);
+            Edit(HeroesPath, root => PatchHeroes(root, kit, icon));
         }
 
         // ---------- hộp ----------
@@ -267,21 +301,43 @@ namespace PokiClash.EditorTools
             return b;
         }
 
-        // thẻ màn Tướng (308 x 412): góc trên phải trong giấy, dưới chấm đỏ góc thẻ
-        static void PatchTile(GameObject root, UiKit kit, Sprite icon)
+        // gỡ mọi nút Tương khắc trong prefab (tên BtnName, ở bất kỳ tầng nào)
+        static int RemoveButtons(GameObject root)
         {
+            var found = root.GetComponentsInChildren<Transform>(true).Where(x => x.name == BtnName).ToList();
+            foreach (var x in found)
+                if (x) Object.DestroyImmediate(x.gameObject);
+            return found.Count;
+        }
+
+        // thẻ màn Tướng: không còn nút (2026-12-02, nút dời lên khung đội)
+        static void UnpatchTile(GameObject root)
+        {
+            RemoveButtons(root);
             var tile = root.GetComponent<HeroTile>();
-            var so = new SerializedObject(tile);
-            var card = (Image)so.FindProperty("p.card").objectReferenceValue;
-            var parent = card ? card.transform : root.transform;
-            var b = Wheel(kit, parent, icon, 68);
-            HomeSceneMenu.At(b.Rect, new Vector2(1, 1), new Vector2(-60, -64), new Vector2(68, 68), new Vector2(0.5f, 0.5f));
-            b.transform.SetAsLastSibling();
-            // chấm đỏ (nếu có) vẫn trên cùng
-            var alert = (Image)so.FindProperty("p.alert").objectReferenceValue;
-            if (alert && alert.transform.parent == b.transform.parent) alert.transform.SetAsLastSibling();
-            tile.SetupWheel(b);
+            if (!tile) return;
+            tile.SetupWheel(null);
             EditorUtility.SetDirty(tile);
+        }
+
+        // khung đội màn Tướng: nút tròn dưới chữ "Đội hình" (góc trên trái khung), canh mép trái chữ
+        static void PatchHeroes(GameObject root, UiKit kit, Sprite icon)
+        {
+            var lineup = root.GetComponentInChildren<TeamLineup>(true);
+            if (!lineup)
+            {
+                Debug.LogError("[Tương khắc] Screens/Heroes chưa có khung đội (TeamLineup)");
+                return;
+            }
+            const float size = 76, gap = 8;
+            var title = lineup.transform.Find("tieu_de") as RectTransform;
+            // chữ "Đội hình": neo góc trên trái (60, -30), cao 64 (PopupUiMenu.PatchHeroes)
+            float x = title ? title.anchoredPosition.x : 60, y = title ? title.anchoredPosition.y - title.sizeDelta.y : -94;
+            var b = Wheel(kit, lineup.transform, icon, size);
+            HomeSceneMenu.At(b.Rect, new Vector2(0, 1), new Vector2(x + size / 2, y - gap - size / 2), new Vector2(size, size), new Vector2(0.5f, 0.5f));
+            b.transform.SetAsLastSibling();
+            lineup.SetupWheel(b);
+            EditorUtility.SetDirty(lineup);
         }
 
         // ô hộp chọn đội (154 x 222): đáy phải của dải hệ, dưới mũi tên khắc ở góc
@@ -297,20 +353,13 @@ namespace PokiClash.EditorTools
             EditorUtility.SetDirty(cell);
         }
 
-        // hộp chi tiết tướng: con của nhãn hệ, bên phải (chừa chỗ huy hiệu hệ cạnh nhãn)
-        static void PatchDetail(GameObject root, UiKit kit, Sprite icon)
+        // hộp chi tiết tướng: không còn nút (2026-12-02, nút dời lên khung đội màn Tướng)
+        static void UnpatchDetail(GameObject root)
         {
+            RemoveButtons(root);
             var dlg = root.GetComponent<HeroDetailDialog>();
-            var so = new SerializedObject(dlg);
-            var tag = (UiElemTag)so.FindProperty("p.elemTag").objectReferenceValue;
-            if (!tag)
-            {
-                Debug.LogError("[Tương khắc] ChiTietTuong thiếu nhãn hệ");
-                return;
-            }
-            var b = Wheel(kit, tag.transform, icon, 56);
-            HomeSceneMenu.At(b.Rect, new Vector2(1, 0.5f), new Vector2(64, 0), new Vector2(56, 56), new Vector2(0.5f, 0.5f));
-            dlg.SetupWheel(b);
+            if (!dlg) return;
+            dlg.SetupWheel(null);
             EditorUtility.SetDirty(dlg);
         }
 
@@ -394,6 +443,13 @@ namespace PokiClash.EditorTools
             if (EditorApplication.timeSinceStartup < nextPoll) return;
             nextPoll = EditorApplication.timeSinceStartup + 1;
             if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            var team = Flag("tuong_khac_doi.flag");
+            if (File.Exists(team))
+            {
+                File.Delete(team);
+                BuildTeamButton();
+                return;
+            }
             var build = Flag("tuong_khac_build.flag");
             if (!File.Exists(build)) return;
             File.Delete(build);

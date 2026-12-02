@@ -100,6 +100,7 @@ namespace PokiClash.Core
         public ShopState shop; // cửa hàng, ưu đãi, Lọ Bi, thẻ, túi Rương Tướng (Shop.cs, 2026-11-23; null = chưa dùng)
         public CasinoState casino; // đảo Casino (Casino.cs, GD_Claude/29_DaoCasino.md; null = chưa ra đảo)
         public ArenaState arena; // Đảo Đấu Trường (Core/Arena, GD_Claude/40_DaoDauTruong_PvP.md; null = chưa ra đảo)
+        public ProfileState profile; // hồ sơ: tên, banner, tướng yêu thích (Core/Profile.cs, 2026-12-02; null = mặc định)
         public BadgeProg[] badges = { new BadgeProg(), new BadgeProg(), new BadgeProg(), new BadgeProg(), new BadgeProg() }; // chỉ số theo Elem
         public Settings settings = new Settings();
         public SaveStats stats = new SaveStats();
@@ -469,7 +470,7 @@ namespace PokiClash.Core
         {
             "v", "level", "exp", "balls", "ballsSpent", "legendDone", "gift", "giftTier", "rings", "heroes", "team", "zones", "zoneChests", "clears",
             "afkSince", "afk", "badges", "potentialStones", "evoStones", "potentialCrystals", "caveFloor", "badgeGifts", "cave", "farm", "home", "trees", "ads", "ent", "settings", "stats", "intro", "starter", "chests",
-            "shop", "sophep", "casino", "arena",
+            "shop", "sophep", "casino", "arena", "profile",
         };
 
         public static int VersionOf(string json)
@@ -640,6 +641,7 @@ namespace PokiClash.Core
             s.sophep = SoPhepState.Read(J.Obj(o, "sophep"));
             s.casino = CasinoState.Read(J.Obj(o, "casino"));
             s.arena = ArenaState.Read(J.Obj(o, "arena"));
+            s.profile = ProfileState.Read(J.Obj(o, "profile"));
             var bd = J.Obj(o, "badges");
             for (int i = 0; i < 5; i++)
             {
@@ -832,6 +834,7 @@ namespace PokiClash.Core
             if (s.sophep != null) o["sophep"] = s.sophep.Write();
             if (s.casino != null) o["casino"] = s.casino.Write();
             if (s.arena != null) o["arena"] = s.arena.Write();
+            if (s.profile != null) o["profile"] = s.profile.Write();
             if (s.farm != null)
                 o["farm"] = new Dictionary<string, object>
                 {

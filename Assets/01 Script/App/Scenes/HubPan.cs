@@ -43,6 +43,9 @@ namespace PokiClash
             padBottom = bottom;
         }
 
+        // kéo dư trên lúc chạy (đảo có banner người chơi: TopBars.BannerCover), giữ kéo dư dưới của prefab
+        public void SetPadTop(float top) => padTop = top;
+
         // Dùng khi dựng prefab (Editor).
         public void SetZoom(float min, float max)
         {

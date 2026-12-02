@@ -1,0 +1,22 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the game's drawing style (a hand-drawn world map, 1024x1536). Use it only for the line and colouring style (ink outline, coloured-pencil and crayon grain); do not copy its objects, colours or layout.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\to_icon_d.png
+If a file with that name already exists, save as to_icon_d_2.png, to_icon_d_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a SHEET OF SIX separate game ICONS on one canvas, for the side buttons of the main lobby of a mobile monster-battler game. The game puts each icon inside a rounded square button with its own colour, so draw only the object itself.
+
+LAYOUT: landscape 1536x1024 split into a grid of 3 columns x 2 rows of 512x512 cells (no grid lines drawn). One icon per cell, centred, filling about 75 to 80 percent of the cell, never touching the cell edges (keep at least 40 px of background around it), never overlapping another cell.
+- cell 1 (x 0..512, y 0..512): a MENU ICON: three thick horizontal cream bars with rounded ends, stacked with even gaps (nothing else).
+- cell 2 (x 512..1024, y 0..512): a gold TROPHY CUP with two round handles on a short dark base.
+- cell 3 (x 1024..1536, y 0..512): a red FLAG on a short wooden pole stuck in a small green grass mound.
+- cell 4 (x 0..512, y 512..1024): a yellow PENCIL lying diagonally, pink eraser on the top end, sharpened tip at the lower left.
+- cell 5 (x 512..1024, y 512..1024): a small gold CROWN with three points, each point topped with a round red gem.
+- cell 6 (x 1024..1536, y 512..1024): a big plump pink-red HEART with a small gold five-point star on its upper left.
+All six icons share exactly the same style, outline thickness and level of detail, as one matching set.
+
+STYLE OF EVERY ICON: a chunky, simple mobile-game LOBBY BUTTON icon. One bold object with a big, clear, instantly readable silhouette; at most three flat, bright, saturated colours plus the outline; very few inner lines; NO tiny details, no sparkles, no stars around it, no motion lines, no text, no numbers. Hand-drawn on paper with an ink pen: a wobbly DARK-BROWN outline (about #3A2A1E, not pure black), bold on the silhouette (about 12 px at this size), thin inside lines; colours laid in with coloured pencil and wax crayon so a light crayon grain shows (like image 1), but every area stays ONE even colour. No shading, no shadows (no drop shadow, no cast shadow under the object), no highlights, no gloss, no glow, no gradients. No white sticker border around the icon: the outline is the outer edge.
+
+BACKGROUND: perfectly flat solid MAGENTA (#FF00FF) everywhere outside the icons, the same in all cells: no texture, no paper grain, no shadows, no gradient, no lines on it. Never use that pure magenta inside an icon: any pink in an icon (balls, sand, eraser) is a soft rose pink (about #F08AA8), clearly different from the background.
+
+CANVAS: landscape 1536x1024. No frame, no border, no labels, no text anywhere.

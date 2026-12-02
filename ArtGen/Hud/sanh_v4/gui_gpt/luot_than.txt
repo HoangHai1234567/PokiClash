@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\concept_dong_a.png: the approved key art of our animated banner "Surf ride" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\luot_than.png
+If a file with that name already exists, save as luot_than_2.png, luot_than_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE SLIME BODY PART.
+Redraw ONLY the slime hero's jelly body of image 1, at exactly its place, size and angle: its round jelly dome, its fierce determined narrowed eyes (white eye shapes with thick dark rims slanted down toward the centre), the blue blush strokes, the pale spots, the stretched jelly trail flowing back to the left, and its two small head bubbles above. Draw the WHOLE body bottom too, as a smooth closed jelly edge, even where the surfboard covered it. Do NOT draw the surfboard, the water spray, the wave, the sky or anything else: paint all of that as perfectly flat solid MAGENTA (#FF00FF). Never use magenta inside the slime.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

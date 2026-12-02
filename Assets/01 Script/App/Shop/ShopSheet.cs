@@ -81,12 +81,13 @@ namespace PokiClash
         }
 
         // trang con mở chồng lên tờ đang mở (quỹ, chọn tướng, chuỗi)
-        static ShopSheet Sub(Action<ShopSheet> draw)
+        static ShopSheet Sub(Action<ShopSheet> draw, Action closed = null)
         {
             var s = App.Modals.Open<ShopSheet>(() =>
             {
                 Current?.Redraw();
                 ShopPage.Current?.Redraw();
+                closed?.Invoke();
             });
             s.Tabs(false);
             s.Mute(false);
@@ -316,6 +317,91 @@ namespace PokiClash
         }
 
         // ---------- trang con ----------
+
+        // ---------- banner hồ sơ (người dùng 2026-12-02) ----------
+
+        // bộ banner động của tướng khởi đầu ("click vào hiện ra pop up 1 dàn cùng loại"): mỗi ô một banner chạy động; chưa có thì nút giá
+        // (2,99 USD, gói banner_<mã>), có rồi thì Dùng / Đang dùng
+        public static void OpenBanners(Action closed = null) => Sub(s =>
+        {
+            var all = BannerArt.Animated();
+            int own = all.Count(b => Profile.Owned(S, b));
+            s.Header(Loc.T("Banner động"), Loc.F("Tướng khởi đầu diễn trên banner hồ sơ, hiện ở sảnh cạnh tên bạn. Đã có {0}/{1}.", own, all.Count));
+            var cur = Profile.Current(S);
+            foreach (var b in all)
+            {
+                var def = b;
+                var c = s.Cell(Loc.T(b.name), null, BannerHue(b)).Banner(b);
+                if (Profile.Owned(S, b))
+                {
+                    if (cur == b) c.Button(Loc.T("Đang dùng"), BtnColor.Green, null, false);
+                    else c.Button(Loc.T("Dùng"), BtnColor.Green, () =>
+                    {
+                        UseBanner(def);
+                        s.Redraw();
+                    });
+                    continue;
+                }
+                var pk = BannerArt.Pack(b);
+                if (pk == null) c.Done(Loc.T("Sắp có"));
+                else c.Button(ShopService.Price(pk.price), BtnColor.Orange, () => ShopService.BuyPack(pk.id, ok =>
+                {
+                    if (ok && s) s.Redraw();
+                }));
+            }
+        }, closed);
+
+        // "Banner mới!" (mốc quà Máy Bi, vừa mua, quà tướng khởi đầu): banner chạy đoạn mở đầu, Dùng ngay / Để sau. Banner chưa có ảnh thì
+        // bỏ qua (gọi closed ngay)
+        public static void OpenBannerGot(string id, string why, Action closed = null)
+        {
+            var b = Profile.Banner(id);
+            if (b == null || !BannerArt.Ready(b))
+            {
+                closed?.Invoke();
+                return;
+            }
+            App.Audio.Play("prize");
+            Sub(s =>
+            {
+                s.Header(Loc.T("Banner mới!"), why);
+                var c = s.Cell(Loc.T(b.name), null, BannerHue(b)).Banner(b);
+                if (Profile.Current(S) == b)
+                {
+                    c.Button(Loc.T("Đang dùng"), BtnColor.Green, null, false);
+                    return;
+                }
+                c.Button(Loc.T("Dùng ngay"), BtnColor.Green, () =>
+                {
+                    UseBanner(b);
+                    s.Modal?.Close();
+                });
+                c.Extra(Loc.T("Để sau"), BtnColor.Paper, () => s.Modal?.Close());
+            }, closed);
+        }
+
+        static void UseBanner(BannerDef b)
+        {
+            if (!Profile.SetBanner(S, b.id)) return;
+            App.Audio.Play("click");
+            App.Save.Save();
+            App.Bars?.Refresh();
+        }
+
+        // màu ô theo hệ của tướng trên banner (banner tĩnh: vàng)
+        static ShopHue BannerHue(BannerDef b)
+        {
+            var h = b.gift != null ? D.Hero(b.gift) : null;
+            if (h == null) return ShopHue.Gold;
+            switch (h.elem)
+            {
+                case Elem.Thuy: return ShopHue.Sky;
+                case Elem.Hoa: return ShopHue.Lava;
+                case Elem.Kim: return ShopHue.Slate;
+                case Elem.Moc: return ShopHue.Mint;
+                default: return ShopHue.Sunset;
+            }
+        }
 
         public static void OpenFund() => Sub(s =>
         {

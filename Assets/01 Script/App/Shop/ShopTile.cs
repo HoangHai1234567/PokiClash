@@ -108,6 +108,7 @@ namespace PokiClash
         {
             p.buy.gameObject.SetActive(true);
             p.buy.name = "nut_" + label;
+            Ads.Mark(p.buy, false);
             ShopHue.Paint(p.buy, role);
             p.buy.SetText(label);
             p.buy.Interactable = on;

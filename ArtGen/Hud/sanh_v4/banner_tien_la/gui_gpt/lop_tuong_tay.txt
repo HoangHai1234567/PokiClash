@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\concept_a4.png: the approved key art of our animated banner "Beetle rodeo" (1536x1024). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_tien_la\tai_ve\lop_tuong_tay.png
+If a file with that name already exists, save as lop_tuong_tay_2.png, lop_tuong_tay_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE HERO ARMS PART.
+Redraw ONLY the two ARMS of the little round green cactus monster riding on the beetle (no eyes; a huge open mouth with cream-yellow zigzag teeth bands and a crimson inside; dark-green rib lines with small cream dots; a few cream cone thorns; ringed green arms with spiky fists; stumpy legs with cream toe claws; a crown of pink petals on top) of image 1, at exactly their places, sizes and angles: the raised arm on the left (holding up the lasso) and the arm on the right (reaching forward to the rein). Each arm is three stacked rounded green rings ending in a round green fist with three cream-yellow cone spikes. Draw each arm complete from its rounded shoulder ring (where it joins the body) to the fist; draw each fist closed as if gripping a rope, but do NOT draw any rope or vine. Do NOT draw the body, the petal crown, the vines, the beetle, the grass or the sky. Everything else is NOT drawn: paint it all as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the kept part.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

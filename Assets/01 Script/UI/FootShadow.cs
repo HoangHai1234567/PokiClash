@@ -18,8 +18,8 @@ namespace PokiClash.UI
 
         public static Material Mat => Theme.Assets ? Theme.Assets.footShadow : null;
 
-        // màu bóng với độ mờ thêm (alpha của tướng, nhạt theo độ cao)
-        public static Color Tint(float alpha) => new Color(Theme.Ink.r, Theme.Ink.g, Theme.Ink.b, Alpha * Mathf.Clamp01(alpha));
+        // màu bóng với độ mờ thêm (alpha của tướng, nhạt theo độ cao); trên 1: đậm hơn mức thường (thân nén sát đất, AolaSticker.TrackBody)
+        public static Color Tint(float alpha) => new Color(Theme.Ink.r, Theme.Ink.g, Theme.Ink.b, Alpha * Mathf.Clamp(alpha, 0, 2));
 
         // co lại và nhạt đi theo độ cao rời đất (lift: số lần chiều cao tướng)
         public static float Shrink(float lift) => 1f / (1f + 0.9f * Mathf.Max(0, lift));

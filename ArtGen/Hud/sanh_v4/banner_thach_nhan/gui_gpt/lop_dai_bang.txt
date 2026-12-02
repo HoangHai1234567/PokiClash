@@ -1,0 +1,10 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\concept_a.png: the approved key art of our animated banner "Boulder rush" (1536x1024). Use it for the look of the pieces and the drawing style.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\lop_dai_bang.png
+If a file with that name already exists, save as lop_dai_bang_2.png, lop_dai_bang_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw THE VULTURE SPRITE SHEET for the animation of this banner.
+Draw the same vulture as in image 1 (brown wings and tail, white neck ruff, bald pink head with a yellow hooked beak), side view flying to the RIGHT, THREE times in one row with equal spacing, each about 380 px wide, centred vertically: left = wings raised high in a V, middle = wings spread level and gliding (like image 1), right = wings pushed down below the body. Same bird, same size and colours in all three, each complete and not touching the others. Background: perfectly flat solid MAGENTA (#FF00FF) everywhere else, with no texture.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT. CANVAS: landscape 1536x1024. No frame, no border.

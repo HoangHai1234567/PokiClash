@@ -1,0 +1,10 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\concept_a.png: the approved key art of our animated banner "Boulder rush" (1536x1024). Use it for the look of the pieces and the drawing style.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_thach_nhan\tai_ve\lop_hat.png
+If a file with that name already exists, save as lop_hat_2.png, lop_hat_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw THE EARTH PARTICLES SPRITE SHEET for the animation of this banner.
+Draw 8 separate small pieces in the style of image 1, laid out in a grid of 4 columns x 2 rows (each cell 384x512, the piece centred in its cell, at least 60 px from the cell edges, the pieces never touching): top row, left to right: (1) a chunky slate-blue rock about 200 px wide with flat facets and a crack, like the rocks tumbling in the dust in image 1; (2) another slate-blue rock of a different shape, about 170 px; (3) a small slate-blue pebble about 90 px; (4) a small orange-brown earth clod about 90 px. Bottom row: (5) a sharp amber-orange crystal shard about 110 px long with two-tone flat facets like the crystals on the hero; (6) a smaller, different amber-orange crystal shard about 80 px; (7) a round puff of cream-coloured dust made of 3 or 4 round bumps, about 210 px wide, like the dust puffs near the boulder in image 1; (8) a round puff of pale lilac-grey dust, about 210 px wide, like the puffs of the avalanche. Background: perfectly flat solid MAGENTA (#FF00FF) everywhere else, with no texture. No shadows, no motion lines.
+
+STYLE: exactly the style of image 1 (hand-drawn wobbly dark-brown ink outline, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT. CANVAS: landscape 1536x1024. No frame, no border.

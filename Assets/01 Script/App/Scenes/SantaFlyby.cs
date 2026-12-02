@@ -153,9 +153,35 @@ namespace PokiClash
             return p.x + right > 0 && p.x - left < r.width && p.y + half > 0 && p.y - half < r.height;
         }
 
+        // mảng tham chiếu (readonly: tuần lộc, dây, bụi tuyết) không qua được lần nạp lại mã giữa lúc Play (Hot Reload / biên dịch lại khi
+        // phiên khác chép .cs): Unity giữ team, sled nhưng tạo mới mảng rỗng, Animate văng NullReferenceException mỗi khung (người dùng báo
+        // 2026-12-02). Mất thì dọn cả lớp rồi dựng lại đoàn xe, hẹn chuyến sau như mới vào sảnh.
+        bool Lost()
+        {
+            if (!sled) return true;
+            for (int i = 0; i < 3; i++)
+                if (!deer[i] || !deerImg[i] || !ropes[i])
+                    return true;
+            return !deerSpr[0] || !deerSpr[1];
+        }
+
+        void Rebuild()
+        {
+            for (int i = transform.childCount - 1; i >= 0; i--) Destroy(transform.GetChild(i).gameObject);
+            dust.Clear();
+            team = sled = null;
+            fly = -1;
+            Build();
+        }
+
         void Update()
         {
             if (!team) return;
+            if (Lost())
+            {
+                Rebuild();
+                return;
+            }
             float dt = Mathf.Min(Time.unscaledDeltaTime, 0.05f);
             var sh = Shift;
             var moved = sh - shiftLast;

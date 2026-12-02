@@ -1,0 +1,22 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\banner_thuy.png: the sea banner these little effect sprites will move on top of (hand-drawn, coloured pencil). Match its line and colours.
+image 2 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\to_icon_b.png: our matching icon set on magenta: same outline thickness, same crayon grain, same flat colouring.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\to_fx_bien.png
+If a file with that name already exists, save as to_fx_bien_2.png, to_fx_bien_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a SHEET OF SIX small separate EFFECT SPRITES for an animated sea banner of a mobile game (the game moves them in code over the banner). Simple, bold, readable when small.
+
+LAYOUT: landscape 1536x1024 split into a grid of 3 columns x 2 rows of 512x512 cells (no grid lines). One sprite per cell, centred, filling about 70 percent of the cell, never touching the cell edges (at least 50 px of background around it).
+- cell 1 (x 0..512, y 0..512): a SEAGULL flying, seen from the side facing right, WINGS UP (white body, light grey wing tips, small yellow beak), simple like the gulls in image 1.
+- cell 2 (x 512..1024, y 0..512): the same SEAGULL, same size and position, WINGS DOWN.
+- cell 3 (x 1024..1536, y 0..512): one plump WATER DROPLET, light turquoise with a white inner curl line.
+- cell 4 (x 0..512, y 512..1024): a small cluster of three round white SEA FOAM puffs.
+- cell 5 (x 512..1024, y 512..1024): a four-point SPARKLE star, pale yellow-white.
+- cell 6 (x 1024..1536, y 512..1024): a small SPLASH: a crown of turquoise water with a few white foam tips and droplets flying up.
+
+STYLE: exactly like images 1 and 2: hand-drawn with an ink pen, a wobbly DARK-BROWN outline (about #3A2A1E), bold on the silhouette (about 14 px at this size); coloured pencil and wax crayon grain; every area ONE even colour. No shading, no shadows, no highlights, no gloss, no glow, no gradients, no text.
+
+BACKGROUND: perfectly flat solid MAGENTA (#FF00FF) everywhere outside the sprites: no texture, no shadow, no gradient. Never use that magenta inside a sprite.
+
+CANVAS: landscape 1536x1024. No frame, no border, no labels.

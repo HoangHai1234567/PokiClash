@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\concept_bo_cap_c.png: the approved key art of our animated banner "Treasure heist" (1536x1024; the game shows the window y 266..718). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\lop_tuong.png
+If a file with that name already exists, save as lop_tuong_2.png, lop_tuong_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE HERO BODY PART.
+Redraw ONLY the hero's soft cream-white body of image 1, at exactly its place, size and angle: the round egg-shaped body with its face EXACTLY as in image 1 (big amber-gold eyes with thick navy rims and one small white dot each, thick slanted navy eyebrows in a sly confident frown, a small navy smirk with ONE tiny white fang), the small pale-blue four-point sparkle star on each cheek, its two tiny stubby cream hands (the left one low at its side, the right one raised beside its head where it holds the ruby: keep that raised hand exactly where it is in image 1, empty) and its two tiny rounded cream feet. Draw the WHOLE body as one closed shape with its full dark-brown outline, also where the crystals and the ruby covered it: the top of the head is a smooth round dome under the crown crystals, the sides are smooth curves under the wing crystals. Do NOT draw any crystal shard, the ruby, the coins, the dragon or anything else: paint all of that as perfectly flat solid MAGENTA (#FF00FF). Never use magenta inside the hero.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

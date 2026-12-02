@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_b.png: the approved key art of our animated banner "Lantern dragon dance" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\mr_den_troi.png
+If a file with that name already exists, save as mr_den_troi_2.png, mr_den_troi_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE FLOATING SKY-LANTERNS LAYER.
+Redraw ONLY the small floating sky lanterns of image 1 (the little cream, pink and mint paper lanterns with a flame-shaped pattern and a small opening at the bottom), every one at exactly its place and size, complete where something covered it. Do NOT draw the string of round lanterns at the top, the fireworks, the stars, the moon, the sky, the imp, the dragon or the stage: paint it all as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside a lantern.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

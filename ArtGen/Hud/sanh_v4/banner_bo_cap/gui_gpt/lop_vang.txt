@@ -1,0 +1,14 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\concept_bo_cap_c.png: the approved key art of our animated banner "Treasure heist" (1536x1024; the game shows the window y 266..718). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\lop_vang.png
+If a file with that name already exists, save as lop_vang_2.png, lop_vang_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE GOLD HOARD LAYER.
+Redraw ONLY the big mountain of gold coins of image 1, at exactly its place and size: the heaps of round gold coins, the golden goblet with red dots on the left, the little golden crown with gems at the lower right, and the purple, blue and pink gems sticking out of the pile. Complete the pile where the hero, its crystals and the ruby covered it (the hero stands on top of the pile).
+IMPORTANT, the TOP EDGE of the pile must follow image 1 exactly; it is LOW, nothing of the pile above this line: on the left it rises from about y=560 at x=190 to about y=605 at x=320; under the hero it is at about y=690 (x=380..640); between the hero and the dragon it is at about y=600 (x=700..780) and y=620 at x=830; in front of the dragon's snout and chin it is only at about y=665 (x=900..1100), so the coins just touch the dragon's chin and the dragon's nostrils, mouth line and chin stay completely free above the coins; it is at about y=705 under the dragon's claws (x=1150..1230) and about y=640 at x=1340..1420.
+Do NOT draw the hero's lilac-purple tail shards that lie on the coins below the hero (draw plain coins there), the four-point sparkle stars, the little motion lines, the hero, its crystals, the ruby, the dragon, the smoke puffs, the cave walls or the big amber crystals: paint all of that as perfectly flat solid MAGENTA (#FF00FF). Never use magenta inside the gold.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

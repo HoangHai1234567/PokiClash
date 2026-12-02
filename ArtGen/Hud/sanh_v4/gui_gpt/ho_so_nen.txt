@@ -1,0 +1,18 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the game's drawing style (a hand-drawn world map, 1024x1536). Use it for the line and colouring style (ink outline, coloured-pencil and crayon hatching) and its cheerful colours; do not copy its layout.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\ho_so_nen.png
+If a file with that name already exists, save as ho_so_nen_2.png, ho_so_nen_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw the BACKGROUND of the PLAYER PROFILE screen of a mobile monster-battler game about an explorer who tames creatures on five islands: a cosy EXPLORER'S TROPHY ROOM, seen from the front, as a portrait phone screen. The game puts its own interface on top, so the picture is only the room.
+
+LAYOUT (portrait 1024x1536):
+- Top band (y 0..420): the upper back wall, kept calm: warm wooden planks with a few big simple things hanging: a rolled-up world map, two small coloured pennants. The game covers most of this band with the player's banner.
+- Middle (y 420..1060): the centre of the room: a big ROUND WOODEN STAGE (a low wooden podium with a red rug on top) standing on the floor in the middle, its top surface around y=960, about 560 px wide, EMPTY (the game puts the player's favourite creature standing on it). Behind it, on the back wall at both sides: two wooden shelves with a few big simple trophies (a gold cup, a crystal, a medal) and two tall potted plants at the far left and right. Keep the area right above the stage (x 260..764, y 440..940) plain back wall, nothing in front of it.
+- Bottom (y 1060..1536): the wooden floor with a big simple woven rug, calm and plain (the game puts stat panels there).
+
+STYLE: hand-drawn on paper with an ink pen: a wobbly DARK-BROWN outline (about #3A2A1E, not pure black), bold on big shapes, thin inside lines; every area coloured with coloured pencil and wax crayon so the crayon grain is clearly visible (like image 1); warm, cheerful colours (honey wood, red rug, green plants). Flat colouring: every area ONE even colour. No shading, no shadows, no light rays, no highlights, no gloss, no glow, no gradients, no vignette, no window light.
+
+NO TEXT AT ALL: no words, letters, numbers or signs. No characters, no people, no creatures.
+
+CANVAS: portrait 1024x1536. No frame, no border, no UI.

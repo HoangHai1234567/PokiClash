@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_b.png: the approved key art of our animated banner "Lantern dragon dance" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\mr_rong_dau_khep.png
+If a file with that name already exists, save as mr_rong_dau_khep_2.png, mr_rong_dau_khep_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE DRAGON HEAD, MOUTH SHUT (snap frame).
+Redraw ONLY the HEAD of the green dragon of image 1, at exactly the same place, size and angle, but at the instant it SNAPS ITS JAWS SHUT: the cream lower jaw is closed tight against the cream upper jaw, the mouth is a closed line with only the tips of two small cream fangs showing, the pink tongue and the dark inside of the mouth are completely hidden. Its two big round eyes are SQUEEZED SHUT: each eye keeps its round bulging outline shape but is drawn as a green closed eyelid with one bold curved dark-brown lash line across it (like a happy closed eye), no white and no pupil showing. Keep everything else exactly like image 1: the green head, the cream snout with its curly nostrils, the two cream antlers, the fluffy teal mane, the green chin frills under the closed jaw. Do NOT draw the two long white whiskers, the body, the lanterns, the sky or anything else: paint it all as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the head.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

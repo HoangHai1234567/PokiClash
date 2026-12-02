@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\concept_bo_cap_c.png: the approved key art of our animated banner "Treasure heist" (1536x1024; the game shows the window y 266..718). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\lop_rong_mat_ti.png
+If a file with that name already exists, save as lop_rong_mat_ti_2.png, lop_rong_mat_ti_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE SLEEPING DRAGON LAYER, EYE VARIANT 1.
+Redraw ONLY the big jade-green sleeping dragon of image 1, at exactly its place, size and pose: its big round head resting on the gold with the snout toward the hero, its nostrils, the two cream horns, the small green spikes on the head, the little light-green wing beside the head, the cream front claws, the long scaly body with its light-green back spikes curling across the back of the cave, and the tail with its leaf-shaped light-green tip at the upper left. Everything EXACTLY as in image 1 (same lines, same colours, same place) EXCEPT ONE THING: the dragon's eye nearer the hero (the LEFT eye on the picture) is CRACKED OPEN just a little: a thin sliver of a yellow eye with a dark vertical slit pupil, peeking sideways toward the hero on the left, under a heavy sleepy upper lid. The other eye stays closed as a calm curved line. Draw the dragon COMPLETE: continue its body, tail and chin where the hero, the ruby, the gold coins and the smoke puffs covered them (the body and chin continue down behind the coin pile, about 60 px below the top line of the coins). Do NOT draw the smoke puffs, the hero, its crystals, the ruby, the gold coins, the goblet, the crown, the cave, the amber crystals or the bats: paint all of that as perfectly flat solid MAGENTA (#FF00FF). Never use magenta inside the dragon.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

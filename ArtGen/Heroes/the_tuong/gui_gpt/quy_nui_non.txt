@@ -1,0 +1,24 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\mau\quy_nui_non_game.png: our HERO exactly as it looks in the game, 820x1024, white background, standing full body. This is the design to keep: a young, stocky stone gorilla with TWO arms: a big round body built of rounded tan-brown rock blocks outlined in dark ink, a round gorilla head with a crest of four short rock spikes, a heavy brow, orange-yellow eyes, a broad nose, two small white lower tusks poking up from a jutting jaw, huge round rock shoulders each topped with a cluster of amber-yellow crystals, thick forearms ending in giant rounded rock fists, short stubby legs, a diagonal amber zigzag crystal stripe across the round chest, a small orange-brown loin tab.
+image 2 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the game's drawing style (a hand-drawn world map, 1024x1536). Use it only for the line and colouring style (ink outline, coloured-pencil and crayon hatching); do not copy its objects, colours or layout.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Heroes\the_tuong\tai_ve\quy_nui_non_the.png
+If a file with that name already exists, save as quy_nui_non_the_2.png, quy_nui_non_the_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a collectible CARD ILLUSTRATION of our hero (image 1) for the hero card of a mobile monster-battler game. It must be a dramatic, creative CLOSE-UP with a big expression, NOT a copy of the standing pose of image 1 and NOT a full-body picture.
+
+THE SHOT: low, tilted close-up of the head and both fists: the young stone ape glares at the viewer with stubborn, cocky defiance, jaw jutting forward so the two little tusks poke up, the heavy brow crushed down over the narrowed orange-yellow eyes, nostrils flared, face in the upper middle of the card. It knocks its two giant rock fists together in front of its chest, ready to brawl: the fist on the viewer's left is big and foreshortened toward the camera, knuckles first, small rock chips and dust cracking off where the fists meet. The round rock shoulders with their amber crystal clusters rise on both sides of the head. The amber zigzag chest stripe shows at the bottom edge, where the body is cut.
+
+FRAMING:
+- Tight close-up: the face is the subject and fills a large part of the card (about half of the window height); the body is cut by the bottom edge of the card window, as if the hero leans into the camera. The whole silhouette of the head stays readable.
+- Dynamic camera: a slightly low angle, a small tilt, strong foreshortening on the part that reaches toward the viewer. That part may go past the left, right or bottom edge of the window; the top of the head, crest, ears or crown stay inside the window.
+- Big, readable, exaggerated cartoon expression with attitude, still cute; not a happy mascot, not scary or gory.
+- Keep the top-left and top-right corners of the window (about 22% of the width and 14% of the height each) free of the face and eyes: the game puts a badge and a ribbon there (flying bits may pass there).
+
+KEEP THE DESIGN: same hero as image 1: same shape of head and body, same face, eyes, mouth, ears, crest, colours, markings and accessories, same low level of detail, same number of limbs. Only the camera, the pose and the expression change. Do not add armour, jewellery, scars, extra horns, spikes, patterns, weapons, arms, mouths or anything that image 1 does not have.
+
+STYLE: hand-drawn on paper with an ink pen: a wobbly DARK-BROWN outline (about #3A2A1E, not pure black), bold on the silhouette, thin inside lines; every area coloured with coloured pencil and wax crayon so the crayon grain is clearly visible everywhere (not a clean vector look). Flat colouring: every area ONE even colour; the strokes are only grain texture. No shading, no shadows of any kind, no light, no highlights, no gloss, no shine on metal, no glow, no rim light, no gradients. Only a small white catchlight dot in each eye.
+
+BACKGROUND: one flat, muted dusty violet background (about #6E5E99, a soft mid-tone colour) with diagonal coloured-pencil hatching in slightly lighter and darker tones of that same colour, drawn like image 2. It is a quiet colour that must stay clearly different in hue and brightness from the hero's own colours, so the hero pops out. Plus small rock chips, amber crystal flecks and dust puffs knocked off the fists (small, ink outlined, flat colour) and a few short ink speed strokes to add motion. No scenery, no ground, no horizon, no halo or glow behind the hero, no light rays, no vignette.
+
+CANVAS: portrait 1024x1536. The card shows only the 4:5 window in the middle: the full width, from y=128 to y=1408. Compose the picture for that window; the strips above y=128 and below y=1408 get cut off (just continue the background and the body there). No frame, no border, no text, no logo, no card template.

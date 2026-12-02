@@ -6,7 +6,7 @@
 //   chạm ô hệ ở đáy để sang đền khác: cả mặt đền lướt ra, đền mới lướt vào.
 // - Hốc tròn: huy hiệu của bậc đang xem (10 khung theo bậc Đồng … Thần Thoại, biểu tượng hệ ở lòng): đã đạt thì đủ màu, đung đưa; chưa
 //   đạt thì mờ như bóng in trên vách. Dãy chưa mở: ổ khoá trong hốc, thẻ điều kiện trên sân. Chạm hốc / bảng: hộp chi tiết huy hiệu.
-// - Bảng đá: "Hệ · Bậc" (màu bậc, viền mực) và phần cộng của bậc.
+// - Bảng đá: "Hệ · Bậc" (chữ sáng viền mực trên băng màu hệ) và phần cộng của bậc.
 // - Sân: địch của trận đang xem là rig thật đứng idle (1–3 con: boss trước giữa, tướng phụ sau hai bên), thẻ cấp dưới chân; đổi trận thì
 //   bước ra từ hốc huy hiệu (nhỏ rồi to, nhún). Chạm sân: hộp chi tiết trận (địch, luật 3 sao, thưởng).
 // - Thanh trên (ngay dưới thanh tên màn): đầu thanh "‹ huy hiệu nhỏ · Bậc ›" (xem bậc đã qua để đánh lại lấy sao) và thẻ sao cả đền tới
@@ -15,6 +15,10 @@
 //   đá tinh (thưởng bằng icon, không viết chữ).
 // - Dải đáy: 5 ô hệ (huy hiệu bậc cao nhất của dãy, tên bậc / "Khoá"; chấm đỏ: dãy mới mở chưa đánh), thẻ 3 sao của trận đang xem, nút
 //   Đánh / Đánh lại / Đủ sao / Khoá, thẻ thưởng trận (bi khi trận đang đánh, "Lấy sao" khi đánh lại).
+// - Bản 2026-12-02 (người dùng: "hệ nào được chọn làm nổi bật hơn, glowing màu hệ đó, thanh ở trên các nút chuyển qua lại nhỏ quá"):
+//   ô hệ đang chọn phóng 1,12, nhô lên, viền sáng màu hệ và quầng toả màu hệ (shader UIRadiantGlow, thở chậm, loé lên khi đổi hệ); ô khác
+//   thu nhỏ, tối đi. Nút đổi bậc ở thanh trên to gấp rưỡi, nền vàng, chevron mực; không đi được thì mờ hẳn; đang xem bậc cũ thì nút sang
+//   bậc sau nhích mời gọi.
 // - Về từ trận (BadgeBack): vừa thắng trận đang đánh thì rãnh vàng chạy tới nút kế; vừa xong bậc thì huy hiệu đóng vào hốc rồi sang bậc mới.
 // Mọi vật dựng sẵn trong prefab; lúc chạy chỉ dựng sticker tướng (mỗi khung một cái).
 using System;
@@ -117,6 +121,9 @@ namespace PokiClash
         [SerializeField] Image rewardIcon;
         [SerializeField] TextMeshProUGUI rewardText;
         [SerializeField] Sprite ballIcon, starIcon, evoIcon, crystalIcon, bossIcon;
+        [SerializeField] Image signBand; // băng màu hệ sau tên bảng đá
+        [SerializeField] RectTransform tabSel; // cụm làm nổi ô hệ đang chọn (quầng + viền sáng), nằm sau mọi ô, theo ô chọn
+        [SerializeField] Image tabGlow, tabRim;
 
         // nút trận: đã thắng / đang đánh / chưa tới (nền sáng để chữ, icon đọc rõ trên thanh tối)
         static readonly Color DoneFill = new Color32(0xc6, 0xe6, 0xb8, 0xff), NextFill = new Color32(0xff, 0xf1, 0xc4, 0xff),
@@ -136,6 +143,11 @@ namespace PokiClash
         const float SlideOut = 0.13f, RunLen = 0.32f, RunLag = 0.08f, RigWait = 0.6f, ZoneLen = 0.34f;
         // rãnh (đơn vị thanh): mép trái, mép phải nút cuối
         const float RailL = -464, RailR = 354;
+        // ô hệ: ô chọn phóng + nhô lên, ô khác thu nhỏ; viền sáng tràn RimPad; quầng tràn TabGlowPad (thử số bằng mô phỏng Linear trên ảnh chụp
+        // của người dùng, ArtGen ở scratchpad phiên 2026-12-02); nhịp thở quầng; mờ của nút đổi bậc không đi được
+        const float TabSelScale = 1.12f, TabIdleScale = 0.94f, TabLift = 18, RimPad = 7, GlowPeriod = 1.6f, ArrowOff = 0.32f;
+        static readonly Vector2 TabGlowPad = new Vector2(120, 150);
+        static readonly Color TabDark = new Color32(0x2a, 0x26, 0x3e, 0xff);
 
         readonly List<Elem> order = new List<Elem>();
         Elem zone;
@@ -143,6 +155,9 @@ namespace PokiClash
         bool sliding, locked, ghost, stageKnown, stamping;
         float t, dragX, fillTime, stageY0;
         Coroutine slideCo;
+        Material glowMat;
+        float selFlare; // loé của cụm ô chọn khi vừa đổi hệ (1 → 0)
+        RectTransform nextChevron;
         readonly AolaSticker[] anim = new AolaSticker[3];
         readonly string[] waitForm = new string[3];
         readonly HeroDef[] heroes = new HeroDef[3];
@@ -197,6 +212,11 @@ namespace PokiClash
             ballIcon = ball; starIcon = star; evoIcon = evo; crystalIcon = crystal; bossIcon = boss;
         }
 
+        public void SetupHighlight(Image signBandImg, RectTransform tabSelRt, Image glow, Image rim)
+        {
+            signBand = signBandImg; tabSel = tabSelRt; tabGlow = glow; tabRim = rim;
+        }
+
         // ---------- vào / ra ----------
 
         public override void Enter(object args)
@@ -231,6 +251,8 @@ namespace PokiClash
                 tabs[k].button.SetOnClick(() => JumpZone(idx));
             }
             go.SetOnClick(Fight);
+            nextChevron = tierNext.transform.Find("mui") as RectTransform;
+            selFlare = 0;
             face.anchoredPosition = Vector2.zero;
             bgNext.gameObject.SetActive(false);
             squad.anchoredPosition = Vector2.zero;
@@ -278,7 +300,11 @@ namespace PokiClash
 
         public override void Exit() => ClearSquad();
 
-        void OnDestroy() => ClearSquad();
+        void OnDestroy()
+        {
+            ClearSquad();
+            if (glowMat) Destroy(glowMat);
+        }
 
         // bản lưu đổi ở chỗ khác: vẽ lại, giữ trận đang xem
         public override void Refresh()
@@ -374,6 +400,29 @@ namespace PokiClash
                 float sc = 1 + 0.08f * Mathf.Max(0, Mathf.Sin(t * 5f));
                 nodes[cur.Value.i - 1].root.localScale = new Vector3(sc, sc, 1);
             }
+            // ô hệ đang chọn: quầng thở chậm (gợn sóng của shader theo cùng nhịp), loé + cụm nảy khi vừa đổi hệ
+            selFlare = Mathf.Max(0, selFlare - Time.unscaledDeltaTime / 0.45f);
+            if (tabGlow && tabGlow.gameObject.activeInHierarchy)
+            {
+                float tt = Time.unscaledTime, b = 0.5f - 0.5f * Mathf.Cos(tt * Mathf.PI * 2 / GlowPeriod);
+                if (glowMat) glowMat.SetFloat("_T", tt);
+                var gc = tabGlow.color;
+                gc.a = Mathf.Min(1, 0.78f + 0.22f * b + 0.6f * selFlare);
+                tabGlow.color = gc;
+                float ps = 1 + 0.14f * selFlare * selFlare;
+                tabSel.localScale = new Vector3(ps, ps, 1);
+            }
+            // đang xem bậc cũ, bậc đang đánh ở phía sau: chevron nút bậc sau nhích hai cái mỗi 2,2 giây
+            if (nextChevron)
+            {
+                float off = 0;
+                if (cur != null && cur.Value.tier > tier && tierNext.Interactable)
+                {
+                    float ph = Mathf.Repeat(t, 2.2f) / 0.5f;
+                    if (ph < 1) off = Mathf.Sin(ph * Mathf.PI * 2) * 8 * (1 - ph);
+                }
+                nextChevron.anchoredPosition = new Vector2(Mathf.Abs(off), nextChevron.anchoredPosition.y);
+            }
         }
 
         // dựng sticker đang chờ: không trong khung vừa bày, mỗi khung một cái, boss trước
@@ -449,7 +498,14 @@ namespace PokiClash
 
             // bảng đá: hệ · bậc, phần cộng
             signTitle.text = Loc.F("{0} · {1}", Elements.Name(zone), Badges.TierName(cfg, tier));
-            signTitle.color = tierColor;
+            // chữ sáng viền mực trên băng màu hệ (chữ màu bậc trên gỗ sáng khó đọc); hệ màu sáng (Kim, Thổ) thì băng sẫm hơn cho chữ trắng nổi
+            if (signBand)
+            {
+                var ec = Theme.Of(zone);
+                signBand.color = Color.Lerp(ec, Theme.Ink, 0.12f + Mathf.Clamp01((ec.grayscale - 0.45f) * 1.2f));
+                signTitle.color = Color.white;
+            }
+            else signTitle.color = tierColor;
             string trait = cfg.badges.traitTiers.Contains(tier) ? " · " + (Badges.TraitLevel(cfg, tier) == 1 ? Loc.T("mở ") : Loc.T("nâng ")) + Badges.TraitName(cfg, zone) : "";
             signSub.text = Loc.F("Hệ {0} +{1:0}% Máu, Công, Thủ", Elements.Name(zone), Badges.Bonus(cfg, tier) * 100) + trait;
             signSub.color = Earned ? Theme.Hex("#3d6b22") : Theme.Hex("#7a5a3c");
@@ -469,8 +525,8 @@ namespace PokiClash
             PlaceMedal(headMedal, headElem, zone, tier, 58 * holes[Mathf.Clamp(tier, 1, holes.Length) - 1].z);
             headMedal.color = Earned ? Color.white : new Color(1, 1, 1, 0.55f);
             headText.text = open ? $"{Badges.TierName(cfg, tier)} {Mathf.Min(WonCount(), n)}/{n}" : Badges.TierName(cfg, tier);
-            tierPrev.Interactable = open && tier > 1;
-            tierNext.Interactable = open && tier < TopTier;
+            Arrow(tierPrev, open && tier > 1);
+            Arrow(tierNext, open && tier < TopTier);
             int total = Badges.TotalStars(s, cfg), nextGift = Badges.NextGift(s, cfg);
             starText.text = nextGift > 0 ? $"{total}/{Badges.GiftAt(cfg, nextGift)}" : $"{total}";
             var gift = nextGift > 0 ? Badges.GiftOf(cfg, nextGift) : null;
@@ -537,13 +593,84 @@ namespace PokiClash
                 rewardText.text = Loc.T("Lấy sao");
             }
 
-            // ô hệ
+            BindTabs(zone);
+        }
+
+        // nút đổi bậc: không đi được thì mờ hẳn (vẫn chạm được để lắc + kêu lỗi), đi được thì đủ màu
+        static void Arrow(SketchButton b, bool on)
+        {
+            b.Interactable = on;
+            var cg = b.GetComponent<CanvasGroup>();
+            if (cg) cg.alpha = on ? 1 : ArrowOff;
+        }
+
+        // ô hệ: sel là hệ đang chọn (đổi hệ thì gọi ngay lúc bấm, trước khi đền lướt xong)
+        void BindTabs(Elem sel)
+        {
             for (int k = 0; k < tabs.Length; k++)
             {
                 bool on = k < order.Count;
                 tabs[k].button.gameObject.SetActive(on);
-                if (on) BindTab(tabs[k], order[k]);
+                if (on) BindTab(tabs[k], order[k], order[k] == sel);
             }
+            AimTabSel(sel);
+        }
+
+        // cụm làm nổi (quầng + viền sáng) đặt đúng sau ô hệ đang chọn
+        void AimTabSel(Elem sel)
+        {
+            if (!tabSel) return;
+            int k = order.IndexOf(sel);
+            bool on = k >= 0 && k < tabs.Length && tabs[k].button;
+            tabSel.gameObject.SetActive(on);
+            if (!on) return;
+            var tr = tabs[k].button.Rect;
+            tabSel.anchoredPosition = new Vector2(tr.anchoredPosition.x, TabLift);
+            var rim = tr.rect.size * TabSelScale + 2 * RimPad * Vector2.one;
+            var c = Theme.Of(sel);
+            if (tabRim)
+            {
+                tabRim.rectTransform.sizeDelta = rim;
+                tabRim.color = Color.Lerp(c, Color.white, 0.6f);
+            }
+            if (tabGlow) FitTabGlow(rim, Color.Lerp(c, Color.white, 0.35f));
+        }
+
+        // quầng toả màu hệ sau ô chọn (cách làm như nút ×2 quà hôm nay, DailyGiftView.FitGlow): Image không ảnh tràn TabGlowPad mỗi bên
+        void FitTabGlow(Vector2 box, Color c)
+        {
+            if (!glowMat)
+            {
+                var src = Resources.Load<Material>("UIRadiantGlow");
+                if (!src)
+                {
+                    tabGlow.gameObject.SetActive(false);
+                    return;
+                }
+                glowMat = new Material(src);
+                glowMat.SetFloat("_Glow", 1f);
+                glowMat.SetFloat("_Rays", 0.35f);
+                glowMat.SetFloat("_RayN", 7);
+                glowMat.SetFloat("_Rim", 0.25f);
+                glowMat.SetFloat("_RimS", 8);
+                glowMat.SetFloat("_Wave", 0.12f);
+                glowMat.SetFloat("_Reach", 50);
+                glowMat.SetFloat("_Radius", 20);
+                glowMat.SetFloat("_Period", GlowPeriod);
+                glowMat.SetVector("_Ellipse", new Vector4(1.2f, 1.9f, 0, 0));
+            }
+            var rt = tabGlow.rectTransform;
+            rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            rt.anchoredPosition = Vector2.zero;
+            rt.sizeDelta = box + 2 * TabGlowPad;
+            tabGlow.sprite = null;
+            tabGlow.raycastTarget = false;
+            tabGlow.material = glowMat;
+            glowMat.SetVector("_Box", new Vector4(box.x * 0.5f, box.y * 0.5f, 0, 0));
+            glowMat.SetVector("_Size", new Vector4(rt.sizeDelta.x, rt.sizeDelta.y, 0, 0));
+            glowMat.SetVector("_Pad", new Vector4(TabGlowPad.x, TabGlowPad.y, 0, 0));
+            c.a = tabGlow.color.a;
+            tabGlow.color = c;
         }
 
         int WonCount()
@@ -592,24 +719,28 @@ namespace PokiClash
             nd.root.localScale = new Vector3(sc, sc, 1);
         }
 
-        void BindTab(Tab tb, Elem z)
+        void BindTab(Tab tb, Elem z, bool sel)
         {
             var s = S;
             var cfg = Cfg;
-            bool open = Badges.LineOpen(s, z), sel = z == zone;
+            bool open = Badges.LineOpen(s, z);
             int tr = Badges.Tier(s, z);
             PlaceMedal(tb.medal, tb.elem, z, Mathf.Max(1, tr), 96 * holes[Mathf.Clamp(Mathf.Max(1, tr), 1, holes.Length) - 1].z);
-            tb.medal.color = open && tr > 0 ? Color.white : open ? new Color(1, 1, 1, 0.5f) : new Color(1, 1, 1, 0.3f);
-            tb.elem.color = open ? Color.white : new Color(1, 1, 1, 0.45f);
+            float lum = sel ? 1 : 0.78f; // ô không chọn: huy hiệu, biểu tượng tối theo ô
+            Color Lum(float a) => new Color(lum, lum, lum, a);
+            tb.medal.color = Lum(open && tr > 0 ? 1 : open ? 0.5f : 0.3f);
+            tb.elem.color = Lum(open ? 1 : 0.45f);
             tb.lockMark.SetActive(!open);
             tb.dot.SetActive(open && tr == 0 && s.badges[(int)z].won == 0);
             tb.label.text = !open ? Loc.T("Khoá") : tr > 0 ? Badges.TierName(cfg, tr) : Loc.T("Mới");
-            tb.label.color = sel ? Theme.Yellow : Color.white;
+            tb.label.color = sel ? Color.white : new Color(0.84f, 0.82f, 0.9f, open ? 0.85f : 0.6f);
             tb.button.name = "thu_thach_" + Keys.Of(z); // giữ tên nút bản cũ cho PlayTour (thu_thach_thuy rồi danh_tran)
             var c = Theme.Of(z);
-            tb.button.SetColor(sel ? c : Color.Lerp(c, new Color32(0x3e, 0x39, 0x58, 0xff), open ? 0.45f : 0.65f));
-            float sc = sel ? 1.08f : 1f;
-            tb.button.Rect.localScale = new Vector3(sc, sc, 1);
+            tb.button.SetColor(sel ? c : Color.Lerp(c, TabDark, open ? 0.5f : 0.7f));
+            float sc = sel ? TabSelScale : TabIdleScale;
+            var rt = tb.button.Rect;
+            rt.localScale = new Vector3(sc, sc, 1);
+            rt.anchoredPosition = new Vector2(rt.anchoredPosition.x, sel ? TabLift : 0);
         }
 
         static string ChestArt(SlotKind k) => k == SlotKind.ChestGold ? "pk_ruong_vang" : k == SlotKind.ChestSilver ? "pk_ruong_bac" : "pk_ruong_go";
@@ -855,6 +986,8 @@ namespace PokiClash
         {
             SketchButton.Sound?.Invoke("pick");
             Haptics.Play(Haptic.UiTap);
+            BindTabs(z);
+            selFlare = 1;
             if (slideCo != null) StopCoroutine(slideCo);
             slideCo = StartCoroutine(ZoneSlide(z, dir));
         }

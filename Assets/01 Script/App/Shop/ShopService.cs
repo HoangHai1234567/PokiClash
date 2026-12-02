@@ -66,6 +66,14 @@ namespace PokiClash
                     return;
                 }
                 var got = Shop.BuyPack(S, D, id, Now, R);
+                // banner hồ sơ: popup "Banner mới!" (chạy đoạn mở đầu, Dùng ngay) thay hộp nhận quà
+                if (p.kind == "banner" && got != null && got.Count > 0 && got[0].k == RewardKind.Banner)
+                {
+                    App.Save.Save();
+                    ShopLog.Event("banner_buy", id, p.price);
+                    ShopSheet.OpenBannerGot(got[0].id, Loc.T("Đã mua. Banner hiện ở sảnh cạnh tên bạn và trên màn hồ sơ."), () => done?.Invoke(true));
+                    return;
+                }
                 // gói trứng (mục Trứng): mua xong nở luôn, khỏi qua hộp nhận
                 if (p.tab == "eggs" && got != null && got.Count > 0 && got.All(r => r.k == RewardKind.Egg))
                 {

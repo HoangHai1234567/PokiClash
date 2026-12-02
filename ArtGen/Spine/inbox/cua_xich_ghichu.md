@@ -297,3 +297,29 @@ Sửa (`cua_xich_dau.py`, bản trước ở `manh/_truoc_1130/`):
 - Đỉnh hình tụt (dạng 1 334 → 289, dạng 2 430 → 402) nhưng CHIỀU CAO KHAI giữ như bản trong game (334,34 / 430,32; `CX_CAO_THAT=1` để khai
   thật): cỡ hiển thị thân, HatCua.cs, cỡ tướng không đổi. Độ to M (co_tuong) tụt 117 → 107 / 152 → 141 do mất cột quặng; giữ size 0,86 / 1,11.
 - Còn lại: khe mảnh giữa vỏ cưa và gáy ở idle 2,2 / 5,5 s (có từ bản cũ, ngoài đầu).
+
+### 8d. Vẽ lại đầu cả hai dạng (2026-12-02, người dùng kèm ảnh màn chi tiết hai dạng: "đầu của tướng này ở cả 2 dạng xấu quá, xem lại con gốc
+trong sword x staff và gen lại cho tôi phần đầu")
+
+Soi cận đầu con gốc / D3 / B2 (`cua_xich_1/mau/_so_dau_moi.png`): đầu con gốc đọc tốt vì dựng gọn (MỘT mũ trùm liền vuốt ra sau một mũi, mép
+trước sắc cắt ngang phần trên con mắt to, mặt tròn trơn, chùm tinh thể gọn sau mũ); của mình: mũ chồng nhiều khúc tròn, mõm thằn lằn dài, cột
+quặng thô; dạng 2 thêm bờm gai xám, mép răng cưa, sừng lưỡi liềm → rối. `cua_xich_dau_moi.py` (`goi`): sửa CHỈ đầu trên concept đã duyệt, ảnh 2 =
+con gốc chỉ để học cách dựng đầu. Hai phương án × hai dạng (Codex, lượt đầu đạt cả 4; thân / đuôi trùng concept cũ 0,91 / 0,94):
+A "mũ thép vuốt" (mũ liền vuốt sau, khấc nhíu mày, lót gỉ cam, mặt tròn không mõm, một / hai nanh, 3 / 5+ tinh thể xoè sau đầu), B "mào quặng".
+**Người dùng chọn A cho cả hai dạng.** Concept mới chép thành `tai_ve/L1_duyet.png` (bản cũ `L1_duyet_D3.png`, `L1_duyet_B2.png`).
+
+Mảnh (`cua_xich_dau_moi.py manh`, `mu2`, `cat <1|2>`; bản cũ ở `manh/_truoc_1202/`):
+- chỉ ba mảnh đầu: MŨ `mai_truoc` (thay to_02, mũi vuốt sau ở chỗ sừng cũ), MẶT `mat` (thay to_01, không mắt), TINH THỂ `quang` (thay tofa, vẽ đủ
+  chân khuất sau mũ). Bỏ đốt mai sau, sừng, tai xa: `cua_xich_rig.py` `DAU_MOI` (bỏ mai_sau / zuoerduo / youerduo khỏi THU_TU, CHINH_R quặng rỗng:
+  tinh thể đặt đúng như concept). Mắt giữ mảnh cũ (concept mới giữ đúng chỗ mắt).
+- dạng 1: mũ CẮT THẲNG từ concept (hạt vùng sắt + lót cam sát dưới, nét mực trong tầm 12 px); mặt `M_N2`, tinh thể `M_N3` (Codex).
+- dạng 2 (khung mảnh dạng 1): mặt `M_N2`, tinh thể `M_N3` (Magnific: Codex hết hạn mức tới 14:58). Mũ lượt 1 (chỉ tả lời) ra lưỡi liềm to
+  chùm lên tinh thể → lượt 2 `luot_4_manh_N1b.txt`: ảnh 1 = chính mũ dạng 1 đứng riêng (`cua_xich_2/tai_ve/_mu_d1.png`), giữ đường bao, chỉ
+  thêm khấc V sâu, 4 răng cưa mép sau, mũi dài hơn, lót cam rộng (`M_N1_2.png`, Magnific).
+- Rig: dạng 1 khung 0 idle IoU 0,981 với concept mới (`rig/ghep.png`); soi idle cúi đầu 1,6–2,2 s, attack, cast, skill quay người, appear giật
+  dây, hit, die (`rig/soi_*.png`, cả hai dạng): liền mảnh, tinh thể luôn dính sau mũ. `.atomik` 228 KB / 248 KB, gộp tiến hoá
+  `cua_xich_1_th.atomik` 361 KB; chiều cao khai giữ 334,34 / 430,32 (cỡ, HatCua.cs không đổi). Vào game: `quai/doi_cua_xich.py chep`.
+- Lỗi răng (người dùng, ảnh cận trong game: "răng lỗi này"): `cat` lấy fg & ~(trắng > 236) như cat_r nên nanh trắng thành LỖ trong suốt
+  (thân sẫm lộ qua). Sửa: lấp kín mọi lỗ trong mảnh mũ / mặt / tinh thể (không có lỗ thật), cắt lại, dựng lại hai rig, chép (11:47).
+- Thẻ tướng + banner chiêu cuối hai dạng gen lại cho khớp đầu mới (Magnific, 4 × 95 credit): mô tả mới trong `ArtGen/Heroes/the_tuong/mo_ta/kim.json`,
+  `banner_ult/mo_ta/kim.json`; ảnh mẫu chân dung lấy từ rig mới; ảnh cũ cất `tai_ve/<dạng>_the_bo1.png`, `_banner_bo1.png`. Đã vào game.

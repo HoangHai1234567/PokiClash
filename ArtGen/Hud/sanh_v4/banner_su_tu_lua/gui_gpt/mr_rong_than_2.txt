@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\concept_b.png: the approved key art of our animated banner "Lantern dragon dance" (1536x1024; the game shows the window y 286..738). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_su_tu_lua\tai_ve\mr_rong_than_2.png
+If a file with that name already exists, save as mr_rong_than_2_2.png, mr_rong_than_2_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE DRAGON BODY PART, NEW PATH.
+Redraw ONLY the long BODY of the green dragon of image 1 (the chain of round green paper-lantern segments with cream ribs and the frilly cream belly fringe, the same thickness, colours and style as in image 1), but along a NEW PATH: it starts at a simple rounded neck end hidden behind the dragon's teal mane at about x=1170, y=520, then rises steeply upward and slightly to the LEFT in a tall arch close behind the mane and the antlers (passing about x=1215, y=440 and x=1240, y=380), its highest point at about x=1270, y=345, then it bends back to the right and goes up out of the picture through the TOP edge between x=1340 and x=1480. Show at least four or five clear segments in the part between y=340 and y=520. Keep the whole body to the left of a slanted line from (1500, 280) down to (1250, 620). Do NOT draw the head, the mane, the antlers, the jaws, the whiskers, the lanterns or anything else: paint it all as perfectly flat solid MAGENTA (#FF00FF), with no texture. Never use magenta inside the body.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

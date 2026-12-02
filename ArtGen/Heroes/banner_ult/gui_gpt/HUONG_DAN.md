@@ -116,6 +116,7 @@ Tướng bên trái quay phải (phe mình); phe địch game lật gương ản
 | Thổ | Sa Tích | Sa Tích Nhi (`than_lan_cat_1`) | Lốc Cát | deep charcoal blue #2B3340 | `C:\Atomik\PokiWar\ArtGen\Heroes\banner_ult\gui_gpt\than_lan_cat_1.txt` |
 | Thổ | Sa Tích | Sa Tích (`than_lan_cat_2`) | Lốc Cát | deep charcoal blue #2B3340 | `C:\Atomik\PokiWar\ArtGen\Heroes\banner_ult\gui_gpt\than_lan_cat_2.txt` |
 | Thổ | Sơn Viên | Sơn Viên (`quy_nui_1`) | Cự Thạch | deep forest green #24432C | `C:\Atomik\PokiWar\ArtGen\Heroes\banner_ult\gui_gpt\quy_nui_1.txt` |
+| Thổ | Sơn Viên | Sơn Viên Nhi (`quy_nui_non`) | Cự Thạch | deep forest green #24432C | `C:\Atomik\PokiWar\ArtGen\Heroes\banner_ult\gui_gpt\quy_nui_non.txt` |
 | Thổ | Sa Trùng | Sa Trùng (`sau_dat_1`) | Miệng Sa Mạc | deep stormy violet #3B2D5E | `C:\Atomik\PokiWar\ArtGen\Heroes\banner_ult\gui_gpt\sau_dat_1.txt` |
 | Thổ | Sa Trùng | Sa Trùng Nhi (`sau_dat_non`) | Miệng Sa Mạc | deep stormy violet #3B2D5E | `C:\Atomik\PokiWar\ArtGen\Heroes\banner_ult\gui_gpt\sau_dat_non.txt` |
 | Thổ | Sọ Thạch | Sọ Thạch Nhi (`so_thach_1`) | Địa Chấn Tinh Thể | deep navy blue #22345A | `C:\Atomik\PokiWar\ArtGen\Heroes\banner_ult\gui_gpt\so_thach_1.txt` |

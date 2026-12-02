@@ -1,0 +1,12 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\concept_bo_cap_c.png: the approved key art of our animated banner "Treasure heist" (1536x1024; the game shows the window y 266..718). This is the exact composition to keep.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\banner_bo_cap\tai_ve\lop_hang.png
+If a file with that name already exists, save as lop_hang_2.png, lop_hang_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: cut the approved banner art (image 1) into animation layers. This picture is THE CAVE BACKGROUND PLATE.
+Redraw image 1 with ONLY the empty cave left: the deep plum-purple cave walls with their crayon hatching, the hanging lilac stalactites along the top, the big amber crystal clusters on the left and right sides and behind the dragon on the upper right, the darker purple rock edges, and the few small yellow dots in the dark. REMOVE completely: the dragon (head, body, tail, wing, horns, claws), the hero and its crystals, the red ruby, the whole gold coin pile with the goblet, crown and gems, the smoke puffs, the sparkle stars and the bats. Where they were, simply continue the cave: the back wall in the same plum colour and hatching, and in the lower third a dark plum cave floor with a few rocks. The result is an opaque full picture with no holes and no magenta.
+
+STYLE: exactly the style of image 1 (hand-drawn ink outline in dark brown, coloured-pencil and wax-crayon grain, flat colours, no shading, no shadows, no glow, no gradients). NO TEXT.
+
+CANVAS: landscape 1536x1024, EXACTLY the same framing as image 1: every kept element at the SAME position, SAME size and SAME angle as in image 1, so the layers can be stacked back on top of each other and line up perfectly. Do not move, resize, rotate, crop or redraw the composition differently. No frame, no border.

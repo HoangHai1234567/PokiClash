@@ -436,36 +436,48 @@ namespace PokiClash.EditorTools
 
         // bảng tên đội hình (người dùng 2026-11-23: "lực chiến và tên bị nhỏ quá và cố dồn vào 1 ô"): tên một dòng to trên dải màu độ hiếm
         // riêng, lực chiến là viên riêng (icon kiếm + số to) dưới dải tên, số thứ tự to ở góc trên trái dải; tướng đứng cao lên cho khỏi đè
-        // dải tên 58–114, viên lực chiến 0–52, chân tướng 128: chừa khe 14 px (chân sticker lố xuống dưới gốc vài px, soát ảnh 2026-11-23)
-        const float LineupBodyY = 128, PlateY = 58, PlateH = 56, PlateW = 300, PowerH = 52;
+        // bản 2 (người dùng 2026-12-02: "thanh tên tướng và lực chiến bị nhỏ quá, text ở trong quá sát, làm to ra và tách nhau ra chút, ở dưới
+        // vẫn còn khoảng trống"): dải 56 cao cũ chỉ còn lòng giấy ~20 px (giấy lót lùi 11–16 px theo độ hiếm + nét mực giấy ~6 px) nên chữ đè
+        // viền. Nay dải tên 340 × 80 (lòng giấy ~44 px, chữ tối đa 34 canh giữa theo nét chữ), viên lực chiến 64 cao chữ 50, cách dải tên
+        // 14 px, lấn xuống khoảng trống dưới sân: dải tên 34–114, viên lực chiến -44–20, chân tướng 128 (khe 14 px như cũ). Viên ô bên (thu
+        // 0,74) chạm dòng tên con giữa (chi_so, đỉnh -652 trong khung) nếu hạ 70 như cũ: TeamLineup.SideDrop 70 → 40.
+        const float LineupBodyY = 128, PlateY = 34, PlateH = 80, PlateW = 340, PowerH = 64, PowerY = -44;
 
         // xếp lại bảng tên của một ô (dựng mới hoặc vá prefab cũ): trả chữ lực chiến mới (viên riêng, con của ô)
         static TextMeshProUGUI LineupPlate(RectTransform root, Image plate, TextMeshProUGUI name, TextMeshProUGUI order, RectTransform body, Image shadow)
         {
             plate.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, PlateY), new Vector2(PlateW, PlateH), new Vector2(0.5f, 0));
             var badge = (RectTransform)order.transform.parent;
-            // giữa mép trái dải tên (nhô lên trên thì chạm chân tướng)
-            badge.Place(new Vector2(0, 0.5f), new Vector2(-22, 0), new Vector2(58, 58), new Vector2(0, 0.5f));
-            order.fontSize = 32;
+            // giữa mép trái dải tên, nhô ra trái 26 (nhô lên trên thì chạm chân tướng)
+            badge.Place(new Vector2(0, 0.5f), new Vector2(-26, 0), new Vector2(72, 72), new Vector2(0, 0.5f));
+            order.fontSize = 40;
+            // chữ tên: cách huy hiệu 12 px (mép phải huy hiệu ở 46), cách mép phải 30 (giấy lót + nét mực tới ~22 khung Huyền thoại);
+            // Midline canh giữa theo nét chữ thật (chữ có đuôi g, y không lệch xuống viền dưới như canh theo dòng)
             var nr = name.rectTransform;
             nr.anchorMin = Vector2.zero;
             nr.anchorMax = Vector2.one;
             nr.pivot = new Vector2(0.5f, 0.5f);
-            nr.offsetMin = new Vector2(36, 3);
-            nr.offsetMax = new Vector2(-16, -3);
-            name.alignment = TextAlignmentOptions.Center;
+            nr.offsetMin = new Vector2(58, 4);
+            nr.offsetMax = new Vector2(-30, -4);
+            name.alignment = TextAlignmentOptions.Midline;
             name.textWrappingMode = TextWrappingModes.NoWrap;
             name.enableAutoSizing = true;
-            name.fontSizeMin = 22;
+            name.fontSizeMin = 24;
             name.fontSizeMax = 34;
             Remove(plate.transform, "luc_chien"); // bản cũ: lực chiến nằm trong bảng tên
             Remove(root, "luc_chien");
-            var power = IconNumber(root, "luc_chien", "sword", 44, 44, Theme.RedD, Sketch.Pill, out var row);
+            var power = IconNumber(root, "luc_chien", "sword", 50, 50, Theme.RedD, Sketch.Pill, out var row);
+            // lề trong rộng: icon, số không sát đầu tròn của viên
+            var hl = row.GetComponent<HorizontalLayoutGroup>();
+            hl.padding = new RectOffset(18, 24, 0, 0);
+            hl.spacing = 10;
             row.anchorMin = row.anchorMax = new Vector2(0.5f, 0);
             row.pivot = new Vector2(0.5f, 0);
-            row.anchoredPosition = Vector2.zero;
-            row.sizeDelta = new Vector2(200, PowerH);
+            row.anchoredPosition = new Vector2(0, PowerY);
+            row.sizeDelta = new Vector2(220, PowerH);
             row.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.Unconstrained;
+            // viên lấn ra dưới vùng chạm của ô: nhận chạm, ClickCatcher của ô (cha) bắt
+            row.GetComponent<Image>().raycastTarget = true;
             if (body) body.anchoredPosition = new Vector2(body.anchoredPosition.x, LineupBodyY);
             if (shadow) shadow.rectTransform.anchoredPosition = new Vector2(shadow.rectTransform.anchoredPosition.x, LineupBodyY);
             return power;
