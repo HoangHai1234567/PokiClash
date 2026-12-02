@@ -136,7 +136,8 @@ namespace PokiClash
                 else rig.CrossFade("loop", 0f, true);
                 return;
             }
-            Splash();
+            // banner tĩnh: không hiệu ứng mở đầu (vương miện nước cũ là của bản lướt sóng viết tay; người dùng 2026-12-02 thấy "sóng nước bật lên"
+            // khi đổi banner)
         }
 
         static bool HasClip(AtomSpine.AtomikAsset a, string clip) => a != null && a.FindClip(clip) >= 0;
@@ -174,6 +175,17 @@ namespace PokiClash
             rig.raycastTarget = false;
             rig.scaleMode = AtomSpine.AtomikGraphicScale.RigPixels;
             rig.overlayClip = "";
+            // AtomikGraphic bị tắt rồi bật lại (đổi đảo, vào trận, đóng mở hồ sơ) thì dựng lại trạng thái và chạy rig.clip: mặc định "idle" không có
+            // trong rig banner nên đứng hình như ảnh tĩnh (người dùng 2026-12-02 "sao giờ banner lại tĩnh rồi"). Đặt sẵn loop, và hết intro thì về
+            // loop bằng sự kiện (hàng đợi mất khi trạng thái dựng lại giữa intro)
+            rig.clip = "loop";
+            rig.loop = true;
+            rig.playOnEnable = true;
+            var g = rig;
+            rig.AnimationCompleted += c =>
+            {
+                if (g && c == "intro" && g.CurrentClip != "loop") g.CrossFade("loop", 0.15f, true);
+            };
             rig.asset = asset;
             FitRig();
             art.enabled = false; // ảnh tĩnh (ô chọn) có cả nhân vật: rig vẽ đủ trời biển nên ẩn ảnh, con (rig) vẫn hiện
@@ -401,7 +413,6 @@ namespace PokiClash
             sticker.HideShadow(); // tướng đứng trên mép dải banner: không bóng (banner của họ cũng không)
             appearLen = sticker.HasClip(HeroViewer.Appear) ? sticker.Duration(HeroViewer.Appear) : 0;
             heroT = 0; // tướng dựng xong mới bắt đầu ra sân
-            if (intro) Splash();
         }
     }
 }

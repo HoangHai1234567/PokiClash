@@ -73,12 +73,16 @@ namespace PokiClash
         }
     }
 
-    // một ảnh banner đã dựng: rig động (nếu có) bám đúng khung ảnh
+    // một ảnh banner đã dựng: rig động (nếu có) bám đúng khung ảnh.
+    // AtomikGraphic tắt / bật (popup chưa hiện, tờ đóng mở) thì OnDisable xoá trạng thái, OnEnable dựng lại và chạy rig.clip: đặt clip mặc
+    // định "loop" (rig banner không có "idle", để mặc định thì đứng hình ở tư thế gốc; phiên làm rig gặp ở BannerView 2026-12-02), intro xong
+    // tự sang loop bằng sự kiện (hàng đợi mất khi dựng lại), và chỉ chạy intro khi rig đã hiện (CrossFade lúc đang tắt bị mất)
     public sealed class BannerFrame : MonoBehaviour
     {
         const float RigW = 1152;
         Image art;
         AtomSpine.AtomikGraphic rig;
+        bool introPending;
 
         public void Bind(Image img, AtomSpine.AtomikAsset asset)
         {
@@ -96,16 +100,30 @@ namespace PokiClash
             rig.raycastTarget = false;
             rig.scaleMode = AtomSpine.AtomikGraphicScale.RigPixels;
             rig.overlayClip = "";
+            rig.clip = "loop";
+            rig.loop = true;
+            rig.playOnEnable = true;
+            var g = rig;
+            rig.AnimationCompleted += c =>
+            {
+                if (g && c == "intro" && g.CurrentClip != "loop") g.CrossFade("loop", 0.15f, true);
+            };
             rig.asset = asset;
             Fit();
             img.enabled = false; // ảnh tĩnh có cả nhân vật: rig vẽ đủ cảnh nên ẩn ảnh, con (rig) vẫn hiện
             Intro();
         }
 
-        // chạy lại đoạn mở đầu (vừa mua, vừa nhận)
+        // chạy lại đoạn mở đầu (vừa mua, vừa nhận); rig đang tắt thì chờ tới khung nó hiện
         public void Intro()
         {
             if (!rig || !rig.asset) return;
+            if (!rig.isActiveAndEnabled)
+            {
+                introPending = true;
+                return;
+            }
+            introPending = false;
             if (rig.asset.FindClip("intro") >= 0)
             {
                 rig.CrossFade("intro", 0f, false);
@@ -122,6 +140,10 @@ namespace PokiClash
             if (k > 0 && Mathf.Abs(rig.pixelScale - k) > 1e-4f) rig.pixelScale = k;
         }
 
-        void LateUpdate() => Fit();
+        void LateUpdate()
+        {
+            Fit();
+            if (introPending && rig && rig.isActiveAndEnabled) Intro();
+        }
     }
 }
