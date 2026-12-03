@@ -46,8 +46,9 @@ namespace PokiClash
             return a;
         }
 
-        // dựng ảnh banner trong khung (con "banner" của frame, phủ kín frame, cắt mép); dựng lại thì thay cái cũ
-        public static BannerFrame Attach(RectTransform frame, BannerDef b, bool animate = true)
+        // dựng ảnh banner trong khung (con "banner" của frame, phủ kín frame, cắt mép); dựng lại thì thay cái cũ.
+        // intro false: rig vào thẳng "loop" (dòng chọn banner dựng lại mỗi lần mở bảng, chạy lại đoạn mở đầu ở mọi dòng thì rối)
+        public static BannerFrame Attach(RectTransform frame, BannerDef b, bool animate = true, bool intro = true)
         {
             if (!frame) return null;
             var old = frame.Find("banner");
@@ -68,7 +69,7 @@ namespace PokiClash
             fit.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent; // phủ kín khung, thừa thì mặt nạ cắt
             fit.aspectRatio = sp.rect.width / sp.rect.height;
             var f = root.GetComponent<BannerFrame>();
-            f.Bind(img, animate ? Rig(b.atomik) : null);
+            f.Bind(img, animate ? Rig(b.atomik) : null, intro);
             return f;
         }
     }
@@ -84,7 +85,9 @@ namespace PokiClash
         AtomSpine.AtomikGraphic rig;
         bool introPending;
 
-        public void Bind(Image img, AtomSpine.AtomikAsset asset)
+        public bool Animated => rig && rig.asset;
+
+        public void Bind(Image img, AtomSpine.AtomikAsset asset, bool intro = true)
         {
             art = img;
             if (!asset) return;
@@ -111,7 +114,7 @@ namespace PokiClash
             rig.asset = asset;
             Fit();
             img.enabled = false; // ảnh tĩnh có cả nhân vật: rig vẽ đủ cảnh nên ẩn ảnh, con (rig) vẫn hiện
-            Intro();
+            if (intro) Intro(); // không intro: rig.clip "loop" + playOnEnable tự chạy vòng lặp khi hiện
         }
 
         // chạy lại đoạn mở đầu (vừa mua, vừa nhận); rig đang tắt thì chờ tới khung nó hiện

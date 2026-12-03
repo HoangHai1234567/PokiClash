@@ -388,6 +388,19 @@ namespace PokiClash
                 var fit = row.art.GetComponent<AspectRatioFitter>();
                 if (fit) fit.aspectRatio = art.rect.width / art.rect.height;
             }
+            // banner động (rig AtomSpine) chạy động ngay trong dòng như ở sảnh (người dùng 2026-12-03 "các banner động cũng nên để động ở
+            // đây"): rig dựng trong mặt nạ xiên, ngay trên ảnh tĩnh (dưới lớp tối, dải tên, ổ khoá), vào thẳng vòng lặp; dòng tiền cảnh
+            // (heroArt) giữ ảnh nền tĩnh
+            if (b != null && heroArt == null && !string.IsNullOrEmpty(b.atomik) && row.art && row.art.transform.parent is RectTransform mask)
+            {
+                var f = BannerArt.Attach(mask, b, true, false);
+                if (f && f.Animated)
+                {
+                    f.transform.SetSiblingIndex(row.art.transform.GetSiblingIndex() + 1);
+                    row.art.enabled = false;
+                }
+                else if (f) Destroy(f.gameObject);
+            }
             if (row.hero)
             {
                 row.hero.gameObject.SetActive(heroArt);

@@ -931,18 +931,21 @@ namespace PokiClash.EditorTools
             strip.rectTransform.anchorMin = new Vector2(0, 0);
             strip.rectTransform.anchorMax = new Vector2(1, 0);
             strip.rectTransform.pivot = new Vector2(0.5f, 0);
+            // viền dưới khung xiên (khung_xien hàng 353–397 / 400) che ~32 px đáy dòng: dải bắt đầu dưới viền (mặt nạ cắt), chữ căn giữa phần
+            // còn thấy 52 px trên viền (người dùng 2026-12-03 "bug tên bị che": dải 70 px sát đáy, nửa dưới chữ nằm dưới viền)
+            float hid = rowH * 47f / 400f, band = 52;
             strip.rectTransform.offsetMin = Vector2.zero;
-            strip.rectTransform.offsetMax = new Vector2(0, 70);
+            strip.rectTransform.offsetMax = new Vector2(0, hid + band);
             var nm = HomeSceneMenu.Text(strip.transform, "ten", 38, Color.white, TextAlignmentOptions.MidlineLeft);
             float stripEnd = rowW * XienDay - 20; // mép xiên cắt dải ở ~0,74 bề ngang
-            nm.rectTransform.Stretch(40, 2, rowW - stripEnd + 250, 2);
+            nm.rectTransform.Stretch(40, 0, rowW - stripEnd + 250, hid);
             nm.enableAutoSizing = true;
             nm.fontSizeMin = 20;
             nm.fontSizeMax = 38;
             nm.textWrappingMode = TextWrappingModes.NoWrap;
             ShopPageMenu.Ink(nm, 0.24f);
             var need = HomeSceneMenu.Text(strip.transform, "dieu_kien", 28, Theme.Yellow, TextAlignmentOptions.MidlineRight);
-            need.rectTransform.Stretch(stripEnd - 250, 2, rowW - stripEnd, 2);
+            need.rectTransform.Stretch(stripEnd - 250, 0, rowW - stripEnd, hid);
             need.enableAutoSizing = true;
             need.fontSizeMin = 16;
             need.fontSizeMax = 28;
