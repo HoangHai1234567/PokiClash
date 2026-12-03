@@ -136,7 +136,7 @@ namespace PokiClash
                 if (g.sign)
                 {
                     g.sign.text = Elements.Name(terrain[i]);
-                    g.sign.color = Color.Lerp(c, Theme.Ink, 0.45f);
+                    g.sign.color = Color.Lerp(c, Theme.Text, 0.45f);
                 }
             }
             for (int i = 0; i < fanSlot.Length; i++) fanSlot[i] = int.MinValue;

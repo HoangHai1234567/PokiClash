@@ -23,6 +23,12 @@
 //   hình bậc trước ở mọi nơi nếu người chơi thích; mốc chưa tới là bóng sẫm, chạm thì báo cần tiến hóa.
 // - nút tròn icon vòng 5 chấm cạnh nhãn hệ (menu "PokiClash/Prefab/Hộp thoại và màn/Tương khắc: hộp và icon ô tướng", 2026-11-27): mở hộp
 //   Tương khắc của hệ tướng này.
+// - Hướng A (người dùng chọn 2026-12-03, học Clash of Critters: "không cần thể hiện số sao và thanh tiến trình, người chơi cứ up tướng,
+//   khi nào tiến hóa được sẽ có noti"; menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: bỏ thanh tiến hóa, bong bóng Tiến hóa,
+//   nút Dạng"): hộp không hiện sao, nhãn bậc sao, thanh tiến hóa; nút "Nâng cấp" (lên sao bằng mảnh, chữ không nhắc sao). Tới bước tiến
+//   hóa thì bong bóng xanh "Tiến hóa!" hiện cạnh tướng trên sân khấu (nhún khi đủ đá + cấp, dòng giá đá ngay trên), ô tướng ngoài lưới
+//   viền sáng xanh (HeroTile), sảnh báo một lần mỗi tướng mỗi bậc (Tutorial.NextUnlock "h_evo_<mã>_<bậc>"). Chọn dạng hiển thị: nút "Dạng"
+//   mở lớp "lop_dang" (thanh tiến hóa ở chế độ bảng dạng: chân dung + tên bậc). Prefab chưa chạy menu (evoBubble null) thì như cũ.
 // Mọi phần có sẵn trong prefab, Render bật tắt và gán dữ liệu.
 using System;
 using PokiClash.Core;
@@ -94,7 +100,19 @@ namespace PokiClash
             public TextMeshProUGUI cardsTitle;
             public SketchButton cardsButton;
             public Pulse cardsPulse;
+            // hướng A (menu "Hộp chi tiết tướng: bỏ thanh tiến hóa, bong bóng Tiến hóa, nút Dạng"): bong bóng Tiến hóa cạnh tướng + nhịp
+            // nhún + dòng giá đá; nút Dạng và lớp bảng dạng (nền đen mờ chạm để đóng, tiêu đề). Null: hộp chạy như cũ
+            public SketchButton evoBubble;
+            public Pulse evoPulse;
+            public TextMeshProUGUI evoCaption;
+            public SketchButton looksButton;
+            public CanvasGroup looksLayer;
+            public ClickCatcher looksClose;
+            public TextMeshProUGUI looksTitle;
         }
+
+        // hướng A: hộp không hiện sao / thanh tiến hóa (prefab đã chạy menu bong bóng Tiến hóa)
+        bool NoStars => p.evoBubble;
 
         // nút thứ 5 "Mana" (menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: hạt lửa + nút Mana"): clip bắn + chiêu mana bằng hạt;
         // nút 6, 7, 8 "Ra sân", "Chết", "Đi" (menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: nút Đi, Ra sân, Chết + xếp hàng nút clip"):
@@ -599,6 +617,7 @@ namespace PokiClash
             if (p.cardsButton) p.cardsButton.SetOnClick(OpenCards);
             if (p.cardsClose) p.cardsClose.OnClick = CloseCards;
             HideCards();
+            ShowLooks(false);
             upGuide = null;
             LabelNote();
             noteK = -1; // đặt tờ chỉ số ngay theo lần trước, không chạy hiệu ứng
@@ -671,8 +690,8 @@ namespace PokiClash
             if (badge > 0) p.badge.Bind(hero.elem, badge, 56); // huy hiệu cạnh nhãn hệ
             p.rarity.text = Elements.RarityName(hero.rarity);
             p.rarity.color = Theme.RarityInk(hero.rarity); // cùng màu chữ độ hiếm với thẻ tướng
-            p.stars.gameObject.SetActive(hp.owned);
-            if (hp.owned)
+            p.stars.gameObject.SetActive(hp.owned && !NoStars);
+            if (hp.owned && !NoStars)
             {
                 p.stars.SetSize(StarSize); // sao to cho rõ (người dùng dặn 2026-11-19)
                 p.stars.SetTiered(cfg, hero, hp.star);
@@ -681,7 +700,7 @@ namespace PokiClash
             if (p.tierLabel)
             {
                 // chữ viền như tên tướng (ruột màu bậc, viền mực): đọc được cả khi hình tướng tràn lên đầu hộp
-                p.tierLabel.gameObject.SetActive(hp.owned);
+                p.tierLabel.gameObject.SetActive(hp.owned && !NoStars);
                 p.tierLabel.text = tierText;
                 p.tierLabel.fontSharedMaterial = p.name.fontSharedMaterial;
                 p.tierLabel.color = UiStars.TierColor(StarTier.TierOf(cfg, hero, hp.star));
@@ -692,12 +711,27 @@ namespace PokiClash
             double[] values = { stats.hp, stats.atk, stats.def };
             for (int i = 0; i < p.stats.Length && i < values.Length; i++) p.stats[i].text = NumFmt.Short(values[i]);
             if (p.power) p.power.text = NumFmt.Short(HeroStats.Power(cfg, stats, s.level));
-            p.statNote.text = Loc.F("Ở cấp {0}", s.level) + (hp.owned ? $", {tierText}" : "") +
+            p.statNote.text = Loc.F("Ở cấp {0}", s.level) + (hp.owned && !NoStars ? $", {tierText}" : "") +
                               (badge > 0 ? Loc.F(", huy hiệu {0} +{1:0}%", Badges.TierName(cfg, badge), Badges.Bonus(cfg, badge) * 100) : "");
             if (p.evolution)
             {
                 p.evolution.Bind(hero, hp.star, hp.owned, cfg);
                 p.evolution.ShowLook(hp.owned ? StarTier.ShownTier(cfg, hero, hp) : -1, PickLook); // dạng hiển thị: chạm chân dung mốc
+            }
+            // hướng A: nút Dạng mở bảng dạng (tướng đã có, dòng nhiều dạng); bong bóng Tiến hóa tắt tới phần hàng nút bên dưới
+            if (p.looksButton)
+            {
+                p.looksButton.gameObject.SetActive(hp.owned && StarTier.Tiers(hero) > 1);
+                p.looksButton.SetText(Loc.T("Dạng"));
+                p.looksButton.FitWidth();
+                p.looksButton.SetOnClick(() => ShowLooks(true));
+            }
+            if (p.looksClose) p.looksClose.OnClick = () => ShowLooks(false);
+            if (p.looksTitle) p.looksTitle.text = Loc.T("Các dạng");
+            if (p.evoBubble)
+            {
+                p.evoBubble.gameObject.SetActive(false);
+                if (p.evoCaption) p.evoCaption.gameObject.SetActive(false);
             }
             if (p.hackStar)
             {
@@ -804,8 +838,36 @@ namespace PokiClash
             int Gain(int from, int to) => Mathf.RoundToInt((float)((HeroStats.StarMult(cfg, to) / HeroStats.StarMult(cfg, from) - 1) * 100));
             string LvNeed(int lv) => lv <= 0 || s.level >= lv ? "" : Loc.F(" · cần cấp {0} (đang {1})", lv, s.level);
 
+            // hướng A: bong bóng Tiến hóa cạnh tướng chỉ hiện ở bước tiến hóa (chưa tới thì không báo gì); nhún khi đủ đá + cấp; đủ cấp
+            // mà thiếu đá vẫn bấm được để chào Gói Tiến Hóa (như nút trên thanh cũ)
+            if (NoStars)
+            {
+                if (tier + 1 < tiers && step == Progress.StarStep.Evolve)
+                {
+                    int toStar = StarTier.TierStartStar(cfg, hero, tier + 1);
+                    var evoCost = Progress.EvolveCost(cfg, hero, StarTier.Tier(toStar));
+                    bool can = Progress.CanEvolve(s, d, id);
+                    bool shortStones = !can && Offers.EvoShort(s, d, id) > 0;
+                    p.evoBubble.gameObject.SetActive(true);
+                    p.evoBubble.SetText(Loc.T("Tiến hóa!"));
+                    p.evoBubble.Interactable = can || shortStones;
+                    p.evoBubble.SetOnClick(() =>
+                    {
+                        if (Progress.CanEvolve(App.Save.Data, App.Data, id)) DoEvolve(hero);
+                        else EvoShortTap();
+                    });
+                    if (p.evoPulse) p.evoPulse.enabled = can;
+                    if (!can) p.evoBubble.transform.localScale = Vector3.one;
+                    if (p.evoCaption)
+                    {
+                        p.evoCaption.gameObject.SetActive(true);
+                        p.evoCaption.text = Loc.F("{0}/{1} đá", s.evoStones, evoCost.stones) +
+                                            (s.level < evoCost.level ? Loc.F(" · cấp {0}", evoCost.level) : "");
+                    }
+                }
+            }
             // nút Tiến hóa trên thanh: sang bậc kế (hiện cả khi chưa tới sao cuối bậc, mờ, để thấy chỗ tiến hóa)
-            if (p.evolution)
+            else if (p.evolution)
             {
                 if (tier + 1 < tiers)
                 {
@@ -830,14 +892,17 @@ namespace PokiClash
             bool ok = false;
             if (step == Progress.StarStep.Max)
             {
-                p.evolveNeed.text = Loc.F("Đã đạt {0}, tối đa: mảnh nhận thêm đổi thành bản sao thẻ", tierText);
+                p.evolveNeed.text = NoStars ? Loc.T("Đã tối đa: mảnh nhận thêm đổi thành bản sao thẻ")
+                    : Loc.F("Đã đạt {0}, tối đa: mảnh nhận thêm đổi thành bản sao thẻ", tierText);
                 EvolveBar(Icon("star"), UiStars.TierColor(tiers - 1), 1, 1, Loc.T("Tối đa"));
             }
             else if (step == Progress.StarStep.StarUp)
             {
                 var c = Progress.StarUpCost(cfg, hero, hp.star);
                 ok = Progress.CanStarUp(s, d, id);
-                p.evolveNeed.text = Loc.F("Lên {0} (+{1}% chỉ số): {2}/{3} mảnh {4}{5}", StarTier.Label(cfg, hero, next), Gain(hp.star, next), hp.shards, c.shards, hero.name, LvNeed(c.level));
+                p.evolveNeed.text = NoStars
+                    ? Loc.F("Nâng cấp (+{0}% chỉ số): {1}/{2} mảnh {3}{4}", Gain(hp.star, next), hp.shards, c.shards, hero.name, LvNeed(c.level))
+                    : Loc.F("Lên {0} (+{1}% chỉ số): {2}/{3} mảnh {4}{5}", StarTier.Label(cfg, hero, next), Gain(hp.star, next), hp.shards, c.shards, hero.name, LvNeed(c.level));
                 EvolveBar(Icon("shard"), Color.white, hp.shards, c.shards, Loc.F("{0}/{1} mảnh", hp.shards, c.shards));
             }
             else
@@ -846,26 +911,32 @@ namespace PokiClash
                 var gate = Progress.EvolveCost(s, d, id);
                 var after = Progress.StarUpCost(cfg, hero, next);
                 string form = HeroArt.FormOf(hero, next).name;
-                p.evolveNeed.text = Loc.F("Đủ {0}: bấm Tiến hóa trên thanh để thành {1} (+{2}% chỉ số; ", tierText, form, Gain(hp.star, next)) +
+                p.evolveNeed.text = (NoStars
+                                        ? Loc.F("Đủ điều kiện tiến hóa: chạm Tiến hóa cạnh tướng để thành {0} (+{1}% chỉ số; ", form, Gain(hp.star, next))
+                                        : Loc.F("Đủ {0}: bấm Tiến hóa trên thanh để thành {1} (+{2}% chỉ số; ", tierText, form, Gain(hp.star, next))) +
                                     Loc.F("{0} đá{1})", gate.stones, (gate.level > 0 ? Loc.F(", cấp {0}", gate.level) : ""));
                 EvolveBar(Icon("shard"), Color.white, hp.shards, after.shards, Loc.F("{0}/{1} mảnh", hp.shards, after.shards));
             }
             p.evolveButton.gameObject.SetActive(true);
             p.evolveButton.name = "nut_len_sao";
-            p.evolveButton.SetText(step == Progress.StarStep.Max ? Loc.T("Tối đa") : Loc.T("Lên sao"));
+            p.evolveButton.SetText(step == Progress.StarStep.Max ? Loc.T("Tối đa") : NoStars ? Loc.T("Nâng cấp") : Loc.T("Lên sao"));
             p.evolveButton.SetOnClick(() =>
             {
                 var st = Progress.NextStep(s, d, id);
+                int gain = st == Progress.StarStep.StarUp ? Gain(s.Hero(id).star, StarTier.NextStop(cfg, hero, s.Hero(id).star)) : 0;
                 if (!Progress.StarUp(s, d, id))
                 {
-                    App.Toasts.Show(st == Progress.StarStep.Max ? Loc.T("Đã tối đa sao")
-                        : st == Progress.StarStep.Evolve ? Loc.F("Đủ 5 sao {0}: bấm Tiến hóa trên thanh", StarTier.Name(StarTier.TierOf(cfg, hero, s.Hero(id).star)))
+                    App.Toasts.Show(st == Progress.StarStep.Max ? (NoStars ? Loc.T("Đã tối đa") : Loc.T("Đã tối đa sao"))
+                        : st == Progress.StarStep.Evolve
+                            ? (NoStars ? Loc.T("Đủ rồi: chạm Tiến hóa cạnh tướng")
+                                : Loc.F("Đủ 5 sao {0}: bấm Tiến hóa trên thanh", StarTier.Name(StarTier.TierOf(cfg, hero, s.Hero(id).star))))
                         : Loc.T("Chưa đủ mảnh hoặc cấp"), Icon("info"));
                     return;
                 }
                 App.Audio.Play("level");
                 Haptics.Play(Haptic.LevelUp);
-                App.Toasts.Show(Loc.F("{0} lên {1}!", hero.name, StarTier.Label(cfg, hero, s.Hero(id).star)), Icon("star"));
+                App.Toasts.Show(NoStars ? Loc.F("{0} mạnh hơn: +{1}% chỉ số!", hero.name, gain)
+                    : Loc.F("{0} lên {1}!", hero.name, StarTier.Label(cfg, hero, s.Hero(id).star)), Icon("star"));
                 App.Save.Save();
                 onChange?.Invoke();
                 Render(HeroViewer.Skill);
@@ -930,7 +1001,8 @@ namespace PokiClash
             App.Audio.Play("level");
             Haptics.Play(Haptic.LevelUp);
             int now = s.Hero(id).star;
-            App.Toasts.Show(Loc.F("{0} tiến hóa: {1}!", HeroArt.FormOf(hero, now).name, StarTier.Label(d.Cfg, hero, now)), Icon("star"));
+            App.Toasts.Show(NoStars ? Loc.F("Tiến hóa thành {0}!", HeroArt.FormOf(hero, now).name)
+                : Loc.F("{0} tiến hóa: {1}!", HeroArt.FormOf(hero, now).name, StarTier.Label(d.Cfg, hero, now)), Icon("star"));
             App.Save.Save();
             onChange?.Invoke();
             BindViewer(); // qua bậc là đổi dạng
@@ -950,10 +1022,11 @@ namespace PokiClash
             if (tier > StarTier.TierOf(d.Cfg, hero, hp.star))
             {
                 App.Audio.Play("error");
-                App.Toasts.Show(Loc.F("Tiến hóa lên {0} để mở dạng này", StarTier.Name(tier)), Icon("lock"));
+                App.Toasts.Show(NoStars ? Loc.T("Tiến hóa để mở dạng này") : Loc.F("Tiến hóa lên {0} để mở dạng này", StarTier.Name(tier)), Icon("lock"));
                 return false;
             }
             if (tier == StarTier.ShownTier(d.Cfg, hero, hp)) return true; // đang hiện rồi
+            ShowLooks(false); // bảng dạng: đóng để thấy hình mới trên sân khấu
             if (!Progress.SetLook(s, d, id, tier)) return false;
             App.Save.Save();
             App.Audio.Play("pick");
@@ -965,6 +1038,19 @@ namespace PokiClash
             lastShow = null;
             showAt = Time.unscaledTime + 1.2f; // dạng mới diễn một đòn sớm
             return true;
+        }
+
+        // lớp bảng dạng (hướng A): bật thì phủ đen mờ, thanh dạng nảy lên; chạm nền hoặc chọn được một dạng thì đóng
+        void ShowLooks(bool on)
+        {
+            if (!p.looksLayer) return;
+            if (p.looksLayer.gameObject.activeSelf == on) return;
+            p.looksLayer.gameObject.SetActive(on);
+            p.looksLayer.alpha = 1;
+            p.looksLayer.blocksRaycasts = p.looksLayer.interactable = on;
+            if (!on) return;
+            App.Audio.Play("open");
+            if (p.evolution) UiMotion.Of(p.evolution).Punch(0.8f);
         }
 
         // thanh mảnh của lần lên sao kế (prefab chưa dựng thanh thì bỏ qua)

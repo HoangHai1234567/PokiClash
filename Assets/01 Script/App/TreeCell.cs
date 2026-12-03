@@ -31,7 +31,7 @@ namespace PokiClash
             bar.Set((float)stock, (float)cap, 0, "");
             bool full = stock >= cap;
             label.text = $"{Mathf.FloorToInt((float)stock)}/{cap:0}";
-            label.color = full ? Theme.GreenD : Theme.Ink;
+            label.color = full ? Theme.GreenD : Theme.Text;
             leaf.rectTransform.localEulerAngles = new Vector3(0, 0, full ? Mathf.Sin(Time.unscaledTime * Mathf.PI * 2 / 1.4f) * 6 : 0);
         }
 

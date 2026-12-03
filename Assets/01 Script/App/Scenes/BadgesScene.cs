@@ -567,7 +567,7 @@ namespace PokiClash
                 spots[i].tag.SetActive(show);
                 if (!show) continue;
                 spots[i].tagText.text = $"Lv{en.level}";
-                spots[i].tagText.color = en.boss && s.level < en.level - 2 ? Theme.RedD : Theme.Ink;
+                spots[i].tagText.color = en.boss && s.level < en.level - 2 ? Theme.RedD : Theme.Text;
             }
             lockCard.SetActive(!open);
             lockText.text = !temple ? Loc.T("Thắng mini boss đầu tiên ở một đảo bất kỳ để mở Đền Huy Hiệu")

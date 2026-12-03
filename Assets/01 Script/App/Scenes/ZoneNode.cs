@@ -171,7 +171,7 @@ namespace PokiClash
             br.Place(new Vector2(0, 0.5f), new Vector2(-14, 0), new Vector2(Badge, Badge), new Vector2(0, 0.5f));
             p.badge.SetText(open ? st.idx.ToString() : "");
             p.badge.SetColor(Fill(st, open, cleared));
-            p.badge.Label.color = Theme.Ink;
+            p.badge.Label.color = Theme.Text;
             p.badge.SetOnClick(onClick);
             p.badge.ClickSound = open ? "click" : "error";
             p.lockIcon.gameObject.SetActive(!open);
@@ -189,7 +189,7 @@ namespace PokiClash
             }
 
             p.heroName.text = mystery ? "???" : hero.Form(App.Data.Cfg.formStars, formStar).name;
-            p.heroName.color = open ? Theme.Ink : Theme.Ink3;
+            p.heroName.color = open ? Theme.Text : Theme.Ink3;
             p.level.text = st.kind == StageKind.Boss ? Loc.F("Boss · Cấp {0}", level) : st.kind == StageKind.Mini ? Loc.F("Mini boss · Cấp {0}", level) : Loc.F("Cấp {0}", level);
             p.level.color = open ? Theme.Ink2 : Theme.Ink3;
             float tx = Badge - 4;

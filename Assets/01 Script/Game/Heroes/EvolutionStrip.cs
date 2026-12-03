@@ -9,6 +9,10 @@
 // Chọn dạng hiển thị (người dùng dặn 2026-11-30, menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: chọn dạng hiển thị"):
 // chạm chân dung một mốc đã tới thì tướng hiện hình đó ở mọi nơi dù đã tiến hóa cao hơn (chỉ số không đổi); mốc đang hiện có huy hiệu
 // mắt ở góc chân dung; mốc chưa tới vẫn là bóng sẫm, chạm thì lắc và hộp báo cần tiến hóa.
+// Bảng dạng (gallery, người dùng chọn hướng A 2026-12-03: "không cần thể hiện số sao và thanh tiến trình", học Clash of Critters): thanh
+// rời sân khấu vào lớp "lop_dang" mở bằng nút Dạng (menu "PokiClash/Prefab/Hộp thoại và màn/Hộp chi tiết tướng: bỏ thanh tiến hóa,
+// bong bóng Tiến hóa, nút Dạng"); chỉ còn chân dung + tên bậc để chọn dạng hiển thị, ẩn thanh, sao và nút Tiến hóa (tiến hóa là bong
+// bóng cạnh tướng trên sân khấu).
 // Mọi phần có sẵn trong prefab, Bind chỉ bật tắt và gán.
 using System;
 using PokiClash.Core;
@@ -44,6 +48,13 @@ namespace PokiClash
         [SerializeField] SketchButton evolve;
         [SerializeField] TextMeshProUGUI evolveCost; // dòng giá dưới nút
         [SerializeField] Pulse evolvePulse;
+        [Tooltip("Bảng dạng: chỉ chân dung + tên bậc, ẩn thanh, sao, nút Tiến hóa (menu bỏ thanh tiến hóa bật)")]
+        [SerializeField] bool gallery;
+
+        public bool Gallery => gallery;
+
+        // Dùng khi dựng prefab (Editor).
+        public void SetupGallery(bool on) => gallery = on;
 
         int[] stops = { 1 };
         int shown; // số mốc đang hiện
@@ -84,7 +95,7 @@ namespace PokiClash
             int idx = owned ? StarTier.StopIndex(cfg, hero, star) : -1;
             int cur = owned ? idx / StarTier.PerTier : -1;
             bar.Set(owned ? Fill(idx) * 100 : 0, 100, 0, "", true);
-            bar.gameObject.SetActive(shown > 1); // dòng 1 dạng: không có chặng nào để chạy, chỉ mốc + dòng chú thích (soát UI 2026-11-23)
+            bar.gameObject.SetActive(!gallery && shown > 1); // dòng 1 dạng: không có chặng nào để chạy, chỉ mốc + dòng chú thích (soát UI 2026-11-23)
             for (int i = 0; i < nodes.Length; i++)
             {
                 var n = nodes[i];
@@ -98,9 +109,10 @@ namespace PokiClash
                 n.portrait.Bind(hero, portraitHeight, !reached, stops[first]);
                 int lit = !owned || i > cur ? 0 : i < cur ? StarTier.PerTier : idx % StarTier.PerTier + 1;
                 n.stars.SetTier(i, lit);
+                n.stars.gameObject.SetActive(!gallery);
                 n.name.text = StarTier.Name(i);
                 n.name.fontStyle = i == cur ? FontStyles.Bold : FontStyles.Normal;
-                n.name.color = i == cur ? Color.Lerp(UiStars.TierColor(i), Theme.Ink, 0.45f) : Theme.Ink3;
+                n.name.color = i == cur ? Color.Lerp(UiStars.TierColor(i), Theme.Text, 0.45f) : Theme.Ink3;
             }
             if (note)
             {
@@ -142,7 +154,7 @@ namespace PokiClash
         public void ShowEvolve(int toTier, string caption, bool ready, bool pulse, Action onClick)
         {
             if (!evolve) return;
-            bool on = toTier >= 1 && toTier < shown;
+            bool on = !gallery && toTier >= 1 && toTier < shown;
             evolve.gameObject.SetActive(on);
             if (evolveCost) evolveCost.gameObject.SetActive(on);
             if (evolvePulse) evolvePulse.enabled = on && pulse;

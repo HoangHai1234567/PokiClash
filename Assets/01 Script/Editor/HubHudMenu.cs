@@ -55,7 +55,7 @@ namespace PokiClash.EditorTools
 
         static readonly Color Navy = Theme.Hex("#3b4f9a"), BarBg = Theme.Hex("#2b2340"), BarFill = Theme.Hex("#7ed13c"),
             Strip = new Color(0.12f, 0.09f, 0.2f, 0.74f), Panel = Theme.Hex("#2e2347"), Muted = Theme.Hex("#cfc3e6"),
-            NamePanel = new Color(0.17f, 0.13f, 0.27f, 0.94f);
+            NamePanel = new Color(0.17f, 0.13f, 0.27f, 0.94f), BarRim = Theme.Hex("#e6dcf5");
         const string RankArt = "Assets/03 Art/Icons/arena_hang_1.png";
 
         // icon công trình (HubScene.Buildings) -> icon v4, màu lòng ô (tương phản với hình)
@@ -834,6 +834,11 @@ namespace PokiClash.EditorTools
             var icon = HomeSceneMenu.Img(disk.transform, "icon", null, Color.white);
             icon.preserveAspect = true;
             icon.rectTransform.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(70, 70), new Vector2(0.5f, 0.5f));
+            // vành sáng sau lòng thanh (người dùng 2026-12-03: "viền mờ quá, không rõ ràng": lòng BarBg gần trùng màu tờ, nét mực chìm
+            // vào nền tối) — rộng hơn lòng 5 px mỗi phía: nét mực ngoài, vành sáng, lòng tối
+            var rim = HomeSceneMenu.Img(cell, "vien", Sketch.Pill, BarRim, false, true);
+            rim.pixelsPerUnitMultiplier = 2.4f;
+            rim.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -119), new Vector2(160, 40), new Vector2(0.5f, 1));
             var track = HomeSceneMenu.Img(cell, "thanh", Sketch.Pill, BarBg, false, true);
             track.pixelsPerUnitMultiplier = 2.4f;
             track.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -124), new Vector2(150, 30), new Vector2(0.5f, 1));
@@ -874,7 +879,8 @@ namespace PokiClash.EditorTools
             close.name = "dong";
             close.SetRole(BtnColor.Red);
             close.SetText("");
-            close.Rect.Place(new Vector2(1, 1), new Vector2(-60, -58), new Vector2(84, 84), new Vector2(0.5f, 0.5f));
+            // tâm nút sát góc tờ, đè lên mép (người dùng 2026-12-03: "neo lại nút tắt ra góc hẳn"; cũ -60, -58 nằm lọt trong tờ)
+            close.Rect.Place(new Vector2(1, 1), new Vector2(-14, -14), new Vector2(84, 84), new Vector2(0.5f, 0.5f));
             var scrollGo = HomeSceneMenu.Node(sheet.transform, "cuon", typeof(CanvasRenderer), typeof(Image), typeof(ScrollRect)).gameObject;
             var srt = (RectTransform)scrollGo.transform;
             srt.Stretch(20, 110, 20, 20);

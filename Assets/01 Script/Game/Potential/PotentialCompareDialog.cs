@@ -71,7 +71,7 @@ namespace PokiClash
         {
             bg.color = x != null ? Color.Lerp(PotentialPanel.RarityColor(x.r), Color.white, 0.65f) : Color.white;
             t.text = x == null ? Loc.T("Trống") : $"{PotentialPanel.LineText(cfg, x)} · {PotentialPanel.RarityName(x.r)}";
-            t.color = changed ? Theme.Ink : Theme.Ink2;
+            t.color = changed ? Theme.Text : Theme.Ink2;
         }
     }
 }

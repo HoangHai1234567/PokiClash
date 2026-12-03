@@ -155,13 +155,14 @@ namespace PokiClash
         // khung vẽ sẵn (2026-11-19): có khung "khoi" thì MỘT cụm khói vẽ sẵn nhuộm bụi (tint, mặc định bụi đất) cao (2,6 + 0,4 n) R (rộng ~ cao,
         // tức ~3,6 R với n = 3: rộng hơn cụm múi cũ) thay n múi hạt (ít cụm mà to, mềm, tự tách mảnh rồi tan); dat: c ở sát đất (chân cụm ở mặt
         // đất) hay giữa không trung (tâm cụm ở c)
-        void ToCum(Vector2 c, Vector2 vel, float R, int n, int group = Front, float life = 0, Color? tint = null, bool dat = true)
+        // bui (2026-12-03, luật hai skill vfx-petclash): tờ bụi theo chất liệu tướng (Sọ Thạch: "bui_so_thach") vẽ nguyên màu thay khói nhuộm
+        void ToCum(Vector2 c, Vector2 vel, float R, int n, int group = Front, float life = 0, Color? tint = null, bool dat = true, string bui = null)
         {
             if (HasFb("khoi"))
             {
                 float h = R * (2.6f + 0.4f * n);
                 FbBui(c + new Vector2(0, (dat ? 0.1f : 0.42f) * h), vel * 0.6f, h, group, tint ?? FbBuiC, life > 0 ? Mathf.Clamp(0.85f / life, 0.6f, 2.4f) : 1.4f,
-                    0.92f, dat ? 1 : 3);                                       // giữa không trung: bỏ ba khung đầu (cụm nhỏ ở chân) cho cụm bung quanh c
+                    0.92f, dat ? 1 : 3, to: bui);                                       // giữa không trung: bỏ ba khung đầu (cụm nhỏ ở chân) cho cụm bung quanh c
                 return;
             }
             float a0 = U(0, 6.28f);
@@ -350,7 +351,8 @@ namespace PokiClash
         // một cú trúng hệ Thổ (KR5: chớp 1–2 khung → khối + đá văng → bụi cụm tách dần): chớp kem ở chỗ chạm, vòng va chạm mảnh, bông va chạm
         // toé ngược hướng đòn (khi biết huong), chùm dăm lệch cỡ văng nửa trên chếch về phía kẻ đánh rồi rơi nảy một lần, một cụm bụi nhiều múi sau
         // thân (không che con bị trúng), sát đất thì thêm cụm thấp. muc: 1 vừa, 2 nặng; c1, c2: màu dăm; huong: hướng đòn (từ kẻ đánh tới)
-        void ToNo(Vector2 c, float ground, float tH, float muc, Color c1, Color c2, Vector2 huong = default)
+        // bui (2026-12-03): tờ bụi theo chất liệu tướng (xem ToCum)
+        void ToNo(Vector2 c, float ground, float tH, float muc, Color c1, Color c2, Vector2 huong = default, string bui = null)
         {
             float sc = tH / 150f, m = Mathf.Sqrt(muc);
             bool coHuong = huong.sqrMagnitude > 1e-4f;
@@ -377,7 +379,7 @@ namespace PokiClash
                 var lui = coHuong ? -Unit(huong) : Vector2.zero;
                 var at = c + new Vector2(lui.x * 0.16f * tH, 0);
                 FbBui(satDat ? new Vector2(at.x, ground - 2 * sc) : at + new Vector2(0, 0.42f * h), new Vector2(lui.x * U(20, 50) + U(-15, 15), -U(20, 40)) * sc, h,
-                    Back, FbTint(c1), muc >= 1.5f ? 1.25f : 1.45f, 0.92f, satDat ? 1 : 3);
+                    Back, FbTint(c1), muc >= 1.5f ? 1.25f : 1.45f, 0.92f, satDat ? 1 : 3, to: bui);
                 return;
             }
             ToCum(c + new Vector2(0, -4 * sc), new Vector2(U(-20, 20), -U(30, 60)) * sc, 11 * m * sc, muc >= 1.2f ? 4 : 3, Back);
@@ -695,14 +697,15 @@ namespace PokiClash
         }
 
         // cột sa thạch trồi từ đất (đáy bám đất, đỉnh vỡ xiên, hai vạch son trồi theo), giữ rồi lún; bụi, dăm ở chân
-        void ToCot(Vector2 chan, float w, float h, float giu, int group, float sc)
+        // to (2026-12-03): tờ gai theo chất liệu tướng (Sa Long: "gai_sa_long"), vẽ nguyên màu; null / chưa nhập: gai_sat nhuộm sa thạch
+        void ToCot(Vector2 chan, float w, float h, float giu, int group, float sc, string to = null)
         {
             const float tLen = 0.12f, tLun = 0.25f;
             // khung vẽ sẵn (2026-11-19; người dùng: "gai ... đâm lên xấu"): cụm cột sa thạch vẽ sẵn (khung gai sắt nhuộm sa thạch) trồi đúng nhịp cũ
             // (lên 0,12 s, giữ, vỡ rơi 0,25 s), đỉnh cao bằng cột cũ; bụi + vụn ở chân có sẵn trong khung nên bỏ hai cụm bụi hạt; giữ dăm, hố
             if (HasFb("gai_sat"))
             {
-                FbGai(chan, h, group, FbSaThach, tLen, giu, tLun, U(0, 1) < 0.5f);
+                FbGai(chan, h, group, FbSaThach, tLen, giu, tLun, U(0, 1) < 0.5f, to: to);
                 for (int i = 0; i < 2; i++)
                     ToSoiCum(chan + new Vector2(U(-0.3f, 0.3f) * w, -4), new Vector2(U(-160, 160), U(-300, -170)) * sc, U(2.8f, 4f) * sc,
                         i == 0 ? ToCat2 : ToSaThach, ToCatSam, chan.y + 2, (i & 1) == 0 ? Front : Back);
@@ -944,7 +947,8 @@ namespace PokiClash
         }
 
         // sóng chấn: chín cụm gai đá trồi nối nhau dọc mặt đất từ a tới b trong tb giây (mỗi cụm trồi rồi lún, bụi); tới nơi gọi toi
-        void ToSongChan(Vector2 a, Vector2 b, float tb, float sc, Action toi)
+        // to (2026-12-03): tờ gai theo chất liệu tướng (Sa Long: "gai_sa_long"); null / chưa nhập: gai_sat nhuộm đá nâu be
+        void ToSongChan(Vector2 a, Vector2 b, float tb, float sc, Action toi, string to = null)
         {
             const int n = 9;
             for (int i = 0; i < n; i++)
@@ -962,7 +966,7 @@ namespace PokiClash
                         int ii = Mathf.RoundToInt(f * n);
                         float so = (ii & 1) == 0 ? -1 : 1;
                         FbGai(c + new Vector2(U(-6, 6), so * 4) * sc, U(30, 40) * (0.7f + 0.6f * f) * sc, Front, FbDaNau, 0.08f, 0.1f, 0.16f,
-                            (ii & 2) == 0, U(-6, 6));
+                            (ii & 2) == 0, U(-6, 6), to: to);
                         if ((ii & 1) == 1) ToSoi(c, new Vector2(U(-120, 120), -U(180, 280)) * sc, U(2.2f, 3.2f) * sc, ToDa2, c.y + 3 * sc);
                         if (cuoi) toi?.Invoke();
                         return;
@@ -1780,6 +1784,7 @@ namespace PokiClash
             new Vector2(0.119f, 0.083f), new Vector2(0.093f, 0.012f) };   // vuốt lúc giơ gồng rồi nện, 0,3 → 1,2 bước 0,1
         const float LongGong = 0.36f, LongNen = 1.16f, LongBayLuoi = 0.20f;
         static readonly float[] LongCotT = { 1.34f, 1.56f, 1.82f };     // ba cột trồi (sự kiện cot1..3), cột cuối to = khung trúng
+        const string LongGaiTo = "gai_sa_long";   // 2026-12-03: cột / gai sa thạch vẽ theo chính Sa Long (luật hai skill vfx-petclash), thay gai_sat nhuộm
         // DẠNG 1 (rong_cat_non, rig 3529; inbox/rong_cat_non_ghichu.md): đánh thường vồ chém trúng 0,40; cast hai nhát 0,40 (= trúng) / 0,47,
         // lưỡi rời vuốt sát đất trước ngực; skill gồng 0,60 (cát hút về vuốt xa tới ~1,50), nện 1,60, cột nhỏ 1,76, cột vừa 1,96 (= trúng)
         static readonly float[] LongChem1 = { 0.40f, 0.47f };
@@ -1938,7 +1943,7 @@ namespace PokiClash
                 Khung?.Invoke(0.07f);
                 FlashScreen?.Invoke(FlashCat);
                 ToNut(nen, foeFeet + new Vector2(dir * 0.13f * tH, 2), 0.18f * k, sc);
-                ToSongChan(Vector2.Lerp(nen, foeFeet, 0.12f), foeFeet + new Vector2(-dir * 0.38f * tH, 4 * sc), (LongCotT[0] - LongNen) * k * 0.9f, sc, null);
+                ToSongChan(Vector2.Lerp(nen, foeFeet, 0.12f), foeFeet + new Vector2(-dir * 0.38f * tH, 4 * sc), (LongCotT[0] - LongNen) * k * 0.9f, sc, null, LongGaiTo);
             });
             // soi trong game 2026-11-17: cột cao bằng đối thủ nằm sau nó thì bị che gần hết: hai cột nhỏ dời ra ngoài hai bên thân (±0,62 chiều cao
             // đối thủ), cột cuối cao 1,45 lần đối thủ để trồi hẳn lên trên đầu nó. 2026-12-01: cột nhỏ 0,92 thân, cột cuối 1,6 thân (chặn mép trên sân)
@@ -1951,7 +1956,7 @@ namespace PokiClash
                 {
                     var cc = foeFeet + new Vector2(dx[j] * tH, (to ? 2 : 4) * sc);
                     ToCot(cc, (to ? 0.52f : 0.3f) * tH, to ? Mathf.Min(1.6f * tH, foeFeet.y - 18) : 0.92f * tH, to ? 0.6f : 0.38f,
-                        Front, sc); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
+                        Front, sc, LongGaiTo); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
                     if (!to)
                     {
                         SaNoCat(foeFeet + new Vector2(dx[j] * tH, -0.5f * tH), foeFeet.y, tH, 0.9f, new Vector2(0, 1));
@@ -1963,7 +1968,7 @@ namespace PokiClash
                     for (int s2 = -1; s2 <= 1; s2 += 2)                          // hai cột phụ sau lưng trồi theo (rừng cột), lớp SAU
                     {
                         float ox = s2 * 0.3f;
-                        At(0.05f + 0.03f * (s2 + 1), () => ToCot(foeFeet + new Vector2(ox * tH, -6 * sc), 0.26f * tH, Mathf.Min(1.05f * tH, foeFeet.y - 24), 0.45f, Back, sc));
+                        At(0.05f + 0.03f * (s2 + 1), () => ToCot(foeFeet + new Vector2(ox * tH, -6 * sc), 0.26f * tH, Mathf.Min(1.05f * tH, foeFeet.y - 24), 0.45f, Back, sc, LongGaiTo));
                     }
                     SaNoCat(foeBody + new Vector2(0, 10 * sc), foeFeet.y, tH, 2.4f, new Vector2(0, 1));
                     ToVong(foeFeet, 140 * sc, 0.6f);
@@ -2047,7 +2052,7 @@ namespace PokiClash
                     // 0,07 s, giữ 0,3 s, vỡ rơi 0,18 s (đời 0,55 s như cũ); khung tự vỡ thành mảnh nên bỏ cú nổ dăm lúc tan
                     if (HasFb("gai_sat"))
                     {
-                        FbGai(at, h, Front, FbPhachC, 0.07f, 0.3f, 0.18f, i == 0, -(i - 1) * 14);
+                        FbGai(at, h, Front, FbPhachC, 0.07f, 0.3f, 0.18f, i == 0, -(i - 1) * 14, to: "gai_te_thiem"); // 2026-12-03 cột hổ phách theo chính Tê Thiềm
                         continue;
                     }
                     var q = new P { pos = at, life = 0.55f, group = Back, sz = h, wd = w, ang = (i - 1) * 14 };
@@ -2102,20 +2107,20 @@ namespace PokiClash
                 Shake?.Invoke(0.4f);
                 Khung?.Invoke(0.05f);
                 ToNut(nen, foeFeet + new Vector2(dir * 0.1f * tH, 2), 0.16f * k, sc);
-                ToSongChan(Vector2.Lerp(nen, foeFeet, 0.15f), foeFeet + new Vector2(-dir * 0.4f * tH, 4 * sc), (LongCot1a - LongNen1) * k * 0.9f, sc * 0.85f, null);
+                ToSongChan(Vector2.Lerp(nen, foeFeet, 0.15f), foeFeet + new Vector2(-dir * 0.4f * tH, 4 * sc), (LongCot1a - LongNen1) * k * 0.9f, sc * 0.85f, null, LongGaiTo);
             });
             // soi trong game 2026-11-17: cột nhỏ phía bên mình và cột vừa 1,2 × bị đối thủ che: cột nhỏ dời ra phía xa (ngoài thân), cột vừa
             // cao 1,35 × (dạng 2: 1,45 ×). 2026-12-01: cột nhỏ 0,85 thân, cột vừa 1,4 thân
             At(LongCot1a * k, () =>
             {
-                ToCot(foeFeet + new Vector2(dir * 0.66f * tH, 4 * sc), 0.26f * tH, 0.85f * tH, 0.32f, Front, sc);
+                ToCot(foeFeet + new Vector2(dir * 0.66f * tH, 4 * sc), 0.26f * tH, 0.85f * tH, 0.32f, Front, sc, LongGaiTo);
                 Shake?.Invoke(0.25f);
                 Khung?.Invoke(0.03f);
                 SaNoCat(foeFeet + new Vector2(dir * 0.66f * tH, -0.5f * tH), foeFeet.y, tH, 0.75f, new Vector2(0, 1));
             });
             At(L, () =>
             {
-                ToCot(foeFeet + new Vector2(dir * 0.08f * tH, 2 * sc), 0.42f * tH, Mathf.Min(1.4f * tH, foeFeet.y - 18), 0.5f, Front, sc); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
+                ToCot(foeFeet + new Vector2(dir * 0.08f * tH, 2 * sc), 0.42f * tH, Mathf.Min(1.4f * tH, foeFeet.y - 18), 0.5f, Front, sc, LongGaiTo); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
                 SaNoCat(foeBody + new Vector2(0, 10 * sc), foeFeet.y, tH, 1.8f, new Vector2(0, 1));
                 ToVong(foeFeet, 110 * sc, 0.55f);
                 At(0.07f, () => ToVong(foeFeet, 160 * sc, 0.65f));
@@ -2374,7 +2379,7 @@ namespace PokiClash
             // xoay ngược kim nên đổi dấu), lật theo phía nghiêng; đúng nhịp cũ trồi 0,08 s, giữ, lún 0,2 s; đỉnh cao bằng gai cũ
             if (HasFb("gai_sat"))
             {
-                FbGai(chan, h, group, FbSaThach, tLen, giu, tLun, ang < 0, -ang);
+                FbGai(chan, h, group, FbSaThach, tLen, giu, tLun, ang < 0, -ang, to: "gai_sa_trung"); // 2026-12-03 gai vỏ cát theo chính Sa Trùng
                 return;
             }
             var p = new P { pos = chan, life = tLen + giu + tLun, group = group, sz = h, wd = w, ang = ang };

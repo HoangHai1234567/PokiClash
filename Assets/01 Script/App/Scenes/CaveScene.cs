@@ -429,7 +429,7 @@ namespace PokiClash
                 spots[i].tag.SetActive(show);
                 if (!show) continue;
                 spots[i].tagText.text = $"Lv{en.level}";
-                spots[i].tagText.color = en.boss && s.level < ct.level - 2 ? Theme.RedD : Theme.Ink;
+                spots[i].tagText.color = en.boss && s.level < ct.level - 2 ? Theme.RedD : Theme.Text;
             }
 
             // dải đáy: lượt, nút chính, thưởng mỗi trận thắng
@@ -438,7 +438,7 @@ namespace PokiClash
             bool showAd = left <= 0 && Ads.Ready && Ads.Left(Ads.CaveExtra) > 0;
             winsTag.SetActive(!showAd);
             wins.text = left > 0 ? Loc.F("Lượt {0}/{1}", left, total) : Loc.T("Hết lượt");
-            wins.color = left > 0 ? Theme.Ink : Theme.RedD;
+            wins.color = left > 0 ? Theme.Text : Theme.RedD;
             ad.gameObject.SetActive(showAd);
             Ads.Mark(ad, showAd);
             if (showAd)

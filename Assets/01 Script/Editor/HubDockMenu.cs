@@ -7,8 +7,10 @@
 // - Máy Bi: nút tròn sticker cũ, phóng to, nhô lên khỏi mép bàn, vẫn thở; nhãn là mảnh băng keo vàng đè dưới;
 // - chấm số đỏ: góc trên phải mỗi nút.
 // Hàng nút nằm trong App.prefab, giao diện sảnh chung LobbyDock (2026-11-27, dời bằng LobbyDockMenu): menu sửa ở đó.
-// Menu "PokiClash/Prefab/Sảnh và đảo/Sảnh: hàng nút đáy (kệ gỗ, thẻ giấy)" chạy lại được: giữ nút Máy Bi và chấm số của LobbyDock.bottom, icon thẻ lấy
-// theo tên trong Fallback/Icons (shop, house vẽ cùng nét bộ icon web, 2026-11-23), rồi dựng lại.
+// Menu "PokiClash/Prefab/Sảnh và đảo/Sảnh: hàng nút đáy (kệ gỗ, thẻ giấy)" chạy lại được: giữ nút Máy Bi và chấm số của LobbyDock.bottom, rồi dựng lại.
+// Icon riêng của hàng nút (2026-12-03, gen Magnific bản B người dùng chọn: "nhìn xấu, chưa nổi bật và chưa rõ chức năng nhưng cũng đừng làm
+// nhiều chi tiết quá"): Assets/03 Art/Icons/icon_dock_<tên>.png cắt bằng ArtGen/Hud/dock/cat_dock.py; các màn khác giữ icon chung cũ.
+// Menu "Sảnh: icon hàng nút đáy" chỉ thay sprite icon 5 nút trong App.prefab (không dựng lại hàng, không đụng chữ, màu, vị trí).
 using System.Collections.Generic;
 using System.Linq;
 using PokiClash.UI;
@@ -28,8 +30,10 @@ namespace PokiClash.EditorTools
 
         const float WoodH = 196, Bleed = 160, Card = 176, Big = 236;
         static readonly string[] Names = { "Cửa hàng", "Tướng", "Máy Bi", "Đấu trường", "Nhà" }; // ô 4: Đảo Đấu Trường thay Sổ thẻ (2026-11-30)
-        static readonly string[] IconNames = { "shop", "team", null, "arena", "house" }; // Assets/03 Art/Fallback/Icons/<tên>.png
-        const string IconDir = "Assets/03 Art/Fallback/Icons/";
+        // Assets/03 Art/Icons/icon_<tên>.png; nút giữa (Máy Bi) giữ nút cũ khi dựng lại, icon đặt bằng PatchIcons
+        static readonly string[] IconNames = { "dock_shop", "dock_team", null, "dock_arena", "dock_house" };
+        const string IconDir = "Assets/03 Art/Icons/icon_";
+        const string CenterIcon = "dock_machine";
         static readonly float[] X = { -412, -214, 0, 214, 412 };
         static readonly float[] Tilt = { 3f, -2f, 0, 2f, -3f };
 
@@ -165,6 +169,47 @@ namespace PokiClash.EditorTools
                 Object.DestroyImmediate(keep.gameObject);
                 PrefabUtility.SaveAsPrefabAsset(root, HubPath);
                 Debug.Log("[Sảnh] Đã dựng lại hàng nút đáy: kệ gỗ, 4 thẻ giấy, nút Máy Bi nhô lên.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+            PatchIcons(); // nút Máy Bi giữ từ bản cũ: icon của nó đặt ở đây
+        }
+
+        // Chỉ thay sprite Image "icon" của 5 nút LobbyDock.bottom (Máy Bi lấy CenterIcon). Chạy lại được.
+        [MenuItem("PokiClash/Prefab/Sảnh và đảo/Sảnh: icon hàng nút đáy (vẽ tay, ArtGen/Hud/dock)", priority = 65)]
+        public static void PatchIcons()
+        {
+            var root = PrefabUtility.LoadPrefabContents(HubPath);
+            try
+            {
+                var hub = root.GetComponentInChildren<LobbyDock>(true);
+                var arr = hub ? new SerializedObject(hub).FindProperty("bottom") : null;
+                if (arr == null || arr.arraySize != 5)
+                {
+                    Debug.LogError("[Sảnh] App.prefab không có LobbyDock hoặc LobbyDock.bottom không đủ 5 nút.");
+                    return;
+                }
+                int done = 0;
+                for (int i = 0; i < 5; i++)
+                {
+                    string n = i == 2 ? CenterIcon : IconNames[i];
+                    var sp = AssetDatabase.LoadAssetAtPath<Sprite>(IconDir + n + ".png");
+                    var b = (SketchButton)arr.GetArrayElementAtIndex(i).FindPropertyRelative("button").objectReferenceValue;
+                    var img = b ? b.GetComponentsInChildren<Image>(true).FirstOrDefault(x => x.name == "icon") : null;
+                    if (!sp || !img)
+                    {
+                        Debug.LogWarning($"[Sảnh] Nút {i} ({Names[i]}): thiếu {(sp ? "Image \"icon\"" : IconDir + n + ".png (chạy ArtGen/Hud/dock/cat_dock.py)")}");
+                        continue;
+                    }
+                    img.sprite = sp;
+                    img.preserveAspect = true;
+                    EditorUtility.SetDirty(img);
+                    done++;
+                }
+                PrefabUtility.SaveAsPrefabAsset(root, HubPath);
+                Debug.Log($"[Sảnh] Đã thay {done}/5 icon hàng nút đáy (Assets/03 Art/Icons/icon_dock_*).");
             }
             finally
             {

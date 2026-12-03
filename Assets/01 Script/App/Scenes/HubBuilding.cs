@@ -94,7 +94,7 @@ namespace PokiClash
             {
                 bg.color = open ? Theme.CardFill : new Color(0.93f, 0.9f, 0.84f, 0.55f);
                 icon.color = open ? Color.white : new Color(0.45f, 0.42f, 0.4f, 0.6f);
-                label.color = open ? Theme.Ink : Theme.Ink3;
+                label.color = open ? Theme.Text : Theme.Ink3;
             }
             dot.gameObject.SetActive(alert);
             click.OnClick = onClick;

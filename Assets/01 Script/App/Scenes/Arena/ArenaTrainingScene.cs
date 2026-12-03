@@ -208,7 +208,7 @@ namespace PokiClash
                 levels[k].fill.color = k == levelPick ? Theme.Hex(LevelHex[Mathf.Min(k, LevelHex.Length - 1)]) : new Color(1, 0.98f, 0.92f, 0.9f);
                 float sc = k == levelPick ? 1.1f : 0.94f;
                 levels[k].root.localScale = new Vector3(sc, sc, 1);
-                levels[k].label.color = k == levelPick ? Theme.Ink : Theme.Ink2;
+                levels[k].label.color = k == levelPick ? Theme.Text : Theme.Ink2;
             }
             var mineTeam = Arena.Team(s);
             for (int k = 0; k < myFaces.Length; k++) ArenaFightScene.BindFace(myFaces[k], k < mineTeam.Count ? d.Hero(mineTeam[k]) : null);

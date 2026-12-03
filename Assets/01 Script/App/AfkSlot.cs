@@ -64,7 +64,7 @@ namespace PokiClash
             if (st == state) return;
             state = st;
             button.SetColor(st == State.Empty ? Theme.Paper2 : st == State.Ready ? ReadyColor : Theme.Paper);
-            label.color = st == State.Ready ? Theme.GreenD : st == State.Counting ? Theme.Ink : Theme.Ink2;
+            label.color = st == State.Ready ? Theme.GreenD : st == State.Counting ? Theme.Text : Theme.Ink2;
             label.fontStyle = st == State.Ready ? FontStyles.Bold : FontStyles.Normal;
             if (chestFade) chestFade.alpha = st == State.Empty ? 0.16f : st == State.Waiting ? 0.6f : 1;
             if (!chest) return;

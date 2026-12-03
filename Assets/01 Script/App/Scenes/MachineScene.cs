@@ -565,7 +565,7 @@ namespace PokiClash
                     // viên cược vẽ tay: thường, đang chọn (vàng), mức cao nhất đang chọn (tím), khoá (xám có ổ khoá)
                     b.SetColor(Clear);
                     SetSprite(token, !ok ? "pk_cuoc_khoa" : bx != x ? "pk_cuoc" : bx == topX ? "pk_cuoc_max" : "pk_cuoc_chon");
-                    b.Label.color = ok && bx == x && bx == topX ? Color.white : Theme.Ink;
+                    b.Label.color = ok && bx == x && bx == topX ? Color.white : Theme.Text;
                     if (ok) b.Label.rectTransform.Stretch(10, 10, 10, 12);
                     else b.Label.rectTransform.Stretch(14, 16, 14, 52);
                     continue;

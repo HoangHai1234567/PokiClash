@@ -71,6 +71,8 @@ namespace PokiClash.UI
 
         public float Value => p;
         public bool Done => done;
+        // thời gian từ lúc sóng đập, theo đồng hồ của thanh (mỗi khung tối đa 0,05 s): >= JumpDur là Tí Tách đã đáp
+        public float JumpTime => done ? jumpT : 0;
         public SurfArt Art => art;
 
         // Dùng khi nướng prefab (Editor).

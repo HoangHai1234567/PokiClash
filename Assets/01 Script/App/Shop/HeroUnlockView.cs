@@ -153,7 +153,7 @@ namespace PokiClash
             p.heroName.text = h.name;
             p.rarity.text = Elements.RarityName(h.rarity).ToUpperInvariant();
             p.rarityPill.color = tc;
-            p.rarity.color = tc.grayscale > 0.62f ? Theme.Ink : Color.white;
+            p.rarity.color = tc.grayscale > 0.62f ? Theme.Text : Color.white;
             p.title.text = h.title ?? "";
             p.elem.text = Loc.F("Hệ {0}", Elements.Name(h.elem));
             Theme.SetSprite(p.badgeIcon, App.Art.Icon(ElemIcon(h.elem)));

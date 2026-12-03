@@ -124,7 +124,7 @@ namespace PokiClash
                 var el = Order[i];
                 n.disk.color = Color.Lerp(Theme.Of(el), Color.white, 0.55f);
                 n.label.text = Elements.Name(el);
-                n.label.color = Color.Lerp(Theme.Of(el), Theme.Ink, 0.45f);
+                n.label.color = Color.Lerp(Theme.Of(el), Theme.Text, 0.45f);
                 bool on = el == e || el == beat || el == by;
                 n.ring.gameObject.SetActive(on);
                 n.ring.color = el == e ? Theme.Yellow : el == beat ? Good : Bad;

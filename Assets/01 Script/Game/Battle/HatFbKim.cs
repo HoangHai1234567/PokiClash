@@ -133,9 +133,13 @@ namespace PokiClash
         // các cột kim rời bị chê "gai sắt đâm lên xấu": ba cụm sau lưng (cụm giữa cao 1,35 thân, hai cụm ±0,42 cao 1,1 ló trên vai), hai cụm
         // trước 0,9 thân lệch ±0,6 thân hai bên chân, một cụm thấp 0,5 chếch phía trước. Bỏ 5 khung nứt đất đầu (cú dập đã chạm), chạy 1,5 lần:
         // đủ cao sau ~0,17 s, vỡ hết ~0,53 s như cột cũ; lần lượt 0–0,08 s. chinh / phu: màu nhuộm khung xám thép (cụm giữa + hai cụm trước / hai cụm sau bên). Trả false nếu chưa nhập ảnh.
-        bool KmGaiVong(Vector2 feet, float tH, float manh, Color chinh, Color phu)
+        // to (2026-12-03, luật hai skill vfx-petclash): tờ gai theo chất liệu tướng ("gai_khoang", "gai_khoang_do") vẽ nguyên màu, bỏ nhuộm;
+        // chưa nhập tờ đó thì gai_sat nhuộm chinh / phu như cũ
+        bool KmGaiVong(Vector2 feet, float tH, float manh, Color chinh, Color phu, string to = null)
         {
-            if (!HasFb("gai_sat")) return false;
+            string fx = to != null && HasFb(to) ? to : "gai_sat";
+            if (!HasFb(fx)) return false;
+            if (fx != "gai_sat") chinh = phu = Color.white;
             float s = tH * manh;
             // 2026-11-19 (soi ảnh chụp trong game: thân đối thủ che gần hết ba cụm sau, hai cụm trước 0,62 nhỏ): cụm sau to hơn, ló trên đầu và
             // trên vai; hai cụm trước 0,9 thân lệch ±0,6 thân ra hai bên chân; thêm một cụm thấp 0,5 chếch phía trước (bên ngẫu nhiên). Không
@@ -154,7 +158,7 @@ namespace PokiClash
             {
                 var at = feet + o * s;
                 float hh = cao * s * U(0.92f, 1.08f), sp = 1.5f * U(0.94f, 1.06f), ang = U(-7, 7);
-                At(tre, () => Fb("gai_sat", at, hh, g, 43, sp, ang, lat, tint, 1, -1, 5));
+                At(tre, () => Fb(fx, at, hh, g, 43, sp, ang, lat, tint, 1, -1, 5));
             }
         }
 

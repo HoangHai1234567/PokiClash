@@ -327,7 +327,7 @@ namespace PokiClash
                     float tNhu = tKen + 0.06f * i + 0.07f;
                     bool ngoai = i == 0 || i == 3;
                     MocGaiFb(foeFeet + new Vector2((ngoai ? 0.52f : 0.24f) * (i < 2 ? -1 : 1) * tH, ngoai ? 7 : -2), (ngoai ? 0.34f : 0.42f) * tH, tNhu, tSapCanh - tNhu,
-                        Front, 34, (i & 1) == 1); // lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
+                        Front, 34, (i & 1) == 1, to: "mang_truc"); // 2026-12-03 măng trúc theo chất liệu rồng (luật hai skill vfx-petclash); lớp TRƯỚC (người dùng 2026-11-19: "gai đất, nổ đang bị lỗi layer hiện đằng sau tướng địch")
                 }
             else if (HasGai)
                 for (int i = 0; i < 4; i++)
@@ -491,7 +491,7 @@ namespace PokiClash
             // sập cánh, khung nứt đất hiện trước một nhịp (cùng vòng co báo trước); giữ ~0,4 s rồi gãy rụng lá
             if (gaiFb)
                 MocVongGai(foeFeet, tH, tSapCanh, 0.4f, casterFeet.x < foeFeet.x ? -1 : 1,
-                    new[] { (-0.46f, 1.3f, 0f), (-0.16f, 1.55f, 0.03f), (0.16f, 1.48f, 0.05f), (0.46f, 1.25f, 0.08f) }, 1.06f, 2.5f);
+                    new[] { (-0.46f, 1.3f, 0f), (-0.16f, 1.55f, 0.03f), (0.16f, 1.48f, 0.05f), (0.46f, 1.25f, 0.08f) }, 1.06f, 2.5f, "mang_truc");
             TiengSet(tSapCanh, 1f, 0.9f); // sét kết liễu: tia to nhất, tiếng trầm nhất
             At(tSapCanh, () =>
             {

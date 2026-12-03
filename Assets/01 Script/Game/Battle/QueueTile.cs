@@ -39,7 +39,7 @@ namespace PokiClash
             icon.sprite = iconSprite;
             FitIcon(iconSprite, w);
             label.text = title;
-            label.color = skill ? Theme.BlueD : Theme.Ink;
+            label.color = skill ? Theme.BlueD : Theme.Text;
             ResetState();
         }
 

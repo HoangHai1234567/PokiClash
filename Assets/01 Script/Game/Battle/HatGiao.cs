@@ -186,9 +186,12 @@ namespace PokiClash
         // kim găm rồi vỡ. Không che thân đối thủ (luật: không che con bị trúng; KmGaiVong của Thiết Tinh có cụm cao ngay trước mặt nên không dùng
         // lại): cụm cao 1,2 thân ở SAU lưng (ló trên đầu), hai cụm 0,95 sau hai vai, hai cụm thấp 0,7 TRƯỚC ở hai bên chân (±0,66 thân). Bỏ 3 khung
         // nứt đất đầu. Trả false nếu chưa nhập khung.
+        // 2026-12-03 (luật hai skill vfx-petclash, người dùng chê gai sắt xám có bóng sáng không hợp tướng): tờ "gai_thiet_ve" vẽ theo chính
+        // Thiết Vệ (mũi giáo thép giáp, tô phẳng); chưa nhập thì gai_sat như cũ
         bool GiaoGaiDat(Vector2 feet, float tH, float manh, float speed)
         {
-            if (!HasFb("gai_sat")) return false;
+            string fx = HasFb("gai_thiet_ve") ? "gai_thiet_ve" : "gai_sat";
+            if (!HasFb(fx)) return false;
             float s = tH * Mathf.Sqrt(manh);
             Gai(new Vector2(0, -0.12f), 1.2f, Back, 0, false);
             Gai(new Vector2(-0.4f, -0.08f), 0.95f, Back, 0.03f, true);
@@ -202,7 +205,7 @@ namespace PokiClash
             {
                 var at = feet + o * s;
                 float hh = cao * s * U(0.92f, 1.08f), sp = speed * U(0.94f, 1.06f), ang = U(-7, 7);
-                At(tre, () => Fb("gai_sat", at, hh, g, 43, sp, ang, lat, null, 1, -1, 3));
+                At(tre, () => Fb(fx, at, hh, g, 43, sp, ang, lat, null, 1, -1, 3));
             }
         }
 

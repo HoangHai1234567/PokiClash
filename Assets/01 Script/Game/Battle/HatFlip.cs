@@ -62,6 +62,18 @@ namespace PokiClash
             { "gai_la", new FbDef(24, 250, 227, 0.5f, 0.01f, false) },      // gai lá đâm lên: nứt, phóng, giữ, gãy rụng lá
             { "gai_bang", new FbDef(24, 238, 216, 0.5f, 0.01f, false) },    // gai tinh thể lam nhạt đâm lên, vỡ mảnh
             { "gai_sat", new FbDef(24, 238, 216, 0.5f, 0.01f, false) },     // gai sắt xám thép đâm lên, vỡ mảnh (nhuộm được)
+            // GAI / BỤI THEO CHẤT LIỆU TƯỚNG (2026-12-03, người dùng: gai đất của chiêu "có cả bóng ánh sáng nhưng không hề match" với tướng; luật
+            // hai skill vfx-petclash). Gen GPT 2.6 lấy chân dung tướng làm ảnh mẫu, tô phẳng không bóng (ArtGen/Spine/vfx_gen: tach_nen_kem.py →
+            // cat_khung.py → xuat_fb.py). Cùng nhịp ba pha với gai_sat: 0–3 nứt, 4–8 phóng, 9–17 giữ, 18–23 vỡ. Vẽ nguyên màu, KHÔNG nhuộm
+            { "gai_vien", new FbDef(24, 260, 260, 0.5f, 0.008f, false) },    // Sơn Viên: đá đất nâu đỏ, mảnh thạch anh vàng trên mũi
+            { "gai_sa_long", new FbDef(24, 260, 260, 0.5f, 0.008f, false) }, // Sa Long: sa thạch kem, sọc cát
+            { "gai_sa_trung", new FbDef(24, 260, 233, 0.5f, 0.009f, false) },// Sa Trùng: gai vỏ cát vàng đất
+            { "gai_te_thiem", new FbDef(24, 260, 234, 0.5f, 0.009f, false) },// Tê Thiềm dạng 2: cột hổ phách cam
+            { "gai_khoang", new FbDef(24, 260, 235, 0.5f, 0.009f, false) },  // Thiết Khoáng dạng 1: quặng sắt
+            { "gai_khoang_do", new FbDef(24, 260, 229, 0.5f, 0.009f, false) }, // Thiết Khoáng dạng 2: hematit đỏ gỉ
+            { "gai_thiet_ve", new FbDef(24, 240, 221, 0.5f, 0.009f, false) },// Thiết Vệ: mũi giáo thép giáp
+            { "mang_truc", new FbDef(24, 236, 220, 0.5f, 0.009f, false) },   // Thanh Long: măng trúc lục ngọc (thay gai lá của Lâm Tượng)
+            { "bui_so_thach", new FbDef(24, 272, 256, 0.5f, 0.008f, false, 24, 1, 0.28f) }, // Sọ Thạch: cụm bụi sa thạch phẳng (thay khói Blender nhuộm)
             // lốc xoáy LẶP (2026-11-19, người dùng chê vòi rồng mảng cũ "màu hơi trầm và chưa hợp"): phễu hẹp ở đất, nở lên trên, dải xoắn
             { "loc_nuoc", new FbDef(24, 238, 251, 0.5f, 0.01f, true) },     // lốc nước: lam, ngọc lam, bọt trắng
             { "loc_lua", new FbDef(48, 420, 292, 0.5f, 0.03f, false) },    // lốc lửa MỘT LƯỢT 2 s (Blender, từ file mẫu Tornado đã mua): mọc, xoắn, gió cuốn, tàn, ép về trục

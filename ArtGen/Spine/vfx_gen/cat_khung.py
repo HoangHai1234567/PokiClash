@@ -60,6 +60,18 @@ FX = {
     'chem_kg':     ('trong', 'Vệt chém không gian',       'tam',  'vệt chém chéo xé không gian, 2 vệt phụ, vỡ mảnh'),
     'trung_trang': ('trong', 'Bông toé trắng lúc trúng',  'tam',  'chớp sao trắng, tia nhọn, giọt trắng văng'),
     'set_danh':    ('trong', 'Sét đánh',                  'chan', 'sét từ trời xuống đất, toé tia điện'),
+    # theo CHẤT LIỆU TƯỚNG (2026-12-03, người dùng: vật thể của chiêu lấy manh mối từ chính tướng, thay khung chung gai_sat / gai_la /
+    # khoi có khối sáng tối). Gen GPT 2.6 có chân dung tướng làm ảnh 1 + tờ gai_sat / khoi làm ảnh nhịp; nền kem tách bằng tach_nen_kem.py.
+    # Cùng nhịp với gai_sat: 0–3 nứt, 4–8 phóng, 9–16 giữ, 17–23 vỡ.
+    'gai_vien':     ('trong', 'Gai đá Sơn Viên',          'chan', 'cột khối đá nâu be, đỉnh cụm thạch anh vàng như vai Sơn Viên'),
+    'gai_sa_long':  ('trong', 'Cột sa thạch Sa Long',     'chan', 'cột sa thạch sọc kem / cát / cam như đuôi Sa Long, đỉnh gãy xiên'),
+    'gai_sa_trung': ('trong', 'Gai sừng Sa Trùng',        'chan', 'sừng cong kem chia đốt, mũi hổ phách, trồi từ đá nâu nứt cam'),
+    'gai_te_thiem': ('trong', 'Tinh thể Tê Thiềm',        'chan', 'tinh thể vàng / cam hai tông như lưng Tê Thiềm, đá đất nung đốm'),
+    'gai_khoang':   ('trong', 'Gai quặng Thiết Khoáng',   'chan', 'gai bát diện than chì như thân Thiết Khoáng dạng 1, đá xám'),
+    'gai_khoang_do': ('trong', 'Tinh thể đỏ Thiết Khoáng 2', 'chan', 'tinh thể đỏ sẫm như dạng 2, đá than mạch cam'),
+    'gai_thiet_ve': ('trong', 'Lưỡi giáo Thiết Vệ',       'chan', 'lưỡi giáo thép như mũi giáo Thiết Vệ, tấm khiên đinh tán trồi'),
+    'mang_truc':    ('trong', 'Măng trúc Thanh Long',     'chan', 'măng trúc lục đậm / lục chanh, đốt viền vàng, lá nhọn'),
+    'bui_so_thach': ('trong', 'Bụi sa thạch Sọ Thạch',    'chan', 'cụm bụi sa thạch kem vân sóng như sọ, mảnh hổ phách văng, tan thành mảnh khuyết'),
 }
 
 

@@ -327,7 +327,7 @@ namespace PokiClash
             if (fights)
             {
                 fights.text = Loc.F("Còn {0}/{1} lượt đánh hôm nay", left, cfg.daily);
-                fights.color = left > 0 ? Theme.Ink : Theme.RedD;
+                fights.color = left > 0 ? Theme.Text : Theme.RedD;
             }
             if (any)
             {
@@ -341,7 +341,7 @@ namespace PokiClash
                 int pw = Underground.Power(d, e);
                 count.text = Loc.F("{0} tướng", Underground.Count(e));
                 power.text = NumFmt.Short(pw);
-                power.color = pw > mine * 1.15f ? Theme.RedD : pw < mine * 0.85f ? Theme.GreenD : Theme.Ink;
+                power.color = pw > mine * 1.15f ? Theme.RedD : pw < mine * 0.85f ? Theme.GreenD : Theme.Text;
                 bool ruled = !string.IsNullOrEmpty(e.rule?.kind);
                 ruleTag.SetActive(ruled);
                 if (ruled) rule.text = Underground.RuleText(e.rule);

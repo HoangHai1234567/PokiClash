@@ -59,7 +59,7 @@ namespace PokiClash
             if (levelChip)
             {
                 levelChip.Value.text = Loc.F("Cấp {0}", en.level);
-                levelChip.Value.color = en.level > playerLevel + 2 ? Theme.RedD : Theme.Ink;
+                levelChip.Value.color = en.level > playerLevel + 2 ? Theme.RedD : Theme.Text;
             }
             elem.Set(h.elem);
             // dòng ghi chú: boss (kèm tên bị động boss nếu có, mô tả ở dòng gợi ý của hộp), cường hóa của ải (đảo 70 ải), lính

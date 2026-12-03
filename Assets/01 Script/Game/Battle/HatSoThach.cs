@@ -29,6 +29,7 @@ namespace PokiClash
         const float SoDia2RoiF = 0.29f, SoDia2GongF = 0.59f; // dạng 2 (so_thach_2, trúng 1,24 s): phần giờ lúc chân trước rời đất, lúc gồng
         const float SoBanT = 0.93f, SoTuF = 0.17f;     // chiêu mana: giờ đâm sừng (nhả) của clip cast; phần giờ lúc bắt đầu tụ
         // lớp lưới nhân màu với ô vân chì (~0,85) nên chọn tông đậm, ít xanh để ra gần màu gai lưng của tướng (244, 168, 45)
+        const string SoBui = "bui_so_thach";   // 2026-12-03: bụi vẽ theo chính Sọ Thạch (sa thạch kem, tô phẳng; luật hai skill vfx-petclash) thay khói Blender nhuộm cát
         static readonly Color SoPhach = C(255, 170, 18), SoPhach2 = C(255, 208, 70), SoPhachNet = C(170, 82, 8);
 
         // ---------- hình tinh thể ----------
@@ -151,11 +152,11 @@ namespace PokiClash
                     }
                 }
                 s.ToChop(q.pos + new Vector2(0, -0.5f * h), 0.6f * h, q.group, 0.1f);
-                s.ToCum(q.pos + new Vector2(0, -4 * sc), new Vector2(0, -40) * sc, 0.12f * h + 6 * sc, 2, q.group, 0.6f, FbCatC);
+                s.ToCum(q.pos + new Vector2(0, -4 * sc), new Vector2(0, -40) * sc, 0.12f * h + 6 * sc, 2, q.group, 0.6f, FbCatC, bui: SoBui);
             };
             Add(p);
             // lúc trồi: bụi ở chân, sỏi
-            ToCum(chan + new Vector2(0, -3 * sc), new Vector2(0, -30) * sc, 0.1f * h + 5 * sc, 2, group, 0.55f, FbCatC);
+            ToCum(chan + new Vector2(0, -3 * sc), new Vector2(0, -30) * sc, 0.1f * h + 5 * sc, 2, group, 0.55f, FbCatC, bui: SoBui);
             for (int m = 0; m < 2; m++)
                 ToSoi(chan + new Vector2(U(-0.2f, 0.2f) * h, -4 * sc), new Vector2(U(-120, 120), -U(180, 300)) * sc, U(2.5f, 4) * sc, ToDa2,
                     chan.y + U(-3, 6) * sc);
@@ -206,7 +207,7 @@ namespace PokiClash
             {
                 for (int d = 0; d < 2; d++)
                     ToCum(casterFeet + new Vector2(-dir * (d == 0 ? 0.25f : 0.05f) * casterH, -4 * sH), new Vector2(-dir * U(90, 170), -U(20, 50)) * sH,
-                        (d1 ? 11 : 13) * sH, 3, Back);
+                        (d1 ? 11 : 13) * sH, 3, Back, bui: SoBui);
                 ToSoiCum(casterFeet + new Vector2(-dir * 0.1f * casterH, -4), new Vector2(-dir * U(120, 200), -U(200, 300)) * sH, 3.4f * sH, ToDa, ToDa2,
                     casterFeet.y + U(-2, 4));
             });
@@ -224,7 +225,7 @@ namespace PokiClash
                 var c = foeBody + new Vector2(-dir * 0.18f * tH, 0.03f * tH);
                 Khung?.Invoke(d1 ? 0.05f : 0.08f);
                 ToChop(c, (d1 ? 0.55f : 0.72f) * tH, Front, 0.11f);
-                ToNo(c, foeFeet.y, tH, d1 ? 1.5f : 2.1f, ToSaThach, ToDa2, new Vector2(dir, 0));
+                ToNo(c, foeFeet.y, tH, d1 ? 1.5f : 2.1f, ToSaThach, ToDa2, new Vector2(dir, 0), bui: SoBui);
                 ToVongVa(c, (d1 ? 0.5f : 0.66f) * tH, 0.22f, 0.9f);
                 for (int i = 0; i < (d1 ? 5 : 8); i++)
                     ToManhPhach(c + U2(-6, 6), new Vector2(dir * U(180, 380), -U(200, 420)) * sc, U(15, 22) * sc, U(6, 9) * sc, foeFeet.y + U(-4, 8) * sc);
@@ -242,14 +243,14 @@ namespace PokiClash
                     var dn = new Vector2(dir * Mathf.Cos(a), 0.3f * Mathf.Sin(a));
                     ToNut(foeFeet + dn * 8 * sc, foeFeet + dn * U(70, 110) * sc, 0.12f, sc);
                 }
-                ToCum(foeFeet + new Vector2(dir * 0.3f * tH, -4 * sc), new Vector2(dir * U(120, 200), -U(30, 50)) * sc, (d1 ? 13 : 16) * sc, 3, Back);
+                ToCum(foeFeet + new Vector2(dir * 0.3f * tH, -4 * sc), new Vector2(dir * U(120, 200), -U(30, 50)) * sc, (d1 ? 13 : 16) * sc, 3, Back, bui: SoBui);
                 Shake?.Invoke(d1 ? 0.24f : 0.34f);
             });
             if (!d1)                                                             // dư chấn: nổ sa thạch nhỏ, dăm hổ phách
                 At(L + 0.1f, () =>
                 {
                     var c = foeBody + new Vector2(dir * U(0.05f, 0.15f) * tH, U(-0.12f, 0.08f) * tH);
-                    ToNo(c, foeFeet.y, tH, 0.7f, SoPhach, ToSaThach, new Vector2(dir, 0));
+                    ToNo(c, foeFeet.y, tH, 0.7f, SoPhach, ToSaThach, new Vector2(dir, 0), bui: SoBui);
                     for (int i = 0; i < 3; i++)
                         ToManhPhach(c + U2(-6, 6), new Vector2(dir * U(120, 300), -U(180, 360)) * sc, U(12, 17) * sc, U(5, 7) * sc, foeFeet.y + U(-4, 8) * sc);
                     Shake?.Invoke(0.12f);
@@ -311,7 +312,7 @@ namespace PokiClash
                 for (int m = 0; m < (d1 ? 8 : 12); m++)
                     Spark(mo, new Vector2(dir, U(-0.7f, 0.7f)), U(240, 420), U(0.14f, 0.24f), U(5, 8), 0);
                 for (int d = -1; d <= 1; d += 2)                                 // bụi giật lùi dưới chân
-                    ToCum(casterFeet + new Vector2((d < 0 ? -0.3f : 0.15f) * dir * casterH, -3 * sH), new Vector2(-dir * U(60, 120), -U(15, 35)) * sH, 11 * sH, 3, Back);
+                    ToCum(casterFeet + new Vector2((d < 0 ? -0.3f : 0.15f) * dir * casterH, -3 * sH), new Vector2(-dir * U(60, 120), -U(15, 35)) * sH, 11 * sH, 3, Back, bui: SoBui);
                 ToVong(casterFeet, 60 * sH, 0.35f);
             });
             for (int i = 0; i < nb; i++)
@@ -324,7 +325,7 @@ namespace PokiClash
                 At(L + tre + tb, () =>
                 {
                     bool cuoi = j == nb - 1;
-                    ToNo(dich, foeFeet.y, tH, cuoi ? (d1 ? 1.7f : 2.2f) : 1.0f, SoPhach, ToSaThach, new Vector2(dir, 0));
+                    ToNo(dich, foeFeet.y, tH, cuoi ? (d1 ? 1.7f : 2.2f) : 1.0f, SoPhach, ToSaThach, new Vector2(dir, 0), bui: SoBui);
                     for (int m = 0; m < (cuoi ? (d1 ? 5 : 8) : 3); m++)
                         ToManhPhach(dich + U2(-6, 6), new Vector2(dir * U(80, 280), -U(180, 380)) * sc, U(12, 19) * sc, U(5, 8) * sc, foeFeet.y + U(-4, 8) * sc);
                     if (j > 0) HoaTrung?.Invoke(dich, cuoi ? 0.85f : 0.4f);     // viên đầu là cú trúng chính (sân chớp, bật lùi)
@@ -390,7 +391,7 @@ namespace PokiClash
             {
                 ToVong(casterFeet, 95 * sH, 0.4f);
                 for (int d = -1; d <= 1; d += 2)
-                    ToCum(casterFeet + new Vector2(d * 0.3f * casterH, -4 * sH), new Vector2(d * 130, -30) * sH, 15 * sH, 4, Front, 0, FbCatC);
+                    ToCum(casterFeet + new Vector2(d * 0.3f * casterH, -4 * sH), new Vector2(d * 130, -30) * sH, 15 * sH, 4, Front, 0, FbCatC, bui: SoBui);
                 for (int j = 0; j < 4; j++)
                     Rock(casterFeet + new Vector2(U(-0.3f, 0.3f) * casterH, -4), new Vector2(U(-170, 170), -U(260, 380)) * sH, casterFeet.y + U(-4, 6), U(8, 12) * sH);
                 Shake?.Invoke(0.14f);
@@ -432,12 +433,12 @@ namespace PokiClash
                 ToHo(nen, (d1 ? 46 : 58) * sH, 1.1f);
                 for (int d = -1; d <= 1; d += 2)
                 {
-                    ToCum(nen + new Vector2(d * 42 * sH, -4 * sH), new Vector2(d * 170, -55) * sH, 19 * sH, d1 ? 4 : 5, Front, 0, FbCatC);
-                    ToCum(nen + new Vector2(d * 76 * sH, -10 * sH), new Vector2(d * 100, -75) * sH, 17 * sH, 3, Back, 0, FbCatC);
+                    ToCum(nen + new Vector2(d * 42 * sH, -4 * sH), new Vector2(d * 170, -55) * sH, 19 * sH, d1 ? 4 : 5, Front, 0, FbCatC, bui: SoBui);
+                    ToCum(nen + new Vector2(d * 76 * sH, -10 * sH), new Vector2(d * 100, -75) * sH, 17 * sH, 3, Back, 0, FbCatC, bui: SoBui);
                     // TƯỜNG BỤI cao hai bên chỗ dập (khung khói nhuộm bụi cát): bốc cao, tách dần
                     if (HasFb("khoi"))
                         FbBui(nen + new Vector2(d * 0.45f * casterH, 0), new Vector2(d * 70, -60) * sH, (d1 ? 0.95f : 1.15f) * casterH, d < 0 ? Back : Front, FbCatC, 1.1f,
-                            0.9f);
+                            0.9f, to: SoBui);
                 }
                 for (int j = 0; j < (d1 ? 7 : 10); j++)
                     Rock(nen + new Vector2(U(-0.45f, 0.45f) * casterH, -6), new Vector2(U(-300, 300), -U(320, 560)) * sH, casterFeet.y + U(-4, 8), U(10, 17) * sH);
@@ -459,7 +460,7 @@ namespace PokiClash
                     At(tn * k, () =>
                     {
                         for (int d = -1; d <= 1; d += 2)
-                            ToCum(casterFeet + new Vector2(d * 0.28f * casterH, -3 * sH), new Vector2(d * 80, -20) * sH, 10 * sH, 2, Front, 0.5f, FbCatC);
+                            ToCum(casterFeet + new Vector2(d * 0.28f * casterH, -3 * sH), new Vector2(d * 80, -20) * sH, 10 * sH, 2, Front, 0.5f, FbCatC, bui: SoBui);
                         Shake?.Invoke(0.08f);
                     });
                 At(1.23f * k, () =>
@@ -478,7 +479,7 @@ namespace PokiClash
                 At(L + Lan * f, () =>
                 {
                     SoCum(ch, Mathf.Lerp(0.3f, 0.52f, f) * tH, 2, U(-10, 10), 0.07f, 0.34f, U(0, 1) < 0.5f ? Front : Back, sc, 23);
-                    ToCum(ch + new Vector2(U(-8, 8), -3) * sc, new Vector2(dir * U(30, 70), -U(30, 60)) * sc, U(8, 11) * sc, 2, U(0, 1) < 0.5f ? Front : Back, 0.5f, FbCatC);
+                    ToCum(ch + new Vector2(U(-8, 8), -3) * sc, new Vector2(dir * U(30, 70), -U(30, 60)) * sc, U(8, 11) * sc, 2, U(0, 1) < 0.5f ? Front : Back, 0.5f, FbCatC, bui: SoBui);
                 });
             }
             // BA ĐỢT cụm tinh thể quanh đối thủ: hai bên (lớp trước) → sau lưng (lớp sau, cao) → cụm khổng lồ ngay dưới nó (trúng); vỡ cùng lúc.
@@ -493,7 +494,7 @@ namespace PokiClash
                 At(t, () =>
                 {
                     SoCum(foeFeet + new Vector2(x0 * tH, 4 * sc), h, 3, Mathf.Sign(x0) * 20, 0.08f, tVo - t, Front, sc);
-                    ToNo(foeFeet + new Vector2(x0 * tH, -0.2f * tH), foeFeet.y, tH, 0.65f, ToCat2, ToSaThach);
+                    ToNo(foeFeet + new Vector2(x0 * tH, -0.2f * tH), foeFeet.y, tH, 0.65f, ToCat2, ToSaThach, bui: SoBui);
                     HoaTrung?.Invoke(foeBody, 0.4f);
                     Shake?.Invoke(0.15f);
                 });
@@ -517,12 +518,12 @@ namespace PokiClash
                 Khung?.Invoke(d1 ? 0.1f : 0.13f);
                 SoCum(foeFeet + new Vector2(dir * 0.06f * tH, 3 * sc), (d1 ? 1.6f : 2.0f) * tH, d1 ? 5 : 7, dir * 4, 0.09f, tVo - tTo, Front, sc, 25);
                 ToChop(foeBody, (d1 ? 0.7f : 0.88f) * tH, Front, 0.12f);
-                ToNo(foeBody + new Vector2(0, 10 * sc), foeFeet.y, tH, d1 ? 2.3f : 2.9f, ToSaThach, ToDa2);
+                ToNo(foeBody + new Vector2(0, 10 * sc), foeFeet.y, tH, d1 ? 2.3f : 2.9f, ToSaThach, ToDa2, bui: SoBui);
                 ToVongVa(foeBody, (d1 ? 0.7f : 0.9f) * tH, 0.26f, 0.9f);
                 ToVong(foeFeet, (d1 ? 140 : 175) * sc, 0.55f);
                 ToHo(foeFeet, (d1 ? 36 : 48) * sc);
                 for (int d = -1; d <= 1; d += 2)
-                    ToCum(foeFeet + new Vector2(d * 0.45f * tH, -4 * sc), new Vector2(d * 170, -55) * sc, 17 * sc, 4, Front, 0, FbCatC);
+                    ToCum(foeFeet + new Vector2(d * 0.45f * tH, -4 * sc), new Vector2(d * 170, -55) * sc, 17 * sc, 4, Front, 0, FbCatC, bui: SoBui);
                 Shake?.Invoke(d1 ? 0.55f : 0.72f);
             });
             // VỠ cả loạt: khựng, chớp màn + chớp sao lớn ở đối thủ, nổ hổ phách, mảnh văng toả tròn, vòng va chạm lớn, bụi bung, rung (mảnh từng cụm do
@@ -533,7 +534,7 @@ namespace PokiClash
                 Khung?.Invoke(d1 ? 0.07f : 0.09f);
                 var c = foeBody + new Vector2(0, -0.1f * tH);
                 ToChop(c, (d1 ? 0.95f : 1.15f) * tH, Front, 0.14f);
-                ToNo(c, foeFeet.y, tH, d1 ? 1.6f : 2.2f, SoPhach, ToSaThach);
+                ToNo(c, foeFeet.y, tH, d1 ? 1.6f : 2.2f, SoPhach, ToSaThach, bui: SoBui);
                 ToVongVa(c, (d1 ? 0.95f : 1.2f) * tH, 0.3f, 0.95f);
                 ToVong(foeFeet, (d1 ? 170 : 220) * sc, 0.5f);
                 int nm = d1 ? 10 : 14;
@@ -544,7 +545,7 @@ namespace PokiClash
                         U(6, 9) * sc, foeFeet.y + U(-6, 10) * sc);
                 }
                 for (int d = -1; d <= 1; d += 2)
-                    ToCum(foeFeet + new Vector2(d * 0.35f * tH, -6 * sc), new Vector2(d * 140, -60) * sc, 16 * sc, 4, d < 0 ? Back : Front, 0, FbCatC);
+                    ToCum(foeFeet + new Vector2(d * 0.35f * tH, -6 * sc), new Vector2(d * 140, -60) * sc, 16 * sc, 4, d < 0 ? Back : Front, 0, FbCatC, bui: SoBui);
                 HoaTrung?.Invoke(foeBody, 0.9f);
                 Shake?.Invoke(d1 ? 0.45f : 0.6f);
             });
@@ -556,7 +557,7 @@ namespace PokiClash
             {
                 Shake?.Invoke(d1 ? 0.12f : 0.16f);
                 for (int d = -1; d <= 1; d += 2)
-                    ToCum(foeFeet + new Vector2(d * 0.6f * tH, -3 * sc), new Vector2(d * 90, -20) * sc, 12 * sc, 3, Back, 0.6f, FbCatC);
+                    ToCum(foeFeet + new Vector2(d * 0.6f * tH, -3 * sc), new Vector2(d * 90, -20) * sc, 12 * sc, 3, Back, 0.6f, FbCatC, bui: SoBui);
             });
             return tTo;
         }

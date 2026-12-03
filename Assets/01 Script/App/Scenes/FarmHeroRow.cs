@@ -42,7 +42,7 @@ namespace PokiClash
             bg.color = free ? Color.white : Theme.Paper2;
             portrait.Bind(h, 92, false);
             heroName.text = h.name;
-            heroName.color = free ? Theme.Ink : Theme.Ink3;
+            heroName.color = free ? Theme.Text : Theme.Ink3;
             stats.text = Loc.F("{0} {1}/giờ · {2} giờ", FarmScene.Dec(Home.Rate(s, d, id, b)), Unit(df.output), FarmScene.Dec(Home.Hours(s, d, id))) + (match ? Loc.F(" · Hợp hệ ×{0}", FarmScene.Num(d.Cfg.farm.match)) : "");
             stats.color = match ? Theme.GreenD : Theme.Ink2;
             place.gameObject.SetActive(free);
@@ -78,7 +78,7 @@ namespace PokiClash
             bg.color = free ? Color.white : Theme.Paper2;
             portrait.Bind(h, 92, false);
             heroName.text = h.name;
-            heroName.color = free ? Theme.Ink : Theme.Ink3;
+            heroName.color = free ? Theme.Text : Theme.Ink3;
             stats.text = Loc.F("{0} bi/giờ · {1} giờ", FarmScene.Dec(Farm.Rate(s, d, id, spot)), FarmScene.Dec(Farm.Hours(s, d, id))) + (match ? Loc.F(" · Hợp hệ ×{0}", FarmScene.Num(d.Cfg.farm.match)) : "");
             stats.color = match ? Theme.GreenD : Theme.Ink2;
             place.gameObject.SetActive(free);

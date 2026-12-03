@@ -2371,5 +2371,17 @@
  "Banner {0} ở mốc quà thứ {1} (đang ở mốc {2})": "Banner {0} at gift milestone {1} (now at {2})",
  "Quà ở mốc quà Máy Bi thứ {0}.": "Gift from Ball Machine milestone {0}.",
  "Quà khởi đầu: banner động của {0}.": "Starter gift: {0}'s animated banner.",
- "Banner động cho hồ sơ: hiện ở sảnh cạnh tên bạn và trên màn hồ sơ.": "Animated profile banner: shown in the lobby next to your name and on your profile."
+ "Banner động cho hồ sơ: hiện ở sảnh cạnh tên bạn và trên màn hồ sơ.": "Animated profile banner: shown in the lobby next to your name and on your profile.",
+ "Nâng cấp": "Upgrade",
+ "Nâng cấp (+{0}% chỉ số): {1}/{2} mảnh {3}{4}": "Upgrade (+{0}% stats): {1}/{2} {3} shards{4}",
+ "Đã tối đa: mảnh nhận thêm đổi thành bản sao thẻ": "Maxed: extra shards become card copies",
+ "Đủ điều kiện tiến hóa: chạm Tiến hóa cạnh tướng để thành {0} (+{1}% chỉ số; ": "Ready to evolve: tap Evolve next to the hero to become {0} (+{1}% stats; ",
+ "Đủ rồi: chạm Tiến hóa cạnh tướng": "Ready: tap Evolve next to the hero",
+ "{0} mạnh hơn: +{1}% chỉ số!": "{0} got stronger: +{1}% stats!",
+ "Tiến hóa thành {0}!": "Evolved into {0}!",
+ "Tiến hóa để mở dạng này": "Evolve to unlock this form",
+ "Tiến hóa!": "Evolve!",
+ "Dạng": "Forms",
+ "Các dạng": "Forms",
+ "Đổi dạng, mạnh hơn hẳn: mở tướng ở màn Tướng, chạm nút Tiến hóa cạnh tướng.": "New form, much stronger: open the hero in Heroes and tap Evolve next to it."
 }

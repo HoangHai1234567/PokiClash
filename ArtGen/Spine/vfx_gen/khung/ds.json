@@ -622,5 +622,149 @@
   "png_kb": 648,
   "astc_kb": 370,
   "bleed": []
+ },
+ {
+  "name": "gai_vien",
+  "label": "Gai đá Sơn Viên",
+  "anchor": "chan",
+  "note": "cột khối đá nâu be, đỉnh cụm thạch anh vàng như vai Sơn Viên",
+  "frames": 24,
+  "w": 260,
+  "h": 260,
+  "pivot": [
+   0.5,
+   0.008
+  ],
+  "png_kb": 956,
+  "astc_kb": 355,
+  "bleed": []
+ },
+ {
+  "name": "gai_sa_long",
+  "label": "Cột sa thạch Sa Long",
+  "anchor": "chan",
+  "note": "cột sa thạch sọc kem / cát / cam như đuôi Sa Long, đỉnh gãy xiên",
+  "frames": 24,
+  "w": 260,
+  "h": 260,
+  "pivot": [
+   0.5,
+   0.008
+  ],
+  "png_kb": 857,
+  "astc_kb": 329,
+  "bleed": []
+ },
+ {
+  "name": "gai_sa_trung",
+  "label": "Gai sừng Sa Trùng",
+  "anchor": "chan",
+  "note": "sừng cong kem chia đốt, mũi hổ phách, trồi từ đá nâu nứt cam",
+  "frames": 24,
+  "w": 260,
+  "h": 233,
+  "pivot": [
+   0.5,
+   0.009
+  ],
+  "png_kb": 916,
+  "astc_kb": 330,
+  "bleed": []
+ },
+ {
+  "name": "gai_te_thiem",
+  "label": "Tinh thể Tê Thiềm",
+  "anchor": "chan",
+  "note": "tinh thể vàng / cam hai tông như lưng Tê Thiềm, đá đất nung đốm",
+  "frames": 24,
+  "w": 260,
+  "h": 234,
+  "pivot": [
+   0.5,
+   0.009
+  ],
+  "png_kb": 874,
+  "astc_kb": 329,
+  "bleed": []
+ },
+ {
+  "name": "gai_khoang",
+  "label": "Gai quặng Thiết Khoáng",
+  "anchor": "chan",
+  "note": "gai bát diện than chì như thân Thiết Khoáng dạng 1, đá xám",
+  "frames": 24,
+  "w": 260,
+  "h": 235,
+  "pivot": [
+   0.5,
+   0.009
+  ],
+  "png_kb": 862,
+  "astc_kb": 313,
+  "bleed": []
+ },
+ {
+  "name": "gai_khoang_do",
+  "label": "Tinh thể đỏ Thiết Khoáng 2",
+  "anchor": "chan",
+  "note": "tinh thể đỏ sẫm như dạng 2, đá than mạch cam",
+  "frames": 24,
+  "w": 260,
+  "h": 229,
+  "pivot": [
+   0.5,
+   0.009
+  ],
+  "png_kb": 814,
+  "astc_kb": 305,
+  "bleed": []
+ },
+ {
+  "name": "gai_thiet_ve",
+  "label": "Lưỡi giáo Thiết Vệ",
+  "anchor": "chan",
+  "note": "lưỡi giáo thép như mũi giáo Thiết Vệ, tấm khiên đinh tán trồi",
+  "frames": 24,
+  "w": 240,
+  "h": 221,
+  "pivot": [
+   0.5,
+   0.009
+  ],
+  "png_kb": 823,
+  "astc_kb": 315,
+  "bleed": []
+ },
+ {
+  "name": "mang_truc",
+  "label": "Măng trúc Thanh Long",
+  "anchor": "chan",
+  "note": "măng trúc lục đậm / lục chanh, đốt viền vàng, lá nhọn",
+  "frames": 24,
+  "w": 236,
+  "h": 220,
+  "pivot": [
+   0.5,
+   0.009
+  ],
+  "png_kb": 821,
+  "astc_kb": 299,
+  "bleed": []
+ },
+ {
+  "name": "bui_so_thach",
+  "label": "Bụi sa thạch Sọ Thạch",
+  "anchor": "chan",
+  "note": "cụm bụi sa thạch kem vân sóng như sọ, mảnh hổ phách văng, tan thành mảnh khuyết",
+  "frames": 24,
+  "w": 272,
+  "h": 256,
+  "pivot": [
+   0.5,
+   0.008
+  ],
+  "png_kb": 955,
+  "astc_kb": 361,
+  "bleed": []
  }
 ]

@@ -24,7 +24,7 @@ namespace PokiClash
     {
         // khoảng cách ngang giữa hai ô, cao tướng giữa, tỉ lệ hai bên, độ hạ thấp của hai bên (70 → 40 ngày 2026-12-02: dải tên, viên lực
         // chiến to ra lấn xuống dưới gốc ô; hạ 70 thì viên của ô bên chạm dòng tên con giữa bên dưới, xem PopupUiMenu.LineupPlate)
-        public const float Gap = 330, HeroH = 330, SideScale = 0.74f, SideDrop = 40;
+        public const float Gap = 330, HeroH = 330, SideScale = 0.74f, SideDrop = 40, SideAlpha = 0.6f;
 
         [Serializable]
         public struct Spot
@@ -206,8 +206,9 @@ namespace PokiClash
                 r.anchoredPosition = new Vector2(o * Gap, -a * SideDrop);
                 float sc = Mathf.Lerp(1, SideScale, a);
                 r.localScale = new Vector3(sc, sc, 1);
-                // ô ra quá hai bên (đang vòng qua sau) thì mờ đi
-                float fade = Mathf.Clamp01(1 - (Mathf.Abs(o) - 1) * 2);
+                // ô ra quá hai bên (đang vòng qua sau) thì mờ đi; hai ô bên mờ SideAlpha cho con giữa nổi lên (người dùng 2026-12-03:
+                // "2 tướng bên cạnh mờ đi chút soi với tướng ở giữa"), đang vuốt thì rõ dần theo độ gần giữa
+                float fade = Mathf.Clamp01(1 - (Mathf.Abs(o) - 1) * 2) * Mathf.Lerp(1, SideAlpha, a);
                 var cg = r.GetComponent<CanvasGroup>();
                 if (cg) cg.alpha = fade;
             }
@@ -355,7 +356,7 @@ namespace PokiClash
             var stats = HeroStats.Compute(d.Cfg, h, s.level, hp.star, false, Potential.Mods(s, d, h)); // như hộp chi tiết
             // tên · độ hiếm (màu sẫm của độ hiếm) · bậc sao (màu sẫm của bậc: Đồng, Bạc, Vàng, Kim Cương)
             int tier = StarTier.TierOf(d.Cfg, h, hp.star); // bậc theo dạng của tướng (2026-11-19)
-            string tierHex = ColorUtility.ToHtmlStringRGB(Color.Lerp(UiStars.TierColor(tier), Theme.Ink, 0.4f));
+            string tierHex = ColorUtility.ToHtmlStringRGB(Color.Lerp(UiStars.TierColor(tier), Theme.Text, 0.4f));
             p.focusName.text = $"{h.name} · {Theme.RarityRich(h.rarity)} · <color=#{tierHex}>{StarTier.Label(d.Cfg, h, hp.star)}</color>";
             double[] v = { stats.hp, stats.atk, stats.def };
             if (p.stats.Length == 4) Ui.DropLastCell(System.Array.ConvertAll(p.stats, x => (RectTransform)x.transform.parent)); // bỏ ô Tốc

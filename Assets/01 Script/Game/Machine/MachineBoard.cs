@@ -352,7 +352,7 @@ namespace PokiClash
             t.fontSharedMaterial = Theme.Body ? Theme.Body.material : t.fontSharedMaterial;
             t.fontSize = 19 * K;
             t.fontStyle = FontStyles.Normal;
-            t.color = Theme.Ink;
+            t.color = Theme.Text;
             t.raycastTarget = false;
             var tr = t.rectTransform;
             tr.anchorMin = tr.anchorMax = new Vector2(0.5f, 0.5f);

@@ -55,7 +55,7 @@ namespace PokiClash
             p.bg.color = !open ? Theme.Hex("#e2dccd") : current ? Theme.Hex("#fff3c4") : cleared ? Theme.Hex("#eaf6df") : Theme.CardFill;
             p.idx.text = st.idx.ToString();
             p.tag.text = TagText(st);
-            p.tag.color = st.kind != StageKind.Normal || st.tag == StageTag.Gate || st.tag == StageTag.Elite ? Theme.Red : Theme.Ink;
+            p.tag.color = st.kind != StageKind.Normal || st.tag == StageTag.Gate || st.tag == StageTag.Elite ? Theme.Red : Theme.Text;
             p.balls.text = Loc.F("+{0} bi", balls);
             for (int i = 0; i < p.foes.Length; i++)
             {
@@ -66,7 +66,7 @@ namespace PokiClash
                 var en = st.enemies[i];
                 f.portrait.Bind(d.Hero(en.hero), en.boss ? 116 : 100, !open, Teams.EnemyFormStar(en));
                 f.label.text = EnemyLabel(en);
-                f.label.color = en.boss || en.buff > 0 ? Theme.Red : Theme.Ink;
+                f.label.color = en.boss || en.buff > 0 ? Theme.Red : Theme.Text;
             }
             Theme.SetSprite(p.state, Icon(cleared ? "check" : open ? "play" : "lock"));
             p.click.OnClick = onClick;

@@ -77,6 +77,9 @@ namespace PokiClash
         static GameData D => App.Data;
         static Sprite Icon(string n) => App.Art ? App.Art.Icon(n) : null;
 
+        // icon vẽ tay riêng của hàng nút (Assets/03 Art/Icons/icon_dock_<tên>, ArtGen/Hud/dock, 2026-12-03); danh mục ảnh chưa có thì icon chung
+        static Sprite DockIcon(string n) => App.Art && App.Art.HasArt("icon_dock_" + n) ? App.Art.Icon("dock_" + n) : Icon(n);
+
         void Awake()
         {
             I = this;
@@ -334,7 +337,7 @@ namespace PokiClash
         // ô thứ 4: ở Đảo Đấu Trường là "Đảo chính", nơi khác là nút Đấu trường (đặt cả lúc chạy: prefab chưa vá vẫn đúng hình, chữ)
         void SwapArena(bool island)
         {
-            if (arenaIcon) Theme.SetSprite(arenaIcon, Icon(island ? "map" : "arena"));
+            if (arenaIcon) Theme.SetSprite(arenaIcon, DockIcon(island ? "map" : "arena"));
             if (arenaLabel) arenaLabel.text = island ? Loc.T("Đảo chính") : Loc.T("Đấu trường");
         }
 
@@ -347,12 +350,12 @@ namespace PokiClash
             }
             if (island == homeSwapped) return;
             homeSwapped = island;
-            if (homeIcon) Theme.SetSprite(homeIcon, island ? Icon("map") : homeSprite);
+            if (homeIcon) Theme.SetSprite(homeIcon, island ? DockIcon("map") : homeSprite);
             if (homeLabel) homeLabel.text = island ? Loc.T("Đảo chính") : homeText;
         }
 
-        // nút giữa: ở đảo Casino là "Đảo chính" (về sảnh). Nơi khác: đảo Casino đã mở thì icon casino (bàn roulette đỏ đen + bài + xúc
-        // xắc, Fallback/Icons/casino.png) và chữ "Casino" (người dùng 2026-11-27: "icon này nên đổi sang icon kiểu khác để hiểu đây là đảo
+        // nút giữa: ở đảo Casino là "Đảo chính" (về sảnh). Nơi khác: đảo Casino đã mở thì icon casino (vòng roulette đỏ đen + xúc xắc,
+        // icon_dock_casino; trước 2026-12-03 là Fallback/Icons/casino.png có thêm bài) và chữ "Casino" (người dùng 2026-11-27: "icon này nên đổi sang icon kiểu khác để hiểu đây là đảo
         // casino chứ không chỉ pachinko"); chưa mở thì nút vào thẳng máy bi nên giữ icon máy bi và chữ "Máy Bi" của prefab (hướng dẫn người
         // mới gọi "Máy Bi").
         void SwapCenter(bool island)
@@ -364,7 +367,7 @@ namespace PokiClash
                 centerSwapped = true; // đã giữ ảnh / chữ gốc của prefab
             }
             bool casino = !island && S != null && D != null && Casino.Open(S, D);
-            if (centerIcon) Theme.SetSprite(centerIcon, island ? Icon("map") : casino ? Icon("casino") : centerSprite);
+            if (centerIcon) Theme.SetSprite(centerIcon, island ? DockIcon("map") : casino ? DockIcon("casino") : centerSprite);
             if (centerLabel) centerLabel.text = island ? Loc.T("Đảo chính") : casino ? Loc.T("Casino") : centerText;
         }
 

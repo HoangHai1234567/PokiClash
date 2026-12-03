@@ -57,7 +57,7 @@ namespace PokiClash
                 p.ring.color = working ? Theme.Green : Theme.Paper3;
                 p.ring.fillAmount = working ? Mathf.Clamp01((float)(sp.energy / hours)) : 1;
                 p.ringText.text = working ? FarmScene.Clock(sp.energy) : Loc.T("hết");
-                p.ringText.color = working ? Theme.Ink : Theme.RedD;
+                p.ringText.color = working ? Theme.Text : Theme.RedD;
             }
         }
 

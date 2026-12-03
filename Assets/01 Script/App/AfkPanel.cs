@@ -252,7 +252,7 @@ namespace PokiClash
 
             // giờ, lượt mảnh, thanh, rương trên thanh
             p.hours.text = Loc.F("{0} / {1:0} giờ", Dec(pd.hours), cap);
-            p.hours.color = pd.full ? FullColor : Theme.Ink;
+            p.hours.color = pd.full ? FullColor : Theme.Text;
             int rolls = (int)Math.Floor(pd.hours);
             p.rolls.text = Afk.Pool(Afk.Stage(s, D)).Count == 0 ? "" : rolls > 0 ? Loc.F("{0} lượt rơi mảnh", rolls) : Loc.T("Lượt mảnh đầu sau 1 giờ");
             p.bar.Set((float)pd.hours, cap, 0, "");

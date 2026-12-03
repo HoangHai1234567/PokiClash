@@ -307,7 +307,7 @@ namespace PokiClash
         {
             AutoBtn.SetText(on ? Loc.T("Đang tự chơi") : Loc.T("Tự chơi"));
             AutoBtn.SetColor(on ? Theme.Green : Theme.Paper);
-            AutoBtn.Label.color = on ? Color.white : Theme.Ink;
+            AutoBtn.Label.color = on ? Color.white : Theme.Text;
         }
 
         // ---------- hàng thẻ ----------

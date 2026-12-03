@@ -27,7 +27,7 @@ namespace PokiClash
             name = "dich_" + i;
             portrait.Bind(h, en.boss ? 96 : 80, false, Teams.EnemyFormStar(en));
             level.text = ZoneChapterRow.EnemyLabel(en);
-            level.color = en.boss || en.buff > 0 ? Theme.Red : Theme.Ink;
+            level.color = en.boss || en.buff > 0 ? Theme.Red : Theme.Text;
         }
 
         // bề ngang con này chiếm trong hàng địch

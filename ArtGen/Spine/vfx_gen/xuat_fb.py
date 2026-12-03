@@ -18,7 +18,10 @@ NAMES = ['trung_lua', 'nham', 'nuoc_toe', 'song_nuoc', 'trung_nuoc', 'cau_nuoc',
          'gai_la', 'gai_bang', 'gai_sat', 'loc_nuoc', 'loc_cat', 'cau_tu', 'cau_bay', 'loc_nuoc_bao', 'loc_lua_bao', 'loc_cat_bao',
          'tia_moc_doan', 'tia_moc_nong', 'tia_moc_trung', 'tia_nuoc_doan', 'tia_nuoc_trung',
          'tia_lua_doan', 'tia_lua_nong', 'tia_lua_trung', 'tia_vang_doan', 'tia_vang_nong', 'tia_vang_trung',
-         'long_la', 'quat_dat', 'chem_kg', 'trung_trang', 'set_danh']
+         'long_la', 'quat_dat', 'chem_kg', 'trung_trang', 'set_danh',
+         # theo chất liệu tướng (2026-12-03): tach_nen_kem.py → cat_khung.py
+         'gai_vien', 'gai_sa_long', 'gai_sa_trung', 'gai_te_thiem', 'gai_khoang', 'gai_khoang_do', 'gai_thiet_ve', 'mang_truc',
+         'bui_so_thach']
 
 
 def main():

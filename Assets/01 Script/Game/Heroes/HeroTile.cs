@@ -71,7 +71,7 @@ namespace PokiClash
             p.band.color = new Color(ec.r, ec.g, ec.b, 0.35f);
             p.portrait.Bind(hero, 224, !owned);
             CompactLayout(hero);
-            BindGlow(hero.rarity, owned);
+            BindGlow(hero.rarity, owned, owned && Progress.CanEvolve(s, d, hero.id));
             bool art = BindCardArt(hero, owned);
             p.portrait.gameObject.SetActive(!art);
             p.band.enabled = !art;
@@ -263,9 +263,14 @@ namespace PokiClash
             return m;
         }
 
-        void BindGlow(Rarity r, bool owned)
+        // tiến hóa được (hướng A, người dùng 2026-12-03, học Clash of Critters "khung thẻ phát sáng khi thử thách tiến hóa mở"): quầng
+        // xanh lá, dùng chung material quầng Huyền thoại (rộng nhất, có vệt sáng chạy) để khỏi sinh material mới; đè quầng độ hiếm
+        static readonly Color EvoGlow = Theme.Hex("#7be05a");
+
+        void BindGlow(Rarity r, bool owned, bool evolve = false)
         {
-            var mat = owned && r >= Rarity.Rare ? GlowMat(r) : null;
+            if (evolve) r = Rarity.Legend;
+            var mat = owned && (evolve || r >= Rarity.Rare) ? GlowMat(r) : null;
             if (!mat)
             {
                 if (glow) glow.gameObject.SetActive(false);
@@ -282,8 +287,8 @@ namespace PokiClash
             }
             glow.gameObject.SetActive(true);
             glow.material = mat;
-            var c = Theme.Of(r);
-            glow.color = new Color(c.r, c.g, c.b, GlowOf(r).alpha);
+            var c = evolve ? EvoGlow : Theme.Of(r);
+            glow.color = new Color(c.r, c.g, c.b, evolve ? 0.95f : GlowOf(r).alpha);
             var rt = glow.rectTransform;
             float w = GlowOf(r).width;
             rt.anchorMin = card.anchorMin;

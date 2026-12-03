@@ -28,10 +28,12 @@ namespace PokiClash
         // cụm bụi / khói vẽ sẵn: chân (đáy giữa khung) ở chan, cao h; trôi theo vel (có cản), nghiêng nhẹ + lật ngẫu nhiên cho đỡ lặp. speed: khung
         // gốc 1 s một lượt, bụi hạt cũ sống 0,5–0,75 s nên mặc định 1,4. start: bỏ mấy khung đầu (cụm còn nhỏ). life > 0: chạy đúng life giây,
         // mờ dần fadeOut giây cuối (khói phủ đối thủ cần mỏng dần)
+        // to (2026-12-03): tờ bụi theo chất liệu tướng ("bui_so_thach") vẽ nguyên màu thay khói nhuộm; chưa nhập thì về "khoi"
         P FbBui(Vector2 chan, Vector2 vel, float h, int group, Color tint, float speed = 1.4f, float alpha = 0.92f, float start = 1, float layer = 31,
-            float life = -1, float fadeOut = 0.15f)
+            float life = -1, float fadeOut = 0.15f, string to = null)
         {
-            var p = Fb("khoi", chan, h, group, layer, speed, U(-7, 7), U(0, 1) < 0.5f, tint, alpha, life, start, fadeOut);
+            bool rieng = to != null && HasFb(to);
+            var p = Fb(rieng ? to : "khoi", chan, h, group, layer, speed, U(-7, 7), U(0, 1) < 0.5f, rieng ? Color.white : tint, alpha, life, start, fadeOut);
             if (p != null)
             {
                 p.vel = vel;
@@ -90,8 +92,14 @@ namespace PokiClash
 
         // gai / cột đá trồi (khung gai sắt nhuộm màu đá): chân ở chan, ĐỈNH gai cao ~ cao (khung giữ cao 0,97 khung). Bỏ phần nứt đất dài của
         // khung (khung 0–3; vết nứt, hố do ToNut / ToHo lo): gai phóng lên tới khung 11 trong tLen, giữ tới khung 18 trong giu, vỡ rơi trong tLun
-        P FbGai(Vector2 chan, float cao, int group, Color tint, float tLen, float giu, float tLun, bool flip = false, float ang = 0, float layer = 24)
-            => FbBaPha("gai_sat", chan, cao / 0.97f, group, layer, tint, 4, 11, tLen, 18, giu, tLun, flip, ang);
+        // to (2026-12-03, luật hai skill vfx-petclash): tờ gai theo chất liệu tướng ("gai_vien", "gai_sa_long"...; HatFlip.Fbs) vẽ NGUYÊN MÀU;
+        // chưa nhập tờ đó thì về gai_sat nhuộm tint như cũ
+        P FbGai(Vector2 chan, float cao, int group, Color tint, float tLen, float giu, float tLun, bool flip = false, float ang = 0, float layer = 24,
+            string to = null)
+        {
+            bool rieng = to != null && HasFb(to);
+            return FbBaPha(rieng ? to : "gai_sat", chan, cao / 0.97f, group, layer, rieng ? Color.white : tint, 4, 11, tLen, 18, giu, tLun, flip, ang);
+        }
 
         // cầu lửa vẽ sẵn BÁM một vật đang bay (thiên thạch, quả cầu của rig: game lái, lớp hạt không đọc xương nên đi theo đường đo sẵn pos(T)):
         // đầu cầu (tâm khung 73 % / 46 %) ở pos, đuôi lửa ngược hướng bay (huong lúc gọi; khung vẽ bay sang phải, bay sang trái thì lật như

@@ -83,7 +83,8 @@ namespace PokiClash
             KmChay(foeFeet + new Vector2(0, 3), 0.45f * tH * manh, 1f, 0.9f, 0.3f);
             // khung vẽ sẵn (2026-11-19, người dùng chê cột tinh thể cũ "gai sắt đâm lên xấu"): vòng cụm gai quặng đâm lên bằng khung "gai_sat"
             // nhuộm theo dạng (quặng sắt xám / hematit đỏ gỉ; KmGaiVong, HatFbKim.cs). Chưa nhập ảnh: cột quặng cũ
-            bool gai = KmGaiVong(foeFeet, tH, manh, dang == 2 ? KhDoFb : KhSatFb, dang == 2 ? KhDoFb2 : KhSatFb2);
+            // 2026-12-03 (luật hai skill vfx-petclash): tờ gai quặng vẽ theo chính Thiết Khoáng (dạng 2 hematit đỏ gỉ), không nhuộm gai_sat
+            bool gai = KmGaiVong(foeFeet, tH, manh, dang == 2 ? KhDoFb : KhSatFb, dang == 2 ? KhDoFb2 : KhSatFb2, dang == 2 ? "gai_khoang_do" : "gai_khoang");
             int nc = gai ? 0 : Mathf.RoundToInt(9 * manh);
             for (int i = 0; i < nc; i++)
             {

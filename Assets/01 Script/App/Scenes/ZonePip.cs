@@ -48,7 +48,7 @@ namespace PokiClash
                 if (!open) dot.SetColor(Theme.Hex("#c4b38c"));
                 dot.Label.enableAutoSizing = false;
                 dot.Label.fontSize = s * 0.44f;
-                dot.Label.color = open ? Theme.Ink : Theme.Ink2;
+                dot.Label.color = open ? Theme.Text : Theme.Ink2;
             }
             dot.SetColor(cleared ? Theme.Hex("#ffe08a") : current ? Theme.Hex("#ff8a6a") : Theme.Hex("#d9d2c2"));
             pulse.enabled = current;

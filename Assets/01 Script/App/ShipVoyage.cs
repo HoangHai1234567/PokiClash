@@ -61,6 +61,9 @@ namespace PokiClash
         const float Gap = 2400; // khoảng biển mây tối thiểu giữa hai màn (đơn vị)
         const float Step = 10; // bước lấy mẫu đường đi
         const float BootMin = 2.4f;
+        // chờ máy hết khựng sau khi sảnh nạp: SettleFrames khung liền dưới 50 ms, tối đa SettleMax giây (BootEnd)
+        const int SettleFrames = 5;
+        const float SettleMax = 1.5f;
         const int OrderVoyage = 9, OrderBoot = 15;
 
         static readonly string[] Tips =
@@ -581,13 +584,24 @@ namespace PokiClash
 
         IEnumerator BootEnd()
         {
+            // Sảnh vừa nạp: mấy khung đầu trên máy thật rất nặng (Start, đẩy texture, biên dịch shader), mỗi khung có khi 100–300 ms. Thanh
+            // lướt sóng tính tối đa 0,05 s mỗi khung nên khựng thì nó chạy chậm lại, còn bản cũ chờ bằng giây thật (0,7 s + 0,6 s) nên cắt
+            // ngang trước khi sóng đập, Tí Tách nhảy (người dùng 2026-12-03: trên máy thật thanh tắt luôn, mất đoạn nảy). Giờ: thanh đứng
+            // ~90% (loaded chưa bật) tới khi máy mượt lại, rồi đợi theo đồng hồ của chính thanh.
+            int smooth = 0;
+            for (float w = 0; smooth < SettleFrames && w < SettleMax; w += Time.unscaledDeltaTime)
+            {
+                yield return null;
+                smooth = Time.unscaledDeltaTime < 0.05f ? smooth + 1 : 0;
+            }
             loaded = true;
             while (Time.unscaledTime - bootT0 < BootMin) yield return null;
             SetBar(1);
-            // thanh sakuga chạy mịn tới đầy rồi mới nổ BAM!: chờ nó (tối đa 0,7 s) cho cú nổ diễn trước khi tàu đi
-            for (float w = 0; sakugaBar && !sakugaBar.Done && w < 0.7f; w += Time.unscaledDeltaTime) yield return null;
-            // thanh lướt sóng (2026-11-30): sóng đập, Tí Tách bật nhảy rồi đáp xuống đầu thanh mất ~0,52 s: chờ đáp xong mới mờ
-            yield return new WaitForSecondsRealtime(sakugaBar ? SakugaProgress.JumpDur + 0.08f : 0.2f);
+            bool bar = sakugaBar && sakugaBar.isActiveAndEnabled;
+            // thanh chạy mịn tới đầy → sóng đập, BAM! → Tí Tách bật nhảy, đáp xuống đầu thanh (JumpDur) → mờ; trần 3 s theo cùng đồng hồ
+            // (Dt cũng chặn 0,05 s) chỉ để khỏi kẹt nếu thanh hỏng, không cắt animation khi máy chậm
+            for (float w = 0; bar && sakugaBar.JumpTime < SakugaProgress.JumpDur + 0.08f && w < 3f; w += Dt) yield return null;
+            if (!bar) yield return new WaitForSecondsRealtime(0.2f);
             if (sakugaBar) sakugaBar.Dismiss();
             // dải mây hiện ra ngay trước mặt, tàu tăng tốc đi vào
             bandA = qc + H / 2 + 40;

@@ -10,6 +10,10 @@ namespace PokiClash.UI
         public static readonly Color Ink = Hex("#2b2118");
         public static readonly Color Ink2 = Hex("#5a4636");
         public static readonly Color Ink3 = Hex("#8a7560");
+        // màu chữ chính (người dùng 2026-12-03: "text trong game, đặc biệt là phần mô tả chỉ số không được dùng màu đen, dùng màu nâu"):
+        // nâu gỗ, không dùng Ink (#2b2118 trông như đen) cho chữ; Ink chỉ cho nét mực viền, chấm, vạch, bóng. Prefab cũ đổi bằng menu
+        // "PokiClash/Prefab/Chữ: đổi chữ màu mực sang nâu" (Editor/TextBrownMenu.cs, chạy lại được sau khi dựng lại prefab bằng menu cũ)
+        public static readonly Color Text = Hex("#5e3b22");
         public static readonly Color Paper = Hex("#fbf4e2");
         public static readonly Color Paper2 = Hex("#f3e7c9");
         public static readonly Color Paper3 = Hex("#e6d4a8");
@@ -55,7 +59,7 @@ namespace PokiClash.UI
         // Sử thi, Huyền thoại khung gạch sáp; Huyền thoại khung dày nhất và đội vương miện.
 
         // chữ độ hiếm trên nền giấy (màu gốc Thường, Khá nhạt quá trên giấy kem)
-        public static Color RarityInk(Rarity r) => Color.Lerp(Of(r), Ink, 0.38f);
+        public static Color RarityInk(Rarity r) => Color.Lerp(Of(r), Text, 0.38f);
 
         // màu nhạt để lót (k: 0 = màu gốc, 1 = trắng)
         public static Color RarityTint(Rarity r, float k = 0.7f) => Color.Lerp(Of(r), Color.white, k);

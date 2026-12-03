@@ -124,7 +124,7 @@ namespace PokiClash
                 {
                     double v = Get();
                     c.value.text = Fmt(v, step);
-                    c.value.color = Math.Abs(v - orig) > 1e-9 ? Theme.Red : Theme.Ink;
+                    c.value.color = Math.Abs(v - orig) > 1e-9 ? Theme.Red : Theme.Text;
                 }
                 void Add(int dir)
                 {

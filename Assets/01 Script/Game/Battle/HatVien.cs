@@ -170,9 +170,9 @@ namespace PokiClash
                     float so = (ii & 1) == 0 ? -1 : 1, h = Mathf.Lerp(h0, h1, f) * tH * U(0.9f, 1.1f);
                     if (fb)
                     {
-                        FbGai(c + new Vector2(U(-5, 5), so * 5) * sc, h, Front, FbDaNau, 0.07f, 0.12f, 0.18f, (ii & 2) == 0, U(-8, 8));
+                        FbGai(c + new Vector2(U(-5, 5), so * 5) * sc, h, Front, FbDaNau, 0.07f, 0.12f, 0.18f, (ii & 2) == 0, U(-8, 8), to: "gai_vien");
                         if (doi)
-                            FbGai(c + new Vector2(U(-10, 10), -so * 7) * sc, 0.58f * h, Back, FbDaNau, 0.07f, 0.1f, 0.16f, (ii & 2) != 0, U(-16, 16));
+                            FbGai(c + new Vector2(U(-10, 10), -so * 7) * sc, 0.58f * h, Back, FbDaNau, 0.07f, 0.1f, 0.16f, (ii & 2) != 0, U(-16, 16), to: "gai_vien");
                     }
                     else
                         VnGaiCu(c, h, 0.4f * h, Front);
@@ -192,7 +192,7 @@ namespace PokiClash
             void Gai(Vector2 chan, float h, int g, float ang, bool lat)
             {
                 chan.x = VnTrongSan(chan.x, h);
-                if (fb) FbGai(chan, h, g, FbDaNau, 0.08f, d2 ? 0.42f : 0.34f, 0.2f, lat, ang);
+                if (fb) FbGai(chan, h, g, FbDaNau, 0.08f, d2 ? 0.42f : 0.34f, 0.2f, lat, ang, to: "gai_vien");
                 else VnGaiCu(chan, h, 0.36f * h, g);
             }
             Gai(foeFeet + new Vector2(dir * 0.1f * tH, 2 * sc), (d2 ? 1.45f : 1.15f) * tH, Back, dir * 6, dir < 0);
@@ -378,8 +378,8 @@ namespace PokiClash
             if (d2 && HasFb("gai_sat"))                                          // đất bị nện vỡ thành gai trồi quanh chỗ nện, hai bên (không che giữa thân)
                 for (int d = -1; d <= 1; d += 2)
                 {
-                    FbGai(new Vector2(VnTrongSan(foeFeet.x + d * 0.78f * tH, 0.62f * tH), foeFeet.y + 5 * sc), 0.62f * tH, Front, FbDaNau, 0.08f, 0.32f, 0.2f, d > 0, -d * 20);
-                    FbGai(new Vector2(VnTrongSan(foeFeet.x + d * 1.0f * tH, 0.42f * tH), foeFeet.y + 7 * sc), 0.42f * tH, Front, FbDaNau, 0.08f, 0.26f, 0.2f, d < 0, -d * 30);
+                    FbGai(new Vector2(VnTrongSan(foeFeet.x + d * 0.78f * tH, 0.62f * tH), foeFeet.y + 5 * sc), 0.62f * tH, Front, FbDaNau, 0.08f, 0.32f, 0.2f, d > 0, -d * 20, to: "gai_vien");
+                    FbGai(new Vector2(VnTrongSan(foeFeet.x + d * 1.0f * tH, 0.42f * tH), foeFeet.y + 7 * sc), 0.42f * tH, Front, FbDaNau, 0.08f, 0.26f, 0.2f, d < 0, -d * 30, to: "gai_vien");
                 }
             Shake?.Invoke(d2 ? 0.4f : 0.3f);
             int nm = d2 ? 10 : 6;

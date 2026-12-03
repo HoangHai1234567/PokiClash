@@ -130,7 +130,7 @@ namespace PokiClash.UI
             else bg.color = interactable ? baseColor : Dimmed(baseColor);
             if (!label || color == BtnColor.Custom) return;
             bool dark = DarkLabel(color);
-            label.color = dark ? Theme.Ink : Color.white;
+            label.color = dark ? Theme.Text : Color.white;
             var m = dark ? labelPlain : labelOutlined;
             if (m) label.fontSharedMaterial = m;
         }

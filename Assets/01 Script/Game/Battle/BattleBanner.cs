@@ -36,7 +36,7 @@ namespace PokiClash
             title.fontSize = ult ? 80 : 68;
             if (ult ? titleUlt : titleRound) title.fontSharedMaterial = ult ? titleUlt : titleRound;
             sub.text = subText;
-            sub.color = ult ? Color.white : Theme.Ink;
+            sub.color = ult ? Color.white : Theme.Text;
             group.alpha = 1;
             group.blocksRaycasts = false;
             var rt = Rect;

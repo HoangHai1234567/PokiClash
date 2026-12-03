@@ -178,7 +178,7 @@ namespace PokiClash
             if (!on) return this;
             if (p.paper) p.band.gameObject.SetActive(false);
             p.tag.text = text; // viên nhãn tự co theo chữ (HorizontalLayoutGroup + ContentSizeFitter trong prefab)
-            p.tag.color = fill.grayscale > 0.62f ? Theme.Ink : Color.white;
+            p.tag.color = fill.grayscale > 0.62f ? Theme.Text : Color.white;
             p.tagBg.color = fill;
             return this;
         }

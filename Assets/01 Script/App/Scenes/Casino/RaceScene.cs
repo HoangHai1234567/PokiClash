@@ -1215,7 +1215,7 @@ namespace PokiClash
                 if (!has) continue;
                 var r = game.runners[order[i]];
                 resRows[i].text = Loc.F("{0}. {1} · húc trúng {2} · bị choáng {3}", i + 1, NameOf(order[i]), r.hits, r.stuns);
-                resRows[i].color = r.player ? Theme.RedD : Theme.Ink;
+                resRows[i].color = r.player ? Theme.RedD : Theme.Text;
             }
             for (int k = 0; k < podSlots.Length; k++)
             {

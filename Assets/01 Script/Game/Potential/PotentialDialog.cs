@@ -88,7 +88,7 @@ namespace PokiClash
                 string set = x != null ? PotentialPanel.SetOf(cfg, x.k) : "";
                 r.text.text = !on ? Potential.SlotNeed(cfg, i, hero) : x == null ? Loc.T("Trống: khai phá để có dòng")
                     : PotentialPanel.LineText(cfg, x) + (set.Length > 0 ? $" <size=70%><color=#7a6f62>· {set}</color></size>" : "");
-                r.text.color = on ? Theme.Ink : Theme.Ink3;
+                r.text.color = on ? Theme.Text : Theme.Ink3;
                 bool line = on && x != null;
                 r.rarity.gameObject.SetActive(line);
                 r.lockButton.gameObject.SetActive(line);

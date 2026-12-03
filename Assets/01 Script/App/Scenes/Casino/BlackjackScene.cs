@@ -828,7 +828,7 @@ namespace PokiClash
             if (hidden) return;
             var e = Suits[Mathf.Clamp(c.Value.suit, 0, 3)];
             ui.rank.text = RankText(c.Value.rank);
-            ui.rank.color = Color.Lerp(Theme.Of(e), Theme.Ink, 0.35f);
+            ui.rank.color = Color.Lerp(Theme.Of(e), Theme.Text, 0.35f);
             Theme.SetSprite(ui.suit, App.Art.Icon(ElemIcon(e)));
         }
 

@@ -87,7 +87,7 @@ namespace PokiClash.UI
             // tranh thẻ riêng nằm trong gói tải sau chưa nạp (CardArt đã xin nạp): giữ ô tròn, gói sẵn thì thay bằng tranh
             WaitPack(!tranh && p.tranh && ArtLibrary.Current ? ArtLibrary.Current.PackOf("tranh_" + c.id) : null);
             p.desc.text = CardText.Text(c, lv);
-            p.desc.color = Theme.Ink;
+            p.desc.color = Theme.Text;
             string rar = (showKind || c.kind != CardKind.Pool ? Elements.KindName(c.kind) + " · " : "") + Elements.RarityName(c.rarity) + (lv > 1 ? Loc.F(" · cấp {0}", lv) : "");
             p.rarity.text = "<color=#" + ColorUtility.ToHtmlStringRGB(rc) + ">•</color> " + rar.ToUpperInvariant();
             p.rarity.color = Theme.Ink2;

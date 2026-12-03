@@ -1,5 +1,5 @@
 // Nét mực cho UI. Tên shader còn chữ Boil cho khỏi đổi material, nhưng nét đã đứng yên (bỏ rung 2026-11-06).
-// _Encoded = 1: sprite vẽ bằng code (Sketch.cs) mã hoá kênh: R = độ sáng phần tô, G = mực, B = vùng gạch sáp, A = độ phủ.
+// _Encoded = 1: sprite vẽ bằng code (Sketch.cs) mã hoá kênh: R = độ sáng phần tô, G = mực, B = vùng gạch sáp (bỏ không vẽ từ 2026-12-03), A = độ phủ.
 // Màu tô lấy từ màu của Image, mực lấy từ _PokiInk, nên đổi màu nút không làm đổi màu viền.
 Shader "PokiClash/UIInkBoil"
 {
@@ -105,13 +105,8 @@ Shader "PokiClash/UIInkBoil"
                 half4 color;
                 if (_Encoded > 0.5)
                 {
+                    // tô màu trơn: bỏ vệt gạch sáp chéo (kênh B) theo góp ý của team art 2026-12-03, sprite vẫn giữ kênh B nhưng không đọc
                     half3 fill = IN.color.rgb * t.r;
-                    // gạch sáp: B ~ 1 vệt sáng (-55°), B ~ 0,5 vệt tối mảnh
-                    float s = frac(dot(IN.worldPosition.xy, float2(0.574, 0.819)) / 18.0);
-                    half light = t.b > 0.75 ? step(s, 0.33) * 0.22 : 0.0;
-                    half dark = (t.b > 0.25 && t.b <= 0.75) ? step(s, 0.22) * 0.07 : 0.0;
-                    fill = lerp(fill, half3(1, 1, 1), light);
-                    fill *= 1.0 - dark;
                     color.rgb = lerp(fill, _PokiInk.rgb, t.g);
                     color.a = t.a * IN.color.a;
                 }

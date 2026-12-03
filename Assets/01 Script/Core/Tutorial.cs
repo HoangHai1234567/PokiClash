@@ -289,10 +289,16 @@ namespace PokiClash.Core
                 u = U("h_cave", Loc.T("Hang Tiềm Năng"), Loc.T("Đánh boss lấy đá tiềm năng, 3 lượt mỗi ngày."), "rock");
             int trees = Trees.Open(s, cfg);
             for (int k = 2; u == null && k <= trees; k++) u = U("h_tree" + k, Loc.T("Thêm một cây bi!"), Loc.F("Giờ có {0} cây, mỗi cây {1} bi mỗi giờ. Về Nhà, bấm Xây để đặt cây mới.", k, cfg.trees.perHour.ToString("0.#")), "leaf");
-            if (u == null && s.heroes.Any(kv => kv.Value.owned && Progress.CanEvolve(s, d, kv.Key)))
+            // tướng tiến hóa được: báo một lần cho mỗi tướng ở mỗi bậc (người dùng 2026-12-03, hướng A: "khi nào tướng tiến hóa được sẽ có
+            // noti tiến hóa cho người chơi biết"; trước 2026-12-03 chỉ báo một lần cả game, mã "h_evo")
+            foreach (var kv in s.heroes)
             {
-                var id = s.heroes.First(kv => kv.Value.owned && Progress.CanEvolve(s, d, kv.Key)).Key;
-                u = U("h_evo", Loc.F("{0} tiến hóa được!", d.Hero(id).name), Loc.T("Đổi dạng, mạnh hơn hẳn: nút Tiến hóa trên thanh tiến hóa ở màn Tướng."), "up");
+                if (u != null) break;
+                if (!kv.Value.owned || !Progress.CanEvolve(s, d, kv.Key)) continue;
+                var h = d.Hero(kv.Key);
+                if (h == null) continue;
+                u = U("h_evo_" + kv.Key + "_" + StarTier.TierOf(cfg, h, kv.Value.star), Loc.F("{0} tiến hóa được!", h.name),
+                    Loc.T("Đổi dạng, mạnh hơn hẳn: mở tướng ở màn Tướng, chạm nút Tiến hóa cạnh tướng."), "up");
             }
             if (u == null && Arena.Open(s, d))
                 u = U("h_arena", Loc.T("Đảo Đấu Trường đã mở!"),

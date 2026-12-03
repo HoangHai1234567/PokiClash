@@ -667,7 +667,7 @@ namespace PokiClash
                 formBtns[i] = Btn(root, BtnSize.Tiny, $"Dạng {i + 1}", BtnColor.Paper, i * 152, fy, 144, 72, () => PickForm(k));
             }
             Btn(root, BtnSize.Tiny, "<", BtnColor.Paper, 460, fy, 64, 72, () => StepStage(-1));
-            stageLbl = Txt(Box(Node("san", root), 532, fy, 356, 72), "", 28, Theme.Ink);
+            stageLbl = Txt(Box(Node("san", root), 532, fy, 356, 72), "", 28, Theme.Text);
             Btn(root, BtnSize.Tiny, ">", BtnColor.Paper, 896, fy, 64, 72, () => StepStage(1));
 
             // hàng 4, 5: ra đòn
