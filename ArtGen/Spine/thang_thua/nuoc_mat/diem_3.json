@@ -1,0 +1,215 @@
+{
+ "han_ngac_2": [
+  [
+   588,
+   129,
+   35
+  ]
+ ],
+ "ha_ba_1": [
+  [
+   490,
+   362,
+   122
+  ],
+  [
+   652,
+   339,
+   72
+  ]
+ ],
+ "ha_ba_2": [
+  [
+   475,
+   345,
+   119
+  ],
+  [
+   629,
+   324,
+   50
+  ]
+ ],
+ "so_ngoc_1": [
+  [
+   414,
+   455,
+   116
+  ]
+ ],
+ "so_ngoc_2": [
+  [
+   390,
+   464,
+   85
+  ]
+ ],
+ "giong_bao_1": [],
+ "giong_bao_2": [],
+ "_ghi_chu": {
+  "giong_bao_1": "pháp sư mũ trùm, mặt là khoảng tối không vẽ mắt",
+  "giong_bao_2": "pháp sư mũ trùm, mặt là khoảng tối không vẽ mắt",
+  "lien_kinh_1": "cá voi há mồm, không vẽ mắt; vạch tối đặc trên đỉnh đầu (~530,65) là lỗ phun nước, không phải mắt nhắm (hơi không chắc)",
+  "lien_kinh_2": "như lien_kinh_1: không vẽ mắt; vạch tối trên đỉnh đầu (~560,50) là lỗ phun nước",
+  "hoa_nhan_1": "một mắt to giữa đá, mép dưới bị tảng đá che; điểm đặt ở chỗ hở thấp nhất giữa hai tảng đá",
+  "hoa_nhan_2": "một mắt to, mép dưới bị gai đá che; điểm đặt ở khe hở giữa hai gai (hơi lệch phải tâm mắt ~479)",
+  "kim_su_1": "hiệp sĩ mũ giáp kín, 4 khe vàng là khe mũ phát sáng chứ không phải mắt",
+  "kim_su_2": "như kim_su_1: mũ giáp kín, khe vàng không phải mắt",
+  "nham_than_1": "mắt nhỏ ở đầu bên phải dưới ống lửa, nửa trên bị mí tối che",
+  "quy_dao_1": "mặt gần như bị lửa tóc che; chỉ lấy mắt trái (khe tam giác nhỏ); mắt phải (~565,430) bị lưỡi lửa che quá nửa nên bỏ"
+ },
+ "uyen_xa_1": [
+  [
+   275,
+   360,
+   66
+  ],
+  [
+   466,
+   360,
+   45
+  ]
+ ],
+ "uyen_xa_2": [
+  [
+   290,
+   306,
+   65
+  ],
+  [
+   448,
+   304,
+   40
+  ]
+ ],
+ "lien_kinh_1": [],
+ "lien_kinh_2": [],
+ "quy_lava_1": [
+  [
+   392,
+   467,
+   68
+  ],
+  [
+   520,
+   458,
+   38
+  ]
+ ],
+ "quy_lava_2": [
+  [
+   468,
+   366,
+   50
+  ],
+  [
+   566,
+   365,
+   36
+  ]
+ ],
+ "hoa_nhan_1": [
+  [
+   500,
+   534,
+   180
+  ]
+ ],
+ "hoa_nhan_2": [
+  [
+   500,
+   470,
+   144
+  ]
+ ],
+ "kim_su_1": [],
+ "kim_su_2": [],
+ "nham_than_1": [
+  [
+   612,
+   299,
+   40
+  ]
+ ],
+ "nham_than_2": [
+  [
+   596,
+   384,
+   36
+  ]
+ ],
+ "phap_lua_non": [
+  [
+   383,
+   386,
+   127
+  ],
+  [
+   532,
+   381,
+   92
+  ]
+ ],
+ "phap_lua_1": [
+  [
+   404,
+   356,
+   64
+  ],
+  [
+   475,
+   355,
+   50
+  ]
+ ],
+ "quy_dao_non": [
+  [
+   422,
+   502,
+   95
+  ],
+  [
+   540,
+   502,
+   59
+  ]
+ ],
+ "quy_dao_1": [
+  [
+   510,
+   427,
+   35
+  ]
+ ],
+ "dat_nung_non": [
+  [
+   315,
+   325,
+   57
+  ],
+  [
+   423,
+   337,
+   70
+  ]
+ ],
+ "dat_nung_1": [
+  [
+   401,
+   296,
+   32
+  ],
+  [
+   465,
+   303,
+   41
+  ]
+ ],
+ "hoa_ho_non": [
+  [
+   613,
+   323,
+   104
+  ]
+ ]
+}

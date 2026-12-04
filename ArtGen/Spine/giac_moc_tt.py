@@ -8,6 +8,8 @@ win, lose), runtime Spine thật nướng; script này quét lại dữ liệu c
         vào <thư mục SXS mới>/web/assets/Monster/monster_3804/, quét info.json, att_*.json, sample_dk.json (mo_xe/chay.py). Rồi đặt
         biến môi trường SXS=<thư mục SXS mới> cho các lệnh dưới (giac_moc_clip.py / giac_moc_rig.py ghi vào scan/ của thư mục đó).
         Đã thử 2026-12-04: dựng lại từ bản quét này ra giac_moc_2 trùng bản game từng đỉnh mọi clip, giac_moc_1 trùng từng byte.
+        Máy ổ D: bản quét cũ D:\RefAnimation\SwordxStaff\scan\monster_3804 (2026-11-13) thiếu stun_01, skill_05 (win / lose cần) →
+        quet vào thư mục mới (2026-12-05 dựng lại từ đó: mọi clip trừ lose trùng bản game từng byte JSON).
     py -3 -I ArtGen/Spine/giac_moc_tt.py dung [--nop]
         giac_moc_clip.py mau (lấy mẫu mọi clip, có gm_win, gm_lose) → giac_moc_rig.py (khoá "nang") → thang_thua/dung/giac_moc_2/;
         ghép CHỈ win, lose vào file game dạng 2 (thang_thua/ghep_clip.py) → dung/giac_moc_2_ghep.atomik; dạng 1 = giac_moc_non.py dựng

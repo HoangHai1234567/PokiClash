@@ -259,8 +259,12 @@ def appear(t):
 # win  2,60 s lặp, khung đầu = khung cuối = khung 0 idle. Nén lùi, NHỔM nửa thân trước co chân trước gần lên ngực (skill_05 của họ),
 #      DẬM xuống (cham_dat): thân dộng, tán lá quật trễ; cúi đầu lấy đà rồi HẤT sừng lên trời, rống (gam), gồng rung; hạ đầu về ngang
 #      tầm, LẮC ĐẦU khoe sừng hai nhịp, tán lá xào xạc lệch pha; về nghỉ.
-# lose 3,20 s lặp, cả vòng ở dáng xìu (đứng): đầu cúi gằm sừng chúc đất, thân sụp, tán lá rũ; hít một hơi (ngực nhô, đầu nhích lên, lá
-#      nhấc) rồi THỞ DÀI xẹp sâu (run nhẹ); chân trước gần cào đất hai lần, đầu cúi nhìn theo.
+# lose 3,20 s lặp, cả vòng ở dáng xìu (đứng): thân sụp và ngả lùi, hông hạ ngang ngực (lưng gù, không dốc về đầu như sắp húc), vai
+#      hạ, cổ rụt + gục nên đầu xuống thấp sát ngực, nhưng đầu chỉ cúi VỪA (xoay −18° … −34° so với idle, mặt / mắt / sừng vẫn đọc
+#      được), gai vai thõng, tán lá và mào rũ; hít một hơi (ngực nhô, cổ nhổm, đầu ngẩng nhẹ, lá nhấc) rồi THỞ DÀI xẹp sâu (run nhẹ);
+#      chân trước gần cào đất hai lần, đầu cúi nhìn theo.
+#      (2026-12-05: bản đầu lấy cả góc đầu của stun_01 + cúi thêm nên đầu xoay ~100–110°, mặt úp, sừng chĩa đất: người dùng chê "xoay
+#      đầu nhìn dị tật". Giờ chỉ lấy DỜI cổ của stun_01, góc đầu tự đặt: L_DAU.)
 import re  # noqa: E402
 
 # chuỗi lá / dây trên lưng và hai túm lá sau đầu (gốc là con của xương sống lưng chạy trên đường cong lujin_bozi_3)
@@ -406,29 +410,50 @@ def l_cao(t):
     return x, y
 
 
+L_DAU = -27.0        # góc thế giới của đầu (bone65) so với khung 0 idle ở dáng xìu (chuỗi đầu bone5 > bone25 > bone24 > bone65 không
+                     # có ràng buộc: góc đầu = tổng góc riêng); thở dài + gật nhẹ của idle + nhìn theo chân cộng thêm tới ~ −34°
+L_NGUC, L_CO = -10.0, -40.0      # ngực chúi, cổ gục (góc riêng thêm so với idle); đầu ngửa bù lại cho tổng = L_DAU. Cổ đã rụt theo dời
+                                 # của stun_01 nên gục càng nhiều đầu càng xuống thấp và lùi về sát ngực (−16 → −40: đầu thấp thêm ~65,
+                                 # lùi ~35 đơn vị); cổ gục ít thì đầu cao, chìa tới, sừng chĩa trước như sắp húc
+L_GAI = -75.0                    # gai vai gần (bone48) rũ thêm so với dáng stun_01: thõng dọc vai
+L_LUI = -24.0                    # thân ngả lùi (chân giữ trên đất): co rúm, không dồn tới
+L_HONG = (-55.0, 4.0)            # hông hạ (dời y) + chúi đuôi xuống (xoay): mông sụp ngang ngực, lưng không dốc xuống phía đầu
+                                 # như con sắp húc
+
+
 def _xiu():
-    """dáng xìu gốc (không thở): thân sụp, đầu cúi gằm, sừng chúc đất (khung 0 stun_01 của họ cúi thêm)."""
+    """dáng xìu gốc (không thở): thân sụp, vai hạ; cổ rụt xuống + gục ra trước (DỜI của khung 0 stun_01 của họ cho bone5 / bone25 /
+    bone24, vai gần bone52 lấy cả góc) nên đầu xuống thấp, hình bóng đổi rõ; góc tự đặt: ngực L_NGUC, cổ L_CO, đầu ngửa bù để đầu chỉ
+    cúi L_DAU (mõm chúc xuống, mắt và sừng vẫn đúng hướng, không úp mặt)."""
     D = nghi()
-    _nhom(D, THAN, dk("stun_01", 0.0), 1.0)
-    D.doi("bone2", 0.0, -34.0)
-    D.doi("bone3", 0.0, -16.0)
-    D.doi("bone5", 0.0, -12.0).xoay("bone5", -6.0)          # vai sụp, ngực chúi
-    D.xoay("bone25", -14.0)                                   # cổ gục xuống (xoay quanh gốc cổ: không kéo dài cổ)
-    D.xoay("bone24", -16.0)                                   # đầu cúi gằm, sừng chúc xuống đất
+    S = dk("stun_01", 0.0)
+    for n in ("bone52", "bone48"):           # vai gần rũ; bone48 (gai vai P_tuijiao_R01) bù góc như stun_01, thiếu thì gai quay
+        D.u[ix(n)] = S.u[ix(n)]             # theo vai, chọc ngang má
+    D.xoay("bone48", L_GAI)                  # gai vai rũ xuống dọc vai (đầu hạ thấp ngay sau vai gần: gai chĩa tới là đâm ngang mặt)
+    for n in ("bone5", "bone25", "bone24"):
+        D.u[ix(n), :2] = S.u[ix(n), :2]
+    D.doi("bone2", L_LUI, -34.0)
+    D.doi("bone3", 0.0, L_HONG[0]).xoay("bone3", L_HONG[1])
+    D.doi("bone5", 0.0, -12.0).xoay("bone5", L_NGUC)        # vai sụp, ngực chúi
+    D.xoay("bone25", L_CO)                                   # cổ gục ra trước (xoay quanh gốc cổ: không kéo dài cổ)
+    D.xoay("bone24", L_DAU - L_NGUC - L_CO)                  # đầu ngửa bù: chỉ cúi L_DAU so với idle
     return D
 
 
 def lose(t):
-    """LOSE 3,20 s lặp, đứng, cả vòng ở dáng xìu: hít lên 0,2 → 1,0 (ngực nhô, đầu nhích lên, lá nhấc), THỞ DÀI 1,16 → 1,56 xẹp sâu
-    (run nhẹ), lắng; 1,95 → 2,95 chân trước gần cào đất hai lần, đầu cúi nhìn theo; tán lá rũ cả vòng."""
+    """LOSE 3,20 s lặp, đứng, cả vòng ở dáng xìu (_xiu: đầu rụt thấp, chỉ cúi L_DAU): hít lên 0,2 → 1,0 (ngực nhô, cổ nhổm, đầu
+    ngẩng nhẹ, lá nhấc), THỞ DÀI 1,16 → 1,56 xẹp sâu (run nhẹ), lắng; 1,95 → 2,95 chân trước gần cào đất hai lần, đầu cúi nhìn theo;
+    tán lá rũ cả vòng. Góc đầu so với idle trong cả vòng: −18° … −34°."""
     tq = t % L_D
     D = dk("idle_01", 4.0 * tq / L_D, True)       # giữ lá phất chậm của idle làm nền rồi đè dáng xìu
     X = _xiu()
-    _nhom(D, THAN + ("bone2",), X, 1.0)
+    _nhom(D, THAN + ("bone2", "bone48"), X, 1.0)
     b = l_tho(tq)
-    D.doi("bone5", 0.0, (22.0 if b > 0 else 18.0) * b).xoay("bone5", 3.0 * b)
+    # hít: ngực nhô, cổ nhổm, đầu ngẩng nhẹ (đầu +11°); thở dài: ngực, thân xẹp sâu kéo đầu xuống thấp, đầu chỉ cúi thêm ~2,5°
+    D.doi("bone5", 0.0, (22.0 if b > 0 else 18.0) * b).xoay("bone5", (3.0 if b > 0 else 1.0) * b)
     D.doi("bone2", 0.0, (10.0 if b > 0 else 14.0) * b)
-    D.xoay("bone24", (7.0 if b > 0 else 5.0) * b)
+    D.xoay("bone25", (6.0 if b > 0 else 1.5) * b)
+    D.xoay("bone24", (2.0 if b > 0 else 0.0) * b)
     r = cung(tq, 1.50, 1.58, 1.80, 1.98)
     D.xoay("bone24", giat(tq, 0.8, 14.0) * r)
     D.doi("bone2", giat(tq, 1.2, 16.0, 0.7) * r, 0.0)
@@ -436,7 +461,7 @@ def lose(t):
     D.doi("TQR_2", cx, cy)
     D.xoay("TQR_2", 0.25 * cy)
     nhin = cung(tq, 1.95, 2.15, 2.75, 2.95)
-    D.xoay("bone24", -4.0 * nhin)
+    D.xoay("bone24", -2.5 * nhin)
     # tán lá rũ: đốt gốc chúc về phía sau-dưới, đốt sau cong thêm; hít vào lá nhấc, thở ra lá rũ thêm (trễ dần ra ngọn)
     ru = ru_la()
     cum, _, tr = cum_la()
@@ -453,14 +478,16 @@ def lose(t):
 
 
 MAO = ("bone26f4", "bone26f5", "bone26f6", "bone26f7")
+MAO_LECH = -15.8
 
 
 def ru_mao():
-    """góc ép mào: đưa 85 % về hướng thế giới 160° (nằm dọc gáy, chĩa ra sau). Hướng ở dáng xìu ≈ hướng ở khung 0 stun_01 − 19°
-    (_xiu cúi cổ, đầu thêm; đo trên mẫu 2026-12-04)."""
+    """góc ép mào: đưa 85 % về hướng thế giới 160° (nằm dọc gáy, chĩa ra sau). Hướng ở dáng xìu ≈ hướng ở khung 0 stun_01 + MAO_LECH
+    (mào chạy trên đường cong cổ nên lệch đổi theo dáng cổ; đo lại trên sample_moi.json mỗi khi đổi _xiu: bản 12-04 cúi đầu ~100°
+    là −19°, dáng xìu 12-05 (L_CO −40, hông hạ) là −15,8°)."""
     if "mao" not in _RU:
         S = json.load(open(os.path.join(SCAN, "sample_dk.json"), encoding="utf-8"))["stun_01"]["frames"][0]["b"]
-        _RU["mao"] = {bn: 0.85 * (160.0 - (S[ix(bn)][2] - 19.0)) for bn in MAO}
+        _RU["mao"] = {bn: 0.85 * (160.0 - (S[ix(bn)][2] + MAO_LECH)) for bn in MAO}
     return _RU["mao"]
 
 

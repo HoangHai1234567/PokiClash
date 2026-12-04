@@ -104,6 +104,8 @@ namespace PokiClash.EditorTools
             var astc = face || banner ? TextureImporterFormat.ASTC_8x8 : TextureImporterFormat.ASTC_6x6;
             // sao nét mảnh của thẻ màn Tướng (128 px, ArtGen/Heroes/the_tuong/ve_sao.py, hiện ~85 px): 6x6 làm nét mực răng cưa
             if (assetPath.EndsWith("/HeroCards/_sao.png")) astc = TextureImporterFormat.ASTC_4x4;
+            // thanh cuộn + mũi tên gợi ý (Kit/ui_cuon_*, 20–56 px, trắng viền nâu mảnh; UI/Kit/ScrollCue): 6x6 làm bết viền
+            if (assetPath.Contains("/Kit/ui_cuon_")) astc = TextureImporterFormat.ASTC_4x4;
             // màn máy bi bản 2 (ArtGen/Pachinko/v2, GD_Claude/23): vân chì sáp mảnh bị ASTC 6x6 làm bết (người dùng chê mờ, vỡ 2026-11-20):
             // thân máy, bảng số, chữ số, nút, món nén 4x4; nền phòng phủ cả màn nén 5x5 cho nhẹ hơn
             string file = System.IO.Path.GetFileName(assetPath);

@@ -41,6 +41,11 @@ Không sửa thư viện dùng chung (`ArtGen/Spine/quai/*.py`, `atomik.py`, `be
 tướng khác, `Assets`, memory, CLAUDE.md, tài liệu chung, file này. Không đụng Unity (không Play, không MCP), không gen ảnh. Cần đổi thư
 viện chung thì dừng và báo.
 
+## Nước mắt (2026-12-05)
+ĐÃ BỎ. Người dùng từng xin thêm nước mắt khi thua; bản lớp mã Unity (AolaTears, ngấn lệ + giọt lăn theo điểm mắt đánh dấu tay) bị chê
+lỗi nhiều (ngấn lệ to hơn mắt, phủ kín mặt như ở Quái Bùn). Người dùng định chuyển vào rig, rồi chốt "bỏ nước mắt đi không cần". Code và
+dữ liệu đã gỡ khỏi game. Clip lose không có nước mắt, không lớp mã, không trong rig. Công cụ đánh dấu mắt còn ở `nuoc_mat/`.
+
 ## Báo cáo cuối (ngắn, tiếng Việt)
 Mỗi dạng: ý tưởng win / lose một dòng; độ dài; sự kiện; file đã ghép trong `ra\`; GIF và tờ khung; kết quả tự soi; script đã sửa;
 vấn đề còn lại.
@@ -71,6 +76,12 @@ vấn đề còn lại.
   - Nguyên nhân giáo gãy (Tiểu Quỷ Lava): lưỡi + cán cùng một xương nhưng clip XOAY GIÁO TRONG GĂNG (góc giáo so cẳng tay lệch idle tới
     ±178°), nhìn như lưỡi dựng trên nắm tay còn cán chéo xuống. Vũ khí cầm tay: giữ góc vũ khí so với cẳng tay đúng như idle (nắm chặt),
     cẳng tay quay theo vũ khí; đo "vũ khí xoay trong tay" ≤ ~2° mọi khung.
+- Người dùng bắt lỗi (2026-12-05, sau khi xem đủ 50 tướng):
+  - Giác Mộc lose: đầu xoay 91–111° (mõm chĩa đất, mặt úp) → "xoay đầu nhìn dị tật". Cúi đầu ≤ ~35° so với idle; vẻ buồn lấy từ
+    thân sụp, cổ hạ, lá / tai rũ, nhịp thở dài. Đầu là một mảnh liền thì không xoay quá mức mặt còn đọc được.
+  - Long Vuốt win / lose: hạ hông sâu trong khi IK hai đoạn không giới hạn → gối gập thêm 30–65°, khúc ống nằm ngang, cổ chân bẻ
+    ngược, "chân gãy không liên kết với bàn chân". Giới hạn gối so với idle (gập thêm ≤ ~10°), hông thấp quá giới hạn thì nâng /
+    nén cả thân, không gập gối; bàn chân đứng đất giữ đúng chỗ (nguoi_cay_rig.py `chan_vung`).
 - Sói Giáp: hàm `an_slot` trong `tinh_sat_tt_kiem.py` bỏ MỌI slot ẩn sẵn (fade 1) khỏi hình, nên GIF / tờ khung mất mặt há, mắt nhắm
   (slot đổi hình bật lên trong clip). Mượn bộ kiểm đó thì chỉ bỏ slot `n_*` (xem `soi_giap_tt_kiem.py`). Chỉ ảnh hưởng ảnh xem, không
   ảnh hưởng file game.

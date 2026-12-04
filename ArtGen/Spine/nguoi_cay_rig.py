@@ -827,19 +827,131 @@ def lam_clip(sk, info):
     #   gần làm đối trọng) → thụp sâu gom lực, hai nắm tay thấp trước hông → bật nhảy, hai tay vung lên → đáp (cham_dat) → gồng hai tay khoe cơ,
     #   ngửa đầu gầm (gam), rung; mầm /
     #   mào / cổ áo / váy lá xù có trễ → hạ tay, gật đầu tự hào → về thế thủ. Dạng 2 nặng hơn: lấy đà dài hơn, nhảy thấp hơn.
-    # lose "võ sĩ thua" (lặp, cả vòng ở dáng xìu): gối chùng, lưng còng, đầu gục, vai sụp, hai tay buông thõng, lá héo cụp; hít một hơi (ngực,
-    #   đầu nhổm lên) rồi thở dài xẹp sâu, tay đung đưa; chân gần di di đất dỗi hai lần, lắc đầu; về dáng xìu.
+    # lose "võ sĩ thua" (lặp, cả vòng ở dáng xìu): lưng còng, đầu gục, vai sụp, hai tay buông thõng, lá héo cụp; hít một hơi (ngực,
+    #   đầu nhổm lên) rồi thở dài xẹp sâu, tay đung đưa; chân gần di đất dỗi hai lần, lắc đầu; về dáng xìu.
+    # (2026-12-05: hai clip giữ chân trong khoảng gối cho phép, xem chan_vung: thụp / đáp / xìu không còn hạ hông gập gối.)
     NANG = NC.K == 2
     CHAN_IK = {"g": ("bone43", "bone44", "bone45", "bone46"), "x": ("bone47", "bone48", "bone49", "bone50")}   # đùi, ống, gốc bàn, bàn
     # ngọn ống chân (toạ độ riêng của xương ống) = gốc xương bàn chân ở dáng gốc: IK giữ đúng chỗ nối đó
     NGON = {ben: tuple(float(v) for v in np.linalg.solve(sk.W0[c[1]], np.array([sk.W0[c[3]][0, 2], sk.W0[c[3]][1, 2], 1.0]))[:2])
             for ben, c in CHAN_IK.items()}
 
-    def chan_bam(P):
-        """hai bàn chân (con của all) đứng yên ở chỗ của chúng; đùi + ống giải IK hai đoạn theo hông (gối chùng khi hông hạ)."""
-        for ben, (du, on, _, ba) in CHAN_IK.items():
+    # CHÂN KHÔNG GẬP GÃY (người dùng 2026-12-05 xem GIF: "chân sau của long vuốt bị bẻ gãy không có liên kết với bàn chân"). Chân của mình
+    # là đùi xanh DÀI (một mảnh cứng) + khúc gỗ ống NGẮN (khớp gối ở ngay đỉnh khúc gỗ) + bàn chân; dáng gốc hai chân gần duỗi (gối gập 22° /
+    # 37°), nên hông hạ 15 đơn vị (bản đầu: lose hạ 0,045 × cao, win thụp 0,085 × cao) là IK phải gập gối thêm 30–65°: khúc gỗ quay nằm
+    # ngang, bàn chân phẳng thì cổ chân bẻ ngược, đầu tròn của đùi lòi dưới khúc gỗ = chân gãy rời ở cổ chân. Luật cho win / lose:
+    # - gối chỉ gập thêm tới GOI_GAP, duỗi bớt tới GOI_DUOI độ quanh dáng gốc (hông hạ ~3 đơn vị là chạm GOI_GAP: xem HA_MAX);
+    # - hông thấp / lệch quá khoảng đó thì NÂNG / dời thân (xương xy, cả thân trên đi theo), không gập gối; thụp, đáp đọc bằng nén cả con
+    #   (tỉ lệ move quanh mặt đất: chân ngắn lại theo, giữ nguyên dáng chân) + gập lưng, cúi đầu;
+    # - bàn chân đứng đất ghim đúng x của dáng gốc (nén ngang không làm bàn chân trượt); chân nhấc (đá sỏi, co chân lúc bay) đặt bằng góc
+    #   đùi + gối trong khoảng trên, bàn chân dời về ngọn ống.
+    GOI_GAP, GOI_DUOI = 10.0, 8.0
+    CHA_BAN = {ben: sk.bones[sk.bi[c[2]]]["parent"] for ben, c in CHAN_IK.items()}      # cha của gốc bàn (all)
+    X_BAN = {ben: float(sk.W0[c[2]][0, 2]) for ben, c in CHAN_IK.items()}             # x thế giới gốc bàn chân ở dáng gốc
+
+    def _chan(W, ben):
+        """(hông, gối, ngọn ống, dài đùi, dài ống, góc gập có dấu = góc ống − góc đùi) ở ma trận thế giới W."""
+        du, on = CHAN_IK[ben][:2]
+        A_, B_ = W[du][:2, 2], W[on][:2, 2]
+        C_ = (W[on] @ np.array([NGON[ben][0], NGON[ben][1], 1.0]))[:2]
+        L1, L2 = float(np.hypot(*(B_ - A_))), float(np.hypot(*(C_ - B_)))
+        g_ = math.degrees(math.atan2(*(C_ - B_)[::-1]) - math.atan2(*(B_ - A_)[::-1]))
+        return A_, B_, C_, L1, L2, (g_ + 180.0) % 360.0 - 180.0
+
+    GAP0 = {ben: _chan(sk.W0, ben)[5] for ben in CHAN_IK}                            # gối dáng gốc (có dấu): −21,9° / −36,5°
+    CHIEU = {ben: (1.0 if GAP0[ben] >= 0 else -1.0) for ben in CHAN_IK}               # chiều gập thêm
+    UON = {}
+    for ben in CHAN_IK:                                                               # chiều gối cho IK (cố định như dáng gốc)
+        A_, B_, C_ = _chan(sk.W0, ben)[:3]
+        UON[ben] = 1.0 if (C_ - A_)[0] * (B_ - A_)[1] - (C_ - A_)[1] * (B_ - A_)[0] >= 0 else -1.0
+
+    def _tam(L1, L2, m):
+        """khoảng hông – ngọn ống khi gối gập m độ."""
+        return math.sqrt(L1 * L1 + L2 * L2 + 2 * L1 * L2 * math.cos(math.radians(m)))
+
+    def vung_chan(W, ben):
+        """(vectơ hông → gốc bàn, khoảng ngắn nhất, dài nhất cho phép)."""
+        A_, _, _, L1, L2, _ = _chan(W, ben)
+        m0 = abs(GAP0[ben])
+        T_ = W[CHAN_IK[ben][3]][:2, 2]
+        return T_ - A_, _tam(L1, L2, m0 + GOI_GAP), _tam(L1, L2, max(0.0, m0 - GOI_DUOI))
+
+    # dáng gốc: hông hạ / nâng tối đa bao nhiêu (đơn vị rig) thì một chân chạm mép khoảng gối
+    HA_MAX = min(c[1] - math.sqrt(max(0.0, lo * lo - c[0] * c[0])) for c, lo, hi in [(-v, lo, hi) for v, lo, hi in
+                                                                                      (vung_chan(sk.W0, b) for b in CHAN_IK)])
+    NANG_MAX = min(math.sqrt(max(0.0, hi * hi - c[0] * c[0])) - c[1] for c, lo, hi in [(-v, lo, hi) for v, lo, hi in
+                                                                                       (vung_chan(sk.W0, b) for b in CHAN_IK)])
+    print(f"  win/lose: gối dáng gốc {GAP0['g']:.1f}° / {GAP0['x']:.1f}°; hông hạ tối đa {HA_MAX:.2f}, nâng tối đa {NANG_MAX:.2f} đơn vị")
+    THEO_DOI = {"don": 0.0}                       # dời hông lớn nhất mà lớp chặn phải làm (in ra sau khi dựng)
+
+    def gan_nhat(cs):
+        """dời o (thế giới) nhỏ nhất cho mọi chân đứng: |o − c| trong [ngắn, dài] (giao các vành khăn quanh c)."""
+        def ok(o):
+            return all(lo - 1e-6 <= float(np.hypot(*(o - c))) <= hi + 1e-6 for c, lo, hi in cs)
+        o0 = np.zeros(2)
+        if ok(o0):
+            return o0
+        vong = [(c, r) for c, lo, hi in cs for r in (lo, hi)]
+        cand = []
+        for c, r in vong:
+            n = float(np.hypot(*c))
+            if n > 1e-9:
+                cand.append(c * (1.0 - r / n))
+        for i in range(len(vong)):
+            for j in range(i + 1, len(vong)):
+                (c1, r1), (c2, r2) = vong[i], vong[j]
+                d = float(np.hypot(*(c2 - c1)))
+                if d < 1e-9 or d > r1 + r2 or d < abs(r1 - r2):
+                    continue
+                a = (r1 * r1 - r2 * r2 + d * d) / (2 * d)
+                h = math.sqrt(max(0.0, r1 * r1 - a * a))
+                m = c1 + a * (c2 - c1) / d
+                p = np.array([-(c2 - c1)[1], (c2 - c1)[0]]) / d
+                cand += [m + h * p, m - h * p]
+        cand = [o for o in cand if ok(o)]
+        return min(cand, key=lambda o: float(np.hypot(*o))) if cand else o0
+
+    def chan_vung(P, nhac=None, ghim=1.0):
+        """thay chan_bam: ghim bàn chân → chặn hông trong khoảng gối → IK → chân nhấc. nhac = {bên: (quay đùi, gập thêm gối, xoay bàn)}
+        (độ; quay đùi dương = ngược kim; gập thêm dương = gập theo chiều gối dáng gốc): chân đó không chống, cộng thêm sau IK.
+        ghim: trọng số ghim x bàn chân (1 khi đứng đất; lúc bay bỏ ghim, không thì giãn ngang lúc bật kéo duỗi thẳng chân)."""
+        nhac = {b: v for b, v in (nhac or {}).items() if max(abs(x) for x in v) > 1e-4}
+        W = sk.the_gioi(P)
+        for ben, c in CHAN_IK.items():           # ghim x gốc bàn chân (cả con nén ngang quanh gốc move thì bàn chân không trượt)
+            dx = (X_BAN[ben] - float(W[c[2]][0, 2])) * ghim
+            if abs(dx) > 1e-6:
+                l = np.linalg.solve(W[CHA_BAN[ben]][:2, :2], np.array([dx, 0.0]))
+                P.move(c[2], float(l[0]), float(l[1]))
+        W = sk.the_gioi(P)
+        cs = [vung_chan(W, b) for b in CHAN_IK if b not in nhac]
+        if cs:
+            o = gan_nhat(cs)
+            n = float(np.hypot(*o))
+            if n > 1e-6:                          # nâng / dời thân: xy là con của all
+                l = np.linalg.solve(W[sk.bones[sk.bi["xy"]]["parent"]][:2, :2], o)
+                P.move("xy", float(l[0]), float(l[1]))
+                THEO_DOI["don"] = max(THEO_DOI["don"], n)
+        if nhac:                                  # chân không chống (đang nhấc / bay): kéo gốc bàn chân vào khoảng gối thay vì dời hông
             W = sk.the_gioi(P)
-            hoat.ik_hai_doan(sk, P, du, on, W[ba][:2, 2], ngon=NGON[ben])
+            for ben in nhac:
+                v, lo, hi = vung_chan(W, ben)
+                d = float(np.hypot(*v))
+                if d > 1e-9 and not lo <= d <= hi:
+                    l = np.linalg.solve(W[CHA_BAN[ben]][:2, :2], v / d * (min(hi, max(lo, d)) - d))
+                    P.move(CHAN_IK[ben][2], float(l[0]), float(l[1]))
+        for ben, (du, on, gb, ba) in CHAN_IK.items():
+            for _ in range(2):                    # giải hai lần: cả con nén lệch trục thì dài xương thế giới đổi theo hướng
+                W = sk.the_gioi(P)
+                hoat.ik_hai_doan(sk, P, du, on, W[ba][:2, 2], ngon=NGON[ben], uon=UON[ben])
+        for ben, (q, g, xb) in nhac.items():     # chân nhấc: đùi quay, gối gập thêm, bàn chân dời về ngọn ống
+            du, on, gb, ba = CHAN_IK[ben]
+            P.rot(du, q)
+            P.rot(on, CHIEU[ben] * g)
+            W = sk.the_gioi(P)
+            d = _chan(W, ben)[2] - W[gb][:2, 2]
+            l = np.linalg.solve(W[CHA_BAN[ben]][:2, :2], d)
+            P.move(gb, float(l[0]), float(l[1]))
+            P.rot(ba, xb)
 
     LA_DUNG = [t_ for t_ in MEM if t_.startswith(("mam", "mao", "la_vai"))]      # lá chĩa lên / ra: mầm (dạng 1), mào, lá vai
     LA_RU = [t_ for t_ in MEM if t_.startswith(("co", "vay", "rau"))]           # lá rủ: cổ áo, váy, râu
@@ -908,7 +1020,6 @@ def lam_clip(sk, info):
     W_GAT = W_THA + 0.26                         # gật đầu tự hào
     W_VE = W_THA + 0.55                          # tay về thế thủ
     W_NHAY = (0.055 if NANG else 0.10) * cao     # nhảy cao
-    W_NHUN = 0.085 * cao                         # thụp sâu (dạng 1 sâu hơn thì gối gần chạm đất)
     W_CK = W_D / 2.0                             # chu kỳ gió: chia hết độ dài clip (khung cuối = khung đầu)
     G_REF, X_REF = (REF["bone32"], REF["bone33"]), (REF["bone36"], REF["bone37"])
 
@@ -916,26 +1027,32 @@ def lam_clip(sk, info):
         nen(P, "idle_01", 0.0, True)
         rr = rung(t, W_GAM - 0.03, W_THA + 0.04, 11.0)                      # run khi gồng
         bom = math.sin(2 * math.pi * 2.2 * (t - W_GAM)) * moc(t, [(W_GAM, 0), (W_GAM + 0.12, 1), (W_THA - 0.1, 1), (W_THA, 0)])  # nhấp cơ
-        # hông: hạ lấy đà, nhổm theo cú đấm, thụp sâu, bật, đáp chùng, đứng tấn khi gồng, về
-        hy = moc(t, [(0, 0), (W_LAY, -0.03 * cao), (W_D1, -0.015 * cao, "ra"), (W_D2C, -0.045 * cao), (W_D2, 0.0, "ra"),
-                     (W_GOM, -W_NHUN), (W_BAT, 0.01 * cao, "ra"), (W_CHAM, 0.0), (W_CHAM + 0.06, -0.055 * cao, "ra"),
-                     (W_GAM + 0.08, -0.025 * cao), (W_THA, -0.022 * cao), (W_VE, 0.004 * cao), (W_D, 0.0)])
-        hx = moc(t, [(0, 0), (W_LAY, -0.018 * cao), (W_D1, 0.026 * cao, "ra"), (W_D2C, 0.012 * cao), (W_D2, 0.022 * cao, "ra"),
-                     (W_GOM, 0.004 * cao), (W_CHAM, 0.0), (W_D, 0.0)])
-        P.move("xy", hx + 0.5 * rr, hy)
-        P.move("all", 0.0, W_NHAY * moc(t, [(W_BAT - 0.02, 0), (W_DINH, 1, "ra"), (W_CHAM, 0, "vao")]))
-        sx_ = moc(t, [(W_D2, 1.0), (W_GOM, 1.035), (W_BAT, 0.95, "ra"), (W_DINH, 1.0), (W_CHAM - 0.02, 0.97), (W_CHAM + 0.035, 1.08, "ra"),
-                      (W_CHAM + 0.14, 0.985), (W_CHAM + 0.24, 1.0)])
-        sy_ = moc(t, [(W_D2, 1.0), (W_GOM, 0.965), (W_BAT, 1.06, "ra"), (W_DINH, 1.0), (W_CHAM - 0.02, 1.035), (W_CHAM + 0.035, 0.92, "ra"),
-                      (W_CHAM + 0.14, 1.015), (W_CHAM + 0.24, 1.0)])
+        # hông: chỉ nhún trong khoảng gối cho phép (HA_MAX / NANG_MAX ~ 3 / 1,5 đơn vị; bản đầu hạ tới 0,085 × cao làm gối gập gãy). Hạ lấy
+        # đà, thụp, đáp chùng đọc bằng NÉN cả con (sx_, sy_) + gập lưng, cúi đầu; hông không dời ngang (chân sau gần duỗi: hông tới là hở cổ
+        # chân), cú đấm dồn lực bằng thân chồm.
+        hy = moc(t, [(0, 0), (W_LAY, -0.6 * HA_MAX), (W_D1, -0.2 * HA_MAX, "ra"), (W_D2C, -0.8 * HA_MAX), (W_D2, 0.0, "ra"),
+                     (W_GOM, -0.95 * HA_MAX), (W_BAT, 0.7 * NANG_MAX, "ra"), (W_CHAM, 0.0), (W_CHAM + 0.06, -0.95 * HA_MAX, "ra"),
+                     (W_GAM + 0.08, -0.5 * HA_MAX), (W_THA, -0.45 * HA_MAX), (W_VE, 0.2 * NANG_MAX), (W_D, 0.0)])
+        P.move("xy", 0.0, hy)
+        nhay = W_NHAY * moc(t, [(W_BAT - 0.02, 0), (W_DINH, 1, "ra"), (W_CHAM, 0, "vao")])
+        P.move("all", 0.0, nhay)
+        # nén giãn cả con quanh gốc move (mặt đất): nén nhẹ lấy đà / hạ lấy đà móc, giãn theo cú đấm; NÉN sâu khi thụp, giãn khi bật, nén khi
+        # đáp, nảy, về. Bàn chân ghim x (chan_vung) nên nén ngang không làm bàn chân trượt.
+        sx_ = moc(t, [(0, 1.0), (W_LAY, 1.012), (W_D1, 0.99, "ra"), (W_D2C, 1.022), (W_D2, 0.985, "ra"), (W_D2 + 0.1, 1.0), (W_GOM, 1.045),
+                      (W_BAT, 0.965, "ra"), (W_DINH, 1.0), (W_CHAM - 0.02, 0.975), (W_CHAM + 0.035, 1.055, "ra"), (W_CHAM + 0.14, 0.99),
+                      (W_CHAM + 0.24, 1.0), (W_GAM + 0.08, 1.012), (W_THA, 1.01), (W_VE, 1.0), (W_D, 1.0)])
+        sy_ = moc(t, [(0, 1.0), (W_LAY, 0.975), (W_D1, 1.02, "ra"), (W_D2C, 0.955), (W_D2, 1.03, "ra"), (W_D2 + 0.1, 1.0), (W_GOM, 0.905),
+                      (W_BAT, 1.07, "ra"), (W_DINH, 1.0), (W_CHAM - 0.02, 1.04), (W_CHAM + 0.035, 0.90, "ra"), (W_CHAM + 0.14, 1.02),
+                      (W_CHAM + 0.24, 1.0), (W_GAM + 0.08, 0.975), (W_THA, 0.978), (W_VE, 1.0), (W_D, 1.0)])
         P.scale("move", sx_, sy_)
-        # thân: ngả lấy đà, chồm theo hai cú đấm, gập khi thụp, ưỡn khi bật, ưỡn ngực khi gầm, gật, về
-        ng = moc(t, [(0, 0), (W_LAY, 6.0), (W_D1, -11.0, "ra"), (W_D2C, -9.0), (W_D2, 4.0, "ra"), (W_D2 + 0.08, 3.0), (W_GOM, -15.0),
-                     (W_BAT, 3.0, "ra"), (W_DINH, 7.0), (W_CHAM, 3.0), (W_CHAM + 0.06, -3.0), (W_GAM, 9.0, "ra"), (W_THA, 8.0),
+        # thân: ngả lấy đà, chồm theo hai cú đấm, gập khi thụp, ưỡn khi bật, ưỡn ngực khi gầm, gật, về (gập / chồm sâu hơn bản đầu vì hông
+        # không còn hạ, không dời tới)
+        ng = moc(t, [(0, 0), (W_LAY, 7.0), (W_D1, -14.0, "ra"), (W_D2C, -11.0), (W_D2, 5.0, "ra"), (W_D2 + 0.08, 4.0), (W_GOM, -20.0),
+                     (W_BAT, 3.0, "ra"), (W_DINH, 7.0), (W_CHAM, 3.0), (W_CHAM + 0.06, -6.0), (W_GAM, 9.0, "ra"), (W_THA, 8.0),
                      (W_GAT, -3.0), (W_VE, 1.0), (W_D, 0.0)])
         P.rot("bone4", 0.4 * ng)
         P.rot("bone5", 0.6 * ng + 0.9 * rr)
-        hd = moc(t, [(0, 0), (W_LAY, 3.0), (W_D1, -5.0, "ra"), (W_D2C, -6.0), (W_D2, 5.0, "ra"), (W_D2 + 0.08, 4.0), (W_GOM, -9.0), (W_DINH, 4.0), (W_CHAM, 0.0), (W_GAM, 13.0, "ra"),
+        hd = moc(t, [(0, 0), (W_LAY, 3.0), (W_D1, -6.0, "ra"), (W_D2C, -7.0), (W_D2, 5.0, "ra"), (W_D2 + 0.08, 4.0), (W_GOM, -12.0), (W_DINH, 4.0), (W_CHAM, 0.0), (W_GAM, 13.0, "ra"),
                      (W_THA, 12.0), (W_GAT - 0.12, 3.0), (W_GAT, -7.0, "ra"), (W_GAT + 0.2, 1.0), (W_D - 0.2, 0.0), (W_D, 0.0)])
         P.rot("tou", hd + 1.6 * rr)
         # tay xa (bên phải hình, sau thân) ra đòn: thủ siết → ĐẤM THẲNG tới đối thủ → hạ thấp lấy đà → MÓC NGƯỢC vút lên cao bên phải → thấp
@@ -959,7 +1076,10 @@ def lam_clip(sk, info):
         P.scale(TAY["x"]["nam"], 1 + 0.13 * moc(t, [(W_D1 - 0.05, 0), (W_D1, 1), (W_D1 + 0.08, 1), (W_D2C, 0), (W_D2 - 0.05, 0), (W_D2, 1),
                                                      (W_D2 + 0.1, 1), (W_GOM, 0)]) +
                 0.10 * moc(t, [(W_CHAM, 0), (W_GAM, 1), (W_THA, 1), (W_VE, 0)]) + 0.02 * rr)
-        chan_bam(P)
+        # lúc bay hai chân co nhẹ (đùi khép vào dưới thân, gối gập thêm trong khoảng cho phép), duỗi ra trước khi đáp
+        bay = moc(t, [(W_BAT, 0), (W_DINH, 1, "ra"), (W_CHAM - 0.035, 0)])
+        chan_vung(P, {"g": (5.0 * bay, 0.8 * GOI_GAP * bay, 4.0 * bay), "x": (-5.0 * bay, 0.8 * GOI_GAP * bay, -4.0 * bay)},   # mũi chân chúc
+                  ghim=1.0 - min(1.0, nhay / (0.03 * cao)))
         gio(P, t, moc(t, [(0, 1.0), (W_D1, 1.6), (W_GOM, 1.2), (W_GAM, 2.2), (W_THA, 2.0), (W_D - 0.3, 1.0), (W_D, 1.0)]), W_CK)
         sau(P)
         xu = moc(t, [(W_LAY, 0), (W_D1, 0.35, "ra"), (W_D2 + 0.1, 0.3), (W_GOM, 0.0), (W_CHAM - 0.02, 0.15), (W_GAM + 0.05, 1.0, "ra"),
@@ -978,12 +1098,31 @@ def lam_clip(sk, info):
         # thở: + hít vào (nhổm lên), − thở dài xẹp xuống sâu hơn dáng xìu
         th = moc(u, [(0, 0), (0.3, 0), (1.05, 1.0), (1.25, 1.0), (1.85, -0.7, "ra"), (2.3, -0.5), (2.8, 0), (3.0, 0)])
         hit_, xep = max(th, 0.0), max(-th, 0.0)
-        cao_l = (0.05 if NANG else 0.045) * cao
-        P.move("xy", 0.008 * cao, -cao_l + 0.016 * cao * hit_ - 0.012 * cao * xep)          # hông nhích tới (lùi thì ống chân xa chọc xuống đất)
-        ng = -18.0 + 6.0 * hit_ - 4.0 * xep
+        # hông: chỉ nhún trong khoảng gối cho phép (bản đầu hạ 0,045 × cao, hông nhích tới: gối gập thêm 32°, chân gần gãy ở cổ chân);
+        # dáng xìu đọc bằng lưng còng, đầu gục, vai sụp, tay thõng, lá héo; hít vào giãn nhẹ cả con, thở dài nén nhẹ
+        P.move("xy", 0.0, -0.7 * HA_MAX + (0.7 * HA_MAX + 0.6 * NANG_MAX) * hit_ - 0.3 * HA_MAX * xep)
+        P.scale("move", 1.0 - 0.006 * hit_ + 0.008 * xep, 1.0 + 0.014 * hit_ - 0.018 * xep)
+        # chân gần (bên trái hình, chân sau) DI ĐẤT dỗi hai lần: nhấc bàn → cào mũi chân ra sau (cả chân quay quanh hông, gối duỗi bớt, mũi
+        # chúc cào đất) → đặt lại đúng chỗ. Bản đầu trượt gốc bàn chân tới / lui 0,06 × cao cho IK kéo theo: gối gập thêm 65°,
+        # khúc gỗ nằm ngang = gãy. Giờ đùi + gối nằm trong khoảng cho phép (chan_vung, chân nhấc), bên trái hình còn trống nên đọc rõ.
+        e1 = [(1.95, 0), (2.05, 1.0), (2.13, 2.0, "ra"), (2.25, 3.0)]
+        e2 = [(2.30, 0), (2.40, 1.0), (2.48, 2.0, "ra"), (2.62, 3.0)]
+
+        def di(ks, bien):                       # pha 0 → 1 (co) → 2 (cào) → 3 (đặt): (quay đùi, gập thêm gối, xoay bàn)
+            f = moc(u, ks)
+            if f <= 0.0 or f >= 3.0:
+                return 0.0, 0.0, 0.0
+            # gối KHÔNG gập thêm (gập là đầu tròn của đùi lòi dưới khúc gỗ): cả chân quay ra quanh hông, gối duỗi bớt cho khúc gỗ thẳng trục
+            q = moc(f, [(0, 0), (1, -4.0), (2, -10.0), (3, 0)])
+            g = moc(f, [(0, 0), (1, -3.0), (2, -6.0), (3, 0)])
+            xb = moc(f, [(0, 0), (1, 4.0), (2, 10.0), (3, 0)])
+            return q * bien, g * bien, xb * bien
+        dau_di = tuple(a_ + b_ for a_, b_ in zip(di(e1, 0.75), di(e2, 1.0)))
+        cao_ = max(0.0, -dau_di[0]) / 10.0
+        ng = -18.0 + 6.0 * hit_ - 4.0 * xep + 2.0 * cao_
         P.rot("bone4", 0.4 * ng)
         P.rot("bone5", 0.6 * ng)
-        # lắc đầu dỗi trong lúc di chân
+        # lắc đầu dỗi trong lúc di đất
         lac = math.sin(2 * math.pi * 2.4 * (u - 1.95)) * moc(u, [(1.95, 0), (2.1, 1), (2.5, 1), (2.7, 0)])
         P.rot("tou", (-25.0 if NANG else -17.0) + 9.0 * hit_ - 5.0 * xep + 3.0 * lac)      # dạng 1 đầu to tròn: gục ít hơn
         P.move("tou", -0.012 * cao * (1.0 - hit_), 0.0)                     # rụt cổ (dời dọc trục cổ), nhổm lên khi hít
@@ -996,12 +1135,7 @@ def lam_clip(sk, info):
         tay(P, "x", -32.0 + 3.0 * dd - 5.0 * hit_, -80.0 + 5.0 * dd - 3.0 * hit_)       # khuỷu xa hơi chìa ra: nắm tay thõng cạnh gối, không chạm đất
         P.scale(TAY["g"]["nam"], 0.97)
         P.scale(TAY["x"]["nam"], 0.97)
-        # chân gần di di đất dỗi hai lần (gốc bàn chân trượt tới / lui, mũi nhấc), IK kéo đùi + ống theo
-        di = moc(u, [(1.95, 0), (2.08, 1.0, "ra"), (2.2, -0.15), (2.33, 0.85, "ra"), (2.46, -0.1), (2.6, 0)])
-        nhac = max(0.0, di) * moc(u, [(1.95, 0), (2.0, 1), (2.55, 1), (2.6, 0)])
-        P.move(CHAN_IK["g"][2], 0.06 * cao * di, 0.016 * cao * nhac)
-        P.rot(CHAN_IK["g"][3], 11.0 * nhac)
-        chan_bam(P)
+        chan_vung(P, {"g": dau_di})
         gio(P, t, 0.35, L_CK)
         sau(P)
         la_xu_heo(P, heo=1.0 - 0.18 * hit_ + 0.1 * xep)

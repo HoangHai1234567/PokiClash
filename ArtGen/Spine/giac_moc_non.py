@@ -88,11 +88,15 @@ def _rung(t, t0, bien, tan, hz):
     return bien * math.exp(-r * tan) * math.sin(2 * math.pi * hz * r) if r > 0 else 0.0
 
 
+LA_CUP, LA_CUP_K, LA_CUP_MAX = 165.0, 0.75, 70.0  # lose: lá mào cụp về hướng thế giới LA_CUP (ra sau, hơi xuống), phần quay, tối đa
+
+
 def la_thang_thua(J, dau, la_tt, fps=30):
     """clip win / lose (2026-12-04, thang_thua/DAC_TA.md, giac_moc_tt.py): bốn lá mào dạng 1 nằm trên đầu nên tự viết lại khoá xoay
     của chúng trong hai clip này (clip khác giữ đung đưa A.sway).
-    - lose: đầu cúi ~100° làm lá chĩa thẳng tới trước, nên lá gục xuống theo trọng lực (đích hướng thế giới −45°, tối đa 50°),
-      gục thêm lúc thở ra, nhích lên lúc hít (nhịp thở như l_tho của giac_moc_clip.py), đung đưa còn một nửa;
+    - lose: đầu chỉ cúi vừa (~−27°, giac_moc_clip.py L_DAU; 2026-12-05 thay bản đầu cúi ~100° bị chê "dị tật"): lá mào CỤP RA SAU dọc
+      gáy như tai cụp (quay LA_CUP_K về hướng thế giới LA_CUP, tối đa LA_CUP_MAX), không đổ tới trước che mặt; cụp thêm lúc thở ra,
+      dựng lên chút lúc hít (nhịp thở như l_tho của giac_moc_clip.py), đung đưa còn một nửa;
     - win: rung bật tắt dần sau cú dậm (sự kiện cham_dat) và cú hất sừng (trước gam), trễ theo lắc đầu khoe sừng, hết rung trước
       khung cuối (khung đầu, cuối = khung 0 idle)."""
     if not any(an["name"] in ("win", "lose") for an in J["anims"]):
@@ -120,9 +124,9 @@ def la_thang_thua(J, dau, la_tt, fps=30):
             n = max(1, round(d / (1.7 + 0.2 * pha)))
             sw = [4.5 * math.sin(2 * math.pi * (t / (d / n) + pha)) for t in ts]
             if an["name"] == "lose":
-                ru = min(0.0, max(-65.0, 0.9 * (((-70.0 - (huong + dl)) + 180) % 360 - 180)))
-                print(f"  lá {k}: hướng idle {huong:.0f}°, đầu lose lệch {dl:.0f}°, rũ {ru:.0f}°")
-                v = [ru - 7.0 * max(0.0, -_cong(tho, (t - 0.06 - 0.04 * k) % d)) + 3.0 * max(0.0, _cong(tho, (t - 0.06 - 0.04 * k) % d))
+                ru = max(0.0, min(LA_CUP_MAX, LA_CUP_K * (((LA_CUP - (huong + dl)) + 180) % 360 - 180)))
+                print(f"  lá {k}: hướng idle {huong:.0f}°, đầu lose lệch {dl:.0f}°, cụp ra sau {ru:.0f}° → {huong + dl + ru:.0f}°")
+                v = [ru + 7.0 * max(0.0, -_cong(tho, (t - 0.06 - 0.04 * k) % d)) - 3.0 * max(0.0, _cong(tho, (t - 0.06 - 0.04 * k) % d))
                      + 0.5 * s for t, s in zip(ts, sw)]
             else:
                 tr = 0.03 * k
