@@ -80,6 +80,8 @@ namespace PokiClash
             public RectTransform scoreSlot, trayFrame;
             public SketchButton betCycle;
             public UnityEngine.UI.Image betCycleArt;
+            // bản 5 (2026-12-04, Editor/MachineV5Menu): bóng elip trên khay nằm phẳng trên mặt bàn, dưới rương chờ lơ lửng
+            public UnityEngine.UI.Image trayShadow;
             // thanh túi bi (menu "PokiClash/Prefab/Máy bi: thanh túi bi, ô cấp tròn", 2026-11-27, học thanh "10/30" dưới nút thả của Clash of
             // Critters): phần tô trong khung đếm, neo phải = bi / trần túi (BallBag); chữ đếm ghi "bi/trần"
             public RectTransform bagFill;
@@ -497,7 +499,8 @@ namespace PokiClash
         void BindBets()
         {
             var steps = D.Cfg.xSteps;
-            if (steps.Count > p.bets.Length)
+            // bản 2 trở đi: cột nút cược ẩn, viên / tấm cược bấm vòng theo cấu hình (xSteps thêm ×20, ×50 ngày 2026-12-04), nút thiếu không sao
+            if (steps.Count > p.bets.Length && !p.betCycle)
                 Debug.LogWarning($"[Máy bi] Prefab có {p.bets.Length} nút cược, cấu hình có {steps.Count} mức: nướng lại màn Máy bi (ghi đè)");
             xBtns.Clear();
             for (int i = 0; i < p.bets.Length; i++)
@@ -581,8 +584,14 @@ namespace PokiClash
                 p.betCycle.SetColor(Clear);
                 p.betCycle.SetText("×" + x);
                 p.betCycle.Interactable = true;
-                // bản hải trình: mức cược cao nhất là viên men đỏ (pk_v2_cuoc_max, ArtGen/Pachinko/v4/cat_duoi.py); thiếu ảnh thì giữ viên thường
-                if (p.betCycleArt) SetSprite(p.betCycleArt, x == topX && Art("pk_v2_cuoc_max") ? "pk_v2_cuoc_max" : "pk_v2_cuoc");
+                // bản hải trình: mức cược cao nhất là viên men đỏ (pk_v2_cuoc_max, ArtGen/Pachinko/v4/cat_duoi.py); thiếu ảnh thì giữ viên thường.
+                // Bản 5 (2026-12-04): tấm cược nằm phẳng trên mặt bàn điều khiển (pk_v5_cuoc cắt từ bàn, bản men đỏ pk_v5_cuoc_max)
+                if (p.betCycleArt)
+                {
+                    bool v5 = Art("pk_v5_cuoc");
+                    string plain = v5 ? "pk_v5_cuoc" : "pk_v2_cuoc", top = v5 ? "pk_v5_cuoc_max" : "pk_v2_cuoc_max";
+                    SetSprite(p.betCycleArt, x == topX && Art(top) ? top : plain);
+                }
             }
             RefreshBetNote(allowed, idle);
             // thanh đếm bản 2 có icon bi ở đầu: chỉ số; bản cũ: câu đủ
@@ -629,10 +638,18 @@ namespace PokiClash
                 var b = p.tray[i];
                 if (!b || !b.gameObject.activeInHierarchy) continue;
                 var ic = b.GetComponentInChildren<ChestIcon>(true);
-                if (!ic) continue;
+                if (!ic || !ic.gameObject.activeSelf) continue; // bản 5: rương trong nút giấu, rương nhỏ trên khay chạy rig ở dưới
                 // icon khay nướng sẵn trong prefab: gán bậc một lần trong lần chạy này (Kind, ảnh gen không lưu trong prefab)
                 if (!ic.Bound || ic.Kind != TrayKinds[i]) ic.Bind(TrayKinds[i], ic.Rect.sizeDelta.x);
                 ic.PlayRig(idle ? "nhac" : "cho", true, idle ? i * 1.07f : 0);
+            }
+            // rương nhỏ bản 5: rảnh thì rương quý nhất (hàng trước, bên trái) nhắc mở, còn lại đứng thở lệch nhịp
+            int frontFirst = minis.Count(m => m && m.gameObject.activeSelf) >= 4 ? minis.Count(m => m && m.gameObject.activeSelf) / 2 : 0;
+            for (int j = 0; j < minis.Count; j++)
+            {
+                var m = minis[j];
+                if (!m || !m.gameObject.activeSelf) continue;
+                m.PlayRig(idle && j == frontFirst ? "nhac" : "cho", true, j * 0.73f);
             }
         }
 
@@ -1075,14 +1092,20 @@ namespace PokiClash
                     // nằm thẳng trên ván gỗ của khung: bỏ nền giấy của nút, rương vào giữa khung (bù chỗ icon lệch trong nút)
                     b.SetColor(Clear);
                     var ic = b.GetComponentInChildren<ChestIcon>(true);
+                    if (p.trayShadow)
+                    {
+                        CoverTray(b, ic, i);
+                        continue;
+                    }
                     if (ic)
                     {
                         Vector2 off = b.Rect.InverseTransformPoint(ic.Rect.TransformPoint(ic.Rect.rect.center));
                         off -= b.Rect.rect.center;
-                        b.Rect.anchoredPosition = new Vector2(-off.x * b.Rect.localScale.x, 6);
+                        b.Rect.anchoredPosition = new Vector2(-off.x * b.Rect.localScale.x, TrayLift);
                     }
                 }
                 p.trayEmpty.SetActive(first < 0);
+                if (p.trayShadow) TrayMinis();
                 TrayRigs(!Busy);
                 return;
             }
@@ -1102,6 +1125,163 @@ namespace PokiClash
             }
             p.trayEmpty.SetActive(shown == 0);
             TrayRigs(!Busy);
+        }
+
+        // bản 5 (người dùng 2026-12-04: "khi nhận quà thì rương lơ lửng ở trên kiểu 3D"; lượt 2: "phần rương ở trên ô phần quà làm nhỏ đi,
+        // để vài cái vào, nếu vượt quá 5 để 5 cái, nhỏ nhỏ, mờ thôi nhưng đừng mờ quá"): khay nằm phẳng trên mặt bàn, trên khay lơ lửng tối đa
+        // MiniMax rương nhỏ (mỗi rương chờ một cái, quý trước; từ 4 cái xếp hai hàng, hàng sau cao hơn, nhỏ hơn), mờ MiniAlpha, nhấp nhô
+        // lệch nhịp; còn nhiều hơn thì chữ "+n" nhỏ. Nút khay (bậc cao nhất) giấu hình, phủ cả khay để chạm mở như cũ. Bóng elip trên khay
+        // nở theo số rương, co lại, nhạt đi khi rương lên cao; khay trống thì tắt bóng. Ghép thử: ArtGen/Pachinko/v5/xem_v5.py --ban.
+        const float TrayLift = 6;
+        const int MiniMax = 5;
+        const float MiniAlpha = 0.8f, MiniBase = 6, MiniBack = 30, MiniBackScale = 0.88f, MiniBob = 7;
+        readonly List<ChestIcon> minis = new List<ChestIcon>();
+        readonly List<Vector2> miniAt = new List<Vector2>();
+        RectTransform miniBox;
+        TextMeshProUGUI miniMore;
+        Vector2 miniShadow = Vector2.one;
+
+        // nút khay bản 5: giấu rương to và số trong nút; vùng chạm phủ khay_ruong và cả khay bên dưới
+        void CoverTray(SketchButton b, ChestIcon ic, int i)
+        {
+            if (ic && ic.gameObject.activeSelf) ic.gameObject.SetActive(false);
+            if (p.trayCounts[i] && p.trayCounts[i].gameObject.activeSelf) p.trayCounts[i].gameObject.SetActive(false);
+            var parent = b.Rect.parent as RectTransform;
+            if (!parent) return;
+            var pr = parent.rect;
+            float xMin = pr.xMin, xMax = pr.xMax, yMin = pr.yMin, yMax = pr.yMax;
+            if (p.trayFrame)
+            {
+                var c = new Vector3[4];
+                p.trayFrame.GetWorldCorners(c);
+                foreach (var w in c)
+                {
+                    Vector2 l = parent.InverseTransformPoint(w);
+                    xMin = Mathf.Min(xMin, l.x);
+                    xMax = Mathf.Max(xMax, l.x);
+                    yMin = Mathf.Min(yMin, l.y);
+                    yMax = Mathf.Max(yMax, l.y);
+                }
+            }
+            float s = Mathf.Max(1e-3f, b.Rect.localScale.x);
+            b.Rect.anchorMin = b.Rect.anchorMax = b.Rect.pivot = new Vector2(0.5f, 0.5f);
+            b.Rect.anchoredPosition = new Vector2((xMin + xMax) / 2, (yMin + yMax) / 2) - pr.center;
+            b.Rect.sizeDelta = new Vector2(xMax - xMin, yMax - yMin) / s;
+        }
+
+        void TrayMinis()
+        {
+            var host = p.tray != null && p.tray.Length > 0 && p.tray[0] ? p.tray[0].Rect.parent as RectTransform : null;
+            if (!host || !p.trayFrame) return;
+            if (!miniBox)
+            {
+                var go = new GameObject("ruong_nho", typeof(RectTransform), typeof(CanvasGroup));
+                go.layer = host.gameObject.layer;
+                miniBox = (RectTransform)go.transform;
+                miniBox.SetParent(host, false);
+                miniBox.SetAsFirstSibling(); // sau nút khay (vùng chạm), không chặn chạm
+                var cg = go.GetComponent<CanvasGroup>();
+                cg.alpha = MiniAlpha;
+                cg.blocksRaycasts = false;
+                cg.interactable = false;
+            }
+            // hộp trùng khay (tâm = tâm khay), toạ độ rương tính từ tâm khay
+            miniBox.anchorMin = miniBox.anchorMax = miniBox.pivot = new Vector2(0.5f, 0.5f);
+            miniBox.localScale = Vector3.one;
+            miniBox.sizeDelta = p.trayFrame.rect.size;
+            miniBox.position = TrayPoint();
+            var kinds = S.chests.OrderBy(q => Rank(q.kind)).Take(MiniMax).Select(q => Pachinko.FromKey(q.kind)).ToList();
+            int n = kinds.Count;
+            float w = n <= 1 ? 66 : n == 2 ? 60 : n <= 4 ? 56 : 54;
+            int front = n >= 4 ? (n + 1) / 2 : n, back = n - front;
+            miniAt.Clear();
+            // thứ tự vẽ: hàng sau (rương kém hơn) trước, hàng trước sau
+            for (int j = 0; j < n; j++)
+            {
+                bool isBack = j < back;
+                var kind = isBack ? kinds[front + j] : kinds[j - back];
+                if (minis.Count <= j)
+                {
+                    var r = MachineBoard.ChestIcon(miniBox, kind, w);
+                    minis.Add(r ? r.GetComponent<ChestIcon>() : null);
+                }
+                var ic = minis[j];
+                if (!ic) continue;
+                ic.gameObject.SetActive(true);
+                if (ic.Kind != kind || !ic.Bound || !Mathf.Approximately(ic.Rect.sizeDelta.x, w)) ic.Bind(kind, w);
+                ic.transform.SetSiblingIndex(j);
+                float sc = isBack ? MiniBackScale : 1;
+                float h = ic.Rect.sizeDelta.y * sc;
+                var at = isBack
+                    ? new Vector2((j - (back - 1) / 2f) * (w + 6), MiniBase + MiniBack + h / 2)
+                    : new Vector2((j - back - (front - 1) / 2f) * (w + 4), MiniBase + h / 2);
+                var rt = ic.Rect;
+                rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.localScale = Vector3.one * sc;
+                rt.anchoredPosition = at;
+                miniAt.Add(at);
+            }
+            for (int j = n; j < minis.Count; j++)
+                if (minis[j] && minis[j].gameObject.activeSelf)
+                {
+                    minis[j].StopRig();
+                    minis[j].gameObject.SetActive(false);
+                }
+            miniShadow = n <= 1 ? new Vector2(0.65f, 1) : n == 2 ? new Vector2(1.2f, 1) : n == 3 ? new Vector2(1.5f, 1) : new Vector2(1.5f, 1.35f);
+            // còn nhiều rương hơn số hiện: "+n" nhỏ ở góc trên phải đám rương
+            int more = S.chests.Count - n;
+            if (more > 0 && !miniMore && view && view.FloatTextPrefab)
+            {
+                miniMore = Ui.Spawn(view.FloatTextPrefab, miniBox);
+                miniMore.name = "them";
+                miniMore.font = Theme.Title;
+                var ol = Theme.Outlined(Theme.Title, 0.3f);
+                miniMore.fontSharedMaterial = ol ? ol : Theme.Title.material;
+                miniMore.fontSize = 30;
+                miniMore.fontStyle = FontStyles.Normal;
+                miniMore.color = Theme.Hex("#fff3c4");
+                miniMore.alignment = TextAlignmentOptions.Left;
+                miniMore.textWrappingMode = TextWrappingModes.NoWrap;
+                miniMore.raycastTarget = false;
+                var tr = miniMore.rectTransform;
+                tr.anchorMin = tr.anchorMax = new Vector2(0.5f, 0.5f);
+                tr.pivot = new Vector2(0, 0.5f);
+                tr.sizeDelta = new Vector2(80, 40);
+            }
+            if (miniMore)
+            {
+                miniMore.gameObject.SetActive(more > 0);
+                miniMore.text = "+" + more;
+                miniMore.transform.SetAsLastSibling();
+                miniMore.rectTransform.anchoredPosition = new Vector2((front - 1) / 2f * (w + 4) + w * 0.5f - 6, MiniBase + w * 0.84f + 2);
+            }
+        }
+
+        void TrayFloat()
+        {
+            if (!p.trayShadow || p.tray == null) return;
+            bool any = false;
+            foreach (var m in minis)
+                if (m && m.gameObject.activeSelf)
+                {
+                    any = true;
+                    break;
+                }
+            if (p.trayShadow.gameObject.activeSelf != any) p.trayShadow.gameObject.SetActive(any);
+            if (!any) return;
+            for (int j = 0; j < minis.Count && j < miniAt.Count; j++)
+            {
+                var m = minis[j];
+                if (!m || !m.gameObject.activeSelf) continue;
+                float kj = 0.5f + 0.5f * Mathf.Sin(time * 2.3f - j * 1.3f); // lệch nhịp từng rương
+                m.Rect.anchoredPosition = miniAt[j] + new Vector2(0, kj * MiniBob);
+            }
+            float k = 0.5f + 0.5f * Mathf.Sin(time * 2.3f); // 0 thấp nhất, 1 cao nhất
+            float sc = 1 - 0.12f * k;
+            p.trayShadow.rectTransform.localScale = new Vector3(miniShadow.x * sc, miniShadow.y * sc, 1);
+            var c = p.trayShadow.color;
+            c.a = 0.8f - 0.25f * k;
+            p.trayShadow.color = c;
         }
 
         Vector3 TrayPoint() => p.trayFrame ? p.trayFrame.TransformPoint(p.trayFrame.rect.center) : p.trayCol.TransformPoint(new Vector3(0, -100, 0));
@@ -1248,6 +1428,7 @@ namespace PokiClash
             }
             view.Sync(dt, dt * sim, CanDrop() ? x : 0);
             UpdateDomes(dt);
+            TrayFloat();
             AnimateBetNote(dt);
             UpdateBulbs(dt);
             AnimateMilestone(dt);
@@ -1600,6 +1781,8 @@ namespace PokiClash
                     var rewards = Tutorial.FirstChest(S, D) ?? Pachinko.OpenChest(S, D, kind, cx, rng);
                     items.Add(new MachineChestOpen.Item { kind = kind, x = cx, rewards = rewards });
                 }
+                int groups = ChestGroups(S);
+                S.extra[ChestGroupsKey] = groups + 1;
                 SaveNow();
                 RebuildTray();
                 int left = S.chests.Count;
@@ -1607,7 +1790,16 @@ namespace PokiClash
                 int chestExp = items.Sum(it => it.rewards == null ? 0 : it.rewards.Where(r => r.k == RewardKind.Exp).Sum(r => r.n));
                 if (p.expBar && chestExp > 0) p.expBar.Held += chestExp;
                 if (Frame && view.FloatTextPrefab && view.ParticlePrefab && MachineChestOpen.Ready)
-                    yield return MachineChestOpen.Play(Frame, items, left, TrayPoint(), view.FloatTextPrefab, view.ParticlePrefab);
+                {
+                    bool canSkip = (groups >= SkipAfter || S.stats.dropped >= SkipDropped) && (left > 0 || items.Count > 1);
+                    yield return MachineChestOpen.Play(Frame, items, left, TrayPoint(), view.FloatTextPrefab, view.ParticlePrefab, canSkip);
+                    if (MachineChestOpen.Skipped && !leaving)
+                    {
+                        int exp0 = chestExp;
+                        yield return OpenRest(items, !MachineChestOpen.SummaryShown, e => chestExp += e);
+                        if (p.expBar && chestExp > exp0) p.expBar.Held += chestExp - exp0;
+                    }
+                }
                 else
                     foreach (var it in items)
                         yield return ChestBox.Show(Pachinko.ChestName(it.kind) + (it.x > 1 ? $" ×{it.x}" : ""), it.kind, null, it.rewards, Loc.T("Nhận"));
@@ -1628,6 +1820,56 @@ namespace PokiClash
             RefreshUi();
             if (Tutorial.Done(S, Tutorial.Chest))
                 Guide.Note(Tutorial.Copies, null, Loc.T("Bản sao thẻ: nâng cấp Chiêu ở mục Tướng."), 3.6f);
+        }
+
+        // "Bỏ qua" ở màn mở rương (người dùng 2026-12-04: "khi có nhiều rương quá bắt người chơi mở hết không hay, sau khi mở vài lần đầu
+        // nên có nút skip mở rương và show quà luôn"): nút hiện từ nhóm thứ SkipAfter + 1 (đếm cả đời, extra["chestGroups"]); bấm thì mở
+        // hết rương còn lại một lượt (quý trước, không hỏi nâng rương gỗ) và hiện một bảng tổng kết gộp mọi thưởng chưa hiện (nhóm đang mở
+        // nếu chưa tới bảng của nó + phần còn lại). items nhận thêm rương mở ở đây (máy báo trứng theo items); exp: EXP thêm cho thanh.
+        // bản lưu cũ chưa đếm nhóm: đã thả từ SkipDropped bi (stats.dropped) thì coi như đã mở đủ vài lần
+        const int SkipAfter = 3, SkipDropped = 600;
+        const string ChestGroupsKey = "chestGroups";
+
+        static int ChestGroups(SaveData s)
+        {
+            if (s?.extra == null || !s.extra.TryGetValue(ChestGroupsKey, out var o) || o == null) return 0;
+            try
+            {
+                return System.Convert.ToInt32(o);
+            }
+            catch (System.Exception)
+            {
+                return 0;
+            }
+        }
+
+        IEnumerator OpenRest(List<MachineChestOpen.Item> items, bool withGroup, System.Action<int> exp)
+        {
+            var shown = withGroup ? items.SelectMany(it => it.rewards ?? new List<Reward>()).ToList() : new List<Reward>();
+            int count = withGroup ? items.Count : 0;
+            var rest = S.chests.OrderBy(q => Rank(q.kind)).ToList();
+            int restExp = 0;
+            foreach (var c in rest)
+            {
+                S.chests.Remove(c);
+                var kind = Pachinko.FromKey(c.kind);
+                int cx = Mathf.Max(1, c.x);
+                var rewards = Tutorial.FirstChest(S, D) ?? Pachinko.OpenChest(S, D, kind, cx, rng);
+                items.Add(new MachineChestOpen.Item { kind = kind, x = cx, rewards = rewards });
+                if (rewards == null) continue;
+                shown.AddRange(rewards);
+                restExp += rewards.Where(r => r.k == RewardKind.Exp).Sum(r => r.n);
+            }
+            count += rest.Count;
+            if (rest.Count > 0)
+            {
+                S.extra[ChestGroupsKey] = ChestGroups(S) + (rest.Count + 4) / 5;
+                SaveNow();
+                RebuildTray();
+            }
+            exp?.Invoke(restExp);
+            if (shown.Count > 0 && Frame)
+                yield return MachineChestOpen.PlaySummary(Frame, shown, count, view.FloatTextPrefab, view.ParticlePrefab);
         }
 
         // ---------- mốc Huyền thoại ----------

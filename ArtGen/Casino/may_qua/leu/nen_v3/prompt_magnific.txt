@@ -1,0 +1,16 @@
+Magnific gpt-2-6, 9:16, 1k high (95 credit), project PokiWar. 2026-12-04, người dùng (qua ảnh chụp 18:9): "cái bệ chân của slotmachine làm cảm giác con slotmachine đứng lệch gây khó chịu".
+Nền bản 3 = bản 2 bỏ bệ tròn; bệ vẽ thành lớp riêng (be.py) đặt đúng giữa hai chân máy.
+image 1 = ArtGen/Casino/may_qua/leu/nen_v2/tai_ve/nen_leu_tron_mg.png (creation O6qXuNLynm), image 2 = ArtGen/Islands/refs/world_style.png (jUhW3gWLD0).
+
+Image 1 is the current background of a tent scene (portrait 9:16): a plain plum purple tent wall, a scalloped plum valance with gold fringe, four round paper lanterns and bunting with five element flags at the top, a round wooden stage with a red carpet in the lower middle, a wooden counter with a green felt top and two poker-chip discs on the right, a barrel with a sack of marbles and a brass rope post with a red rope on the left, a thin gold strip across the floor and wooden floor planks at the bottom. Image 2 is the drawing style reference.
+
+Redraw image 1 as the same vertical full-screen mobile game background, keeping EXACTLY the same layout, framing and colors, with ONE change: remove the round wooden stage with the red carpet completely. Where the stage was, the plain plum wall continues down to the floor and the wooden floor planks continue, drawn the same way as the floor elsewhere in image 1 (same plank direction and color), with the thin gold strip across the floor kept at the same height.
+Keep everything else exactly where it is:
+- the wooden counter on the right keeps its place and size; its top edge (green felt) stays one perfectly straight horizontal line at the same height (about 59% of the image height from the top), and its front panels with the two chip discs stay the same;
+- the barrel with the sack of marbles and the brass rope post with its red rope stay on the left, same places and sizes, now standing on the floor;
+- the valance, the four lanterns and the bunting with the five element flags stay at the top, same places;
+- the wall stays the same single plain plum purple with soft colored-pencil grain, no stripes, no pattern.
+
+Drawing technique exactly like image 2 and image 1: hand-drawn on paper with a slightly wobbly dark brown ink outline, colored pencil and wax crayon texture, one flat color per area, clean and pretty, not glossy digital painting.
+
+No stage, no platform, no rug, no carpet, no circle on the floor. No people, no characters, no animals, no faces, no slot machine. No text, no letters, no numbers, no logos, no UI. No cast shadows, no drop shadows, no dark gradients or vignette, no glowing halos around the lanterns. Do not blur anything.

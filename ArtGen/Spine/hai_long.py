@@ -1817,6 +1817,8 @@ def rig():
     pc = load_pieces()
     sk, info = build_rig(pc)
     clips = [f(info) for f in CLIPS]
+    import hai_long_tt                      # clip thắng / thua (thang_thua/DAC_TA.md, 2026-12-04)
+    clips += hai_long_tt.them_vao_rig(sk, info, clips, game_info(info, clips)["height"])
     stat = export(sk, clips, pc)
     viewer(clips, stat)
     to_atomik(game_info(info, clips))

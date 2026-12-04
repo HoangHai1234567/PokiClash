@@ -24,8 +24,9 @@ import atomik_dang as A  # noqa: E402
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 RES = os.path.join(ROOT, "Assets", "03 Art", "Heroes", "Resources")
 RA = os.path.join(HERE, "inbox", "rua_lua_non", "rig_" + (os.environ.get("RL_NON") or "chibi"))
+RA = os.environ.get("RL_RA") or RA          # 2026-12-04 clip thắng / thua: dạng 1 dựng ở thư mục riêng (thang_thua/dung/rua_lua_non)
 SRC_A = os.path.join(RA, "rua_lua_non.atomik")
-SRC_B = os.path.join(HERE, "inbox", "rua_lua_1", "rig", "rua_lua_1.atomik")
+SRC_B = os.environ.get("RL_B") or os.path.join(HERE, "inbox", "rua_lua_1", "rig", "rua_lua_1.atomik")   # RL_B: dạng 2 lấy file đang trong game
 SIZE_A, SIZE_B = float(os.environ.get("RL_CO") or 0.78), 1.1   # cỡ dạng 1 (theo hướng: rua_lua_non.HUONG[..]["co"]), dạng 2 trong heroes.json (khối nguu_quyen)
 
 

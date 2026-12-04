@@ -88,6 +88,7 @@ namespace PokiClash.EditorTools
                 done.SetRole(BtnColor.Green);
 
                 root.AddComponent<TeamPickerDialog>().Setup(title, hint, (RectTransform)gridGo.transform, gridLe, done, cell);
+                DarkScreensMenu.Picker(root); // tông tối như popup cửa hàng (2026-12-04)
                 var picker = PrefabUtility.SaveAsPrefabAsset(root, PickerPath).GetComponent<TeamPickerDialog>();
 
                 // gán vào hộp Chuẩn bị trận

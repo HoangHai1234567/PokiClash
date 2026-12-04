@@ -3815,10 +3815,10 @@ RectTransform:
   - {fileID: 197657324294617966}
   m_Father: {fileID: 1497676172435281376}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0}
-  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1080, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &4572326029459105940
 MonoBehaviour:
@@ -3855,6 +3855,7 @@ MonoBehaviour:
   padBottom: 0
   zoomMin: 1
   zoomMax: 1
+  content: {fileID: 2225547846219909817}
 --- !u!1 &9023195825367539595
 GameObject:
   m_ObjectHideFlags: 0

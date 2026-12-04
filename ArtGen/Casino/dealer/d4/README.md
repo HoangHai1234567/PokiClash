@@ -21,6 +21,7 @@ Người dùng: "làm phần roulette đi, làm kĩ, lấy nhân vật đen kia 
 |---|---|
 | `bo_cuc_nen.png` | phác khối bố cục gửi làm ảnh mẫu 1 (lều 1/3 trên, mép bàn + khay chip, nỉ 2/3 dưới) |
 | `nen_leu_xoay_1k.png` → `nen_leu_xoay_2k.jpg` | nền lều nhìn từ ghế người chơi (Magnific GPT 2.6 1k high 95 credit, ảnh mẫu 2 là nền lều Đêm Bài; phóng classic 2k Art 72 credit) |
+| `nen_v2/` | nền bản 2 (2026-12-04, người dùng: nền "rõ quá", làm đơn sắc + mờ nhẹ như Máy Quả): `prompt_magnific.txt` (Magnific GPT 2.6 9:16, 95 credit), `tai_ve/*_tron_mg.png`; `../lam_mo_nen.py rl` đo lệch với nền cũ quanh khay chip (lớp bàn cắt từ nền cũ vẫn dùng), phóng 2k, mờ trên 3,4 / dưới 1,4 px, nhạt 10 %, ghi `nen_2k_mo.jpg` + `Assets/03 Art/Casino/Leu/rl_nen.jpg`; nền cũ cất ở `nen_cu.jpg` |
 | `tach_lop.py` | tách thành `nen_leu_xoay.jpg` + `ban_leu_xoay.png` (thanh gỗ mép bàn + khay + nỉ, đè hông Lão Mực); cung mép bàn đo tay; `tach_lop_xem.jpg` |
 | `ve_banh_xe.py` | vẽ bánh xe bằng mã, đúng hình học của mô phỏng (`RouletteWheel`): `ra/rl_chao.png` (lòng chảo chiếu nghiêng), `rl_vanh_truoc.png` (nửa vành gần, đè lên bi), `rl_mam.png` (mâm 26 ô nhìn từ trên, game xoay + ép dẹt), `rl_truc.png`, `rl_bi.png`, `banh_xe.json`; `xem_banh_xe.png` để soi |
 | `sim/chay.py`, `sim/Harness.cs`, `sim/xem_bi.py` | đo và soi mô phỏng bi ngoài Unity (`stats`, `dump <ô> <hạt giống>` rồi `xem_bi.py [gif]`) |

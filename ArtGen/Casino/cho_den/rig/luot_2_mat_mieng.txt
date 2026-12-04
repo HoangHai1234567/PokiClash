@@ -1,0 +1,36 @@
+IMAGES (attached as references, in this order):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\cho_den\rig\dau_to.png: the crow's head (crop of the rig picture, enlarged 2x). His face: black head, two yellow eyes with black pupils and black eyelids, pale lavender eyebrow and wrinkle lines on the black face, a wide toothy grin (white teeth, lavender lip line) under the eyes, a yellow hooked beak on the right.
+image 2 = C:\Atomik\PokiWar\ArtGen\Casino\cho_den\rig\bo_cuc_mat.png: sheet layout (2:3), a 4 x 4 grid: the two top rows (yellow boxes) are eight pairs of EYES, the two bottom rows (red boxes) are eight MOUTHS. The boxes are not drawn, only positions.
+
+SAVE: C:\Atomik\PokiWar\ArtGen\Casino\cho_den\rig\tai_ve\mat_mieng.png (if the name exists, add _2, _3 ...). Do not edit, move or delete any other file.
+
+Draw a FACE PARTS SHEET for the crow of image 1, for swapping expressions in an animation rig. Plain flat cyan background (#3AD0FF). Each part alone in its grid cell, centered, with cyan around it; parts never touch each other or the cell borders. Draw ONLY the parts: no head, no black face patch around them, no beak, no hat.
+
+All parts at the SAME scale, a little bigger than in image 1 (a pair of eyes about 220 px wide, a mouth about 170 px wide). Same design and colors as image 1: yellow eyes with round black pupils, black eyelids, pale lavender eyebrow lines; mouths with white teeth, pale lavender lip line, dark maroon inside when open.
+
+Rows 1-2: eight pairs of eyes WITH their eyebrows, the head turned the same way as image 1 (right eye slightly smaller):
+1. sly, looking at the viewer (exactly like image 1)
+2. sly, both pupils looking far LEFT, suspicious narrow lids
+3. sly, both pupils looking far RIGHT, suspicious narrow lids
+4. half closed (upper lids down to the middle of the eyes)
+5. fully closed: two thick curved lid lines, no yellow
+6. happy squint: closed upside-down U arcs, brows relaxed
+7. wide open surprise: big round yellow eyes, small pupils, brows raised high
+8. bored, half-lidded flat lids, pupils at the viewer
+
+Rows 3-4: eight mouths (the toothy grin of image 1 and variants; the right end of each mouth fades where the beak would hide it):
+1. closed toothy grin (exactly like image 1)
+2. talking, slightly open: teeth apart, dark inside
+3. talking, open wider: rounder opening, dark inside, top teeth only
+4. big laugh: wide open, dark inside, small pink tongue
+5. one-sided smirk, lips closed, no teeth
+6. small round "oh"
+7. grimace: clenched teeth, corners down
+8. smug tight smile, lips closed, corners up
+
+Drawing technique exactly like image 1: no dark ink outlines, flat colors, colored pencil and wax crayon texture.
+
+Rules:
+- No shadows, no shading, no highlights except one small light dot in each pupil.
+- NO TEXT AT ALL: no letters, no numbers, no labels.
+- Do not draw the boxes of image 2.

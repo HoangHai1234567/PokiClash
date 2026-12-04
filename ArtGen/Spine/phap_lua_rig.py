@@ -702,6 +702,76 @@ def boc(sk, info, fn):
     return fn
 
 
+# ---------------------------------------------------------------- tiện ích clip thắng / thua (2026-12-04)
+def kf(t, keys):
+    """đường cong qua các khoá (giây, giá trị[, "p"]): Hermite, tiếp tuyến theo hai khoá kề (Catmull-Rom), hai đầu và khoá "p" phẳng
+    (dừng hẳn ở khoá đó). Giá trị là số hoặc véc-tơ."""
+    if t <= keys[0][0]:
+        return np.asarray(keys[0][1], float)
+    if t >= keys[-1][0]:
+        return np.asarray(keys[-1][1], float)
+    i = max(j for j in range(len(keys) - 1) if keys[j][0] <= t)
+    (t0, v0), (t1, v1) = keys[i][:2], keys[i + 1][:2]
+    v0, v1 = np.asarray(v0, float), np.asarray(v1, float)
+
+    def tan(j):
+        if j == 0 or j == len(keys) - 1 or (len(keys[j]) > 2 and keys[j][2] == "p"):
+            return 0.0 * v0
+        return (np.asarray(keys[j + 1][1], float) - np.asarray(keys[j - 1][1], float)) / (keys[j + 1][0] - keys[j - 1][0])
+    m0, m1 = tan(i) * (t1 - t0), tan(i + 1) * (t1 - t0)
+    s = (t - t0) / (t1 - t0)
+    return ((2 * s ** 3 - 3 * s ** 2 + 1) * v0 + (s ** 3 - 2 * s ** 2 + s) * m0 + (-2 * s ** 3 + 3 * s ** 2) * v1 + (s ** 3 - s ** 2) * m1)
+
+
+def day_truong(sk):
+    """đáy trượng (điểm đục thấp nhất của hình trượng ở dáng gốc), trong hệ xương bone56."""
+    a = sk.atts["wuqi"][sk._slot("wuqi")["att"]]
+    al = np.asarray(sk.images[a["path"]])[..., 3]
+    w, h = al.shape[1], al.shape[0]
+    ys, xs = np.nonzero(al[::2, ::2] > 128)
+    pts = np.c_[xs * 2 + 1.0, ys * 2 + 1.0]
+    uv = np.asarray(a["uv"], float) * np.array([w, h], float)
+    V = np.asarray(a["V"], float)
+    best = None
+    for t in np.asarray(a["tris"], int).reshape(-1, 3):
+        p0, p1, p2 = uv[t]
+        M = np.array([[p1[0] - p0[0], p2[0] - p0[0]], [p1[1] - p0[1], p2[1] - p0[1]]])
+        if abs(np.linalg.det(M)) < 1e-9:
+            continue
+        lam = np.linalg.solve(M, (pts - p0).T).T
+        ok = (lam[:, 0] >= -1e-6) & (lam[:, 1] >= -1e-6) & (lam.sum(1) <= 1 + 1e-6)
+        if not ok.any():
+            continue
+        q = V[t[0]] + lam[ok][:, :1] * (V[t[1]] - V[t[0]]) + lam[ok][:, 1:2] * (V[t[2]] - V[t[0]])
+        k = int(np.argmin(q[:, 1]))
+        if best is None or q[k, 1] < best[1]:
+            best = q[k]
+    return np.linalg.solve(sk.W0["bone56"], np.array([best[0], best[1], 1.0]))[:2]
+
+
+class KhopDau:
+    """hoà `giay` đầu clip về tư thế khung 0 idle (đã nướng: phần mềm lò xo lưỡi lửa, lửa ngả) để khung đầu clip TRÙNG khung 0 idle;
+    góc đặt cùng vòng với khung đang có (trượng xoay đủ vòng không quay ngược)."""
+
+    def __init__(self, lay, giay=0.25):
+        self.lay, self.giay = lay, giay
+
+    def chay(self, sk, frames, ts, loop, fps):
+        d = self.lay()
+        m = max(1, int(round(self.giay * fps)))
+        for j in range(min(m, len(frames))):
+            P = frames[j]
+            w = 1.0 - hoat.ease(j / m)
+            for b in set(P.t) | set(d.t):
+                pa, pb = P._g(b), list(d.t.get(b, ZERO5))
+                pb[2] += 360.0 * round((pa[2] - pb[2]) / 360.0)
+                for q in range(5):
+                    pa[q] = pa[q] * (1 - w) + pb[q] * w
+            if j == 0:
+                P.alpha.update(d.alpha)
+                P.att.update(d.att)
+
+
 # ---------------------------------------------------------------- clip
 def lam_clip(sk, info):
     out = []
@@ -958,9 +1028,204 @@ def lam_clip(sk, info):
             for sl in sk.slots:
                 P.alpha[sl["name"]] = fa * P.alpha.get(sl["name"], sl["alpha"])
     out.append(Clip("die", D_DIE, die, ev=[(0.8, "tat", ""), (0.75, "nga", "")]))
+
+    # ---- WIN / LOSE (2026-12-04, thang_thua/DAC_TA.md). Thân lơ lửng (váy lửa thay chân), hai bàn tay khói rời thân. Trượng + bốn ngón
+    # cầm cùng bám xương tay bone45 nên mọi xoay / dời trượng đi qua bone45 (ngón và trượng luôn thẳng hàng như idle); cầu lửa đặt lại
+    # vào đầu trượng mỗi khung (lửa luôn bốc lên trời). Chuyển động phụ (áo, khăn, tóc, ngón) = idle của họ dồn nhịp cho vừa clip.
+    DI = CD["idle_01"][0]
+    AN_ID = tuple(TAY2) + tuple(f"bone{i}" for i in range(87, 102))     # bàn tay ẩn suốt idle (tay thứ 2 ở far, tay vuốt trái): bỏ khoá thừa
+    H45 = sk.W0["bone45"][:2, 2].copy()
+    DAY = day_truong(sk)
+
+    def day_tg(P, W=None):
+        W = W if W is not None else sk.the_gioi(P)
+        return (W["bone56"] @ np.array([DAY[0], DAY[1], 1.0]))[:2]
+    DAY0 = day_tg(None, sk.W0)
+    Y_DAT = min(float(DAY0[1]), 0.0) - 3.0           # đáy trượng chạm đất (dạng 2 vốn sát đất, dạng 1 lơ lửng cao hơn đất)
+
+    def cam_truong(P, diem, w=1.0):
+        """dời tay trượng (bone45) theo thế giới cho đáy trượng tới `diem` (w: 0 = để nguyên, 1 = cắm đúng chỗ)."""
+        if w <= 0:
+            return
+        W = sk.the_gioi(P)
+        dich_tg(sk, P, "bone45", (np.asarray(diem, float) - day_tg(P, W)) * w, W)
+
+    def ngon_vuot(P, cuon):
+        """mười đốt vuốt của tay vuốt: cuon > 0 nắm lại, < 0 xoè ra (độ ở đốt gốc; đốt ngọn gấp thêm)."""
+        for i, b in enumerate(NGON_L):
+            P.rot(b, cuon * (1.0 if i % 2 == 0 else 1.25))
+
+    AO_TRAI = ("bone26", "bone27", "bone28", "bone29", "bone30")      # đuôi áo / khăn trái (chĩa trái - xuống)
+    AO_PHAI = ("bone31", "bone36", "bone41", "bone49")               # đuôi áo phải
+    AO_GIUA_T = ("bone32", "bone33", "bone34", "bone35")             # vạt giữa trái (lửa váy)
+    AO_GIUA_P = ("bone37", "bone38", "bone39", "bone40")             # vạt giữa phải (lửa váy)
+
+    def ao_bay(P, t, bung, tre=0.05):
+        """vạt áo, lửa váy bung ra hai bên (bung > 0) / cụp vào (< 0), ngọn trễ và lớn dần."""
+        for chuoi, dau_ in ((AO_TRAI, -1.0), (AO_PHAI, 1.0), (AO_GIUA_T, -0.6), (AO_GIUA_P, 0.6)):
+            for j, b in enumerate(chuoi):
+                v = bung(t - tre * j) if callable(bung) else bung
+                P.rot(b, dau_ * v * (0.55 + 0.3 * j))
+
+    TOC = ((("bone61", "bone62", "bone63", "bone64", "bone65"), 1.0), (("bone66", "bone67", "bone68", "bone69"), 1.0),
+           (("bone57", "bone58", "bone59", "bone60"), -1.0), (("bone70", "bone71"), -1.0))
+
+    def toc_ru(P, k):
+        """tóc khói (dạng 2) / hai búi tóc (dạng 1), khăn vai rũ xuống (k > 0) hay bốc lên (k < 0)."""
+        for chuoi, s_ in TOC:
+            for j, b in enumerate(chuoi):
+                P.rot(b, s_ * k * (9.0 if j == 0 else 5.0))
+        if "toc_tren_x" in sk.bi:
+            P.rot("toc_tren_x", 10.0 * k)
+            P.rot("toc_phai_x", -12.0 * k)
+        for b in ("bone50", "bone51", "bone52"):
+            P.rot(b, 4.0 * k)
+        for b in ("bone53", "bone54", "bone55"):
+            P.rot(b, -4.0 * k)
+
+    def lua_vay(P, k):
+        """lửa dưới váy dài / ngắn: kéo dài các đốt cuối của hai vạt giữa (dọc xương)."""
+        if abs(k - 1) < 1e-4:
+            return
+        for b in ("bone34", "bone35", "bone39", "bone40"):
+            P.scale(b, k, 1.0 + (k - 1) * 0.8)
+
+    # WIN 2,4 s: nén lấy đà → bật bay lên, trượng XOAY một vòng quanh bàn tay, tay vuốt hất lên → giơ trượng thẳng lên trời, cầu lửa và
+    # lửa váy BÙNG to (gam) → nhấc lấy đà rồi chống trượng xuống đất (cham_dat, thân dội) → chống trượng, ngả người ngẩng mặt kiêu, tay
+    # vuốt đưa lên cằm rồi phẩy ra → về idle khung 0. Trượng xoay +360° nên clip không lặp kiểu "loop" của bộ nướng (khép vòng sẽ nội suy
+    # 360 → 0): đầu clip hoà về khung 0 idle (KhopDau), cuối clip do xuat khớp về idle (khop_idle, góc cùng vòng). Game vẫn phát lặp.
+    D_WIN, T_GAM, T_CHAM, T_LAY = 2.4, 0.86, 1.4, 1.28        # T_CHAM, T_LAY: đúng khung 30 / giây
+    K_THAN_Y = [(0.0, 0.0), (0.26, -22.0, "p"), (0.50, 30.0), (0.62, 44.0), (0.86, 36.0), (1.18, 40.0, "p"), (T_LAY, 48.0), (T_CHAM, -12.0),
+                (1.52, -17.0, "p"), (1.78, 13.0), (2.02, 14.0, "p"), (2.40, 0.0)]
+    K_THAN_X = [(0.0, 0.0), (0.26, 6.0, "p"), (0.62, -8.0), (1.18, -6.0, "p"), (T_LAY, -10.0), (T_CHAM, 8.0), (1.80, -14.0, "p"), (2.40, 0.0)]
+    K_NGUC = [(0.0, 0.0), (0.26, -5.0, "p"), (0.55, 6.0), (0.86, 8.0), (1.18, 7.0, "p"), (T_LAY, 9.0), (T_CHAM, -6.0), (1.55, -4.0),
+              (1.82, 10.0), (2.02, 9.0, "p"), (2.40, 0.0)]
+    K_DAU = [(0.0, 0.0), (0.26, -7.0, "p"), (0.55, 4.0), (0.86, 12.0), (1.18, 10.0, "p"), (T_LAY, 12.0), (T_CHAM, -8.0), (1.55, -5.0),
+             (1.84, 17.0), (1.92, 13.0), (2.02, 15.0, "p"), (2.40, 0.0)]
+    # tay trượng: dời thế giới so với idle (trước lúc cắm) + xoay (độ); cắm trượng từ 1,30 (tăng tốc tới lúc chạm, rồi giữ đáy cố định)
+    K_TAY_T = [(0.0, (0.0, 0.0)), (0.26, (16.0, -30.0), "p"), (0.55, (-60.0, 160.0)), (0.82, (-40.0, 222.0)), (0.92, (-36.0, 232.0)),
+               (1.18, (-40.0, 228.0), "p"), (T_LAY, (-44.0, 262.0), "p"), (2.40, (-44.0, 262.0))]
+    K_TAY_R = [(0.0, 0.0), (0.26, 8.0, "p"), (0.55, 175.0), (0.82, 340.0), (0.92, 333.0), (1.18, 337.0, "p"), (T_LAY, 341.0),
+               (T_CHAM, 360.0), (1.66, 355.0), (2.02, 355.0, "p"), (2.40, 360.0)]
+    K_VUOT = [(0.0, (0.0, 0.0)), (0.26, (-45.0, -40.0), "p"), (0.56, (62.0, 140.0)), (T_GAM, (56.0, 152.0)), (1.18, (54.0, 148.0), "p"),
+              (T_CHAM, (12.0, 8.0)), (1.64, (-100.0, -45.0), "p"), (1.80, (-92.0, -40.0)), (1.88, (36.0, 34.0)), (2.02, (40.0, 30.0), "p"),
+              (2.40, (0.0, 0.0))]
+    if NON:     # dạng 1: tay vuốt sát cái mũ trùm to (dạng 2 vươn ra cạnh bờm tóc khói thì ở dạng 1 thành bay lạc khỏi người)
+        K_VUOT = [(0.0, (0.0, 0.0)), (0.26, (-30.0, -20.0), "p"), (0.56, (24.0, 215.0)), (T_GAM, (20.0, 232.0)), (1.18, (18.0, 226.0), "p"),
+                  (T_CHAM, (6.0, 10.0)), (1.64, (-82.0, 34.0), "p"), (1.80, (-76.0, 38.0)), (1.88, (26.0, 62.0)), (2.02, (28.0, 58.0), "p"),
+                  (2.40, (0.0, 0.0))]
+    K_VUOT_R = [(0.0, 0.0), (0.26, 12.0, "p"), (0.56, -16.0), (1.18, -14.0, "p"), (T_CHAM, 0.0), (1.64, 18.0, "p"), (1.80, 22.0),
+                (1.88, -28.0), (2.02, -26.0, "p"), (2.40, 0.0)]
+    K_CUON = [(0.0, 0.0), (0.26, 14.0, "p"), (0.56, -12.0), (1.18, -10.0, "p"), (T_CHAM, 4.0), (1.64, 10.0, "p"), (1.80, 12.0),
+              (1.90, -16.0), (2.02, -14.0, "p"), (2.40, 0.0)]
+    # lửa: cầu (cỡ cả nhóm cầu lửa), lưỡi lửa (dài), lửa váy (dài)
+    K_CAU = [(0.0, 1.0), (0.26, 0.86, "p"), (0.62, 1.05), (T_GAM - 0.04, 1.12), (T_GAM + 0.06, 1.32), (1.18, 1.25, "p"), (T_CHAM, 1.16),
+             (1.60, 1.12, "p"), (2.40, 1.0)]
+    K_LUA = [(0.0, 1.0), (0.26, 0.72, "p"), (0.62, 1.1), (T_GAM - 0.04, 1.2), (T_GAM + 0.07, 1.6), (1.18, 1.45, "p"), (T_CHAM, 1.36),
+             (1.60, 1.3, "p"), (2.40, 1.0)]
+    K_VAY = [(0.0, 1.0), (0.26, 0.88, "p"), (0.62, 1.0), (T_GAM - 0.04, 1.04), (T_GAM + 0.08, 1.16), (1.18, 1.12, "p"), (T_CHAM, 1.08),
+             (1.60, 1.06, "p"), (2.40, 1.0)]
+
+    def win(t, P):
+        dat(P, mau("idle_01", DI * t / D_WIN, lap=True, tru=AN_ID))
+        xg, tr = hien_theo_ho(P, "idle_01", 0.0)
+        P.move("bone", float(kf(t, K_THAN_X)), float(kf(t, K_THAN_Y)))
+        g = bump(t, T_GAM, T_GAM + 0.06, 1.12, 1.2)                              # gồng run lúc giơ trượng
+        P.rot("bone4", float(kf(t, K_NGUC)) + 1.2 * g * math.sin(2 * math.pi * 11 * t))
+        P.rot("bone6", float(kf(t, K_DAU)))
+        dong = bump(t, T_CHAM - 0.01, T_CHAM + 0.02, T_CHAM + 0.06, T_CHAM + 0.28)   # thân / áo dội lúc trượng chạm đất
+        P.scale("bone25", 1.0 + 0.05 * dong, 1.0 - 0.07 * dong)
+        # vạt áo bung khi xoay trượng, cụp lúc nén, rung lúc dội
+        ao_bay(P, t, lambda x: 9.0 * bump(x, 0.30, 0.62, 0.95, 1.35) - 5.0 * bump(x, 0.0, 0.24, 0.30, 0.45)
+               + 6.0 * bump(x, T_CHAM, T_CHAM + 0.05, T_CHAM + 0.1, T_CHAM + 0.4))
+        toc_ru(P, -0.9 * bump(t - 0.06, 0.30, 0.62, 0.95, 1.35) + 0.5 * bump(t, 0.0, 0.24, 0.30, 0.45) + 0.6 * dong)
+        # tay vuốt
+        dich_tg(sk, P, "bone10", kf(t, K_VUOT))
+        P.rot("bone10", float(kf(t, K_VUOT_R)))
+        ngon_vuot(P, float(kf(t, K_CUON)) + 3.0 * g * math.sin(2 * math.pi * 9 * t))
+        # tay trượng: xoay + dời, rồi cắm đáy trượng xuống đất (tăng tốc tới lúc chạm), giữ đáy cố định tới lúc nhấc lên về idle
+        P.rot("bone45", float(kf(t, K_TAY_R)))
+        dich_tg(sk, P, "bone45", kf(t, K_TAY_T))
+        if t > T_LAY:
+            vao = min(1.0, (t - T_LAY) / (T_CHAM - T_LAY)) ** 2
+            ra = em((t - 2.02) / 0.38)
+            dich = np.array([DAY0[0] + 4.0, Y_DAT])
+            if ra > 0:                                       # nhấc trượng: đáy trượng trượt êm về đúng chỗ của idle (tay về 0 theo thân)
+                dich = dich * (1.0 - ra) + day_tg(Pose_ve_idle(P)) * ra
+            cam_truong(P, dich, vao)
+        cau_o_truong(P, xg, tr, co=float(kf(t, K_CAU)))
+        lua_co(P, k_dai=float(kf(t, K_LUA)))
+        lua_vay(P, float(kf(t, K_VAY)))
+        P.scale("tim", 1.0 + 0.6 * (float(kf(t, K_CAU)) - 1.0))
+
+    def Pose_ve_idle(P):
+        """bản sao P, tay trượng bỏ hết dời / xoay riêng của clip (chỉ còn theo thân): chỗ tay trượng về lúc nhấc trượng."""
+        Q = P.copy()
+        g = Q.t.get("bone45")
+        if g is not None:
+            g[0] = g[1] = 0.0
+            g[2] = 360.0 * round(g[2] / 360.0)
+        return Q
+
+    def idle0():
+        if "idle0" not in _KR:
+            _KR["idle0"] = hoat.nuong(sk, [c for c in out if c.ten == "idle"][0])[0]
+        return _KR["idle0"]
+    out.append(Clip("win", D_WIN, win, ev=[(T_GAM, "gam", "cầu lửa + lửa váy bùng to"), (T_CHAM, "cham_dat", "đáy trượng chống xuống đất")]))
+
+    # LOSE 2,8 s, lặp, cả vòng ở dáng xìu: thân sụt thấp, gù, cúi đầu, tóc khói / vạt áo rũ, tay vuốt buông thõng, trượng chống đất xiêu
+    # ra ngoài (tay chỉ còn hờ), cầu lửa co nhỏ lụi, lửa váy ngắn lại. Thở dài (hít lên 0,45 → 1,0, xẹp sâu tới 1,6, lửa phụt tắt bớt),
+    # rồi tay vuốt phủi tro trên áo hai cái (1,9 → 2,5), lửa lụp bụp.
+    D_LOSE = 2.8
+    K_THO = [(0.0, 0.0), (0.45, 0.0, "p"), (1.0, 1.0), (1.62, -1.0), (2.15, 0.0, "p"), (D_LOSE, 0.0)]
+    K_PHUI = [(0.0, (0.0, 0.0)), (1.82, (0.0, 0.0), "p"), (2.08, (-168.0, 52.0), "p"), (2.20, (-178.0, -20.0)), (2.30, (-166.0, 46.0)),
+              (2.42, (-176.0, -24.0)), (2.55, (-150.0, 10.0)), (2.80, (0.0, 0.0))]
+    K_PHUI_R = [(0.0, 0.0), (1.82, 0.0, "p"), (2.08, 34.0, "p"), (2.20, 46.0), (2.30, 34.0), (2.42, 46.0), (2.55, 30.0), (2.80, 0.0)]
+    LUN = -30.0 if NON else -44.0                  # thân sụt (dạng 1 váy lửa ngắn, sát đất hơn)
+
+    def lose(t, P):
+        d = mau("idle_01", DI * t / D_LOSE, lap=True, tru=AN_ID)
+        dat(P, {k: ZERO5 + (v - ZERO5) * 0.5 for k, v in d.items()})        # idle của họ nửa biên độ: còn sống mà không hăng
+        xg, tr = hien_theo_ho(P, "idle_01", 0.0)
+        th = float(kf(t, K_THO))
+        hit, xep = max(th, 0.0), max(-th, 0.0)
+        phui = bump(t, 1.82, 2.08, 2.5, 2.78)
+        rung = 1.5 * math.sin(2 * math.pi * t / D_LOSE * 2)                  # lửng lơ chậm
+        P.move("bone", -10.0, LUN + 18.0 * hit - 20.0 * xep + rung)
+        P.rot("bone4", -10.0 + 5.0 * hit - 4.0 * xep - 2.0 * phui)
+        P.rot("bone6", -17.0 + 8.0 * hit - 7.0 * xep - 5.0 * phui)
+        toc_ru(P, 1.6 - 0.8 * hit + 0.5 * xep)
+        P.scale("bone25", 1.0 + 0.03 * xep, 1.0 - 0.04 * xep + 0.02 * hit)
+        ao_bay(P, t, lambda x: -4.0 - 2.0 * max(-float(kf(x, K_THO)), 0.0), tre=0.08)
+        # tay vuốt buông thõng; phủi tro: đưa vào trước áo, quệt xuống hai cái
+        if NON:
+            # dạng 1 thấp: tay vuốt treo cao hơn, khói cổ tay cuộn ra sau (không thõng xuống dưới đất)
+            dich_tg(sk, P, "bone10", np.array([-20.0, -34.0 + 8.0 * hit]) + kf(t, K_PHUI) * np.array([1.0, 0.6]))
+            for i, b in enumerate(("bone21", "bone22", "bone23")):
+                P.rot(b, (10.0 + 4.0 * i) * (1.0 + 0.8 * phui))
+        else:
+            dich_tg(sk, P, "bone10", np.array([-44.0, -168.0 + 10.0 * hit]) + kf(t, K_PHUI))
+        P.rot("bone10", -26.0 + float(kf(t, K_PHUI_R)) + (36.0 * phui if NON else 0.0))
+        ngon_vuot(P, 9.0 - 14.0 * phui)
+        # trượng: chống đất, xiêu ra ngoài; thân lên xuống thì tay hờ trượt theo (trượng nghiêng quanh đáy)
+        P.rot("bone45", 11.0 - 3.0 * hit + 2.0 * xep)
+        dich_tg(sk, P, "bone45", (22.0, -30.0))
+        cam_truong(P, (DAY0[0] + 34.0, Y_DAT))
+        sp = 0.06 * math.sin(2 * math.pi * 4.0 * t) * bump(t, 0.1, 0.25, 0.45, 0.65) \
+            + 0.07 * math.sin(2 * math.pi * 4.0 * t) * bump(t, 1.45, 1.6, 1.85, 2.05)    # lửa lụp bụp
+        cau_o_truong(P, xg, tr, co=0.8 + 0.06 * hit - 0.06 * xep)
+        lua_co(P, k_dai=max(0.2, 0.46 + 0.22 * hit - 0.18 * xep + sp), k_rong=0.78)
+        lua_vay(P, 0.8 + 0.05 * hit - 0.06 * xep)
+        P.scale("tim", 0.62 + 0.1 * hit - 0.1 * xep)
+    out.append(Clip("lose", D_LOSE, lose, loop=True))
+
     for c in out:
-        if c.ten in ("idle", "hit", "attack", "cast", "skill", "appear"):
+        if c.ten in ("idle", "hit", "attack", "cast", "skill", "appear", "win", "lose"):
             c.mem = [LuaNga(info)] + [LoXo(n, k=(170, 120, 85), damp=0.5, maxang=16.0) for n in lua.values()]
+        if c.ten in ("win", "lose"):          # lò xo lưỡi lửa cứng hơn: trượng xoay nhanh, lửa co giãn mạnh (lò xo mềm lật dấu, giật)
+            c.mem = [LuaNga(info)] + [LoXo(n, k=(420, 320, 240), damp=0.75, maxang=10.0) for n in lua.values()]
+        if c.ten == "win":
+            c.mem.append(KhopDau(idle0, 0.25))
     return out
 
 

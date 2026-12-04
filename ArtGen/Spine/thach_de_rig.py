@@ -39,7 +39,7 @@ BASE2 = os.path.join(HERE, "inbox", f"{CODE}_1")              # dạng 2: mảnh
 BASE = os.path.join(HERE, "inbox", TEN)
 MANH = os.path.join(BASE2, "manh")
 MANH_NON = os.path.join(HERE, "inbox", f"{CODE}_non", "manh")
-RA = os.path.join(BASE, "rig")
+RA = os.environ.get("TD_RA") or os.path.join(BASE, "rig")     # TD_RA: thư mục đầu ra riêng (2026-12-04, clip thắng / thua dựng vào thang_thua/dung/)
 
 
 def p_anh(a):
@@ -855,8 +855,191 @@ def lam_clip(sk, info):
             if s_["name"] != "dat_cat":
                 P.alpha[s_["name"]] = a * P.alpha.get(s_["name"], s_["alpha"])
     out.append(Clip("die", D_DI + TAN, f_die))
+    out += clip_thang_thua(sk, info, dict(tron=tron, dat_dang=dat_dang, dich_tg=dich_tg, dat_tg=dat_tg, ha=ha, ve_bk=ve_bk, ve_tam=ve_tam,
+                                          ve_quay=ve_quay, GAI=GAI, G0_TO=G0_TO, G0_NHO=G0_NHO))
     thu = {c.ten: c for c in out}
-    return [thu[n] for n in ("appear", "idle", "walk", "attack", "cast", "skill", "hit", "die")]
+    return [thu[n] for n in ("appear", "idle", "walk", "attack", "cast", "skill", "hit", "die", "win", "lose")]
+
+
+def clip_thang_thua(sk, info, h):
+    """clip thắng / thua (2026-12-04, thang_thua/DAC_TA.md): đứng tại chỗ, lặp liền; win khung đầu = khung cuối = khung 0 idle, lose lặp
+    quanh dáng xìu (game trộn 0,4 s từ dáng đang đứng sang). Dựng trên khung 0 idle của họ + dời / xoay / co giãn của mình.
+    - win "gọi mặt trời": nén lấy đà, bay bổng lên, hai bàn tay xoè ngửa giơ cao quá đầu thành chữ V, ngửa mặt gầm (`gam`); gai / mảnh vỏ
+      lưng bứt khỏi vành xoè ra rung lách cách, quỹ đạo vệ tinh bung rộng và quay thêm một vòng nhanh; hai nắm đấm nện xuống đất hai bên
+      cùng lúc đáp (`cham_dat`), thân nén; ưỡn ngực ngẩng mặt tự hào (gai xoè nhẹ lần nữa), về idle. Dạng 1 nhẹ hơn: bật cao hơn, nhanh hơn,
+      nảy thêm một nhịp nhỏ (`cham_dat` lần hai).
+    - lose: cúi gập, lõi sụp xuống trên hông, đầu gục, gai / mảnh vỏ lưng lún vào vành và rũ ngả ra hai bên, quỹ đạo vệ tinh tụt xuống
+      quanh bụng, thu hẹp; một tiếng thở dài (phồng, ngẩng lên rồi xẹp sâu, hé miệng), run nhẹ, lắc đầu ngán ngẩm (dạng 1: sụt sịt).
+    Vệ tinh quay thêm đúng 360° rồi trừ lại 360° ở một khung (cùng hình): khung cuối trùng khung 0 nên dong_vong không quay ngược; thanh_khoa
+    mở vòng góc nên khoá liền. Nửa gần / xa của vệ tinh vẫn theo clip aura (lệch lớp trong lúc quay nhanh, như skill)."""
+    tron, dat_dang, dich_tg, dat_tg = h["tron"], h["dat_dang"], h["dich_tg"], h["dat_tg"]
+    ve_bk, ve_tam, ve_quay, GAI = h["ve_bk"], h["ve_tam"], h["ve_quay"], h["GAI"]
+    cv, rung, bao = hoat.cv, hoat.rung, hoat.bao
+    cao, R = info["cao"], info["R"]
+    ve = soi.Ve(sk)
+    slot0 = {s["name"]: s for s in sk.slots}
+    # há gầm: dạng 2 xoay hàm quá ~0,45 HA thì lòng miệng lòi thành mảng nâu ở mép phải đầu (cả cast / appear cũ cũng vậy): xoay một nửa,
+    # hạ hàm 12 đơn vị (gốc hàm vẫn nấp sau má, nanh); dạng 1 (đầu non) há trọn HA không lòi
+    GAM = (1.0, 0.0) if NON else (0.5, -12.0)
+
+    def gam(P, u):
+        if abs(u) > 1e-4:
+            P.rot("ham", -HA * GAM[0] * u)
+            if GAM[1]:
+                P.move("ham", 0.0, GAM[1] * u)
+    TAY = {"bone10": [nm for nm in slot0 if nm.split("@")[0] in ("P_R_xiaobi06", "P_R_shouzhi02", "P_R_shouzhi03", "P_R_shouzhi04",
+                                                                   "P_R_shouzhi05", "tay_xoe_to")],
+           "bone18": [nm for nm in slot0 if nm.split("@")[0] in ("P_L_xiaobi05", "P_L_shouzh02", "P_L_shouzh03", "P_L_shouzh04",
+                                                                   "P_L_shouzh05", "tay_xoe_nho")]}
+
+    def day_tay(P, W, sls):
+        """đáy (y thế giới nhỏ nhất) của các hình đang hiện trong một bàn tay (nắm đấm + đốt, hoặc bàn tay xoè)."""
+        y = 1e9
+        for nm in sls:
+            an = P.att.get(nm, slot0[nm]["att"])
+            if an is None or P.alpha.get(nm, slot0[nm]["alpha"]) < 0.01:
+                continue
+            pre = ve._prep(nm, an, sk.atts[nm][an])
+            M = W[pre["bone"]]
+            y = min(y, float((pre["loc"] @ M[:2, :2].T + M[:2, 2])[:, 1].min()))
+        return y
+    P0 = Pose()
+    dat_dang(P0, "idle_01", 0.0)
+    W0 = sk.the_gioi(P0)
+    DAY0 = {xb: day_tay(P0, W0, sls) for xb, sls in TAY.items()}       # nắm đấm chạm đất ở khung 0 idle
+    DAU = [nm for nm in slot0 if nm.split("@")[0] in ("P_tou1", "ham", "nanh_1", "nanh_2")]
+    DAT0 = ve.bao(P0)[1]                                               # đất = đáy hình ở khung 0 idle
+
+    def giu_dat(P, W, ep=0.0):
+        """nắm đấm không lún dưới đất; ep (0..1): kéo nắm đấm đang lơ lửng xuống chạm đất (nện, chống)."""
+        for xb, sls in TAY.items():
+            dy = DAY0[xb] - day_tay(P, W, sls)
+            if dy > 0 or ep > 0:
+                dich_tg(P, xb, 0.0, dy if dy > 0 else ep * dy, W)
+
+    def gai_dat(P, W, nhac, nga, rr=0.0):
+        """gai / mảnh vỏ lưng: nhac(i) (× R) bứt khỏi vành theo bán kính (âm: lún vào); nga(i) độ ngả ra phía bên của nó (gai bên lưng
+        ngả về sau, gai bên mặt ngả về trước: xoè / rũ); rr rung lách cách (gai kề ngược dấu)."""
+        for i, g in GAI.items():
+            g0 = float(LUNG_GOC[i])
+            x = W[g["bone"]][:2, 0]
+            x = x / (np.hypot(*x) or 1.0)
+            n_ = nhac(i)
+            if abs(n_) > 1e-5:
+                dich_tg(P, g["bone"], *(R * n_ * x), W)
+            a = nga(i) * (1.0 if g0 >= 90.0 else -1.0) + 2.5 * rr * (1 if i % 2 else -1)
+            if abs(a) > 1e-4:
+                P.rot(g["bone"], a)
+
+    # ---------------- win
+    if NON:
+        D_W, T_NEN, T_BAT, T_LEN, T_GAMW, T_XUONG, T_CHAM, T_UON = 2.40, 0.22, 0.30, 0.56, 0.46, 1.08, 1.36, 1.92
+        NANG_W, NAY_W, T_CHAM2 = 0.13, 0.035, 1.62
+    else:
+        D_W, T_NEN, T_BAT, T_LEN, T_GAMW, T_XUONG, T_CHAM, T_UON = 2.60, 0.30, 0.40, 0.78, 0.64, 1.32, 1.66, 2.10
+        NANG_W, NAY_W, T_CHAM2 = 0.075, 0.0, None
+    T_QUAY = T_CHAM + 0.15                            # vệ tinh quay thêm đủ một vòng tới đây
+    GIO = {"bone10": ("bone96", (-1.40, 1.95)), "bone18": ("bone102", (1.30, 1.90))}   # chỗ hai bàn tay khi giơ: (x, y) × R quanh tâm lõi
+
+    def f_win(t, P):
+        w_lay = cv(t, [(0, 0), (T_NEN, 1, "io"), (T_LEN - 0.1, 0, "io")])
+        # tay bổ xuống: chậm dần vào rồi một đoạn thẳng nhanh (không dồn cả quãng vào một hai khung như ease "in" bậc ba)
+        w_goi = cv(t, [(0, 0), (T_NEN - 0.04, 0), (T_LEN, 1, "out"), (T_XUONG, 1), (T_CHAM - 0.02 - 0.45 * (T_CHAM - T_XUONG), 0.72, "in"),
+                       (T_CHAM - 0.02, 0, "lin")])
+        # lòng bàn tay ngửa: xoay dần (pw) và về 0 đúng lúc đổi hình nắm đấm ↔ bàn tay xoè (không giật góc khi đổi hình)
+        pw = w_goi * cv(t, [(0, 0), (T_NEN + 0.14, 0), (T_NEN + 0.30, 1, "io"), (T_XUONG - 0.02, 1), (T_XUONG + 0.12, 0, "io")])
+        w_nen = 0.2 * cv(t, [(0, 0), (T_XUONG + 0.06, 0), (T_CHAM - 0.02, 1, "in"), (T_CHAM + 0.2, 1), (T_UON + 0.1, 0, "io")])
+        xoe = 1.0 if T_NEN + 0.14 <= t < T_XUONG + 0.12 else 0.0
+        # thân: khung 0 idle; nện = chút thế đã nện của skill_03 (bỏ cú nhảy của họ: bone3). Nén tự làm (lõi lún, tay khép), không lấy thế
+        # nhún của họ: chân phải dạng 1 lún dưới đất, nắm đấm nhỏ xoay lệch đốt 40°
+        tron(P, [("idle_01", 0.0, 1.0 - w_nen), ("skill_03", 0.72, w_nen, ("bone3",))], xoe=(xoe, xoe))
+        Q = Pose()                                    # thứ tự vẽ / độ đậm luôn theo khung 0 idle (thế nhún của họ đưa đầu ra sau vai: nhảy lớp)
+        dat_dang(Q, "idle_01", 0.0, xoe=(xoe, xoe))
+        P.alpha.update(Q.alpha)
+        rr = rung(t, T_GAMW, T_XUONG - 0.12)
+        P.rot("bone5", cv(t, [(0, 0), (T_NEN, -5, "io"), (T_LEN, 9, "out"), (T_XUONG, 7), (T_CHAM, -6, "in"), (T_CHAM + 0.14, -5),
+                              (T_UON, 10, "io"), (D_W - 0.32, 7), (D_W, 0, "io")]) + 0.8 * rr)
+        P.rot("bone6", cv(t, [(0, 0), (T_NEN, -8, "io"), (T_LEN, 24, "out"), (T_XUONG, 20), (T_CHAM, -6, "in"), (T_CHAM + 0.16, -4),
+                              (T_UON, 18, "io"), (D_W - 0.32, 14), (D_W, 0, "io")]) + 1.2 * rr)
+        gam(P, cv(t, [(0, 0), (T_GAMW - 0.12, 0), (T_GAMW, 1.0, "out"), (T_XUONG - 0.12, 0.9), (T_XUONG + 0.06, 0.0, "io"), (T_CHAM, 0.0),
+                     (T_CHAM + 0.06, 0.3, "out"), (T_CHAM + 0.32, 0.0, "io")]) + 0.04 * rr)
+        k1 = cv(t, [(0, 0), (T_NEN, 1, "io"), (T_BAT + 0.06, -0.7, "out"), (T_LEN + 0.1, 0, "io")])        # nén / giãn lúc bật
+        k2 = cv(t, [(0, 0), (T_CHAM - 0.01, 0), (T_CHAM + 0.04, 1, "out"), (T_CHAM + 0.32, 0, "io")])     # nén lúc đáp
+        k3 = cv(t, [(0, 0), (T_CHAM + 0.2, 0), (T_UON, 1, "io"), (D_W - 0.32, 0.8), (D_W, 0, "io")])      # ưỡn ngực
+        s_ = 1 + 0.06 * k3
+        P.scale("bone5", s_ * (1 + 0.05 * k1 + 0.08 * k2), s_ * (1 - 0.05 * k1 - 0.08 * k2))
+        nang = NANG_W * cao * cv(t, [(0, 0), (T_BAT, 0), (T_LEN, 1, "out"), (T_XUONG, 0.85, "io"), (T_CHAM, 0, "in")])
+        nang += 0.012 * cao * math.sin(2 * math.pi * (t - T_LEN) / 0.62) * bao(t, T_LEN, T_XUONG, 0.15, 0.2)
+        if T_CHAM2:                                   # nảy thêm một nhịp nhỏ
+            nang += NAY_W * cao * math.sin(math.pi * min(1.0, max(0.0, (t - T_CHAM - 0.04) / (T_CHAM2 - T_CHAM - 0.04))))
+        W = sk.the_gioi(P)
+        dich_tg(P, "all", 0.0, nang, W)
+        if w_lay > 0:
+            dich_tg(P, "bone4", 0.0, -0.035 * cao * w_lay, W)
+            dich_tg(P, "bone10", 0.03 * cao * w_lay, 0.0, W)
+            dich_tg(P, "bone18", -0.03 * cao * w_lay, 0.0, W)
+        W = sk.the_gioi(P)
+        if w_goi > 0:                                 # hai bàn tay giơ cao quá đầu (chữ V), nâng nhịp theo nhịp bồng bềnh
+            c = W["tam"][:2, 2]
+            nh = 0.04 * math.sin(2 * math.pi * (t - T_LEN) / 0.62) * bao(t, T_LEN, T_XUONG, 0.15, 0.2)
+            for xb, (xh, (gx, gy)) in GIO.items():
+                d = c + R * np.array([gx, gy + nh]) - W[xh][:2, 2]
+                dich_tg(P, xb, w_goi * d[0], w_goi * d[1], W)
+            W = sk.the_gioi(P)
+        if xoe and pw > 0:                            # lòng bàn tay ngửa, chếch ra ngoài
+            for xh, dich in (("bone96", h["G0_TO"] + 30.0), ("bone102", h["G0_NHO"] - 30.0)):
+                tu = khung.goc_mat(W[xh])
+                dat_tg(P, xh, ang=tu + pw * ((dich - tu + 180.0) % 360.0 - 180.0), W=W)
+            W = sk.the_gioi(P)
+        giu_dat(P, W, cv(t, [(0, 0), (T_CHAM - 0.06, 0), (T_CHAM, 1, "in"), (T_CHAM + 0.2, 1), (T_UON, 0, "io")]))
+        W = sk.the_gioi(P)
+        bk = lambda tt: cv(tt, [(0, 0), (T_NEN, -0.3, "io"), (T_GAMW - 0.06, 0.0), (T_GAMW + 0.12, 1, "out"), (T_XUONG, 0.85),  # noqa: E731
+                                (T_CHAM, 0.05, "in"), (T_CHAM + 0.1, 0.45, "out"), (T_CHAM + 0.3, 0.1, "io"), (T_UON, 0.35, "io"),
+                                (D_W - 0.3, 0.25), (D_W - 0.05, 0.0, "io")])
+        gai_dat(P, W, lambda i: 0.17 * bk(t - 0.014 * (9 - i)), lambda i: 0.12 * abs(LUNG_GOC[i] - 90.0) * bk(t - 0.014 * (9 - i)), rr)
+        ve_bk(P, cv(t, [(0, 1), (T_NEN, 0.8, "io"), (T_GAMW - 0.04, 0.9), (T_GAMW + 0.2, 1.45, "out"), (T_XUONG, 1.4), (T_CHAM, 0.95, "in"),
+                        (T_CHAM + 0.12, 1.2, "out"), (T_CHAM + 0.3, 1.0, "io"), (T_UON, 1.15, "io"), (D_W - 0.3, 1.1), (D_W, 1.0, "io")]))
+        d = 360.0 * cv(t, [(0, 0), (T_GAMW - 0.1, 0), (T_QUAY, 1, "io")])
+        ve_quay(P, d - (360.0 if t >= T_QUAY + 0.05 else 0.0))
+    ev_w = [(T_GAMW, "gam", ""), (T_CHAM, "cham_dat", "")] + ([(T_CHAM2, "cham_dat", "")] if T_CHAM2 else [])
+
+    # ---------------- lose
+    D_L = 2.80 if NON else 3.00
+    T_HIT, T_DINH, T_THO, T_DAY = 0.30, 0.90, 1.05, 1.75    # bắt đầu hít, hít đầy, bắt đầu thở ra, xẹp sâu nhất
+    GUC = (-10.0, -18.0, -0.05, -0.015) if NON else (-13.0, -30.0, -0.06, -0.04)    # cúi lõi, gục đầu (độ); lõi, đầu tụt (× chiều cao)
+
+    def f_lose(t, P):
+        dat_dang(P, "idle_01", 0.0)
+        hit = cv(t, [(0, 0), (T_HIT, 0), (T_DINH, 1, "io"), (T_THO, 1), (T_DAY, -1, "io"), (T_DAY + 0.45, 0, "io"), (D_L, 0)])
+        hp, hn = max(hit, 0.0), max(-hit, 0.0)       # hít vào / thở ra
+        lac = 3.5 * math.sin(2 * math.pi * (t - (T_DAY + 0.25)) / 0.42) * bao(t, T_DAY + 0.25, D_L - 0.15, 0.15, 0.25)   # lắc đầu ngán ngẩm
+        sit = 0.0
+        if NON:                                       # sụt sịt: hai lần hít mũi khẽ (ngẩng giật nhẹ) thay cho lắc đầu
+            lac = 0.0
+            sit = sum(bao(t, t0, t0 + 0.16, 0.05, 0.11) for t0 in (T_DAY + 0.35, T_DAY + 0.6))
+        run = 0.5 * rung(t, T_DAY + 0.05, T_DAY + 0.45)
+        P.rot("bone5", GUC[0] + 6.0 * hp - 3.0 * hn + run + 1.5 * sit)
+        P.rot("bone6", GUC[1] + 12.0 * hp - 6.0 * hn + lac + 5.0 * sit)
+        P.scale("bone5", 1.03 + 0.04 * hp - 0.01 * hn, 0.94 + 0.08 * hp - 0.03 * hn + 0.015 * sit)
+        W = sk.the_gioi(P)
+        dich_tg(P, "bone4", 0.0, (GUC[2] + 0.045 * hp - 0.02 * hn) * cao, W)
+        dich_tg(P, "bone6", 0.0, (GUC[3] + 0.025 * hp - 0.01 * hn) * cao, W)
+        gam(P, 0.35 * bao(t, T_THO + 0.02, T_THO + 0.55, 0.12, 0.2))          # hé miệng khi thở hắt ra
+        W = sk.the_gioi(P)
+        dy = DAT0 + 0.01 * cao - day_tay(P, W, DAU)                         # cằm gục tì đất, không lún (đầu non to)
+        if dy > 0:
+            dich_tg(P, "bone6", 0.0, dy, W)
+        W = sk.the_gioi(P)
+        dich_tg(P, "bone10", -0.03 * cao, 0.0, W)                           # hai nắm đấm buông thõng, tì đất, hơi bè ra
+        dich_tg(P, "bone18", 0.025 * cao, 0.0, W)
+        W = sk.the_gioi(P)
+        giu_dat(P, W, 1.0)
+        W = sk.the_gioi(P)
+        gai_dat(P, W, lambda i: -0.05 + 0.02 * hp,
+                lambda i: (34.0 - 10.0 * hp + 6.0 * hn) * (0.45 + 0.55 * abs(LUNG_GOC[i] - 90.0) / 62.0))
+        ve_tam(P, 0.0, (-0.8 + 0.2 * hp - 0.1 * hn) * R)
+        ve_bk(P, 0.72 + 0.06 * hp - 0.06 * hn)
+    return [Clip("win", D_W, f_win, loop=True, ev=ev_w), Clip("lose", D_L, f_lose, loop=True)]
 
 
 def them_bay(sk, info):

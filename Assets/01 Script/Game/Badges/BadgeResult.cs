@@ -41,13 +41,13 @@ namespace PokiClash
                 rw = Badges.Win(s, d, badge.zone, badge.tier, badge.i, Badges.Grade(cfg, b), rng);
             }
             App.Save.Save();
-            App.Audio.Play(win ? "win" : "lose");
-            Haptics.Play(win ? Haptic.Win : Haptic.Lose);
+            // tiếng và rung thắng / thua do đoạn kết trên sân lo (BattleOutro, chạy trước hộp này)
 
             int n = Badges.Count(cfg, badge.tier);
             var m = App.Modals.Open(resultPrefab, mandatory: true);
             m.Show(win, Loc.F("Đền · {0} · {1} {2}/{3}", Elements.Name(badge.zone), Badges.TierName(cfg, badge.tier), badge.i, n), 38,
                 Loc.F("{0} hiệp · gây {1} sát thương", b.round, b.dmgDealt[0]));
+            m.Team(team, win);
             if (rw != null)
             {
                 bool better = rw.stars > rw.oldStars;

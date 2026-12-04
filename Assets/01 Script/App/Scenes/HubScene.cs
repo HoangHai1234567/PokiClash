@@ -11,6 +11,7 @@
 // "PokiClash/Prefab/Sảnh và đảo/Đảo sảnh: ghép ảnh, kéo, mây viền".
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using PokiClash.Core;
 using PokiClash.UI;
@@ -511,13 +512,19 @@ namespace PokiClash
         }
 
         // bảng tên đảo né cột thẻ công trình, hàng nút đáy (LobbyDock) và mép màn khi kéo bản đồ (soát UI 2026-11-23); giao diện sảnh
-        // chung đang ẩn thì chỉ né mép màn
+        // chung đang ẩn thì chỉ né mép màn. 2026-12-04 (máy tính bảng): né cả banner người chơi và cột ưu đãi trái; điểm ảnh mỗi đơn vị
+        // canvas lấy theo cách khớp của PokiCanvas (màn rộng hơn 9:16 khớp chiều cao: Screen.width / 1080 làm lề, thanh trên lệch to)
+        readonly List<Rect> blocks = new List<Rect>();
+        HubShop shopCol;
+        bool shopLooked;
+
         void LateUpdate()
         {
             if (zones == null || zones.Length == 0) return;
-            float k = Screen.width / PokiCanvas.RefW, edge = 14 * k;
+            float k = Mathf.Min(Screen.width / PokiCanvas.RefW, Screen.height / PokiCanvas.RefH), edge = 14 * k;
             float bottomY = edge, topY = Screen.height - (SceneRoot.BarHeight + 10) * k;
             var block = new Rect();
+            blocks.Clear();
             var dock = LobbyDock.I;
             if (dock && dock.Visible)
             {
@@ -534,11 +541,36 @@ namespace PokiClash
                         block = any ? Rect.MinMaxRect(Mathf.Min(block.xMin, r.xMin), Mathf.Min(block.yMin, r.yMin), Mathf.Max(block.xMax, r.xMax), Mathf.Max(block.yMax, r.yMax)) : r;
                         any = true;
                     }
-                if (any) block = Rect.MinMaxRect(block.xMin - 10 * k, block.yMin - 10 * k, Screen.width, block.yMax + 10 * k);
+                if (any) blocks.Add(Rect.MinMaxRect(block.xMin - 10 * k, block.yMin - 10 * k, Screen.width, block.yMax + 10 * k));
+                // banner người chơi (dưới thanh EXP, góc trên trái): phủ từ mép trái màn
+                var banner = App.Bars ? App.Bars.Banner : null;
+                if (banner && banner.gameObject.activeInHierarchy)
+                {
+                    var r = ScreenRect(banner);
+                    blocks.Add(Rect.MinMaxRect(0, r.yMin - 10 * k, r.xMax + 10 * k, Screen.height));
+                }
+                // cột ưu đãi trái (HubShop, ô AFK ...): các ô đang hiện
+                if (!shopLooked)
+                {
+                    shopLooked = true;
+                    shopCol = FindAnyObjectByType<HubShop>(FindObjectsInactive.Include);
+                }
+                if (shopCol && shopCol.isActiveAndEnabled)
+                {
+                    bool anyS = false;
+                    var col = new Rect();
+                    foreach (var b in shopCol.GetComponentsInChildren<SketchButton>())
+                    {
+                        var r = ScreenRect((RectTransform)b.transform);
+                        col = anyS ? Rect.MinMaxRect(Mathf.Min(col.xMin, r.xMin), Mathf.Min(col.yMin, r.yMin), Mathf.Max(col.xMax, r.xMax), Mathf.Max(col.yMax, r.yMax)) : r;
+                        anyS = true;
+                    }
+                    if (anyS) blocks.Add(Rect.MinMaxRect(0, col.yMin - 10 * k, col.xMax + 10 * k, col.yMax + 10 * k));
+                }
             }
             var safe = Rect.MinMaxRect(edge, bottomY, Screen.width - edge, topY);
             foreach (var z in zones)
-                if (z && z.gameObject.activeInHierarchy) z.KeepInView(safe, block, 300 * k, Time.unscaledDeltaTime);
+                if (z && z.gameObject.activeInHierarchy) z.KeepInView(safe, blocks, 300 * k, Time.unscaledDeltaTime);
         }
 
         static readonly Vector3[] screenCorners = new Vector3[4];

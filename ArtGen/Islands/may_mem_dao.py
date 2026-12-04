@@ -8,6 +8,7 @@
 #     ngoài xám dần), khối phủ ngoài cùng màu hàng ngoài; mây trôi (drift) đổi hình, to thêm 25%.
 # Ra tờ soi xem_may_mem_dao_<hệ>.png (trái: mây vùng cũ, phải: mới, cả vành mây mới) cạnh file này.
 # Rồi trong Unity: menu "PokiClash/Nhập dữ liệu" (zones.json vào ZoneDb).
+# Dựng lại mây vùng thì chạy tiếp may_vung_nhuong.py --ghi (mây vùng khoá không đè vùng trước nó, vành mây không đè cờ ải).
 # Chạy: py -3 -I may_mem_dao.py [--ghi] [--zone thuy]
 import json
 import math

@@ -1,0 +1,17 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\refs\icon_style.png: eight icons from OUR game (1536x768, on white): copy this exact drawing style (dark-brown wobbly ink outline about 10 px thick, coloured pencil + wax crayon, flat saturated colours, chunky shapes, no shadows).
+image 2 = C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\refs\critters_icon.png: two fishing icons from a mobile game we admire (a bait bag and a fishing rod, on white): learn only how chunky, bold and readable they are at small size. Do not copy them.
+image 3 = C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\refs\khung_icon.png: the LAYOUT (1536x1024 on magenta): four numbered boxes, one icon per box. Notes only, never draw the boxes or numbers.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\tai_ve\icon_ben_cau.png
+If a file with that name already exists, save as icon_ben_cau_2.png, icon_ben_cau_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: four game UI icons for the buttons of a fishing pier screen, one per box of image 3, each centred in its box and about 400 px tall/wide (fully inside the box with at least 50 px of empty background around it). They are shown small (about 110 px) on round buttons, so make them bold and simple: big shapes, few details, strong colours.
+1. FISH BOOK (collection book): a chunky closed book standing slightly turned, teal-blue cover with a golden fish emblem inside a round golden frame, a red ribbon bookmark sticking out at the bottom, cream page edges.
+2. FISH BASKET: a woven wicker fishing basket (creel) with a leather strap, packed with fish: three colourful fish (an orange one, a blue one, a green one) poking out of the top, heads and tails visible.
+3. BAIT CAN: a small round tin can of fishing bait with its lid peeled back, two plump pink worms peeking out (simple dot eyes), a round fish emblem on the side of the can (a picture, no text).
+4. FISHING BOBBER: a classic round fishing float, top half red, bottom half white, a short stem on top with a tiny loop of line, slightly tilted.
+
+STYLE (very important): exactly the hand-drawn sticker style of image 1: a dark-brown ink outline about 10 px thick, slightly wobbly; coloured-pencil hatching and wax-crayon grain clearly visible inside every area; one flat even colour per area; saturated bright colours. No gradients, no glossy shine, no glow, no sparkles, no drop shadow, no cast shadow, no shadow under the icon, no white border around it (the game adds its own). NO TEXT: no letters or numbers anywhere.
+BACKGROUND: perfectly flat solid MAGENTA #FF00FF outside the icons, no texture. Never use magenta inside an icon.
+CANVAS: landscape 1536x1024.

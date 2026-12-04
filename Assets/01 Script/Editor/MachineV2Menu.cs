@@ -58,6 +58,16 @@ namespace PokiClash.EditorTools
         // nut_tha_bi là ô PushHitW × (PushHitTop..PushHitBot) quanh vòm và ổ, vòm là con cỡ cố định trong đó. Hai hàng món ở mặt trước.
         static string DuoiPath => Path.GetFullPath(Path.Combine(Application.dataPath, "../ArtGen/Pachinko/v4/refs/duoi_do.json"));
         static readonly Vector2 SocketC = new Vector2(540, 1397), BetC = new Vector2(225, 1476), TrayC = new Vector2(855, 1476);
+        // bản 5 (người dùng 2026-12-04, ArtGen/Pachinko/v5, Editor/MachineV5Menu): bàn điều khiển mặt sâu có tấm cược + khay rương nằm phẳng
+        // trên mặt bàn (pk_v5_cuoc có mặt là dấu bàn v5); mép trước lòng ổ đo lại (v5/refs/v5_do.json ban_block.socket_recess). Bảng số v5
+        // (bảng tên tủ 1024 x 267) rộng ScoreV5W, đáy ở ScoreV5Bottom ngay trên đỉnh vòm (189,5) cho khỏi che phao đỉnh vòm; tay đòn đèn lồng
+        // ngang giữa bảng. Hai cột đỡ pk_cot_bang (người dùng 2026-12-04: "nối bản thông báo điểm với máy pachinko đi nhìn tách rời không
+        // hợp lý"): tâm dưới tâm trụ đầu bảng (PoleIn từ mép bảng), rộng PoleW, từ giữa bảng xuống PoleBottom; nằm sau thân máy nên chân
+        // khuất sau vành vòm (vòm ở x 260 cao ~310), đầu khuất sau bảng. Ghép thử ArtGen/Pachinko/v5/xem_v5.py --bang.
+        static readonly Vector2 SocketV5 = new Vector2(537.3f, 1393.7f);
+        const float ScoreV5W = 600, ScoreV5Bottom = 168, PoleW = 34, PoleIn = 19.6f, PoleBottom = 360;
+        static bool V5 => S("pk_v5_cuoc");
+        static Vector2 Sock => V5 ? SocketV5 : SocketC;
         const float PushW = 215, PushHitW = 300, PushHitTop = 1245, PushHitBot = 1440, BetW = 170, TrayW = 170;
         const float CounterX0 = 92, CounterW = 220, RowY = 1551; // thanh túi bi (trái), hàng thanh dưới
         const float GiftX0 = 700, GiftW = 200, GiftH = 46, GiftDiscX = 955, GiftD = 66; // khung thanh mốc quà, ô quà (phải)
@@ -283,10 +293,17 @@ namespace PokiClash.EditorTools
                     var pushS = S("pk_push_thuong");
                     domeSize = new Vector2(PushW, PushW * pushS.rect.height / pushS.rect.width);
                     domePad = 8f / pushS.rect.height; // cat_nut.py chừa 8 px dưới đáy cổ
-                    lay.push = new[] { SocketC.x - PushHitW / 2, PushHitTop, SocketC.x + PushHitW / 2, PushHitBot };
+                    lay.push = new[] { Sock.x - PushHitW / 2, PushHitTop, Sock.x + PushHitW / 2, PushHitBot };
                     lay.bet = RectC(BetC, BetW, duoi.pk_v2_cuoc);
                     lay.tray = RectC(TrayC, TrayW, duoi.pk_v2_khay);
                     lay.counter = RectC(new Vector2(CounterX0 + CounterW / 2, RowY), CounterW, duoi.pk_v2_dem);
+                }
+                // bảng số v5: thấp, đáy ngay trên đỉnh vòm (người dùng 2026-12-04 "căn chỉnh không che mất máy")
+                var boardS = S("pk_bang_so_v2");
+                if (V5 && boardS)
+                {
+                    float bh = ScoreV5W * boardS.rect.height / boardS.rect.width;
+                    lay.score = new[] { 540 - ScoreV5W / 2, ScoreV5Bottom - bh, 540 + ScoreV5W / 2, ScoreV5Bottom };
                 }
                 if (bg)
                 {
@@ -388,6 +405,27 @@ namespace PokiClash.EditorTools
                 PutBefore(may, slot); // ngay sau bàn
                 SetRef(so, "p.scoreSlot", slot);
 
+                // 5a. cột đỡ bảng số bản 5 (sau thân máy); thiếu ảnh hoặc không phải bản 5 thì bỏ cột
+                var pole = V5 ? S("pk_cot_bang") : null;
+                foreach (int side in new[] { -1, 1 })
+                {
+                    string pn = side < 0 ? "cot_bang_trai" : "cot_bang_phai";
+                    if (!pole)
+                    {
+                        var old = block.Find(pn);
+                        if (old) Object.DestroyImmediate(old.gameObject);
+                        continue;
+                    }
+                    var pi = Img(block, pn, pole, false);
+                    pi.color = Color.white;
+                    pi.raycastTarget = false;
+                    float px = side < 0 ? lay.score[0] + PoleIn : lay.score[2] - PoleIn, py = (lay.score[1] + lay.score[3]) / 2;
+                    pi.rectTransform.Place(new Vector2(0, 1), new Vector2(px, -(py + PoleBottom) / 2), new Vector2(PoleW, PoleBottom - py),
+                        new Vector2(0.5f, 0.5f));
+                    pi.rectTransform.localScale = new Vector3(side, 1, 1); // cột phải lật ngang cho vân đối xứng
+                    PutBefore(pi.transform, cab);
+                }
+
                 // 5b. bản hải trình: hộp "den_long" (ngay trước bảng số) giữ MachineDayBg (nền theo giờ) và hai đèn lồng trên tay đòn đồng;
                 // đầu trong tay đòn khuất sau bảng số. Bản casino (thiếu ảnh) thì bỏ hộp.
                 var lanternBox = block.Find("den_long") as RectTransform;
@@ -439,7 +477,8 @@ namespace PokiClash.EditorTools
                     if (lanOff && lanOn && arm)
                     {
                         float armH = ArmW * arm.rect.height / arm.rect.width;
-                        float armTop = ArmRodY - armH * 12f / 46f; // thanh ngang ở 12/46 chiều cao ảnh tay đòn
+                        float rod = V5 ? (lay.score[1] + lay.score[3]) / 2 : ArmRodY; // bảng v5 thấp: tay đòn ngang giữa bảng
+                        float armTop = rod - armH * 12f / 46f; // thanh ngang ở 12/46 chiều cao ảnh tay đòn
                         float lw = LanternH * lanOff.rect.width / lanOff.rect.height;
                         foreach (int side in new[] { -1, 1 })
                         {
@@ -513,17 +552,17 @@ namespace PokiClash.EditorTools
                     {
                         // vòm neo giữa vùng bấm; gốc co giãn ở chân cổ (6 % từ đáy ảnh: lún, nhảy từ ổ); mép dưới cổ ở SocketC
                         float h = domeSize.y, cy = (lay.push[1] + lay.push[3]) / 2, cx = (lay.push[0] + lay.push[2]) / 2;
-                        float bottom = SocketC.y + domePad * h; // đáy ảnh (px khối, y xuống)
+                        float bottom = Sock.y + domePad * h; // đáy ảnh (px khối, y xuống)
                         vom.anchorMin = vom.anchorMax = new Vector2(0.5f, 0.5f);
                         vom.pivot = new Vector2(0.5f, 0.06f);
                         vom.sizeDelta = domeSize;
-                        vom.anchoredPosition = new Vector2(SocketC.x - cx, -(bottom - 0.06f * h - cy));
+                        vom.anchoredPosition = new Vector2(Sock.x - cx, -(bottom - 0.06f * h - cy));
                         vom.localScale = Vector3.one;
                         var ring = drop.Find("vong_giu") as RectTransform; // vòng nhịp lúc giữ: quanh vòm
                         if (ring)
                         {
                             ring.anchorMin = ring.anchorMax = ring.pivot = new Vector2(0.5f, 0.5f);
-                            ring.anchoredPosition = new Vector2(SocketC.x - cx, -(bottom - 0.5f * h - cy));
+                            ring.anchoredPosition = new Vector2(Sock.x - cx, -(bottom - 0.5f * h - cy));
                             ring.sizeDelta = Vector2.one * PushW * 1.1f;
                         }
                     }
@@ -716,6 +755,8 @@ namespace PokiClash.EditorTools
                 so.ApplyModifiedPropertiesWithoutUndo();
                 // tủ hải trình: hàng thanh dưới (phần tô khớp rãnh, thanh mốc quà cao bằng thanh đếm, ô quà to; 2026-11-30)
                 if (duoi != null) MachineBottomRowMenu.Apply(contents);
+                // bản 5: tấm cược, khay rương lên mặt bàn (rương lơ lửng, bóng elip), chữ nằm phẳng (2026-12-04)
+                if (duoi != null && V5) MachineV5Menu.Apply(contents);
                 PrefabUtility.SaveAsPrefabAsset(contents, MachinePath);
                 Debug.Log($"[Máy bi v2] Đã dựng bố cục bản 2: {bulbs.Count} bóng thân máy, bàn ×{lay.board_scale}"
                     + (dayBg ? ", bản hải trình: nền theo giờ + đèn lồng" : ""));

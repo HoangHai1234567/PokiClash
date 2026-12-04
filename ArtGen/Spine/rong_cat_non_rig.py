@@ -408,7 +408,8 @@ def dung():
                  ("gong", "skill: chồm đứng gồng giơ vuốt (VFX cát hút về vuốt)"), ("nen", "skill: giáng xuống nện đất (VFX vòng bụi, vết nứt)"),
                  ("cot1", "skill: cột sa thạch 1 trồi"), ("cot2", "skill: cột sa thạch 2 trồi (= trúng)"),
                  ("dap", "appear: đáp đất (VFX bụi)"), ("gam", "appear: ngẩng đầu gầm"), ("vay", "idle: vẫy đuôi tíu tít"),
-                 ("nga", "die: ngã chạm đất (VFX bụi)")):
+                 ("nga", "die: ngã chạm đất (VFX bụi)"), ("cham_dat", "win: đáp sau cú nảy / đuôi quật đất (VFX bụi, rung)"),
+                 ("tho_dai", "lose: thở dài"), ("lac_dau", "lose: lắc đầu chán nản")):
         sk.su_kien(e, m)
     print(f"{len(sk.bones)} xương, {len(sk.slots)} slot, {tong[0]} đỉnh, {tong[1]} tam giác; đáy y = {y_day:.1f}, tâm thân "
           f"({tam[0]:.1f}, {tam[1]:.1f}); phiến bám {cha_phien}")
@@ -687,6 +688,123 @@ def lam_clip(sk, info, cao=420.0):
         ha(P, hoat.cv(t, [(0.0, 0.0), (0.12, 0.6, "out"), (0.60, 0.5), (0.80, 0.35, "io")]))
         dam(P, float(np.clip(1.0 - (t - D_DIE) / (TAN - 0.1), 0.0, 1.0)))
 
+    # ================================================ WIN / LOSE (2026-12-04, thang_thua/DAC_TA.md): hộp kết quả trận + sân lúc kết
+    # trận, phát LẶP. win: khung đầu = khung cuối = khung 0 idle (cả phần sóng của f_idle ở t = 0); lose: cả vòng ở dáng xìu. Cổ, đầu,
+    # đuôi là xương inherit 2 (góc đặt = góc thế giới thêm, boc bù sau). Chân là con của `all` dưới `day`: nảy / bẹp đặt trên `day`.
+    def lach(t, t0, A, chu_ky=0.12, tat=0.10):
+        """lạch cạch tắt dần sau giây t0."""
+        return A * math.exp(-(t - t0) / tat) * math.sin((t - t0) * 2 * math.pi / chu_ky) if t > t0 else 0.0
+
+    # ---- win 2,4 s (rồng non kiêu hãnh): NÉN (thu người, cúi đầu) → BẬT NẢY chồm lên (co vuốt trước, đuôi hất) → ĐÁP (cham_dat 0,64,
+    # bẹp nảy, phiến lạch cạch) → NGẨNG GẦM (gam 0,92: cả chuỗi cổ xoay CỨNG lên NGANG_CO°, đầu ngửa thêm NGUA_DAU°, há hàm vừa, rung,
+    # ưỡn ngực, phiến dựng xoè, đuôi cong vểnh) → hạ cổ, vểnh đuôi rồi QUẬT xuống đất (cham_dat 1,86) → nhắm mắt tự đắc, khịt hàm → idle.
+    # (2026-12-04 người dùng chê bản dùng dáng skill_02_02: cổ vươn thành cuống mảnh, hàm tách khỏi đầu, lộ mép cắt đầu – cổ – sừng.
+    # Lưới cổ chỉ bám bone4 + bone6 nên duỗi thẳng chuỗi cổ là kéo giãn mảnh cổ (×1,22): giờ xoay cứng cả chuỗi, khoảng bone4 → bone6
+    # giữ ≈ idle; hàm há ~18° như các clip đánh, vẫn dính bản lề.)
+    D_WIN = 2.4
+    W_NHAY, W_DAP, W_GAM, W_DUOI = 0.26, 0.64, 0.92, 1.86
+    NGANG_CO, NGUA_DAU, HA_GAM = 8.0, 36.0, 0.62                  # cổ xoay cứng (độ), đầu ngửa thêm (độ), mức há (× HA = 32°); cổ xoay > ~20° thì gáy hở cửa sổ sau mào
+    K_SY = [(0, 1.0), (0.22, 0.88), (W_NHAY + 0.03, 1.08, "out"), (0.45, 1.0), (W_DAP - 0.01, 1.0), (W_DAP + 0.04, 0.85, "out"),
+            (W_DAP + 0.16, 1.04), (W_DAP + 0.28, 1.0), (W_DUOI - 0.01, 1.0), (W_DUOI + 0.04, 0.95, "out"), (W_DUOI + 0.16, 1.0), (D_WIN, 1.0)]
+    K_NEN = [(0, 0), (0.22, 1.0), (W_NHAY + 0.06, 0.0, "out"), (W_DAP, 0.0), (W_DAP + 0.05, 0.45, "out"), (W_DAP + 0.22, 0.0), (D_WIN, 0)]
+    K_CHOM = [(0, 0), (W_NHAY, 0), (0.44, 0.55, "out"), (W_DAP - 0.04, 0.15, "in"), (W_DAP + 0.06, 0.0), (D_WIN, 0)]
+    K_GAM = [(0, 0), (W_DAP + 0.06, 0), (W_GAM + 0.03, 1.0, "io"), (1.44, 1.0), (1.66, 0.0, "io"), (D_WIN, 0)]   # vươn cổ êm (đầu vẽ to: "out" giật)
+    K_DUOI = [(0, 0), (0.22, 0.25), (0.44, -0.9, "out"), (W_DAP, -0.3), (W_DAP + 0.12, 0.2, "out"), (W_GAM, -0.8, "out"), (1.44, -0.7),
+              (W_DUOI - 0.12, -1.25, "out"), (W_DUOI, 0.9, "in"), (W_DUOI + 0.10, 0.6, "out"), (2.20, 0.0), (D_WIN, 0)]   # > 0 rũ, < 0 vểnh
+    K_PHIEN = [(0, 0), (0.22, -0.4), (0.44, 0.6, "out"), (W_DAP + 0.08, 0.3), (W_GAM, 1.2, "out"), (1.44, 1.0), (1.80, 0.2), (2.20, 0.0),
+               (D_WIN, 0)]
+    K_TD = [(0, 0), (1.80, 0), (1.98, 1.0, "out"), (2.16, 1.0), (2.34, 0.0, "io"), (D_WIN, 0)]   # ngẩng tự đắc sau cú quật đuôi
+    CO = ("bone4", "bone5", "bone23", "bone6")
+    Q_I = khung.Pose()
+    dat(Q_I, "idle_01", 0.0, mat=False)
+    P_NHAY_W = dang("skill_03", 0.75)                               # dáng chồm lúc bay; riêng chuỗi cổ giữ idle (dáng họ duỗi cổ ×1,13)
+    for b in CO:
+        P_NHAY_W.t[b] = list(Q_I.t.get(b, [0.0, 0.0, 0.0, 1.0, 1.0]))
+
+    def f_win(t, P):
+        f_idle(0.0, P)
+        chom, gam = hoat.cv(t, K_CHOM), hoat.cv(t, K_GAM)
+        pha(P, P_NHAY_W, chom)
+        for b in CO:                                                  # lúc bay: cả cổ ngẩng cứng ~7° (không duỗi); ngực họ chồm ngửa hơn cổ
+            P.rot(b, 13.0 * chom)                                     # 8° thì gốc cổ cúi ~3° so với ngực → gáy hở mép mềm
+        y = 0.0
+        if W_NHAY < t < W_DAP:
+            u = (t - W_NHAY) / (W_DAP - W_NHAY)
+            y = 0.15 * cao * 4.0 * u * (1.0 - u)
+        sy = hoat.cv(t, K_SY)
+        P.scale("day", sy ** -0.5, sy)
+        P.move("day", 0.0, y)
+        nen = hoat.cv(t, K_NEN)
+        td = hoat.cv(t, K_TD)
+        # nén: cổ hạ, đầu cúi lấy đà; gầm: cả chuỗi cổ xoay cùng góc (xương inherit 2: góc thế giới) → cổ không duỗi / giãn, đầu dẫn, gốc
+        # cổ trễ 0,02–0,06 s; đầu ngửa thêm cho mặt chéo lên trời; tự đắc: ngẩng nhẹ
+        P.rot("bone6", -9.0 * nen + (NGANG_CO + NGUA_DAU) * gam + 7.0 * td)
+        P.rot("bone23", -4.0 * hoat.cv(t - 0.04, K_NEN) + NGANG_CO * hoat.cv(t - 0.02, K_GAM) + 3.0 * td)
+        P.rot("bone5", NGANG_CO * hoat.cv(t - 0.04, K_GAM))
+        P.rot("bone4", 7.0 * hoat.cv(t - 0.08, K_NEN) + NGANG_CO * hoat.cv(t - 0.06, K_GAM))
+        if gam > 1e-3:                                                # giữ gầm có trôi: cổ, ngực đung đưa chậm, ngọn trước gốc sau
+            P.rot("bone6", gam * 3.0 * math.sin(2 * math.pi * (t - W_GAM) / 0.55))
+            P.rot("bone5", gam * -2.0 * math.sin(2 * math.pi * (t - W_GAM - 0.08) / 0.55))
+            P.move("shenti_1", 0.0, gam * 0.012 * cao * math.sin(2 * math.pi * (t - W_GAM) / 0.55))   # thân trôi, bàn chân (con của all) đứng yên
+        if W_GAM - 0.04 < t < 1.44:                                   # gầm: hai dáng lệch đổi nhau
+            r = hoat.rung(t, W_GAM - 0.04, 1.44, 2)
+            P.rot("bone6", 1.8 * r)
+            P.rot("ham", -2.0 * r)
+        ha(P, HA_GAM * gam + 0.15 * nen + 0.4 * math.exp(-((t - 2.06) / 0.05) ** 2))  # gầm há vừa (~18°, dính bản lề); khịt ở 2,06
+        P.scale("shenti_2", 1.0, 1.0 + 0.03 * gam)                    # ưỡn ngực
+        for j, b in enumerate(PHIEN):                                 # phiến dựng xoè lần lượt, lạch cạch sau cú đáp / quật đuôi
+            ph = hoat.cv(t - 0.03 * j, K_PHIEN)
+            k = 0.4 if j == 0 else 1.0                                # phiến sát gáy (pl_a) xoè ít: xoè 10° là hở mép mềm dưới gáy
+            P.rot(b, k * (9.0 * ph + lach(t - 0.02 * j, W_DAP, 6.0 + j) + lach(t - 0.02 * j, W_DUOI, 4.0 + j)) +
+                  1.5 * hoat.rung(t, W_GAM, 1.44, 2) * (1 if j % 2 else -1))
+        for j, b in enumerate(DUOI):                                  # đuôi: gốc dẫn, ngọn trễ 0,04 s mỗi đốt, biên độ lớn dần ra ngọn
+            k = hoat.cv(t - 0.04 * j, K_DUOI)
+            P.rot(b, (10.0 + 6.0 * j) * k + gam * 2.5 * math.sin(2 * math.pi * (t - 0.06 * j) / 0.5))
+        if 1.94 <= t < 2.26:
+            P.att["mat"] = "mat_nham"                                 # nhắm mắt tự đắc
+
+    # ---- lose 2,8 s: cả vòng ở dáng XÌU (dáng stun_01 của họ: ngực đổ về trước, thân lún, đầu chúc xuống đất; đuôi kéo lê đất, phiến cụp
+    # rạp, mắt nhắm buồn). Thở dài: hít lên (0,35 → 1,0: ngực phồng, đầu nhích lên, hé mắt nhìn xuống) → xẹp sâu (1,1 → 1,8: hàm hé thở
+    # ra, ngực đổ thêm, phiến cụp thêm) → về; lắc đầu chán nản (2,0 → 2,6, cổ ngược dấu đầu).
+    # (2026-12-04 soát theo lời chê win: gáy đầu chỉ kín khi gốc cổ và đầu KHÔNG cúi so với ngực shenti_2 — cúi tương đối 5° là mép mềm
+    # sau đầu lộ ra nền. Nên đầu chúc xuống nhờ NGỰC đổ, cả chuỗi cổ đi CỨNG theo ngực (giữ góc idle so với ngực); đầu chỉ nhích LÊN lúc
+    # hít, lắc đầu dao động trên mức 0.)
+    D_LOSE = 2.8
+    P_XIU = dang("stun_01", 0.30)
+    DO_NGUC, NHICH_DAU, GAY = -7.0, 7.0, 4.0                        # ngực đổ thêm (độ, âm: chúi); đầu nhích lên lúc hít; gốc cổ nhỉnh lên
+    # so với ngực (độ: day / ngực co giãn không đều làm góc lệch ~3°, thiếu là gáy hở lúc thở ra)
+    K_LAC_E = [(0, 0), (2.00, 0), (2.12, 1.0), (2.48, 1.0), (2.64, 0.0), (D_LOSE, 0)]   # bao của lắc: góc = A·(bao ± lắc) ≥ 0
+    K_THO = [(0, 0), (0.35, 0), (1.00, 1.0), (1.10, 1.0), (1.80, -0.7), (2.35, 0.0), (D_LOSE, 0)]
+    K_HE = [(0, 0), (1.10, 0), (1.28, 1.0, "out"), (1.62, 0.7), (1.86, 0.0), (D_LOSE, 0)]
+    K_LAC = [(0, 0), (2.00, 0), (2.15, 1.0), (2.30, -1.0), (2.45, 0.7), (2.62, 0.0), (D_LOSE, 0)]
+
+    def f_lose(t, P):
+        f_idle(0.0, P)
+        c0 = {x: P._g(x)[2] for x in CO}                              # góc chuỗi cổ ở idle khung 0 (xương inherit 2: góc thế giới)
+        g0 = _goc(sk.the_gioi(P)["shenti_2"])
+        pha(P, P_XIU, 0.92)
+        b = hoat.cv(t, K_THO)
+        lac, bao = hoat.cv(t, K_LAC), hoat.cv(t, K_LAC_E)
+        song = math.sin(2 * math.pi * t / D_LOSE)
+        P.scale("day", 1.03 - 0.02 * b, 0.96 + 0.035 * b)
+        P.move("shenti_1", 0.0, 0.016 * cao * b)                       # thân nhô / xẹp theo hơi thở; bàn chân (con của all) giữ chỗ
+        P.scale("shenti_2", 1.0, 1.0 + 0.06 * b)                      # ngực phồng lúc hít, xẹp lúc thở ra
+        P.rot("shenti_2", DO_NGUC + 5.0 * b + 0.8 * song)             # ngực đổ thêm; hít ngẩng lên, thở ra chúi sâu (đầu theo)
+        d = ((_goc(sk.the_gioi(P)["shenti_2"]) - g0) + 180.0) % 360.0 - 180.0
+        for x in CO:                                                  # cả chuỗi cổ + đầu đi cứng theo ngực: gáy kín như idle
+            P._g(x)[2] = c0[x] + d + GAY
+        len_ = lambda tr: max(0.0, hoat.cv(t - tr, K_THO))             # chỉ phần hít (≥ 0): đầu, cổ nhích lên, không cúi quá ngực
+        P.rot("bone6", NHICH_DAU * len_(0.0) + 6.0 * (bao + lac))
+        P.rot("bone23", 2.5 * len_(0.06) + 2.5 * (bao - lac))         # lắc: cổ giữa ngược dấu đầu
+        P.rot("bone5", 2.0 * len_(0.10))
+        P.rot("bone4", 2.0 * len_(0.14))
+        ha(P, 0.22 * hoat.cv(t, K_HE))
+        for j, x in enumerate(PHIEN):
+            P.rot(x, -9.0 + 3.0 * b + 1.2 * math.sin(2 * math.pi * t / D_LOSE - 0.4 * j))   # âm: cụp rạp
+        for j, x in enumerate(DUOI):                                  # đuôi rũ lê đất, đung đưa chậm (ngọn trễ)
+            P.rot(x, 16.0 + 4.0 * j - 2.0 * b + 1.5 * math.sin(2 * math.pi * t / D_LOSE - 0.5 * (j + 1)))
+        P.att["mat"] = "mat" if 0.55 <= t < 1.06 else "mat_nham"      # nhắm buồn; chỉ hé mắt lúc hít vào
+
     clips = [
         Clip("appear", D_APPEAR, boc(f_appear), ev=[(T_DAP_A, "dap", ""), (T_GAM_A, "gam", "")]),
         Clip("idle", 4.0, boc(f_idle), loop=True, ev=[(T_VAY0 + 0.05, "vay", "")]),
@@ -697,6 +815,8 @@ def lam_clip(sk, info, cao=420.0):
                                                   (T_TRUNG_SKILL, "trung", "")], trung=T_TRUNG_SKILL),
         Clip("hit", CD["hit_01"][0], boc(f_hit)),
         Clip("die", D_DIE + TAN, boc(f_die), ev=[(0.70, "nga", "")]),
+        Clip("win", D_WIN, boc(f_win), loop=True, ev=[(W_DAP, "cham_dat", "dap"), (W_GAM, "gam", ""), (W_DUOI, "cham_dat", "duoi")]),
+        Clip("lose", D_LOSE, boc(f_lose), loop=True, ev=[(1.10, "tho_dai", ""), (2.00, "lac_dau", "")]),
     ]
     return clips
 

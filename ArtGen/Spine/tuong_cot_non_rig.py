@@ -147,7 +147,7 @@ def dung(far_xy=None):
     for e, mo in (("trung", "khung trúng"), ("lan_dung", "appear: lăn tới, dừng (bụi)"), ("bung", "appear: bung tay chân, vương miện"),
                   ("loi_sang", "appear: lõi pha lê sáng"), ("cam", "cast: nện hai nắm tay xuống đất, rễ con chạy tới đối thủ"),
                   ("goi", "skill: gồng gọi cột (lá hút vào lõi)"), ("giang", "skill: cột nhỏ bắt đầu rơi xuống đối thủ"),
-                  ("tat", "die: lõi tắt")):
+                  ("tat", "die: lõi tắt"), ("cham_dat", "win: đáp đất sau cú nhảy (bụi)"), ("gam", "win: ưỡn ngực hô")):
         sk.su_kien(e, mo)
     info = dict(IB=IB, ten=ten, goc0=goc0, S=S, I=I, loc=LOC, wim=WIM, tam=TAM, dai_cot=dai)
     tk = sk.tom_tat()
@@ -402,6 +402,131 @@ def lam_clip(sk, info, cao=CAO):
             for sl in sk.slots:
                 P.alpha[sl["name"]] = a * P.alpha.get(sl["name"], 1.0 if sl["alpha"] > 0 else 0.0)
 
+    # ------------------------------------------------ thắng / thua (2026-12-04, hộp kết quả trận + sân; ArtGen/Spine/thang_thua/DAC_TA.md)
+    # win (lặp 2,4 s, khung đầu = khung cuối = khung 0 idle) "tiểu vương tung vương miện": nén → bật nhảy nhỏ, hai nắm tay đấm lên trời,
+    #   vương miện bật khỏi đầu bay lên chao nghiêng → đáp (cham_dat) → ngửa nhìn vương miện rơi trúng lại lên đầu (cộp: thân lún, mắt
+    #   chớp) → ưỡn ngực ngửa ra HÔ (gam, mắt nhắm tự hào), hai nắm tay giật lên hai nhịp, lõi phồng → về dáng đứng, nảy nhẹ.
+    # lose (lặp 2,8 s, cả vòng ở dáng xìu): thân bẹp xuống, gục tới trước, mắt nhắm buồn, vương miện trễ lệch ra sau, hai nắm tay buông thấp;
+    #   hít một hơi (thân nhấc, vương miện nhổm) rồi THỞ DÀI xẹp sâu, run nhẹ; chân trước di di đá sỏi hai cái.
+    Pi0 = khung.Pose()
+    f_idle(0.0, Pi0)
+    RINV = {b["name"]: np.linalg.inv(sk.W0[b["parent"]][:2, :2]) for b in sk.bones if b["parent"] is not None}
+
+    CHA = {b["name"]: b["parent"] for b in sk.bones}
+    W_I0 = sk.the_gioi(Pi0)
+
+    def mvw(P, b, dx, dy, W=None):
+        """dời xương b theo trục THẾ GIỚI (dx, dy): quy về trục xương cha ở dáng gốc, hoặc ở tư thế hiện tại nếu đưa W."""
+        Ri = RINV[b] if W is None else np.linalg.inv(W[CHA[b]][:2, :2])
+        d = Ri @ np.array([dx, dy])
+        P.move(b, float(d[0]), float(d[1]))
+
+    def cam_chan(P, w=1.0):
+        """hai bàn chân không chui đất: đẩy lên tới độ cao dáng idle, xoay bù cho đế nằm bằng (w: mức bù góc)."""
+        W = sk.the_gioi(P)
+        for c in ("bone3", "bone4"):
+            dy = max(0.0, float(W_I0[c][1, 2] - W[c][1, 2]))
+            if dy > 0:
+                mvw(P, c, 0.0, dy, W)
+            if w > 0:
+                da = (khung.goc_mat(W_I0[c]) - khung.goc_mat(W[c]) + 180.0) % 360.0 - 180.0
+                P.rot(c, w * da)
+
+    def dap_tat(t, t0, tau=0.08, chu=0.22):
+        """dao động tắt dần sau va chạm ở t0 (0 trước t0)."""
+        if t <= t0:
+            return 0.0
+        return math.exp(-(t - t0) / tau) * math.cos((t - t0) * 2 * math.pi / chu)
+
+    W_D = 2.4
+    W_BAT, W_DAP, W_MU0, W_MU1, W_GAM0, W_GAM1 = 0.30, 0.62, 0.34, 1.02, 1.18, 1.66
+    H_NHAY = 0.16 * cao                     # nhảy thấp: tượng đá nặng
+    H_MU = 0.42 * cao                       # vương miện bay cao hơn đỉnh đầu
+
+    def y_than(t):
+        """độ cao thân (xy) theo giờ: nén, nhảy, đáp, nảy nhẹ khi vương miện rơi, nhón khi hô."""
+        if W_BAT <= t < W_DAP:
+            u = (t - W_BAT) / (W_DAP - W_BAT)
+            return H_NHAY * 4 * u * (1 - u)
+        return hoat.cv(t, [(0, 0), (0.24, -12.0, "io"), (W_BAT, -6.0, "io"), (W_DAP, 0.0), (W_DAP + 0.12, -9.0, "out"),
+                           (W_MU1 - 0.04, 0.0, "io"), (W_MU1 + 0.06, -6.0, "out"), (W_GAM0 + 0.08, 12.0, "out"), (W_GAM1, 9.0, "io"),
+                           (1.98, -5.0, "io"), (2.18, 0.0, "io"), (W_D, 0.0)])
+
+    def f_win(t, P):
+        chep(P, Pi0)
+        P.alpha.update(Pi0.alpha)
+        yb = y_than(t)
+        P.move("xy", 0.0, yb)
+        # nén giãn thân: nén lấy đà, giãn khi bật, bẹp khi đáp / khi vương miện rơi trúng, phồng ngực khi hô
+        q = hoat.cv(t, [(0, 0), (0.24, 1.0, "io"), (W_BAT, 1.0), (W_BAT + 0.06, -0.8, "out"), (W_DAP - 0.06, -0.3, "io"), (W_DAP, 0.0)])
+        b = dap_tat(t, W_DAP, 0.07, 0.22) + 0.5 * dap_tat(t, W_MU1, 0.06, 0.18)
+        g = hoat.bao(t, W_GAM0 - 0.04, W_GAM1 + 0.06, 0.12, 0.22)
+        P.scale("bone2", 1 + 0.10 * q + 0.10 * b + 0.04 * g, 1 - 0.10 * q - 0.11 * b + 0.05 * g)
+        # nghiêng: ngửa nhìn vương miện, ngửa ra khi hô
+        lean = hoat.cv(t, [(0, 0), (0.24, -4.0, "io"), (W_DAP, 3.0, "io"), (0.80, 7.0, "io"), (W_MU1, 5.0, "io"), (W_MU1 + 0.10, 0.0, "io"),
+                           (W_GAM0 + 0.08, 9.0, "out"), (W_GAM1, 8.0, "io"), (2.05, -2.0, "io"), (W_D, 0.0, "io")])
+        r = hoat.rung(t, W_GAM0 + 0.06, W_GAM1 - 0.06, 2) * g
+        P.rot("bone2", lean + 1.2 * r)
+        # hai nắm tay: chụm xuống khi nén → đấm thẳng lên trời khi bật → giữ trên cao → giật hai nhịp khi hô → hạ về
+        len_ = hoat.cv(t, [(0, 0), (0.24, -0.25, "io"), (W_BAT + 0.08, 1.0, "out"), (W_DAP, 0.9), (W_DAP + 0.10, 0.75, "out"),
+                           (W_MU1, 0.6, "io"), (W_GAM0 + 0.06, 1.0, "out"), (W_GAM1, 1.0), (2.05, 0.0, "io"), (W_D, 0.0)])
+        nhip = sum(math.exp(-((t - tk) / 0.05) ** 2) for tk in (W_GAM0 + 0.12, W_GAM0 + 0.34))
+        for xb, sx in (("bone6", -1.0), ("bone7", 1.0)):
+            # nắm tay men theo sườn thân trứng đi lên (vào trong khi lên cao) để vẫn áp vào thân
+            mvw(P, xb, -sx * (30.0 * max(0.0, len_) + 6.0 * nhip), 92.0 * len_ + 16.0 * nhip)
+            P.rot(xb, -sx * 28.0 * len_)
+        cam_chan(P, 1.0 - hoat.bao(t, W_BAT, W_DAP, 0.06, 0.05))
+        # vương miện: bật khỏi đầu lúc nhảy, bay vòng cung (theo thế giới), chao nghiêng, rơi trúng lại đầu, lắc tắt dần
+        if W_MU0 <= t < W_MU1:
+            u = (t - W_MU0) / (W_MU1 - W_MU0)
+            c = (1 - u) * y_than(W_MU0) + 4 * H_MU * u * (1 - u) + u * y_than(W_MU1)
+            mvw(P, "m_mu", 6.0 * math.sin(math.pi * u), c - yb, sk.the_gioi(P))
+            P.rot("m_mu", -26.0 * math.sin(2 * math.pi * u) - 8.0 * math.sin(math.pi * u))
+        else:
+            dt = t - W_MU1 if t >= W_MU1 else 9.0
+            k = math.exp(-dt / 0.09) * math.sin(dt * 2 * math.pi / 0.20)
+            P.rot("m_mu", 7.0 * k + 3.0 * r)
+            mvw(P, "m_mu", 0.0, -5.0 * max(0.0, k))
+        # mắt: chớp khi vương miện rơi trúng; nhắm tự hào khi hô
+        nham_mat(P, (W_MU1 <= t < W_MU1 + 0.10) or (W_GAM0 + 0.02 <= t < W_GAM1 - 0.04))
+        s = 1 + 0.06 * hoat.bao(t, W_BAT, W_MU1, 0.1, 0.2) + 0.18 * g
+        P.scale("m_loi", s, s)
+
+    L_D = 2.8
+    L_HIT0, L_HIT1, L_THO0, L_THO1 = 0.35, 1.00, 1.10, 1.60
+    L_DA = (2.02, 2.34)                       # hai cái di chân đá sỏi
+
+    def tho_l(t):
+        """hơi thở: 0 dáng xìu, +1 hít căng, −1 xẹp sâu."""
+        return hoat.cv(t, [(0, 0), (L_HIT0, 0.0), (L_HIT1, 1.0, "io"), (L_THO0, 1.0, "io"), (L_THO1, -1.0, "out"), (2.0, -0.8, "io"),
+                           (L_D, 0.0, "io")])
+
+    def f_lose(t, P):
+        chep(P, Pi0)
+        b, b1 = tho_l(t), tho_l(t - 0.10)
+        vi = math.sin(2 * math.pi * t / L_D)
+        P.move("xy", 0.0, -12.0 + (10.0 if b > 0 else 7.0) * b)
+        P.scale("bone2", 1.06 - 0.04 * b, 0.92 + (0.05 if b > 0 else 0.035) * b)
+        r = hoat.rung(t, L_THO1 - 0.04, 1.92, 2) * hoat.bao(t, L_THO1 - 0.04, 1.92, 0.06, 0.1)
+        da = sum(math.sin(math.pi * min(1.0, max(0.0, (t - tk) / 0.26))) for tk in L_DA)
+        P.rot("bone2", -9.0 + 4.0 * b + 0.8 * vi + 0.8 * r - 2.0 * da)
+        # vương miện trễ lệch ra sau, nhổm theo hơi hít
+        P.rot("m_mu", 21.0 - 4.0 * b1 + 1.5 * vi)
+        mvw(P, "m_mu", -15.0 + 3.0 * b1, -6.0 + 5.0 * max(0.0, b1))
+        # hai nắm tay buông thấp, đung đưa nhẹ
+        for xb, sx in (("bone6", -1.0), ("bone7", 1.0)):
+            mvw(P, xb, -sx * 6.0, -30.0 + (8.0 if b1 > 0 else 1.5) * b1 + 2.0 * math.sin(2 * math.pi * (t - (0.0 if sx < 0 else 0.2)) / (L_D / 2)))
+            P.rot(xb, sx * (16.0 - 4.0 * b1))
+        # chân đứng bằng trên đất; chân trước di di đá sỏi (nhấc mũi lên một chút)
+        cam_chan(P, 1.0)
+        for tk in L_DA:
+            u = min(1.0, max(0.0, (t - tk) / 0.26))
+            P.rot("bone4", 24.0 * math.sin(math.pi * u))
+            mvw(P, "bone4", 0.0, 7.0 * math.sin(math.pi * u), sk.the_gioi(P))
+        nham_mat(P, True)
+        s = 0.88 + 0.05 * b
+        P.scale("m_loi", s, s)
+
     clips = [
         Clip("appear", D_APPEAR, f_appear, ev=[(T_DUNG, "lan_dung", ""), (T_BUNG, "bung", ""), (T_LOI, "loi_sang", "")]),
         Clip("idle", D_IDLE, f_idle, loop=True),
@@ -411,6 +536,8 @@ def lam_clip(sk, info, cao=CAO):
         Clip("skill", D_SKILL, f_skill, ev=[(T_GOI, "goi", ""), (T_GIANG, "giang", ""), (T_SKILL, "trung", "")], trung=T_SKILL),
         Clip("hit", CD["hit_01"][0], f_hit),
         Clip("die", CD["die_01"][0] + TAN, f_die, ev=[(0.25, "tat", "")]),
+        Clip("win", W_D, f_win, loop=True, ev=[(W_DAP, "cham_dat", ""), (W_GAM0, "gam", "")]),
+        Clip("lose", L_D, f_lose, loop=True),
     ]
     return clips
 

@@ -1,0 +1,47 @@
+part.add ao_lung path=images/ao_lung.png at=331,448 canvas=1024,1536 origin=512,1980 bone=nguc
+part.add co path=images/co.png at=329,339 canvas=1024,1536 origin=512,1980 bone=co
+part.add vat_t path=images/vat_t.png at=48,428 canvas=1024,1536 origin=512,1980 bone=vai_t
+part.add vat_p path=images/vat_p.png at=547,428 canvas=1024,1536 origin=512,1980 bone=vai_p
+part.add chan_t path=images/chan_t.png at=442,877 canvas=1024,1536 origin=512,1980 bone=hip
+part.add chan_p path=images/chan_p.png at=506,877 canvas=1024,1536 origin=512,1980 bone=hip
+part.add giay path=images/giay.png at=361,1312 canvas=1024,1536 origin=512,1980 bone=move
+part.add than path=images/than.png at=376,327 canvas=1024,1536 origin=512,1980 bone=hip
+part.add no path=images/no.png at=410,399 canvas=1024,1536 origin=512,1980 bone=no
+part.add dau path=images/dau.png at=358,145 canvas=1024,1536 origin=512,1980 bone=head
+part.add mieng_01 path=images/mieng_01.png at=462,293 canvas=1024,1536 origin=512,1980 bone=mieng slot=mieng
+part.add mieng_02 path=images/mieng_02.png at=462,293 canvas=1024,1536 origin=512,1980 bone=mieng slot=mieng
+part.add mieng_03 path=images/mieng_03.png at=462,293 canvas=1024,1536 origin=512,1980 bone=mieng slot=mieng
+part.add mieng_04 path=images/mieng_04.png at=462,293 canvas=1024,1536 origin=512,1980 bone=mieng slot=mieng
+part.add mieng_05 path=images/mieng_05.png at=458,317 canvas=1024,1536 origin=512,1980 bone=mieng slot=mieng
+part.add mieng_06 path=images/mieng_06.png at=474,304 canvas=1024,1536 origin=512,1980 bone=mieng slot=mieng
+part.add mieng_07 path=images/mieng_07.png at=462,293 canvas=1024,1536 origin=512,1980 bone=mieng slot=mieng
+part.add mieng_08 path=images/mieng_08.png at=458,317 canvas=1024,1536 origin=512,1980 bone=mieng slot=mieng
+part.add mat_01 path=images/mat_01.png at=426,177 canvas=1024,1536 origin=512,1980 bone=mat slot=mat
+part.add mat_02 path=images/mat_02.png at=429,184 canvas=1024,1536 origin=512,1980 bone=mat slot=mat
+part.add mat_03 path=images/mat_03.png at=430,180 canvas=1024,1536 origin=512,1980 bone=mat slot=mat
+part.add mat_04 path=images/mat_04.png at=428,179 canvas=1024,1536 origin=512,1980 bone=mat slot=mat
+part.add mat_05 path=images/mat_05.png at=426,164 canvas=1024,1536 origin=512,1980 bone=mat slot=mat
+part.add mat_06 path=images/mat_06.png at=428,161 canvas=1024,1536 origin=512,1980 bone=mat slot=mat
+part.add mat_07 path=images/mat_07.png at=428,139 canvas=1024,1536 origin=512,1980 bone=mat slot=mat
+part.add mat_08 path=images/mat_08.png at=428,165 canvas=1024,1536 origin=512,1980 bone=mat slot=mat
+part.add mo path=images/mo.png at=506,275 canvas=1024,1536 origin=512,1980 bone=mo
+part.add mu path=images/mu.png at=282,87 canvas=1024,1536 origin=512,1980 bone=mu
+part.add long path=images/long.png at=294,25 canvas=1024,1536 origin=512,1980 bone=long1
+part.add ngoc path=images/ngoc.png at=426,142 canvas=1024,1536 origin=512,1980 bone=mu
+part.add tui_0 path=images/tui_0.png at=114,557 canvas=1024,1536 origin=512,1980 bone=vat_t1
+part.add tui_1 path=images/tui_1.png at=109,817 canvas=1024,1536 origin=512,1980 bone=vat_t2
+part.add tui_2 path=images/tui_2.png at=104,1078 canvas=1024,1536 origin=512,1980 bone=vat_t3
+part.add tui_3 path=images/tui_3.png at=626,556 canvas=1024,1536 origin=512,1980 bone=vat_p1
+part.add tui_4 path=images/tui_4.png at=628,818 canvas=1024,1536 origin=512,1980 bone=vat_p2
+part.add tui_5 path=images/tui_5.png at=627,1078 canvas=1024,1536 origin=512,1980 bone=vat_p3
+part.add ban_tay_t path=images/ban_tay_t.png at=72,385 canvas=1024,1536 origin=512,1980 bone=tay_t
+part.add ban_tay_p path=images/ban_tay_p.png at=813,385 canvas=1024,1536 origin=512,1980 bone=tay_p
+att.mesh vat_t vat_t from=vat_t edge=14 inner=34 maxVerts=900
+att.mesh vat_p vat_p from=vat_p edge=14 inner=34 maxVerts=900
+att.mesh than than from=than edge=14 inner=30 maxVerts=700
+att.mesh chan_t chan_t from=chan_t edge=10 inner=26
+att.mesh chan_p chan_p from=chan_p edge=10 inner=26
+att.mesh ao_lung ao_lung from=ao_lung edge=16 inner=40
+att.mesh long long from=long edge=10 inner=20
+slot.set mat att=mat_01
+slot.set mieng att=mieng_01

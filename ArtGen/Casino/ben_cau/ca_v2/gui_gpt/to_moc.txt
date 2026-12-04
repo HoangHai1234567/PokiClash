@@ -1,0 +1,31 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\refs\critters_ca.png: a fish icon from a mobile game we admire (600x600, transparent background shown as white or checker): learn its design quality only (chunky silhouette, dynamic coiled pose, bold outline, juicy colours, clear big eye). Do not copy it.
+image 2 = C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\refs\icon_style.png: eight icons from OUR game (1536x768, on white): this is the drawing style to use (dark-brown wobbly ink outline, coloured pencil + wax crayon, flat saturated colours, no shadows).
+image 3 = C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\refs\khung_ca.png: the LAYOUT (1536x1024 on magenta): seven numbered boxes, one fish per box. Notes only, never draw the boxes or numbers.
+image 4 = C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\tai_ve\to_thuy.png: the WATER fish sheet of this same set, already approved (1536x1024 on magenta): match its outline thickness, crayon texture, colour strength, level of detail and the size of the fish in their boxes. Use completely different fish.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Casino\ben_cau\ca_v2\tai_ve\to_moc.png
+If a file with that name already exists, save as to_moc_2.png, to_moc_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: one sheet of seven WOOD-element fish for a fishing mini-game collection book, each a separate sticker icon. Element palette: fresh greens, bark browns, a little soft peach-pink and red-orange.
+The fish, in box order:
+1. Bamboo Leaf Fish (Common): a slim fish shaped like a bamboo leaf with a centre vein and side veins, fresh lime green with a darker green back, leaf-shaped tail, swimming in an S.
+2. Moss Fish (Common): a round chubby fish covered in soft moss tufts in several greens, a little two-leaf sprout on its head, peeking face.
+3. Rootwhisker Catfish (Uncommon): a long catfish with bark-brown skin texture, whiskers that are thin roots with tiny root hairs, twig-like fins with small leaves, crawling pose.
+4. Lotus Fish (Rare): a fish whose fins and tail are big soft peach-pink lotus petals, cream body with pink scale rows, a lotus bud on its head, rising upward.
+5. Elder Oak Sturgeon (Epic): a big sturgeon with a row of bark scutes along its back, small oak branches with leaves and an acorn growing from the scutes, mossy patches, long pointed snout.
+6. Lingzhi Fish (Legendary): a majestic fish whose fins are layered lingzhi mushroom caps (deep red-orange with cream growth rings), cloud-swirl body pattern in amber and violet, flowing tail.
+7. KING - Ancient Wood Fish: a huge ancient fish carrying a tiny island with a bonsai pine tree on its back, a beard of hanging roots, a bark-plated face, leafy fins, a wise but stern eye.
+
+STYLE (very important):
+- Our game's hand-drawn sticker look, exactly like image 2: a dark-brown ink outline about 7 px thick at this canvas size, slightly wobbly but confident and clean; inside every area coloured-pencil hatching and wax-crayon grain clearly visible; one flat even colour per area; saturated, bright, juicy colours (not pastel, not muddy, not washed out).
+- Design quality like image 1 (a fish icon from a mobile game we admire; do NOT copy that fish): a chunky readable silhouette; a dynamic pose (body bent in an S or C curve, twisting, leaping or diving, seen in 3/4 view so we see a bit of the back or the belly); strong contrast between body colour and fin colour; a few big simple patterns (bold stripes, spots, scale rows) instead of many tiny details; a large clear eye with a coloured iris, a dark pupil and one small white dot.
+- Allowed: one slightly darker tone of the same colour as a narrow band along the underside of the body (simple two-tone, like image 1), made of crayon hatching. Not allowed: gradients, airbrush, glossy shine streaks, glow, halos, sparkles, drop shadows, cast shadows, a shadow under the fish, a white border around the fish (the game adds its own sticker edge).
+- Personality: game creatures with a spirited, confident look: determined eyes, a slight frown, or a mouth snapping open showing a few small teeth. Cute, not scary. NOT a smiling mascot: no happy open-mouth grin, no blush cheeks, no sparkly kawaii eyes.
+- Variety: no two fish in the same pose; mix left-facing, right-facing, arching up, diving down, curled. Never a plain flat side profile.
+- Rarity ladder (1 to 7): 1-2 Common: a real kind of fish, simple but chunky and colourful; 3 Uncommon: one bold element feature; 4 Rare: a clearly unusual body; 5 Epic: dramatic and striking; 6 Legendary: majestic, exotic, ornate flowing fins, the most beautiful one; 7 King: a boss, the biggest and most impressive, crown-like features, a bit intimidating.
+- NO TEXT: no letters, no numbers, no labels anywhere.
+
+LAYOUT: follow image 3 exactly: seven fish, one in each numbered box (boxes 1-4 on the top row, 5-7 on the bottom row; box 7, the King, is the biggest). Each fish fills about 80-90% of its box and stays fully inside it, with at least 30 px of empty background between the fish and the box edge, so neighbours never touch. Every fin, whisker, petal and flame connects to its own fish (nothing floating loose). The blue boxes and numbers of image 3 are notes only: never draw them.
+BACKGROUND: perfectly flat solid MAGENTA #FF00FF everywhere outside the fish: no texture, no paper grain, no water, no bubbles, no splashes, no ground. Never use magenta or hot pink inside a fish.
+CANVAS: landscape 1536x1024.

@@ -1,12 +1,19 @@
 // Scene Chợ đen của đảo Casino (GD_Claude/29_DaoCasino.md mục 6.4, mốc C6; mỗi trò một scene). Prefab Screens/CasinoMarket (menu
 // "PokiClash/Prefab/Đảo Casino/Chợ đen: dựng scene"). Lõi: Core/Casino/BlackMarket.cs.
-// - Trên: lời lái buôn (đổi theo mốc hàng, ngày / đêm), đồng hồ đổi hàng, số lần làm mới hôm nay.
-// - Kệ: 6 ô hàng ngày (2 hàng × 3) + 2 ô hàng đêm (hàng thứ ba, chỉ bày từ 19 giờ tới 5 giờ; ban ngày là bảng báo). Mỗi ô: ô thưởng
-//   (Items/OThuong), dòng ghi chú loại hàng, nút giá; mua xong thì dấu "Đã mua" và tô xanh như ô cửa hàng.
-// - Mua: hỏi lại (tên, giá); Túi hàng lậu mở bằng hộp rương chung (ChestBox), món khác báo bằng dòng thưởng.
-// - Làm mới sớm (giá tăng dần, hết lượt thì khoá), Tỉ lệ túi lậu (công bố tỉ lệ, hộp may rủi).
-// - Thu mua: bán cả giỏ cá (Fishing.SellCreel); bản sao thẻ thừa của thẻ đã tối đa cấp đổi lấy đá tiềm năng, có trần mỗi ngày
-//   (BlackMarket.SellSpare; không đổi ra bi, GD_Claude/33 mục 2.1).
+// Bản sân khấu (người dùng 2026-12-04 "chợ đen nhìn vẫn xấu, sáng tạo lên"; trước là kệ 8 ô thẻ): lão Quạ buôn lậu đứng giữa hẻm chợ
+// đêm mở toang áo khoác (nền ArtGen/Casino/cho_den/v2). Hàng ngày cắm trong 6 túi lót áo (món nằm sau mặt trước túi), thẻ giá giấy
+// kraft ghim lên mặt túi ghi [icon bi][giá]; chạm thẻ giá hay chạm món đều hỏi mua. Mua xong túi trống, dấu mộc đỏ "Đã bán".
+// Hàng đêm (19 giờ tới 5 giờ): vali dưới chân mở ra, 2 món trong hai ngăn; ban ngày vali khoá, nhãn trăng đếm giờ tới lúc mở.
+// Lời lái buôn là bóng thoại cạnh mỏ (đổi theo lượt hàng, ngày / đêm, khi có đồ để thu mua).
+// Lão Quạ có xương (người dùng 2026-12-04 "rig xương vào làm animation"; rig ArtGen/Casino/cho_den/rig, vẽ bằng DealerRig hai lớp):
+// món và thẻ giá túi 0–5 bám xương tui_i (vị trí + góc), bóng thoại bám xương head. Clip: chao (vào chợ, bung áo), talk (lặp khi đổi
+// lời), ban (mua được), lac_ao (làm mới: giũ áo, hàng nảy lên ở sự kiện "doi"), che (thiếu bi).
+// - Sân khấu san_khau (1080 x 1930, đúng nền 1144 x 2044 thu về ngang 1080) nằm ở Canvas/Nen, co theo chiều cao màn (FitStage): máy
+//   dài cắt bớt hai bên (túi vẫn trọn), máy bè (tablet) lộ nền chợ cũ hai bên.
+// - Vùng an toàn: trên trái đồng hồ tới lượt hàng sau; dưới: Tỉ lệ túi lậu (xúc xắc), Làm mới ([LÀM MỚI][bi][giá], số lượt còn ở góc),
+//   Thu mua (giỏ cá, chấm đỏ khi có đồ bán được) mở tờ thu mua: bán cả giỏ cá (Fishing.SellCreel); bản sao thẻ thừa của thẻ đã tối
+//   đa cấp đổi đá tiềm năng, có trần mỗi ngày (BlackMarket.SellSpare; không đổi ra bi, GD_Claude/33 mục 2.1).
+// - Mua: hỏi lại (tên, giá); Túi hàng lậu mở bằng hộp rương chung (ChestBox), món khác báo bằng dòng thưởng + món bay về ô chứa.
 // Mọi vật dựng sẵn trong prefab (8 ô), không sinh lúc chạy.
 using System.Collections.Generic;
 using System.Linq;
@@ -21,22 +28,60 @@ namespace PokiClash
 {
     public sealed class MarketScene : SceneRoot
     {
+        public const float StageW = 1080, StageH = 1930;
+
         [System.Serializable]
         public struct Slot
         {
-            public GameObject root;
-            public Image card;
+            public GameObject root;     // lớp món (sau mặt trước túi / thành trước vali); bấm vào món cũng hỏi mua
             public RewardTile tile;
-            public TextMeshProUGUI note, sold, tag;
-            public SketchButton buy;
+            public SketchButton pick;   // vùng chạm của món (trong suốt)
+            public GameObject front;    // lớp trên mặt túi: thẻ giá, số lượng, dấu mộc
+            public SketchButton buy;    // thẻ giá kraft: nhãn là số, icon bi cạnh số
+            public TextMeshProUGUI count;
+            public GameObject sold;     // dấu mộc "Đã bán"
+            public TextMeshProUGUI soldText;
         }
 
-        [SerializeField] TextMeshProUGUI talk, info;
-        [SerializeField] Slot[] slots;
-        [SerializeField] TextMeshProUGUI nightNote;
-        [SerializeField] SketchButton refresh, odds;
-        [SerializeField] TextMeshProUGUI fishText, spareText;
-        [SerializeField] SketchButton sellFish, sellSpare;
+        // nút có hàng [chữ][icon][số]: nhãn của SketchButton là số; chữ, icon riêng
+        [System.Serializable]
+        public struct PriceRow
+        {
+            public TextMeshProUGUI verb;
+            public Image icon;
+        }
+
+        [System.Serializable]
+        public struct Parts
+        {
+            public RectTransform stage;
+            public TextMeshProUGUI talk, clock;
+            public Slot[] slots;
+            public DealerRig rig;          // lão Quạ (lớp sau / lớp trước kẹp món túi)
+            public GameObject caseShut;    // vali đóng trước chân lão (ẩn khi vali mở ban đêm)
+            public RectTransform bubble;   // bóng thoại: bám đầu lão
+            public GameObject caseOpen, caseFront, caseBadge; // vali mở (sau món), thành trước vali mở (trên món), nhãn trăng ban ngày
+            public TextMeshProUGUI caseBadgeText;
+            public SketchButton refresh, odds, sellOpen;
+            public PriceRow refreshRow;
+            public TextMeshProUGUI refreshLeft;
+            public GameObject sellDot;
+            public GameObject sellPanel;
+            public SketchButton sellClose;
+            public ClickCatcher sellDim;   // nền mờ của tờ thu mua: chạm để đóng
+            public TextMeshProUGUI fishText, spareText;
+            public SketchButton sellFish, sellSpare;
+            public PriceRow fishRow, spareRow;
+            // tờ mua: ô thưởng to, tên ngắn, nút [icon bi][giá]
+            public GameObject buyPanel;
+            public RewardTile buyTile;
+            public TextMeshProUGUI buyTitle;
+            public SketchButton buyBtn, buyClose;
+            public PriceRow buyRow;
+            public ClickCatcher buyDim;
+        }
+
+        [SerializeField] Parts u;
 
         public override string Title => Loc.T("Chợ đen");
         public override string BackTo => SceneIds.Casino;
@@ -46,43 +91,180 @@ namespace PokiClash
         static double Now => SaveService.Now();
         static Sprite Icon(string n) => App.Art ? App.Art.Icon(n) : null;
 
-        public static readonly Color NightTint = new Color(0.78f, 0.80f, 0.93f, 1f);
-        static readonly Color DoneTint = Theme.Hex("#e6f7d9");
+        // thẻ giá: số mực nâu; thiếu bi thì thẻ ngả xám, số đỏ son
+        public static readonly Color PriceInk = Theme.Hex("#4a2a14"), PricePoor = Theme.Hex("#b3261e"), TagPoor = new Color(0.74f, 0.71f, 0.69f, 1f);
 
         int stamp = -1;
         bool night;
         float nextTick;
+        Vector2 lastStage;
         Rng rng;
 
+        // bám xương: xương tui_i của ô 0–5, góc gốc của xương và của món / lớp mặt túi; xương head + chỗ gốc của bóng thoại
+        const int RigPockets = 6;
+        int[] tuiBone;
+        float[] tuiRot0, monRot0, matRot0;
+        int headBone = -1;
+        Vector2 head0, bub0;
+        bool rigBound;
+        float talkEnd;
+
         // Dùng khi dựng prefab (Editor).
-        public void Setup(TextMeshProUGUI talkText, TextMeshProUGUI infoText, Slot[] slotList, TextMeshProUGUI nightText, SketchButton refreshBtn,
-            SketchButton oddsBtn, TextMeshProUGUI fish, TextMeshProUGUI spare, SketchButton fishBtn, SketchButton spareBtn)
+        public void Setup(Parts parts) => u = parts;
+
+        // nút hàng giá: chữ (động từ), icon hiện khi có số
+        static void Row(SketchButton b, PriceRow r, string verb, string num)
         {
-            talk = talkText; info = infoText; slots = slotList; nightNote = nightText; refresh = refreshBtn; odds = oddsBtn;
-            fishText = fish; spareText = spare; sellFish = fishBtn; sellSpare = spareBtn;
+            if (r.verb) r.verb.text = verb.ToUpperInvariant();
+            if (r.icon) r.icon.gameObject.SetActive(!string.IsNullOrEmpty(num));
+            b.SetText(num ?? "");
         }
 
         public override void Enter(object args)
         {
             rng = new Rng(Rng.RandomSeed());
-            refresh.SetOnClick(Restock);
-            odds.SetOnClick(Odds);
-            sellFish.SetOnClick(SellFish);
-            sellSpare.SetOnClick(SellSpare);
+            u.refresh.SetOnClick(Restock);
+            u.odds.SetOnClick(Odds);
+            u.sellOpen.SetOnClick(() => ShowSell(true));
+            if (u.sellClose) u.sellClose.SetOnClick(() => ShowSell(false));
+            if (u.sellDim) u.sellDim.OnClick = () => ShowSell(false);
+            u.sellFish.SetOnClick(SellFish);
+            u.sellSpare.SetOnClick(SellSpare);
+            if (u.sellPanel) u.sellPanel.SetActive(false);
+            if (u.buyClose) u.buyClose.SetOnClick(() => ShowBuy(false));
+            if (u.buyDim) u.buyDim.OnClick = () => ShowBuy(false);
+            if (u.buyPanel) u.buyPanel.SetActive(false);
+            FitStage();
+            BindRig();
+            // vào chợ: lão nhún rồi bung áo khoe hàng (hàng nảy lên ở sự kiện mo_ao), xong thì nói câu đang hiện
+            if (u.rig) u.rig.Play("chao", () => Mouth(1.6f, true));
             Render();
             CasinoGuide.Market(); // lần đầu: Lão Mực trồi lên góc màn giới thiệu chợ
         }
 
+        // ---------- lão Quạ ----------
+
+        void BindRig()
+        {
+            if (rigBound || !u.rig || !u.rig.Ready()) return;
+            var a = u.rig.Asset;
+            var st = u.rig.State;
+            st.Apply();
+            int n = Mathf.Min(RigPockets, u.slots.Length);
+            tuiBone = new int[n];
+            tuiRot0 = new float[n];
+            monRot0 = new float[n];
+            matRot0 = new float[n];
+            for (int i = 0; i < n; i++)
+            {
+                tuiBone[i] = a.FindBone("tui_" + i);
+                tuiRot0[i] = tuiBone[i] >= 0 ? st.pose.BoneRotation(tuiBone[i]) : 0;
+                monRot0[i] = u.slots[i].root ? u.slots[i].root.transform.localEulerAngles.z : 0;
+                matRot0[i] = u.slots[i].front ? u.slots[i].front.transform.localEulerAngles.z : 0;
+            }
+            headBone = a.FindBone("head");
+            if (headBone >= 0) head0 = st.pose.BonePos(headBone);
+            if (u.bubble) bub0 = u.bubble.anchoredPosition;
+            u.rig.Fired -= OnRigEvent;
+            u.rig.Fired += OnRigEvent;
+            rigBound = true;
+        }
+
+        // sự kiện clip: bung áo (chao), giũ áo (lac_ao) thì hàng trong túi nảy lên
+        void OnRigEvent(string e)
+        {
+            if (e != "mo_ao" && e != "doi") return;
+            for (int i = 0; i < u.slots.Length && i < RigPockets; i++)
+            {
+                var r = u.slots[i].root;
+                if (r && r.activeInHierarchy) StartCoroutine(ChestBox.Pop((RectTransform)r.transform, 1.1f));
+            }
+        }
+
+        // nói: mỏ chạy clip talk (lặp) một lúc theo độ dài câu; đang diễn clip khác thì thôi (clip đó có miệng riêng)
+        void Mouth(float sec, bool force = false)
+        {
+            if (!u.rig || !force && !u.rig.IsIdle) return;
+            u.rig.Loop("talk");
+            talkEnd = Time.unscaledTime + sec;
+        }
+
+        void Say(string text)
+        {
+            if (u.talk.text == text) return;
+            u.talk.text = text;
+            Mouth(Mathf.Clamp(text.Length * 0.045f, 1f, 2.8f));
+        }
+
+        // món, thẻ giá theo túi; bóng thoại theo đầu (sau DealerRig.Update: tư thế khung này đã tính)
+        void LateUpdate()
+        {
+            if (!rigBound) return;
+            if (talkEnd > 0 && Time.unscaledTime > talkEnd)
+            {
+                talkEnd = 0;
+                if (u.rig.Current == "talk") u.rig.Stop();
+            }
+            var pose = u.rig.State.pose;
+            for (int i = 0; i < tuiBone.Length; i++)
+            {
+                int b = tuiBone[i];
+                if (b < 0) continue;
+                var w = u.rig.RigToWorld(pose.BonePos(b));
+                float dr = Mathf.DeltaAngle(tuiRot0[i], pose.BoneRotation(b));
+                var sl = u.slots[i];
+                if (sl.root)
+                {
+                    sl.root.transform.position = w;
+                    sl.root.transform.localEulerAngles = new Vector3(0, 0, monRot0[i] + dr);
+                }
+                if (sl.front)
+                {
+                    sl.front.transform.position = w;
+                    sl.front.transform.localEulerAngles = new Vector3(0, 0, matRot0[i] + dr);
+                }
+            }
+            if (u.bubble && headBone >= 0 && u.bubble.parent is RectTransform bp)
+            {
+                var d = u.rig.RigToWorld(pose.BonePos(headBone)) - u.rig.RigToWorld(head0);
+                u.bubble.anchoredPosition = bub0 + (Vector2)bp.InverseTransformVector(d);
+            }
+        }
+
         public override void Refresh() => Render();
+
+        public override void OnBack()
+        {
+            if (u.buyPanel && u.buyPanel.activeSelf) ShowBuy(false);
+            else if (u.sellPanel && u.sellPanel.activeSelf) ShowSell(false);
+            else base.OnBack();
+        }
 
         void Update()
         {
+            if (u.stage && u.stage.parent is RectTransform p && p.rect.size != lastStage) FitStage();
             if (Time.unscaledTime < nextTick) return;
             nextTick = Time.unscaledTime + 0.5f;
-            // sang mốc hàng mới (0, 8, 16 giờ) hoặc ngày / đêm đổi thì bày lại kệ; không thì chỉ chạy đồng hồ
+            // sang mốc hàng mới (0, 8, 16 giờ) hoặc ngày / đêm đổi thì bày lại; không thì chỉ chạy đồng hồ
             double now = Now;
             if (BlackMarket.Stamp(D, now) != stamp || Casino.Night(now) != night) Render();
             else Clock(now);
+        }
+
+        // sân khấu theo chiều cao màn: máy dài (cao hơn 16:9) cắt hai bên, máy bè cho to thêm tối đa 10 % (cắt chút trên dưới) rồi lộ nền hai bên
+        public static float StageScale(Vector2 parent)
+        {
+            float h = parent.y / StageH;
+            float s = Mathf.Max(h, Mathf.Min(parent.x / StageW, h * 1.1f));
+            return s <= 0 || float.IsNaN(s) ? 1 : s;
+        }
+
+        void FitStage()
+        {
+            if (!u.stage || !(u.stage.parent is RectTransform p)) return;
+            lastStage = p.rect.size;
+            float s = StageScale(p.rect.size);
+            u.stage.localScale = new Vector3(s, s, 1);
         }
 
         // ---------- vẽ ----------
@@ -96,116 +278,133 @@ namespace PokiClash
             night = Casino.Night(now);
             var stock = BlackMarket.Stock(s, d, now);
             var c = d.Cfg.casino.market;
-            talk.text = Talk(stock);
-            Clock(now);
-            // ô hàng ngày điền từ đầu; ô hàng đêm luôn ở hàng thứ ba (sau c.slots ô ngày)
+            Say(Talk(stock));
+            // ô hàng ngày (6 túi) điền từ đầu; ô hàng đêm (2 ngăn vali) sau c.slots ô ngày
             var day = stock.Where(x => !x.night).ToList();
             var nite = stock.Where(x => x.night).ToList();
-            for (int i = 0; i < slots.Length; i++)
+            for (int i = 0; i < u.slots.Length; i++)
             {
                 bool nightRow = i >= c.slots;
                 var sl = nightRow ? (i - c.slots < nite.Count ? nite[i - c.slots] : null) : (i < day.Count ? day[i] : null);
-                BindSlot(slots[i], sl, nightRow);
+                BindSlot(u.slots[i], sl);
             }
-            if (nightNote)
-            {
-                nightNote.transform.parent.gameObject.SetActive(!night && c.nightSlots > 0); // bảng báo (tờ giấy chứa chữ) thay hàng ô đêm
-                nightNote.text = Loc.T("Hàng đêm") + "\n" + Loc.T("Từ 19 giờ tối tới 5 giờ sáng, lái buôn bày thêm 2 ô hàng hiếm.");
-            }
+            bool hasNight = c.nightSlots > 0;
+            if (u.caseOpen) u.caseOpen.SetActive(night && hasNight);
+            if (u.caseFront) u.caseFront.SetActive(night && hasNight);
+            if (u.caseBadge) u.caseBadge.SetActive(!night && hasNight);
+            if (u.caseShut) u.caseShut.SetActive(!(night && hasNight));
             int cost = BlackMarket.RefreshCost(s, d, now);
-            refresh.SetText(cost < 0 ? Loc.T("Hết lượt làm mới") : Loc.F("Làm mới · {0} bi", cost));
-            refresh.Locked = cost < 0;
-            odds.SetText(Loc.T("Tỉ lệ túi lậu"));
+            Row(u.refresh, u.refreshRow, cost < 0 ? Loc.T("Hết lượt làm mới") : Loc.T("Làm mới"), cost < 0 ? "" : NumFmt.Short(cost));
+            u.refresh.Locked = cost < 0;
+            Clock(now);
             // thu mua
             var st = Casino.Of(s);
             int fishV = Fishing.CreelValue(s, d);
-            fishText.text = st.creel.Count > 0 ? Loc.F("Giỏ cá: {0} con", st.creel.Count) : Loc.T("Giỏ cá trống");
-            sellFish.SetText(fishV > 0 ? Loc.F("Bán · {0} bi", fishV) : Loc.T("Bán"));
-            sellFish.Locked = fishV <= 0;
+            u.fishText.text = st.creel.Count > 0 ? Loc.F("Giỏ cá: {0} con", st.creel.Count) : Loc.T("Giỏ cá trống");
+            Row(u.sellFish, u.fishRow, Loc.T("Bán"), fishV > 0 ? NumFmt.Short(fishV) : "");
+            u.sellFish.Locked = fishV <= 0;
             int spareN = BlackMarket.SpareCopies(s, d), spareV = BlackMarket.SpareValue(s, d, now);
             bool spareCap = spareN >= c.copyPerStone && BlackMarket.SpareStonesLeft(s, d, now) <= 0; // đủ thẻ nhưng hết lượt đổi hôm nay
-            spareText.text = spareN > 0 ? Loc.F("Bản sao thẻ thừa: {0} ({1} bản đổi 1 đá tiềm năng)", spareN, c.copyPerStone)
+            u.spareText.text = spareN > 0 ? Loc.F("Bản sao thẻ thừa: {0} ({1} bản đổi 1 đá tiềm năng)", spareN, c.copyPerStone)
                 : Loc.T("Chưa có bản sao thẻ thừa (thẻ đã tối đa cấp)");
-            sellSpare.SetText(spareV > 0 ? Loc.F("Đổi · {0} đá", spareV) : spareCap ? Loc.T("Hết lượt hôm nay") : Loc.T("Đổi"));
-            sellSpare.Locked = spareV <= 0;
+            Row(u.sellSpare, u.spareRow, spareCap && spareV <= 0 ? Loc.T("Hết lượt hôm nay") : Loc.T("Đổi"), spareV > 0 ? spareV.ToString() : "");
+            u.sellSpare.Locked = spareV <= 0;
+            u.sellOpen.SetText(Loc.T("Thu mua"));
+            if (u.sellDot) u.sellDot.SetActive(fishV > 0 || spareV > 0);
         }
 
         void Clock(double now)
         {
             var c = D.Cfg.casino.market;
+            u.clock.text = ShopUi.Clock(BlackMarket.NextRefresh(D, now));
             int used = Casino.Of(S).mkRefreshDay == Casino.Today(now) ? Casino.Of(S).mkRefresh : 0;
-            info.text = Loc.F("Đổi hàng sau {0}", ShopUi.Clock(BlackMarket.NextRefresh(D, now))) + " · " +
-                        Loc.F("làm mới hôm nay {0}/{1}", used, c.refresh.Length);
+            int left = Mathf.Max(0, c.refresh.Length - used);
+            if (u.refreshLeft)
+            {
+                u.refreshLeft.text = left.ToString();
+                u.refreshLeft.transform.parent.gameObject.SetActive(left > 0);
+            }
+            // ban ngày: vali khoá, nhãn trăng đếm tới 19 giờ (Casino.Night: 19 giờ tới 5 giờ)
+            if (u.caseBadgeText && !Casino.Night(now))
+                u.caseBadgeText.text = ShopUi.Clock(Mathf.Max(0f, (float)(19 - Casino.Hour(now))) * 3600000.0);
         }
 
-        // lời lái buôn: theo lượt hàng (cố định trong lượt), có câu riêng ban đêm và khi có đồ để thu mua
+        // lời lái buôn (ngắn cho vừa bóng thoại cạnh mỏ): theo lượt hàng (cố định trong lượt), có câu riêng ban đêm, hết hàng và khi có
+        // đồ để thu mua
         string Talk(List<MkSlot> stock)
         {
             var s = S;
             if (Casino.Of(s).creel.Count > 0 || BlackMarket.SpareCopies(s, D) > 0)
-                return Loc.T("Có cá trong giỏ thì ta mua, thẻ thừa thì ta đổi đá tiềm năng cho.");
-            if (night) return Loc.T("Hàng đêm bày rồi đấy. Thứ này ban ngày không có đâu.");
-            if (stock.Count > 0 && stock.All(x => x.bought)) return Loc.T("Hết hàng rồi! Đợi lượt hàng sau, hoặc trả chút bi để ta lục kho.");
+                return Loc.T("Có cá thì ta mua, thẻ thừa ta đổi đá cho.");
+            if (stock.Count > 0 && stock.All(x => x.bought)) return Loc.T("Hết hàng! Đợi lượt sau, hoặc trả bi để ta lục kho.");
+            if (night) return Loc.T("Vali mở rồi! Hàng này ban ngày không có đâu.");
             string[] lines =
             {
-                Loc.T("Hàng mới về. Mảnh tướng ở đây biết trước, không may rủi, chỉ hơi chát."),
-                Loc.T("Đêm xuống ta bày thêm hàng hiếm. Ghé lại sau 7 giờ tối nhé."),
-                Loc.T("Túi hàng lậu thì hên xui, tỉ lệ ta dán ngay đây, không giấu ai."),
+                Loc.T("Hàng mới về! Mảnh tướng biết trước, hơi chát thôi."),
+                Loc.T("Đêm xuống, vali này mới mở. Ghé lại sau 7 giờ tối."),
+                Loc.T("Túi hàng lậu hên xui, tỉ lệ ta dán sẵn đấy."),
             };
             return lines[(stamp % lines.Length + lines.Length) % lines.Length];
         }
 
-        void BindSlot(Slot ui, MkSlot sl, bool nightRow)
+        void BindSlot(Slot ui, MkSlot sl)
         {
-            // hàng đêm ban ngày: ẩn ô, bảng báo hiện thay
-            ui.root.SetActive(sl != null);
-            if (sl == null) return;
+            bool on = sl != null;
+            ui.root.SetActive(on && !sl.bought); // mua rồi: túi trống
+            if (ui.front) ui.front.SetActive(on);
+            if (!on) return;
+            string count = FillTile(ui.tile, sl);
+            if (ui.count)
+            {
+                ui.count.text = count;
+                ui.count.gameObject.SetActive(!sl.bought && !string.IsNullOrEmpty(count));
+            }
+            if (ui.sold) ui.sold.SetActive(sl.bought);
+            if (ui.soldText) ui.soldText.text = Loc.T("Đã bán").ToUpperInvariant();
+            ui.buy.gameObject.SetActive(!sl.bought);
+            bool can = S.balls >= sl.price;
+            ui.buy.SetText(NumFmt.Short(sl.price));
+            ui.buy.SetColor(can ? Color.white : TagPoor);
+            if (ui.buy.Label) ui.buy.Label.color = can ? PriceInk : PricePoor;
+            var idx = sl.idx;
+            ui.buy.SetOnClick(() => Buy(idx));
+            if (ui.pick) ui.pick.SetOnClick(() => Buy(idx));
+        }
+
+        // điền ô thưởng theo món; trả chuỗi số lượng ("×5", rỗng với túi hàng lậu)
+        static string FillTile(RewardTile tile, MkSlot sl)
+        {
             var art = App.Art;
             var o = sl.offer;
             switch (o.kind)
             {
                 case Casino.Bait:
-                    // chưa có icon cá / mồi (C8 gen): tạm hạt mồi "seed" ("fish" không có, rơi về ngôi sao)
-                    ui.tile.Item(art.Icon("seed"), "×" + o.n, Loc.T("Mồi câu"), Rarity.Common);
-                    break;
+                    tile.Item(art.Icon("cau_moi"), "×" + o.n, Loc.T("Mồi câu"), Rarity.Common);
+                    return "×" + o.n;
                 case "mystery":
-                    ui.tile.Item(art.Icon("chest"), "?", Loc.T("Túi hàng lậu"), Rarity.Epic);
-                    break;
+                    tile.Item(art.Icon("chest"), "?", Loc.T("Túi hàng lậu"), Rarity.Epic); // hên xui: không ghi số
+                    return "";
                 case "home":
                     // icon khay Xây của Nhà (icon_home_<mã>)
-                    ui.tile.Item(art.Icon("home_" + sl.deco), "×" + Mathf.Max(1, o.n), D.Cfg.home.Def(sl.deco)?.Name ?? sl.deco, Rarity.Rare);
-                    break;
+                    tile.Item(art.Icon("home_" + sl.deco), "×" + Mathf.Max(1, o.n), D.Cfg.home.Def(sl.deco)?.Name ?? sl.deco, Rarity.Rare);
+                    return "×" + Mathf.Max(1, o.n);
                 default:
-                    if (sl.items.Count > 0) ShopUi.Tile(ui.tile, sl.items[0]);
-                    break;
+                    if (sl.items.Count > 0) ShopUi.Tile(tile, sl.items[0]);
+                    return sl.items.Count > 0 ? "×" + sl.items[0].n : "";
             }
-            ui.note.text = Note(sl);
-            ui.tag.transform.parent.gameObject.SetActive(nightRow);
-            ui.tag.text = Loc.T("Hàng đêm");
-            ui.sold.gameObject.SetActive(sl.bought);
-            ui.sold.text = Loc.T("Đã mua");
-            ui.card.color = sl.bought ? DoneTint : nightRow ? NightTint : Theme.Paper;
-            ui.buy.gameObject.SetActive(!sl.bought);
-            ui.buy.SetText(Loc.F("{0} bi", NumFmt.Short(sl.price)));
-            ui.buy.SetRole(S.balls >= sl.price ? BtnColor.Green : BtnColor.Paper);
-            var idx = sl.idx;
-            ui.buy.SetOnClick(() => Buy(idx));
         }
 
-        static string Note(MkSlot sl)
+        // tên ngắn cho băng tên tờ mua (số lượng đã in trên ô thưởng): mảnh / bản sao thẻ ghi tên tướng
+        static string ShortName(MkSlot sl)
         {
-            switch (sl.offer.kind)
-            {
-                case "shards": return Loc.T("Biết trước, không may rủi");
-                case "copies": return Loc.T("Bản sao thẻ của tướng này");
-                case "evo":
-                case "crystal": return Loc.T("Hàng hiếm, có hạn");
-                case "stones": return Loc.T("Nâng tiềm năng tướng");
-                case Casino.Bait: return Loc.T("Dùng ở Bến câu");
-                case "mystery": return Loc.T("Hên xui, xem Tỉ lệ");
-                case "home": return Loc.T("Trang trí Nhà, vào túi đồ");
-                default: return "";
-            }
+            var o = sl.offer;
+            if (o.kind == Casino.Bait) return Loc.T("Mồi câu");
+            if (o.kind == "mystery") return Loc.T("Túi hàng lậu");
+            if (o.kind == "home") return D.Cfg.home.Def(sl.deco)?.Name ?? sl.deco;
+            if (sl.items.Count == 0) return o.kind;
+            var it = sl.items[0];
+            if (it.k == "shards" || it.k == "copies") return D.Hero(it.h)?.name ?? it.h;
+            return ShopUi.ItemName(it);
         }
 
         static string ItemName(MkSlot sl)
@@ -233,14 +432,45 @@ namespace PokiClash
                 Render();
                 return;
             }
-            if (s.balls < sl.price)
+            if (!u.buyPanel)
             {
-                App.Audio.Play("error");
-                App.Toasts.Show(Loc.F("Cần {0} bi, bạn có {1}", sl.price, s.balls), Icon("ball"));
+                if (Poor(sl.price)) return;
+                App.Modals.Confirm(Loc.T("Mua hàng"), Loc.F("Mua {0} với {1} bi?", ItemName(sl), sl.price), Loc.T("Mua"), () => DoBuy(idx), null,
+                    BtnColor.Green);
                 return;
             }
-            App.Modals.Confirm(Loc.T("Mua hàng"), Loc.F("Mua {0} với {1} bi?", ItemName(sl), sl.price), Loc.T("Mua"), () => DoBuy(idx), null,
-                BtnColor.Green);
+            // tờ mua: hình món to, tên ngắn, nút [icon bi][giá] (thiếu bi thì nút xám, bấm báo thiếu)
+            FillTile(u.buyTile, sl);
+            u.buyTile.Caption(Color.white, false); // tên đã ở băng tên trên tờ
+            u.buyTitle.text = ShortName(sl);
+            bool can = s.balls >= sl.price;
+            Row(u.buyBtn, u.buyRow, "", NumFmt.Short(sl.price));
+            u.buyBtn.SetColor(can ? ShopHue.Lime : ShopHue.Slate.fill);
+            int price = sl.price;
+            u.buyBtn.SetOnClick(() =>
+            {
+                if (Poor(price)) return;
+                ShowBuy(false);
+                DoBuy(idx);
+            });
+            ShowBuy(true);
+        }
+
+        // thiếu bi: báo, lão chê; true nếu thiếu
+        bool Poor(int price)
+        {
+            if (S.balls >= price) return false;
+            App.Audio.Play("error");
+            App.Toasts.Show(Loc.F("Cần {0} bi, bạn có {1}", price, S.balls), Icon("ball"));
+            if (u.rig) u.rig.Play("che");
+            return true;
+        }
+
+        void ShowBuy(bool on)
+        {
+            if (!u.buyPanel) return;
+            u.buyPanel.SetActive(on);
+            if (on) StartCoroutine(ChestBox.Pop((RectTransform)u.buyPanel.transform.Find("khung"), 1.05f));
         }
 
         void DoBuy(int idx)
@@ -249,6 +479,9 @@ namespace PokiClash
             var d = D;
             var sl = BlackMarket.Stock(s, d, Now).Find(x => x.idx == idx);
             bool mystery = sl?.offer.kind == "mystery";
+            int k = UiOf(idx);
+            // chỗ món bay đi (lấy trước khi vẽ lại: mua xong món ẩn, túi trống)
+            Vector3 from = k >= 0 ? u.slots[k].root.transform.position : Vector3.zero;
             var r = BlackMarket.Buy(s, d, idx, Now, rng, out var why);
             if (r == null)
             {
@@ -260,6 +493,7 @@ namespace PokiClash
             App.Save.Save();
             App.Audio.Play("coin");
             Haptics.Play(Haptic.UiTap);
+            if (u.rig) u.rig.Play("ban");
             Render();
             if (mystery) StartCoroutine(ChestBox.Show(Loc.T("Túi hàng lậu"), SlotKind.ChestSilver, null, r, Loc.T("Nhận")));
             else
@@ -267,13 +501,12 @@ namespace PokiClash
                 App.Toasts.Show(CasinoUi.Rewards(r), Icon("shop"));
                 CasinoGuide.Bought(); // Lão Mực bình phẩm (thỉnh thoảng)
             }
-            int k = UiOf(idx);
-            // món mua bay từ ô hàng về ô chứa (RewardFly); túi hàng lậu bay từ hộp nhận quà
-            if (!mystery && k >= 0) RewardFly.Rewards(r, slots[k].root.transform.position);
-            if (k >= 0) StartCoroutine(ChestBox.Pop((RectTransform)slots[k].root.transform, 1.08f));
+            // món mua bay từ túi về ô chứa (RewardFly); túi hàng lậu bay từ hộp nhận quà. Dấu mộc "Đã bán" đóng xuống mặt túi
+            if (!mystery && k >= 0) RewardFly.Rewards(r, from);
+            if (k >= 0 && u.slots[k].sold) StartCoroutine(ChestBox.Pop((RectTransform)u.slots[k].sold.transform, 1.25f));
         }
 
-        // ô giao diện của ô hàng idx (ô ngày điền từ đầu, ô đêm ở hàng thứ ba), −1 nếu không hiện
+        // ô giao diện của ô hàng idx (ô ngày điền từ đầu, ô đêm sau c.slots ô ngày), −1 nếu không hiện
         int UiOf(int idx)
         {
             var c = D.Cfg.casino.market;
@@ -281,9 +514,9 @@ namespace PokiClash
             var day = stock.Where(x => !x.night).ToList();
             var nite = stock.Where(x => x.night).ToList();
             int i = day.FindIndex(x => x.idx == idx);
-            if (i >= 0) return i < c.slots && i < slots.Length ? i : -1;
+            if (i >= 0) return i < c.slots && i < u.slots.Length ? i : -1;
             i = nite.FindIndex(x => x.idx == idx);
-            return i >= 0 && c.slots + i < slots.Length ? c.slots + i : -1;
+            return i >= 0 && c.slots + i < u.slots.Length ? c.slots + i : -1;
         }
 
         void Restock()
@@ -295,13 +528,33 @@ namespace PokiClash
             {
                 App.Audio.Play("error");
                 App.Toasts.Show(Loc.F("Cần {0} bi, bạn có {1}", cost, s.balls), Icon("ball"));
+                if (u.rig) u.rig.Play("che");
                 return;
             }
             if (!BlackMarket.Refresh(s, D, Now)) return;
             App.Save.Save();
             App.Audio.Play("deal");
             Render();
-            talk.text = Loc.T("Được rồi, để ta lục kho xem còn gì...");
+            u.talk.text = Loc.T("Được rồi, để ta lục kho xem còn gì...");
+            // lão giũ áo: hàng mới trong túi nảy lên ở sự kiện "doi" của clip (OnRigEvent); hàng vali (và khi thiếu rig) nảy ngay
+            bool shake = u.rig && u.rig.Has("lac_ao");
+            if (shake) u.rig.Play("lac_ao");
+            for (int i = 0; i < u.slots.Length; i++)
+            {
+                var r = u.slots[i].root;
+                if ((!shake || i >= RigPockets) && r && r.activeInHierarchy) StartCoroutine(ChestBox.Pop((RectTransform)r.transform, 1.1f));
+            }
+        }
+
+        void ShowSell(bool on)
+        {
+            if (!u.sellPanel) return;
+            u.sellPanel.SetActive(on);
+            if (on)
+            {
+                Render();
+                StartCoroutine(ChestBox.Pop((RectTransform)u.sellPanel.transform.Find("khung"), 1.05f));
+            }
         }
 
         // tỉ lệ Túi hàng lậu (công bố, như máy bi)
@@ -338,7 +591,7 @@ namespace PokiClash
             App.Save.Save();
             App.Audio.Play("coin");
             App.Toasts.Show(Loc.F("Bán cá được {0} bi", v), Icon("ball"));
-            RewardFly.Balls(v, sellFish.transform.position);
+            RewardFly.Balls(v, u.sellFish.transform.position);
             Render();
         }
 
@@ -356,7 +609,7 @@ namespace PokiClash
                     App.Save.Save();
                     App.Audio.Play("coin");
                     App.Toasts.Show(Loc.F("Đổi thẻ thừa được {0} đá tiềm năng", got), Icon("rock"));
-                    RewardFly.Send(RewardFly.To.Cave, App.Art.Icon("rock"), sellSpare.transform.position, got);
+                    RewardFly.Send(RewardFly.To.Cave, App.Art.Icon("rock"), u.sellSpare.transform.position, got);
                     Render();
                 }, null, BtnColor.Green);
         }

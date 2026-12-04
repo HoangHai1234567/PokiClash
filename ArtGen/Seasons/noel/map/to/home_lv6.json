@@ -1,0 +1,41 @@
+{
+ "sheet": "home_lv6",
+ "W": 1536,
+ "H": 1024,
+ "items": [
+  {
+   "name": "home_b_waterwheel_t3",
+   "src": "Home/home_b_waterwheel_t3.png",
+   "crop": [
+    0,
+    0,
+    428,
+    534
+   ],
+   "dst": [
+    26,
+    26,
+    428,
+    534
+   ],
+   "scale": 1.0
+  },
+  {
+   "name": "home_b_hotspring_t2",
+   "src": "Home/home_b_hotspring_t2.png",
+   "crop": [
+    0,
+    0,
+    404,
+    439
+   ],
+   "dst": [
+    488,
+    26,
+    404,
+    439
+   ],
+   "scale": 1.0
+  }
+ ]
+}

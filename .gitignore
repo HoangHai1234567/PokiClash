@@ -59,3 +59,8 @@ ArtGen/Spine/inbox/*/parts/
 # VFX gen: GIF xem thử và bản tách ô cờ (sinh lại bằng ArtGen/Spine/vfx_gen/cat_khung.py)
 /ArtGen/Spine/vfx_gen/xem/
 /ArtGen/Spine/vfx_gen/trong/*_sach.png
+# Clip thắng / thua (2026-12-04): bản dựng lại từ script nguồn (dung/), bản nộp đã chép vào Assets (ra/), GIF + tờ khung xem thử (xem/); sinh lại được
+/ArtGen/Spine/thang_thua/dung/
+/ArtGen/Spine/thang_thua/ra/
+/ArtGen/Spine/thang_thua/xem/
+/ArtGen/Spine/thang_thua/__pycache__/

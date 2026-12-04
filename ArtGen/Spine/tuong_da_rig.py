@@ -35,13 +35,15 @@ import tuong_da_manh as TM  # noqa: E402
 import tuong_da_clip as TC  # noqa: E402
 
 TEN = f"tuong_da_{TD.K}"
-RA = os.path.join(TD.BASE, "rig")
+# TD_RA: thư mục đầu ra riêng, "{K}" thay bằng số dạng (vd. clip thắng / thua dựng vào thang_thua/dung/gac_da_{K}, không đè rig/)
+RA = os.environ.get("TD_RA", "").replace("{K}", str(TD.K)) or os.path.join(TD.BASE, "rig")
 KG = 0.46                    # đơn vị rig con gốc → đơn vị rig của mình
 NHE = os.environ.get("TD_NHE") == "1"     # bản NHẸ (ảnh nhỏ) của dạng 2, chỉ để gộp vào dạng 1 cho clip tiến hóa
 PXU = 0.44 if NHE else 0.72  # pixel ảnh atlas cho mỗi đơn vị rig con gốc
 BO = ("root", "shadow", "SR1", "SR2", "SL1", "SL2")
 CLIPS = [("appear", "td_appear", False), ("idle", "td_idle", True), ("walk", "td_walk", True), ("attack", "td_attack", False),
-         ("cast", "td_cast", False), ("skill", "td_skill", False), ("hit", "td_hit", False), ("die", "td_die", False)]
+         ("cast", "td_cast", False), ("skill", "td_skill", False), ("hit", "td_hit", False), ("die", "td_die", False),
+         ("win", "td_win", True), ("lose", "td_lose", True)]          # thắng / thua (2026-12-04): lặp, cho hộp kết quả trận
 TAN = 0.5                    # die: giữ đống đá rồi mờ dần chừng này giây
 TIEU_DE = ("Gạc Đá dạng 1: Mầm Đá (tuong_da_1)" if TD.K == 1 else "Gạc Đá dạng 2: Gạc Đá (tuong_da_2)")
 DINH_DAU = 0.25 if TD.K == 1 else 0.40      # đỉnh rêu trên đầu nằm ở phần này của ảnh đầu (trên nó là mầm / gạc)
@@ -142,7 +144,7 @@ def dung():
     for e, m in (("trung", "khung đòn trúng (đấm / nắm tay tới đích / cầu tới đích)"), ("tu", "bắt đầu gồng / tụ cầu (VFX gió, lá hút vào)"),
                  ("phun", "một tảng cẳng tay rời vai"), ("ve", "tảng cẳng tay lắp lại"), ("day", "cầu đầy"), ("nem", "cầu rời tay"),
                  ("loi", "lõi hiện ra"), ("ghep", "mảnh to khớp vào"), ("xong", "ráp xong"), ("tat", "lõi tắt"), ("roi", "bắt đầu rụng"),
-                 ("cham_dat", "mảnh to chạm đất")):
+                 ("cham_dat", "mảnh to / nắm tay chạm đất"), ("gam", "mừng thắng: ngửa gạc gầm")):
         sk.su_kien(e, m)
     tk = sk.tom_tat()
     print(f"{tk['xuong']} xương, {tk['slot']} slot, {len(manh)} mảnh; chiều cao game {cao:.0f}")
@@ -285,7 +287,8 @@ def main(a):
     if TD.K == 1:
         # TIẾN HÓA nối liền: gộp bản nhẹ của dạng 2 (dựng ở tiến trình riêng vì cấu hình theo dạng đọc lúc nạp mô-đun)
         subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "nhe"], env=dict(os.environ, TD_DANG="2", TD_NHE="1"), check=True)
-        sk2, idle2, cao2 = pickle.load(open(os.path.join(HERE, "inbox", "tuong_da_2", "rig", "_nhe.pkl"), "rb"))
+        ra2 = os.environ.get("TD_RA", "").replace("{K}", "2") or os.path.join(HERE, "inbox", "tuong_da_2", "rig")
+        sk2, idle2, cao2 = pickle.load(open(os.path.join(ra2, "_nhe.pkl"), "rb"))
         ti = cao / cao2
         M = tienhoa.gop(sk, sk2)
         end2 = tienhoa.doi_ten_pose(idle2, "n_")

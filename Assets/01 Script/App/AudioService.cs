@@ -48,6 +48,17 @@ namespace PokiClash
 
         public string CurrentMusic => curKey;
 
+        // Cắt nhạc nền của scene (đoạn kết trận BattleOutro, 2026-12-04): thôi phát bài đang dẫn, nhỏ dần trong fade giây (nhanh hơn
+        // MusicFade) để kèn thắng / nhạc thua vang rõ. Scene sau gán lại SceneMusic như thường (Router.Entered).
+        public void MusicOut(float fade)
+        {
+            SceneMusic = null;
+            outFade = Mathf.Max(0.05f, fade);
+            outUntil = Time.unscaledTime + outFade + 0.3f;
+        }
+
+        float outFade, outUntil;
+
         // Dùng khi nướng prefab (Editor).
         public void Setup(AudioSource[] voices) => sources = voices;
 
@@ -237,7 +248,7 @@ namespace PokiClash
                 if (a.clip && played > 1f && (!a.isPlaying || a.clip.length - a.time < LoopFade)) StartTrack(a.clip);
             }
             bool duck = Time.unscaledTime < voiceUntil; // tướng đang nói (Voice): nhạc hạ nhanh xuống VoiceDuck
-            float step = dt / (duck ? VoiceDuckFade : MusicFade) * MusicVolume;
+            float step = dt / (duck ? VoiceDuckFade : Time.unscaledTime < outUntil ? outFade : MusicFade) * MusicVolume;
             float level = MusicVolume * Mathf.Clamp01(MusicLevel) * (duck ? VoiceDuck : 1);
             for (int i = 0; i < musicSources.Length; i++)
             {

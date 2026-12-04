@@ -28,6 +28,7 @@ from quai.hoat import LoXo  # noqa: E402
 import quy_lava as G  # noqa: E402
 import quy_lava_bo_cuc as BC  # noqa: E402
 import quy_lava_manh as QM  # noqa: E402
+import quy_lava_giao as QG  # noqa: E402
 
 TEN = "quy_lava_1"
 RA = os.path.join(QM.BASE, "rig")
@@ -251,6 +252,7 @@ def dung(nang=None):
         sk.luoi_gan(t, a, L, W, the_gioi=V, ten=t)
 
     thu_tu.insert(thu_tu.index(BAP_G[2]), BAP_G[0])
+    thu_tu = QG.thu_tu_slot(thu_tu)              # giáo vẽ TRÊN mọi slot của tay cầm giáo (người dùng 2026-12-04)
     ds_slot = []
     for t in thu_tu:
         an = t in AN
@@ -274,9 +276,28 @@ def dung(nang=None):
         print(f"đáy bàn chân ở y = {day:.1f}: nâng cả con {-day:.1f}")
         return dung(nang=-day)
     cao = float(px_tg((800.0, DINH_DAU))[1])
+    # dạng 2: trục cán đi sát mép trên găng → dời gốc xương giáo trong hệ găng (QG.DOI_GIAO) cho trục cán qua tâm găng; hình giáo đi theo
+    # xương (toạ độ gắn giữ nguyên, toạ độ thế giới V tính lại), mũi giáo dời cùng
+    dx, dy = QG.DOI_GIAO[QM.DANG]
+    d_tg = sk.W0["xem_8"][:2, :2] @ np.array([dx, dy])
+    if abs(dx) + abs(dy) > 0:
+        b12 = sk.bones[sk.bi["xem_12"]]
+        b12["x"], b12["y"] = b12["x"] + dx, b12["y"] + dy
+        con = {"xem_12"}
+        for b in sk.bones:                                                    # xương con cháu của xem_12 (cha khai trước con)
+            if b["parent"] in con:
+                con.add(b["name"])
+        for n in con:
+            sk.W0[n] = sk.W0[n].copy()
+            sk.W0[n][:2, 2] += d_tg
+        for sl_, hs in sk.atts.items():
+            for a_ in hs.values():
+                if a_.get("type") == "mesh" and any(b in con for row in a_["verts"] for b, *_ in row):
+                    a_["V"] = np.array([sum(w * (sk.W0[b] @ np.array([x, y, 1.0]))[:2] for b, x, y, w in row) for row in a_["verts"]])
+        print(f"dạng {QM.DANG}: dời xương giáo xem_12 ({dx:+.2f}, {dy:+.2f}) trong hệ găng = ({d_tg[0]:+.2f}, {d_tg[1]:+.2f}) thế giới")
     # mũi giáo: xương `mieng` con của xương giáo, trục x chĩa theo lưỡi giáo (từ cán về mũi)
-    mui = px_tg(MUI_GIAO)
-    cuoi = px_tg((700.0, 690.0))
+    mui = px_tg(MUI_GIAO) + d_tg
+    cuoi = px_tg((700.0, 690.0)) + d_tg
     huong = math.degrees(math.atan2(mui[1] - cuoi[1], mui[0] - cuoi[0]))
     sk.xuong("mieng", "xem_12", float(mui[0]), float(mui[1]), huong, the_gioi=True)
     sk.xuong("far", "root", 0.9 * cao + 60.0, 0.45 * cao)                    # chỗ đối thủ (game dời tới tâm thân đối thủ)

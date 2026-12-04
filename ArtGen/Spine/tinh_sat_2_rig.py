@@ -612,6 +612,194 @@ def lam_clip(sk, info, cao=400.0):
             P.alpha[s] = float(np.clip(u * 3.0, 0.0, 1.0)) if u < 1 else 1.0
         giu_hinh(P)
 
+    # ---------------------------------------------------------------- thắng / thua (2026-12-04, hộp kết quả trận + sân)
+    # win  2,5 s lặp, khung đầu = khung cuối = khung 0 idle. "Vũ điệu chiến thắng của hiệp sĩ tinh thể": dậm chân trái rồi phải (mỗi cú
+    #      cham_dat, vòng tinh thể giật theo), ngồi thụp, BẬT lên, ngửa đầu GẦM (hàm há, mắt > <, chóp vương miện vọt lên, 5 tinh thể xoè
+    #      bung ra; gam), đáp nặng (cham_dat), 5 tinh thể bay lên xếp thành VƯƠNG MIỆN hình quạt sau đầu, từng chiếc nảy "keng", ngả ra
+    #      sau tự hào, nhắm mắt "hừm", tinh thể rung ngân; rồi tinh thể bay về quỹ đạo, về idle.
+    # lose 3,0 s lặp, cả vòng ở dáng xìu: gối chùng, cúi mặt, mắt cụp lườm đất, chóp vương miện ngả xuống, 5 tinh thể rũ xuống quanh
+    #      người, mũi chúc đất; hít lên (tinh thể nhấc lên) rồi THỞ DÀI (hàm trễ, nhắm mắt, tinh thể rơi thêm, đung đưa), run gối.
+    D_WIN, D_LOSE = 2.5, 3.0
+    T_W_DAM = (0.30, 0.56)
+    T_W_DAP, T_W_GAM = 1.22, 0.97
+    THU_TU_TT = ["bone17", "bone16", "bone18", "bone19", "bone20"]           # tinh thể trái → phải
+    VUONG = {"bone17": (158.0, 192.0), "bone16": (124.0, 214.0), "bone18": (90.0, 238.0), "bone19": (56.0, 212.0), "bone20": (24.0, 200.0)}
+    RU = {"bone17": ((8.0, -34.0), 236.0), "bone16": ((-30.0, -60.0), 226.0), "bone18": ((62.0, -66.0), -58.0),
+          "bone19": ((14.0, -30.0), -66.0), "bone20": ((14.0, 22.0), -52.0)}   # thua: (dời tâm so idle 0, hướng mũi thế giới)
+    RU_THO = {"bone17": 7.0, "bone16": 12.0, "bone18": 12.0, "bone19": 8.0, "bone20": 5.0}   # tinh thể thấp nhấc / rơi ít (khỏi cắm đất)
+    P_0 = khung.Pose()
+    dat(P_0, "idle_01", 0.0)
+    W_0 = sk.the_gioi(P_0)
+    BAN_CHAN = {k: (W_0[c] @ np.array([sk.bones[sk.bi[c]]["length"], 0.0, 1.0]))[:2] for k, c in (("R", "bone14"), ("L", "bone12"))}
+    CHAN = {"R": ("bone13", "bone14"), "L": ("bone11", "bone12")}
+    TAM0 = W_0["xoay"][:2, 2].copy()
+    UON = {}                                                              # chiều gập gối của idle 0 (ép, khỏi lật gối khi chân gần thẳng)
+    for k_, (d_, c_) in CHAN.items():
+        A_, B_ = W_0[d_][:2, 2], W_0[c_][:2, 2]
+        C_ = BAN_CHAN[k_]
+        UON[k_] = 1.0 if (C_ - A_)[0] * (B_ - A_)[1] - (C_ - A_)[1] * (B_ - A_)[0] >= 0 else -1.0
+
+    def tam_tt(P, b):
+        """tâm hình tinh thể b ở tư thế P (tâm ô 4 đỉnh) và hướng mũi thế giới."""
+        W = sk.the_gioi(P)
+        c0, a0 = truc[b]
+        off = np.linalg.solve(sk.W0[b], np.array([c0[0], c0[1], 1.0]))[:2]
+        return (W[b] @ np.array([off[0], off[1], 1.0]))[:2], a0 + (_goc(W[b]) - _goc(sk.W0[b]))
+
+    def dat_tt(P, b, xy, mui, k=1.0):
+        """đặt tinh thể b cho TÂM hình tới xy, mũi chĩa hướng mui (thế giới); k hoà với dáng đang có (khoá riêng của xương)."""
+        c0, a0 = truc[b]
+        quay = mui - a0
+        q = math.radians(quay)
+        o = c0 - sk.W0[b][:2, 2]
+        ox, oy = math.cos(q) * o[0] - math.sin(q) * o[1], math.sin(q) * o[0] + math.cos(q) * o[1]
+        dat_tg(P, b, (xy[0] - ox, xy[1] - oy), _goc(sk.W0[b]) + quay, k)
+
+    def ik_cham(P, chan, dich, k, nang=0.0):
+        """chân bám đất: k = 0 giữ FK; k = 1 bàn chân đúng dich (+ nang theo thân, khi thân còn cao); giữa chừng đích trượt từ chỗ FK."""
+        if k <= 1e-4:
+            return
+        dui, cang = CHAN[chan]
+        W = sk.the_gioi(P)
+        p_fk = (W[cang] @ np.array([sk.bones[sk.bi[cang]]["length"], 0.0, 1.0]))[:2]
+        d = p_fk + (np.array([dich[0], dich[1] + nang]) - p_fk) * k
+        hoat.ik_hai_doan(sk, P, dui, cang, d, uon=UON[chan])
+
+    def lo_xo(t, moc, tat=0.09, chu_ky=0.22):
+        """giật tắt dần sau các mốc (dậm chân, đáp): 0 trước mốc."""
+        w = 0.0
+        for t0, a in moc:
+            u = t - t0
+            if u > 0:
+                w += a * math.exp(-u / tat) * math.cos(2 * math.pi * u / chu_ky)
+        return w
+
+    def f_win(t, P):
+        dat(P, "idle_01", 0.0, mat=False)
+        s1, s2 = T_W_DAM
+        td = T_W_DAP
+        y = hoat.cv(t, [(0, 0), (0.83, 0), (1.01, 118, "out"), (1.06, 120, "io"), (td, 0, "in"), (D_WIN, 0)])
+        P.move("move", 0.0, y)
+        P.move("xoay", hoat.cv(t, [(0, 0), (0.10, 9, "io"), (0.30, 4, "io"), (0.40, -9, "io"), (0.56, -3, "io"), (0.68, 0, "io"), (D_WIN, 0)]),
+               hoat.cv(t, [(0, 0), (0.10, 2, "io"), (0.24, 5, "io"), (s1, -4, "in"), (0.34, -12, "out"), (0.44, -2, "io"), (s2, -2),
+                           (0.60, -12, "out"), (0.66, -10, "io"), (0.80, -26, "io"), (0.90, 4, "io"), (1.05, 0, "io"), (td, 0),
+                           (1.30, -18, "out"), (1.46, -2, "io"), (1.55, 0, "io"), (1.95, 0), (D_WIN, 0)])
+               + 2.0 * hoat.bao(t, 1.55, 1.95, 0.1, 0.1) * math.sin(2 * math.pi * (t - 1.55) / 0.4))
+        P.rot("xoay", hoat.cv(t, [(0, 0), (0.10, -5, "io"), (0.26, -3, "io"), (s1, 2, "out"), (0.40, 5, "io"), (0.52, 3, "io"), (s2, -2, "out"),
+                                  (0.66, -6, "io"), (0.80, -7, "io"), (0.90, 4, "out"), (1.00, 9, "io"), (td, -5, "io"), (1.30, -8, "out"),
+                                  (1.52, 7, "io"), (1.95, 7), (D_WIN, 0, "io")]))
+        sx = hoat.cv(t, [(0, 1), (s1, 1), (0.33, 1.07, "out"), (0.42, 1.0, "io"), (s2, 1.0), (0.59, 1.07, "out"), (0.66, 1.0, "io"),
+                         (0.80, 1.10, "io"), (0.87, 0.90, "out"), (1.00, 1.0, "io"), (1.18, 0.95, "io"), (td, 0.95), (1.27, 1.18, "out"),
+                         (1.40, 0.98, "io"), (1.50, 1.0, "io"), (D_WIN, 1.0)])
+        sy = hoat.cv(t, [(0, 1), (s1, 1), (0.33, 0.93, "out"), (0.42, 1.0, "io"), (s2, 1.0), (0.59, 0.93, "out"), (0.66, 1.0, "io"),
+                         (0.80, 0.90, "io"), (0.87, 1.13, "out"), (1.00, 1.0, "io"), (1.18, 1.06, "io"), (td, 1.06), (1.27, 0.82, "out"),
+                         (1.40, 1.03, "io"), (1.50, 1.0, "io"), (D_WIN, 1.0)])
+        P.scale("day", sx, sy)
+        giu_hinh(P)
+        # chóp vương miện (bone9) và hàm (bone10): giật theo cú dậm, chóp vọt lên + hàm há lúc gầm
+        P.move("bone9", 0.0, hoat.cv(t, [(0, 0), (s1, 0), (0.33, -5, "out"), (0.44, 0, "io"), (s2, 0), (0.59, -5, "out"), (0.70, 0, "io"),
+                                         (0.84, 0), (0.96, 13, "out"), (1.16, 7, "io"), (1.27, -8, "out"), (1.40, 4, "io"), (1.50, 0, "io"),
+                                         (D_WIN, 0)]))
+        P.rot("bone9", hoat.cv(t, [(0, 0), (0.84, 0), (0.96, -6, "out"), (1.16, -3), (1.27, 4, "out"), (1.40, -2, "io"), (1.52, 3, "io"),
+                                   (1.95, 3), (D_WIN, 0, "io")]))
+        P.move("bone10", 0.0, hoat.cv(t, [(0, 0), (0.28, 0), (0.31, -5, "out"), (0.40, 0, "io"), (0.54, 0), (0.57, -5, "out"), (0.66, 0, "io"),
+                                          (0.86, 0), (0.96, -22, "out"), (1.12, -18, "io"), (td, -2, "io"), (1.30, -3, "out"), (1.42, 0, "io"),
+                                          (D_WIN, 0)]))
+        # 5 tinh thể: giật theo cú dậm / đáp, co sát lúc ngồi thụp, xoè bung lúc gầm, rồi bay lên xếp vương miện, ngân, bay về
+        j = lo_xo(t, [(s1, 1.0), (s2, 1.0), (td, 1.4)])
+        for b, (qd, _) in TT.items():
+            P.move(qd, 0.0, -13.0 * j * (0.35 if b == "bone20" else 1.0))   # tinh thể dưới cùng giật ít (khỏi cắm đất)
+        xu(P, hoat.cv(t, [(0, 0), (0.62, 0), (0.80, -0.45, "io"), (0.92, 1.3, "out"), (1.10, 1.15, "io"), (td, 0.5, "io"), (1.45, 0, "io"),
+                          (D_WIN, 0)]),
+           hoat.cv(t, [(0, 0), (0.80, 0), (0.92, 10, "out"), (1.10, 6), (1.30, 0, "io"), (D_WIN, 0)]))
+        Pv = P.copy()
+        for i, b in enumerate(THU_TU_TT):
+            t_vao, t_ve = 1.19 + 0.035 * i, 1.95 + 0.045 * i
+            if t < t_vao:
+                continue
+            if t < t_ve:
+                k = hoat.cv((t - t_vao) / 0.34, [(0, 0), (0.65, 1.08, "out"), (1.0, 1.0, "io")])
+            else:
+                k = 1.0 - ease((t - t_ve) / 0.36, "io")
+            if k <= 1e-4:
+                continue
+            W = sk.the_gioi(Pv)
+            C = W["xoay"][:2, 2]
+            phi, R = VUONG[b]
+            ph = math.radians(phi)
+            dat_tt(P, b, (C[0] + R * math.cos(ph), C[1] + R * math.sin(ph)), phi, k)
+            vong = 26.0 * math.sin(math.pi * min(1.0, k))                  # đường bay vòng ra ngoài
+            P.move(b, vong * math.cos(ph), vong * math.sin(ph))
+            u = t - (t_vao + 0.22)                                         # chạm chỗ: nảy "keng"
+            if 0 <= u < 0.16:
+                sc = 1 + 0.16 * math.sin(math.pi * u / 0.16)
+                P.scale(b, sc, sc)
+        e = hoat.bao(t, 1.52, 1.95, 0.08, 0.12)                           # vương miện rung ngân (hai dáng đổi mỗi 2 khung)
+        if e > 1e-3:
+            r = hoat.rung(t, 0.0, D_WIN)
+            for i, b in enumerate(THU_TU_TT):
+                P.rot(b, 3.0 * e * r * (1 if i % 2 else -1))
+        # chân: dậm trái (R, bên trái màn) rồi phải; trên không thả lỏng co lại; IK bám đất
+        kk = hoat.bao(t, 0.84, td, 0.06, 0.08)
+        P.rot("bone13", 14.0 * kk)
+        P.rot("bone14", -20.0 * kk)
+        P.rot("bone11", -10.0 * kk)
+        P.rot("bone12", 18.0 * kk)
+        # IK giữ suốt cú bật (đích nâng theo thân: chân duỗi đẩy đất rồi rời đất), thả FK khi đã lên cao, bám lại trước lúc đáp
+        k_ik = 1.0 - hoat.bao(t, 0.88, td - 0.01, 0.08, 0.12)
+        nang = max(0.0, y - 6.0)
+        yR = hoat.cv(t, [(0, 0), (0.06, 0), (0.20, 44, "out"), (0.24, 44, "io"), (s1, 0, "in"), (D_WIN, 0)])
+        yL = hoat.cv(t, [(0, 0), (0.33, 0), (0.46, 44, "out"), (0.50, 44, "io"), (s2, 0, "in"), (D_WIN, 0)])
+        ik_cham(P, "R", (BAN_CHAN["R"][0] - 20.0 * yR / 44.0, BAN_CHAN["R"][1] + yR), k_ik, nang)   # nhấc chếch ra ngoài: lộ khỏi hàm
+        ik_cham(P, "L", (BAN_CHAN["L"][0] + 20.0 * yL / 44.0, BAN_CHAN["L"][1] + yL), k_ik, nang)
+        if 0.84 <= t < td + 0.02:
+            P.att["P_yanjing"] = "P_biyan"
+        elif 1.60 <= t < 1.86:
+            P.att["P_yanjing"] = "P_biyan2"                                  # nhắm mắt "hừm" tự hào
+        else:
+            P.att["P_yanjing"] = "P_yanjing"
+
+    def tho_dai(t):
+        """hơi thở clip thua: 0 dáng xìu, +1 hít căng, −1 xẹp sâu (lặp đúng D_LOSE)."""
+        return hoat.cv(t % D_LOSE, [(0, 0), (0.35, 0, "io"), (1.25, 1.0, "io"), (1.42, 1.0, "io"), (1.66, -0.85, "out"), (2.08, -1.1, "io"),
+                                    (D_LOSE, 0, "io")])
+
+    def f_lose(t, P):
+        dat(P, "idle_01", 0.0, mat=False)
+        b = tho_dai(t)
+        b1 = tho_dai(t - 0.10)
+        b2 = tho_dai(t - 0.18)
+        e = 0.35 * hoat.bao(t, 0.40, 1.15, 0.15, 0.15) + hoat.bao(t, 2.10, 2.75, 0.12, 0.2)
+        r = e * hoat.rung(t, 0.0, D_LOSE)                                   # run gối hai dáng
+        P.move("xoay", 4.0 + 1.0 * r, -12.0 + (10.0 if b > 0 else 7.0) * b)
+        P.rot("xoay", -7.0 + 3.5 * b + 0.6 * r)
+        P.scale("day", 1.04 - 0.03 * b, 0.95 + 0.04 * b)
+        giu_hinh(P)
+        P.rot("bone9", -18.0 + 6.0 * b1)                                     # chóp vương miện ngả xuống trước
+        P.move("bone9", 0.0, -6.0 + 3.0 * b1)
+        P.move("bone10", 0.0, -2.0 - 4.0 * max(0.0, -b))                     # hàm trễ, thở ra thì há thêm
+        xep = 1.52 <= t % D_LOSE < 2.22
+        if xep:
+            P.att["P_yanjing"] = "P_biyan2"
+        else:
+            P.att["P_yanjing"] = "P_yanjing"
+            k = max(0.0, b)
+            P.scale("P_biyan", 0.68 + 0.12 * k, 1.0)                         # mắt cụp nhìn đất (trục x xương mắt chĩa lên)
+            P.move("P_biyan", 0.0, -7.0 + 2.0 * k)
+        Pv = P.copy()
+        W = sk.the_gioi(Pv)
+        dC = W["xoay"][:2, 2] - TAM0
+        for i, bn in enumerate(THU_TU_TT):
+            (dx, dy), mui = RU[bn]
+            c, _ = tam_tt(P_0, bn)
+            bb = tho_dai(t - 0.10 - 0.04 * i)
+            lac = 3.0 * math.sin(2 * math.pi * (t / D_LOSE) * 3 + i)        # đung đưa như con lắc (3 nhịp mỗi vòng)
+            ra = -1.0 if c[0] < TAM0[0] else 1.0
+            dat_tt(P, bn, (c[0] + dx + dC[0], c[1] + dy + dC[1] + RU_THO[bn] * bb),
+                   mui + ra * 9.0 * bb + lac + 1.5 * r * (1 if i % 2 else -1))
+        for c in ("R", "L"):
+            ik_cham(P, c, BAN_CHAN[c], 1.0)
+
     ev_cast = [(T_GOM - 0.30, "tu", "")] + [(round(T_BAN0 + j * BAN_CACH, 3), "ban", b) for j, b in enumerate(PHONG)] + \
               [(round(T_HET, 3), "het_ban", ""), (round(T_MOC, 3), "moc", "")]
     clips = [
@@ -624,6 +812,9 @@ def lam_clip(sk, info, cao=400.0):
         Clip("skill_land", D_LAND, f_land, ev=[(T_CHAM, "cham_dat", "")], trung=T_CHAM),
         Clip("hit", CD["hit_01"][0], f_hit),
         Clip("die", CD["die_01"][0] + TAN, f_die),
+        Clip("win", D_WIN, f_win, loop=True, ev=[(T_W_DAM[0], "cham_dat", ""), (T_W_DAM[1], "cham_dat", ""), (T_W_GAM, "gam", ""),
+                                                 (T_W_DAP, "cham_dat", "")]),
+        Clip("lose", D_LOSE, f_lose, loop=True),
     ]
     return clips
 

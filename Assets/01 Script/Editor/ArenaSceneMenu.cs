@@ -127,6 +127,29 @@ namespace PokiClash.EditorTools
             return kept.ToArray();
         }
 
+        // dựng lại vành mây (con của layer) không dựng lại cả màn (menu "Mây rìa" / "Mây mềm"): vành dày theo may_ria_dao.json (người dùng
+        // 2026-12-04: "làm mây che thêm phần ngoài rìa này"), chưa có thì một hàng như Build. Chỉ đọc arena_art.json, không nhập lại ảnh.
+        internal static Image[] RebuildClouds(RectTransform layer)
+        {
+            var rim = MayMemMenu.IsleRim(layer, "arena");
+            if (rim != null) return rim;
+            if (!File.Exists(ArtJson))
+            {
+                Debug.LogError("[Đảo Đấu Trường] Thiếu " + ArtJson + ": không dựng lại được vành mây.");
+                return null;
+            }
+            var meta = J.Obj(MiniJson.Parse(File.ReadAllText(ArtJson)));
+            var art = new Art { w = (float)J.Num(meta, "w"), h = (float)J.Num(meta, "h") };
+            foreach (var kv in J.Obj(meta, "items"))
+            {
+                var o = J.Obj(kv.Value);
+                art.rects[kv.Key] = new Vector4((float)J.Num(o, "x0"), (float)J.Num(o, "y0"), (float)J.Num(o, "x1"), (float)J.Num(o, "y1"));
+            }
+            var dk = J.Arr(meta, "dock");
+            if (dk.Count == 2) art.dock = new Vector2((float)(double)dk[0], (float)(double)dk[1]);
+            return KeepClear(HomeSceneMenu.BuildClouds(layer, new Vector2(art.w, art.h), art.dock.x), art);
+        }
+
         [MenuItem("PokiClash/Prefab/Đảo Đấu Trường/Đảo: dựng màn", priority = 80)]
         public static void Build()
         {
@@ -249,7 +272,7 @@ namespace PokiClash.EditorTools
                 cg.blocksRaycasts = false;
                 cg.interactable = false;
                 Vector2 L(Vector2 px) => new Vector2(px.x - art.w / 2, art.h / 2 - px.y);
-                var cloudImgs = KeepClear(HomeSceneMenu.BuildClouds(clouds, new Vector2(art.w, art.h), art.dock.x), art);
+                var cloudImgs = MayMemMenu.IsleRim(clouds, "arena") ?? KeepClear(HomeSceneMenu.BuildClouds(clouds, new Vector2(art.w, art.h), art.dock.x), art);
                 clouds.gameObject.AddComponent<CloudRing>().Setup(cloudImgs, 290);
 
                 // bến tàu nam

@@ -42,6 +42,7 @@ namespace PokiClash.EditorTools
             }
             foreach (var s in PageScreens) PatchScreen(s, wood, true);
             CardsDarkMenu.Apply(); // Sổ thẻ nền tối kiểu cửa hàng (2026-11-30): đè lại trang giấy vừa dựng
+            DarkScreensMenu.Heroes(); // màn Tướng tông tối (2026-12-04)
             foreach (var s in DeskScreens) PatchScreen(s, wood, false);
             PatchTopBar(tape);
             AssetDatabase.SaveAssets();

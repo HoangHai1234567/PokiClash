@@ -615,6 +615,17 @@ namespace PokiClash.EditorTools
         // ---------- Dialogs/HoSo ----------
 
         const float Bleed = 40, HeaderH = 330, PanelH = 520;
+        // bản tối (người dùng 2026-12-04: "thiết kế lại profile background ít chi tiết đi, phối màu tối, làm nổi bật banner và các tướng cùng
+        // các chỉ số lên"): nền ho_so_nen tối, ít chi tiết (ArtGen/Hud/sanh_v4/gui_gpt/ho_so_nen_toi.txt, nen_ho_so_toi.py). Trên nền tối
+        // nét mực của khung chìm mất: banner có vành kem giấy (như viền sticker của tướng), dải tên / bảng số có vành tím sáng, viên lực
+        // chiến vành vàng; 5 chỉ số là 5 ô sáng hơn bảng, icon và số to hơn
+        static readonly Color ProfPanel = Theme.Hex("#2c2350"), ProfRim = Theme.Hex("#6c5bb0"), StatTile = Theme.Hex("#3d3170"),
+            BannerRim = Theme.Hex("#fff1d2"), PowerRim = Theme.Hex("#e8b84a"), PowerFill = Theme.Hex("#1f1838");
+        // BannerVanhPx: vành kem quanh banner theo px ảnh khung 1360 (khung_xien_vanh.png nở đúng bấy nhiêu, nen_ho_so_toi.py VANH)
+        const float RimPx = 5, BannerVanhPx = 12;
+        // chân tướng / viên lực chiến theo px ảnh nền 1024 x 1536 (đo trên ho_so_nen_toi: mặt bục elip tâm y 1006, rộng 604; mặt trước
+        // 1066..1165). Viên lực chiến đè mép trước mặt bục: thấp hơn thì máy 16:9 bị bảng số che
+        const float StageY = 1000, PowerY = 1062;
 
         [MenuItem("PokiClash/Prefab/Sảnh và đảo/Sảnh bản 4: hồ sơ người chơi")]
         public static void BuildProfile()
@@ -643,7 +654,7 @@ namespace PokiClash.EditorTools
                 page.Stretch(Bleed, Bleed, Bleed, Bleed);
                 page.SetAsLastSibling();
 
-                // nền phòng chiến tích: phủ kín (giữ tỉ lệ, cắt hai bên trên màn dài), bục ở 64% chiều cao ảnh
+                // nền tối (bản 2026-12-04, trước là phòng chiến tích cam): phủ kín (giữ tỉ lệ, cắt hai bên trên màn dài), chân tướng ở StageY
                 var bgFrame = HomeSceneMenu.Node(page, "khung_nen", typeof(RectMask2D));
                 bgFrame.Stretch(-Bleed, -Bleed, -Bleed, -Bleed);
                 var bg = HomeSceneMenu.Img(bgFrame, "nen", Spr(BgPath), Color.white, true);
@@ -653,7 +664,7 @@ namespace PokiClash.EditorTools
                 fit.aspectRatio = 1024f / 1536f;
                 // bục: 3 chỗ đứng (giữa, trái, phải; ProfileDialog.Team xếp theo số con trong đội), mỗi chỗ một chân dung chờ
                 var stage = HomeSceneMenu.Node(bg.transform, "san_khau");
-                stage.Place(new Vector2(0.5f, 1 - 985f / 1536f), Vector2.zero, new Vector2(10, 10), new Vector2(0.5f, 0));
+                stage.Place(new Vector2(0.5f, 1 - StageY / 1536f), Vector2.zero, new Vector2(10, 10), new Vector2(0.5f, 0));
                 var slots = new ProfileDialog.Slot[3];
                 for (int i = 0; i < 3; i++)
                 {
@@ -676,6 +687,7 @@ namespace PokiClash.EditorTools
                 // nút đổi tên, nút đổi banner (người dùng 2026-12-02: tên tách khỏi banner, góc phải rank Đấu Trường)
                 var ban = HomeSceneMenu.Img(body, "banner", null, new Color(1, 1, 1, 0), true);
                 ban.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -14), new Vector2(1040, 1040 / XienK), new Vector2(0.5f, 1));
+                Rim(ban.rectTransform, Spr(V4 + "khung_xien_vanh.png", Vector4.zero), BannerRim, BannerVanhPx * 1040 / XienPx, false);
                 var mat = HomeSceneMenu.Img(ban.transform, "mat", MatXien, Color.white, false, false);
                 mat.rectTransform.Stretch();
                 mat.gameObject.AddComponent<Mask>().showMaskGraphic = false;
@@ -697,6 +709,8 @@ namespace PokiClash.EditorTools
                 var (strip, name, rankImg) = NameStrip(body, 54, 88);
                 strip.raycastTarget = true;
                 strip.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -14 - 1040 / XienK - 8), new Vector2(1040, 112), new Vector2(0.5f, 1));
+                strip.color = new Color(NamePanel.r, NamePanel.g, NamePanel.b, 1); // đặc: vành sau không lộ qua
+                Rim(strip.rectTransform, Sketch.Panel, ProfRim, RimPx, true).pixelsPerUnitMultiplier = strip.pixelsPerUnitMultiplier;
                 name.rectTransform.offsetMin = new Vector2(200, 4);
                 name.rectTransform.offsetMax = new Vector2(-330, -4);
                 rankImg.rectTransform.anchoredPosition = new Vector2(-276, 0);
@@ -721,12 +735,15 @@ namespace PokiClash.EditorTools
 
                 // ---- giữa: đội hình trên bục, viên lực chiến đội dưới bục (người dùng 2026-12-02: 3 tướng đội hiện tại, lực chiến theo đội)
                 var plate = Pill(bg.transform, "luc_chien_doi", AssetDatabase.LoadAssetAtPath<Sprite>("Assets/03 Art/Fallback/Icons/sword.png"), out var teamPower);
-                plate.Place(new Vector2(0.5f, 1 - 1062f / 1536f), Vector2.zero, new Vector2(300, 74), new Vector2(0.5f, 0.5f));
-                teamPower.fontSizeMax = 42;
+                plate.Place(new Vector2(0.5f, 1 - PowerY / 1536f), Vector2.zero, new Vector2(320, 80), new Vector2(0.5f, 0.5f));
+                plate.GetComponent<Image>().color = PowerFill;
+                Rim(plate, Sketch.Pill, PowerRim, RimPx, true);
+                teamPower.fontSizeMax = 46;
 
                 // ---- dưới: bảng số + 5 đảo
-                var panel = HomeSceneMenu.Img(body, "bang_so", Sketch.Panel, Panel, true, true);
+                var panel = HomeSceneMenu.Img(body, "bang_so", Sketch.Panel, ProfPanel, true, true);
                 panel.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(1040, PanelH), new Vector2(0.5f, 0));
+                Rim(panel.rectTransform, Sketch.Panel, ProfRim, RimPx, true);
                 var cups = StatCell(panel.rectTransform, "cup", IconV4("cup"), 0);
                 var power = StatCell(panel.rectTransform, "luc_chien", AssetDatabase.LoadAssetAtPath<Sprite>("Assets/03 Art/Fallback/Icons/sword.png") ?? IconV4("crown"), 1);
                 var heroes = StatCell(panel.rectTransform, "tuong", IconV4("so_the"), 2);
@@ -777,6 +794,20 @@ namespace PokiClash.EditorTools
             }
         }
 
+        // vành sau một ảnh (cùng neo, rộng hơn px mỗi phía, nằm ngay sau nó): trên nền tối nét mực của khung chìm, vành sáng làm nổi khối
+        static Image Rim(RectTransform target, Sprite s, Color c, float px, bool sliced)
+        {
+            var img = HomeSceneMenu.Img(target.parent, target.name + "_vanh", s, c, false, sliced);
+            var r = img.rectTransform;
+            r.anchorMin = target.anchorMin;
+            r.anchorMax = target.anchorMax;
+            r.pivot = target.pivot;
+            r.sizeDelta = target.sizeDelta + Vector2.one * (2 * px);
+            r.anchoredPosition = target.anchoredPosition + new Vector2(px * (2 * target.pivot.x - 1), px * (2 * target.pivot.y - 1));
+            r.SetSiblingIndex(target.GetSiblingIndex());
+            return img;
+        }
+
         // viên tối có icon + chữ sáng
         static RectTransform Pill(Transform parent, string name, Sprite icon, out TextMeshProUGUI text)
         {
@@ -797,24 +828,27 @@ namespace PokiClash.EditorTools
             return pill.rectTransform;
         }
 
-        // ô số: icon trên, số to, nhãn nhỏ (5 ô một hàng)
+        // ô số: ô sáng hơn bảng (bản tối 2026-12-04), icon trên, số to, nhãn nhỏ (5 ô một hàng)
         static ProfileDialog.Stat StatCell(RectTransform panel, string name, Sprite icon, int i)
         {
             const float w = 196;
             var cell = HomeSceneMenu.Node(panel, "o_" + name);
-            cell.Place(new Vector2(0.5f, 1), new Vector2((i - 2) * (w + 6), -24), new Vector2(w, 200), new Vector2(0.5f, 1));
+            cell.Place(new Vector2(0.5f, 1), new Vector2((i - 2) * (w + 6), -24), new Vector2(w, 204), new Vector2(0.5f, 1));
+            var tile = HomeSceneMenu.Img(cell, "nen", Sketch.Panel, StatTile, false, true);
+            tile.pixelsPerUnitMultiplier = 1.6f;
+            tile.rectTransform.Stretch(3, 0, 3, 0);
             var ic = HomeSceneMenu.Img(cell, "icon", icon, Color.white);
             ic.preserveAspect = true;
-            ic.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -6), new Vector2(76, 76), new Vector2(0.5f, 1));
-            var v = HomeSceneMenu.Text(cell, "so", 42, Color.white);
-            v.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -90), new Vector2(w, 54), new Vector2(0.5f, 1));
+            ic.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -10), new Vector2(84, 84), new Vector2(0.5f, 1));
+            var v = HomeSceneMenu.Text(cell, "so", 50, Color.white);
+            v.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -94), new Vector2(w - 16, 60), new Vector2(0.5f, 1));
             v.enableAutoSizing = true;
-            v.fontSizeMin = 20;
-            v.fontSizeMax = 42;
+            v.fontSizeMin = 24;
+            v.fontSizeMax = 50;
             v.textWrappingMode = TextWrappingModes.NoWrap;
             ShopPageMenu.Ink(v, 0.22f);
             var l = HomeSceneMenu.Text(cell, "nhan", 24, Muted);
-            l.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -146), new Vector2(w, 52), new Vector2(0.5f, 1));
+            l.rectTransform.Place(new Vector2(0.5f, 1), new Vector2(0, -152), new Vector2(w - 16, 46), new Vector2(0.5f, 1));
             l.enableAutoSizing = true;
             l.fontSizeMin = 14;
             l.fontSizeMax = 24;

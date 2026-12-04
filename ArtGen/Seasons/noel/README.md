@@ -45,6 +45,11 @@ Người dùng: "các màn home / đảo casino chưa thấy tuyết, làm giố
   gốc rồi ghép lên ảnh gốc → `map/out/noel/<tên texture gốc>.png` (cây: cả atlas), xem `map/out/xem_<tờ>.jpg`. `map/xuat_map.py` kiểm cỡ rồi
   chép vào `Assets/03 Art/Seasons/Resources/Seasons/noel/map/`.
 - Sửa ảnh gốc (công trình, cây, nền) thì bản tuyết lệch: dựng lại tờ đó, gen lại, tách, xuất.
+- Hình công trình Nhà theo cấp (2026-12-04, `home_b_<loại>_t<n>`, 32 ảnh): `map/to_bac_cap.py` dựng 6 tờ `home_lv1..6` (chỉ các tờ này,
+  không đụng tờ cũ) + file prompt Codex `map/luot_home_lv<k>.txt` (GPT vẽ lại tờ có tuyết, lưu `map/gen/`), rồi `tach_map.py home_lv1 …
+  home_lv6`, `xuat_map.py`. Thêm ảnh bậc mới thì chạy lại cả chuỗi. `tach_map.align` từ hôm đó chọn cách khớp theo tỉ lệ trùng nét mực
+  (ECC affine bị méo thì bỏ, thử thêm ECC chỉ dời + dò dời, tinh chỉnh ±3 px): kho bậc 2 ECC affine hội tụ ra nghiêng 0,12, dời 36 px,
+  viền kem thành bóng đôi. Số in ra là "trùng mực" (0,6–0,8 là tốt), không còn là hệ số ECC.
 - Thử: menu `PokiClash/Thử/Mùa/Chụp tuyết Nhà và Casino` hoặc cờ `Temp/map_season_tour.flag` → `Temp/PokiShots/mua_noel_map/`.
 
 ## Nhạc, tiếng

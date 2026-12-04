@@ -14,6 +14,7 @@ game tham khảo; hình là của mình. Dùng nội bộ.
     py -3 -I ArtGen/Spine/giac_moc_non.py
 """
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -35,6 +36,11 @@ BASE = os.path.join(HERE, "inbox", "giac_moc_non")
 RA = os.path.join(BASE, "rig")
 TEN = "giac_moc_non"
 SRC = os.path.join(RES, "giac_moc_2", "giac_moc_2.atomik")
+if not os.path.exists(SRC):                      # 2026-12: hình tướng dời sang Forms (gói tải sau)
+    SRC = os.path.join(ROOT, "Assets", "03 Art", "Heroes", "Forms", "giac_moc_2", "giac_moc_2.atomik")
+# GMN_SRC: dạng lớn dùng làm nguồn (vd. bản game + clip win / lose mới, giac_moc_tt.py); GMN_RA: thư mục ra
+SRC = os.environ.get("GMN_SRC") or SRC
+RA = os.environ.get("GMN_RA") or RA
 CONCEPT = os.path.join(BASE, "tai_ve", "L1_nu.png")
 KHUNG = (-560, -60, 900, 1330)                  # khung của bo_cuc.png (atomik_bocuc.py --khung)
 SIZE_A, SIZE_B = 0.9, 1.05                       # cỡ dạng 1, 2 trong heroes.json
@@ -62,11 +68,130 @@ NHOM = {
 }
 
 
+def _em(x):
+    x = min(1.0, max(0.0, x))
+    return x * x * (3 - 2 * x)
+
+
+def _cong(moc, t):
+    """nội suy êm (smoothstep) qua các mốc (t, giá trị)."""
+    if t <= moc[0][0]:
+        return moc[0][1]
+    for (a, x), (b, y) in zip(moc, moc[1:]):
+        if t <= b:
+            return x + (y - x) * _em((t - a) / (b - a))
+    return moc[-1][1]
+
+
+def _rung(t, t0, bien, tan, hz):
+    r = t - t0
+    return bien * math.exp(-r * tan) * math.sin(2 * math.pi * hz * r) if r > 0 else 0.0
+
+
+def la_thang_thua(J, dau, la_tt, fps=30):
+    """clip win / lose (2026-12-04, thang_thua/DAC_TA.md, giac_moc_tt.py): bốn lá mào dạng 1 nằm trên đầu nên tự viết lại khoá xoay
+    của chúng trong hai clip này (clip khác giữ đung đưa A.sway).
+    - lose: đầu cúi ~100° làm lá chĩa thẳng tới trước, nên lá gục xuống theo trọng lực (đích hướng thế giới −45°, tối đa 50°),
+      gục thêm lúc thở ra, nhích lên lúc hít (nhịp thở như l_tho của giac_moc_clip.py), đung đưa còn một nửa;
+    - win: rung bật tắt dần sau cú dậm (sự kiện cham_dat) và cú hất sừng (trước gam), trễ theo lắc đầu khoe sừng, hết rung trước
+      khung cuối (khung đầu, cuối = khung 0 idle)."""
+    if not any(an["name"] in ("win", "lose") for an in J["anims"]):
+        return
+    P = A.Pose(J)
+
+    def goc_dau(ci, t):
+        P.at(ci, t)
+        a, _, c = P.w[dau][:3]
+        return math.degrees(math.atan2(c, a))
+
+    g0 = goc_dau(A.clip(J, "idle"), 0.0)
+    for an in J["anims"]:
+        if an["name"] not in ("win", "lose"):
+            continue
+        d = an["dur"]
+        ts = np.linspace(0, d, int(round(d * fps)) + 1)
+        if an["name"] == "lose":
+            dl = goc_dau(A.clip(J, "lose"), 0.0) - g0
+            tho = [(0.0, 0.0), (0.20, 0.0), (1.00, 1.0), (1.16, 1.0), (1.56, -1.0), (1.90, -1.05), (2.60, -0.25), (d, 0.0)]
+        else:
+            ev = {e["name"]: e["t"] for e in an.get("ev", [])}
+            t_dam, t_gam = ev.get("cham_dat", 0.74), ev.get("gam", 1.20)
+        for k, (bone, pha, huong) in enumerate(la_tt):
+            n = max(1, round(d / (1.7 + 0.2 * pha)))
+            sw = [4.5 * math.sin(2 * math.pi * (t / (d / n) + pha)) for t in ts]
+            if an["name"] == "lose":
+                ru = min(0.0, max(-65.0, 0.9 * (((-70.0 - (huong + dl)) + 180) % 360 - 180)))
+                print(f"  lá {k}: hướng idle {huong:.0f}°, đầu lose lệch {dl:.0f}°, rũ {ru:.0f}°")
+                v = [ru - 7.0 * max(0.0, -_cong(tho, (t - 0.06 - 0.04 * k) % d)) + 3.0 * max(0.0, _cong(tho, (t - 0.06 - 0.04 * k) % d))
+                     + 0.5 * s for t, s in zip(ts, sw)]
+            else:
+                tr = 0.03 * k
+                v = []
+                for t, s in zip(ts, sw):
+                    het = 1.0 - _em((t - (d - 0.40)) / 0.34)
+                    lac = _cong([(1.62, 0), (1.74, 1), (2.06, 1), (2.26, 0)], t - tr) if 1.62 <= t - tr <= 2.26 else 0.0
+                    f = (_rung(t, t_dam + tr, 13.0, 5.0, 6.5) + _rung(t, t_gam - 0.10 + tr, 16.0, 4.0, 5.0)
+                         - 7.0 * lac * math.sin(2 * math.pi * 2.3 * (t - tr - 0.06 - 1.66)))
+                    v.append(s + f * het)
+            tl = next(x for x in an["tls"] if x["bone"] == bone and x["type"] == 0)
+            tl["keys"] = A.rot_keys(list(zip(ts, v)))
+
+
+CHAN = ("TQ_tuiR", "TQ_tuiL", "TH_tuiR", "TH_tuiL")   # bốn chân (tiền tố slot)
+
+
+def than_thang_thua(J, fps=30):
+    """clip win / lose: chân dạng 1 ngắn (bone6/15/31/52 × 0,8) nên góc chân nướng sẵn cho dạng lớn chỉ bù được một phần độ sụp
+    thân; giữ nguyên thì lúc thân sụp (lose) cả bốn chân lún 15–27 đơn vị dưới đất. Nâng cả thân (dời bone2, cả con đi cùng nên
+    lưới không méo) từng khung bằng trung bình độ lún của các chân đang chạm đất (chân đang nhấc, lệch > 4 so với khung 0 idle,
+    nhẹ dần tới 0 ở 12); khung đầu, cuối win vẫn trùng khung 0 idle (lún 0)."""
+    names = [b["name"] for b in J["bones"]]
+    by = {an["name"]: an for an in J["anims"]}
+    if "win" not in by or "lose" not in by:
+        return
+    b2 = names.index("bone2")
+    par = J["bones"][b2]["parent"]
+    sx0, sy0 = J["bones"][b2]["x"], J["bones"][b2]["y"]
+    P = A.Pose(J)
+
+    def chan(ci, t):
+        P.at(ci, t)
+        lo = [1e9] * len(CHAN)
+        for s, a, V, al in P.items():
+            if al <= 0.05:
+                continue
+            n = J["slots"][s]["name"]
+            for g, pre in enumerate(CHAN):
+                if n.startswith(pre):
+                    lo[g] = min(lo[g], float(V[:, 1].min()))
+        return np.array(lo)
+
+    goc = chan(A.clip(J, "idle"), 0.0)
+    for ten in ("win", "lose"):
+        an, ci = by[ten], A.clip(J, ten)
+        ts = np.linspace(0, an["dur"], int(round(an["dur"] * fps)) + 1)
+        keys = []
+        for t in ts:
+            dev = chan(ci, t) - goc
+            w = np.clip((12.0 - dev) / 8.0, 0.0, 1.0)
+            c = float(np.clip(-(w * dev).sum() / w.sum(), -6.0, 40.0)) if w.sum() > 1e-3 else 0.0
+            pa, pb, pc, pd = P.w[par][:4]            # (0, c) thế giới → hệ của xương cha (P còn ở khung t sau chan())
+            det = pa * pd - pb * pc
+            lx, ly = (-pb * c) / det, (pa * c) / det
+            keys.append((t, P.l[b2][0] - sx0 + lx, P.l[b2][1] - sy0 + ly))
+        tl = next((x for x in an["tls"] if x["type"] == 1 and x["bone"] == b2), None)
+        if tl is None:
+            tl = {"bone": b2, "type": 1}
+            an["tls"].append(tl)
+        tl["keys"] = A.xy_keys(keys)
+
+
 def dung():
     J, img, ver = A.load(SRC)
     JB, imgB, _ = A.load(SRC)
     hB = JB["game"]["height"]
     A.scale_bones(J, json.load(open(os.path.join(BASE, "mau", "ti_le.json"), encoding="utf-8")))
+    than_thang_thua(J)
     S = J["slots"]
     B = A.bi(J)
     # ---- màu
@@ -96,6 +221,7 @@ def dung():
     # lá: thành phần lục quanh tâm, + nét mực ôm; phần lấn xuống dưới đầu tô thêm màu lá (không hở khi lá đung đưa)
     n, lab = cv2.connectedComponents(green.astype(np.uint8), connectivity=8)
     ink = rgb.min(2) < 90
+    la_tt = []                                   # (xương lá, pha, hướng gốc→tâm lá lúc khung 0 idle, độ)
     for slot, tam, goc, pha in LA:
         comp = lab == lab[tam[1], tam[0]]
         near = cv2.dilate(comp.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))).astype(bool)
@@ -114,6 +240,9 @@ def dung():
         P = A.Pose(J).at(A.clip(J, "idle"), 0.0)
         o_cung(rgba, bnew, [slot])
         A.sway(J, bnew, amp=4.5, chu_ky=1.7 + 0.2 * pha, pha=pha)
+        q2 = to_rig([tam])[0]
+        la_tt.append((bnew, pha, math.degrees(math.atan2(q2[1] - q[1], q2[0] - q[0]))))
+    la_thang_thua(J, B["bone65"], la_tt)
     img, boxes = A.add_regions(J, img, ims)
     H2, W2 = img.shape[:2]
     for (names, bone, loc), box in zip(quads, boxes):

@@ -1,0 +1,20 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the game's drawing style (a hand-drawn world map, 1024x1536). Use it ONLY for the line and colouring style (ink outline, coloured-pencil and crayon grain); do not copy its layout or its bright colours.
+image 2 = C:\Atomik\PokiWar\Assets\03 Art\Hud\ho_so_nen.png: the OLD background of this same screen (a bright orange trophy room, 1024x1536). Use it ONLY for the position and size of the round stage (its top surface around y=960, about 560 px wide, centred). Everything else in it is being thrown away: no shelves, no trophies, no plants, no pennants, no map, no rug, no wooden planks, no orange.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Hud\sanh_v4\tai_ve\ho_so_nen_toi.png
+If a file with that name already exists, save as ho_so_nen_toi_2.png, ho_so_nen_toi_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a NEW, DARK and VERY SIMPLE background for the PLAYER PROFILE screen of a mobile monster-battler game, as a portrait phone screen (1024x1536). The game puts its own bright interface on top: a big colourful banner across the top, three colourful creatures standing on the stage, a stat panel at the bottom. The background must stay quiet and dark so those things stand out. Fewer details is the whole point.
+
+LAYOUT (portrait 1024x1536):
+- Whole back wall (y 0..1000): one deep night-indigo colour (about #241E3C). On it, a very faint large pattern of big diamonds drawn with thin crayon lines only slightly lighter than the wall (about #2F2850), so faint it reads as texture, not as decoration. Nothing hangs on the wall: no shelves, no frames, no objects, no windows.
+- Behind the stage, centred around x=512, y=700: one BIG plain ROUND DISC on the wall, about 640 px across, flat colour a few steps lighter than the wall (about #3A3166), with a thin muted-gold outline ring (about #C9A24A) just inside its edge. It is a quiet backdrop that frames the creatures; leave it empty inside.
+- The STAGE (same place and size as the stage in image 2): a low round podium, top surface an ellipse around y=960, about 560 px wide and 130 px tall, its front side down to about y=1110. Top surface flat dark slate-blue (about #3B4A6E) with a muted-gold rim line around the top edge (about #C9A24A); front side darker (about #2A3452) with a few simple vertical panel lines. The top surface is EMPTY.
+- Floor (y 1000..1536): flat, one colour a little darker than the wall (about #1B1630), plain, with only a very faint crayon grain. The game covers most of it with a stat panel.
+
+STYLE: hand-drawn on paper with an ink pen: a wobbly dark outline (about #120E1F, not pure black), bold on the big shapes (stage, disc), thin inside lines; every area coloured with coloured pencil and wax crayon so the crayon grain is visible but calm. Flat colouring: every area ONE even colour. Dark, low-contrast, calm. No shading, no shadows (no drop shadow, no shadow under the stage), no light rays, no spotlight, no highlights, no gloss, no glow, no gradients, no vignette, no stars, no sparkles.
+
+NO TEXT AT ALL: no words, letters, numbers or signs. No characters, no people, no creatures, no objects on the stage.
+
+CANVAS: portrait 1024x1536, the picture fills the whole canvas. No frame, no border, no UI.

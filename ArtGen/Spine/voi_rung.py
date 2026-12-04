@@ -7,6 +7,9 @@ trọng số, clip (thư viện quai/), xuất JSON Spine 4.2 + .atomik. Không 
     py -3 -I ArtGen/Spine/voi_rung.py rig          dựng rig, nướng clip, xuất -> inbox/voi_rung_2/rig/
     py -3 -I ArtGen/Spine/voi_rung.py soi <clip> <giây,giây,...> [cx,cy,r]     dựng nhanh vài khung (không xuất)
 Dạng: biến môi trường VR_DANG = 2 (trưởng thành, mặc định) | 1 (voi con; `rig` gộp bản nhẹ của dạng 2 và thêm clip evolve).
+VR_RA = thư mục đầu ra của `rig` (mặc định inbox/voi_rung_<k>/rig/). Clip thắng / thua (win, lose; 2026-12-04) dựng ra
+ArtGen/Spine/thang_thua/dung/phong_linh_<k>/ rồi ghép vào file game bằng thang_thua/ghep_clip.py (xem thang_thua/DAC_TA.md):
+    VR_DANG=2 VR_RA=ArtGen/Spine/thang_thua/dung/phong_linh_2 py -3 -I ArtGen/Spine/voi_rung.py rig
 """
 import json
 import math
@@ -985,13 +988,268 @@ def clips(sk, info):
         if co_mi:
             P.alpha["mi"] = a
 
+    # ---------------------------------------------------------------- win / lose (2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md): hộp kết
+    # quả trận (tướng cao ~200–260 px) và sân. Đứng tại chỗ, không đổi xương / slot / mảnh. Con nặng: chậm, không bật nhảy.
+    #   win  (lặp; khung đầu = khung cuối = khung 0 idle): nén lấy đà → nhổm hai chân trước, vươn vòi lên trời rống (gam: lọn lá trên
+    #        trán vẫy như tai, lá xào xạc, nhắm mắt khoái chí, hai chân trước khua) → dậm hai chân trước xuống (cham_dat, lá tung, vòi
+    #        quất). Dạng 2: rùng mình xù cả áo lá, đuôi ngoáy, rồi hếch cằm gật một cái tự hào. Dạng 1 (voi con, nhẹ hơn): dậm thêm hai
+    #        nhịp chân trước thay nhau (cham_dat), mầm xoắn trên lưng nảy.
+    #   lose (lặp; cả vòng ở dáng xìu): thân sụt, ngực chúi, đầu cúi, mắt nhắm (slot mi), vòi rũ CHẠM ĐẤT nằm dài ra trước (giải theo mặt
+    #        đất từng khung, đo bằng đỉnh lưới), lọn lá trên trán rủ, chỏm lá / mầm xoắn héo gục, đuôi cụp; sụt sịt (chóp vòi giật hai
+    #        cái) → một tiếng thở dài (hít phồng ngực, đầu nhấc → xẹp sâu, chóp vòi phì một hơi) → chóp vòi di di dưới đất.
+    dang = K
+    ve_ = soi.Ve(sk)
+    pre_so = ve_._prep("so", "so", sk.atts["so"]["so"])
+    w_voi = np.zeros(pre_so["n"])
+    for b_, (idx_, _, _, w_) in pre_so["g"].items():
+        if b_ in voi:
+            np.add.at(w_voi, idx_, w_)
+    DINH_VOI = w_voi > 0.6                                    # đỉnh lưới thuộc vòi (bám chuỗi vòi > 60 %)
+    Lv = [sk.bones[sk.bi[b]]["length"] for b in voi]
+
+    def dinh_so(W):
+        Vt = np.zeros((pre_so["n"], 2))
+        for b_, (idx_, lx, ly, w_) in pre_so["g"].items():
+            M = W[b_]
+            np.add.at(Vt, idx_, np.stack([(M[0, 0] * lx + M[0, 1] * ly + M[0, 2]) * w_, (M[1, 0] * lx + M[1, 1] * ly + M[1, 2]) * w_], 1))
+        return Vt
+
+    def _ban_kinh():
+        """bán kính vòi quanh từng đốt ở dáng gốc (đỉnh vòi xa đoạn khớp nhất): khe hở ban đầu của bộ giải vòi rũ."""
+        Vt, J = dinh_so(W0), [W0[b][:2, 2] for b in voi] + [W0["mieng"][:2, 2]]
+        r = np.zeros(n)
+        for i_ in np.flatnonzero(DINH_VOI):
+            d_ = [float(np.hypot(*(Vt[i_] - (J[j] + np.clip(((Vt[i_] - J[j]) @ (J[j + 1] - J[j])) / max(1e-9, (J[j + 1] - J[j]) @ (J[j + 1] - J[j])), 0, 1)
+                                                      * (J[j + 1] - J[j]))))) for j in range(n)]
+            j = int(np.argmin(d_))
+            r[j] = max(r[j], d_[j])
+        return r
+    RV = _ban_kinh()
+
+    def voi_goc_tg(P, goc):
+        """đặt góc THẾ GIỚI thật của từng đốt vòi (tính cả thân, đầu đang nghiêng; khác voi_toi lấy góc theo dáng gốc)."""
+        W = sk.the_gioi(P)
+        prev = 0.0
+        for i, b in enumerate(voi):
+            d = ((goc[i] - khung.goc_mat(W[b]) - prev + 180) % 360) - 180
+            P.rot(b, d)
+            prev += d
+
+    def voi_ru(P, y_dat, treo=-92.0, nam=3.0, cong=(0.0, 0.0, 0.0)):
+        """vòi rũ: buông từ gốc xuống gần thẳng đứng (treo), chạm đất thì nằm dài ra trước (nam), chóp cong lên (cong: ba đốt cuối).
+        Giải theo khe hở từng đốt rồi làm trơn (khúc gập tròn như vòi dày), đo đỉnh lưới thấp nhất của vòi và dời cho nó nằm đúng
+        y_dat (hai lượt)."""
+        def giai(P_, yd):
+            W = sk.the_gioi(P_)
+            a0 = khung.goc_mat(W[voi[0]])
+            p0 = W[voi[0]][:2, 2].copy()
+
+            def lo_(p, i):                                      # góc thấp nhất để khớp sau còn cách đất bán kính vòi (nhánh chĩa ra trước)
+                if i == 0:                                      # đốt gốc theo đầu (bẻ gốc vòi dày là nhăn gập)
+                    return -180.0
+                return math.degrees(math.asin(max(-1.0, min(1.0, (yd + min(RV[i], 31.0) - p[1]) / Lv[i]))))
+
+            def buoc(p, a, i):
+                return p + Lv[i] * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))])
+            # gốc thấp (đầu cúi sâu) thì vòi buông xiên ra trước: tới đất sau khoảng ba đốt, không gập vuông ở gốc
+            h = p0[1] - (yd + 31.0)
+            treo_ = max(treo, -math.degrees(math.asin(max(0.0, min(1.0, h / (3.0 * Lv[0]))))))
+            th, p, cham = [], p0.copy(), False
+            for i in range(n):
+                a = nam if cham else a0 + (treo_ - a0) * ease(min(1.0, (i + 1.0) / 2.5))
+                if lo_(p, i) > a:
+                    a, cham = lo_(p, i), True
+                th.append(a)
+                p = buoc(p, a, i)
+            th = np.array(th)
+            for _ in range(3):                                  # làm trơn: khúc gập ở chỗ chạm đất tròn lại
+                th[1:-1] = 0.25 * th[:-2] + 0.5 * th[1:-1] + 0.25 * th[2:]
+            th[-1] = 0.5 * th[-2] + 0.5 * th[-1]
+            p = p0.copy()
+            for i in range(n):                                  # đi lại: không đốt nào chọc xuống dưới khe hở
+                th[i] = max(th[i], lo_(p, i))
+                p = buoc(p, th[i], i)
+            th = list(th)
+            th[-3] += cong[0]
+            th[-2] += cong[0] + cong[1]
+            th[-1] += cong[0] + cong[1] + cong[2]
+            return th
+        yd = y_dat
+        for _ in range(2):
+            Q = P.copy()
+            voi_goc_tg(Q, giai(Q, yd))
+            yd += y_dat - float(dinh_so(sk.the_gioi(Q))[DINH_VOI, 1].min())
+        voi_goc_tg(P, giai(P, yd))
+
+    V_KEN = {2: [-22, 8, 36, 54, 64, 67, 66, 60, 52],            # vòi vươn lên trời rống (cộng thân nhổm + đầu ngửa ~ +26°: thẳng đứng,
+                                                                # chóp hếch ra trước như loa kèn); uốn dần từ gốc
+             1: [-40, -18, 5, 22, 34, 42, 48, 54, 62]}[dang]     # voi con vòi ngắn, đầu to: vòi chĩa xiên lên ra trước (thẳng đứng thì
+                                                                # áp vào mặt, không đọc ra)
+    WN = {2: dict(D=2.6, ld=0.28, G=0.62, ha=1.12, C=1.30, ng=16.0, xu=1.56, gat=2.02, dam=()),
+          1: dict(D=2.4, ld=0.22, G=0.52, ha=0.96, C=1.12, ng=13.0, xu=None, gat=None, dam=((1.50, "chan_4"), (1.76, "chan_3")))}[dang]
+
+    def win_fn(t, P):
+        c = WN
+        D, ld, G, HA, C = c["D"], c["ld"], c["G"], c["ha"], c["C"]
+        kn = 1 - 0.72 * bao(t, 0.04, D - 0.04, 0.25, 0.5)        # nhịp nền idle nhỏ lại lúc diễn; hai đầu đúng nhịp nền khung 0
+        e = ease((t - (D - 0.5)) / 0.5)
+        nen(P, t, kn * (1 - e))
+        nen(P, t - D, kn * e)
+        nho = 1.0 if dang == 2 else 0.85
+        # nén lấy đà (rạp, đầu gật, vòi cuộn vào) -> nhổm (thân ngả ra sau quanh hông, ngực nhấc) -> giữ rống -> dậm xuống
+        nn = cv(t, [(0, 0), (ld, 1, "io"), (G - 0.12, 0, "io"), (D, 0)])
+        up = cv(t, [(0, 0), (ld, 0), (G, 1.0, "out"), (HA - 0.12, 1.04, "io"), (HA, 1.06), (C, 0, "in"), (D, 0)])
+        P.rot("than", c["ng"] * up - 1.5 * nn)
+        P.move("than", -12 * nho * up - 3 * nn, 14 * nho * up - 8 * nho * nn)
+        P.scale("than", 1 + 0.03 * nn, 1 - 0.05 * nn)
+        r = rung(t, G + 0.04, HA - 0.06)
+        P.rot("dau", cv(t, [(0, 0), (ld, -7, "io"), (G, 10, "out"), (HA, 12, "io"), (C, -10, "in"), (C + 0.2, 3, "out"), (C + 0.42, 0, "io"), (D, 0)])
+              + 0.9 * r)
+        # vòi: cuộn vào lúc lấy đà -> vươn lên trời -> rung kèn (chóp loe đổi nhịp) -> quất xuống lúc dậm
+        voi_toi(P, V_HIT, 0.3 * nn)
+        voi_toi(P, V_KEN, cv(t, [(0, 0), (ld, 0), (G + 0.08, 1, "out"), (HA - 0.04, 1), (C + 0.02, 0, "in"), (D, 0)]))
+        voi_toi(P, V_HIT, 0.25 * cv(t, [(0, 0), (C - 0.02, 0), (C + 0.08, 1, "out"), (C + 0.42, 0, "io"), (D, 0)]))
+        for i, b in enumerate(voi):
+            P.rot(b, r * (0.8 if i < n - 3 else 2.6) * (1 if i % 2 else -1))
+        kk = bao(t, G - 0.02, HA + 0.02, 0.08, 0.1)
+        for i, b in enumerate(voi[-3:]):                          # kèn: chóp vòi loe ra từng nhịp lúc rống
+            P.rot(b, 4 * kk * math.sin(2 * math.pi * (t - G) / 0.18 - 0.6 * i))
+        # chân trước: nhấc theo ngực, khua trong không, dậm đúng khung C
+        for tn in truoc:
+            ban = chan[tn][1]
+            theo(P, ban, "nguc", k=max(up, 0) * 0.96, xoay=1.2)
+            kh = 4.5 * math.sin(2 * math.pi * (t - G) / 0.34 + (0 if tn == "chan_4" else math.pi)) * bao(t, G, HA - 0.04, 0.08, 0.12)
+            nhac(P, ban, kh, r=-11 * max(up, 0) * (1.0 if tn == "chan_4" else 0.7) - 1.2 * kh)
+        sq = cv(t, [(0, 0), (C - 0.01, 0), (C + 0.05, 1, "out"), (C + 0.22, -0.25, "io"), (C + 0.42, 0, "io"), (D, 0)])
+        P.scale("move", 1 + 0.45 * 0.11 * sq, 1 - 0.11 * sq)
+        # lá: ép tới lúc rạp, ngả ra sau lúc nhổm, xào xạc lúc rống, tung lên lúc dậm; lọn lá trên trán vẫy như tai
+        fl = cv(t, [(0, 0), (ld, 4, "io"), (G, -10, "out"), (HA - 0.05, -8), (C, -4, "in"), (C + 0.07, 12, "out"), (C + 0.3, -5, "io"),
+                    (C + 0.5, 0, "io"), (D, 0)])
+        la(P, fl, mai=0.5)
+        for ch_ in (DAY, GIUA):
+            for i, cc in enumerate(ch_):
+                for j, b in enumerate(cc):
+                    P.rot(b, 1.4 * r * (1 if (i + j) % 2 else -1))
+        for i, b in enumerate(lon):
+            P.rot(b, (9 + 3 * i) * kk * math.sin(2 * math.pi * (t - G) / 0.26 - 0.7 * i))
+        P.rot("chom", cv(t, [(0, 0), (ld, 2, "io"), (G, -3, "out"), (C, -2, "in"), (C + 0.08, 5, "out"), (C + 0.3, -2, "io"), (C + 0.5, 0, "io"), (D, 0)]))
+        for i, b in enumerate(duoi):                              # đuôi vểnh lúc nhổm, quật lúc dậm
+            P.rot(b, (6 + 4 * i) * cv(t, [(0, 0), (G, 0.6, "out"), (C, 0.2, "in"), (C + 0.1, -0.8, "out"), (C + 0.4, 0, "io"), (D, 0)]))
+        an = [(G + 0.04, HA - 0.02)]
+        if c["xu"]:
+            # dạng 2: rùng mình xù cả áo lá, thân lắc, đuôi ngoáy; rồi hếch cằm gật một cái tự hào
+            X = c["xu"]
+            xu_la(P, t, X, 1.8, 0.5)
+            bx_ = bao(t, X, X + 0.5, 0.06, 0.24)
+            s = math.sin(2 * math.pi * (t - X) / 0.17)
+            P.move("than", 3.2 * s * bx_, 0)
+            P.rot("than", 1.0 * s * bx_)
+            P.rot("dau", -2.6 * s * bx_)
+            for i, b in enumerate(voi):
+                P.rot(b, (1.2 + 0.6 * i) * math.sin(2 * math.pi * (t - X - 0.03 * i) / 0.17) * bx_)
+            bd = bao(t, X, X + 0.62, 0.08, 0.25)
+            for i, b in enumerate(duoi):
+                P.rot(b, (12 + 7 * i) * math.sin(2 * math.pi * (t - X) / 0.22 - 0.7 * i) * bd)
+            an.append((X + 0.04, X + 0.4))
+            g = cv(t, [(0, 0), (c["gat"], 0), (c["gat"] + 0.18, 1, "io"), (c["gat"] + 0.4, 0, "io"), (D, 0)])
+            P.rot("dau", 7 * g)
+            P.move("than", 0, 2 * g)
+            voi_toi(P, V_HIT, 0.16 * g)
+        for td, tn in c["dam"]:
+            # dạng 1: dậm thêm hai nhịp chân trước thay nhau, thân lắc theo, mầm nảy
+            if tn not in chan:
+                continue
+            nh = cv(t, [(0, 0), (td - 0.17, 0), (td - 0.07, 1, "out"), (td, 0, "in"), (D, 0)])
+            sd = cv(t, [(0, 0), (td - 0.01, 0), (td + 0.05, 1, "out"), (td + 0.2, 0, "io"), (D, 0)])
+            sg = 1.0 if tn == "chan_4" else -1.0
+            nhac(P, chan[tn][1], 13 * nh, x=3 * nh, r=-9 * nh)
+            P.rot("than", 2.2 * sg * nh)
+            P.move("than", 0, 3 * nh - 4 * sd)
+            P.rot("dau", 3 * nh - 3 * sd)
+            la(P, 5 * sd - 2 * nh)
+            P.rot("chom", -4 * sd * sg)
+            for i, b in enumerate(voi):                           # vòi hất lên theo nhịp (hất xuống thì chọc đất)
+                P.rot(b, (1.5 + 1.0 * i) * nh * (1.0 if sg > 0 else 0.6))
+        mi(P, t, an)
+
+    LS = {2: dict(D=3.0, chom=-3.0), 1: dict(D=2.8, chom=-6.5)}[dang]      # chỏm lá / mầm gục quá ~8° thì lòi lõi nền (lõi đứng yên sau nó)
+
+    def lose_fn(t, P):
+        D = LS["D"]
+        k = D / 3.0                                                # dạng 1 ngắn hơn: mọi mốc co theo
+        hit_ = cv(t, [(0, 0), (0.45 * k, 0), (1.05 * k, 1, "io"), (1.2 * k, 1), (1.42 * k, 0, "in"), (D, 0)])        # hít vào
+        xep = cv(t, [(0, 0), (1.2 * k, 0), (1.62 * k, 1, "out"), (2.05 * k, 0.8, "io"), (2.8 * k, 0, "io"), (D, 0)])  # xẹp sâu sau khi thở ra
+        tho = song(t, D / 2)
+        P.move("than", 0, -7 + 6 * hit_ - 3.5 * xep + 0.8 * tho)
+        P.rot("than", -1.5 + 1.2 * hit_ - 1.0 * xep)
+        sy = 0.965 + 0.05 * hit_ - 0.025 * xep + 0.006 * tho                # ụ lá xẹp xuống (đầu bù lại để mặt không bẹp)
+        P.scale("than", 1.01 + 0.02 * hit_ - 0.01 * xep + 0.004 * tho, sy)
+        P.scale("dau", 1.0, 1.0 / sy)
+        P.move("nguc", 0, -2 + 1.5 * hit_ - 1.5 * xep)
+        P.rot("dau", -9 + 4 * hit_ - 1.5 * xep + 0.6 * song(t, D, 1.0))
+        P.move("mu", 1, -9 + 3 * hit_ - 1.5 * xep)                  # mái lá sụp xuống che mắt (đầu cúi được ít: mặt to sát đất, vòi phải còn chỗ buông)
+        P.rot("mu", -5 + 2 * hit_ - 1.5 * xep)
+        P.rot("nga_x", 6 - 2 * hit_ + 3 * xep)                    # ngà xa (sau vòi) hếch lên chút cho mép dưới không chọc qua đất khi đầu cúi
+        P.move("dau", -2, -3 + 2 * hit_ - 2 * xep)
+        # vòi rũ chạm đất: sụt sịt (chóp giật hai cái), phì một hơi lúc thở ra, rồi chóp di di dưới đất
+        ss = cv(t, [(0, 0), (0.12 * k, 0), (0.17 * k, 1, "out"), (0.25 * k, 0, "in"), (0.31 * k, 0.8, "out"), (0.42 * k, 0, "io"), (D, 0)])
+        ph = cv(t, [(0, 0), (1.24 * k, 0), (1.34 * k, 1, "out"), (1.5 * k, 0.65, "io"), (1.8 * k, 0, "in"), (D, 0)])
+        dd = bao(t, 2.05 * k, 2.85 * k, 0.2, 0.25)
+        u = 2 * math.pi * (t - 2.05 * k) / (0.4 * k)
+        voi_ru(P, -2.0, treo=-92 + 4 * hit_ + 3 * dd * math.sin(u), nam=3 + 7 * ph + 4 * dd * math.sin(u + 0.8),
+               cong=(4 + 8 * ph + 5 * dd * math.sin(2 * u), 10 + 16 * ph + 8 * ss + 9 * dd * math.sin(2 * u + 0.5),
+                     12 + 22 * ph + 16 * ss + 10 * dd * math.sin(2 * u + 1.0)))
+        # lá: gió nhẹ chậm, áo lá rũ, lọn lá trên trán rủ theo trọng lực, chỏm lá / mầm xoắn héo gục, đuôi cụp
+        gio(P, t, 0.4, ck=D)
+        la(P, -2.5 + 1.5 * hit_ - 3.0 * xep, mai=0.0)
+        for i, b in enumerate(lon):                               # lọn mái rủ theo trọng lực (giãn lọn thì rách ở mép hộp lọn: không giãn)
+            P.rot(b, 8 - 3 * hit_ + 3 * xep + 1.5 * math.sin(2 * math.pi * t / D - 0.6 * i))
+        P.rot("chom", LS["chom"] * (1 + 0.25 * xep - 0.25 * hit_) + 2 * song(t, D, -0.5))
+        for b in cum:
+            P.rot(b, 3 + 2 * xep)
+        for i, b in enumerate(duoi):
+            P.rot(b, (14 if i == 0 else 4) + (2 + i) * math.sin(2 * math.pi * (t - 0.12 * i) / D))
+        mi(P, t, [(1.24 * k, 2.0 * k), (2.62 * k, 2.74 * k)])             # nhắm lúc thở dài + một cái chớp chậm; còn lại mở, mái lá sụp che nửa mắt
+
+    mem_lose = [m for m in mem if m.bones != voi]                 # vòi rũ giải theo mặt đất: không cho lò xo đẩy chóp xuyên đất
+    _idle0 = {}
+
+    def ve_idle(fn, D, giay=0.35):
+        """hậu kỳ clip win: hai đầu clip hoà PHẦN LÒ XO về phần lò xo của khung 0 idle (phần động học đã trùng idle khung 0 nhờ thiết
+        kế), nên khung đầu = khung cuối = khung 0 idle (cả lá, đuôi, vòi), nối vòng và nối với idle không giật."""
+        def post(t, P):
+            u = min(t, D - t)
+            if u >= giay:
+                return
+            if "P" not in _idle0:
+                _idle0["P"], _idle0["K"] = hoat.nuong(sk, idle_c)[0], Pose_k(idle_fn, 0.0)
+            w = 1 - ease(u / giay)
+            Pk = Pose_k(fn, t)
+            I0, I0k = _idle0["P"], _idle0["K"]
+            for b in set(P.t) | set(I0.t):
+                g = P._g(b)
+                gk, gi, gik = Pk.t.get(b, khung.ZERO), I0.t.get(b, khung.ZERO), I0k.t.get(b, khung.ZERO)
+                g[2] = gk[2] + (g[2] - gk[2]) * (1 - w) + (gi[2] - gik[2]) * w
+        return post
+
+    def Pose_k(fn, t):
+        Q = khung.Pose()
+        fn(t, Q)
+        return Q
+
+    idle_c = Clip("idle", 4.0, idle_fn, loop=True, ev=[(3.13, "hat_xi", "")], mem=mem)
+    ev_win = [(WN["G"], "gam", ""), (WN["C"], "cham_dat", "")] + [(td, "cham_dat", "") for td, tn in WN["dam"] if tn in chan]
+    win_c = Clip("win", WN["D"], win_fn, loop=True, ev=ev_win, mem=mem, post=ve_idle(win_fn, WN["D"]))
+    lose_c = Clip("lose", LS["D"], lose_fn, loop=True, mem=mem_lose)
+
     return [Clip("appear", 2.5, appear_fn, ev=[(0.14, "xao_dong", ""), (0.8, "chui_ra", ""), (1.72, "cham_dat", "")], mem=mem),
-            Clip("idle", 4.0, idle_fn, loop=True, ev=[(3.13, "hat_xi", "")], mem=mem),
+            idle_c,
             Clip("attack", 1.2, attack_fn, ev=[(0.36, "dap", ""), (0.5, "trung", "")], trung=0.5, mem=mem),
             Clip("cast", 2.0, cast_fn, ev=[(0.2, "tu", ""), (0.62, "phun", ""), (1.56, "het_phun", "")], mem=mem),
             Clip("skill", 2.6, skill_fn, ev=[(0.55, "gam", ""), (1.42, "dam", "")], trung=1.42, mem=mem),
             Clip("hit", 0.6, hit_fn, mem=mem),
-            Clip("die", 1.7, die_fn, mem=mem)]
+            Clip("die", 1.7, die_fn, mem=mem),
+            win_c, lose_c]
 
 
 def rig():
@@ -1059,7 +1317,8 @@ def rig():
         _, _, s_ev = tienhoa.lech_cuoi(M, fr["evolve"], sk2, idle2[0], ti)
         noi["evolve"] = s_ev + f" (dạng sau co {ti:.3f} trong rig gộp)"
         print("  evolve:", noi["evolve"])
-    tk = xuat.xuat_het(M, cl, RIG, f"{CODE}_{k}", f"Ma mút rừng (dạng {k})", frames=fr, dang=k, so_dang=2, dung_yen=("cast", "skill"),
+    ra = os.environ.get("VR_RA") or RIG          # VR_RA: thư mục đầu ra riêng (vd. thang_thua/dung/phong_linh_<k>), không đè rig/ cũ
+    tk = xuat.xuat_het(M, cl, ra, f"{CODE}_{k}", f"Ma mút rừng (dạng {k})", frames=fr, dang=k, so_dang=2, dung_yen=("cast", "skill"),
                        lao=(), far=(), mieng="mieng", tran_mb=0.5, noi_them=noi, cao=cao,
                        can=[("can_dau_cast", "cast", 0.9, "dau", 170), ("can_dau_skill", "skill", 1.0, "dau", 190),
                             ("can_dau_idle", "idle", 2.8, "dau", 170), ("can_dau_appear", "appear", 0.9, "dau", 190)])

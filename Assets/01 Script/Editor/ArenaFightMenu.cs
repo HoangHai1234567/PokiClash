@@ -8,11 +8,14 @@
 //   lớp cờ (arena_truoc) + hàng đầu trước hai đội, gắn ArenaCrowd (giãn từ mép dưới); cổng sắt = khung Mask theo lòng vòm + song; người
 //   dẫn trận (ArenaAnnouncer: 4 tư thế lop/arena_mc_0..3 ở mép ban công trái, bong bóng lời giữa đáy bảng điểm và đỉnh cổng). Khung an toàn: vé + nút quảng cáo, đồng hồ mùa, thanh mốc thắng ngày (icon
 //   quà); dải đáy (đội mình, Đổi đội, Tìm trận).
-// - "Sân tập: dựng scene": Screens/ArenaTraining (ArenaTrainingScene), scene ArenaTraining: nền bãi tập (03 Art/Arena/arena_tap.jpg, khung ở
+// - "Sân tập: dựng scene" (bản 2 2026-12-04: ván chọn hệ có khiên, thanh độ mạnh có núm, sprite 03 Art/Arena/tap từ ArtGen/Arena/tap/ve_tap.py):
+//   Screens/ArenaTraining (ArenaTrainingScene), scene ArenaTraining: nền bãi tập (03 Art/Arena/arena_tap.jpg, khung ở
 //   arena_tap.json), bảng gỗ (icon hệ, tên đội tập, độ mạnh · lực chiến), hai đội, vùng vuốt, năm chip hệ, ba chip Yếu / Ngang / Mạnh, dòng
 //   chế độ tập; dải đáy (đội mình, Đổi đội, Đấu tập).
 // - "Hộp danh sách": Dialogs/DauTruong (ArenaListDialog): bản sao tờ giấy gốc Dialogs/HopThoai, rộng 1000 cao 1500, băng tiêu đề màu, dòng
 //   phụ, danh sách cuộn với dòng mẫu ẩn (ArenaRowView), nút cuối; đăng ký vào UiKit.dialogs.
+//   Từ 2026-12-04 ba hộp của đảo mở bản 2 (Editor/ArenaPopupMenu.cs: DauTruongBangVang / DauTruongQuay / DauTruongBuc); hộp danh sách
+//   này không còn ai mở.
 // - "Sảnh: nút Đấu trường, Sổ thẻ": vá App.prefab (LobbyDock): ô thứ 4 hàng đáy đổi icon arena + chữ "Đấu trường"; thêm thẻ the_Sổ thẻ cuối
 //   cột công trình (nhân từ thẻ Sổ Phép) rồi dựng lại cột kiểu ô vuông (HubTileMenu, hình Icons/san_so_the).
 // - "Trận: đồng hồ, đồng xu": Dialogs/TranDauTruong (ArenaBattleHud): vòng đồng hồ lượt giữa mép dưới sân trận, màn tung đồng xu; đăng ký
@@ -49,6 +52,28 @@ namespace PokiClash.EditorTools
         const float ImgW = 1146, ImgH = 2048, K = 1080f / ImgW;
         const float PlateY = 1530, PlateW = 500, StakesY = 1660, PitTop = 1000, PitH = 520, ElemY = 1505, LevelY = 1640;
         const float W = 1040, MineH = 176, FaceSize = 96;
+        // sân tập bản 2: tâm ván chọn hệ, hàng khiên, thanh độ mạnh (toạ độ sân khấu); khoảng cách khiên; cỡ khiên; độ nhô khiên chọn
+        // (khớp ArenaTrainingScene.Raise)
+        const float TBoardY = 1486, TElemY = 1478, TLevelY = 1668, TElemGap = 186, TShield = 150, TLevelGap = 224, TRaise = 12;
+        const string TapDir = "Assets/03 Art/Arena/tap/";
+
+        static Sprite Tap(string name, Vector4 border)
+        {
+            string path = TapDir + name + ".png";
+            if (!(AssetImporter.GetAtPath(path) is TextureImporter ti))
+            {
+                Debug.LogError($"[Đảo Đấu Trường] Thiếu {path}: chạy ArtGen/Arena/tap/ve_tap.py --assets");
+                return null;
+            }
+            if (ti.spriteBorder != border || ti.textureType != TextureImporterType.Sprite)
+            {
+                ti.textureType = TextureImporterType.Sprite;
+                ti.spriteImportMode = SpriteImportMode.Single;
+                ti.spriteBorder = border;
+                ti.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
         static readonly Vector2 Top = new Vector2(0.5f, 1), Bottom = new Vector2(0.5f, 0), Mid = new Vector2(0.5f, 0.5f);
 
         static T Load<T>() where T : Object =>
@@ -110,6 +135,7 @@ namespace PokiClash.EditorTools
             BuildFight();
             BuildTraining();
             BuildList();
+            ArenaPopupMenu.Build(); // hộp bản 2: Bảng vàng, Quầy đổi xu, Bục vinh quang (2026-12-04)
             BuildBattleHud();
             PatchDock();
             AssetDatabase.SaveAssets();
@@ -586,6 +612,7 @@ namespace PokiClash.EditorTools
                 scene.SetupSearch(search.rectTransform, spin.rectTransform, searchGroup, sEm, sTitle, sTime, sHint);
                 scene.SetupMatch(vs.rectTransform, myPlate, foePlate, stakesBg.rectTransform, stakes);
                 scene.SetupSafe(tickets, clock, adBtn, dayBar, gifts, strip.faces, strip.power, strip.team, strip.main, picker);
+                DarkScreensMenu.Arena(root); // tông tối như popup cửa hàng (2026-12-04)
                 PrefabUtility.SaveAsPrefabAsset(root, ScreenPath);
             }
             finally
@@ -633,10 +660,27 @@ namespace PokiClash.EditorTools
                 At(signIcon.rectTransform, new Vector2(0, 0.5f), new Vector2(18, 0), new Vector2(ic, ic), new Vector2(0, 0.5f));
                 float colX = 18 + ic + 12, colW = bb.width - colX - 18;
                 var signName = Light(sign, "ten", 40, Color.white, Theme.Title, TextAlignmentOptions.MidlineLeft);
-                At(signName.rectTransform, new Vector2(0, 0.5f), new Vector2(colX, 28), new Vector2(colW, 56), new Vector2(0, 0.5f));
-                var signInfo = Txt(sign, "thong_tin", 24, Theme.Hex("#4a2c17"), TextAlignmentOptions.MidlineLeft);
-                signInfo.textWrappingMode = TextWrappingModes.Normal;
-                At(signInfo.rectTransform, new Vector2(0, 0.5f), new Vector2(colX, -34), new Vector2(colW, 64), new Vector2(0, 0.5f));
+                At(signName.rectTransform, new Vector2(0, 0.5f), new Vector2(colX, 30), new Vector2(colW, 56), new Vector2(0, 0.5f));
+                signName.enableAutoSizing = true;
+                signName.fontSizeMin = 24;
+                signName.fontSizeMax = 40;
+                // hàng 2: viên độ mạnh (màu theo Yếu / Ngang / Mạnh) + kiếm + lực chiến đội tập
+                var lvFill = Img(sign, "do_manh", Sketch.Pill, Theme.Hex("#ffd04a"), false, true);
+                At(lvFill.rectTransform, new Vector2(0, 0.5f), new Vector2(colX, -32), new Vector2(122, 46), new Vector2(0, 0.5f));
+                var lvText = Light(lvFill.transform, "chu", 26, Color.white, Theme.Title);
+                HomeSceneMenu.Fill(lvText.rectTransform).offsetMin = new Vector2(8, 2);
+                lvText.rectTransform.offsetMax = new Vector2(-8, -2);
+                lvText.enableAutoSizing = true;
+                lvText.fontSizeMin = 16;
+                lvText.fontSizeMax = 26;
+                lvText.text = ArenaTrainingScene.LevelName(1);
+                var swordIc = Img(sign, "icon_luc_chien", Icon("sword"), Color.white);
+                swordIc.preserveAspect = true;
+                At(swordIc.rectTransform, new Vector2(0, 0.5f), new Vector2(colX + 134, -32), new Vector2(36, 36), new Vector2(0, 0.5f));
+                var signPower = Txt(sign, "luc_chien", 32, Theme.Hex("#4a2c17"), TextAlignmentOptions.MidlineLeft);
+                signPower.font = Theme.Title;
+                At(signPower.rectTransform, new Vector2(0, 0.5f), new Vector2(colX + 176, -32), new Vector2(Mathf.Max(60, colW - 176), 46), new Vector2(0, 0.5f));
+                signPower.text = "657k";
 
                 // bãi: vuốt đổi hệ, chạm xem đội tập; hai đội (đội tập sau, đội mình trước)
                 var yard = Box("arena_tap.json", "san", Rect.MinMaxRect(-540, 861, 540, 1415));
@@ -646,37 +690,62 @@ namespace PokiClash.EditorTools
                 var partner = Squad(kit, stage, "doi_tap");
                 var mine = Squad(kit, stage, "doi_minh");
 
-                // năm chip hệ, ba chip độ mạnh
+                // ván chọn hệ: năm khiên tròn (lòng tô màu, vành, icon); vầng tia sau khiên đang chọn, băng rôn tên hệ phía dưới (trượt theo)
+                var board = Img(stage, "van_chon_he", Tap("tap_tam_go", new Vector4(44, 44, 44, 44)), Theme.Hex("#a86d3e"), false, true);
+                At(board.rectTransform, Top, new Vector2(0, -TBoardY), new Vector2(1000, 190), Mid);
+                var rays = Img(stage, "tia_chon", ShopPageMenu.V3Sprite("tia_xoay", Vector4.zero), new Color(1f, 0.9f, 0.6f, 0.8f));
+                At(rays.rectTransform, Top, new Vector2(0, -(TElemY - TRaise)), new Vector2(250, 250), Mid); // mép trên dừng dưới chân tướng đứng trước
+                rays.gameObject.AddComponent<Spin>().speed = 18;
                 var elems = new ArenaTrainingScene.Chip[ArenaTrainingScene.Elems.Length];
+                var discSp = Tap("tap_khien", Vector4.zero);
+                var rimSp = Tap("tap_vanh", Vector4.zero);
                 for (int i = 0; i < elems.Length; i++)
                 {
                     var cr = N(stage, "he_" + i);
-                    At(cr, Top, new Vector2((i - (elems.Length - 1) / 2f) * 152, -ElemY), new Vector2(118, 118), Mid);
+                    At(cr, Top, new Vector2((i - (elems.Length - 1) / 2f) * TElemGap, -TElemY), new Vector2(TShield, TShield), Mid);
                     var hit = Hit(cr, "cham");
                     HomeSceneMenu.Fill(hit.rectTransform);
                     var click = hit.gameObject.AddComponent<ClickCatcher>();
-                    var fill = Img(cr, "nen", Sketch.Round, Paper);
+                    var fill = Img(cr, "nen", discSp, Theme.Hex("#f6ead2"));
                     HomeSceneMenu.Fill(fill.rectTransform);
+                    var rim = Img(cr, "vanh", rimSp, Theme.Hex("#9a6436"));
+                    HomeSceneMenu.Fill(rim.rectTransform);
                     var icon = Img(cr, "icon", null, Color.white);
                     icon.preserveAspect = true;
-                    At(icon.rectTransform, Mid, Vector2.zero, new Vector2(74, 74), Mid);
-                    elems[i] = new ArenaTrainingScene.Chip { root = cr, fill = fill, icon = icon, click = click };
+                    At(icon.rectTransform, Mid, Vector2.zero, new Vector2(80, 80), Mid);
+                    elems[i] = new ArenaTrainingScene.Chip { root = cr, fill = fill, icon = icon, rim = rim, click = click };
                 }
+                var tag = Img(stage, "bang_ten_he", Tap("tap_bang_ten", new Vector4(64, 10, 64, 10)), Theme.Hex("#3c8ce6"), false, true);
+                At(tag.rectTransform, Top, new Vector2(0, -(TElemY + 96)), new Vector2(236, 62), Mid);
+                var tagText = Light(tag.transform, "chu", 32, Color.white, Theme.Title);
+                HomeSceneMenu.Fill(tagText.rectTransform).offsetMin = new Vector2(40, 16);
+                tagText.rectTransform.offsetMax = new Vector2(-40, 0);
+                tagText.enableAutoSizing = true;
+                tagText.fontSizeMin = 18;
+                tagText.fontSizeMax = 32;
+                tagText.text = "Thủy";
+
+                // thanh độ mạnh: ván sẫm, núm màu trượt tới nấc chọn, ba chữ Yếu / Ngang / Mạnh
+                var bar = Img(stage, "thanh_do_manh", Tap("tap_tam_go", new Vector4(44, 44, 44, 44)), Theme.Hex("#6e4527"), false, true);
+                At(bar.rectTransform, Top, new Vector2(0, -TLevelY), new Vector2(TLevelGap * 3 + 30, 86), Mid);
+                var knob = Img(stage, "num_do_manh", Tap("tap_nut", new Vector4(40, 40, 40, 40)), Theme.Hex("#ffd04a"), false, true);
+                At(knob.rectTransform, Top, new Vector2(0, -(TLevelY - 2)), new Vector2(TLevelGap - 6, 70), Mid);
                 var levels = new ArenaTrainingScene.Chip[3];
                 for (int i = 0; i < 3; i++)
                 {
                     var cr = N(stage, "do_manh_" + i);
-                    At(cr, Top, new Vector2((i - 1) * 232, -LevelY), new Vector2(212, 74), Mid);
+                    At(cr, Top, new Vector2((i - 1) * TLevelGap, -TLevelY), new Vector2(TLevelGap, 86), Mid);
                     var hit = Hit(cr, "cham");
                     HomeSceneMenu.Fill(hit.rectTransform);
                     var click = hit.gameObject.AddComponent<ClickCatcher>();
-                    var fill = Img(cr, "nen", Sketch.Pill, Paper, false, true);
-                    HomeSceneMenu.Fill(fill.rectTransform);
-                    var label = Txt(fill.transform, "chu", 32, Theme.Ink);
-                    label.font = Theme.Bold;
-                    HomeSceneMenu.Fill(label.rectTransform);
+                    var label = Light(cr, "chu", 32, Color.white, Theme.Title);
+                    HomeSceneMenu.Fill(label.rectTransform).offsetMin = new Vector2(14, 8);
+                    label.rectTransform.offsetMax = new Vector2(-14, -2);
+                    label.enableAutoSizing = true;
+                    label.fontSizeMin = 18;
+                    label.fontSizeMax = 32;
                     label.text = ArenaTrainingScene.LevelName(i);
-                    levels[i] = new ArenaTrainingScene.Chip { root = cr, fill = fill, label = label, click = click };
+                    levels[i] = new ArenaTrainingScene.Chip { root = cr, label = label, click = click };
                 }
 
                 // ---------- khung an toàn ----------
@@ -691,8 +760,8 @@ namespace PokiClash.EditorTools
                 mode.text = Loc.T("Sân tập: không mất vé, không tính cúp, không thưởng");
                 var strip = Strip(assets, page, Loc.T("Đấu tập"), BtnColor.Yellow);
                 var picker = AssetDatabase.LoadAssetAtPath<GameObject>(PickerPath)?.GetComponent<TeamPickerDialog>();
-                scene.SetupSign(signIcon, signName, signInfo);
-                scene.SetupYard(mine, partner, swipe, elems, levels);
+                scene.SetupSign(signIcon, signName, lvFill, lvText, signPower);
+                scene.SetupYard(mine, partner, swipe, elems, levels, rays, tag, tagText, knob);
                 scene.SetupSafe(mode, strip.faces, strip.power, strip.team, strip.main, picker);
                 PrefabUtility.SaveAsPrefabAsset(root, TrainScreenPath);
             }

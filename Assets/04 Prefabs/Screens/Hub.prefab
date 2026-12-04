@@ -6505,6 +6505,7 @@ MonoBehaviour:
     - {fileID: 7227546081083313153}
     - {fileID: 7183672293876720423}
     - {fileID: 8508272106811856578}
+    yields: 100000000200000000000000000000000000000000000000000000000000000012000000000000000000000000000000
   - zone: 3
     root: {fileID: 1087239087617485204}
     clouds:
@@ -6527,6 +6528,7 @@ MonoBehaviour:
     - {fileID: 1318821881589315827}
     - {fileID: 1926167948971286286}
     - {fileID: 5609031936030849228}
+    yields: 010000000000000000000000010000000000000002000000020000000200000003000000
   - zone: 0
     root: {fileID: 6672643690004662543}
     clouds:
@@ -6551,6 +6553,7 @@ MonoBehaviour:
     - {fileID: 6275828163862875347}
     - {fileID: 5145810316148893177}
     - {fileID: 4409622219125656579}
+    yields: 000000000800000000000000080000001a00000010000000100000001a0000000000000000000000
   - zone: 1
     root: {fileID: 8904417155579052205}
     clouds:
@@ -6591,6 +6594,7 @@ MonoBehaviour:
     - {fileID: 6912323871943297503}
     - {fileID: 9000329887258886842}
     - {fileID: 8756501525020339383}
+    yields: 080000000800000009000000190000000000000000000000100000000000000010000000100000001000000000000000040000000000000000000000000000000000000014000000
   - zone: 4
     root: {fileID: 5988105876758609368}
     clouds:
@@ -6627,6 +6631,7 @@ MonoBehaviour:
     - {fileID: 1356537295996701018}
     - {fileID: 8681332410107639937}
     - {fileID: 1870066280433940351}
+    yields: 01000000010000000300000000000000020000000000000002000000000000000000000002000000000000000400000006000000010000000000000000000000
   revealTime: 1.6
 --- !u!1 &1347503586812341877
 GameObject:
@@ -35618,6 +35623,9 @@ MonoBehaviour:
   spawnFrom: 0
   spawnDelay: 0
   staggerStep: 0.05
+  sakuga: 0
+  pressLow: 0.72
+  pressWide: 0.3
 --- !u!1001 &1176821821624462983
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -35950,6 +35958,9 @@ MonoBehaviour:
   spawnFrom: 0
   spawnDelay: 0
   staggerStep: 0.05
+  sakuga: 0
+  pressLow: 0.72
+  pressWide: 0.3
 --- !u!114 &6277818346271246441 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5176362592311245480, guid: 2df77f8e209d35548b1285dc0e51348e, type: 3}
@@ -36146,6 +36157,9 @@ MonoBehaviour:
   spawnFrom: 0
   spawnDelay: 0
   staggerStep: 0.05
+  sakuga: 0
+  pressLow: 0.72
+  pressWide: 0.3
 --- !u!114 &6130989797624242780 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5176362592311245480, guid: 2df77f8e209d35548b1285dc0e51348e, type: 3}
@@ -36469,6 +36483,9 @@ MonoBehaviour:
   spawnFrom: 0
   spawnDelay: 0
   staggerStep: 0.05
+  sakuga: 0
+  pressLow: 0.72
+  pressWide: 0.3
 --- !u!114 &2523438142440345018 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5176362592311245480, guid: 2df77f8e209d35548b1285dc0e51348e, type: 3}
@@ -36617,6 +36634,9 @@ MonoBehaviour:
   spawnFrom: 0
   spawnDelay: 0
   staggerStep: 0.05
+  sakuga: 0
+  pressLow: 0.72
+  pressWide: 0.3
 --- !u!114 &3282233104514130289 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5176362592311245480, guid: 2df77f8e209d35548b1285dc0e51348e, type: 3}

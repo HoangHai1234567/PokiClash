@@ -1,16 +1,16 @@
 // Easter egg bản đồ sảnh (người dùng 2026-11-23: "bố cục scene các đảo này vẫn hơi tĩnh ... thêm các easter egg vào để người chơi khám
 // phá"; ArtGen/Islands/sanh_moi/trung_sanh/trung_sanh.py ghi các món "e_*" vào khoá world_map của island_anim.json; hình sinh vật vẽ
 // tay cùng nét bản đồ: trung_sanh/to_sinh_vat_1.png cắt ra Islands/Anim/anim_ca, ca_vang, cua, ca_voi, duoi_ca_voi, voi_phun, chai,
-// da_lua, rua). Phần của IslandAnim. Cảnh sống tự chạy và 8 bí mật chạm vào mới lộ:
+// da_lua, rua). Phần của IslandAnim. Cảnh sống tự chạy và 7 bí mật chạm vào mới lộ:
 //  0 núi lửa (e_nui): tự phun đá dung nham mỗi 40–70 s; chạm miệng núi thì phun ngay;
 //  1 hải đăng (e_den): chạm thì đèn bật, chùm sáng quét 2,5 vòng;
 //  2 xác tàu (e_tau): lão cua thỉnh thoảng ló ra; chạm thì cua bò ra bãi cát vẫy càng rồi bò về;
-//  3 xoáy nước (e_xoay): chạm thì xoáy nhả một chai thư dập dềnh gần đó; chạm chai đọc thư (thư gợi ý các bí mật khác);
+//  3 (bỏ 2026-12-04) thư trong chai: chạm xoáy nước nhả chai; người dùng bỏ xoáy nước ở sảnh nên bỏ theo, số 3 giữ chỗ trong bản lưu;
 //  4 san hô (e_sanho): chạm thì đàn cá nhỏ túa ra;
 //  5 cá voi (e_voi): nổi lên phun nước, lặn, vẫy đuôi theo chu kỳ 30–45 s; chạm lúc đang nổi;
 //  6 cá vàng (e_ca): cá nhảy khỏi mặt biển rải rác; thỉnh thoảng là cá vàng, chạm kịp lúc đang nhảy;
 //  7 rùa biển (e_rua): bơi vòng chậm; chạm thì lặn, lát sau nổi lại.
-// Lần đầu thấy mỗi bí mật: +5 bi (cá vàng +10), báo "Bí mật bản đồ n/8" (SaveData.extra["hubEgg"], bit = số thứ tự trên).
+// Lần đầu thấy mỗi bí mật: +5 bi (cá vàng +10), báo "Bí mật bản đồ n/7" (SaveData.extra["hubEgg"], bit = số thứ tự trên).
 // Điểm chạm là Image trong suốt trên lớp phần động (trên ảnh đảo, dưới mây che): chạm trúng thì không vào đảo.
 using System;
 using System.Collections.Generic;
@@ -52,7 +52,8 @@ namespace PokiClash
         }
 
         const string EggKey = "hubEgg";
-        public const int EggCount = 8;
+        public const int EggCount = 7;
+        // Bottle (thư trong chai) bỏ 2026-12-04 cùng xoáy nước sảnh: giữ chỗ để bit bản lưu cũ không lệch, không đếm
         enum Egg { Volcano, Light, Wreck, Bottle, Coral, Whale, Gold, Turtle }
 
         static string EggName(Egg e) => e switch
@@ -60,23 +61,10 @@ namespace PokiClash
             Egg.Volcano => Loc.T("Núi lửa thức giấc"),
             Egg.Light => Loc.T("Hải đăng thắp sáng"),
             Egg.Wreck => Loc.T("Lão cua giữ xác tàu"),
-            Egg.Bottle => Loc.T("Thư trong chai"),
             Egg.Coral => Loc.T("Đàn cá san hô"),
             Egg.Whale => Loc.T("Cá voi phun nước"),
             Egg.Gold => Loc.T("Cá vàng hiếm"),
             _ => Loc.T("Rùa biển lặn"),
-        };
-
-        // thư trong chai: gợi ý các bí mật khác
-        static string Letter(int i) => (i % 7) switch
-        {
-            0 => Loc.T("Gửi người nhặt được: đáy xoáy nước có cả một kho chai thư. Ai ném nhiều thế nhỉ?"),
-            1 => Loc.T("Cá vàng chỉ nhảy lên khi không ai để ý. Nhìn kỹ mặt biển nhé!"),
-            2 => Loc.T("Lão cua ở xác tàu giữ một bí mật. Gõ cửa thử xem."),
-            3 => Loc.T("Đêm qua núi lửa ợ một cái, cả đảo Hỏa rung rinh."),
-            4 => Loc.T("Ngọn hải đăng đã tắt từ lâu. Ai đó hãy thắp nó lên."),
-            5 => Loc.T("Bé rùa biển rất nhát. Chạm nhẹ thôi kẻo nó lặn mất."),
-            _ => Loc.T("Thấy cá voi phun nước thì vẫy tay chào nó nhé!"),
         };
 
         static int EggBits(SaveData s)
@@ -104,8 +92,8 @@ namespace PokiClash
             int gift = e == Egg.Gold ? 10 : 5;
             s.balls += gift;
             int n = 0;
-            for (int i = 0; i < EggCount; i++)
-                if ((bits & (1 << i)) != 0) n++;
+            for (int i = 0; i <= (int)Egg.Turtle; i++)
+                if (i != (int)Egg.Bottle && (bits & (1 << i)) != 0) n++;
             App.Audio?.Play("coin");
             App.Toasts.Show(Loc.F("Bí mật bản đồ {0}/{1}: {2} +{3} bi", n, EggCount, EggName(e), gift), App.Art ? App.Art.Icon("chest") : null);
             App.Save.Save();
@@ -171,14 +159,6 @@ namespace PokiClash
                         var c = new Crab { host = this, at = p, to = to, size = s, r = r, seed = seed, img = NewImage("cua"), rings = NewImages("vong", 1) };
                         c.hot = Hot("cham_xac_tau", () => c.Tap());
                         fx.Add(c);
-                        return true;
-                    }
-                case "e_xoay":
-                    {
-                        var w = new Whirl { host = this, at = p, to = to, size = s, r = r, seed = seed, bottle = NewImage("chai"), rings = NewImages("vong", 2) };
-                        w.hot = Hot("cham_xoay_nuoc", () => w.Tap());
-                        w.hotBottle = Hot("cham_chai_thu", () => w.TapBottle());
-                        fx.Add(w);
                         return true;
                     }
                 case "e_sanho":
@@ -436,79 +416,6 @@ namespace PokiClash
                     return;
                 }
                 Hide(img);
-            }
-        }
-
-        // ---------- xoáy nước: nhả chai thư; chai dập dềnh, chạm thì đọc thư rồi chai chìm ----------
-        sealed class Whirl : Fx
-        {
-            public Vector2 at, to;
-            public float size, r;
-            public int seed;
-            public Image hot, hotBottle, bottle;
-            public Image[] rings;
-            float start = -99, sink = -99;
-            bool out_;
-            int letter;
-
-            public void Tap()
-            {
-                App.Audio?.Play("pick");
-                float t = host.clock;
-                if (out_ || t - start < 1.5f) return;
-                start = t;
-                sink = -99;
-                out_ = true;
-                letter = Mathf.FloorToInt(Hash(seed, Mathf.FloorToInt(t * 3)) * 7);
-            }
-
-            public void TapBottle()
-            {
-                if (!out_ || host.clock - start < 0.9f) return;
-                App.Audio?.Play("pick");
-                out_ = false;
-                sink = host.clock;
-                App.Modals.Alert(Loc.T("Thư trong chai"), Letter(letter), Loc.T("Cất thư"), null, false);
-                host.Found(Egg.Bottle);
-            }
-
-            public override void Tick(float t)
-            {
-                float w = host.S(size);
-                Vector2 a = host.P(at), b = host.P(to);
-                Place(hot, a, host.S(r) * 2, 0);
-                RingOnce(rings[0], a, host.S(r) * 1.6f, t, start, 1.1f, 0.8f);
-                RingOnce(rings[1], b, w * 2.2f, t, start + 0.8f, 1.0f, 0.7f);
-                float e = t - start;
-                if (out_)
-                {
-                    Vector2 pos;
-                    float rot;
-                    if (e < 0.8f)
-                    {
-                        float k = e / 0.8f;
-                        pos = Vector2.Lerp(a, b, k) + new Vector2(0, 4 * k * (1 - k) * w * 2.2f);
-                        rot = k * 540;
-                    }
-                    else
-                    {
-                        pos = b + new Vector2(Mathf.Sin(t * 0.7f) * w * 0.15f, Mathf.Sin(t * 1.9f) * w * 0.08f);
-                        rot = 20 + Mathf.Sin(t * 1.3f) * 12;
-                    }
-                    Place(bottle, pos, w, 1, rot);
-                    Place(hotBottle, pos, w * 1.8f, 0);
-                    return;
-                }
-                Hide(hotBottle);
-                hotBottle.rectTransform.sizeDelta = Vector2.zero;
-                float se = t - sink;
-                if (se >= 0 && se < 0.6f)
-                {
-                    float k = 1 - se / 0.6f;
-                    Place(bottle, b + new Vector2(0, -(1 - k) * w * 0.3f), w, k, 20, new Vector3(k, k, 1));
-                    return;
-                }
-                Hide(bottle);
             }
         }
 

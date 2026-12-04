@@ -252,10 +252,216 @@ def appear(t):
     return D
 
 
-CLIP = {"rv_appear": (2.45, appear), "rv_attack": (1.05, attack), "rv_cast": (1.60, cast), "rv_skill": (2.3333, skill)}
+# ================================================ WIN / LOSE (2026-12-04, thang_thua/DAC_TA.md): hộp kết quả trận + sân lúc kết trận,
+# phát LẶP. Rồng vây bay lơ lửng (không chân): đứng tại chỗ = lượn tại chỗ, không lao. win: khung đầu = khung cuối = khung 0 idle (nền
+# là idle chạy đúng 2 vòng trong clip, mọi lớp cộng thêm về 0 ở hai đầu); lose: cả vòng ở dáng XÌU (khung đầu = khung cuối).
+VAY_LUNG = ("bone71", "bone73", "bone75", "bone76", "bone78", "bone79", "bone80", "bone83", "bone86", "bone89", "bone91", "bone92")
+CO = ("Q_shenti2", "Q_shenti3", "Q_shenti4", "Q_shenti5")          # cổ, gốc → đầu
+DUOI_X = ("weiba2", "weiba3", "weiba4", "weiba5")                    # đuôi, gốc → ngọn (gốc weiba giữ chỗ nối vòng cuộn)
+MAT = {}                                                            # clip → hàm(t) mắt nhắm (slot P_yanjing02 của con gốc)
+D_WIN, D_LOSE = 2.5, 3.0
+W_CAP = ((0.64, 0.74, 0.77, 0.82), (0.92, 1.02, 1.05, 1.10))       # hai phát "cạp": bắt đầu há, há to nhất, bắt đầu sập, sập kín
+W_QUAT = 1.46                                                      # NỆN: thân sau (đáy vòng cuộn) dập xuống chạm đất, đuôi quật cùng lúc
+L_THO = 1.62                                                       # thở dài: xẹp sâu nhất (phì hơi)
+
+
+def ha_em(D, w):
+    """há mỏ w (0..1.15) LIỀN mạch (w = 0 trả đúng dáng đang có; ha_mo ở trên kẹp mỏ dưới ngay cả khi w = 0): mỏ dưới tới mức
+    của họ ở skill_02 (−36° so với dáng gốc) × w, mỏ trên +3° × w. Mỏ dưới quay quanh gốc xương bone11 (bản lề) nên vẫn dính đầu."""
+    if w <= 0:
+        return D
+    cur = D.u[ix("bone11"), 2]
+    dich = min(cur, B0[ix("bone11"), 2] - 9.6) - 26.0
+    D.u[ix("bone11"), 2] = cur + (dich - cur) * w
+    D.u[ix("bone10"), 2] += 3.0 * w
+    return D
+
+
+def xung(t, a, b, c, d, k=2.2):
+    """xung 0 → 1 → 0: lên nhanh (a..b, ra), giữ (b..c), sập rất nhanh (c..d, vào)."""
+    if t <= a or t >= d:
+        return 0.0
+    if t < b:
+        return ra((t - a) / (b - a), k)
+    if t <= c:
+        return 1.0
+    return 1.0 - vao((t - c) / (d - c), 1.6)
+
+
+VONG = DC | DUOI      # vòng cuộn thân sau (điểm điều khiển đường cong) + cả chuỗi đuôi, vây đuôi: lấy từ idle (đuôi của skill_03 trên
+                      # gốc đuôi của idle bẻ gập ở khớp weiba → weiba2, lộ mép cắt)
+DUOI_VUNG = (40.0, 35.0, 60.0, 85.0, 110.0)      # góc THẾ GIỚI weiba..weiba5 lúc vung đuôi lên (cong lên bên phải ngực, vây chổng cao)
+DUOI_QUAT = (-20.0, -30.0, -36.0, -38.0, -34.0)  # lúc quật: duỗi chéo xuống phải, vây đập đất
+NEN_SAU = 175.0                                    # nện: thân hạ (đơn vị tầng điều khiển, ~0,44 px rig) cho đáy vòng cuộn chạm đất
+
+
+def roi_nen(t):
+    """độ rơi của cú nện (0..1): rơi nhanh dần 1,30 → W_QUAT, giữ 0,06 s, bật về (nhanh rồi chậm) tới W_QUAT + 0,40. Dạng non bay
+    cao hơn so với thân: rong_vay_rig.py hạ thêm zhixin theo đúng đường này để đáy vòng cuộn của nó cũng chạm đất."""
+    if t < 1.30:
+        return 0.0
+    if t < W_QUAT:
+        return vao((t - 1.30) / (W_QUAT - 1.30), 2.0)
+    if t < W_QUAT + 0.06:
+        return 1.0
+    return 1.0 - ra((t - W_QUAT - 0.06) / 0.34, 2.2)
+
+
+def dat_duoi(D, goc, w):
+    """xoay chuỗi đuôi weiba..weiba5 về góc THẾ GIỚI goc (độ) với trọng số w[j] từng đốt; góc thế giới = xoay zhixin + cộng dồn
+    xoay cục bộ các đốt (cha của weiba là zhixin). Đi đường ngắn nhất quanh góc đang có."""
+    acc = D.u[ix("zhixin"), 2]
+    for b, g, wj in zip(("weiba",) + DUOI_X, goc, w):
+        cur = D.u[ix(b), 2]
+        loc = cur + ((g - acc - cur + 180.0) % 360.0 - 180.0)
+        D.u[ix(b), 2] = cur + (loc - cur) * wj
+        acc += D.u[ix(b), 2]
+    return D
+
+
+def win(t):
+    """WIN 2,50 s (cá sấu băng / rồng vây lì lợm, nặng). Thân trước, đầu, cánh theo skill_03 của họ (dựng người, xoè cánh); VÒNG CUỘN
+    thân sau (đường cong) và cả chuỗi đuôi giữ theo idle đang chạy: skill_03 xoắn vòng cuộn lại trong 0,14 → 0,30 s, dạng 1 thân ngắn rách
+    lưới giữa vòng xoắn (chiêu cuối sẵn có cũng vậy ở 0,22 s); đã thử dựng trên skill_01 (giơ cánh chém) thì cánh gần che mất mỏ.
+    NÉN (0 → 0,28: khung nhún 0,14 s của skill_03: cúi đầu, cánh xếp, thân hạ) → NHỔM thân trước, ƯỠN ngực, cánh xoè giơ cao
+    (0,28 → 0,60: dáng nửa dựng 0,30 s, cánh trọn dáng xoè 0,42 s) → hai phát "CẠP" há thật to rồi sập mỏ, đầu thúc tới mỗi phát
+    (sự kiện gam 0,74 và 1,02), vây gai trên lưng rung → NỆN: nhổm cao, cánh giơ, đuôi vung cong lên (1,08 → 1,30) rồi cả thân sau
+    DẬP xuống chạm đất, đuôi quật chéo xuống đập vây vào đất (sóng gốc → ngọn), thân nén (cham_dat 1,46) → cánh đập một nhịp mạnh
+    đẩy thân bật về chỗ cũ, nảy quá một chút (1,50 → 1,90) → hếch cằm nhắm mắt tự đắc (1,78 → 2,04) → hạ về (1,90 → 2,42: đi ngược
+    skill_03 0,34 → 0,14 → 0) → khung 0 idle."""
+    di = nap()["idle_01"][0]
+    R = dk("idle_01", t * (2.0 * di / D_WIN), lap=True)              # idle chạy 2 vòng: hai đầu clip trùng khung 0 idle
+    tau = cong([(0.0, 0.0), (0.28, 0.14), (0.60, 0.30), (1.90, 0.34), (2.24, 0.14), (2.42, 0.0), (D_WIN, 0.0)], t,
+               [em, lambda w: ra(w, 1.7), None, em, em, None])
+    S = dk("skill_03", tau)                                          # skill_03 khung 0 = idle khung 0
+    w = 1.0 if t < 2.26 else 1.0 - em((t - 2.26) / 0.20)
+    D = R.tron(S, w, ~CANH & ~VONG)
+    D.p = R.p.copy()
+    # cánh: đi đúng nhịp mở của skill_03 tới dáng xoè 0,42 s rồi giữ (pha cánh nửa chừng hai mặt thì màng mỏng thành vạch: lên nhanh);
+    # lúc hạ về pha sang idle đang ở đoạn cánh giơ ra sau (pha idle 0,6 → 1,1) rồi idle tự quạt xuống khung 0
+    tau_w = cong([(0.0, 0.0), (0.28, 0.14), (0.58, 0.42)], t, [em, lambda w: ra(w, 1.7)])
+    wc = cung(t, 0.06, 0.40, 1.92, 2.30)
+    D = D.tron(dk("skill_03", tau_w), wc, CANH)
+    # lúc giữ cánh xoè không đứng im: gốc sáu chuỗi cánh lắc chậm lệch pha (trước cú nện)
+    gw = cung(t, 0.50, 0.62, 1.04, 1.18)
+    for k, n in enumerate(("R_chibang11", "R_chibang15", "R_chibang18", "L_chibang", "L_chibang4", "L_chibang7")):
+        D.xoay(n, gw * 3.0 * math.sin(2 * math.pi * 2.2 * t + 0.6 * k))
+    # nện: cánh giơ cao lúc lấy đà và lúc rơi (đoạn giơ 0,40 của skill_02), chạm đất thì đập xuống một nhịp mạnh, nhanh (0,40 → 0,92
+    # trong 0,16 s: lúc màng cánh quay nghiêng thành vạch chỉ qua 1–2 khung) rồi nhả về dáng xoè, đẩy thân bật lên lại
+    wl = 0.6 * cung(t, 1.10, 1.30, 1.60, 1.86)
+    if wl > 0:
+        D = D.tron(dk("skill_02", 0.40 + 0.52 * ra(min(1.0, max(0.0, (t - W_QUAT) / 0.16)), 1.6)), wl, CANH)
+    # nén lấy đà rồi bật (cả con): hạ thấp, chúi; bật lên quá đà nhẹ
+    nen = cung(t, 0.04, 0.24, 0.28, 0.42)
+    bat = cung(t, 0.40, 0.56, 0.60, 0.84)
+    # nện: nhổm lên lấy đà (1,08 → 1,28) → rơi nhanh dần (1,30 → W_QUAT) chạm đất, nén, giữ 0,06 s → cánh đập đẩy bật lên (ra nhanh
+    # rồi chậm), nảy quá một chút rồi đậu lại ở dáng nhổm
+    vung = cung(t, 1.08, 1.26, 1.28, 1.40)
+    roi = roi_nen(t)
+    qua = math.sin(math.pi * min(1.0, max(0.0, (t - 1.70) / 0.30))) ** 2
+    D.doi("zhixin", -8.0 * nen, -25.0 * nen + 22.0 * bat + 20.0 * vung - NEN_SAU * roi + 14.0 * qua)
+    D.xoay("zhixin", -3.0 * nen + 2.0 * bat + 2.0 * vung)
+    # nén lúc chạm: co dọc giãn ngang quanh gốc xy (sát đất, trục thẳng đứng), giữ thể tích
+    ep = cung(t, W_QUAT - 0.02, W_QUAT + 0.01, W_QUAT + 0.05, W_QUAT + 0.22)
+    D.u[ix("xy"), 3] *= 1.0 + 0.05 * ep
+    D.u[ix("xy"), 4] *= 1.0 - 0.06 * ep
+    # đầu theo quán tính: rơi thì hếch nhẹ, chạm đất thì gục theo đà (cổ gốc trước, đầu sau) rồi ngóc lại
+    gat = cung(t, W_QUAT, W_QUAT + 0.04, W_QUAT + 0.07, W_QUAT + 0.26)
+    D.xoay("tou", 4.0 * cung(t, 1.30, 1.42, 1.44, 1.50) - 7.0 * cung(t, W_QUAT + 0.02, W_QUAT + 0.06, W_QUAT + 0.09, W_QUAT + 0.30))
+    for b, a in zip(CO, (-2.0, -3.0, -3.0, -2.0)):
+        D.xoay(b, a * gat)
+    # ưỡn ngực: cổ ngửa ra sau dần từ gốc (gốc cổ +, đầu cúi lại một chút để mắt vẫn nhìn tới)
+    un = cung(t, 0.32, 0.60, 1.86, 2.24)
+    for b, a in zip(CO, (4.0, 5.0, 4.0, 2.0)):
+        D.xoay(b, a * un)
+    D.xoay("tou", -4.0 * un - 6.0 * nen)
+    # hai phát cạp: há (đầu ngửa nhẹ) → sập (đầu thúc tới, cổ trễ một nhịp, dư lực rồi về)
+    hm = 0.0
+    for k, (a, b, c, d) in enumerate(W_CAP):
+        m = xung(t, a, b, c, d) * (1.25 if k == 0 else 1.40)          # há quá mức họ (−36°) tới −45° / −50°: há thật to
+        hm = max(hm, m)
+        thuc = cung(t, c, d, d + 0.03, d + 0.16)
+        D.xoay("tou", 6.0 * m - (9.0 + 3.0 * k) * thuc)
+        D.xoay("Q_shenti5", 2.0 * m - 4.0 * cung(t, c + 0.02, d + 0.02, d + 0.05, d + 0.20))
+        D.xoay("Q_shenti4", -3.0 * cung(t, c + 0.04, d + 0.04, d + 0.07, d + 0.24))
+        D.doi("zhixin", 10.0 * thuc, 0.0)
+    ha_em(D, hm)
+    # vây gai trên lưng xù rồi rung theo hai phát cạp (lệch pha từng vây)
+    g = cung(t, 0.60, 0.70, 1.16, 1.40)
+    for k, b in enumerate(VAY_LUNG):
+        D.xoay(b, g * (3.0 + 5.0 * math.sin(2 * math.pi * 12.0 * t + 0.9 * k)))
+    # đuôi (nền idle): vung cong lên bên phải ngực (1,06 → 1,28) rồi QUẬT chéo xuống phải, vây đập đất đúng lúc thân chạm (sóng gốc →
+    # ngọn, mỗi đốt trễ 0,02 s, rơi nhanh dần), nảy lại nhẹ, rồi buông về idle (1,56 → 1,96). Đặt bằng góc thế giới (đuôi idle lắc nhiều)
+    goc, wt = [], []
+    for j in range(5):
+        dl = 0.02 * j
+        a = em((t - 1.06 - dl) / 0.22)
+        b = vao(min(1.0, max(0.0, (t - 1.30 - dl) / (W_QUAT - 1.30 - 0.02))), 1.8)
+        c = em((t - 1.56 - dl) / 0.40)
+        nay_ = 0.12 * math.sin(math.pi * min(1.0, max(0.0, (t - W_QUAT - dl) / 0.18)))
+        goc.append(DUOI_VUNG[j] + (DUOI_QUAT[j] - DUOI_VUNG[j]) * (b - nay_ * (j / 4.0)))
+        wt.append(a * (1.0 - c))
+    dat_duoi(D, goc, wt)
+    # hếch cằm tự đắc, nhắm mắt (1,78 → 2,04), vẫn ở dáng nhổm, rồi mới hạ về
+    dac = cung(t, 1.72, 1.84, 1.98, 2.16)
+    D.xoay("tou", 7.0 * dac)
+    D.xoay("Q_shenti5", 2.0 * dac)
+    return D
+
+
+MAT["rv_win"] = lambda t: 1.78 <= t < 2.04
+
+
+def lose(t):
+    """LOSE 3,00 s, cả vòng ở dáng XÌU (vẫn lơ lửng, không nằm): dáng gục của khung 0 die_01 của họ pha 80% (thân hạ thấp dài ra, cổ
+    cong tới, đầu gục mỏ chĩa xuống, cánh buông rũ, đuôi thõng), mỏ trễ hé, mắt nhắm; cánh vẫn phẩy yếu (khung buông 0,04 → 0,28 s
+    của idle đưa qua lại hai nhịp chậm dưới lớp pha). Thở dài: hít lên (0,90 → 1,36: ngực phồng, cổ nhấc, nhích người lên, dáng gục
+    còn 58%) rồi xẹp sâu (→ 1,62: phì hơi, mỏ hé to, gục quá dáng, sự kiện tho_dai), từ từ về. Hé mắt nhìn xuống một lúc
+    (0,34 → 0,86) rồi nhắm lại; cuối vòng đuôi quẫy nhẹ một cái (2,16 → 2,80)."""
+    ph = 2 * math.pi * t / D_LOSE
+    # thở dài: +1 hít đầy (1,36), −1 xẹp sâu (L_THO), về 0 chậm (2,50)
+    if t < 0.90:
+        sg = 0.0
+    elif t < 1.36:
+        sg = em((t - 0.90) / 0.46)
+    elif t < L_THO:
+        sg = 1.0 - 2.0 * ra((t - 1.36) / (L_THO - 1.36), 1.6)
+    elif t < 2.50:
+        sg = -1.0 + em((t - L_THO) / (2.50 - L_THO))
+    else:
+        sg = 0.0
+    hit, xep = max(sg, 0.0), max(-sg, 0.0)
+    th = math.sin(2 * ph)                                              # hơi thở thường: 2 nhịp / vòng
+    R = dk("idle_01", 0.16 - 0.12 * math.cos(2 * ph) + 0.10 * hit)    # cánh phẩy yếu: khung buông của idle
+    w = 0.80 - 0.22 * hit + 0.10 * xep
+    D = R.tron(dk("die_01", 0.0), w)
+    D.doi("zhixin", 3.0 * hit, -5.0 * th + 16.0 * hit - 12.0 * xep)
+    D.xoay("zhixin", 1.5 * hit - 2.0 * xep)
+    for k, b in enumerate(CO):
+        D.xoay(b, (2.0 + 0.5 * k) * hit - (1.5 + 0.5 * k) * xep + 0.7 * math.sin(2 * ph - 0.4 * k))
+    D.xoay("tou", 3.0 * hit - 5.0 * xep + 1.0 * math.sin(2 * ph - 1.8))
+    for b in ("Q_shenti", "Q_shenti2"):                               # ngực phồng lúc hít
+        D.u[ix(b), 3] *= 1.0 + 0.035 * hit
+        D.u[ix(b), 4] *= 1.0 + 0.035 * hit
+    ha_em(D, 0.14 + 0.03 * th + 0.32 * cung(t, 1.40, L_THO, 1.72, 2.05))
+    # vây lưng cụp, đuôi thõng (đung đưa chậm lệch pha ra ngọn), cuối vòng quẫy nhẹ một cái (sóng gốc → ngọn)
+    for k, b in enumerate(VAY_LUNG):
+        D.xoay(b, -4.0 + 1.0 * math.sin(2 * ph - 0.5 * k))
+    for j, b in enumerate(DUOI_X):
+        q = 6.0 * cung(t, 2.16 + 0.05 * j, 2.30 + 0.05 * j, 2.32 + 0.05 * j, 2.52 + 0.05 * j)             - 4.5 * cung(t, 2.40 + 0.05 * j, 2.54 + 0.05 * j, 2.56 + 0.05 * j, 2.80 + 0.05 * j)
+        D.xoay(b, -(2.0 + 1.5 * j) + 1.5 * math.sin(ph - 0.6 * j) + q * (1.0 + 0.4 * j))
+    return D
+
+
+MAT["rv_lose"] = lambda t: not (0.34 <= t < 0.86)
+
+CLIP = {"rv_appear": (2.45, appear), "rv_attack": (1.05, attack), "rv_cast": (1.60, cast), "rv_skill": (2.3333, skill),
+        "rv_win": (D_WIN, win), "rv_lose": (D_LOSE, lose)}
 # sự kiện (rong_vay_rig.py đọc): giây của khung trúng / nhả / gầm
 SU_KIEN = {"rv_attack": [(0.44, "trung", "")], "rv_cast": [(0.72, "phun", ""), (1.24, "het_phun", "")],
-           "rv_skill": [(0.70, "gam", ""), (1.50, "het_gam", "")], "rv_appear": []}
+           "rv_skill": [(0.70, "gam", ""), (1.50, "het_gam", "")], "rv_appear": [],
+           "rv_win": [(W_CAP[0][1], "gam", ""), (W_CAP[1][1], "gam", ""), (W_QUAT, "cham_dat", "")],
+           "rv_lose": [(L_THO, "tho_dai", "")]}
 
 
 def dung():
@@ -280,7 +486,10 @@ def dung():
             if o:
                 bones[nm] = o
         paths = {pn: {"position": [[round(t, 4), round(float(v), 5)] for t, v in zip(ts, P[:, k])]} for k, pn in enumerate(PATHS)}
-        out.append({"name": ten, "dur": dur, "bones": bones, "paths": paths})
+        A = {"name": ten, "dur": dur, "bones": bones, "paths": paths}
+        if ten in MAT:          # mắt nhắm: hình P_yanjing02 của con gốc (rong_vay_rig.py đọc thành alpha slot mat_nham)
+            A["slots"] = {"P_yanjing02": {"attachment": [[round(t, 4), "P_yanjing02" if MAT[ten](t) else None] for t in ts]}}
+        out.append(A)
         print(f"  {ten}: {dur:.2f} s, {n} khung, {len(bones)} xương có khoá")
     os.makedirs(LAM, exist_ok=True)
     json.dump(out, open(os.path.join(LAM, "rv_extra.json"), "w", encoding="utf-8"))

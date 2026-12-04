@@ -21,6 +21,7 @@ from quai import hoat
 from quai.hoat import Clip, LoXo
 from quai.khung import goc_mat
 import quy_lava_rig as R
+import quy_lava_giao as QG
 
 KG, S, IB, BO, B0 = R.KG, R.S, R.IB, R.BO, R.B0
 TAY_XA = ("xem_37", "xem_25", "xem_23", "xem_20", "xem_41", "xem_42", "xem_43")
@@ -168,7 +169,7 @@ def lam_clip(sk, info):
         P.rot("xem_18", 3.5 * lac)
         P.rot("xem_11", -2.5 * lac + 1.5 * nhun)
         P.rot("xem_7", 6.0 * math.sin(2 * math.pi * ph - 0.6))
-        P.rot("xem_12", -4.0 * math.sin(2 * math.pi * ph - 0.9))
+        P.rot("xem_8", -4.0 * math.sin(2 * math.pi * ph - 0.9))          # găng (cả giáo nắm chặt) đung đưa trễ
         P.rot("xem_25", -5.0 * math.sin(2 * math.pi * ph - 0.6))
         P.rot("xem_20", 3.0 * math.sin(2 * math.pi * ph - 1.0))
         buoc(P, "xem_24", "xem_26", L26, CHAN_G0, ph, 0.10 * cao, 0.07 * cao)
@@ -264,8 +265,10 @@ def lam_clip(sk, info):
     # khung TRÚNG phải dời xa nhất (game xoay + co quỹ đạo cho khung dời xa nhất trỏ vào đối thủ): x lúc trúng > độ dời lúc giữ trên không
     K_XA = (2.2 if D2 else 1.9) * cao
     K_CAO = 1.2 if D2 else 1.02                                            # độ cao lúc giữ trên không (dạng 2 nhảy cao hơn)
-    GRIP0 = W0["xem_12"][:2, 2].copy()
-    NGON8 = tuple((np.linalg.inv(W0["xem_8"]) @ np.r_[GRIP0, 1.0])[:2])
+    # điểm điều khiển của găng = gốc xương giáo TRƯỚC khi dời (QG.DOI_GIAO, dạng 2): các dáng đặt theo điểm này giữ nguyên chuyển động găng
+    _b12 = sk.bones[sk.bi["xem_12"]]
+    NGON8 = (_b12["x"] - QG.DOI_GIAO[R.QM.DANG][0], _b12["y"] - QG.DOI_GIAO[R.QM.DANG][1])
+    GRIP0 = (W0["xem_8"] @ np.r_[NGON8, 1.0])[:2].copy()
     NAMX = np.mean([np.asarray(a_["V"]).mean(0) for a_ in sk.atts["nam_x"].values()], 0)
     NGON23 = tuple((np.linalg.inv(W0["xem_23"]) @ np.r_[NAMX, 1.0])[:2])
     G_GIAO = goc_mat(W0["mieng"])                                          # góc mũi giáo ở dáng gốc (≈ −37°)
@@ -490,6 +493,285 @@ def lam_clip(sk, info):
         mat(P, False)
         mo_het(P, moc(t, [(0, 0), (0.08, 1)]))
 
+    # ---------------------------------------------------------------- win / lose (2026-12-04): hộp kết quả trận (tướng cao ~200–260 px), sân
+    # Đứng tại chỗ, không đổi xương / slot / mảnh. Nền là khung 0 idle_01 tĩnh, mọi chuyển động là phần cộng thêm.
+    #   win  dạng 1: hạ giáo lấy đà → mũi giáo quét tới trước rồi lên, nắm tay đưa thẳng lên trên vai: giáo DỰNG ĐỨNG qua nắm tay (như
+    #        cầm gậy dựng bên người) → gầm (rung gồng) → nhấc rồi DỘNG CÁN (phiến đá) xuống đất → đứng ưỡn ngực giữ giáo dựng, mắt cười
+    #        khẩy, dộng thêm một nhịp → mũi giáo quét về đúng khung 0 idle. Dạng 2: nhấc khiên khi gầm, nhấc giáo rồi dộng giáo + khiên
+    #        cùng lúc, ưỡn ngực rồi nhấc khiên DỘNG KHIÊN (gai đáy khiên cắm đất).
+    #        Giáo NẮM CHẶT (tay_cung): góc giáo so với cẳng tay luôn như dáng gốc (người dùng 2026-12-04: bản trước xoay giáo trong găng tới
+    #        ±170°, nhìn như giáo gãy đôi ở nắm tay).
+    #   lose cả vòng ở dáng xìu: thân sụp, cúi đầu, vai sụp, mắt híp nhìn xuống, lửa nhỏ lại lay chậm; mũi giáo tì đất kéo lê (góc giáo
+    #        giải cho điểm thấp nhất của hình giáo chạm đất); một tiếng thở dài (hít lên → xẹp sâu, mắt nhắm hờ); dạng 1 di mũi giáo dưới
+    #        đất hờn dỗi, dạng 2 mũi giáo trượt ra rồi bị kéo lê về, khiên chúi xuống.
+    from PIL import Image as _Im
+    import cv2 as _cv2
+    import os as _os
+
+    VAI_N = W0["xem_36"][:2, 2].copy()                                     # vai gần (tay cầm giáo) ở dáng gốc
+    G12_0 = goc_mat(W0["xem_12"])                                          # góc thế giới xương giáo ở dáng gốc (≈ −32°)
+    A_0 = math.degrees(math.atan2(*(GRIP0 - VAI_N)[::-1]))                # góc điểm nắm quanh vai ở dáng gốc (≈ −101°)
+    R_0 = float(np.hypot(*(GRIP0 - VAI_N)))
+
+    def _bong_giao():
+        """bao lồi hình giáo (giao + giao_mui, alpha > 128) trong hệ xương giáo xem_12 ở dáng gốc: đo điểm chạm đất."""
+        Wi = np.linalg.inv(W0["xem_12"])
+        P_ = []
+        for n in ("giao", "giao_mui"):
+            d_ = info["dat"][n]
+            al = np.asarray(_Im.open(_os.path.join(R.QM.MANH, d_["anh"] + ".png")).convert("RGBA"))[..., 3] > 128
+            ys, xs = np.nonzero(al)
+            Af = np.array(d_["A"], float)
+            w_ = info["px_tg"](np.stack([xs, ys], 1) @ Af[:, :2].T + Af[:, 2])
+            P_.append((Wi @ np.c_[w_, np.ones(len(w_))].T).T[:, :2])
+        return _cv2.convexHull(np.concatenate(P_).astype(np.float32)).reshape(-1, 2).astype(float)
+    BONG = _bong_giao()
+
+    def day_giao(W):
+        """y thế giới thấp nhất của hình giáo ở tư thế có ma trận thế giới W."""
+        M = W["xem_12"]
+        return float((M[:2, :2] @ BONG.T)[1].min() + M[1, 2])
+
+    NHO_WL = {}
+    LIEN = ("xem_7", "xem_8", "xem_12", "xem_25", "xem_23", "xem_20", "xem_24", "xem_26")
+
+    def lien_goc(P, t, khoa):
+        """góc riêng các xương tay / giáo / khiên / chân liền theo thời gian (nướng tuần tự): chọn bản ±360° gần khung trước nhất (IK và
+        ep_goc trả góc lệch trong một vòng: quá ±180° là nhảy 360° giữa hai khung)."""
+        if t < NHO_WL.get((khoa, "_t"), -1.0):
+            for k in [k for k in NHO_WL if k[0] == khoa]:
+                del NHO_WL[k]
+        NHO_WL[(khoa, "_t")] = t
+        for b in LIEN:
+            g = P.t.get(b)
+            if g is None:
+                continue
+            if (khoa, b) in NHO_WL:
+                g[2] += 360.0 * round((NHO_WL[(khoa, b)] - g[2]) / 360.0)
+            NHO_WL[(khoa, b)] = g[2]
+
+    R0_TAY = G12_0 - goc_mat(W0["xem_8"])                                 # giáo so với cẳng tay ở dáng gốc (≈ 73°): giữ nguyên = tay nắm chặt
+
+    def tay_cung(P, dich, g12):
+        """tay nắm CHẶT giáo (2026-12-04, người dùng: "trông như cây giáo gãy đôi ở nắm tay"): giáo KHÔNG xoay trong găng, góc giáo − góc
+        cẳng tay luôn bằng dáng gốc. Muốn giáo ở góc g12 thì cẳng tay quay theo (g12 − R0_TAY); khuỷu đặt ở điểm nắm lùi theo cẳng tay;
+        bắp tay xoay tới khuỷu và dài / ngắn theo (dời khuỷu dọc bắp tay như dai, bap_g giãn). Điểm nắm (gốc xem_12) tới đúng `dich`."""
+        f = g12 - R0_TAY
+        for _ in range(3):
+            W = sk.the_gioi(P)
+            M8 = W["xem_8"]
+            off = M8[:2, :2] @ np.array(NGON8)
+            q = math.radians(((f - goc_mat(M8)) + 180.0) % 360.0 - 180.0)
+            off = np.array([math.cos(q) * off[0] - math.sin(q) * off[1], math.sin(q) * off[0] + math.cos(q) * off[1]])
+            E = np.asarray(dich, float) - off                                # khuỷu
+            A, B = W["xem_7"][:2, 2], M8[:2, 2]
+            P.move("xem_8", float(np.hypot(*(E - A)) - np.hypot(*(B - A))), 0.0)
+            W = sk.the_gioi(P)
+            A, B = W["xem_7"][:2, 2], W["xem_8"][:2, 2]
+            d = math.degrees(math.atan2(*(E - A)[::-1]) - math.atan2(*(B - A)[::-1]))
+            dau = 1.0 if np.linalg.det(W["xem_36"][:2, :2]) > 0 else -1.0
+            P.rot("xem_7", dau * (((d + 180.0) % 360.0) - 180.0))
+            ep_goc(P, "xem_8", "xem_8", f)
+        ep_goc(P, "xem_12", "xem_12", g12)                                  # chỉ sửa phần lệch do tỉ lệ thân không đều (< 1°)
+
+    def diem_nam(P, lech):
+        """điểm nắm ở vai gần (chỗ vai đang ở, sau khi dời vai) + lech (dx, dy) xoay theo thân trên."""
+        W = sk.the_gioi(P)
+        R_ = W["xem_18"][:2, :2] @ T18[:2, :2]
+        return W["xem_36"][:2, 2] + R_ @ np.asarray(lech, float)
+
+    LECH0 = GRIP0 - VAI_N                                                  # điểm nắm so với vai gần ở dáng gốc (≈ −13, −63)
+
+    def tay_giao(P, lech, g12, cham=0.0, y_dat=0.0, nhac=0.0):
+        """tay cầm giáo (nắm chặt, xem tay_cung), điểm nắm ở vai + lech. cham (0..1): dời điểm nắm theo chiều dọc cho điểm thấp nhất của
+        hình giáo nằm ở y_dat + nhac (dộng cán xuống đất); giáo cứng theo điểm nắm nên dời điểm nắm bao nhiêu thì đáy giáo dời bấy nhiêu."""
+        # thân trên co giãn không đều (xem_17) làm cả tay + giáo bị xô lệch (hai trục ma trận không vuông, lệch tới ~5°): bù tỉ lệ ở vai gần
+        # cho hai trục bằng nhau, tay và giáo giữ đúng hình (giáo là MỘT vật cứng)
+        W = sk.the_gioi(P)
+        c1, c2 = float(np.hypot(*W["xem_36"][:2, 0])), float(np.hypot(*W["xem_36"][:2, 1]))
+        if abs(c1 - c2) > 1e-5:
+            k_ = math.sqrt(c1 * c2)
+            P.scale("xem_36", k_ / c1, k_ / c2)
+        dich = diem_nam(P, lech)
+        tay_cung(P, dich, g12)
+        if cham > 1e-4:
+            lech = y_dat + nhac - day_giao(sk.the_gioi(P))
+            tay_cung(P, dich + np.array([0.0, lech]), g12)
+            lech += y_dat + nhac - day_giao(sk.the_gioi(P))                 # tinh chỉnh (ma trận giáo đổi chút theo tỉ lệ thân)
+            if cham < 0.999:
+                tay_cung(P, dich + np.array([0.0, lech * cham]), g12)
+            else:
+                tay_cung(P, dich + np.array([0.0, lech]), g12)
+
+    def goc_ti_dat(gy, y_dat, lo=-85.0, hi=15.0):
+        """lose: góc giáo cho điểm thấp nhất của hình giáo chạm y_dat (mũi giáo tì đất) khi điểm nắm ở độ cao gy."""
+        for _ in range(26):                                                 # góc càng âm (chúc xuống) mũi càng thấp
+            m = 0.5 * (lo + hi)
+            c, s = math.cos(math.radians(m)), math.sin(math.radians(m))
+            y = float((s * BONG[:, 0] + c * BONG[:, 1]).min() + gy)
+            lo, hi = (m, hi) if y < y_dat else (lo, m)
+        return 0.5 * (lo + hi)
+
+    O27 = W0["xem_27"][:2, 2].copy()
+
+    def lua_co(P, k):
+        """ngọn lửa trên đầu to / nhỏ: co giãn gốc lửa xem_27 (cả chuỗi xương lửa đi theo; gốc lửa nấp sau đầu nên co lại không lộ)."""
+        if abs(k - 1.0) > 1e-5:
+            P.scale("xem_27", k, k)
+
+    def lua_vong(P, t, dur, manh, ck, hoa=0.5):
+        """lửa lay nối vòng: lửa(t) hoà dần sang lửa(t − dur) ở `hoa` giây cuối; khung đầu và cuối = lửa(0) như khung 0 idle."""
+        e = em((t - (dur - hoa)) / hoa)
+        lua(P, t, manh * (1.0 - e), ck)
+        lua(P, t - dur, manh * e, ck)
+
+    X2 = sk.bones[sk.bi["xem_2"]]["x"]
+
+    def mat_hip(P, ke):
+        """mắt híp (ke < 1): ép dọc xương mắt xem_3 (trỏ lên: sx là chiều dọc); miệng là con của xem_3 nên ép ngược lại và dời về chỗ cũ."""
+        if abs(ke - 1.0) > 1e-5:
+            P.scale("xem_3", ke, 1.0)
+            P.scale("xem_2", 1.0, 1.0 / ke)
+            P.move("xem_2", X2 / ke - X2, 0.0)
+
+    def doi_vai(P, xuong, dy):
+        if abs(dy) > 1e-4:
+            doi_tg(P, xuong, np.array([0.0, dy]))
+
+    def chan_bam(P):
+        """giữ hai bàn chân đúng chỗ dáng gốc (sau khi thân dời): giải hai khúc chân như walk."""
+        hoat.ik_hai_doan(sk, P, "xem_24", "xem_26", CHAN_G0, ngon=(L26, 0.0))
+        hoat.ik_hai_doan(sk, P, "xem_21", "xem_22", CHAN_X0, ngon=(L22, 0.0))
+
+    if D2:
+        # dạng 2 nặng hơn: lấy đà dài hơn, gầm lâu hơn, nhấc khiên rồi DỘNG KHIÊN (gai đáy khiên cắm đất) sau cú dộng giáo; găng + giáp vai
+        # to hơn nên vai gần dời ra ngoài (vai_ra) và mắt liếc tới trước (mat_phai) cho găng + giáp vai không che mắt gần.
+        # tren / nhac_len / dat: điểm nắm so với vai gần lúc giáo dựng (gầm), lúc nhấc trước cú dộng, lúc cán chạm đất (độ cao chỉ là
+        # đích ban đầu, cham kéo cho cán chạm đất)
+        WN = dict(dur=2.6, ld=0.30, gio=0.60, gam=0.68, het_gam=1.22, nhac=1.34, dong=1.46, dong2=None, dam=2.02, ve0=2.16, ve1=2.42,
+                  tren=(-32.0, 58.0), nhac_len=(-28.0, 84.0), dat=(-38.0, 38.0), vai_ra=34.0, mat_phai=16.0, k_da=0.55)
+    else:
+        WN = dict(dur=2.4, ld=0.22, gio=0.48, gam=0.56, het_gam=1.00, nhac=1.10, dong=1.22, dong2=1.66, dam=None, ve0=1.95, ve1=2.22,
+                  tren=(-32.0, 56.0), nhac_len=(-30.0, 68.0), dat=(-36.0, 38.0), vai_ra=0.0, mat_phai=7.0, k_da=1.0)
+    Y_DAT = -6.0                                                           # chỗ phiến đá chạm đất (trước chân gần một chút)
+
+    def win(t, P):
+        n = WN
+        D, ld, gio, gam, hg, nh, dg, dg2, ve0, ve1 = (n["dur"], n["ld"], n["gio"], n["gam"], n["het_gam"], n["nhac"], n["dong"], n["dong2"],
+                                                      n["ve0"], n["ve1"])
+        nen(P, "idle_01", 0.0)
+        # ---- thân: nén (+) / giãn (−) trên thân trên (xem_17 trỏ lên: sx là chiều dọc), ngả (+ ra sau), đầu ngửa (+)
+        sq_k = [(0, 0), (ld, 1.0), (gio, -1.2, "ra"), (gio + 0.12, -0.8), (hg, -0.9), (nh, -1.25), (dg, 1.35, "vao"), (dg + 0.12, -0.3),
+                (dg + 0.24, 0.1)]
+        ng_k = [(0, 0), (ld, -5.0), (gio, 4.0, "ra"), (gio + 0.14, 5.0), (hg, 6.0), (nh, 7.0), (dg, -4.0, "vao"), (dg + 0.14, 3.0),
+                (dg + 0.36, 6.0)]
+        da_k = [(0, 0), (ld, -4.0), (gio, 7.0, "ra"), (gio + 0.14, 11.0), (hg, 12.0), (nh, 8.0), (dg, -6.0, "vao"), (dg + 0.14, 2.0),
+                (dg + 0.3, 6.0)]
+        if dg2 is not None:                                                # dạng 1: dộng thêm một nhịp
+            sq_k += [(dg2 - 0.1, -0.5), (dg2, 0.7, "vao"), (dg2 + 0.12, -0.2), (ve0, 0.0)]
+            ng_k += [(dg2 - 0.1, 7.0), (dg2, 2.0, "vao"), (dg2 + 0.18, 6.0), (ve0, 5.0)]
+            da_k += [(dg2 - 0.1, 6.0), (dg2, 1.0, "vao"), (dg2 + 0.14, 7.0), (ve0, 6.0)]
+        else:                                                              # dạng 2: dộng khiên
+            dm = n["dam"]
+            sq_k += [(dm - 0.16, -0.4), (dm, 0.9, "vao"), (dm + 0.12, -0.1), (ve0, 0.0)]
+            ng_k += [(dm - 0.16, 8.0), (dm, 1.0, "vao"), (dm + 0.16, 5.0), (ve0, 5.0)]
+            da_k += [(dm - 0.16, 8.0), (dm, -2.0, "vao"), (dm + 0.14, 6.0), (ve0, 6.0)]
+        sq_k += [(D, 0.0)]
+        ng_k += [(ve1, 2.0), (D, 0.0)]
+        da_k += [(ve1, 2.0), (D, 0.0)]
+        sq, ng, da = moc(t, sq_k), moc(t, ng_k), moc(t, da_k)
+        gong = rung(t, gio + 0.1, hg, 12.0)                                 # gầm: rung gồng
+        P.scale("xem_17", 1 - 0.06 * sq, 1 + 0.05 * sq)
+        P.rot("xem_18", ng + 1.2 * gong)
+        P.rot("xem_11", n["k_da"] * da - 0.8 * gong)
+        if n["mat_phai"]:                                                  # dạng 2: giáp vai (trên bắp tay) giơ lên sát mắt gần → mắt
+            P.move("xem_3", 0.0, -n["mat_phai"] * moc(t, [(ld, 0), (gio, 1, "ra"), (ve0, 1), (ve1, 0)]))   # nhìn thẳng tới trước
+        # ---- tay cầm giáo, NẮM CHẶT (giáo không xoay trong găng: tay_cung): dựng giáo như cầm gậy dựng bên người, cẳng tay ngang trỏ tới
+        # trước, giáo đứng qua nắm tay. Vung: mũi giáo quét tới trước rồi lên (ngược chiều kim), nắm tay đi thẳng lên dọc sườn trái lên
+        # trên vai (không vòng ra sau: tay sẽ phải giãn dài); gầm giữ giáo dựng; nhấc rồi dộng cán (phiến đá) xuống đất; về: mũi giáo quét
+        # tới trước xuống, về dáng idle. Nắm tay giữ bên trái mắt gần (găng không che mặt).
+        dx0, dy0 = float(LECH0[0]), float(LECH0[1])
+        (tx, ty), (hx, hy), (ax, ay) = n["tren"], n["nhac_len"], n["dat"]
+        sw = ld + 0.55 * (gio - ld)
+        X_k = [(0, dx0), (ld, dx0 - 2.0), (sw, -22.0), (gio, tx), (hg, tx), (nh, hx), (dg, ax, "vao"), (ve0, ax), (ve0 + 0.1, ax + 2.0),
+               (ve1, -20.0), (ve1 + 0.09, dx0), (D, dx0)]
+        Y_k = [(0, dy0), (ld, dy0 - 6.0), (gio, ty), (gio + 0.1, ty + 4.0), (hg, ty + 2.0), (nh, hy), (dg, ay, "vao"), (ve0, ay),
+               (ve0 + 0.1, ay + 10.0), (ve1, -35.0), (ve1 + 0.09, dy0 - 3.0, "ra"), (D, dy0)]
+        G_k = [(0, G12_0), (ld, G12_0 - 6.0), (gio, 80.0), (gio + 0.1, 86.0), (hg, 84.0), (nh, 82.0), (dg, 94.0, "vao"), (ve0, 94.0),
+               (ve0 + 0.1, 86.0), (ve1, -8.0), (ve1 + 0.09, G12_0 - 6.0, "ra"), (D, G12_0)]
+        cham = moc(t, [(nh, 0.0), (dg, 1.0, "vao"), (ve0, 1.0), (ve0 + 0.1, 0.0)])
+        nhac = 0.0
+        if dg2 is not None:
+            nhac = moc(t, [(dg2 - 0.22, 0.0), (dg2 - 0.1, 10.0, "ra"), (dg2, 0.0, "vao")])
+        doi_vai(P, "xem_36", (2.0 if D2 else 6.0) * moc(t, [(ld, 0), (gio, 1, "ra"), (nh, 1), (dg, 0)]))
+        if n["vai_ra"]:
+            doi_tg(P, "xem_36", np.array([-n["vai_ra"] * moc(t, [(ld, 0), (gio, 1, "ra"), (ve0, 1), (ve1, 0)]), 0.0]))
+        tay_giao(P, (moc(t, X_k), moc(t, Y_k)), moc(t, G_k), cham, Y_DAT, nhac)
+        # ---- tay khiên: dạng 1 nhấc nhẹ theo nhịp; dạng 2 giơ khiên lên cao (chữ V), dộng cùng giáo
+        if D2:
+            dm = n["dam"]
+            kx = moc(t, [(0, 0), (ld, -0.03), (gio, 0.05, "ra"), (nh, 0.05), (dg, 0.0, "vao"), (dm - 0.24, 0.03), (dm, 0.01, "vao"), (ve0, 0.01),
+                         (D, 0)])
+            ky = moc(t, [(0, 0), (ld, -0.02), (gio, 0.24, "ra"), (hg, 0.23), (nh, 0.25), (dg, -0.012, "vao"), (dg + 0.14, 0.02),
+                         (dm - 0.24, 0.13, "ra"), (dm - 0.12, 0.14), (dm, -0.015, "vao"), (dm + 0.12, 0.01), (D, 0)])
+            kg = moc(t, [(0, 0), (ld, 4.0), (gio, -18.0, "ra"), (nh, -16.0), (dg, 0.0, "vao"), (dm - 0.24, -8.0), (dm, 2.0, "vao"),
+                         (dm + 0.14, 0.0), (D, 0)])
+        else:
+            kx = moc(t, [(0, 0), (ld, -0.03), (gio, 0.03, "ra"), (nh, 0.03), (dg, 0.01, "vao"), (ve0, 0.02), (D, 0)])
+            ky = moc(t, [(0, 0), (ld, -0.02), (gio, 0.10, "ra"), (hg, 0.09), (nh, 0.11), (dg, -0.01, "vao"), (dg + 0.14, 0.04), (ve0, 0.03), (D, 0)])
+            kg = moc(t, [(0, 0), (ld, 4.0), (gio, -8.0, "ra"), (nh, -6.0), (dg, 0.0, "vao"), (D, 0)])
+        tay_xa(P, (kx * cao, ky * cao), kg, 1.0 if 0.0 < t < D else 0.0)
+        # ---- mặt: gầm thì miệng to ra; sau cú dộng mắt cười khẩy (mắt nhắm cong)
+        mg = moc(t, [(gio - 0.04, 0), (gam, 1.0, "ra"), (hg, 1.0), (hg + 0.12, 0)])
+        P.scale("xem_2", 1 + 0.18 * mg, 1 + 0.5 * mg)
+        mat(P, (dg + 0.16) <= t < (ve0 - 0.02))
+        # ---- lửa bùng to khi giơ giáo, gầm; lay nhanh
+        k = moc(t, [(0, 1.0), (ld, 0.92), (gio, 1.3, "ra"), (gio + 0.14, 1.36), (hg, 1.3), (dg, 1.12), (dg + 0.1, 1.26), (ve0, 1.12), (D, 1.0)])
+        lua_co(P, k)
+        lua_vong(P, t, D, 1.0 + 3.0 * (k - 1.0) + 0.6 * mg, 0.5)
+        lien_goc(P, t, "win")
+
+    L_DUR = 3.0 if D2 else 2.8
+
+    def lose(t, P):
+        D = L_DUR
+        nen(P, "idle_01", 0.0)
+        # thở dài: hít lên (0,5 → 1,1), nín (→ 1,25), xẹp sâu (→ 1,95), từ từ về dáng xìu (→ D)
+        hit_ = moc(t, [(0.0, 0), (0.5, 0), (1.1, 1.0, "em"), (1.25, 1.0), (1.95, -1.0, "em"), (2.35, -0.75), (D, 0.0)])
+        tho = 0.008 * math.sin(2 * math.pi * t / (D / 2))                  # thở nhỏ, hai nhịp mỗi vòng
+        P.scale("xem_17", 0.965 + 0.06 * hit_ + tho, 1.02 - 0.02 * hit_)    # thân sụp, hít thì vươn lên, thở ra xẹp sâu
+        P.rot("xem_18", -5.0 + 4.0 * hit_)                                  # gù về trước
+        P.rot("xem_11", -12.5 + 7.0 * hit_)                                 # cúi đầu
+        doi_vai(P, "xem_36", -9.0 + 10.0 * hit_)                            # vai sụp
+        doi_vai(P, "xem_37", -8.0 + 9.0 * hit_)
+        P.move("xem_3", -4.0 + 2.0 * hit_, -2.0)                            # mắt nhìn xuống (xem_3 trỏ lên: x là chiều dọc)
+        mat_hip(P, 0.7 + 0.12 * hit_ - (0.28 if hit_ < -0.5 else 0.0) * min(1.0, (-hit_ - 0.5) / 0.3))
+        P.scale("xem_2", 0.85, 0.78)                                        # miệng bé lại, mếu
+        P.rot("xem_2", -5.0)
+        # tay cầm giáo buông thõng, điểm nắm thấp; mũi giáo tì đất kéo lê (cẳng tay quay theo góc giáo: nắm chặt)
+        if D2:
+            keo = moc(t, [(1.25, 0), (1.95, 1.0, "em"), (2.25, 1.0), (2.6, 0.0, "em")])     # thở ra: tay lỏng, giáo trượt ra; kéo lê về
+            a, r = A_0 + 8.0 + 14.0 * keo, R_0 + 6.0 + 4.0 * keo
+            y_dat = -6.0
+        else:
+            keo = moc(t, [(1.25, 0), (1.95, 1.0, "em"), (D, 0.0, "em")])
+            di = math.sin(2 * math.pi * (t - 2.0) / 0.3) * moc(t, [(1.95, 0), (2.1, 1), (2.45, 1), (2.6, 0)])   # di mũi giáo hờn dỗi
+            a, r = A_0 + 6.0 + 10.0 * keo + 10.0 * di, R_0 + 4.0 + 3.0 * keo
+            y_dat = -24.0
+        a += 4.0 * hit_
+        lech = r * np.array([math.cos(math.radians(a)), math.sin(math.radians(a))])
+        tay_giao(P, lech, goc_ti_dat(float(diem_nam(P, lech)[1]), y_dat))   # góc giáo cho mũi tì đất; cẳng tay quay theo (nắm chặt)
+        # tay khiên buông, khiên chúi ra ngoài (đỉnh khiên tách khỏi sừng xa khi cúi đầu)
+        tay_xa(P, (0.01 * cao + 0.01 * cao * hit_, -0.04 * cao + 0.025 * cao * hit_), -9.0 + 3.0 * hit_, 1.0)
+        # lửa nhỏ hẳn (mất 1/3 hình bóng trên đầu), ngả ra sau, lay chậm, lả theo hơi thở
+        k = (0.58 if D2 else 0.53) + 0.07 * hit_
+        lua_co(P, k)
+        P.rot("xem_27", 12.0 - 4.0 * hit_)
+        lua_vong(P, t, D, 0.45 + 0.15 * hit_, 1.3)
+        P.alpha["mat_g_nham"] = P.alpha["mat_x_nham"] = 0.0
+        P.alpha["mat_g"] = P.alpha["mat_x"] = 1.0
+        lien_goc(P, t, "lose")
+
     for e, m in (("trung", "khung đòn trúng"), ("phun", "bắt đầu bắn tia lửa từ mũi giáo (xương mieng)"), ("het_phun", "hết tia lửa"),
                  ("nhay", "bật nhảy (chiêu cuối)"), ("dam", "bắt đầu đâm xuống"), ("cham_dat", "chạm đất"), ("nga", "đổ gục"), ("trung2", "nhát đập khiên thứ hai (dạng 2)"),
                  ("chan_dong", "chấn động sau cú đâm: dung nham phun quanh đối thủ (dạng 2)")):
@@ -503,4 +785,11 @@ def lam_clip(sk, info):
                   + ([(K_TRUNG + 0.12, "chan_dong", "")] if D2 else []), trung=K_TRUNG),
              Clip("hit", CD["hit_01"][0], hit),
              Clip("die", D_DUR, die, ev=[(1.05, "nga", "")])]
+    sk.su_kien("gam", "gầm (mừng thắng): code thêm rung, tiếng")
+    ev_w = [(WN["gam"], "gam", ""), (WN["dong"], "cham_dat", "")]
+    ev_w += [(WN["dong2"], "cham_dat", "")] if WN["dong2"] is not None else [(WN["dam"], "cham_dat", "")]
+    clips += [Clip("win", WN["dur"], win, loop=True, ev=ev_w),
+              Clip("lose", L_DUR, lose, loop=True)]
+    for c in clips:                                                       # giáo nắm chặt ở lòng găng mọi khung (quy_lava_giao.GiuGiao)
+        c.post = QG.GiuGiao(sk, QG.CHE_DO.get(c.ten, "tay"), R.QM.DANG)
     return clips, {}

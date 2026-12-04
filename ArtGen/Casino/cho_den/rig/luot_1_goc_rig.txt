@@ -1,0 +1,28 @@
+IMAGES (attached as references, in this order):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\cho_den\rig\bo_cuc_rig.png: layout guide (2:3), flat colored areas that are NOT to be drawn, only positions. Red = the crow's head, beak and hat with feather. Dark purple = his stand-up coat collar behind the head. Blue = the two opened flaps of his long coat, seen from the inside (the lining). Light blue = six BIG empty pockets on the lining. Dark red = his body with the vest, and his two thin legs (with a gap between them). Brown = shoes. White = his two gloved hands holding the flaps. Cyan = the background color.
+image 2 = C:\Atomik\PokiWar\ArtGen\Casino\cho_den\v2\tai_ve\nen_quay_v2.png: the character design to keep: the sly crow trader, purple hat with a cream feather and red band, yellow eyes, yellow hooked beak, toothy grin, white ruffled ascot with a red brooch, red vest with gold buttons, purple coat with gold trim, midnight-blue lining with small gold stars and moons, big lighter-blue pockets with dashed stitching, white gloves, red-brown shoes. Ignore the alley, the suitcase and the coat construction of this picture.
+image 3 = C:\Atomik\PokiWar\ArtGen\Casino\dealer\rig\L1_goc_rig.png: ONLY the drawing technique for a rig picture: no outlines at all, flat colored-pencil and wax-crayon fills, plain flat cyan background. Do not copy this character.
+
+SAVE: C:\Atomik\PokiWar\ArtGen\Casino\cho_den\rig\tai_ve\goc_rig.png (if the name exists, add _2, _3 ...). Do not edit, move or delete any other file.
+
+Draw ONE character, full body, front view, standing, on a perfectly flat plain cyan background (#3AD0FF), in the positions of image 1. This picture is the base of a skeletal animation rig: clean, readable construction, every part clearly separated.
+
+THE COAT (most important): he wears a long purple coat with gold trim. With both white-gloved hands he grabs the FRONT EDGES of the coat and pulls them wide open to the sides at shoulder height, like a street seller showing the goods hidden inside his coat. Because the front edges are in his hands:
+- The gold-trimmed front edge of each flap runs from the collar at his neck, along the top of the flap, out to his hand; then from the hand straight down to the hem at ankle height.
+- His arms are hidden behind the stretched flaps; only the hands show, gripping the top outer corners, fingers wrapped over the gold edge.
+- Each opened flap shows its INSIDE: the midnight-blue lining with small gold stars and moons, and three BIG empty pockets (light blue areas of image 1): wide rounded rectangles of lighter blue cloth with dashed stitching, open at the top, with clear space between them.
+- In the MIDDLE, between the two flaps, there is NO coat at all: no purple lapels, no purple fabric hanging beside the vest, no second pair of coat fronts. Only the crow's own body and clothes: ascot with the red brooch, red vest with gold buttons, black body, thin black legs, shoes.
+- The inner side of each flap is a clean straight edge from under the arm down to the hem, next to his body. The back of the coat is not drawn: around and between his legs there is only the flat cyan background.
+- Purple outer fabric shows only as a thin rolled edge along the outer side of each flap and as the stand-up collar behind his head.
+
+Character: cute and friendly sly crow (casual mobile game, not scary), confident cunning grin, eyes looking at the viewer, head turned a little so the beak points to the right. Both shoes fully visible, side by side. The hat and feather do not touch the hands.
+
+Drawing technique exactly like image 3: NO outlines (no dark ink contour lines around shapes or parts), shapes defined only by flat color areas; colored pencil and wax crayon texture; flat colors (one color per area, pencil strokes only as texture). Pretty and clean, not scribbly, not glossy.
+
+Rules:
+- Background: one flat cyan color (#3AD0FF) everywhere, no floor, no props, no ground line.
+- The six pockets are EMPTY: nothing in them, no price tags.
+- No shadows of any kind, no shading, no highlights, no glow.
+- NO TEXT AT ALL: no letters, no numbers, no logos.
+- Do not draw the colored areas of image 1; they are only a position guide.
+- Keep at least 40 px of cyan margin on every side; nothing cropped.

@@ -168,6 +168,115 @@ namespace PokiClash.EditorTools
             return imgs;
         }
 
+        // mây nhường đảo đã mở (realms[].yield, ArtGen/Islands/sanh_moi/may_nhuong_dao.py): song song realms[].clouds, mỗi phần tử là
+        // chuỗi hệ cách dấu phẩy ("" = không nhường) → mặt nạ HubIslands.Bit cho HubFog.Group.yields. Thiếu khoá thì toàn 0 (như cũ).
+        internal static int[] FogYields(Dictionary<string, object> realm, int n)
+        {
+            var arr = J.Arr(realm, "yield");
+            if (arr.Count > 0 && arr.Count != n)
+                Debug.LogWarning($"[Sảnh] Mây che {J.Str(realm, "zone")}: yield {arr.Count} phần tử, mây {n} đám (lệch): chạy lại ArtGen/Islands/sanh_moi/may_nhuong_dao.py --ghi");
+            var m = new int[n];
+            for (int k = 0; k < n && k < arr.Count; k++)
+                foreach (var z in (arr[k] as string ?? "").Split(','))
+                    if (!string.IsNullOrWhiteSpace(z))
+                        m[k] |= HubIslands.Bit(Keys.ToElem(z.Trim()));
+            return m;
+        }
+
+        // ---------- mây nhường đảo đã mở: chỉ ghi HubFog.Group.yields vào Hub.prefab (không dựng lại mây) ----------
+        // Người dùng 2026-12-04: mới chơi chọn đảo Hỏa mà mây của Kim / Mộc vẫn trùm đảo Hỏa, khó chạm. Đám k của nhóm trong prefab phải
+        // đúng đám k của hub_map.json (soát số đám và vị trí); lệch thì báo, chạy menu Mây mềm / Sảnh bản đồ thế giới để dựng lại cả mây.
+        // Cờ Temp/may_nhuong_build.flag chạy menu này khi Unity rảnh.
+
+        [MenuItem("PokiClash/Prefab/Sảnh và đảo/Mây che đảo: nhường đảo đã mở", priority = 64)]
+        public static void FogYieldMenu()
+        {
+            var json = AssetDatabase.LoadAssetAtPath<TextAsset>(MapJson);
+            if (!json)
+            {
+                Debug.LogError("[Sảnh] Thiếu " + MapJson);
+                return;
+            }
+            AssetDatabase.ImportAsset(MapJson, ImportAssetOptions.ForceUpdate);
+            json = AssetDatabase.LoadAssetAtPath<TextAsset>(MapJson);
+            var root = J.Obj(MiniJson.Parse(json.text));
+            var view = J.Arr(root, "view");
+            float vw = System.Convert.ToSingle(view[0]), vh = System.Convert.ToSingle(view[1]);
+            var realms = J.Arr(root, "realms").Select(J.Obj).ToDictionary(r => Keys.ToElem(J.Str(r, "zone")));
+            var contents = PrefabUtility.LoadPrefabContents(HubPath);
+            try
+            {
+                var fog = contents.GetComponentInChildren<HubFog>(true);
+                if (!fog)
+                {
+                    Debug.LogError("[Sảnh] Hub không có suong_mu (HubFog): chạy menu Sảnh bản đồ thế giới trước");
+                    return;
+                }
+                var so = new SerializedObject(fog);
+                var gp = so.FindProperty("groups");
+                var log = new List<string>();
+                for (int i = 0; i < gp.arraySize; i++)
+                {
+                    var g = gp.GetArrayElementAtIndex(i);
+                    var zone = (Elem)g.FindPropertyRelative("zone").intValue;
+                    var cl = g.FindPropertyRelative("clouds");
+                    if (!realms.TryGetValue(zone, out var realm))
+                    {
+                        Debug.LogWarning("[Sảnh] Nhóm mây " + zone + " không có trong hub_map.json: bỏ qua");
+                        continue;
+                    }
+                    var jc = J.Arr(realm, "clouds");
+                    if (jc.Count != cl.arraySize)
+                    {
+                        Debug.LogError($"[Sảnh] Mây che {zone}: prefab {cl.arraySize} đám, hub_map.json {jc.Count} đám: chạy menu \"Mây mềm: vành sảnh, Nhà, Casino, chuyến tàu\" (dựng lại mây) thay cho menu này");
+                        return;
+                    }
+                    var a = J.Arr(realm, "at");
+                    var c0 = new Vector2(System.Convert.ToSingle(a[0]), System.Convert.ToSingle(a[1]));
+                    for (int k = 0; k < cl.arraySize; k++)
+                    {
+                        var img = cl.GetArrayElementAtIndex(k).objectReferenceValue as Image;
+                        var c = J.Arr(jc[k]);
+                        var want = new Vector2((System.Convert.ToSingle(c[0]) - c0.x) * vw, (c0.y - System.Convert.ToSingle(c[1])) * vh);
+                        if (!img || Vector2.Distance(img.rectTransform.anchoredPosition, want) > 2f)
+                        {
+                            Debug.LogError($"[Sảnh] Mây che {zone} đám {k} lệch hub_map.json ({(img ? img.rectTransform.anchoredPosition.ToString() : "thiếu")} ≠ {want}): chạy menu \"Mây mềm: vành sảnh, Nhà, Casino, chuyến tàu\"");
+                            return;
+                        }
+                    }
+                    var ys = FogYields(realm, cl.arraySize);
+                    var yp = g.FindPropertyRelative("yields");
+                    yp.arraySize = ys.Length;
+                    for (int k = 0; k < ys.Length; k++) yp.GetArrayElementAtIndex(k).intValue = ys[k];
+                    log.Add($"{zone} {ys.Count(y => y != 0)}/{ys.Length}");
+                }
+                so.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(contents, HubPath);
+                Debug.Log("[Sảnh] Mây che đảo nhường đảo đã mở (đám nhường / tổng): " + string.Join(", ", log));
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(contents);
+            }
+            AssetDatabase.SaveAssets();
+        }
+
+        static double nextPoll;
+
+        [InitializeOnLoadMethod]
+        static void Hook() => EditorApplication.update += Poll;
+
+        static void Poll()
+        {
+            if (EditorApplication.timeSinceStartup < nextPoll) return;
+            nextPoll = EditorApplication.timeSinceStartup + 1;
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode) return;
+            var flag = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Temp/may_nhuong_build.flag"));
+            if (!System.IO.File.Exists(flag)) return;
+            System.IO.File.Delete(flag);
+            FogYieldMenu();
+        }
+
         static Image NewImg(Transform parent, string name, Sprite s, Color c, bool raycast)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -400,7 +509,7 @@ namespace PokiClash.EditorTools
                     g.sizeDelta = Vector2.zero;
                     var imgs = FogClouds(g, r, cloudArts, vw, vh, c0, out var hits);
                     total += imgs.Length;
-                    groups.Add(new HubFog.Group { zone = e, root = g, clouds = imgs, hits = hits });
+                    groups.Add(new HubFog.Group { zone = e, root = g, clouds = imgs, hits = hits, yields = FogYields(r, imgs.Length) });
                 }
                 var fog = fogRt.gameObject.AddComponent<HubFog>();
                 fog.Setup(groups.ToArray());

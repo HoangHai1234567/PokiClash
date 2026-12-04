@@ -37,7 +37,9 @@ import mat_lua as G  # noqa: E402
 
 K = G.K
 TEN = f"mat_lua_{K}"
-RA = os.path.join(G.BASE, "rig")
+# ML_RA: thư mục đầu ra riêng, "{K}" thay bằng số dạng (vd. clip thắng / thua dựng vào thang_thua/dung/hoa_nhan_{K}, không đè rig/)
+RA_MAU = os.environ.get("ML_RA", "")
+RA = RA_MAU.replace("{K}", str(K)) if RA_MAU else os.path.join(G.BASE, "rig")
 MANH = os.environ.get("ML_MANH") or os.path.join(G.BASE, "manh")
 BO_CUC = not os.path.exists(os.path.join(MANH, "dat.json"))          # dạng chưa có mảnh: dựng bằng da dạng 1 (hình bố cục)
 if BO_CUC:
@@ -789,6 +791,336 @@ def lam_clip(sk, info):
             Wm = mat(x - r["vx"] * sau * 0.85, (Wm[1, 2] - dy) + nay, g, sc0, sc0)
         return Wm
     out.append(Clip("die", X_DUR + TAN, die, ev=[(0.12, "tat", ""), (0.42, "roi", ""), (0.75, "cham_dat", "")], mem=lo_xo(lua)))
+    out += thang_thua(sk, info)
+    return out
+
+
+# ---------------------------------------------------------------- thắng / thua (2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md)
+# Hộp kết quả trận + sân lúc kết trận phát lặp (WinLoseMotion.cs). win: khung đầu = khung cuối = khung 0 idle (phần lò xo hai đầu hoà về
+# idle trong main: khop_dau + hoat.khop_cuoi); lose: cả vòng ở dáng xìu. Dáng nền: khung 0 idle_01 của họ (đứng yên), mọi lệch tự viết.
+# Xương thế giới giống nhau ở hai dạng (mảnh dạng 2 to hơn), nên một bộ khoá dùng cho cả hai, dạng 2 nặng hơn thì đổi nhịp / ý.
+TAY = {"gan": ("bone20", "bone12", "bone13", "bone14", "bone10"), "xa": ("bone21", "bone15", "bone16", "bone17", "bone11")}
+GIAP_CAU = ("bone5", "bone4", "bone7", "bone6", "bone8", "bone9")      # tấm giáp con trực tiếp của quả cầu
+
+
+def khop_dau(frames, dich, giay=0.2, fps=30):
+    """như hoat.khop_cuoi nhưng ở đầu clip lặp: khung 0 = dich, `giay` đầu hoà dần từ dich sang clip (lò xo lửa lúc vào clip).
+    Chỉ hoà xương (win không đổi độ đậm, hình)."""
+    m = max(1, min(len(frames) - 1, int(round(giay * fps))))
+    for j in range(m):
+        P = frames[j]
+        w = 1 - hoat.ease(j / m)
+        for b in set(P.t) | set(dich.t):
+            pa, pb = P._g(b), list(dich.t.get(b, [0.0, 0.0, 0.0, 1.0, 1.0]))
+            pb[2] += 360.0 * round((pa[2] - pb[2]) / 360.0)
+            for q in range(5):
+                pa[q] = pa[q] * (1 - w) + pb[q] * w
+
+
+def thang_thua(sk, info):
+    from quai.khung import Pose as Pose_
+    lua = info["lua"]
+    F = FPS
+    cv = hoat.cv
+    P0 = info["P0"]
+    W0 = sk.the_gioi(P0)
+    c_cau = np.asarray(info["c_cau"], float)
+    # tâm mảnh mắt trong hệ xương bone18 (co mắt quanh tâm, không quanh gốc xương)
+    am = sk.atts["mat"]["mat"]
+    mo = np.array([am["x"], am["y"]], float)
+    # hướng toả ra của từng tấm giáp (trong hệ quả cầu) để "bung" giáp
+    Wb_inv = np.linalg.inv(W0["bone"])
+    huong_giap = {}
+    for b in GIAP_CAU:
+        p = (Wb_inv @ np.array([*tam_manh(sk, b, W0[b]), 1.0]))[:2]           # theo tâm mảnh (gốc xương có khi lệch xa mảnh)
+        d = p - c_cau
+        huong_giap[b] = d / max(1e-6, float(np.hypot(*d)))
+
+    def tam_cau(W):
+        return (W["bone"] @ np.array([*c_cau, 1.0]))[:2]
+
+    def lua_u(P, u, bien=1.0, nga=0.0, co=1.0, doc=1.0):
+        """như lua_lay nhưng theo số vòng u (= t / chu_ky): đổi nhịp lửa giữa clip mà pha vẫn liền (u cuối clip chẵn: trùng khung đầu).
+        doc: kéo cao thêm theo chiều dọc (lửa bùng thành cột, không phình ngang)."""
+        for i, (a, b) in enumerate(lua):
+            ph = i * 1.7
+            P.rot(a, bien * (5.0 * math.sin(2 * math.pi * u + ph)) + nga * 0.6)
+            P.rot(b, bien * (9.0 * math.sin(2 * math.pi * u + ph - 1.1)) + nga * 0.4)
+            P.scale(a, 1.0 + bien * 0.07 * math.sin(4 * math.pi * u + ph * 0.7), 1.0)
+        if co != 1.0:
+            P.scale("lua", max(0.2, co))
+        if doc != 1.0:
+            P.scale("lua", 1.0, doc)
+        P.rot("lua", nga * 0.3)
+        for j, g in enumerate(GIOT):
+            P.move(g, 0.0, bien * 7.0 * math.sin(2 * math.pi * u + j * 2.1))
+            P.rot(g, bien * (8.0 * math.sin(math.pi * u + j)))
+
+    def pha_lua(D, N, nhanh=()):
+        """u(t): N vòng lửa (chẵn) trong D giây, chạy nhanh hơn trong các đoạn nhanh [(t0, t1, thêm)]."""
+        ts = np.linspace(0.0, D, 1201)
+        r = np.ones_like(ts)
+        for t0, t1, a in nhanh:
+            r += a * np.array([hoat.bao(t, t0, t1, 0.15, 0.25) for t in ts])
+        R = np.concatenate([[0.0], np.cumsum((r[1:] + r[:-1]) / 2 * np.diff(ts))])
+        R *= N / R[-1]
+        return lambda t: float(np.interp(t, ts, R))
+
+    def mat_(P, sx, sy, dx=0.0, dy=0.0):
+        """mắt co / giãn quanh TÂM mảnh mắt (+ dời trong hệ quả cầu)."""
+        P.scale("bone18", sx, sy)
+        P.move("bone18", mo[0] * (1 - sx) + dx, mo[1] * (1 - sy) + dy)
+
+    def bung(P, k, rr=0.0):
+        """giáp quanh cầu toả ra k đơn vị (âm: ép vào); rr: lắc lệch pha từng tấm (rung sau khi đáp)."""
+        for i, b in enumerate(GIAP_CAU):
+            d = huong_giap[b]
+            kk = k + rr * (1 if i % 2 else -1)
+            P.move(b, d[0] * kk, d[1] * kk)
+
+    so_tay = {"sai": 0.0, "gian": [0.0, 0.0]}                          # số đo giải tay (soi: sai lệch đích, độ trượt cổ tay)
+    info["so_tay"] = so_tay
+
+    def tay(P, ben, da=0.0, dr=0.0, R=0.0, cham=0.0, gx=None, ghim=0.0, kq=1.0, vai_theo=0.35, vai_bung=0.0, vai_rot=0.0, vai_quy=0.0, day=0.0):
+        """đặt một tay theo VÒNG QUANH QUẢ CẦU (con này tay ngắn, gốc tay trượt trên mặt cầu như chiêu cuối của họ): tâm nắm tay tới góc
+        (góc idle + da độ, ngược kim) và bán kính (idle + dr) quanh tâm cầu (đi theo thân: xoay, co giãn, dời); gốc tay quay quanh tâm
+        cầu kq·da độ; R = nắm tay xoay thêm so với cánh tay; cham = 1: đáy nắm tay ở độ cao `day` (0: chạm đất); gx + ghim: ghim tâm nắm tay theo
+        x thế giới (điểm tựa đứng yên lúc thân nhún). Khúc cánh tay (bone12 / bone15) xoay, khúc cổ tay (bone13 / bone16) trượt dọc tay
+        cho tâm nắm tay tới đích (Newton 2 ẩn). Tấm vai quay theo một phần (vai_theo) + vai_quy độ quanh tâm cầu (vai rũ: trượt xuống
+        theo mặt cầu), vai_bung đẩy tấm vai ra, vai_rot nghiêng."""
+        goc, canh, cot, nam, vai = TAY[ben]
+        W = sk.the_gioi(P)
+        c = tam_cau(W)
+        v = tam_manh(sk, nam, W[nam]) - c
+        a = math.atan2(v[1], v[0]) + math.radians(da)
+        r = float(np.hypot(*v)) + dr
+        T = c + r * np.array([math.cos(a), math.sin(a)])
+        if gx is not None and ghim:
+            T[0] = T[0] * (1 - ghim) + gx * ghim
+        quy = kq * da
+        if vai_rot:
+            P.rot(vai, vai_rot)
+            W = sk.the_gioi(P)
+        Wv = W[vai].copy()
+        if abs(quy) > 1e-6:
+            dat_tg(sk, P, goc, quay_quanh(W[goc], c, quy), W)
+            W = sk.the_gioi(P)
+        Wv2 = quay_quanh(Wv, c, vai_theo * quy + vai_quy)
+        if vai_bung:
+            dv = tam_manh(sk, vai, Wv2) - c
+            Wv2 = Wv2.copy()
+            Wv2[:2, 2] += dv / max(1e-6, float(np.hypot(*dv))) * vai_bung
+        dat_tg(sk, P, vai, Wv2, W)
+
+        def thu(h, g):
+            Q = P.copy()
+            Q.rot(canh, h)
+            Q.move(cot, g, 0.0)
+            Q.rot(nam, R - h)
+            Wq = sk.the_gioi(Q)
+            return tam_manh(sk, nam, Wq[nam]), Wq
+
+        W = sk.the_gioi(P)
+        A = W[canh][:2, 2]
+        h = g = 0.0
+        e = np.zeros(2)
+        for vong in range(2 if cham > 0 else 1):
+            C, _ = thu(0.0, 0.0)
+            if vong == 0:
+                dg_ = math.degrees(math.atan2(*(T - A)[::-1]) - math.atan2(*(C - A)[::-1]))
+                h = (dg_ + 180.0) % 360.0 - 180.0
+                g = float(np.hypot(*(T - A)) - np.hypot(*(C - A)))
+            for _ in range(6):
+                C, Wq = thu(h, g)
+                e = T - C
+                if float(np.hypot(*e)) < 0.2:
+                    break
+                Ch, _ = thu(h + 1.0, g)
+                Cg, _ = thu(h, g + 1.0)
+                J = np.column_stack([Ch - C, Cg - C])
+                dh, dg = np.linalg.lstsq(J, e, rcond=None)[0]
+                h += float(np.clip(dh, -30, 30))
+                g = float(np.clip(g + dg, -18.0, 40.0))
+            if cham > 0 and vong == 0:
+                _, Wq = thu(h, g)
+                T[1] += cham * (day - day_thap_ngoai(sk, nam, Wq[nam]))
+        so_tay["sai"] = max(so_tay["sai"], float(np.hypot(*e)))
+        so_tay.setdefault("ds", []).append((ben, round(float(np.hypot(*e)), 1), round(g, 1)))
+        so_tay["gian"] = [min(so_tay["gian"][0], g), max(so_tay["gian"][1], g)]
+        P.rot(canh, h)
+        P.move(cot, g, 0.0)
+        P.rot(nam, R - h)
+
+    def K_(f, keys):
+        return cv(f, keys)
+
+    def kk(f, keys, j, roi=()):
+        """cột j của bảng khoá [(khung, ...)] ở khung f; khoá có khung trong `roi` tới bằng "in" (nhanh dần: nện xuống đất)."""
+        return K_(f, [(k[0], k[j]) + ((("in" if k[0] in roi else "io"),) if i else ()) for i, k in enumerate(keys)])
+
+    def ghim_x(fn, f):
+        """x thế giới của tâm hai nắm tay ở khung f của hàm dáng fn (điểm tựa: nắm tay đứng yên từ khung đó)."""
+        Q = Pose_()
+        fn(f / F, Q)
+        Wq = sk.the_gioi(Q)
+        return {ben: float(tam_manh(sk, TAY[ben][3], Wq[TAY[ben][3]])[0]) for ben in TAY}
+
+    out = []
+
+    # ================= WIN dạng 1 (Nhãn Than, nhỏ, lanh): thụp xuống, hai nắm tay ấn đất lấy đà → BẬT lên, hai tay vòng lên giơ chữ V
+    # (đấm trời nhịp nhịp), giáp bung ra, lửa bùng cao, mắt nheo cười → rơi xuống NỆN hai nắm tay xuống đất (cham_dat), giáp lắc lách cách
+    # → ưỡn lên GẦM (gam: phồng cầu, lửa phụt cao, rung), nắm tay gần vung lên một cú "yeah", nắm tay xa tì đất làm điểm tựa → về dáng đứng.
+    W1 = 72
+    B1 = (11.0, 34.0)                                   # rời đất, chạm đất (khung)
+    u1 = pha_lua(W1 / F, 4, [(12 / F, 30 / F, 0.8), (40 / F, 58 / F, 1.4)])
+    # tay: (khung, da, dr, R, cham)
+    TG1 = [(0, 0, 0, 0, 0), (9, 6, -4, 0, 1), (11, 6, -4, 0, 1), (16, -76, 14, -45, 0), (27, -76, 14, -45, 0), (31, -48, 4, -20, 0),
+           (34, 4, 0, 6, 1), (38, 4, 0, 6, 1), (43, -98, 12, -40, 0), (55, -98, 12, -40, 0), (61, -20, 0, 0, 0), (66, 0, 0, 0, 0),
+           (W1, 0, 0, 0, 0)]
+    TX1 = [(0, 0, 0, 0, 0), (9, -6, -4, 0, 1), (11, -6, -4, 0, 1), (16, 84, 14, 40, 0), (27, 84, 14, 40, 0), (31, 50, 6, 20, 0),
+           (34, -4, 0, -6, 1), (56, -4, 0, -6, 1), (62, 0, 0, 0, 0), (W1, 0, 0, 0, 0)]
+    GH1 = {"gan": [(0, 0), (33.99, 0), (34, 1), (38, 1), (41, 0), (W1, 0)], "xa": [(0, 0), (33.99, 0), (34, 1), (56, 1), (60, 0), (W1, 0)]}
+    gx1 = {}
+
+    def win1(t, P):
+        f = t * F
+        dat(P, mau("idle_01", 0.0))
+        b0, b1 = B1
+        if f < b0:
+            by = -22.0 * hoat.ease(f / 9.0)
+        elif f <= b1:
+            u = (f - b0) / (b1 - b0)
+            by = -22.0 * (1 - u) - 12.0 * u + 4 * 86.0 * u * (1 - u)
+        else:
+            by = K_(f, [(b1, -12.0), (36, -19.0, "out"), (41, 5.0, "io"), (46, 0.0, "io"), (W1, 0.0)])
+        bx = K_(f, [(0, 0), (9, -3), (16, 4), (30, 2), (34, 4), (40, 0), (W1, 0)])
+        r = hoat.rung(t, 42 / F, 54 / F, moi=1)
+        P.move("bone22", bx + 1.6 * r, by)
+        sx = K_(f, [(0, 1), (9, 1.08), (11, 1.08), (13, .9, "out"), (18, .97), (22, 1.0), (31, .98), (34, .95, "in"), (35.5, 1.13, "out"),
+                    (38, 1.1), (41, .95), (44, 1.02), (48, 1.0), (W1, 1.0)])
+        pf = K_(f, [(0, 1), (40, 1), (43, 1.07, "out"), (54, 1.06), (62, 1.0), (W1, 1.0)])
+        P.scale("bone", sx * pf, pf / sx)
+        P.rot("bone", K_(f, [(0, 0), (9, -4), (14, 6, "out"), (22, 9), (30, 2), (34, -6, "in"), (37, -7), (42, 8, "out"), (54, 10),
+                              (61, 2), (66, -1), (W1, 0)]))
+        P.rot("bone5", K_(f, [(0, 0), (9, -6), (14, 8, "out"), (30, 6), (34, -4), (37, -6), (42, 10, "out"), (56, 10), (63, 0), (W1, 0)]))
+        P.move("bone5", 0.0, K_(f, [(0, 0), (9, -4), (14, 7, "out"), (30, 5), (34, -3), (38, -4), (42, 6), (56, 6), (63, 0), (W1, 0)]))
+        bung(P, K_(f, [(0, 0), (12, 0), (15, 11, "out"), (19, 7), (30, 6), (34, 0, "in"), (35.5, -4), (38, 5, "out"), (42, 2), (46, 0),
+                       (W1, 0)]), 2.2 * hoat.rung(t, 35 / F, 43 / F, moi=1))
+        esy = K_(f, [(0, 1), (8, .62), (11, .62), (13, 1.12, "out"), (16, 1.1), (19, .5), (32, .5), (34, .36), (37, .4), (41, 1.16, "out"),
+                     (45, 1.14), (48, .48), (60, .48), (66, 1.0), (W1, 1.0)])
+        mat_(P, 1.0 + 0.3 * max(0.0, esy - 1.0), esy)
+        lp = K_(f, [(0, 0), (16, 0), (19, 9), (32, 9), (36, 3), (41, 0), (45, 0), (48, 10), (60, 10), (66, 0), (W1, 0)])
+        for b in ("bone8", "bone9"):
+            P.move(b, 0.0, lp)
+        bom = 6.0 * hoat.rung(t, 18 / F, 27 / F, moi=2)            # giơ V: hai nắm tay đấm trời nhịp nhịp, lệch nhau
+        for ben, keys, ex in (("gan", TG1, bom), ("xa", TX1, -bom)):
+            tay(P, ben, da=kk(f, keys, 1, (34,)), dr=kk(f, keys, 2) + ex, R=kk(f, keys, 3), cham=min(1.0, max(0.0, kk(f, keys, 4, (34,)))),
+                gx=gx1.get(ben), ghim=K_(f, GH1[ben]) if gx1 else 0.0)
+        lua_u(P, u1(t), bien=K_(f, [(0, 1), (12, 1), (15, 1.5), (30, 1.35), (36, 1.0), (42, 1.6), (56, 1.45), (64, 1.0), (W1, 1.0)]),
+              nga=K_(f, [(0, 0), (11, 0), (15, 12), (21, 0), (28, -4), (33, -12), (35, -16), (40, 6), (44, 0), (W1, 0)]),
+              co=K_(f, [(0, 1), (9, .86), (11, .86), (15, 1.28, "out"), (28, 1.2), (34, .9), (37, .86), (42, 1.26, "out"), (54, 1.22),
+                        (62, 1.03), (W1, 1.0)]),
+              doc=K_(f, [(0, 1), (11, 1), (15, 1.2, "out"), (28, 1.15), (34, 1), (40, 1), (43, 1.25, "out"), (54, 1.2), (62, 1), (W1, 1)]))
+
+    if K == 1:
+        gx1.update(ghim_x(win1, B1[1]))
+
+    # ================= WIN dạng 2 (Hỏa Nhãn, to, nặng: không bật nhảy): nhổm lên ngả người ra sau, hai nắm tay vòng lên giương cao hai
+    # bên đầu → bổ vòng xuống NỆN đất (cham_dat), giáp giật bung, lửa phụt như núi lửa → hai nắm tay tì đất (điểm tựa), thân đẩy lên ưỡn
+    # ngực GẦM (gam, rung, lửa cao) → dang rộng hai tay khoe sức → về dáng đứng.
+    W2 = 78
+    S2 = 21.0                                          # khung nện đất
+    u2 = pha_lua(W2 / F, 4, [(18 / F, 34 / F, 0.8), (34 / F, 56 / F, 1.4)])
+    TG2 = [(0, 0, 0, 0, 0), (14, -62, 16, -30, 0), (17, -64, 17, -30, 0), (S2, 20, 0, 0, 1), (30, 20, 0, 0, 1), (36, -26, 10, -40, 0),
+           (52, -26, 10, -40, 0), (64, 0, 0, 0, 0), (W2, 0, 0, 0, 0)]
+    TX2 = [(0, 0, 0, 0, 0), (14, 72, 18, 30, 0), (17, 74, 19, 30, 0), (S2, 0, 0, 0, 1), (30, 0, 0, 0, 1), (36, 36, 10, 40, 0),
+           (52, 36, 10, 40, 0), (64, 0, 0, 0, 0), (W2, 0, 0, 0, 0)]
+    GH2 = [(0, 0), (S2 - 0.01, 0), (S2, 1), (30, 1), (33, 0), (W2, 0)]
+    gx2 = {}
+
+    def win2(t, P):
+        f = t * F
+        dat(P, mau("idle_01", 0.0))
+        by = K_(f, [(0, 0), (14, 16), (17, 18), (S2, -10, "in"), (23, -12), (30, -8), (36, 8, "out"), (50, 9), (60, 3), (68, 0),
+                    (W2, 0)])
+        bx = K_(f, [(0, 0), (14, -10), (17, -11), (S2, 10, "in"), (30, 9), (36, 0), (W2, 0)])
+        r = hoat.rung(t, 34 / F, 52 / F, moi=1)
+        P.move("bone22", bx + 2.0 * r, by)
+        sx = K_(f, [(0, 1), (12, .95), (17, .94), (S2, 1.0, "in"), (22.5, 1.12, "out"), (25, 1.1), (29, .97), (33, 1.02), (37, 1.0),
+                    (W2, 1.0)])
+        pf = K_(f, [(0, 1), (32, 1), (36, 1.07, "out"), (52, 1.06), (62, 1.0), (W2, 1.0)])
+        P.scale("bone", sx * pf, pf / sx)
+        P.rot("bone", K_(f, [(0, 0), (14, 12), (17, 13), (S2, -7, "in"), (24, -8), (30, -6), (37, 7, "out"), (54, 8), (64, 0), (W2, 0)]))
+        P.rot("bone5", K_(f, [(0, 0), (14, 10), (17, 11), (S2, -6, "in"), (25, -8), (33, 12, "out"), (54, 12), (64, 0), (W2, 0)]))
+        P.move("bone5", 0.0, K_(f, [(0, 0), (14, 6), (S2, -4, "in"), (26, -4), (33, 8, "out"), (54, 7), (64, 0), (W2, 0)]))
+        bung(P, K_(f, [(0, 0), (S2, 0), (23, 13, "out"), (27, 6), (31, 2), (34, 7, "out"), (50, 6), (58, 0), (W2, 0)]),
+             2.4 * hoat.rung(t, 23 / F, 31 / F, moi=1))
+        esy = K_(f, [(0, 1), (12, 1.12), (19, 1.1), (S2, .4, "in"), (27, .45), (33, 1.16, "out"), (39, 1.14), (42, .48), (58, .48),
+                     (66, 1.0), (W2, 1.0)])
+        mat_(P, 1.0 + 0.3 * max(0.0, esy - 1.0), esy)
+        lp = K_(f, [(0, 0), (S2, 0), (23, 7), (29, 7), (33, 0), (39, 0), (42, 10), (58, 10), (66, 0), (W2, 0)])
+        for b in ("bone8", "bone9"):
+            P.move(b, 0.0, lp)
+        for ben, keys in (("gan", TG2), ("xa", TX2)):
+            tay(P, ben, da=kk(f, keys, 1, (S2,)), dr=kk(f, keys, 2, (S2,)), R=kk(f, keys, 3), cham=min(1.0, max(0.0, kk(f, keys, 4, (S2,)))),
+                gx=gx2.get(ben), ghim=K_(f, GH2) if gx2 else 0.0)
+        lua_u(P, u2(t), bien=K_(f, [(0, 1), (14, 1.15), (S2, 1.2), (24, 1.6), (32, 1.35), (36, 1.55), (52, 1.4), (64, 1.0), (W2, 1.0)]),
+              nga=K_(f, [(0, 0), (14, 16), (S2, -18, "in"), (25, -6), (31, 0), (W2, 0)]),
+              co=K_(f, [(0, 1), (14, .92), (S2, 1.0), (23.5, 1.18, "out"), (30, 1.08), (36, 1.16, "out"), (52, 1.12), (64, 1.02), (W2, 1.0)]),
+              doc=K_(f, [(0, 1), (S2, 1), (23.5, 1.3, "out"), (30, 1.15), (36, 1.28, "out"), (52, 1.22), (64, 1), (W2, 1)]))
+
+    if K == 2:
+        gx2.update(ghim_x(win2, S2))
+
+    # ================= LOSE (cả hai dạng; dạng 2 xìu sâu hơn, chậm hơn): lún thấp, cầu cúi về trước nhìn đất, tấm giáp đầu sụp che nửa
+    # mắt (mí nặng), mắt lim dim nhìn xuống, vai giáp rũ, hai nắm tay lết trên đất, lửa xìu nhỏ ngả ra sau, lõi cầu tối đi → HÍT lên (nhích
+    # đầu, mắt mở hé, lửa nhóm lên) → THỞ DÀI xẹp sâu (mắt nhắm, lửa lụi, run nhẹ) → nắm tay xa di di hòn sỏi trước mặt hai cái → dáng xìu.
+    L = 84 if K == 1 else 96
+    ti = L / 84.0
+    sau = 1.0 if K == 1 else 1.15
+    u3 = pha_lua(L / F, 2)
+    gxl = {}
+
+    def lose(t, P):
+        f = t * F / ti                                  # khung thiết kế (84 khung)
+        dat(P, mau("idle_01", 0.0))
+        hi = K_(f, [(0, 0), (8, 0), (28, 1), (32, 1), (40, 0, "in"), (84, 0)])              # hít vào
+        xe = K_(f, [(0, 0), (32, 0), (42, 1, "out"), (56, .85), (66, 0), (84, 0)])         # thở ra, xẹp sâu
+        s = (1.0 - 0.45 * hi + 0.35 * xe) * sau
+        run = hoat.rung(t, 42 * ti / F, 52 * ti / F, moi=1)
+        P.move("bone22", 1.2 * run, -(22.0 if K == 1 else 19.0) * s + 2.0 * math.sin(2 * math.pi * f / 84.0))
+        P.scale("bone", 1 + 0.03 * s - 0.02 * hi + 0.04 * xe, 1 - 0.04 * s + 0.06 * hi - 0.05 * xe)
+        di = K_(f, [(0, 0), (58, 0), (62, 1), (78, 1), (82, 0), (84, 0)])                   # đang nhìn hòn sỏi
+        P.rot("bone", -6.0 * s - 3.0 * di)
+        P.rot("bone5", -5.0 * s)
+        P.move("bone5", 3.0 * s, (-11.0 if K == 1 else -6.5) * s)       # dạng 2: mũ to + hàm răng che mắt, trượt ít hơn cho mắt còn ló
+        esy = max(0.12, 0.55 + 0.2 * hi - 0.42 * xe)
+        mat_(P, 1.0, esy, 3.0 + 4.0 * di, (-7.0 if K == 1 else -2.0) * s)
+        for b in ("bone8", "bone9", "bone6"):                         # dạng 2: hạ hàm răng cho lộ mắt, lúc thở dài không hạ thêm (khỏi lún đất)
+            P.move(b, 0.0, -4.0 * s if K == 1 else -6.5 * sau * (1.0 - 0.45 * hi))
+        # nắm tay lết đất, ghim x thế giới (thân nhấp nhô mà nắm tay nằm yên); nắm tay xa di di hòn sỏi ở khung 60–80
+        sx_ = K_(f, [(0, 0), (60, 0), (64, 14, "out"), (68, 0, "io"), (72, 14, "out"), (76, 0, "io"), (84, 0)])
+        nh = K_(f, [(0, 0), (64, 0), (66, 7), (68, 0), (72, 0), (74, 7), (76, 0), (84, 0)])               # nhấc nắm tay lúc kéo về
+        tay(P, "gan", da=2.0 * s, R=12.0 * s, cham=1.0, gx=gxl.get("gan"), ghim=1.0 if gxl else 0.0, vai_quy=9.0 * s, vai_rot=-4.0 * s)
+        tay(P, "xa", da=(-2.0 if K == 1 else 4.0) * s, R=-10.0 * s + 8.0 * di, cham=1.0, day=nh, gx=(gxl["xa"] + sx_) if gxl else None, ghim=1.0 if gxl else 0.0,
+            vai_quy=-9.0 * s, vai_rot=4.0 * s)
+        lua_u(P, u3(t), bien=0.5 + 0.25 * hi, nga=24.0 + 6.0 * xe + 3.0 * run, co=(0.8 + 0.12 * hi - 0.12 * xe) / (sau ** 0.5),
+              doc=0.85 + 0.08 * hi - 0.08 * xe)
+        for g in GIOT:
+            P.move(g, 0.0, -14.0 * s)
+        hien(P, "cau_tat", 1.0)
+        hien(P, "cau", 0.74 + 0.08 * hi - 0.1 * xe)
+        hien(P, "mat_tat", 1.0)
+        hien(P, "mat", 0.86)
+
+    gxl.update(ghim_x(lose, 0.0))
+
+    mem = lo_xo(lua)
+    if K == 1:
+        out.append(Clip("win", W1 / F, win1, loop=True, ev=[(B1[1] / F, "cham_dat", ""), (42 / F, "gam", "")], mem=mem))
+    else:
+        out.append(Clip("win", W2 / F, win2, loop=True, ev=[(S2 / F, "cham_dat", ""), (34 / F, "gam", "")], mem=mem))
+    out.append(Clip("lose", L / F, lose, loop=True, mem=lo_xo(lua)))
     return out
 
 
@@ -875,7 +1207,8 @@ def main(a):
     if K == 1:
         # TIẾN HÓA nối liền: gộp bản nhẹ của dạng 2 (dựng ở tiến trình riêng vì cấu hình theo dạng đọc lúc nạp mô-đun)
         subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "nhe"], env=dict(os.environ, ML_DANG="2", ML_NHE="1"), check=True)
-        sk2, idle2, cao2 = pickle.load(open(os.path.join(HERE, "inbox", "mat_lua_2", "rig", "_nhe.pkl"), "rb"))
+        ra2 = RA_MAU.replace("{K}", "2") if RA_MAU else os.path.join(HERE, "inbox", "mat_lua_2", "rig")
+        sk2, idle2, cao2 = pickle.load(open(os.path.join(ra2, "_nhe.pkl"), "rb"))
         ti = info["cao"] / cao2
         M = tienhoa.gop(sk, sk2)
         lua = info["lua"]
@@ -905,8 +1238,16 @@ def main(a):
         _, _, s_ev = tienhoa.lech_cuoi(M, hoat.nuong(M, ev), sk2, idle2, ti)
         noi["evolve"] = s_ev + f" (dạng sau co {ti:.3f} trong rig gộp)"
         print("  evolve:", noi["evolve"])
+    fr_ = {}
+    cw = [c for c in clips if c.ten == "win"]
+    if cw:                                     # win lặp mà hai đầu phải TRÙNG khung 0 idle: hoà phần lò xo lửa hai đầu về idle
+        fr_["idle"] = hoat.nuong(M, [c for c in clips if c.ten == "idle"][0])
+        fr_["win"] = hoat.nuong(M, cw[0])
+        khop_dau(fr_["win"], fr_["idle"][0], 0.2)
+        hoat.khop_cuoi(fr_["win"], fr_["idle"][0], 0.2)
     xuat.xuat_het(M, clips, RA, TEN, f"Mắt lửa bọc giáp dạng {K} (mat_lua_{K})", dang=K, so_dang=2, dung_yen=("cast",), lao=("skill",), far=(),
-                  cao=info["cao"], ma_goc=None, tol={"rotate": 0.05, "translate": 0.12, "scale": 0.001}, khop_idle=0.2, noi_them=noi)
+                  cao=info["cao"], ma_goc=None, tol={"rotate": 0.05, "translate": 0.12, "scale": 0.001}, khop_idle=0.2, noi_them=noi,
+                  frames=fr_)
 
 
 if __name__ == "__main__":

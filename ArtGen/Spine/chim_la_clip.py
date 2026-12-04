@@ -319,14 +319,221 @@ def appear(t):
     return D
 
 
+# ---------------------------------------------------------------- thắng / thua (2026-12-04; ArtGen/Spine/thang_thua/DAC_TA.md)
+# win  2,60 s lặp, khung đầu = khung cuối = khung 0 idle. "Chim thần bay bổng": nén người thu cánh lấy đà; hất hai cánh dựng chữ V; ĐẬP
+#      cánh bay vọt lên; bung cánh rộng, ưỡn ngực, ngửa mỏ kêu vang (gam), mào lá / lông đuôi xoè trễ; đập nhịp hai; giơ cánh chữ V hãm,
+#      hạ xuống ĐÁP (cham_dat: nhún, lông đuôi / mào quật trễ); ưỡn ngực hếch mỏ, rũ lông tự hào; hoà về idle (pha idle khớp khung cuối).
+# lose 3,00 s lặp, cả vòng ở dáng xìu: hạ thấp, hai cánh buông xệ (dạng lớn mút cánh / đá đuôi chạm đất), cổ thõng, mỏ cúi, mắt nhắm,
+#      lá mào rũ; hít lên xù lông (ngực phồng, cánh nhấc) rồi THỞ DÀI xẹp sâu (hé mỏ); run nhẹ; mút cánh gần quét đất, đầu cúi nhìn theo.
+# Hai dạng dùng cùng clip nhưng thân dạng non lơ lửng cao hơn (đuôi, cánh ngắn): mỗi clip có bản "_non" (chim_la_rig chọn theo CL_DANG).
+from quai import hoat as HO  # noqa: E402  (chỉ dùng đường cong cv / bao / rung)
+
+MAO_X = [("bone110", "bone113", "bone114"), ("bone95",), ("bone96", "bone97", "bone98"), ("bone99", "bone100", "bone101", "bone102", "bone103"),
+         ("bone104", "bone105", "bone106", "bone107", "bone108", "bone109")]           # chuỗi xương mào (lá mào của mình bám vào)
+DUOI_X = [("bone68", "bone69", "bone70", "bone71"), ("bone72", "bone73", "bone74", "bone75", "bone76"), ("bone77", "bone78", "bone79", "bone80", "bone81"),
+          ("bone82", "bone83", "bone84", "bone85", "bone86"), ("bone87", "bone88", "bone89", "bone90", "bone91"), ("bone208", "bone209", "bone210", "bone211")]
+DA_X = [("bone47", "bone48", "bone49", "bone50", "bone51", "bone52"), ("bone53", "bone54", "bone55", "bone56"), ("bone57", "bone58", "bone59", "bone60", "bone61"),
+        ("bone62", "bone63", "bone64", "bone65", "bone66")]                             # bốn chuỗi đá đuôi
+LONG_X = [("bone120", "bone121", "bone122")]                                            # túm lông sau cổ
+HONG = ix("bone3")                                 # hông: mọi dáng của họ dời cả thân bằng xương này
+DUOI_GOC = con_chau("bone46") | con_chau("bone67")  # đá đuôi + lông đuôi (dáng thu cánh của chiêu cuối thõng chúng xuống lún đất)
+_TT = {}
+
+
+def tt_dang(ten):
+    """dáng nguồn của win / lose (nạp sample_dk lần đầu cần tới, không lúc import)."""
+    if not _TT:
+        _TT["thu"] = dk("skill_04", 0.26)           # hai cánh ôm thân (đầu chiêu cuối)
+        _TT["v"] = dk("skill_03", 0.30)             # hai cánh dựng chữ V sau lưng (dáng hãm của appear)
+        _TT["dap"] = dk("skill_04", 1.80)           # đáy cú đập cánh (chiêu cuối đập cánh xuống)
+        _TT["hong0"] = nghi().u[HONG, :2].copy()
+        chan = con_chau("bone9") | con_chau("bone10") | con_chau("bone12") | con_chau("bone220")
+        _TT["xiu"] = dk("skill_04", 0.12).tron(dk("skill_04", 1.10), 1.0, mat_na=chan)   # hai cánh buông rủ theo thân, chân buông thõng
+    return _TT[ten]
+
+
+def tre(f, t, d, D_=None):
+    """f(t − d) − f(t): phụ kiện trễ d giây so với thứ dẫn nó (D_: clip lặp, lùi vòng)."""
+    t2 = (t - d) % D_ if D_ else max(0.0, t - d)
+    return f(t2) - f(t)
+
+
+def la_tre(D, t, ds, dan, he_so, tre0, buoc, D_=None, gioi=30.0):
+    """lá / lông trễ theo thứ dẫn (dan(t) = góc / độ cao của cái nó bám), lớn dần ra ngọn."""
+    for i, chuoi in enumerate(ds):
+        for j, b in enumerate(chuoi):
+            g = he_so * (1.0 + 0.35 * j) * tre(dan, t, tre0 + buoc * (j + 0.5 * i), D_)
+            D.xoay(b, max(-gioi, min(gioi, g)))
+
+
+def xoe(D, ds, goc, bac=1.0):
+    """xoè một nhóm chuỗi (lông đuôi, mào): chuỗi thứ i xoay thêm goc · (i − giữa), đốt gốc nhận đủ, đốt sau nhận bac phần."""
+    m = (len(ds) - 1) / 2.0
+    for i, chuoi in enumerate(ds):
+        for j, b in enumerate(chuoi):
+            D.xoay(b, goc * (i - m) / max(1.0, m) * (1.0 if j == 0 else bac))
+
+
+# ---- win
+W_D, W_GAM, W_CHAM = 2.6, 0.72, 1.64
+
+
+def w_idle(t):
+    """idle đang chạy, pha khớp hai đầu: t = 0 và t = W_D đều trùng idle 0 s (chỗ đổi pha 1,2 s idle đã bị dáng khác che hết)."""
+    dur = nap()["idle_01"][0]
+    return dk("idle_01", (t - W_D) % dur if t > 1.2 else t % dur)
+
+
+def w_cao(t):
+    """độ cao hông so với dáng nghỉ (đơn vị rig gốc)."""
+    return HO.cv(t, [(0, 0), (0.20, -30.0, "io"), (0.40, 10.0, "in"), (0.58, 150.0, "out"), (0.80, 220.0, "out"), (1.12, 200.0, "io"),
+                     (1.30, 228.0, "out"), (1.46, 110.0, "io"), (W_CHAM, -34.0, "in"), (1.80, 10.0, "out"), (1.98, 0.0, "io"), (W_D, 0.0)])
+
+
+def w_nguc(t):
+    """ưỡn ngực / ngửa (+) — gập (−), độ."""
+    return HO.cv(t, [(0, 0), (0.20, -10.0, "io"), (0.40, 2.0, "io"), (0.72, 8.0, "out"), (1.30, 6.0, "io"), (W_CHAM, -10.0, "in"),
+                     (1.86, 12.0, "out"), (2.16, 8.0, "io"), (2.48, 0.0, "io"), (W_D, 0.0)])
+
+
+def w_dau(t):
+    """ngửa đầu (+) — cúi (−) thêm, độ."""
+    return HO.cv(t, [(0, 0), (0.20, -14.0, "io"), (0.42, 4.0, "io"), (0.72, 10.0, "out"), (1.30, 6.0, "io"), (W_CHAM, -12.0, "in"),
+                     (1.88, 18.0, "out"), (2.18, 12.0, "io"), (2.50, 0.0, "io"), (W_D, 0.0)])
+
+
+def dk_muot(clip, tau, n=6):
+    """lấy mẫu có lọc rung: trung bình n khung quanh tau (lúc tụ lực chiêu cuối của họ rung lá mào, lông đuôi, lông cánh từng khung;
+    trong win đoạn đó phát nhanh tới 3 lần nên rung thành giật)."""
+    D = dk(clip, tau)
+    D.u = np.mean([dk(clip, tau + (k - (n - 1) / 2.0) / FPS).u for k in range(n)], axis=0)
+    return D
+
+
+def win(t, nang=0.0):
+    """nang: nâng thêm cả đường bay (dạng lớn đuôi dài, dáng dựng người làm đá đuôi thõng sâu: nâng để chỗ thấp nhất không lún quá idle)."""
+    Di = w_idle(t)
+    D = Di
+    W_THU, W_V, W_DAP = tt_dang("thu"), tt_dang("v"), tt_dang("dap")
+    # chuỗi dáng cánh: thu (nén) → chữ V → ĐẬP → bung cao, giữ kêu, đập nhịp hai → chữ V hãm → đập lúc đáp → về idle
+    # (hất 0,20 s, đập 0,14 s: cỡ nhịp đập nhanh nhất của chính chiêu cuối họ; nhanh hơn thì mút cánh thành cú dịch chỗ)
+    D = D.tron(W_THU, 0.5 * HO.bao(t, 0.0, 0.38, 0.18, 0.20), mat_na=~DUOI_GOC)
+    D = D.tron(W_V, HO.bao(t, 0.16, 0.56, 0.20, 0.14))
+    D = D.tron(W_DAP, 0.75 * HO.bao(t, 0.42, 0.68, 0.14, 0.10))
+    tau = HO.cv(t, [(0.56, 0.93), (0.74, 1.02, "out"), (1.14, 1.40, "io"), (1.38, 1.64, "in")])
+    D = D.tron(dk_muot("skill_04", tau), HO.bao(t, 0.58, 1.44, 0.10, 0.08))
+    D = D.tron(W_V, HO.bao(t, 1.36, 1.64, 0.08, 0.14))
+    D = D.tron(W_DAP, 0.45 * HO.bao(t, 1.50, 1.86, 0.14, 0.24))
+    D.k = np.zeros_like(D.k)                       # dáng chữ V (skill_03) bật IK chân về đích dưới đất: đang bay thì chân bị kéo duỗi giật → FK thuần
+    # hông: thay đường dời của các dáng nguồn bằng đường bay của mình (không vọt cao như chiêu cuối); lam tắt nhún riêng của idle
+    lam = HO.bao(t, 0.0, W_D, 0.20, 0.55)
+    D.u[HONG, :2] = tt_dang("hong0") + (Di.u[HONG, :2] - tt_dang("hong0")) * (1.0 - lam) + np.array([0.0, w_cao(t) + nang * HO.bao(t, 0.06, 2.06, 0.20, 0.36)])
+    nen = HO.cv(t, [(0, 0), (W_CHAM - 0.04, 0.0), (W_CHAM + 0.02, 1.0, "out"), (W_CHAM + 0.22, 0.0, "io"), (W_D, 0.0)])
+    D.u[HONG, 3] *= 1.0 + 0.06 * nen
+    D.u[HONG, 4] *= 1.0 - 0.08 * nen
+    D.xoay("bone4", 0.4 * w_nguc(t)).xoay("bone5", 0.6 * w_nguc(t))
+    D.xoay("bone6", 0.3 * w_dau(t)).xoay("bone7", 0.3 * w_dau(t)).xoay("bone8", 0.4 * w_dau(t))
+    # kêu vang: há mỏ (hàm dưới), đầu rung
+    ha = HO.cv(t, [(0, 0), (W_GAM - 0.06, 0.0), (W_GAM + 0.04, 1.0, "out"), (1.10, 1.0), (1.22, 0.0, "io"), (W_D, 0.0)])
+    D.xoay("bone42", -24.0 * ha).xoay("bone41", 3.0 * ha)
+    D.xoay("bone8", 1.5 * HO.rung(t, W_GAM + 0.04, 1.12) * ha)
+    # rũ lông tự hào sau khi đáp: thân, cánh rung hai dáng
+    ru = HO.rung(t, 1.90, 2.14) * HO.bao(t, 1.90, 2.14, 0.04, 0.08)
+    D.xoay("bone4", 1.2 * ru).xoay("bone124", 2.5 * ru).xoay("bone179", -2.5 * ru)
+    D.u[ix("bone5"), 3:5] *= 1.0 + 0.04 * HO.bao(t, 1.84, 2.30, 0.10, 0.25)
+    # lông đuôi / mào / đá đuôi trễ theo độ cao (bay lên thì rũ, đáp thì quật lên), xoè quạt lúc kêu; tắt dần 0,3 s cuối để khớp idle
+    het = 1.0 - HO.ease((t - (W_D - 0.30)) / 0.30)
+    cao = lambda x: 0.12 * w_cao(x)
+    la_tre(D, t, DUOI_X, cao, -0.33 * het, 0.05, 0.04)            # (mạnh hơn thì lúc đáp đuôi quật xuống lún đất)
+    la_tre(D, t, DA_X, cao, -0.27 * het, 0.06, 0.04)
+    la_tre(D, t, MAO_X, lambda x: cao(x) + w_dau(x), 0.5 * het, 0.05, 0.04)
+    la_tre(D, t, LONG_X, lambda x: cao(x) + w_nguc(x), 0.5 * het, 0.05, 0.04)
+    xo = HO.bao(t, 0.60, 1.40, 0.14, 0.20) + 0.6 * HO.bao(t, 1.86, 2.30, 0.08, 0.25)
+    xoe(D, DUOI_X, 9.0 * xo, 0.4)
+    xoe(D, MAO_X, 7.0 * xo, 0.5)
+    return D
+
+
+def win_lon(t):
+    return win(t, 110.0)
+
+
+def win_non(t):
+    return win(t, 0.0)
+
+
+# ---- lose
+L_D = 3.0
+
+
+def l_tho(t):
+    """hơi thở: 0 dáng xìu, +1 hít căng (xù lông), −1 xẹp sâu (lặp đúng L_D, nối vòng êm)."""
+    return HO.cv(t % L_D, [(0, 0), (0.20, 0.0, "io"), (0.95, 1.0, "io"), (1.10, 1.0, "io"), (1.50, -1.0, "out"), (1.85, -1.05, "io"),
+                           (2.50, -0.3, "io"), (L_D, 0.0, "io")])
+
+
+def l_quet(t):
+    """mút cánh gần quét đất một lượt (−1 → +1 → 0) trong [1,95; 2,85]."""
+    return HO.cv(t % L_D, [(0, 0), (1.95, 0.0), (2.20, -1.0, "io"), (2.55, 1.0, "io"), (2.85, 0.0, "io"), (L_D, 0.0)])
+
+
+def lose(t, ha=-40.0, mao=-35.0, vai=(20.0, -22.0)):
+    """ha: độ hạ hông so với dáng nghỉ (chim non: chân chạm đất; dạng lớn: mút cánh quét đất, đá đuôi chạm đất). mao: góc rũ gốc lá
+    mào (chim non: hai lá mầm héo gục ra trước; dạng lớn: năm lá to cụp rạp ra sau đầu, không che mặt). vai: góc sụp thêm của cánh
+    gần, cánh xa (cánh dạng lớn dài: sụp ít để mút cánh chạm đất, không xuyên đất)."""
+    D = tt_dang("xiu").chep()
+    tq = t % L_D
+    b = l_tho(t)
+    D.u[HONG, :2] = tt_dang("hong0") + np.array([0.0, ha + 12.0 * b])
+    # cổ thõng, mỏ cúi
+    D.xoay("bone5", -6.0 + 3.0 * b).xoay("bone6", -8.0 + 2.0 * b).xoay("bone7", -8.0 + 2.0 * b).xoay("bone8", -18.0 + 2.0 * b)
+    D.xoay("bone4", -3.0 + 2.0 * b)
+    D.u[ix("bone5"), 3:5] *= 1.0 + 0.05 * max(b, 0.0)            # xù lông lúc hít
+    D.u[ix("bone4"), 3:5] *= 1.0 + 0.03 * max(b, 0.0)
+    # vai sụp: hai cánh buông thõng; nhấc lúc hít, sụp lúc xẹp
+    D.xoay("bone124", vai[0] + 5.0 * b).xoay("bone179", vai[1] - 5.0 * b)
+    # lá mào rũ
+    for chuoi in MAO_X:
+        for j, bn in enumerate(chuoi):
+            D.xoay(bn, (mao if j == 0 else -8.0) * (1.0 - 0.25 * b))
+    tho = lambda x: 6.0 * l_tho(x)
+    la_tre(D, t, MAO_X, tho, 0.6, 0.10, 0.05, L_D)
+    la_tre(D, t, DUOI_X, tho, 0.4, 0.12, 0.05, L_D)
+    la_tre(D, t, LONG_X, tho, 0.5, 0.10, 0.05, L_D)
+    # thở dài: hé mỏ lúc xẹp
+    D.xoay("bone42", -9.0 * HO.bao(tq, 1.12, 1.62, 0.08, 0.14))
+    # run nhẹ sau tiếng thở dài
+    r = HO.rung(tq, 1.55, 1.95) * HO.bao(tq, 1.55, 1.95, 0.05, 0.12)
+    D.xoay("bone5", 0.8 * r)
+    D.u[HONG, 0] += 0.8 * r
+    # mút cánh gần quét đất, đầu cúi nhìn theo
+    q = l_quet(t)
+    nhin = HO.bao(tq, 1.95, 2.85, 0.20, 0.22)
+    D.xoay("bone124", 7.0 * q).xoay("bone125", 4.0 * q)
+    D.xoay("bone8", -4.0 * nhin + 2.0 * q).xoay("bone7", -2.0 * nhin)
+    D.n = list(D.n)
+    D.n[SLOT.index("P_yanjing_01")] = "P_yanjing_02"            # mắt nhắm buồn
+    return D
+
+
+def lose_lon(t):
+    return lose(t, 150.0, 65.0, (12.0, -10.0))
+
+
+def lose_non(t):
+    return lose(t, -40.0, -35.0, (20.0, -22.0))
+
+
 CLIP = {TT + "idle": (1.3333, idle), TT + "walk": (0.8, walk), TT + "attack": (A_DUR, attack), TT + "cast": (C_DUR, cast),
-        TT + "skill": (S_DUR, skill), TT + "appear": (P_DUR, appear), TT + "hit": (0.5, hit), TT + "die": (1.0, die)}
-LAP = {TT + "idle", TT + "walk"}
+        TT + "skill": (S_DUR, skill), TT + "appear": (P_DUR, appear), TT + "hit": (0.5, hit), TT + "die": (1.0, die),
+        TT + "win": (W_D, win_lon), TT + "win_non": (W_D, win_non), TT + "lose": (L_D, lose_lon), TT + "lose_non": (L_D, lose_non)}
+LAP = {TT + "idle", TT + "walk", TT + "win", TT + "win_non", TT + "lose", TT + "lose_non"}
 BAY = {TT + "attack": attack_bay, TT + "appear": appear_bay}
 SU_KIEN = {TT + "attack": [(A_TRUNG, "trung", "")],
            TT + "cast": [(C_LEN, "tu", ""), (C_NEM, "nem", ""), (C_TRUNG, "trung", ""), (C_VE, "ve", ""), (C_TOI, "toi", "")],
            TT + "skill": [(S_THU, "tu", ""), (S_BUNG, "goi", ""), (S_ROI, "roi", ""), (S_TRUNG, "trung", "")],
-           TT + "appear": [(P_TOI, "toi", "")]}
+           TT + "appear": [(P_TOI, "toi", "")],
+           TT + "win": [(W_GAM, "gam", ""), (W_CHAM, "cham_dat", "")], TT + "win_non": [(W_GAM, "gam", ""), (W_CHAM, "cham_dat", "")]}
 
 
 def dung(xem=False):
@@ -492,7 +699,11 @@ MO_TA = {TT + "idle": "nguyên idle_01 của họ", TT + "walk": "nguyên run_01
          TT + "skill": "thu hai cánh ôm thân tụ lực (rung mạnh dần); BUNG cánh ngửa mặt lên trời gọi; thiên thạch đá rơi từ trên cao; đập "
                        "cánh xuống đúng lúc thiên thạch nện vào đầu đối thủ",
          TT + "appear": "bay vào từ phía sau, trên cao (hiện dần), tới nơi dựng người xoè cánh hãm, rồi hạ về dáng nghỉ",
-         TT + "hit": "nguyên hit_01 của họ", TT + "die": "nguyên die_01 của họ: lộn nhào rồi rơi nằm sấp"}
+         TT + "hit": "nguyên hit_01 của họ", TT + "die": "nguyên die_01 của họ: lộn nhào rồi rơi nằm sấp",
+         TT + "win": "mừng thắng (dạng lớn): nén thu cánh, hất chữ V, ĐẬP bay lên, bung cánh ưỡn ngực ngửa mỏ kêu vang, đập nhịp hai, "
+                     "giơ cánh hãm, ĐÁP nhún, rũ lông tự hào, về idle", TT + "win_non": "như win, bản dạng non (không nâng đường bay)",
+         TT + "lose": "ủ rũ thua (dạng lớn): cánh xệ chạm đất, cổ thõng, mỏ cúi, mắt nhắm, lá mào cụp; hít xù lông rồi thở dài xẹp, "
+                      "run nhẹ, mút cánh gần quét đất", TT + "lose_non": "như lose, bản dạng non (thân hạ thấp, lá mào gục ra trước)"}
 
 
 def song():

@@ -26,7 +26,7 @@ from PIL import Image
 sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from quai import anh, xuat, soi  # noqa: E402
+from quai import anh, xuat, soi, hoat  # noqa: E402
 from quai.khung import Sk, Pose  # noqa: E402
 from quai.hoat import Clip  # noqa: E402
 from quai.luoi import Luoi, luoi_vung  # noqa: E402
@@ -39,6 +39,8 @@ DANG = os.environ.get("CX_DANG", "1")
 BASE = os.path.join(os.path.dirname(G.BASE), "cua_xich_2") if DANG == "2" else G.BASE
 TEN = "cua_xich_2" if DANG == "2" else "cua_xich"
 RA = os.path.join(BASE, "rig_goc" if GOC else "rig")
+if os.environ.get("CX_RA"):                  # thư mục đầu ra riêng (2026-12-04 clip thắng / thua: dựng ra thang_thua/dung/<dạng>/)
+    RA = os.environ["CX_RA"]
 MANH = os.path.join(BASE, "manh_goc" if GOC else "manh")
 if DANG == "2" and not GOC and not os.path.isdir(MANH):
     MANH = os.path.join(G.BASE, "manh")
@@ -504,7 +506,8 @@ def dung():
                 gan(sl, a, an=not hien0.get(sl, False), them_slot=sl not in sk.atts)
     for e, m in (("trung", "khung trúng"), ("keo", "giật dây khởi động"), ("xi", "máy hắt hơi (khói nhỏ)"),
                  ("no", "máy cưa nổ máy (khói, rung)"), ("hut", "hút khí xung quanh (VFX)"), ("lao", "lao tới đối thủ"),
-                 ("cua", "nhát cưa trúng (tia lửa)"), ("nga", "ngã")):
+                 ("cua", "nhát cưa trúng (tia lửa)"), ("nga", "ngã"), ("cham_dat", "chân chạm đất (bụi, rung)"),
+                 ("gam", "máy cưa gầm khi mừng thắng (rung)")):
         sk.su_kien(e, m)
     cao = float(max(sp["V"][:, 1].max() for sn, sl_ in sk.atts.items() if sn not in ("day",) for sp in sl_.values()))
     # CHIỀU CAO KHAI giữ như bản đã vào game (2026-11-30, bỏ cột quặng giữa: đỉnh hình 334 → 289 ở dạng 1, 430 → 402 ở dạng 2). Game co rig
@@ -814,8 +817,295 @@ def lam_clip(sk, info):
             for sl in sk.slots:
                 P.alpha[sl["name"]] = fa * P.alpha.get(sl["name"], sl["alpha"])
     out.append(Clip("die", D_DIE, die, ev=[(0.55, "nga", "")]))
+    out += clip_thang_thua(sk, cao, dict(keo=keo, p_keo=p_keo, dia=dia, rung=rung))
     for c in out:                                             # dây giật theo vòng ở mọi khung của mọi clip
         c.fn = (lambda f0: lambda t, P: (f0(t, P), day_dat(P)))(c.fn)
+    return out
+
+
+# ---------------------------------------------------------------- thắng / thua
+def clip_thang_thua(sk, cao, f):
+    """(2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md) hai clip lặp cho hộp kết quả trận + sân, đứng tại chỗ, nền là khung 0 idle.
+    Rig không có hàm (mồm vẽ liền trên mặt): sự kiện "gam" ghi lúc MÁY CƯA gầm (giật dây nổ máy), code thêm rung. Mắt đổi hình
+    yanjing_03 (">") = nhắm tít (thắng) / nhắm buồn (thua). Chân IK bám đất; đùi gần là ảnh trên xương `run` (con gốc giữ nó theo đùi
+    bone3 bằng ràng buộc) nên đặt `run` theo bone3. Vòng dây luôn nằm trong nắm tay (vong_g theo bone14), dây do day_dat() kéo theo.
+    Dạng 1 (Nhi, nhẹ): win = giật dây nổ máy (gam) → bật nhảy, đuôi cưa quay trọn một vòng như chong chóng → đáp (cham_dat) → ưỡn ngực,
+    dựng cưa, giật dây rồ máy lần nữa (gam), mắt nhắm tít. lose = máy tắt, đuôi cưa rũ lê đất; giật dây yếu ớt, máy khục một cái (xi)
+    rồi tắt hẳn; thở dài xẹp xuống, run nhẹ.
+    Dạng 2 (to, nặng): win = dậm chân trái phải (cham_dat ×2), mỗi cú dậm giật dây một lần, lần hai máy gầm (gam) → vung cưa dựng thẳng
+    trên đầu như cúp, ngẩng mặt, máy rồ hai nhịp. lose = đuôi cưa lê đất, đá hòn sỏi, thở dài sâu, lắc đầu chậm."""
+    keo, p_keo, dia, rung = f["keo"], f["p_keo"], f["dia"], f["rung"]
+    cv = hoat.cv
+    nang = DANG == "2"
+    W0 = sk.the_gioi(Pose())
+
+    def dau_xuong(W_, b):
+        return (W_[b] @ np.array([sk.bones[sk.bi[b]]["length"], 0.0, 1.0]))[:2]
+    BAN3, BAN5 = dau_xuong(W0, "bone4"), dau_xuong(W0, "bone6")       # hai bàn chân ở khung 0 idle (đích IK)
+    RUN_REL = np.linalg.inv(W0["bone3"]) @ W0["run"]
+    VONG_REL = np.linalg.solve(W0["bone14"], np.array([W0["vong_g"][0, 2], W0["vong_g"][1, 2], 1.0]))[:2]
+    Vd = np.asarray(next(iter(sk.atts["juzi_04"].values()))["V"], float)
+    R_DIA = 0.5 * float(Vd[:, 0].max() - Vd[:, 0].min())                # bán kính đĩa (gồm răng) ở khung 0 idle
+    DET25 = abs(np.linalg.det(W0["bone25"][:2, :2]))
+
+    def nen0(P):
+        d_ = mau("idle_01", 0.0)
+        d_.pop("bone25", None)
+        dat(P, d_)
+        hien_theo_ho(P, "idle_01", 0.0)
+
+    def doi_tg(P, b, v):
+        """dời xương b theo vectơ THẾ GIỚI v."""
+        W_ = sk.the_gioi(P)
+        l_ = np.linalg.solve(W_[sk.bones[sk.bi[b]]["parent"]][:2, :2], np.asarray(v, float))
+        P.move(b, float(l_[0]), float(l_[1]))
+
+    def ik_hoa(P, dui, cang, dich, w):
+        if w <= 1e-4:
+            return
+        Q = P.copy()
+        hoat.ik_hai_doan(sk, Q, dui, cang, dich)
+        for b in (dui, cang):
+            g, q = P._g(b), Q._g(b)
+            g[2] += w * (((q[2] - g[2]) + 180.0) % 360.0 - 180.0)
+
+    def run_theo(P):
+        W_ = sk.the_gioi(P)
+        Ii = np.linalg.inv(W_["bone2"])
+        Lm, Lc = Ii @ (W_["bone3"] @ RUN_REL), Ii @ W_["run"]
+        da = math.degrees(math.atan2(Lm[1, 0], Lm[0, 0]) - math.atan2(Lc[1, 0], Lc[0, 0]))
+        P.rot("run", (da + 180.0) % 360.0 - 180.0)
+        P.move("run", float(Lm[0, 2] - Lc[0, 2]), float(Lm[1, 2] - Lc[1, 2]))
+
+    def chan(P, w3=1.0, w5=1.0, d3=(0.0, 0.0), d5=(0.0, 0.0)):
+        """chân IK tới chỗ bàn chân idle 0 (+ d, thế giới), hoà w với dáng FK; đùi gần theo."""
+        ik_hoa(P, "bone3", "bone4", BAN3 + np.asarray(d3, float), w3)
+        ik_hoa(P, "bone5", "bone6", BAN5 + np.asarray(d5, float), w5)
+        run_theo(P)
+
+    def vong_theo_tay(P):
+        W_ = sk.the_gioi(P)
+        muon = (W_["bone14"] @ np.array([VONG_REL[0], VONG_REL[1], 1.0]))[:2]
+        doi_tg(P, "vong_g", muon - W_["vong_g"][:2, 2])
+
+    def day_dia(W_):
+        c = W_["bone25"][:2, 2]
+        r = R_DIA * math.sqrt(abs(np.linalg.det(W_["bone25"][:2, :2])) / DET25)
+        return c, c[1] - r
+
+    def dia_cham_dat(P, h=0.0, w=1.0, chi_nang=False):
+        """xoay thêm gốc đuôi bone18 cho mép dưới đĩa cưa nằm đúng độ cao h (đuôi rũ lê đất), hoà w. chi_nang: chỉ nâng đĩa đang
+        lún dưới h (lúc nhấc cưa khỏi đất: đuôi tự lên theo khoá, không bị kéo xuống)."""
+        if w <= 1e-4:
+            return
+        Q = P.copy()
+        tong = 0.0
+        for _ in range(4):
+            W_ = sk.the_gioi(Q)
+            c, y = day_dia(W_)
+            p = W_["bone18"][:2, 2]
+            dx = c[0] - p[0]
+            if abs(dx) < 1e-3 or (chi_nang and y >= h):
+                break
+            a = max(-25.0, min(25.0, math.degrees(-(y - h) / dx)))
+            Q.rot("bone18", a)
+            tong += a
+        P.rot("bone18", w * tong)
+
+    def keo_ngang(P, p):
+        """giật dây như keo() nhưng gần như NGANG: thân đang nhún thì hướng giật chúc xuống của keo() đưa nắm tay + vòng lún dưới đất."""
+        keo(P, p)
+        if abs(p) > 1e-4:
+            doi_tg(P, "bone12", (0.0, 0.12 * cao * p))
+
+    def mat_nham(P, on):
+        if on:
+            P.att["yanjing_02"] = "yanjing_03"
+
+    def goc_dia(D, cac):
+        """đĩa: −360 °/s như idle + các nhịp rồ (t0, t1, vào, ra, tốc độ thêm). Cả clip phải quay tròn số vòng (khung cuối trùng khung
+        đầu): dời giờ HẾT của nhịp cuối (±0,13 s) rồi chỉnh tốc nhịp cuối phần lẻ còn lại (< 1 %).
+        Tốc rồ 2940 (+ 360 = 3300 °/s): đĩa 8 răng (chu kỳ 45°) đi 55° mỗi khung 60 / 110° mỗi khung 30 → mắt thấy quay TỚI 10° / 20° mỗi
+        khung ở cả hai nhịp hình (2700 °/s thì răng đứng im, 2400 thì như quay lùi)."""
+        dt = 1.0 / 240
+        ts = np.arange(0.0, D + 1e-9, dt)[:-1]
+
+        def om(ts_, cac_):
+            w = np.full_like(ts_, -360.0)
+            for (a_, b_, v_, r_, s_) in cac_:
+                w = w - s_ * np.array([hoat.bao(x, a_, b_, v_, r_) for x in ts_])
+            return w
+
+        def tong(cac_):
+            return float(np.sum(om(ts, cac_)) * dt)
+        a_, b_, v_, r_, s_ = cac[-1]
+        best = None
+        for b2 in np.linspace(b_ - 0.13, b_ + 0.13, 105):
+            T = tong(cac[:-1] + [(a_, b2, v_, r_, s_)])
+            le = abs(T - 360.0 * round(T / 360.0))
+            if best is None or le < best[0]:
+                best = (le, b2, T)
+        _, b2, T = best
+        I1 = tong(cac[:-1] + [(a_, b2, v_, r_, 1.0)]) - tong(cac[:-1] + [(a_, b2, v_, r_, 0.0)])
+        s2 = s_ + (360.0 * round(T / 360.0) - T) / I1
+        cac2 = cac[:-1] + [(a_, b2, v_, r_, s2)]
+        return goc_tich_phan(D, lambda ts_: om(ts_, cac2)), (b2, s2)
+
+    out = []
+    c = cao
+    if not nang:
+        # ============================== DẠNG 1 — WIN 2,4 s: nổ máy, nhảy quay đuôi một vòng, đáp, ưỡn ngực rồ máy
+        D = 2.40
+        T_K1, T_K2 = 0.24, 1.40                                            # giật dây
+        T_G1, T_G2 = 10 / 30, 45 / 30                                      # máy gầm (giờ sự kiện đúng khung nướng 30 khung/giây)
+        T_DINH, T_CHAM = 0.76, 32 / 30
+        H = 0.36 * c
+        g_w, A_ = goc_dia(D, [(T_G1, 1.25, 0.08, 0.30, 2940.0), (T_G2, 2.05, 0.06, 0.40, 2940.0)])
+        Y = [(0, 0), (0.12, -0.025 * c), (0.24, 0.012 * c, "out"), (0.36, 0.0), (0.52, -0.075 * c), (T_DINH, H, "out"), (T_CHAM, 0.0, "in"),
+             (1.12, -0.07 * c, "out"), (1.26, 0.015 * c), (1.40, -0.01 * c), (1.50, -0.025 * c), (1.62, 0.02 * c, "out"), (1.95, 0.015 * c),
+             (D, 0.0)]
+        SX = [(0, 1), (0.12, 1.03), (0.24, 0.98), (0.36, 1.0), (0.52, 1.09), (0.62, 0.92, "out"), (T_DINH, 1.0), (1.0, 0.97),
+              (T_CHAM, 0.96, "in"), (1.11, 1.13, "out"), (1.24, 0.98), (1.40, 1.02), (1.50, 1.05), (1.62, 0.97, "out"), (1.95, 0.98),
+              (D, 1)]
+        THAN = [(0, 0), (0.12, -4), (0.26, 7, "out"), (0.38, 2), (0.52, -10), (0.66, 6, "out"), (T_DINH, 8), (1.0, 2), (1.10, -8, "out"),
+                (1.26, 4), (1.40, -3), (1.50, 2), (1.62, 12, "out"), (1.95, 10), (D, 0)]
+        DAU = [(0, 0), (0.14, -5), (0.28, 6, "out"), (0.40, 0), (0.54, -7), (0.70, 10, "out"), (0.86, 14), (1.04, 4), (1.13, -10, "out"),
+               (1.28, 6), (1.42, -2), (1.52, 6), (1.66, 24, "out"), (1.95, 21), (D, 0)]
+        # vòng đuôi theo chiều kim đồng hồ: lướt NHANH qua nửa trước (đĩa khuất sau đầu / mặt), chậm dần qua đáy và sau lưng (thấy rõ).
+        # Dáng tự hào: đuôi thì ra sau ngang lưng (−330 = idle + 30°; dựng đứng thì đĩa khuất sau mũ), rung theo hai nhịp rồ máy.
+        DUOI = [(0, 0), (0.14, 6), (0.27, -8, "out"), (0.36, -4), (0.50, 22), (0.60, -48, "in"), (0.67, -150, "lin"),
+                (0.75, -235, "lin"), (0.90, -320, "out"), (T_CHAM + 0.02, -360.0), (1.18, -352, "out"), (1.30, -362),
+                (1.42, -368), (1.56, -326, "out"), (1.66, -332), (1.95, -330), (D, -360.0)]
+        CHAN_W = [(0, 1), (0.54, 1), (0.62, 0), (0.96, 0), (1.04, 1), (D, 1)]
+
+        def f_win(t, P):
+            nen0(P)
+            sx = cv(t, SX)
+            P.scale("bone2", sx, 1.0 / sx ** 1.1)
+            doi_tg(P, "bone2", (0.0, cv(t, Y)))
+            P.rot("bone19", cv(t, THAN))
+            P.rot("bone7", cv(max(0.0, t - 0.03), DAU))
+            du = cv(t, DUOI) + 5.0 * math.sin(2 * math.pi * (t - 1.62) / 0.24) * hoat.bao(t, 1.62, 1.98, 0.06, 0.12)
+            P.rot("bone18", du)
+            om_ = (cv(min(D, t + 0.02), DUOI) - cv(max(0.0, t - 0.02), DUOI)) / 0.04
+            P.rot("bone26", max(-32.0, min(32.0, -0.03 * om_)) * hoat.bao(t, 0.2, 2.2, 0.15, 0.3))   # đuôi trễ như roi
+            keo_ngang(P, p_keo(t, T_K1, 1.0) + p_keo(t, T_K2, 0.85))
+            dia(P, g_w(t))
+            rung(P, 0.7 * hoat.bao(t, T_G1, 0.62, 0.03, 0.15) + 1.0 * hoat.bao(t, T_G2, 1.98, 0.04, 0.25), t)
+            w = cv(t, CHAN_W)
+            if w < 1.0:                                                     # trên không: co gối
+                for b, a_ in (("bone3", -15.0), ("bone4", 35.0), ("bone5", -15.0), ("bone6", 35.0)):
+                    P.rot(b, a_ * (1 - w))
+            vong_theo_tay(P)
+            chan(P, w, w)
+            mat_nham(P, 0.28 <= t < 0.50 or 1.44 <= t < 1.98)
+        out.append(Clip("win", D, f_win, loop=True, ev=[(T_G1, "gam", ""), (T_CHAM, "cham_dat", ""), (T_G2, "gam", "")]))
+        print(f"  win: nhịp rồ cuối hết lúc {A_[0]:.3f} s, tốc thêm {A_[1]:.0f} °/s")
+
+        # ============================== DẠNG 1 — LOSE 2,8 s: máy tắt, giật dây yếu ớt, máy khục rồi tắt, thở dài, run
+        DL = 2.80
+        T_XI = 0.50
+        THO = [(0, 0), (1.00, 0), (1.48, 1.0), (1.60, 1.0), (1.78, -0.8, "out"), (2.10, -1.0), (DL, 0)]
+
+        def f_lose(t, P):
+            nen0(P)
+            b = cv(t, THO)
+            b1 = cv(max(0.0, t - 0.06), THO)
+            hy = hoat.bao(t, 0.44, 0.92, 0.08, 0.32)                        # hi vọng một nhịp lúc máy khục (0..1)
+            r = hoat.rung(t, 2.20, 2.56) * hoat.bao(t, 2.20, 2.56, 0.05, 0.12)
+            sx = 1.03 - 0.03 * b
+            P.scale("bone2", sx, 1.0 / sx ** 1.1)
+            # mặt tròn nằm thấp: cúi thân tới là mặt chạm đất → thân NGẢ RA SAU (xụi lơ), đầu gục tới, mắt liếc xuống đất
+            doi_tg(P, "bone2", (0.6 * r, (-0.02 + 0.022 * max(b, 0.0) + 0.012 * min(b, 0.0) + 0.012 * hy) * c))
+            P.rot("bone19", 9.0 + 2.0 * b - 3.0 * hy)
+            P.rot("bone7", -20.0 + 8.0 * max(b1, 0.0) + 4.0 * min(b1, 0.0) + 9.0 * hy + 1.5 * r)
+            P.move("bone11", -6.0 + 7.0 * hy, -4.0 + 5.0 * hy)              # con ngươi liếc xuống; lúc máy khục ngước nhìn
+            P.rot("bone12", -8.0 + 4.0 * b1)                                # tay buông thõng
+            P.rot("bone18", 40.0)
+            P.rot("bone26", 12.0 - 4.0 * b1)
+            xi = cv(t, [(0, 0), (T_XI, 0), (T_XI + 0.07, 1.0, "out"), (0.95, 0.0)])
+            P.rot("bone18", -7.0 * xi)                                     # đuôi giật lên theo cú khục
+            dia_cham_dat(P, h=(0.015 * max(b, 0.0) + 0.03 * xi) * c)
+            keo(P, 0.5 * cv(t, [(0, 0), (0.30, 0), (0.48, 1.0), (0.58, 1.0), (0.95, 0.0)]))
+            dia(P, -40.0 * xi)
+            P.alpha["juzi_03"] = 0.0                                       # máy tắt: không vệt quay
+            vong_theo_tay(P)
+            chan(P)
+            mat_nham(P, 1.70 <= t < 2.25)
+        out.append(Clip("lose", DL, f_lose, loop=True, ev=[(T_XI, "xi", "")]))
+    else:
+        # ============================== DẠNG 2 — WIN 2,6 s: dậm chân + giật dây, máy gầm, vung cưa lên cao rồi NỆN xuống đất sau lưng
+        # (đĩa quay cày đất), ưỡn ngực ngẩng mặt; nhấc cưa về. Nặng: lấy đà dài, không nhảy, giữ dáng lâu hơn dạng 1.
+        D = 2.60
+        T_DAM, T_G, T_NEN = 11 / 30, 14 / 30, 30 / 30                       # đúng khung nướng 30 khung/giây
+        g_w, A_ = goc_dia(D, [(T_G, 1.60, 0.06, 0.30, 2940.0)])
+        Y = [(0, 0), (0.28, 0.02 * c), (T_DAM, -0.01 * c, "in"), (0.44, -0.05 * c, "out"), (0.62, 0.0), (0.86, 0.02 * c),
+             (T_NEN, -0.01 * c, "in"), (1.04, -0.045 * c, "out"), (1.20, 0.012 * c), (1.50, 0.012 * c), (1.80, 0.0), (D, 0)]
+        XX = [(0, 0), (0.28, 0.03 * c), (T_DAM, 0.0, "in"), (D, 0)]          # dồn trọng tâm sang chân trụ lúc nhấc chân gần
+        SX = [(0, 1), (0.28, 0.97), (T_DAM, 1.0, "in"), (0.42, 1.10, "out"), (0.60, 0.99), (0.86, 0.97), (T_NEN, 1.0, "in"),
+              (1.04, 1.09, "out"), (1.20, 0.97), (1.50, 0.98), (1.90, 1.0), (D, 1)]
+        THAN = [(0, 0), (0.28, 6), (T_DAM, -6, "in"), (0.50, -2), (0.86, -7), (1.04, 12, "out"), (1.50, 11), (1.90, 2), (D, 0)]
+        DAU = [(0, 0), (0.28, -4), (T_DAM, -10, "in"), (0.52, -3), (0.86, -9), (T_NEN + 0.04, 8, "out"), (1.16, 22, "out"), (1.50, 20),
+               (1.90, 3), (D, 0)]
+        DUOI = [(0, 0), (0.28, -8), (T_DAM + 0.03, 6, "out"), (0.50, -4), (0.86, -50), (T_NEN, 55, "in"), (1.50, 55), (1.70, -14, "out"),
+                (1.86, 4), (2.02, -2), (D, 0)]
+        WG = [(0, 0), (0.92, 0), (T_NEN, 1.0, "in"), (D, 1.0)]                  # đĩa bám đất (sau 1,50: chỉ chặn lún)
+        D3 = [(0, 0), (0.06, 0), (0.28, 1.0, "out"), (T_DAM, 0.0, "in"), (D, 0)]
+
+        def f_win(t, P):
+            nen0(P)
+            sx = cv(t, SX)
+            P.scale("bone2", sx, 1.0 / sx ** 1.1)
+            doi_tg(P, "bone2", (cv(t, XX), cv(t, Y)))
+            P.rot("bone19", cv(t, THAN))
+            P.rot("bone7", cv(max(0.0, t - 0.04), DAU))
+            P.rot("bone18", cv(max(0.0, t - 0.02), DUOI))
+            om_ = (cv(min(D, t + 0.02), DUOI) - cv(max(0.0, t - 0.02), DUOI)) / 0.04
+            P.rot("bone26", max(-25.0, min(25.0, -0.025 * om_)))
+            keo_ngang(P, p_keo(t, T_DAM - 0.02, 1.0))
+            dia(P, g_w(t))
+            rung(P, 0.8 * hoat.bao(t, T_G, 0.90, 0.03, 0.2) + hoat.bao(t, T_NEN, 1.55, 0.03, 0.12), t)
+            if t < 1.50:
+                dia_cham_dat(P, h=0.0, w=cv(t, WG))
+            else:
+                dia_cham_dat(P, h=0.0, chi_nang=True)
+            P.rot("bone18", 1.8 * hoat.rung(t, T_NEN, 1.50) * hoat.bao(t, T_NEN, 1.50, 0.02, 0.1))   # cưa cày đất: rung hai dáng
+            k3 = cv(t, D3)
+            vong_theo_tay(P)
+            chan(P, d3=(0.02 * c * k3, 0.17 * c * k3))
+            mat_nham(P, 0.40 <= t < 0.62 or 1.04 <= t < 1.56)
+        out.append(Clip("win", D, f_win, loop=True, ev=[(T_DAM, "cham_dat", ""), (T_G, "gam", ""), (T_NEN, "cham_dat", "")]))
+        print(f"  win: nhịp rồ cuối hết lúc {A_[0]:.3f} s, tốc thêm {A_[1]:.0f} °/s")
+
+        # ============================== DẠNG 2 — LOSE 3,0 s: cưa lê đất, đá hòn sỏi, thở dài sâu, lắc đầu
+        DL = 3.00
+        THO = [(0, 0), (1.10, 0), (1.65, 1.0), (1.78, 1.0), (1.98, -0.8, "out"), (2.30, -1.0), (DL, 0)]
+        DA = [(0, 0), (0.25, 0), (0.45, 1.0), (0.60, 0.3), (0.72, 1.0), (0.80, 2.2, "out"), (0.92, 1.0), (1.10, 0)]
+
+        def f_lose(t, P):
+            nen0(P)
+            b = cv(t, THO)
+            b1 = cv(max(0.0, t - 0.07), THO)
+            k = cv(t, DA)
+            lac = 6.0 * math.sin(2 * math.pi * (t - 2.38) / 0.42) * hoat.bao(t, 2.38, 2.92, 0.1, 0.25)
+            sx = 1.04 - 0.035 * b
+            P.scale("bone2", sx, 1.0 / sx ** 1.1)
+            # như dạng 1: thân ngả ra sau, đầu gục, mắt liếc đất (cúi thân tới thì mặt chạm đất)
+            doi_tg(P, "bone2", (0.0, (-0.022 + 0.024 * max(b, 0.0) + 0.012 * min(b, 0.0)) * c))
+            P.rot("bone19", 9.0 + 2.0 * b)
+            P.rot("bone7", -20.0 + 8.0 * max(b1, 0.0) + 4.0 * min(b1, 0.0) - 3.0 * min(k, 1.0) + lac)
+            P.move("bone11", -6.0 + 2.0 * min(k, 1.0), -4.0)                  # nhìn theo hòn sỏi
+            P.rot("bone12", -9.0 + 4.0 * b1)
+            P.rot("bone18", 40.0)
+            P.rot("bone26", 12.0 - 4.0 * b1)
+            dia_cham_dat(P, h=0.012 * max(b, 0.0) * c)
+            dia(P, 0.0)
+            P.alpha["juzi_03"] = 0.0
+            vong_theo_tay(P)
+            # đá sỏi RA SAU (mặt tròn che chân trước): miết hai lần rồi hất
+            chan(P, d3=(-0.06 * c * k, 0.035 * c * min(k, 1.0) + 0.035 * c * max(0.0, k - 1.0)))
+            mat_nham(P, 1.92 <= t < 2.45)
+        out.append(Clip("lose", DL, f_lose, loop=True))
     return out
 
 

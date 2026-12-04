@@ -1,0 +1,15 @@
+anim.add chao dur=1.8 loop=false
+key chao hip.translate 0:0,0:easeOut 0.25:0,-14:easeIn 0.42:0,20:easeOut 0.6:0,-5:easeOut 0.8:0,1:easeInOut 1.1:0,0
+key chao nguc.scale 0:1,1 0.25:0.93,1.06:easeIn 0.42:1.07,0.95:easeOut 0.6:0.98,1.02 0.85:1,1
+key chao vai_t.rotate 0:0:easeOut 0.25:7:easeIn 0.42:-10:easeOut 0.62:-2:easeInOut 0.85:-3:easeInOut 1.2:0
+key chao vai_p.rotate 0:0:easeOut 0.25:-7:easeIn 0.42:10:easeOut 0.62:2:easeInOut 0.85:3:easeInOut 1.2:0
+key chao vat_t1.rotate 0:0:easeOut 0.25:-5.95:easeIn 0.42:8.5:easeOut 0.62:1.7:easeInOut 0.85:2.55:easeInOut 1.2:0
+key chao vat_p1.rotate 0:0:easeOut 0.25:5.95:easeIn 0.42:-8.5:easeOut 0.62:-1.7:easeInOut 0.85:-2.55:easeInOut 1.2:0
+key chao head.rotate 0:0:easeOut 0.25:-4:easeIn 0.42:3:easeOut 0.7:0:easeInOut 0.95:5:easeInOut 1.4:4:easeInOut 1.75:0
+key chao mat.attachment 0:mat_01 0.08:mat_05 0.36:mat_07 0.75:mat_01
+key chao mieng.attachment 0:mieng_08 0.36:mieng_04 0.8:mieng_01
+event chao 0.36 mo_ao
+anim.spring chao bones=vat_t1,vat_t2,vat_t3,vat_t4 stiffness=0.2 damping=0.5
+anim.spring chao bones=vat_p1,vat_p2,vat_p3,vat_p4 stiffness=0.2 damping=0.5
+anim.spring chao bones=long1,long2 stiffness=0.2 damping=0.4
+anim.spring chao bones=no stiffness=0.28 damping=0.45

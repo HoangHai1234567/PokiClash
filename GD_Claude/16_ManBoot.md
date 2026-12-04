@@ -159,9 +159,8 @@ Người dùng: "các phần nước suối này vẫn hơi tĩnh, bạn học h
     - rùa bơi vòng;
     - lão cua thỉnh thoảng ló khỏi xác tàu;
     - 3 hải âu lượn.
-  - 8 bí mật chạm vào mới lộ: núi lửa (chạm miệng núi), hải đăng (đèn quét), lão cua (bò ra bãi vẫy càng), thư trong chai (chạm xoáy nước nhả chai, chạm chai đọc thư), đàn cá san hô, cá voi (chạm lúc đang nổi), cá vàng (12 % lượt nhảy, cách nhau ít nhất 40 s), rùa lặn.
-  - Lần đầu mỗi bí mật: +5 bi (cá vàng +10), báo "Bí mật bản đồ n/8". Lưu ở `SaveData.extra["hubEgg"]` (bit theo thứ tự trên).
-  - Thư trong chai gợi ý các bí mật khác (7 thư).
+  - 7 bí mật chạm vào mới lộ: núi lửa (chạm miệng núi), hải đăng (đèn quét), lão cua (bò ra bãi vẫy càng), đàn cá san hô, cá voi (chạm lúc đang nổi), cá vàng (12 % lượt nhảy, cách nhau ít nhất 40 s), rùa lặn. Thư trong chai (chạm xoáy nước nhả chai) bỏ 2026-12-04 cùng xoáy nước sảnh (người dùng: "bỏ cái xoáy này đi").
+  - Lần đầu mỗi bí mật: +5 bi (cá vàng +10), báo "Bí mật bản đồ n/7". Lưu ở `SaveData.extra["hubEgg"]` (bit theo thứ tự cũ: núi lửa, hải đăng, lão cua, chai thư (giữ chỗ, không đếm), san hô, cá voi, cá vàng, rùa).
   - Điểm chạm là Image trong suốt trên lớp phần động. `IslandAnim` nhận cú chạm nổi lên rồi tra bảng (không `AddComponent` lúc chạy, theo PrefabOnlyTests). Chạm không trúng thì chuyển tiếp lên lớp cha.
   - Sinh vật đặt trong dải biển cách bờ 18–70 px: mây vành phủ biển xa bờ, mây trong game to hơn hình elip ước lượng nên soát với elip phóng 1,35 lần.
 - **Dựng lại:**

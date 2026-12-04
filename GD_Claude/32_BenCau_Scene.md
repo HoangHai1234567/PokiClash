@@ -177,3 +177,25 @@ good job, excellent".
   kéo nhún nhẹ. Tiếng guồng cao dần theo bậc, Hoàn hảo thêm tiếng dập + rung mạnh (Haptic.Win). Sprite ở `Assets/03 Art/Shop/v3`
   (`ArtGen/Shop/v3/ve_fx_pop.py`).
 - Mọi phần tử dựng sẵn trong prefab (CasinoFishingMenu, `SetupFx`), FishingPanel chỉ bật / đặt chỗ (luật PrefabOnlyTests).
+
+## Bộ cá bản 2 + thanh nút đáy bản 2 (2026-12-04)
+
+Người dùng (kèm ảnh Sổ Cá và thanh nút): "mấy con cá này gen không đẹp, gen lại bộ cá mới, học hỏi clash of critters đi", rồi "thiết kế
+lại bộ UI ở dưới nữa, xấu quá".
+
+- **Cá**: giữ 35 loài của `balance.json` (tên, hệ, độ hiếm), vẽ lại hết. Học cá mái chèo của Critters (`ca_v2/refs/critters_ca.png`): hình
+  khối chắc, dáng uốn S / C nhìn 3/4, viền đậm, màu tươi, vân to ít chi tiết, mắt to có tròng màu, vẻ quả quyết (không cười toe kiểu linh
+  vật). Nét vẫn của game: viền mực nâu + chì sáp như bộ icon v4 (`ca_v2/refs/icon_style.png`).
+  - Gói `ArtGen/Casino/ben_cau/ca_v2/` (`build.py` → `gui_gpt/`, ảnh về `tai_ve/`), gen bằng Codex (`ArtGen/Spine/gen.py`), mỗi hệ một tờ
+    7 con theo khung `refs/khung_ca.png` (4 trên, 3 dưới, ô 7 Cá Vua to nhất), nền #FF00FF. Tờ Thủy làm mẫu, 4 tờ sau lấy tờ Thủy làm ảnh mẫu.
+  - Cắt: `ca/cat_ca.py --src ../ca_v2/tai_ve` (thêm cờ `--src`; tờ bản 1 giữ ở `ca/`), ra `Assets/03 Art/Casino/BenCau/Ca/<id>.png` cùng tên
+    nên prefab không phải dựng lại.
+- **Thanh đáy bản 2** (`CasinoFishingMenu.BuildBar`, `FishingPanel.BarUi`): ít chữ, icon + số.
+  - Giữa: nút CÂU tấm `nut_gia` (cửa hàng bản 3) tô `ShopHue.Lime`, icon phao thở nhẹ bên trái chữ; chip xanh thẫm góc phải trên: icon hộp
+    mồi + "×N" (mồi còn lại = `Fishing.BaitLeft`, hết thì chữ đỏ cam).
+  - Hai bên cùng hàng: ô kem viền mực chân tối (`o_tron_nut`, viền 9 mảnh thu nửa) 172 × 196: Sổ Cá (icon sách, chân "2/30"), Mồi (icon hộp
+    mồi, chân bi + giá, nhãn xanh "+5"; hết mồi thì icon thở mời mua).
+  - Giỏ cá (icon giỏ, chân bi + giá bán) đứng trên Sổ Cá, chỉ hiện khi giỏ có cá và không lúc đang kéo; bản cũ là nút vàng mờ khoá.
+  - Icon: `ca_v2/gui_gpt/icon_ben_cau.txt` (Codex), cắt bằng `ca_v2/cat_icon.py` ra `Assets/03 Art/Icons/icon_cau_{so_ca,gio,moi,phao}.png`
+    (256 px, mipmap theo ArtImporter). Phao: script bỏ sợi dây (nhìn như ngòi pháo) và vẽ nắp chuôi.
+  - Thanh trên "Mồi: N miễn phí · M mua" giữ nguyên.

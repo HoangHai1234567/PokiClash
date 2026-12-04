@@ -1,0 +1,11 @@
+anim.add talk dur=1.2 loop=true
+key talk mieng.attachment 0:mieng_02 0.1:mieng_03 0.2:mieng_02 0.3:mieng_01 0.4:mieng_03 0.5:mieng_04 0.62:mieng_02 0.72:mieng_01 0.82:mieng_03 0.95:mieng_02 1.08:mieng_01
+key talk mat.attachment 0:mat_01 0.84:mat_04 0.88:mat_05 0.93:mat_04 0.97:mat_01
+key talk head.rotate 0:0:easeInOut 0.15:-2.5:easeInOut 0.35:1:easeInOut 0.55:-2:easeInOut 0.8:1.5:easeInOut 1:-1:easeInOut 1.2:0
+key talk head.translate 0:0,0:easeInOut 0.15:2,-2:easeInOut 0.35:0,1:easeInOut 0.55:2,-2:easeInOut 0.8:0,1:easeInOut 1:1,-1:easeInOut 1.2:0,0
+key talk hip.translate 0:0,0:easeInOut 0.3:0,-3:easeInOut 0.6:0,0:easeInOut 0.9:0,-3:easeInOut 1.2:0,0
+anim.wave talk bones=vat_t1,vat_t2,vat_t3,vat_t4 prop=rotate amp=0.35 period=1.2 lag=0.08 growth=1.3
+anim.wave talk bones=vat_p1,vat_p2,vat_p3,vat_p4 prop=rotate amp=0.35 period=1.2 lag=0.08 growth=1.3 phase=0.3
+anim.spring talk bones=long1,long2 stiffness=0.22 damping=0.45
+anim.spring talk bones=no stiffness=0.3 damping=0.5
+anim.loopfix talk

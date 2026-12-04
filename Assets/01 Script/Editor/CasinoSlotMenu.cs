@@ -7,6 +7,10 @@
 //   máy quả "Háu Ăn": rig Assets/03 Art/Casino/MayQua/may_qua.bytes tỉ lệ 0,90, gốc (−160, 1452) (trên thảm đỏ; màn 1:2 chỉ thấy x ±480 nên cả máy lẫn Lão Mực nằm gọn trong đó);
 //   ô cuộn (SlotReels): con của lớp vẽ máy, lòng ba cuộn theo px ảnh rig (ArtGen/Casino/may_qua/atom/geo.json "reel").
 // ĐỔI tỉ lệ / chỗ đặt hai rig thì sửa bo_cuc.json và nướng lại clip sl_pull của Lão Mực (tay bám núm cần theo bố cục này).
+// Giao diện (2026-12-04, người dùng chê UI "không rõ chức năng", chữ kết quả "nhỏ, căn chỉnh xấu, khó nhìn"): HUD chung các lều
+// (CasinoTableHudMenu: tấm điều khiển tối, bộ cược −/+, chip Hũ bàn mở popup thông tin to, dải kết quả băng tối chữ to) + hàng đáy
+// riêng: QUAY to ở giữa, bên phải hai nút icon + chữ (Nhanh, Bảng trả); Bảng trả là popup hình (SlotPayTable). Nền sl_nen.jpg bản 2:
+// tường lều một màu tím mận, mờ nhẹ (ArtGen/Casino/may_qua/leu/nen_v2).
 // Cờ Temp/casino_sl_build.flag (dựng), Temp/casino_sl_tour.flag (vào Play, ép lều mở hôm nay trong bộ nhớ, quay thử trượt / trúng /
 // jackpot bằng hạt giống dò trước, chụp Temp/PokiShots/casino_sl/; bản lưu sao lưu, trả lại).
 using System;
@@ -33,6 +37,11 @@ namespace PokiClash.EditorTools
         const float NenK = 1080f / 1144f, QuayY = 1137;
         const float MayX = -160, MayY = 1452, MayS = 0.90f;
         const float DealerX = 350, DealerY = 1437, DealerS = 0.60f;
+        // bệ tròn dưới chân máy (lớp riêng từ 2026-12-04, người dùng: bệ vẽ liền trong nền làm máy "đứng lệch"; ảnh sl_be.png do
+        // ArtGen/Casino/may_qua/leu/nen_v3/be.py cắt ra): tâm thảm đỏ ở giữa hai chiếc giày (x 90..637 trên khung 1080, đế y ~1448), rộng
+        // BeW cho cả bệ nằm trong màn 18:9 (thấy từ x 60); BePivot = tâm thảm theo phần ảnh (be.json "carpet", trục y lật)
+        const float BeX = -177, BeY = 1468, BeW = 580;
+        static readonly Vector2 BePivot = new Vector2(0.4995f, 1 - 0.403f);
         // lòng ba cuộn trên ảnh rig 1024 x 1536 (px): cột (x0, x1), hàng trên / dưới
         static readonly float[,] Cols = { { 275, 418 }, { 433, 571 }, { 588, 726 } };
         const float ReelTop = 605, ReelBot = 935;
@@ -86,6 +95,9 @@ namespace PokiClash.EditorTools
 
             var bg = Img(stage, "nen_leu", LeuSprite("sl_nen.jpg"), Color.white);
             At(bg.rectTransform, Top, Vector2.zero, new Vector2(1080, 2048 * NenK), Top);
+            var be = Img(stage, "be_may", LeuSprite("sl_be.png"), Color.white);
+            float beH = be.sprite ? BeW * be.sprite.rect.height / be.sprite.rect.width : BeW * 0.39f;
+            At(be.rectTransform, Top, new Vector2(BeX, -BeY), new Vector2(BeW, beH), BePivot);
 
             // Lão Mực: lớp thân trong khung cắt tới mép quầy (chân khuất sau quầy vẽ sẵn trên nền)
             var clip = N(stage, "cat_quay", typeof(RectMask2D));
@@ -164,13 +176,7 @@ namespace PokiClash.EditorTools
             var blurred = Enumerable.Range(0, 9).Select(i => LeuSprite($"sl_bt_{i}_nhoe.png")).ToArray();
             root.GetComponent<SlotReels>().Setup(machine, root, cells, wins, symbols, blurred, cellH, reelH / 2f);
 
-            // chữ trên sân khấu: kết quả + các đường thắng, dưới chân bục
-            var banner = Txt(stage, "ket_qua", 44, Theme.Yellow);
-            At(banner.rectTransform, Top, new Vector2(0, -1596), new Vector2(1000, 56), Mid);
-            if (outline) banner.fontSharedMaterial = outline;
-            var lines = Txt(stage, "duong", 26, Color.white);
-            At(lines.rectTransform, Top, new Vector2(40, -1664), new Vector2(600, 76), Mid);
-            if (outline) lines.fontSharedMaterial = outline;
+            // chữ kết quả + các đường thắng: dải kết quả của HUD chung (không còn chữ vàng nhỏ trên mép bục)
 
             // bong bóng thoại của Lão Mực: trên đầu, bên phải (đầu Lão Mực ở y 600..860)
             var bubble = Img(stage, "bong_bong", Sketch.PanelThin, new Color(1f, 0.98f, 0.92f, 0.97f), false, true);
@@ -181,12 +187,129 @@ namespace PokiClash.EditorTools
             bubbleText.rectTransform.offsetMax = new Vector2(-18, -10);
             bubble.gameObject.SetActive(false);
 
-            // nút (khung an toàn, neo đáy); góc trái dưới đã có nút "thông tin" của phần chung ở (16, 184)
-            var quick = Btn(assets, page, "quay_nhanh", BtnColor.Paper, Bottom, new Vector2(-350, 40), new Vector2(300, 120));
-            var spin = Btn(assets, page, "quay", BtnColor.Green, Bottom, new Vector2(150, 40), new Vector2(600, 130));
-            var pays = Btn(assets, page, "bang_tra", BtnColor.Paper, new Vector2(1, 0), new Vector2(-16, 184), new Vector2(214, 84));
-            ((RectTransform)pays.transform).pivot = new Vector2(1, 0);
-            scene.Setup(stage, fly, machine, dealer, root.GetComponent<SlotReels>(), balls, bubble.rectTransform, bubbleText, lines, banner, spin, quick, pays);
+            // hàng đáy (khung an toàn, neo đáy; số đo chung ở CasinoTableHudMenu): bộ cược bên trái do HUD dựng; QUAY to ở giữa; bên phải
+            // hai nút vuông icon + chữ: Nhanh (bật thì vàng), Bảng trả
+            var spin = CasinoTableHudMenu.KitButton(assets, page, "quay", "?", BtnColor.Green,
+                new Vector2(CasinoTableHudMenu.MainW, CasinoTableHudMenu.MainH), BtnSize.Big);
+            At((RectTransform)spin.transform, Bottom, new Vector2(0, CasinoTableHudMenu.MainY), new Vector2(CasinoTableHudMenu.MainW, CasinoTableHudMenu.MainH), Mid);
+            BigLabel(spin.Label, 64);
+            var quick = IconButton(assets, art, page, "quay_nhanh", "speed", new Vector2(CasinoTableHudMenu.SideX - 76, CasinoTableHudMenu.MainY));
+            var pays = IconButton(assets, art, page, "bang_tra", "cards", new Vector2(CasinoTableHudMenu.SideX + 76, CasinoTableHudMenu.MainY));
+            scene.Setup(stage, fly, machine, dealer, root.GetComponent<SlotReels>(), balls, bubble.rectTransform, bubbleText, null, null, spin, quick, pays);
+            CasinoTableHudMenu.Build(assets, scene, page, new CasinoTableHudMenu.Opt { extraName = "bang_tra_phu", extraLabel = Loc.T("Bảng trả") });
+            scene.SetupPayTable(BuildPayTable(assets, art, page, symbols));
+        }
+
+        // chữ nút chính: to, tự co trong lòng nút (chừa môi dưới)
+        static void BigLabel(TextMeshProUGUI l, float size)
+        {
+            if (!l) return;
+            l.enableAutoSizing = true;
+            l.fontSizeMax = size;
+            l.fontSizeMin = size * 0.5f;
+            l.textWrappingMode = TextWrappingModes.NoWrap;
+            var r = l.rectTransform;
+            r.anchorMin = Vector2.zero;
+            r.anchorMax = Vector2.one;
+            r.offsetMin = new Vector2(24, 18);
+            r.offsetMax = new Vector2(-24, -12);
+        }
+
+        // nút vuông: icon ở trên, chữ (nhãn của nút) ở dưới
+        static SketchButton IconButton(UiAssets assets, ArtLibrary art, RectTransform page, string name, string icon, Vector2 pos)
+        {
+            var size = new Vector2(140, 150);
+            var b = CasinoTableHudMenu.KitButton(assets, page, name, "?", BtnColor.Paper, size);
+            At((RectTransform)b.transform, Bottom, pos, size, Mid);
+            var ic = Img(b.transform, "icon", art ? art.Icon(icon) : null, Color.white);
+            ic.preserveAspect = true;
+            At(ic.rectTransform, Top, new Vector2(0, -18), new Vector2(66, 66), Top);
+            var l = b.Label;
+            if (l)
+            {
+                l.enableAutoSizing = true;
+                l.fontSizeMax = 26;
+                l.fontSizeMin = 14;
+                l.textWrappingMode = TextWrappingModes.Normal;
+                var r = l.rectTransform;
+                r.anchorMin = new Vector2(0, 0);
+                r.anchorMax = new Vector2(1, 0);
+                r.pivot = new Vector2(0.5f, 0);
+                r.anchoredPosition = new Vector2(0, 16);
+                r.sizeDelta = new Vector2(-16, 56);
+            }
+            return b;
+        }
+
+        // popup Bảng trả: năm ô 3 x 3 vẽ năm đường, các dòng hình x3 → ×N (số điền lúc mở, SlotPayTable.Show), dòng cuối cược / hoàn trả
+        static SlotPayTable BuildPayTable(UiAssets assets, ArtLibrary art, RectTransform page, Sprite[] symbols)
+        {
+            var old = page.Find("bang_tra_popup");
+            if (old) Object.DestroyImmediate(old.gameObject);
+            var (root, panel, group, dim, title, close) = CasinoTableHudMenu.Popup(assets, art, page, "bang_tra_popup", new Vector2(980, 1500));
+            var pt = root.gameObject.AddComponent<SlotPayTable>();
+            var cap = CasinoTableHudMenu.Body(panel, "chu_duong", 28, CasinoTableHudMenu.LavD, TextAlignmentOptions.MidlineLeft);
+            At(cap.rectTransform, Top, new Vector2(-450, -96), new Vector2(560, 40), new Vector2(0, 1));
+            cap.text = Loc.T("5 đường trúng");
+            // năm ô 3 x 3: ô của đường tô vàng
+            for (int l = 0; l < Slots.LineRows.Length; l++)
+            {
+                var g = Img(panel, "duong_" + l, CasinoTableHudMenu.Pill, CasinoTableHudMenu.Tile, false, true);
+                At(g.rectTransform, Top, new Vector2((l - 2) * 178, -144), new Vector2(160, 160), Top);
+                for (int c = 0; c < 3; c++)
+                    for (int r = 0; r < 3; r++)
+                    {
+                        bool on = Slots.LineRows[l][c] == r;
+                        var cell = Img(g.transform, $"o_{c}_{r}", CasinoTableHudMenu.Pill, on ? CasinoTableHudMenu.Gold : new Color(1, 1, 1, 0.16f), false, true);
+                        At(cell.rectTransform, Mid, new Vector2((c - 1) * 46, (1 - r) * 46), new Vector2(40, 40), Mid);
+                    }
+            }
+            var rows = new SlotPayTable.Row[7];
+            for (int i = 0; i < rows.Length; i++)
+            {
+                var row = Img(panel, "dong_" + i, CasinoTableHudMenu.Pill, CasinoTableHudMenu.Tile, false, true);
+                At(row.rectTransform, Top, new Vector2(0, -334 - i * 124), new Vector2(900, 112), Top);
+                var icons = new Image[5];
+                for (int k = 0; k < icons.Length; k++)
+                {
+                    var ic = Img(row.transform, "hinh_" + k, null, Color.white);
+                    ic.preserveAspect = true;
+                    At(ic.rectTransform, new Vector2(0, 0.5f), new Vector2(60 + k * 86, 0), new Vector2(78, 78), Mid);
+                    icons[k] = ic;
+                }
+                var mult = CasinoTableHudMenu.Bold(row.transform, "nhan", 50, CasinoTableHudMenu.Gold, 28, TextAlignmentOptions.MidlineLeft);
+                At(mult.rectTransform, new Vector2(0, 0.5f), new Vector2(340, 0), new Vector2(180, 64), new Vector2(0, 0.5f));
+                var note = CasinoTableHudMenu.Body(row.transform, "ghi_chu", 28, CasinoTableHudMenu.Lav, TextAlignmentOptions.MidlineLeft, true);
+                At(note.rectTransform, new Vector2(0, 0.5f), new Vector2(530, 0), new Vector2(350, 100), new Vector2(0, 0.5f));
+                rows[i] = new SlotPayTable.Row { root = row.rectTransform, icons = icons, mult = mult, note = note };
+            }
+            var footer = CasinoTableHudMenu.Body(panel, "cuoi", 26, CasinoTableHudMenu.Lav, TextAlignmentOptions.Center, true);
+            At(footer.rectTransform, Bottom, new Vector2(0, 36), new Vector2(900, 110), Bottom);
+            var so = new SerializedObject(pt);
+            so.FindProperty("panel").objectReferenceValue = panel;
+            so.FindProperty("group").objectReferenceValue = group;
+            so.FindProperty("dim").objectReferenceValue = dim;
+            so.FindProperty("close").objectReferenceValue = close;
+            so.FindProperty("title").objectReferenceValue = title;
+            so.FindProperty("footer").objectReferenceValue = footer;
+            var rp = so.FindProperty("rows");
+            rp.arraySize = rows.Length;
+            for (int i = 0; i < rows.Length; i++)
+            {
+                var e = rp.GetArrayElementAtIndex(i);
+                e.FindPropertyRelative("root").objectReferenceValue = rows[i].root;
+                e.FindPropertyRelative("mult").objectReferenceValue = rows[i].mult;
+                e.FindPropertyRelative("note").objectReferenceValue = rows[i].note;
+                var ip = e.FindPropertyRelative("icons");
+                ip.arraySize = rows[i].icons.Length;
+                for (int k = 0; k < rows[i].icons.Length; k++) ip.GetArrayElementAtIndex(k).objectReferenceValue = rows[i].icons[k];
+            }
+            var sp = so.FindProperty("symbols");
+            sp.arraySize = symbols.Length;
+            for (int i = 0; i < symbols.Length; i++) sp.GetArrayElementAtIndex(i).objectReferenceValue = symbols[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+            root.SetAsLastSibling();
+            return pt;
         }
 
         // ---------- chụp thử ----------

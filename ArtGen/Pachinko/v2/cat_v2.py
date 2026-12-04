@@ -48,6 +48,12 @@ DAY_BG = {"pk_nen_sang": "hai_trinh/nen_sang.png", "pk_nen_chieu": "hai_trinh/ne
 # ngồi trong ổ), mặt trước ván xanh ngọc. Ảnh phủ cả bề ngang thân máy từ mép trên dải đỏ (BAN_TOP px khối) xuống đáy; dải đỏ trên
 # cùng chiếm BAN_RAIL chiều cao ảnh (bóng gờ đế chỉ lấy trong dải này). --ban-cu: thân máy cũ (vách phẳng có bánh lái).
 BAN = os.path.join(IN, "hai_trinh", "ban_dieu_khien.png")
+# bản 5 (người dùng 2026-12-04: "bỏ cuộn dây và la bàn đi, đẩy phần x1 lên trên ... cảm giác 3D nằm trên mặt phẳng. Phần ô quà cũng vậy"):
+# bàn mặt sâu hơn có tấm cược bầu dục + khay rương nằm phẳng trên mặt bàn (ArtGen/Pachinko/v5, cắt bằng v5/cat_v5.py). Có thì dùng bản này;
+# bàn v5 cao hơn chỗ còn lại dưới thân máy nên co dọc cho vừa (~7 %), số đo đổi ra px khối ở v5/cat_v5.py (BanBlock).
+BAN_V5 = os.path.join(IN, "hai_trinh", "v5", "ban_dieu_khien_v5.png")
+if os.path.exists(BAN_V5) and "--ban-v4" not in sys.argv:
+    BAN = BAN_V5
 BAN_TOP, BAN_RAIL = 1283.75, 0.1
 # nút thả bi tủ hải trình cắt riêng bằng v4/cat_nut.py (push() ở đây là bản casino): có tờ thì bỏ qua push()
 NUT_HAI_TRINH = HAI_TRINH and os.path.exists(os.path.join(IN, "hai_trinh", "nut_push_hai_trinh.png"))
@@ -118,10 +124,9 @@ def paste_console(im, reg, sc):
     b[:, :, 3][~(cv2.dilate(core, np.ones((9, 9), np.uint8)) > 0)] = 0  # GPT 2.6 rải độ đục 1–63 khắp tờ
     ban = Image.fromarray(b, "RGBA")
     w = im.width
-    h = round(w * ban.height / ban.width)
-    ban = ban.resize((w, h), Image.LANCZOS)
     y0 = round((BAN_TOP - reg[1]) * sc)
-    h = min(h, im.height - y0)
+    h = min(round(w * ban.height / ban.width), im.height - y0)  # cao hơn chỗ còn lại thì co dọc cho vừa (bàn v5)
+    ban = ban.resize((w, h), Image.LANCZOS)
     a = np.array(im)
     hole = np.array(ban)[:h, :, 3] < 128
     hole[:round(BAN_RAIL * h)] = False
@@ -145,7 +150,8 @@ def cabinet(do):
     rail0 = LAY["cab"]["rail"][0]
     if console:
         bw, bh = Image.open(BAN).size
-        rail_bot = BAN_TOP + BAN_RAIL * (reg[2] - reg[0]) * bh / bw  # đáy dải đỏ trên của bàn (px khối)
+        bh_px = min(round(im.width * bh / bw), im.height - round((BAN_TOP - reg[1]) * sc))  # cao thật sau khi co (px ảnh thân máy)
+        rail_bot = BAN_TOP + BAN_RAIL * bh_px / sc  # đáy dải đỏ trên của bàn (px khối)
     frame, rail = [], []
     for x, y, r in found:
         bx, by, br = reg[0] + x / sc, reg[1] + y / sc, r / sc

@@ -42,6 +42,7 @@ namespace PokiClash.EditorTools
         // sân khấu (đơn vị canvas, gốc mép trên giữa, y âm xuống)
         const float PitTop = 990, PitH = 620, InfoY = 1502, RuleY = 1560, ChipY = 1626, ArrowY = 1280, ArrowX = 478;
         const int Chips = 11, Faces = 3; // 10 bậc thường + Nhà Vô Địch
+        const float ChipS = 62; // cạnh huy hiệu chip bậc (bậc đang chọn to UndergroundScene.ChipPick lần)
         // biên độ nhún lớn nhất (đơn vị canvas) của khán giả hàng đầu / trên khán đài (PitCrowd)
         const float CrowdNear = 13, CrowdFar = 6;
         const float W = 1040, MineH = 176, FaceSize = 104;
@@ -312,23 +313,43 @@ namespace PokiClash.EditorTools
                 rule.rectTransform.offsetMin = new Vector2(20, 2);
                 rule.rectTransform.offsetMax = new Vector2(-20, -2);
 
-                // hàng chip chọn bậc (UndergroundScene căn giữa theo số bậc hôm nay)
+                // hàng chip chọn bậc (UndergroundScene căn giữa theo số bậc hôm nay). Người dùng 2026-12-04: "thiết kế lại các ô tròn
+                // này, không để màu, gen 1 icon nào đó": mỗi chip là huy hiệu hầm đấu (chip_huy_hieu.png, ArtGen/Casino/ham_dau/chip: mề đay
+                // vành sắt, hai kiếm chéo, lòng giấy trống) in số bậc mực nâu giữa lòng giấy; bậc Nhà Vô Địch in vương miện thay số
                 var chips = new UndergroundScene.Chip[Chips];
+                var chipSp = AssetDatabase.LoadAssetAtPath<Sprite>(ArtDir + "chip_huy_hieu.png");
+                if (!chipSp) Debug.LogError("[Đảo Casino] Thiếu " + ArtDir + "chip_huy_hieu.png (ArtGen/Casino/ham_dau/chip/dua_vao_unity.py)");
+                var crownSp = art ? art.Icon("crown") : null;
                 for (int i = 0; i < Chips; i++)
                 {
                     var cr = N(stage, "chip_" + i);
-                    At(cr, Top, new Vector2((i - (Chips - 1) / 2f) * 76, -ChipY), new Vector2(50, 50), Mid);
+                    At(cr, Top, new Vector2((i - (Chips - 1) / 2f) * 76, -ChipY), new Vector2(ChipS, ChipS), Mid);
                     var hit = Hit(cr, "cham");
-                    At(hit.rectTransform, Mid, Vector2.zero, new Vector2(72, 72), Mid);
+                    At(hit.rectTransform, Mid, Vector2.zero, new Vector2(76, 80), Mid);
                     var click = hit.gameObject.AddComponent<ClickCatcher>();
-                    var ring = Img(cr, "vien", Sketch.Dot, Theme.Ink);
-                    At(ring.rectTransform, Mid, Vector2.zero, new Vector2(58, 58), Mid);
-                    var dot = Img(cr, "mau", Sketch.Dot, Color.white);
-                    At(dot.rectTransform, Mid, Vector2.zero, new Vector2(44, 44), Mid);
+                    var dot = Img(cr, "huy_hieu", chipSp, Color.white);
+                    dot.preserveAspect = true;
+                    HomeSceneMenu.Fill(dot.rectTransform);
+                    // lòng giấy rộng ~0,57 cạnh huy hiệu, tâm gần giữa (dua_vao_unity.py in ra)
+                    var num = Txt(cr, "so", 28, Theme.Hex("#4a2a14"));
+                    num.font = Theme.Bold;
+                    if (Theme.Bold) num.fontSharedMaterial = Theme.Bold.material;
+                    At(num.rectTransform, Mid, new Vector2(-0.5f, 1.5f), new Vector2(ChipS * 0.54f, ChipS * 0.5f), Mid);
+                    num.enableAutoSizing = true;
+                    num.fontSizeMin = 16;
+                    num.fontSizeMax = 28;
+                    num.alignment = TextAlignmentOptions.Center;
+                    num.textWrappingMode = TextWrappingModes.NoWrap;
+                    num.raycastTarget = false;
+                    num.text = (i + 1).ToString();
+                    var crown = Img(cr, "vuong_mien", crownSp, Color.white);
+                    crown.preserveAspect = true;
+                    At(crown.rectTransform, Mid, new Vector2(0, 1), new Vector2(ChipS * 0.46f, ChipS * 0.46f), Mid);
+                    crown.gameObject.SetActive(false);
                     var star = Img(cr, "da_thang", Sketch.Star, Theme.Yellow);
                     star.preserveAspect = true;
-                    At(star.rectTransform, Mid, new Vector2(17, 19), new Vector2(30, 30), Mid);
-                    chips[i] = new UndergroundScene.Chip { root = cr, dot = dot, ring = ring, won = star.gameObject, click = click };
+                    At(star.rectTransform, Mid, new Vector2(ChipS * 0.36f, ChipS * 0.38f), new Vector2(28, 28), Mid);
+                    chips[i] = new UndergroundScene.Chip { root = cr, dot = dot, won = star.gameObject, click = click, num = num, crown = crown.gameObject };
                 }
 
                 // bong bóng thoại của Lão Mực (bên phải quầy)

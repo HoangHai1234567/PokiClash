@@ -4,6 +4,7 @@
  "nen": {"k": 0.944, "top": 0},
  "may": {"x": -160, "y": 1452, "scale": 0.9},
  "dealer": {"x": 350, "y": 1437, "scale": 0.60},
+ "be": {"x": -177, "y": 1468, "w": 580, "_": "bệ tròn lớp riêng (leu/nen_v3/be.py, 2026-12-04): tâm thảm đỏ giữa hai chân máy, chỉ menu dùng; nền sl_nen.jpg bản 3 không còn bệ"},
  "quay_y": 1137,
  "pull_lead": 0.30
 }

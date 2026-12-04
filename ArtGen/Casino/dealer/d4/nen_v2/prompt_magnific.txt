@@ -1,0 +1,15 @@
+Magnific gpt-2-6, 9:16, 1k high (95 credit), project PokiWar. 2026-12-04, người dùng: "background ... roullete cũng đang rõ quá, nên làm đơn sắc và mờ đi chút như slotmachine".
+image 1 = ArtGen/Casino/dealer/d4/nen_leu_xoay_1k.png (creation BhZl5IpoQR), image 2 = ArtGen/Islands/refs/world_style.png (jUhW3gWLD0).
+
+Image 1 is the current background of a roulette tent scene seen from the player's seat (portrait 9:16): purple and cream vertical stripes on the tent wall, a red central tent pole and two red side poles, gold fringed valance swags, four round paper lanterns, bunting with five element flags (fire, water, leaf, metal bar, rocks), stacked wooden treasure chests on the left, wooden barrels and a red-and-cream diamond-pattern crate on the right, the curved wooden rim of a table across the upper middle with a chip tray holding four chip stacks (red, yellow, blue, green) at its center, and dark navy blue felt filling the lower two thirds of the image. Image 2 is the drawing style reference.
+
+Redraw image 1 as the same vertical full-screen mobile game background, keeping EXACTLY the same layout and framing:
+- the wooden table rim and the chip tray stay at exactly the same place, size and curve (the top of the rim at the center at about 33% of the image height from the top, the rim reaching the left and right edges at about 37%); the navy felt below stays the same;
+- the chests on the left, the barrels and the diamond crate on the right stay the same places and sizes;
+- the three red poles, the valance swags, the four lanterns and the element bunting stay at the top, same places.
+
+The ONE change: the tent wall is no longer striped. Paint the whole tent canvas (the wall behind everything, from the very top edge of the image down to the table rim, and the valance swags) in ONE single plain color: a soft muted lavender violet (lighter and less saturated than the purple stripes of image 1, clearly lighter than the navy felt). No stripes, no pattern, no folds drawn as dark lines, no spots, no decorations on the canvas: just the plain lavender violet with soft colored-pencil grain, reaching all the way to the top edge with no gap. Everything else keeps its own colors from image 1.
+
+Drawing technique exactly like image 2: hand-drawn on paper with a slightly wobbly dark brown ink outline, filled with colored pencil and wax crayon texture, one flat color per area (the pencil strokes are only texture), clean and pretty, not scribbly, not glossy digital painting.
+
+No people, no characters, no animals, no faces, no roulette wheel. No text, no letters, no numbers, no logos, no UI. No cast shadows, no drop shadows, no dark gradients or vignette, no glowing halos or bloom around the lanterns (lanterns are simply flat bright yellow). Do not blur anything (the game blurs it later).

@@ -5,6 +5,7 @@
 #   realms[].clouds : mây che từng đảo (HubFog): lưới thưa hơn, đám to hơn, soát che kín vùng đảo (thiếu chỗ nào thì thêm đám ở đó)
 # Mỗi đám: [u, v, w, lật, hình 0..3, tông]; tông 1 (lớp sau, trắng) / 0,955 / 0,91 (lớp trước, xám nhạt, vẽ sau) như ảnh mẫu.
 # Mặt nạ đất tính y như build_sanh.py (tranh gốc + biển mở + bờ đảo vá). Ra thêm xem_may_mem.png (trước / sau, vẽ bằng hình mây thật).
+# Sau --ghi chạy tiếp may_nhuong_dao.py --ghi (đám mây đảo khác đè lên đảo đã mở thì tan theo, người dùng 2026-12-04).
 # Rồi trong Unity: menu "PokiClash/Prefab/Sảnh và đảo/Mây mềm: vành sảnh, Nhà, Casino, chuyến tàu".
 # Chạy: py -3 -I may_mem_sanh.py [--ghi]   (không --ghi thì chỉ ghi tờ soi)
 import json
@@ -272,10 +273,12 @@ def main():
         for r in data["realms"]:
             if r["zone"] in by:
                 r["clouds"] = [enc(c) for c in by[r["zone"]]]
+                r.pop("yield", None)  # chỉ số đám đổi: tính lại bằng may_nhuong_dao.py --ghi
         raw = open(path, "rb").read()
         nl = "\r\n" if b"\r\n" in raw else "\n"
         open(path, "w", encoding="utf-8", newline=nl).write(json.dumps(data, ensure_ascii=False, indent=1))
         print("đã ghi", path)
+        print("mây che đổi: chạy tiếp may_nhuong_dao.py --ghi (mây đảo khác nhường đảo đã mở)")
 
 
 if __name__ == "__main__":

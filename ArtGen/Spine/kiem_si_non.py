@@ -30,7 +30,7 @@ import kiem_si_rig as R  # noqa: E402
 TEN = "kiem_si_non"
 BASE = os.path.join(HERE, "inbox", TEN)
 MAU = os.path.join(BASE, "mau")
-RA = os.path.join(BASE, "rig")
+RA = os.environ.get("KSN_RA") or os.path.join(BASE, "rig")      # KSN_RA: thư mục ra khác (kiem_si_tt.py dựng clip thắng / thua)
 
 # tỉ lệ nhân ở xương gốc của cụm (đều hai trục: chuỗi có khớp gập mà co lệch trục thì xương con bị xiên)
 TI = {
@@ -420,7 +420,7 @@ def lam_lon2():
     KM.MANH = MANH_LON
     sk, info = R.dung()
     clips, them = KC.lam_clip(sk, info)
-    xuat.xuat_het(sk, clips, os.path.join(BASE, "rig_lon"), "kiem_si_1", R.TIEU_DE, dang=2, so_dang=2, dung_yen=("skill",), lao=("cast",),
+    xuat.xuat_het(sk, clips, os.environ.get("KS2_RA") or os.path.join(BASE, "rig_lon"), "kiem_si_1", R.TIEU_DE, dang=2, so_dang=2, dung_yen=("skill",), lao=("cast",),
                   far=("skill",), cao=info["cao"], ma_goc=None, tol={"rotate": 0.05, "translate": 0.12, "scale": 0.001}, khop_idle=0.2,
                   noi_them=them)
 

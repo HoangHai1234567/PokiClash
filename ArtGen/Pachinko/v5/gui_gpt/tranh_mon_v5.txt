@@ -1,0 +1,19 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\tranh_the_mau.png: six card paintings of our game (each 448x280): a cream paper card with a thin ink border line, a soft pastel crayon background wash, one big clear subject in the middle, a few small action marks. This is the exact style to copy.
+image 2 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\icon_mon_hien_tai.png: the current icons of five reward items, left to right: a PINBALL (pink ball with a dark-brown band and a cream button), XP (a purple star with the letters XP and a small yellow sparkle), POTENTIAL STONE (a rounded brown stone with an orange swirl), EVOLUTION STONE (a hexagonal gem, purple on top fading to teal, with a white four-point star), CRYSTAL (a cluster of light-teal crystals on grey rocks). Keep each item's identity, shapes and colours, but draw them in the style of image 1.
+image 3 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\khung_tranh_mon_v5.png: the exact LAYOUT of the sheet (a wireframe on magenta, 1536x1024, 3x2 grid of painting cards, each card 480x300). Numbers and blue lines are notes only: never draw them.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Pachinko\tai_ve\hai_trinh\v5\tranh_mon_v5.png
+If a file with that name already exists, save as tranh_mon_v5_2.png, tranh_mon_v5_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: paint SIX small reward paintings in the style of image 1, one painting card in each cell of image 3 (card 480x300 centred in its 512x512 cell, at exactly the place of the cream rectangle). Each card: cream paper with a thin dark-brown ink border line about 4 px inside its edge, a soft pastel crayon background wash in the colour given, and ONE big subject filling about 70 % of the card height, centred, plus two or three small sparkle or motion marks around it. Outside the six cards the sheet is perfectly flat solid MAGENTA #FF00FF (no texture).
+1. top-left: PINBALLS: a small heap of five pink pinballs exactly like the pinball icon (pink, dark-brown band, cream button), three at the bottom, two on top. Light sky-blue background.
+2. top-middle: XP: one big purple star like the XP icon with the two letters "XP" on it in cream with a dark outline (the only letters allowed in the whole sheet), one small yellow sparkle. Light butter-yellow background.
+3. top-right: POTENTIAL STONE: one big rounded brown stone with the orange swirl, like the icon. Light mint-green background.
+4. bottom-left: EVOLUTION STONE: one big hexagonal gem, purple on top, teal at the bottom, white four-point star in its middle, like the icon. Light pink background.
+5. bottom-middle: CRYSTAL: a cluster of three light-teal crystals on a few grey rocks, like the icon. Light lilac background.
+6. bottom-right: CARD PACK: three playing cards fanned out, seen from their backs: cream backs with a teal border and a small gold star emblem in the middle. Light peach background.
+
+STYLE (very important): exactly the hand-drawn style of the reference art: wobbly dark-brown ink outline, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, one flat colour per area, slightly rough paper feel, chunky cute shapes. Not vector, not glossy, not a 3D render. No drop shadows, no cast shadows, no shadow under anything, no gradients, no glow, no white highlight streaks or shine spots. No text anywhere except the letters XP on the XP star.
+
+CANVAS: landscape 1536x1024, exactly the grid of image 3.

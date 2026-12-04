@@ -57,12 +57,17 @@ namespace PokiClash
         // ---- bố cục trên sân khấu (đơn vị canvas, gốc ở mép trên giữa sân khấu 1080 x 1920; xem CasinoTablesMenu.BuildRoulette) ----
         public const float StageW = 1080, StageH = 1920;
         public const float RigScale = 0.70f, RimY = 650;                          // Lão Mực nhỏ hơn lều bài (0,79) để chừa bàn cho bánh xe
-        public static readonly Vector2 WheelCenter = new Vector2(0, -1500);       // tâm mặt phẳng ô của bánh xe
-        public const float WheelR = 320;                                          // bán kính vành ngoài
+        // 2026-12-04 (người dùng: "UI cũng xấu quá"): bảng cược in liền trên nỉ (khung mực, ô sát nhau tô sáp), gọn trong x ±430
+        // (màn 9:19,5 chỉ thấy ±443; bản cũ ±450 bị cắt mép), dòng chữ trên bảng dời xuống dải kết quả trên hàng nút nên bảng nhích lên
+        // (y −730..−1120) và bánh xe lên theo, nhỏ lại chút (tâm −1350, R 300): vành trước phải nằm trên dải kết quả của HUD chung
+        // (đỉnh y 358 từ đáy khung an toàn = y −1562 sân khấu ở màn 9:16)
+        public static readonly Vector2 WheelCenter = new Vector2(0, -1350);       // tâm mặt phẳng ô của bánh xe
+        public const float WheelR = 300;                                          // bán kính vành ngoài (bản trước 320)
         public static readonly Vector2 BetSpot = new Vector2(0, -916);            // ô gom chip = CHIP (0, 120) của rig: 650 + 380 x 0,7
         public static readonly Vector2 WinSpot = new Vector2(84, -916);
         public static readonly Vector2 TraySpot = new Vector2(116, -678);         // khay nhà cái (rig: x 166, TRAY_Y 460)
-        public const float GridX0 = -450, GridTop = -775, HeadW = 150, HeadH = 75, CellW = 150, CellH = 80;
+        public const float GridX0 = -430, GridTop = -730, HeadW = 130, HeadH = 60, CellW = 146, CellH = 66;
+        public const float Line = 4;                                              // nét kẻ giữa hai ô (ô thụt mỗi bên Line / 2)
         const float LaneX = 430;                                                  // chip về tay người chơi đi dọc hai bên bánh xe
 
         public static Vector2 CellPos(RlKind k, int v)
@@ -155,6 +160,18 @@ namespace PokiClash
             chipSprites = chipSp; stackSprites = stackSp;
         }
 
+        // dòng kết quả: prefab có HUD chung thì vào dải kết quả của HUD (CasinoTableHud.Result, màu theo tone); prefab cũ: chữ trên bàn
+        void SetBanner(string text, CasinoTableHud.Tone tone = CasinoTableHud.Tone.Idle)
+        {
+            if (hud)
+            {
+                Result(text, null, tone);
+                if (banner) banner.text = "";
+                return;
+            }
+            if (banner) banner.text = text ?? "";
+        }
+
         public DealerRig Dealer => dealerRig;
         public bool Spinning => spinning;
         public RlTrack TrackNow => track;
@@ -190,7 +207,8 @@ namespace PokiClash
             }
             Bind(star, () => Add(RlKind.Star, 0));
             foreach (var c in elems) c.label.text = "×" + C.elemPays;
-            for (int i = 0; i < nums.Length; i++) nums[i].label.text = (i + 1) + " <size=62%>×" + C.numPays + "</size>";
+            // cửa Số: số to, hệ số trả nhỏ màu đỏ son bên cạnh
+            for (int i = 0; i < nums.Length; i++) nums[i].label.text = (i + 1) + " <size=58%><color=#b8382a>×" + C.numPays + "</color></size>";
             star.label.text = "×" + C.starPays;
             clear.SetOnClick(ClearBets);
             spin.SetOnClick(Spin);
@@ -252,7 +270,9 @@ namespace PokiClash
         {
             var b = bets[i];
             int under = Count(b.kind, b.v, i);
-            return CellPos(b.kind, b.kind == RlKind.Star ? 0 : b.v) + new Vector2(50 + under * 7, 12 + under * 9);   // góc trên phải của ô, không che số
+            // góc phải của ô (chip 46), không che số / hệ số trả; ô nào đã có chip thì chồng lệch lên
+            float half = (b.kind == RlKind.Elem || b.kind == RlKind.Star ? HeadW : CellW) * 0.5f;
+            return CellPos(b.kind, b.kind == RlKind.Star ? 0 : b.v) + new Vector2(half - 21 + under * 6, 8 + under * 8);
         }
 
         void Add(RlKind k, int v)
@@ -331,7 +351,8 @@ namespace PokiClash
             marker.gameObject.SetActive(false);
             HideBubble();
             Draw();
-            banner.text = mode == TableMode.Free ? Loc.T("Vòng miễn phí!") : mode == TableMode.Practice ? Loc.T("Vòng tập") : Loc.T("Hết đặt!");
+            SetBanner(mode == TableMode.Free ? Loc.T("Vòng miễn phí!") : mode == TableMode.Practice ? Loc.T("Vòng tập") : Loc.T("Hết đặt!"),
+                mode == TableMode.Free ? CasinoTableHud.Tone.Free : CasinoTableHud.Tone.Busy);
             // hết đặt: Lão Mực xua tay, nhặt bi khỏi ô cũ
             Say(Loc.T("Hết đặt!"), 1.0f);
             StartCoroutine(PopBallOut());
@@ -359,7 +380,8 @@ namespace PokiClash
                 ballAt = BallAt.Flight;
             }
             App.Audio.Play("launch", 0.5f, 1.3f);
-            banner.text = mode == TableMode.Free ? Loc.T("Vòng miễn phí!") : mode == TableMode.Practice ? Loc.T("Vòng tập") : Loc.T("Bánh xe đang quay...");
+            SetBanner(mode == TableMode.Free ? Loc.T("Vòng miễn phí!") : mode == TableMode.Practice ? Loc.T("Vòng tập") : Loc.T("Bánh xe đang quay..."),
+                mode == TableMode.Free ? CasinoTableHud.Tone.Free : CasinoTableHud.Tone.Busy);
             if (layout) StartCoroutine(Fade(layout, 0.62f, 0.3f));
             while (clock < entryT) yield return null;
 
@@ -380,10 +402,13 @@ namespace PokiClash
             if (layout) StartCoroutine(Fade(layout, 1f, 0.2f));
             string name = r.pocket == Roulette.StarPocket ? Loc.T("Sao Vàng") : Elements.Name(Roulette.ElemOf(r.pocket)) + " " + Roulette.NumOf(r.pocket);
             int net = mode == TableMode.Paid ? r.payout - r.staked : mode == TableMode.Free ? Casino.FreeWin(r.payout, r.staked) : 0;
-            banner.text = name + " · " + (r.wins.Count == 0
+            // một dòng (dòng phụ làm dải cao lên, che vành trước bánh xe)
+            var tone = mode == TableMode.Practice ? CasinoTableHud.Tone.Idle : r.wins.Count == 0 ? (mode == TableMode.Free ? CasinoTableHud.Tone.Idle : CasinoTableHud.Tone.Lose)
+                : r.pocket == Roulette.StarPocket || r.payout >= r.staked * 4 ? CasinoTableHud.Tone.Big : CasinoTableHud.Tone.Win;
+            SetBanner(name + " · " + (r.wins.Count == 0
                 ? (mode == TableMode.Practice ? Loc.T("trượt (vòng tập)") : mode == TableMode.Free ? Loc.T("trượt, không mất gì") : Loc.F("trượt · −{0} bi", r.staked))
                 : mode == TableMode.Practice ? Loc.F("trúng {0} cửa (vòng tập)", r.wins.Count)
-                : Loc.F("trúng {0} cửa · {1} bi", r.wins.Count, net >= 0 ? "+" + net : net.ToString()));
+                : Loc.F("trúng {0} cửa · {1} bi", r.wins.Count, net >= 0 ? "+" + net : net.ToString())), tone);
             PlaceMarker(r.pocket);
             Draw();
             Say(Loc.F("{0}!", name), 1.6f);
@@ -553,7 +578,7 @@ namespace PokiClash
 
         void PlaceMarker(int pocket)
         {
-            marker.anchoredPosition = CellPos(pocket == Roulette.StarPocket ? RlKind.Star : RlKind.Single, pocket) + new Vector2(-34, 12);
+            marker.anchoredPosition = CellPos(pocket == Roulette.StarPocket ? RlKind.Star : RlKind.Single, pocket) + new Vector2(-40, 10);
             marker.gameObject.SetActive(true);
             StartCoroutine(Pop(marker, 1f, 1.5f, 0.22f));
         }
@@ -896,22 +921,26 @@ namespace PokiClash
             for (int i = 0; i < nums.Length; i++) Tint(nums[i], shown, shown && lastPocket != Roulette.StarPocket && Roulette.NumOf(lastPocket) == i + 1);
             Tint(star, shown, lastPocket == Roulette.StarPocket);
             if (!spinning && !shown)
-                banner.text = bets.Count == 0 ? Loc.T("Chạm ô trên bảng cược để đặt chip")
+                SetBanner(bets.Count == 0 ? Loc.T("Chạm ô trên bảng cược để đặt chip")
                     : Loc.F("Chip {0}/{1} · mỗi chip {2} bi", bets.Count, Mathf.Min(C.chips, chips.Length), bet) +
-                      (mode == TableMode.Paid ? "" : " · " + (mode == TableMode.Free ? Loc.T("miễn phí") : Loc.T("vòng tập")));
+                      (mode == TableMode.Paid ? "" : " · " + (mode == TableMode.Free ? Loc.T("miễn phí") : Loc.T("vòng tập"))));
+            // nút chính: chữ to, tổng tiền cược dòng nhỏ dưới (như Chia bài của Đêm Bài)
             spin.SetText(mode == TableMode.Free ? Loc.T("Quay miễn phí") : mode == TableMode.Practice ? Loc.T("Quay tập")
-                : bets.Count > 0 ? Loc.F("Quay · {0} bi", bets.Count * bet) : Loc.T("Quay"));
+                : bets.Count > 0 ? Loc.T("Quay") + "\n<size=55%>" + Loc.F("{0} bi", NumFmt.Short(bets.Count * bet)) + "</size>" : Loc.T("Quay"));
             spin.SetRole(mode == TableMode.Practice ? BtnColor.Blue : BtnColor.Green);
             spin.Locked = spinning || bets.Count == 0;
             clear.SetText(Loc.T("Bỏ chip"));
             clear.Locked = spinning || bets.Count == 0;
         }
 
-        // có kết quả: ô trúng giữ màu và nhô lên, ô khác lùi tối
+        // có kết quả: ô trúng giữ màu, nhô lên, viền vàng (prefab mới có Outline tắt sẵn); ô khác lùi tối cả chữ
         void Tint(Cell c, bool shown, bool hit)
         {
-            c.frame.color = !(shown && dimmed) || hit ? c.color : Color.Lerp(c.color, new Color(0.13f, 0.15f, 0.3f, c.color.a), 0.55f);
-            c.root.localScale = Vector3.one * (shown && hit ? 1.07f : 1f);
+            bool dim = shown && dimmed && !hit;
+            c.frame.color = dim ? Color.Lerp(c.color, new Color(0.13f, 0.15f, 0.3f, c.color.a), 0.55f) : c.color;
+            if (c.label) c.label.alpha = dim ? 0.45f : 1f;
+            c.root.localScale = Vector3.one * (shown && hit ? 1.08f : 1f);
+            if (c.frame.GetComponent<Outline>() is Outline o) o.enabled = shown && hit;
             if (shown && hit) c.root.SetAsLastSibling();
         }
 

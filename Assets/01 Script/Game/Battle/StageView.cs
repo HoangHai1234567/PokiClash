@@ -566,6 +566,7 @@ namespace PokiClash
             public string impactClip;
             public float recoil = -1, push; // bật lùi do cú trúng có impact: giây sân đã qua (-1 = không), quãng theo chiều cao
             public float nhunLuc = -9, nhunA, toeLuc = -9; // nhún bằng code + bông toé trắng lúc trúng đòn (game juice 2026-11-19): giờ thật, biên độ
+            public float outro = -1; public bool outroWin; // đoạn kết trận (StageViewOutro.cs): giây đã diễn mừng / ủ rũ (-1: không), bên thắng
             public bool loop = true;
             public ClipHandle handle;
             public Action onHit;
@@ -1502,6 +1503,7 @@ namespace PokiClash
             }
             Clock += dt;
             skillHold = Mathf.Max(0, skillHold - dt);
+            OutroStep(adt); // đoạn kết trận (StageViewOutro.cs)
             foreach (var a in actors)
             {
                 if (a == null) continue;
@@ -1776,10 +1778,11 @@ namespace PokiClash
             }
             if (nuot == 2) NhoDat(a, nk, ntf, x, y, ref ox, ref oy, ref rot); // bị nhổ: bay theo cung từ miệng kẻ đánh về chỗ, nảy
             TinhDat(a, ref ox, ref oy, ref alpha); // bị Thổ Tinh đánh: co vào vỏ đá, bẹp, giật theo lưỡi trăng (StageViewThoTinh.cs)
+            var os = OutroPose(a, ref ox, ref oy, ref rot); // kết trận: bên thắng nhảy mừng, bên thua ủ rũ, co giãn quanh chân (StageViewOutro.cs)
             a.rt.anchoredPosition = P(x + ox, y + oy);
             // nhún bằng code lúc trúng đòn (NhunTrung): dao động tắt dần, gốc ở chân; animation của rig chạy bình thường bên trong
             float tn = Now - a.nhunLuc, nh = tn < 0.4f ? a.nhunA * Mathf.Exp(-tn / 0.085f) * Mathf.Cos(tn * 37f) : 0;
-            a.rt.localScale = new Vector3(1 + nh, 1 - 0.9f * nh, 1);
+            a.rt.localScale = new Vector3((1 + nh) * os.x, (1 - 0.9f * nh) * os.y, 1);
             a.rt.localEulerAngles = new Vector3(0, 0, -rot * Mathf.Rad2Deg);
 
             if (a.aola != null)
@@ -1790,7 +1793,7 @@ namespace PokiClash
                 if (nuot == 2) a.aola.Show(Hit, ntf, false, alpha, false, a.flash); // đang bay khi bị nhổ: dáng trúng đòn (gục thì chết sau khi đáp)
                 else if (rigDie) a.aola.Show(Game.AolaActor.Die, a.dead, false, alpha, false, a.flash); // flash: thân trắng dần lúc boss tiến hóa
                 else if (rigEnter && a.loop) a.aola.Show(Game.AolaActor.Appear, a.enter, false, alpha, false, a.flash);
-                else a.aola.Show(a.loop ? Idle : a.clip, a.t, a.loop, alpha, a.dead > 0, a.flash);
+                else if (!OutroShow(a, alpha)) a.aola.Show(a.loop ? Idle : a.clip, a.t, a.loop, alpha, a.dead > 0, a.flash); // kết trận: rig có clip win / lose thì phát
             }
             else
             {

@@ -57,6 +57,14 @@ namespace PokiClash.EditorTools
             return b;
         }
 
+        // nút to (Kit/Nut_To, chữ 56 tự co tới 24) neo đáy giữa khung an toàn, pos = tâm nút (y từ mép dưới): hàng nút của lều
+        static SketchButton BigBtn(UiAssets a, Transform p, string n, BtnColor c, Vector2 pos, Vector2 size)
+        {
+            var b = CasinoTableHudMenu.KitButton(a, p, n, "?", c, size, BtnSize.Big);
+            At((RectTransform)b.transform, Bottom, pos, size, Mid);
+            return b;
+        }
+
         [MenuItem("PokiClash/Prefab/Đảo Casino/Lều lữ khách: dựng 3 scene", priority = 77)]
         public static void Build()
         {
@@ -184,10 +192,15 @@ namespace PokiClash.EditorTools
         // ---------- Blackjack: sân khấu có Lão Mực (GD_Claude/31 mục 3, mốc D3) ----------
         // Hình ở Assets/03 Art/Casino/Leu (ArtGen/Casino/dealer/d3/dua_vao_unity.py), rig Assets/03 Art/Casino/Dealer/lao_muc.bytes.
         // Sân khấu 1080 x 1920 (BlackjackScene.StageW/H) dưới Canvas/Nen, mọi vật neo mép trên giữa: ảnh nền 1144 x 2048 hiện rộng 1080
-        // (0,944 lần), mép trên ở y −150 nên mép bàn sau (y 900 trong ảnh) rơi đúng y −1000; gốc rig Lão Mực ở y −(1000 + 500 x 0,79).
+        // (0,944 lần), mép trên ở y 0 nên mép bàn sau (y 900 trong ảnh) rơi đúng y −850; gốc rig Lão Mực ở y −(850 + 500 x 0,79).
+        // 2026-12-04: trước mép trên ảnh ở y −150, lộ dải nền xanh lá sau thanh trên (người dùng: "bỏ header xanh lá"); cả cảnh đẩy lên 150.
         const string LeuDir = "Assets/03 Art/Casino/Leu/";
         const string DealerRigPath = "Assets/03 Art/Casino/Dealer/lao_muc.bytes";
-        const float NenTop = 150, NenK = 1080f / 1144f, RigScale = 0.79f, RimY = 1000;
+        const float NenTop = 0, NenK = 1080f / 1144f, RigScale = 0.79f, RimY = 850;
+        // hàng đáy chuẩn của ba lều = HUD chung (CasinoTableHud / CasinoTableHudMenu, phiên Máy Quả): tấm điều khiển tối cao 236, bộ cược
+        // bên trái (x −508..−208), nút chính giữa 400 x 150 tâm y 118 từ đáy khung an toàn, nút phụ bên phải; dải kết quả của HUD đáy y 254
+        const float RowY = CasinoTableHudMenu.MainY, MainW = CasinoTableHudMenu.MainW, MainH = CasinoTableHudMenu.MainH;
+        const float SecW = 200, SecH = 124, SecX = 412;   // nút phụ bên phải (x 312..512)
 
         static Sprite LeuSprite(string n) => AssetDatabase.LoadAssetAtPath<Sprite>(LeuDir + n);
 
@@ -216,7 +229,7 @@ namespace PokiClash.EditorTools
             img.preserveAspect = true;
             HomeSceneMenu.Fill(img.rectTransform);
             // nhãn số bi bên TRÁI chồng chip (chồng chip thắng đặt bên phải chồng cược)
-            var t = Txt(root, "so", 24, label);
+            var t = Txt(root, "so", 28, label);
             t.alignment = TextAlignmentOptions.MidlineRight;
             At(t.rectTransform, new Vector2(0, 0.5f), new Vector2(-8, 0), new Vector2(170, 36), new Vector2(1, 0.5f));
             var outline = Theme.Outlined(Theme.Bold, 0.3f);
@@ -257,9 +270,15 @@ namespace PokiClash.EditorTools
             float banTop = 840; // = BAN_TOP của dua_vao_unity.py (px ảnh 2k)
             At(ban.rectTransform, Top, new Vector2(0, -(NenTop + banTop * NenK)), new Vector2(1080, (2048 - banTop) * NenK), Top);
 
+            // vòng cược in trên nỉ (chỗ chồng chip cược đặt vào): người chơi thấy ngay tiền mình nằm đâu
+            var ring = Img(stage, "vong_cuoc", Sketch.DashRing, new Color(1f, 0.93f, 0.72f, 0.55f));
+            ring.preserveAspect = true;
+            At(ring.rectTransform, Top, BlackjackScene.BetSpot + new Vector2(0, -6), new Vector2(150, 150), Mid);
+            ring.rectTransform.localScale = new Vector3(1, 0.62f, 1);   // nằm trên mặt bàn: ép dẹt theo góc nhìn
+
             var deck = Img(stage, "co_bai", LeuSprite("bj_co_bai.png"), Color.white);
             deck.preserveAspect = true;
-            At(deck.rectTransform, Top, new Vector2(330, -1092), new Vector2(104, 112), Mid);
+            At(deck.rectTransform, Top, new Vector2(330, -942), new Vector2(104, 112), Mid);
 
             var dealer = new BlackjackScene.Card[8];
             for (int i = 0; i < dealer.Length; i++) dealer[i] = Card(stage, "la_d_" + i, BlackjackScene.DealerRow, art);
@@ -288,18 +307,17 @@ namespace PokiClash.EditorTools
             rig.Setup(AssetDatabase.LoadAssetAtPath<TextAsset>(DealerRigPath), back, front, RigScale);
 
             // chữ trên bàn
-            var dealerTotal = Txt(stage, "dealer_tong", 28, Color.white);
-            At(dealerTotal.rectTransform, Top, new Vector2(-370, BlackjackScene.DealerRow.y), new Vector2(240, 40), Mid);
+            // tổng điểm dealer: neo mép phải, BlackjackScene.Draw đặt sát bên trái hàng bài dealer
+            var dealerTotal = Txt(stage, "dealer_tong", 32, Color.white);
+            dealerTotal.alignment = TextAlignmentOptions.MidlineRight;
+            At(dealerTotal.rectTransform, Top, new Vector2(-150, BlackjackScene.DealerRow.y), new Vector2(250, 44), new Vector2(1, 0.5f));
             if (outline) dealerTotal.fontSharedMaterial = outline;
-            var banner = Txt(stage, "ket_qua", 46, Theme.Yellow);
-            At(banner.rectTransform, Top, new Vector2(0, -1226), new Vector2(W, 56), Mid);
-            if (outline) banner.fontSharedMaterial = outline;
             for (int h = 0; h < 2; h++)
             {
-                var total = Txt(stage, "tong_" + h, 26, Color.white);
-                At(total.rectTransform, Top, new Vector2(0, BlackjackScene.HandY - 96), new Vector2(460, 36), Mid);
-                var result = Txt(stage, "ket_qua_" + h, 32, Theme.Yellow);
-                At(result.rectTransform, Top, new Vector2(0, BlackjackScene.HandY + 92), new Vector2(360, 40), Mid);
+                var total = Txt(stage, "tong_" + h, 34, Color.white);
+                At(total.rectTransform, Top, new Vector2(0, BlackjackScene.HandY - 124), new Vector2(460, 40), Mid);
+                var result = Txt(stage, "ket_qua_" + h, 36, Theme.Yellow);
+                At(result.rectTransform, Top, new Vector2(0, BlackjackScene.HandY + 118), new Vector2(360, 44), Mid);
                 if (outline)
                 {
                     total.fontSharedMaterial = outline;
@@ -308,29 +326,39 @@ namespace PokiClash.EditorTools
                 hands[h].total = total;
                 hands[h].result = result;
             }
-            var hint = Txt(stage, "goi_y", 30, Theme.Yellow);
-            At(hint.rectTransform, Top, new Vector2(0, -1648), new Vector2(W, 44), Mid);
-            if (outline) hint.fontSharedMaterial = outline;
-
             // bong bóng thoại của Lão Mực: bên phải đầu, KHÔNG đè mặt (đầu chiếm x −170..+190 của sân khấu; bản đầu đặt x 300 rộng 420 che
             // mất mắt phải và giọt mồ hôi bên đó)
             var bubble = Img(stage, "bong_bong", Sketch.PanelThin, new Color(1f, 0.98f, 0.92f, 0.97f), false, true);
-            At(bubble.rectTransform, Top, new Vector2(328, -610), new Vector2(300, 140), Mid);   // mép phải 478: màn 1:2 (sân khấu ×1,125) cắt từ ±480
+            At(bubble.rectTransform, Top, new Vector2(328, -460), new Vector2(300, 140), Mid);   // mép phải 478: màn 1:2 (sân khấu ×1,125) cắt từ ±480
             var bubbleText = Txt(bubble.transform, "chu", 26, Theme.Ink);
             HomeSceneMenu.Fill(bubbleText.rectTransform);
             bubbleText.rectTransform.offsetMin = new Vector2(18, 10);
             bubbleText.rectTransform.offsetMax = new Vector2(-18, -10);
             bubble.gameObject.SetActive(false);
 
-            // nút (khung an toàn, neo đáy)
-            var deal = Btn(assets, page, "chia_bai", "?", BtnColor.Green, Bottom, new Vector2(0, 40), new Vector2(580, 130));
-            float[] xs = { -390, -130, 130, 390 };
-            var hit = Btn(assets, page, "rut", "?", BtnColor.Green, Bottom, new Vector2(xs[0], 40), new Vector2(245, 120));
-            var stand = Btn(assets, page, "dan", "?", BtnColor.Red, Bottom, new Vector2(xs[1], 40), new Vector2(245, 120));
-            var dbl = Btn(assets, page, "gap_doi", "?", BtnColor.Yellow, Bottom, new Vector2(xs[2], 40), new Vector2(245, 120));
-            var split = Btn(assets, page, "tach", "?", BtnColor.Blue, Bottom, new Vector2(xs[3], 40), new Vector2(245, 120));
-            var hintBtn = page.Find("bang_thong_tin/bat_goi_y")?.GetComponent<SketchButton>();   // dựng trong bảng gập (CommonCompact)
-            scene.Setup(stage, fly, rig, deck.rectTransform, dealer, dealerTotal, hands, bet, win, bubble.rectTransform, bubbleText, hint, banner,
+            // nút (khung an toàn, neo đáy), nút to (Nut_To, chữ 56): người dùng 2026-12-04 chê nút cũ (Nut_Nho, chữ co còn ~18) "xấu, không rõ"
+            // - chưa chia: nút chính Chia bài giữa hàng đáy (bộ cược của HUD chung bên trái)
+            // - đang ván: 4 nút phủ cả hàng: Gấp đôi | Rút | Dằn | Tách; Rút, Dằn rộng hơn (bấm nhiều nhất); BlackjackScene ẩn bộ cược HUD
+            var deal = BigBtn(assets, page, "chia_bai", BtnColor.Green, new Vector2(0, RowY), new Vector2(MainW, MainH));
+            const float core = 290, side = 214, gap = 10, sideH = 132;
+            float xCore = (core + gap) * 0.5f, xSide = core + gap * 1.5f + side * 0.5f;   // 150, 412: mép ngoài 519 trong khung 1040
+            var dbl = BigBtn(assets, page, "gap_doi", BtnColor.Yellow, new Vector2(-xSide, RowY), new Vector2(side, sideH));
+            var hit = BigBtn(assets, page, "rut", BtnColor.Green, new Vector2(-xCore, RowY), new Vector2(core, MainH));
+            var stand = BigBtn(assets, page, "dan", BtnColor.Red, new Vector2(xCore, RowY), new Vector2(core, MainH));
+            var split = BigBtn(assets, page, "tach", BtnColor.Blue, new Vector2(xSide, RowY), new Vector2(side, sideH));
+            // nhãn "Gợi ý" dán lên đầu nút nên bấm (BlackjackScene.DrawHint chuyển nhãn sang nút đó)
+            var tag = Img(page, "goi_y_nhan", Sketch.Pill, Theme.Orange, false, true);
+            At(tag.rectTransform, Bottom, new Vector2(0, RowY + MainH * 0.5f - 6), new Vector2(176, 54), Bottom);
+            var hint = Txt(tag.transform, "chu", 32, Color.white);
+            HomeSceneMenu.Fill(hint.rectTransform);
+            hint.rectTransform.offsetMin = new Vector2(12, 2);
+            hint.rectTransform.offsetMax = new Vector2(-12, -2);
+            if (outline) hint.fontSharedMaterial = outline;
+            tag.gameObject.SetActive(false);
+            // HUD chung (bộ cược, chip Hũ bàn + popup thông tin, dải kết quả); nút Gợi ý bật / tắt nằm trong popup
+            var hud = CasinoTableHudMenu.Build(assets, scene, page, new CasinoTableHudMenu.Opt { extraName = "bat_goi_y" });
+            var hintBtn = hud ? hud.Extra : null;
+            scene.Setup(stage, fly, rig, deck.rectTransform, dealer, dealerTotal, hands, bet, win, bubble.rectTransform, bubbleText, hint, null,
                 deal, hit, stand, dbl, split, hintBtn,
                 new[] { LeuSprite("bj_chong_do.png"), LeuSprite("bj_chong_xanh.png"), LeuSprite("bj_chong_la.png"), LeuSprite("bj_chong_vang.png") });
         }
@@ -339,31 +367,41 @@ namespace PokiClash.EditorTools
         // Hình ở Assets/03 Art/Casino/Leu/rl_* (ArtGen/Casino/dealer/d4/dua_vao_unity.py; bánh xe vẽ bằng mã ve_banh_xe.py, khớp hình học
         // của mô phỏng viên bi Core/Casino/RouletteBall.cs). Sân khấu 1080 x 1920 (RouletteScene.StageW/H) dưới Canvas/Nen, mọi vật neo
         // mép trên giữa: ảnh nền 1144 x 2048 hiện đúng cỡ (thừa 32 px mỗi bên), mép trên ở y +105 nên hàng 755 của ảnh (mép bàn, giữa
-        // khay chip) rơi vào y −650; Lão Mực tỉ lệ 0,70, gốc rig ở y −(650 + 500 x 0,7). Bảng cược y −775..−1250, bánh xe tâm (0, −1500).
+        // khay chip) rơi vào y −650; Lão Mực tỉ lệ 0,70, gốc rig ở y −(650 + 500 x 0,7). Bảng cược y −730..−1120 (x ±430), bánh xe tâm (0, −1350) R 300.
         const float RlNenTop = 105, RlBanTop = 680;
         // cỡ và tâm các hình bánh xe (px ảnh, ảnh gấp đôi cỡ hiện): xem Leu/rl_banh_xe.json
         static readonly Vector2 RlChao = new Vector2(1312, 894), RlChaoTam = new Vector2(656, 443.52f), RlTruc = new Vector2(192, 217),
             RlTrucDe = new Vector2(96, 172.7f);
         const float RlMam = 904, RlBi = 62;
 
-        static RouletteScene.Cell RlCell(Transform p, string n, Vector2 pos, Color col, string text, float textSize, Color textCol, Sprite icon,
-            Color iconCol, Material outline)
+        // ô bảng cược in trên nỉ (2026-12-04; bản cũ là nút giấy PanelThin rời nhau, người dùng chê "xấu quá"): tô màu trên vân sáp
+        // (Leu/rl_van.png, Tiled; ArtGen/Casino/leu_ui/van_ni.py cắt từ chính mặt nỉ), sát ô bên cạnh, thụt Line / 2 mỗi bên để khung mực
+        // bên dưới lộ ra thành nét kẻ. Outline vàng tắt sẵn, RouletteScene.Tint bật khi ô trúng.
+        static RouletteScene.Cell RlCell(Transform p, string n, Vector2 pos, Vector2 size, Color col, Sprite van, string text, float textSize,
+            Color textCol, Sprite icon, Color iconCol, Material outline)
         {
-            var frame = Img(p, n, Sketch.PanelThin, col, true, true);
-            At(frame.rectTransform, Top, pos, new Vector2(RouletteScene.CellW - 6, (n.StartsWith("so_") || n == "sao_vang" ? RouletteScene.HeadH : RouletteScene.CellH) - 6), Mid);
-            if (n.StartsWith("he_") || n == "sao_vang") frame.rectTransform.sizeDelta = new Vector2(RouletteScene.HeadW - 6, frame.rectTransform.sizeDelta.y);
+            var frame = Img(p, n, van ? van : Sketch.White, col, true);
+            if (van) frame.type = Image.Type.Tiled;
+            At(frame.rectTransform, Top, pos, size - new Vector2(RouletteScene.Line, RouletteScene.Line), Mid);
+            var ol = frame.gameObject.AddComponent<Outline>();
+            ol.effectColor = Theme.Yellow;
+            ol.effectDistance = new Vector2(5, -5);
+            ol.useGraphicAlpha = false;
+            ol.enabled = false;
             var btn = frame.gameObject.AddComponent<Button>();
             btn.transition = Selectable.Transition.None;
             btn.targetGraphic = frame;
+            // chừa góc phải cho chip (RouletteScene.ChipPos: tâm chip cách mép phải 21): biểu tượng lệch trái, chữ ở giữa; cửa Số đẩy chữ sang trái
             if (icon)
             {
                 var ic = Img(frame.transform, "hinh", icon, iconCol);
                 ic.preserveAspect = true;
-                At(ic.rectTransform, Mid, new Vector2(-30, 0), new Vector2(48, 48), Mid);
+                At(ic.rectTransform, Mid, new Vector2(-size.x * 0.3f, 0), new Vector2(42, 42), Mid);
             }
             var t = Txt(frame.transform, "chu", textSize, textCol, false);
             t.richText = true;
-            At(t.rectTransform, Mid, new Vector2(icon ? 30 : 0, 0), new Vector2(icon ? 76 : RouletteScene.CellW - 16, 60), Mid);
+            float tx = icon ? 0 : n.StartsWith("so_") ? -14 : 0;
+            At(t.rectTransform, Mid, new Vector2(tx, 0), new Vector2(icon ? size.x * 0.4f : size.x - 12, size.y - 8), Mid);
             t.text = text ?? "";
             if (outline && textCol == Color.white) t.fontSharedMaterial = outline;
             return new RouletteScene.Cell { root = frame.rectTransform, button = btn, frame = frame, label = t, color = col };
@@ -411,28 +449,41 @@ namespace PokiClash.EditorTools
             var ban = Img(stage, "ban", LeuSprite("rl_ban.png"), Color.white);
             At(ban.rectTransform, Top, new Vector2(0, RlNenTop - RlBanTop), new Vector2(1144, 2048 - RlBanTop), Top);
 
-            // bảng cược nỉ: góc Sao Vàng, hàng đầu 5 cửa Số, cột đầu 5 cửa Hệ, trong là 25 ô đơn (hàng = hệ, cột = số)
+            // bảng cược in liền trên nỉ: khung mực (vân sáp) rồi các ô sát nhau thụt nửa nét để khung lộ thành nét kẻ; góc Sao Vàng (vàng),
+            // hàng đầu 5 cửa Số + cột đầu 5 cửa Hệ (nền kem, chữ / biểu tượng mực, hệ số trả đỏ son), trong là 25 ô đơn đỏ / đen
             var grid = N(stage, "bang_cuoc", typeof(CanvasGroup));
             At(grid, Top, Vector2.zero, Vector2.zero, Top);
-            var star = RlCell(grid, "sao_vang", RouletteScene.CellPos(RlKind.Star, 0), Theme.Yellow, "?", 30, Theme.Ink, Sketch.Star, Theme.Ink, outline);
+            var van = LeuSprite("rl_van.png");
+            float bw = RouletteScene.HeadW + 5 * RouletteScene.CellW, bh = RouletteScene.HeadH + 5 * RouletteScene.CellH;
+            var board = Img(grid, "khung", van ? van : Sketch.White, Theme.Hex("#2b2118"));
+            if (van) board.type = Image.Type.Tiled;
+            float rim = 4;   // viền ngoài = rim + Line / 2
+            At(board.rectTransform, Top, new Vector2(RouletteScene.GridX0 + bw * 0.5f, RouletteScene.GridTop + rim), new Vector2(bw + 2 * rim, bh + 2 * rim), Top);
+            var headSz = new Vector2(RouletteScene.HeadW, RouletteScene.HeadH);
+            var numSz = new Vector2(RouletteScene.CellW, RouletteScene.HeadH);
+            var elemSz = new Vector2(RouletteScene.HeadW, RouletteScene.CellH);
+            var cellSz = new Vector2(RouletteScene.CellW, RouletteScene.CellH);
+            // màu trước khi nhân vân (vân sáng ~0,92)
+            Color cream = Theme.Hex("#fff3d4"), gold = Theme.Hex("#ffcc4a"), payInk = Theme.RedD;
+            var star = RlCell(grid, "sao_vang", RouletteScene.CellPos(RlKind.Star, 0), headSz, gold, van, "?", 28, Theme.Ink, Sketch.Star, Theme.Ink, outline);
             var nums = new RouletteScene.Cell[5];
             for (int i = 0; i < 5; i++)
-                nums[i] = RlCell(grid, "so_" + (i + 1), RouletteScene.CellPos(RlKind.Num, i + 1), Theme.Paper2, "?", 38, Theme.Ink, null, Color.white, outline);
+                nums[i] = RlCell(grid, "so_" + (i + 1), RouletteScene.CellPos(RlKind.Num, i + 1), numSz, cream, van, "?", 40, Theme.Ink, null, Color.white, outline);
             // người dùng 2026-11-26: "để đỏ đen thôi, nhiều màu quá": ô đơn tô ĐỎ / ĐEN đúng màu ô đó trên mâm (vị trí chẵn đỏ, lẻ đen),
-            // cửa Hệ nền giấy với biểu tượng hệ tô mực; không tô theo màu hệ nữa
-            Color red = Theme.Hex("#cf3b2e"), black = Theme.Hex("#2a2422");
+            // cửa Hệ nền kem với biểu tượng hệ tô mực; không tô theo màu hệ. Đen sáng hơn nét kẻ mực để hai ô đen liền nhau vẫn tách.
+            Color red = Theme.Hex("#d8462f"), black = Theme.Hex("#4a413d");
             var elems = new RouletteScene.Cell[5];
             var singles = new RouletteScene.Cell[25];
             for (int e = 0; e < 5; e++)
             {
                 var el = Elements.All[e];
-                elems[e] = RlCell(grid, "he_" + Keys.Of(el), RouletteScene.CellPos(RlKind.Elem, e), Theme.Paper2, "?", 30, Theme.Ink,
+                elems[e] = RlCell(grid, "he_" + Keys.Of(el), RouletteScene.CellPos(RlKind.Elem, e), elemSz, cream, van, "?", 30, payInk,
                     art ? art.Icon(CasinoTableScene.ElemIcon(el)) : null, Theme.Ink, outline);
                 for (int n = 0; n < 5; n++)
                 {
                     int p = e * 5 + n;
                     var col = RouletteWheel.SlotOf(p) % 2 == 0 ? red : black;
-                    singles[p] = RlCell(grid, $"o_{p}", RouletteScene.CellPos(RlKind.Single, p), col, (n + 1).ToString(), 40, Color.white, null, Color.white, outline);
+                    singles[p] = RlCell(grid, $"o_{p}", RouletteScene.CellPos(RlKind.Single, p), cellSz, col, van, (n + 1).ToString(), 44, Color.white, null, Color.white, outline);
                 }
             }
 
@@ -444,7 +495,7 @@ namespace PokiClash.EditorTools
             for (int i = 0; i < chips.Length; i++)
             {
                 var root = N(stage, "chip_" + i, typeof(CanvasGroup));
-                At(root, Top, RouletteScene.BetSpot, new Vector2(52, 52), Mid);
+                At(root, Top, RouletteScene.BetSpot, new Vector2(46, 46), Mid);
                 var img = Img(root, "hinh", LeuSprite("bj_chip_do.png"), Color.white);
                 img.preserveAspect = true;
                 HomeSceneMenu.Fill(img.rectTransform);
@@ -494,10 +545,7 @@ namespace PokiClash.EditorTools
             var rig = rigHolder.gameObject.AddComponent<DealerRig>();
             rig.Setup(AssetDatabase.LoadAssetAtPath<TextAsset>(DealerRigPath), back, front, S);
 
-            // dòng chữ trên bàn (giữa khay chip và bảng cược): hướng dẫn đặt chip, rồi ô ra + thắng thua
-            var banner = Txt(stage, "ket_qua", 30, Theme.Yellow);
-            At(banner.rectTransform, Top, new Vector2(0, -750), new Vector2(900, 40), Mid);
-            if (outline) banner.fontSharedMaterial = outline;
+            // dòng chữ (hướng dẫn đặt chip, rồi ô ra + thắng thua): dải kết quả của HUD chung (trước nằm trên bảng cược)
 
             // bong bóng thoại: bên phải đầu Lão Mực, dưới bảng Hũ bàn / Cách chơi, không đè mặt (đầu chiếm x ±150, y −225..−490)
             var bubble = Img(stage, "bong_bong", Sketch.PanelThin, new Color(1f, 0.98f, 0.92f, 0.97f), false, true);
@@ -508,10 +556,12 @@ namespace PokiClash.EditorTools
             bubbleText.rectTransform.offsetMax = new Vector2(-16, -8);
             bubble.gameObject.SetActive(false);
 
-            var clear = Btn(assets, page, "bo_chip", "?", BtnColor.Paper, Bottom, new Vector2(-350, 40), new Vector2(300, 120));
-            var spin = Btn(assets, page, "quay", "?", BtnColor.Green, Bottom, new Vector2(150, 40), new Vector2(600, 130));
+            // hàng đáy chuẩn: (bộ cược của HUD chung bên trái) | Quay giữa 440 x 140 | Bỏ chip bên phải 200 (nút to, chữ rõ)
+            var spin = BigBtn(assets, page, "quay", BtnColor.Green, new Vector2(0, RowY), new Vector2(MainW, MainH));
+            var clear = BigBtn(assets, page, "bo_chip", BtnColor.Paper, new Vector2(SecX, RowY), new Vector2(SecW, SecH));
+            CasinoTableHudMenu.Build(assets, scene, page, new CasinoTableHudMenu.Opt());
             scene.Setup(stage, fly, rig, grid.GetComponent<CanvasGroup>(), singles, elems, nums, star, chips, win, wheel, rotor.rectTransform,
-                ball.rectTransform, flyBall.rectTransform, marker.rectTransform, bubble.rectTransform, bubbleText, banner, clear, spin,
+                ball.rectTransform, flyBall.rectTransform, marker.rectTransform, bubble.rectTransform, bubbleText, null, clear, spin,
                 new[] { LeuSprite("bj_chip_do.png"), LeuSprite("bj_chip_xanh.png"), LeuSprite("bj_chip_la.png"), LeuSprite("bj_chip_vang.png") },
                 new[] { LeuSprite("bj_chong_do.png"), LeuSprite("bj_chong_xanh.png"), LeuSprite("bj_chong_la.png"), LeuSprite("bj_chong_vang.png") });
         }

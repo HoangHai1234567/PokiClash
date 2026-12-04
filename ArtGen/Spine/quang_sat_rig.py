@@ -18,6 +18,12 @@ inbox/quang_sat_ghichu.md. Cách làm như tinh_sat_rig.py (skill pokiclash-spin
              rút về khớp đúng chỗ tay thật;
     skill  = CHUI ĐẤT: bật lên lộn ngược, cắm đầu xuống hố; gò đất (mũi tinh thể ló lên như vây cá) chạy tới đối thủ (`move`, khai
              lunge: game nắn tới 72 % quãng); TRỒI LÊN HÚC từ dưới (đoạn bật của skill_01_2); nhảy lùi về chỗ cũ.
+    win    = (Claude 2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md) CHUI ĐẤT RỒI TRỒI PHẮT: nén, nhón, chui tọt xuống hố, hố rung,
+             trồi phắt lên (dạng 1 xoay tít hai vòng như mũi khoan, dạng 2 lộn nhào), bung hai tay chữ V khoe tinh thể, rơi chạm đất,
+             giơ tay hai nhịp (mắt ^ ^); về đúng khung 0 idle. Sự kiện cham_dat (chạm đáy hố, chạm đất), gam (lúc trồi phắt).
+    lose   = (Claude 2026-12-04) LÚN NỬA NGƯỜI xuống hố, hai tay quặng rũ chống đất hình chữ A, mắt lim dim nhìn xuống, một tiếng thở
+             dài (hít lên, xẹp sâu, mắt nhắm), run nhẹ; dạng 1 lấy tay chọc đất, dạng 2 lắc đầu chán nản.
+             Nướng thô (không dong_vong); ghép vào game bằng quang_sat_thang_thua.py (dung / ghep / kiem).
 Xương, lưới và chuyển động gốc là của nhà phát hành game gốc; hình là của mình. Dùng nội bộ, không đăng công khai.
 
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/quang_sat_rig.py        → inbox/quang_sat_1/rig/
@@ -806,6 +812,238 @@ def lam_clip(sk, info, cao=310.0):
                              (D_APPEAR, 1.0, "io")])
             P.scale("day", sx, 2.0 - sx)
 
+    # ------------------------------------------------ thắng / thua (2026-12-04, hộp kết quả trận + sân; ArtGen/Spine/thang_thua/DAC_TA.md)
+    # win (lặp, khung đầu = khung cuối = khung 0 idle):
+    #   dạng 1 "khoan đất" 2,5 s: nén nheo mắt, nhón lên, hai tay quặng chụm lên như mũi khoan, CHUI tọt xuống đất (hố mở: cham_dat), đất rung
+    #          chờ, TRỒI PHẮT lên xoay tít hai vòng như mũi khoan (gam), tới đỉnh bung hai tay chữ V, mắt mở to; rơi chạm đất (cham_dat), ngả
+    #          ra sau tự hào, hai tay giơ hai nhịp, mắt cười ^ ^; về idle.
+    #   dạng 2 nặng hơn, 2,7 s: gồng rung lấy đà dài, chui đất (cham_dat), trồi phắt lên (gam) rồi LỘN một vòng tới trước, bung tay, đáp nặng
+    #          (cham_dat), gồng khoe chùm gai (rung hai dáng), mắt cười; về idle.
+    # lose (lặp, cả vòng ở dáng xìu): lún nửa người xuống hố, cúi mặt, hai tay quặng mất lực rơi nằm bệt hai bên mép hố, mắt cụp nhìn đất; hít
+    #   lên (nhô lên, tay nhấc) rồi thở dài xẹp sâu (mắt nhắm ‿ ‿), run nhẹ; dạng 1 lấy mũi tay khều đất hai cái; dạng 2 lún sâu hơn, thở
+    #   chậm hơn, lắc đầu chán nản.
+    def _tay_info(ben):
+        """tâm tinh thể tay (toạ độ riêng của xương), hướng ĐẦU DƯỚI (đầu chĩa xuống ở dáng gốc) so với trục xương, và điểm đục quanh tâm."""
+        s, b = TAY[ben]
+        L = sk.luoi[(s, s)]
+        V = np.asarray(sk.atts[s][s]["V"], float)
+        M, *_ = np.linalg.lstsq(np.c_[L.pts, np.ones(len(L.pts))], V, rcond=None)
+        al = np.asarray(sk.images[s])[..., 3]
+        ys, xs = np.nonzero(al > 128)
+        Q = np.c_[xs + 0.5, ys + 0.5, np.ones(len(xs))] @ M
+        c = Q.mean(0)
+        ax = np.linalg.svd(Q - c, full_matrices=False)[2][0]
+        if ax[1] > 0:
+            ax = -ax
+        h0 = math.degrees(math.atan2(ax[1], ax[0]))
+        return dict(cl=np.linalg.solve(sk.W0[b], np.array([c[0], c[1], 1.0]))[:2], d=h0 - _goc(sk.W0[b]), h0=h0, Q=(Q - c)[::3])
+
+    TAYI = {ben: _tay_info(ben) for ben in TAY}
+
+    def _xoay(v, g):
+        r = math.radians(g)
+        return np.array([math.cos(r) * v[0] - math.sin(r) * v[1], math.sin(r) * v[0] + math.cos(r) * v[1]])
+
+    def dat_tay(P, ben, c, huong, k, tg=False):
+        """tay quặng `ben`: tâm tinh thể tới c, đầu dưới chĩa hướng `huong` (độ); c, huong theo khung xương tam (gốc ở tâm thân, xoay theo
+        thân) hoặc thế giới (tg=True). k: mức hoà từ dáng đang có (gọi nối nhiều lần = chuyển dáng nối tiếp)."""
+        if k <= 1e-4:
+            return
+        I_ = TAYI[ben]
+        c = np.asarray(c, float)
+        if not tg:
+            Wt = sk.the_gioi(P)["tam"]
+            gt = _goc(Wt)
+            c = Wt[:2, 2] + _xoay(c, gt)
+            huong = huong + gt
+        g = huong - I_["d"]
+        dat_tg(P, TAY[ben][1], c - _xoay(I_["cl"], g), g, k)
+
+    def day_tay(ben, huong):
+        """y thấp nhất của tinh thể tay so với tâm của nó khi đầu dưới chĩa `huong` (đặt nằm trên đất)."""
+        I_ = TAYI[ben]
+        r = math.radians(huong - I_["h0"])
+        return float((math.sin(r) * I_["Q"][:, 0] + math.cos(r) * I_["Q"][:, 1]).min())
+
+    def bep(P, doc, ngang=None):
+        """nén / giãn thân (xương thân longdan_9: trục x dọc, gốc ở đáy thân); tay quặng không méo theo."""
+        P.scale("longdan_9", doc, (2.0 - doc) if ngang is None else ngang)
+
+    def mat_kieu(P, kieu):
+        """mo: mắt thường; nham: > <; ngu: nhắm ‿ ‿ (buồn, thở dài); vui: ‿ ‿ lật dọc thành ^ ^ (cười)."""
+        if kieu == "nham":
+            P.att["longdan_7"], P.att["longdan_8"] = "longdan_5", "longdan_6"
+        elif kieu in ("ngu", "vui"):
+            P.att["longdan_7"], P.att["longdan_8"] = "ngu_t", "ngu_p"
+            if kieu == "vui":                              # xương mắt xoay ~91°: trục x là chiều dọc
+                P.scale("longdan_16", -1.0, 1.0)
+                P.scale("longdan_17", -1.0, 1.0)
+        else:
+            P.att["longdan_7"], P.att["longdan_8"] = "longdan_7", "longdan_8"
+
+    Y_DUOI = -1.2 * top                                    # chui hẳn dưới đất: đỉnh tinh thể giữa dưới đáy lòng hố
+    # tư thế tay (theo khung xương tam): (tâm, hướng đầu dưới)
+    TAY_KHOAN = {"t": ((-108.0, 98.0), -80.0), "p": ((100.0, 96.0), -100.0)}      # chụm lên dọc hai bên đầu như mũi khoan
+    TAY_V = {"t": ((-170.0, 100.0), -58.0), "p": ((182.0, 88.0), -122.0)}         # chữ V giơ cao
+    TAY_V2 = {"t": ((-188.0, 14.0), -26.0), "p": ((192.0, 8.0), -154.0)}          # chữ V hạ (nhịp giơ tay)
+    if DANG == 2:                                         # dạng 2 tay dài hơn, thân rộng hơn chút
+        TAY_KHOAN = {"t": ((-116.0, 104.0), -80.0), "p": ((108.0, 100.0), -100.0)}
+        TAY_V = {"t": ((-182.0, 104.0), -56.0), "p": ((196.0, 92.0), -124.0)}
+        TAY_V2 = {"t": ((-198.0, 36.0), -36.0), "p": ((204.0, 30.0), -144.0)}
+
+    def tay_v(P, t, k, pu, tre=0.03):
+        """hai tay về chữ V, pu(t) = 1 giơ cao, 0 hạ; tay phải trễ `tre` giây."""
+        for ben, dt in (("t", 0.0), ("p", tre)):
+            u = pu(t - dt)
+            (c1, h1), (c2, h2) = TAY_V[ben], TAY_V2[ben]
+            dat_tay(P, ben, (c2[0] + (c1[0] - c2[0]) * u, c2[1] + (c1[1] - c2[1]) * u), h2 + (h1 - h2) * u, k)
+
+    def t_cat_dat(y0, y1, t0, t1):
+        """giờ thân rơi ease "in" từ y0 (t0) xuống y1 (t1) chạm mặt đất (day = 0)."""
+        return t0 + (t1 - t0) * (y0 / (y0 - y1)) ** (1.0 / 3.0)
+
+    if DANG == 1:
+        D_WIN, D_LOSE = 2.5, 2.8
+        W_NHON, W_DUOI, W_TROI, W_DINH, W_CHAM = 0.36, 0.52, 24 / 30.0, 1.26, 46 / 30.0     # chạm đất đúng một khung nướng (30 khung/giây)
+        W_EV = [(round(t_cat_dat(40.0, Y_DUOI, W_NHON, W_DUOI), 3), "cham_dat", ""), (round(W_TROI + 1 / 30.0, 3), "gam", ""),
+                (round(W_CHAM, 3), "cham_dat", "")]
+    else:
+        D_WIN, D_LOSE = 2.7, 3.0
+        W_NHON, W_DUOI, W_TROI, W_DINH, W_CHAM = 0.46, 0.62, 28 / 30.0, 1.56, 52 / 30.0
+        W_EV = [(round(t_cat_dat(30.0, Y_DUOI, W_NHON, W_DUOI), 3), "cham_dat", ""), (round(W_TROI + 1 / 30.0, 3), "gam", ""),
+                (round(W_CHAM, 3), "cham_dat", "")]
+
+    def win1(t, P):
+        D = D_WIN
+        # tay: chụm mũi khoan (0,14 → 0,30) tới lúc bung chữ V ở đỉnh (1,18 → 1,26); rồi giơ hai nhịp; về idle
+        kk = hoat.cv(t, [(0, 0), (0.14, 0), (0.30, 1.0, "out"), (W_DINH, 1.0)]) if t < W_DINH + 0.005 else 0.0
+        for ben in TAY:
+            dat_tay(P, ben, *TAY_KHOAN[ben], kk)
+        kv = hoat.cv(t, [(0, 0), (1.18, 0), (W_DINH, 1.0, "out"), (2.12, 1.0), (2.46, 0.0, "io")])
+        pu = lambda x: hoat.cv(x, [(0, 1), (1.38, 1.0), (W_CHAM, 0.80, "io"), (W_CHAM + 0.08, 0.0, "out"), (1.70, 1.0, "out"),  # noqa: E731
+                                   (1.84, 0.0, "io"), (1.98, 1.0, "out"), (2.12, 0.85, "io"), (D, 0.85)])
+        tay_v(P, t, kv, pu)
+        # thân: nén, nhón, chui tọt xuống, dưới đất, trồi phắt, lơ lửng ở đỉnh, rơi chạm đất
+        y = hoat.cv(t, [(0, 0), (0.20, -4, "io"), (0.31, 38, "out"), (W_NHON, 40, "io"), (W_DUOI, Y_DUOI, "in"), (W_TROI, Y_DUOI),
+                        (W_TROI + 0.06, -0.55 * top, "out"), (1.20, 122, "out"), (1.32, 128, "io"), (W_CHAM, 0, "in"),
+                        (1.70, 0.0), (1.76, 10.0, "out"), (1.84, 0.0, "in"), (1.98, 0.0), (2.04, 10.0, "out"), (2.12, 0.0, "in"), (D, 0)])
+        P.move("day", 0.0, y)
+        P.rot("tam", hoat.cv(t, [(0, 0), (0.20, -4, "io"), (0.31, 2, "out"), (W_DUOI, 0, "io"), (W_CHAM, 0), (1.66, 8, "out"), (2.12, 8, "io"),
+                                 (2.44, 0, "io"), (D, 0)]))
+        sv = hoat.cv(t, [(0, 1), (0.20, 0.84, "io"), (0.29, 1.14, "out"), (0.38, 1.04, "io"), (0.46, 1.16, "in"), (W_TROI, 1.16),
+                         (W_TROI + 0.06, 1.18, "out"), (1.18, 1.10, "io"), (W_DINH, 0.92, "out"), (1.36, 1.04, "io"), (1.46, 1.06, "io"),
+                         (W_CHAM, 1.06), (W_CHAM + 0.07, 0.80, "out"), (W_CHAM + 0.17, 1.06, "io"),
+                         (1.72, 1.06, "io"), (1.84, 0.95, "io"), (2.0, 1.06, "io"), (2.12, 0.97, "io"), (2.44, 1.0, "io"), (D, 1.0)])
+        bep(P, sv)
+        # mắt
+        if W_TROI <= t < 1.22:
+            mat_kieu(P, "nham")
+        elif 1.56 <= t < 2.12:
+            mat_kieu(P, "vui")
+        else:
+            mat_co(P, hoat.cv(t, [(0, 1), (0.10, 1), (0.20, 0.58, "out"), (W_DUOI, 0.58), (1.22, 1.25), (1.32, 1.18, "io"), (1.56, 1.1),
+                                  (2.12, 0.55), (2.26, 1.12, "out"), (2.44, 1.0, "io"), (D, 1.0)]))
+        # hố + mặt nạ cắt: mở khi đáy chạm đất, rung chờ trồi, nảy lúc trồi, khép khi thân ra hẳn
+        k = hoat.cv(t, [(0, 0), (W_EV[0][0] - 0.02, 0), (W_EV[0][0] + 0.05, 1.15, "out"), (W_EV[0][0] + 0.12, 1.0, "io"), (W_TROI, 1.0),
+                        (W_TROI + 0.04, 1.2, "out"), (W_TROI + 0.12, 1.0, "io"), (1.00, 1.0), (1.14, 0.0, "in"), (D, 0)])
+        if 0.62 <= t < W_TROI:
+            k *= 1 + 0.05 * hoat.rung(t, 0.62, W_TROI)
+        ho_hien(P, k)
+        cat_bat(P, 0.40 <= t < 1.02)
+        # xoay tít hai vòng như mũi khoan lúc trồi lên (lật ngang trên xương day, gọi SAU khi đặt tay); chậm dần về cuối để phần tư vòng
+        # chót (mặt quay ra) trùng lúc bung tay chữ V, không khung nào đứng nghiêng mép đúng lúc bung
+        if W_TROI <= t < W_DINH:
+            P.scale("day", math.cos(2 * math.pi * 2 * hoat.ease((t - W_TROI) / (W_DINH - W_TROI), "sin")), 1.0)
+
+    def win2(t, P):
+        D = D_WIN
+        LON0, LON1 = 1.10, 1.52                            # lộn một vòng tới trước (tam −360°, giữ tới hết clip: 360 ≡ 0)
+        kk = hoat.cv(t, [(0, 0), (0.26, 0), (0.42, 1.0, "out"), (W_DINH, 1.0)]) if t < W_DINH + 0.005 else 0.0
+        for ben in TAY:
+            dat_tay(P, ben, *TAY_KHOAN[ben], kk)
+        kv = hoat.cv(t, [(0, 0), (1.48, 0), (W_DINH, 1.0, "out"), (2.32, 1.0), (2.64, 0.0, "io")])
+        pu = lambda x: hoat.cv(x, [(0, 1), (1.62, 1.0), (W_CHAM, 0.75, "io"), (W_CHAM + 0.10, 0.0, "out"), (1.98, 1.0, "out"),  # noqa: E731
+                                   (2.32, 1.0), (D, 1.0)])
+        tay_v(P, t, kv, pu, tre=0.04)
+        g = hoat.bao(t, 2.00, 2.30, 0.04, 0.06) * hoat.rung(t, 2.0, 2.30)      # gồng khoe: rung hai dáng
+        for ben, dau in (("t", 1.0), ("p", -1.0)):
+            if g:
+                P.rot(TAY[ben][1], 3.0 * g * dau)
+        y = hoat.cv(t, [(0, 0), (0.32, -6, "io"), (0.42, 28, "out"), (W_NHON, 30, "io"), (W_DUOI, Y_DUOI, "in"), (W_TROI, Y_DUOI),
+                        (W_TROI + 0.06, -0.55 * top, "out"), (1.26, 112, "out"), (1.42, 124, "io"), (W_CHAM, 0, "in"), (D, 0)])
+        P.move("day", 0.0, y)
+        lon = -360.0 * ease((t - LON0) / (LON1 - LON0), "io") if t > LON0 else 0.0
+        rung0 = hoat.bao(t, 0.06, 0.32, 0.06, 0.04) * hoat.rung(t, 0.06, 0.32)    # gồng lấy đà
+        P.rot("tam", lon + 1.6 * rung0 + 1.4 * g + hoat.cv(t, [(0, 0), (0.32, -5, "io"), (0.42, 2, "out"), (W_DUOI, 0, "io"), (W_CHAM, 0),
+                                                              (1.90, 7, "out"), (2.32, 7, "io"), (2.62, 0, "io"), (D, 0)]))
+        sv = hoat.cv(t, [(0, 1), (0.32, 0.80, "io"), (0.40, 1.12, "out"), (0.50, 1.04, "io"), (0.56, 1.15, "in"), (W_TROI, 1.15),
+                         (W_TROI + 0.06, 1.17, "out"), (1.20, 1.08, "io"), (LON0, 1.06), (1.30, 0.94, "io"), (LON1, 1.0, "io"),
+                         (W_CHAM, 1.04), (W_CHAM + 0.08, 0.76, "out"), (W_CHAM + 0.20, 1.08, "io"), (W_CHAM + 0.32, 0.97, "io"),
+                         (2.0, 1.07, "io"), (2.30, 1.07), (2.62, 1.0, "io"), (D, 1.0)])
+        bep(P, sv + 0.015 * g)
+        if W_TROI <= t < 1.56:
+            mat_kieu(P, "nham")
+        elif 1.84 <= t < 2.34:
+            mat_kieu(P, "vui")
+        else:
+            mat_co(P, hoat.cv(t, [(0, 1), (0.10, 1), (0.26, 0.55, "out"), (W_DUOI, 0.55), (1.56, 1.25), (1.66, 1.2, "io"), (1.84, 1.1),
+                                  (2.34, 0.55), (2.48, 1.12, "out"), (2.64, 1.0, "io"), (D, 1.0)]))
+        k = hoat.cv(t, [(0, 0), (W_EV[0][0] - 0.02, 0), (W_EV[0][0] + 0.05, 1.18, "out"), (W_EV[0][0] + 0.13, 1.0, "io"), (W_TROI, 1.0),
+                        (W_TROI + 0.04, 1.25, "out"), (W_TROI + 0.13, 1.0, "io"), (1.12, 1.0), (1.26, 0.0, "in"), (D, 0)])
+        if 0.70 <= t < W_TROI:
+            k *= 1 + 0.07 * hoat.rung(t, 0.70, W_TROI)
+        ho_hien(P, k)
+        cat_bat(P, 0.50 <= t < 1.12)
+
+    def f_win(t, P):
+        dat(P, "idle_01", 0.0, mat=False)                 # nền: khung 0 idle
+        (win1 if DANG == 1 else win2)(t, P)
+
+    # lose: hơi thở (0 dáng xìu, +1 hít căng, −1 xẹp sâu), lặp đúng D_LOSE
+    s_l = D_LOSE / 2.8
+
+    def tho(t):
+        return hoat.cv(t % D_LOSE, [(0, 0), (0.35 * s_l, 0, "io"), (1.10 * s_l, 1.0, "io"), (1.24 * s_l, 1.0, "io"), (1.62 * s_l, -0.9, "out"),
+                                    (1.98 * s_l, -1.05, "io"), (D_LOSE, 0, "io")])
+
+    LUN = 42.0 if DANG == 1 else 46.0                     # lún xuống hố (đơn vị rig; thân cao ~240 không kể tinh thể); mắt vẫn trên mép hố
+    HO_L = 1.2                                             # hố to hơn chút cho cả bề ngang thân lọt (mặt nạ cắt phóng theo)
+    X_TAY = {"t": -170.0, "p": 168.0} if DANG == 1 else {"t": -182.0, "p": 182.0}
+    H_TAY = {"t": 40.0, "p": -40.0}                        # tay rũ: mũi ngoài cắm xuống đất, đầu trong tựa vào sườn thân (hình chữ A)
+
+    def f_lose(t, P):
+        dat(P, "idle_01", 0.0, mat=False)
+        b, b1, b2 = tho(t), tho(t - 0.08), tho(t - 0.16)
+        r = (0.35 * hoat.bao(t, 0.40 * s_l, 1.05 * s_l, 0.12, 0.12) + (hoat.bao(t, 1.98, 2.40, 0.08, 0.12) if DANG == 1 else 0.0)) * \
+            hoat.rung(t, 0.0, D_LOSE)
+        lac = 0.0
+        if DANG == 2:                                       # lắc đầu chán nản (hai lượt) sau tiếng thở dài
+            u = (t - 2.10) / 0.70
+            if 0 < u < 1:
+                lac = 5.5 * math.sin(2 * math.pi * 2 * u) * math.sin(math.pi * u)
+        vi = math.sin(2 * math.pi * 2 * t / D_LOSE)        # vi chuyển động lúc giữ dáng (lắc lư rất nhẹ, khép vòng)
+        P.move("day", 0.0, -LUN + (16.0 if b > 0 else (13.0 if DANG == 1 else 11.0)) * b + 1.5 * vi)
+        P.rot("tam", -7.0 + 3.0 * b + 0.9 * r + lac + 0.9 * vi)
+        bep(P, 0.94 + 0.05 * b, 1.06 - 0.04 * b)
+        ho_hien(P, HO_L)
+        cat_bat(P, True)
+        P.scale("cat_x", HO_L, HO_L)
+        # hai tay quặng mất lực nằm bệt trên đất hai bên mép hố; hít thì nhấc lên chút, thở ra rơi phịch lại
+        nh = max(0.0, b1)
+        for ben in TAY:
+            dau = 1.0 if ben == "t" else -1.0
+            h = H_TAY[ben] - dau * 16.0 * nh
+            if ben == "t" and DANG == 1:                     # khều đất hai cái bằng mũi tay
+                h -= 13.0 * (hoat.bao(t, 2.02 * s_l, 2.20 * s_l, 0.06, 0.06) + hoat.bao(t, 2.24 * s_l, 2.42 * s_l, 0.06, 0.06))
+            h += 1.2 * r * dau
+            dat_tay(P, ben, (tam[0] + X_TAY[ben] + dau * 6.0 * nh, 1.0 - day_tay(ben, h) + 12.0 * nh), h, 1.0, tg=True)
+        # mắt cụp nhìn xuống đất; thở dài thì nhắm
+        if 1.44 * s_l <= t % D_LOSE < 2.0 * s_l:
+            mat_kieu(P, "ngu")
+        else:
+            mat_co(P, 0.48 + 0.2 * max(0.0, b2))
+        P.move("longdan_5", -5.0 + 2.0 * max(0.0, b2), 0.0)
+
     ev_cast = [(round(T_PHONG[k], 4), "phong", k) for k in BAY_MANH] + [(round(T_PHONG["t"] + BAY + 0.012, 3), "trung", "")] +               [(round(T_PHONG[k] + BAY + GIU + VE, 3), "ve", k) for k in BAY_MANH]
     ev_skill = [(T_DAO, "dao", ""), (T_CHAY0, "chay", ""), (T_TROI, "troi", ""), (T_SKILL_HUC, "trung", ""), (T_DAP, "cham_dat", "")]
     if DANG == 2:
@@ -820,6 +1058,8 @@ def lam_clip(sk, info, cao=310.0):
         Clip("skill", D_SKILL, f_skill, ev=ev_skill, trung=T_SKILL_HUC),
         Clip("hit", CD["hit_01"][0], f_hit),
         Clip("die", CD["die_01"][0] + TAN, f_die),
+        Clip("win", D_WIN, f_win, loop=True, ev=W_EV),
+        Clip("lose", D_LOSE, f_lose, loop=True),
     ]
     return clips, than_cast
 
@@ -878,7 +1118,20 @@ def nuong_idle(sk, c):
     return fr
 
 
+def nuong_tho(sk, c):
+    """win / lose: nướng thẳng, không dong_vong (hàm đã khép vòng; dạng 2 win giữ tam −360° ≡ 0 tới hết clip, hoà về 0 là quay ngược
+    trọn một vòng)."""
+    fr = []
+    for i in range(int(round(c.dur * FPS)) + 1):
+        P = khung.Pose()
+        c.fn(min(c.dur, i / FPS), P)
+        fr.append(P)
+    return fr
+
+
 def nuong(sk, c):
+    if c.ten in ("win", "lose"):
+        return nuong_tho(sk, c)
     return nuong_idle(sk, c) if c.ten == "idle" else hoat.nuong(sk, c)
 
 
@@ -943,7 +1196,7 @@ def main(a):
         out.save(pth)
         print(pth, out.size)
         return
-    xuat.xuat_het(sk, clips, RA, TEN_RIG, frames={"idle": nuong_idle(sk, clips[1])},
+    xuat.xuat_het(sk, clips, RA, TEN_RIG, frames={"idle": nuong_idle(sk, clips[1]), **{c.ten: nuong_tho(sk, c) for c in clips if c.ten in ("win", "lose")}},
                   tieu_de=f"Tinh linh quặng sắt dạng {DANG} ({TEN_RIG}): tướng 3 đảo Kim", dang=DANG, so_dang=2, dung_yen=("cast",),
                   khong_khop=("attack",) if DANG == 2 else (),
                   lao=("skill",), far=("cast",), far_aim=("cast",), ma_goc=None, khop_idle=0.2, cao=cao, impact=IMPACT,

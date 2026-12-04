@@ -223,5 +223,357 @@
   "diamondW": 2190.0,
   "grid": 72,
   "stretchX": 1.0
+ },
+ "home_b_main_t2": {
+  "w": 465,
+  "h": 544,
+  "kind": "object",
+  "pivot": [
+   0.5204,
+   0.0
+  ],
+  "foot": 464,
+  "cells": 6
+ },
+ "home_b_main_t3": {
+  "w": 470,
+  "h": 703,
+  "kind": "object",
+  "pivot": [
+   0.517,
+   0.0
+  ],
+  "foot": 464,
+  "cells": 6
+ },
+ "home_b_main_t4": {
+  "w": 500,
+  "h": 809,
+  "kind": "object",
+  "pivot": [
+   0.506,
+   0.0
+  ],
+  "foot": 498,
+  "cells": 6
+ },
+ "home_b_field_t2": {
+  "w": 451,
+  "h": 514,
+  "kind": "object",
+  "pivot": [
+   0.5033,
+   0.0
+  ],
+  "foot": 450,
+  "cells": 4
+ },
+ "home_b_field_t3": {
+  "w": 480,
+  "h": 607,
+  "kind": "object",
+  "pivot": [
+   0.4885,
+   0.0
+  ],
+  "foot": 479,
+  "cells": 4
+ },
+ "home_b_field_t4": {
+  "w": 499,
+  "h": 715,
+  "kind": "object",
+  "pivot": [
+   0.482,
+   0.0
+  ],
+  "foot": 498,
+  "cells": 4
+ },
+ "home_b_orchard_t2": {
+  "w": 465,
+  "h": 516,
+  "kind": "object",
+  "pivot": [
+   0.5065,
+   0.0
+  ],
+  "foot": 464,
+  "cells": 4
+ },
+ "home_b_orchard_t3": {
+  "w": 462,
+  "h": 570,
+  "kind": "object",
+  "pivot": [
+   0.5022,
+   0.0
+  ],
+  "foot": 461,
+  "cells": 4
+ },
+ "home_b_orchard_t4": {
+  "w": 486,
+  "h": 753,
+  "kind": "object",
+  "pivot": [
+   0.4959,
+   0.0
+  ],
+  "foot": 483,
+  "cells": 4
+ },
+ "home_b_sawmill_t2": {
+  "w": 487,
+  "h": 488,
+  "kind": "object",
+  "pivot": [
+   0.5133,
+   0.0
+  ],
+  "foot": 475,
+  "cells": 4
+ },
+ "home_b_sawmill_t3": {
+  "w": 472,
+  "h": 616,
+  "kind": "object",
+  "pivot": [
+   0.4968,
+   0.0
+  ],
+  "foot": 471,
+  "cells": 4
+ },
+ "home_b_sawmill_t4": {
+  "w": 499,
+  "h": 785,
+  "kind": "object",
+  "pivot": [
+   0.4449,
+   0.0
+  ],
+  "foot": 498,
+  "cells": 4
+ },
+ "home_b_pond_t2": {
+  "w": 489,
+  "h": 448,
+  "kind": "object",
+  "pivot": [
+   0.4939,
+   0.0312
+  ],
+  "foot": 445,
+  "cells": 4
+ },
+ "home_b_pond_t3": {
+  "w": 482,
+  "h": 491,
+  "kind": "object",
+  "pivot": [
+   0.4896,
+   0.0102
+  ],
+  "foot": 458,
+  "cells": 4
+ },
+ "home_b_pond_t4": {
+  "w": 509,
+  "h": 544,
+  "kind": "object",
+  "pivot": [
+   0.4853,
+   0.0
+  ],
+  "foot": 506,
+  "cells": 4
+ },
+ "home_b_mine_t2": {
+  "w": 468,
+  "h": 501,
+  "kind": "object",
+  "pivot": [
+   0.5043,
+   0.0
+  ],
+  "foot": 467,
+  "cells": 6
+ },
+ "home_b_mine_t3": {
+  "w": 476,
+  "h": 677,
+  "kind": "object",
+  "pivot": [
+   0.4842,
+   0.0
+  ],
+  "foot": 475,
+  "cells": 6
+ },
+ "home_b_mine_t4": {
+  "w": 501,
+  "h": 903,
+  "kind": "object",
+  "pivot": [
+   0.479,
+   0.0
+  ],
+  "foot": 500,
+  "cells": 6
+ },
+ "home_b_forge_t2": {
+  "w": 465,
+  "h": 600,
+  "kind": "object",
+  "pivot": [
+   0.4763,
+   0.0
+  ],
+  "foot": 464,
+  "cells": 4
+ },
+ "home_b_forge_t3": {
+  "w": 459,
+  "h": 765,
+  "kind": "object",
+  "pivot": [
+   0.4935,
+   0.0
+  ],
+  "foot": 458,
+  "cells": 4
+ },
+ "home_b_forge_t4": {
+  "w": 499,
+  "h": 902,
+  "kind": "object",
+  "pivot": [
+   0.4459,
+   0.0
+  ],
+  "foot": 498,
+  "cells": 4
+ },
+ "home_b_kitchen_t2": {
+  "w": 440,
+  "h": 534,
+  "kind": "object",
+  "pivot": [
+   0.5648,
+   0.0
+  ],
+  "foot": 439,
+  "cells": 4
+ },
+ "home_b_kitchen_t3": {
+  "w": 456,
+  "h": 729,
+  "kind": "object",
+  "pivot": [
+   0.5143,
+   0.0
+  ],
+  "foot": 455,
+  "cells": 4
+ },
+ "home_b_kitchen_t4": {
+  "w": 486,
+  "h": 934,
+  "kind": "object",
+  "pivot": [
+   0.501,
+   0.0
+  ],
+  "foot": 485,
+  "cells": 4
+ },
+ "home_b_storage_t2": {
+  "w": 455,
+  "h": 488,
+  "kind": "object",
+  "pivot": [
+   0.5055,
+   0.0
+  ],
+  "foot": 452,
+  "cells": 4
+ },
+ "home_b_storage_t3": {
+  "w": 470,
+  "h": 616,
+  "kind": "object",
+  "pivot": [
+   0.5181,
+   0.0
+  ],
+  "foot": 469,
+  "cells": 4
+ },
+ "home_b_storage_t4": {
+  "w": 484,
+  "h": 717,
+  "kind": "object",
+  "pivot": [
+   0.4938,
+   0.0
+  ],
+  "foot": 483,
+  "cells": 4
+ },
+ "home_b_waterwheel_t2": {
+  "w": 428,
+  "h": 473,
+  "kind": "object",
+  "pivot": [
+   0.4977,
+   0.0
+  ],
+  "foot": 427,
+  "cells": 4
+ },
+ "home_b_waterwheel_t3": {
+  "w": 428,
+  "h": 534,
+  "kind": "object",
+  "pivot": [
+   0.4988,
+   0.0
+  ],
+  "foot": 427,
+  "cells": 4
+ },
+ "home_b_hotspring_t2": {
+  "w": 404,
+  "h": 439,
+  "kind": "object",
+  "pivot": [
+   0.4988,
+   0.0
+  ],
+  "foot": 403,
+  "cells": 4
+ },
+ "home_b_well_t2": {
+  "w": 616,
+  "h": 818,
+  "kind": "object",
+  "pivot": [
+   0.4682,
+   0.0
+  ],
+  "foot": 515,
+  "cells": 2
+ },
+ "home_b_well_t3": {
+  "w": 655,
+  "h": 962,
+  "kind": "object",
+  "pivot": [
+   0.4941,
+   0.0
+  ],
+  "foot": 556,
+  "cells": 2
  }
 }

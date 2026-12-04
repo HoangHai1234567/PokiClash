@@ -18,7 +18,9 @@ Rig gốc điều khiển bằng:
   bone4 > bone13 (mắt: dời = liếc), bone14 (gốc tóc) > các chuỗi lá, dây leo
   mắt đổi ảnh trong slot P_SL_bq1: bq1 thường, bq2 xếch giận (mở to), bq3 xếch hẹp, bq4 "> <", bq5 nhắm (nét lượn), bq6 nửa nhắm có mày (gồng)
 
-Kênh riêng cho rig của MÌNH (rig gốc không có, xem thử không thấy): ex["nguoi"] = (dx, dy) con ngươi, ex["mieng"] = 0..1 há mồm.
+Kênh riêng cho rig của MÌNH (rig gốc không có, xem thử không thấy): ex["nguoi"] = (dx, dy) con ngươi, ex["mieng"] = 0..1 há mồm,
+ex["la"] = −1..+1 lá / hoa trên đầu (+ bung xoè vểnh lên, − héo rũ; rig mỗi dạng đổi ra góc từng đốt: tinh_linh_rig.py LA_XOE / LA_RU).
+Clip thắng / thua (2026-12-04): tl_win1 / tl_win2 / tl_win3 (mỗi dạng một bản: nhẹ nhảy cao, nặng chậm và thấp), tl_lose (chung).
 
     tinh_linh_clip.py dung                 ghép, ghi <scan>/lam_clip/tl_extra.json
     tinh_linh_clip.py xem [clip,..] [n] [view] [t0] [t1]   tờ khung trên rig gốc (có cung bay giả) → <scan>/lam_clip/khung/<clip>.jpg
@@ -96,7 +98,7 @@ class Dang:
 
     def __init__(self, u, k, mat="P_SL_bq1", ex=None):
         self.u, self.k, self.mat = u, k, mat
-        self.ex = dict(nguoi=(0.0, 0.0), mieng=0.0) if ex is None else dict(ex)
+        self.ex = dict(nguoi=(0.0, 0.0), mieng=0.0, la=0.0) if ex is None else dict(ex)
 
     def chep(self):
         return Dang(self.u.copy(), self.k.copy(), self.mat, self.ex)
@@ -552,6 +554,160 @@ def walk(t):
     return D
 
 
+# ---------------------------------------------------------------- THẮNG / THUA (2026-12-04): hộp kết quả trận + sân lúc kết trận
+# Game phát LẶP (WinLoseMotion). win: khung đầu = khung cuối = khung 0 idle (rig hoà phần lò xo hai đầu). lose: cả vòng ở dáng xìu.
+# Giờ thiết kế theo dạng 2 (2,4 s); dạng 1 nhanh hơn, nhảy cao hơn; dạng 3 nặng: chậm, thấp, ít nén giãn.
+WIN_DANG = {1: (2.2, 170.0, 54.0, 22.0, 1.10), 2: (2.4, 150.0, 46.0, 18.0, 1.0), 3: (2.6, 110.0, 34.0, 12.0, 0.85)}   # dài, cao, nảy 2, nảy 3, nén giãn
+WN_NEN, WN_BAT, WN_DINH, WN_DAP1, WN_DAP2, WN_DAP3, WN_VO1, WN_VO2, WN_D = 0.22, 0.30, 0.48, 0.66, 0.98, 1.20, 1.46, 1.72, 2.4
+WN_GAM = 0.30
+
+
+def _tat(x, t0, t1):
+    """hệ số 1 → 0 êm trong [t0, t1] (dập dao động dư trước khi clip lặp khép vòng)."""
+    return 1.0 - em((x - t0) / (t1 - t0))
+
+
+def win(t, k):
+    """THẮNG (lặp): "nhảy cẫng reo, nảy tưng trên bụng, ưỡn bụng vỗ bụng tự hào". Nén lấy đà 0,05 → 0,22 (bẹp, mắt xếch quả quyết,
+    lá cụp lấy đà); BẬT 0,30 hai tay vung cao, há mồm reo "yaa" (gam), lá BUNG XOÈ vểnh lên; đỉnh 0,48 ngả ra sau; ĐÁP 0,66 bẹp dí, bụng
+    rung (cham_dat); nảy tưng tưng hai cú nhỏ như quả bóng (đáp 0,98, 1,20: cham_dat), mỗi cú hai tay vỗ theo, mắt "> <"; 1,26 ƯỠN BỤNG
+    ngả ra sau, mắt nhắm cười, mồm "o" khoái chí, tay trước vỗ bụng hai cái 1,46 và 1,72 (bụng rung, đầu nảy trễ), lá phe phẩy;
+    1,98 → 2,4 về dáng đứng. Giờ đúng của dạng 2; dạng k co giãn theo WIN_DANG."""
+    D_, CAO, N2, N3, a = WIN_DANG[k]
+    q = D_ / WN_D
+    x = t / q                                                               # giờ thiết kế
+    D = nghi()
+    N = nghi()
+    # nén giãn: bẹp lấy đà, giãn lúc bật và lúc rơi, bẹp dí lúc đáp, nảy lại
+    doc = cong([(0, 1), (0.05, 1.0), (WN_NEN, 1 - 0.22 * a), (WN_BAT + 0.01, 1 + 0.20 * a), (WN_DINH, 1.04), (WN_DAP1 - 0.04, 1 + 0.12 * a),
+                (WN_DAP1 + 0.02, 1 - 0.23 * a), (WN_DAP1 + 0.09, 1 + 0.06 * a), (0.86, 1.03), (WN_DAP2 - 0.04, 1 + 0.06 * a),
+                (WN_DAP2 + 0.02, 1 - 0.15 * a), (WN_DAP2 + 0.08, 1 + 0.03 * a), (1.12, 1.0), (WN_DAP3 - 0.03, 1.03), (WN_DAP3 + 0.02, 1 - 0.09 * a),
+                (1.27, 1.02), (1.34, 1.0), (2.4, 1.0)], x,
+               [None, vao, ra, None, vao, ra, None, None, vao, ra, None, None, vao, ra, None, None, None])
+    s = cong([(0, 1), (1.22, 1.0), (1.40, 1.075), (1.95, 1.07), (2.25, 1.0), (2.4, 1.0)], x)          # ưỡn bụng tự hào
+    g = cong([(0, 0), (WN_NEN, -4), (WN_BAT + 0.01, 3), (WN_DINH, 7), (WN_DAP1 - 0.03, 2), (WN_DAP1 + 0.03, -3), (0.80, 2), (WN_DAP2, -1),
+              (1.10, 1), (WN_DAP3, 0), (1.40, 4), (1.95, 4), (2.25, 0), (2.4, 0)], x)   # ngả ít: ngả nhiều thì góc đáy bụng trước lún đất
+    than(D, s=s, doc=doc, goc=g)
+    # cú nhảy + hai cú nảy: nhấc cả con (đáy bụng, hai đích IK, đầu)
+    cao = 0.0
+    for t0, t1, h in ((WN_BAT - 0.01, WN_DAP1, CAO), (WN_DAP1 + 0.05, WN_DAP2, N2), (WN_DAP2 + 0.04, WN_DAP3, N3)):
+        if t0 < x < t1:
+            u = (x - t0) / (t1 - t0)
+            cao = h * 4 * u * (1 - u)
+    D.doi("bone2", 0.0, cao)
+    # tay: lấy đà thu xuống ôm bụng; bật thì vung cao (dáng hai tay giơ của họ) và vẫy; đáp thì quật xuống vỗ theo nhịp bụng
+    gio = dk("skill_03", 0.33)
+    tay(D, gio, cong([(0, 0), (WN_NEN, 0), (WN_BAT + 0.04, 1.0), (WN_DAP1 - 0.08, 1.0), (WN_DAP1 + 0.02, 0.25), (0.80, 0.70), (WN_DAP2, 0.35),
+                      (1.08, 0.55), (WN_DAP3, 0.25), (1.30, 0.0), (2.4, 0.0)], x))
+    thu = cong([(0, 0), (0.06, 0), (WN_NEN, 1.0), (WN_BAT + 0.02, 0.0), (2.4, 0.0)], x)
+    D.xoay("bone5", 16 * thu)
+    D.xoay("bone6", 10 * thu)
+    D.xoay("bone8", -14 * thu)
+    vay = cung(x, WN_BAT, WN_BAT + 0.06, WN_DAP1 - 0.12, WN_DAP1 - 0.04) * math.sin(2 * math.pi * (x - WN_BAT) / 0.17)
+    D.xoay("bone5", -9 * vay)
+    D.xoay("bone7", -12 * vay)
+    D.xoay("bone8", 9 * vay)
+    D.xoay("bone10", 12 * vay)
+    dap = (rung(x, WN_DAP1 + 0.02, 0.11, 0.24, 4.8) + rung(x, WN_DAP2 + 0.02, 0.10, 0.22, 5.0) + rung(x, WN_DAP3 + 0.02, 0.07, 0.22, 5.2))
+    dap *= _tat(x, 1.9, 2.3)
+    D.xoay("bone5", 55.0 * dap)
+    D.xoay("bone8", -55.0 * dap)
+    # ưỡn bụng: tay sau chống hông; tay trước giơ lấy đà rồi VỖ bụng hai cái (như idle nhưng mạnh hơn, nhanh hơn)
+    hong = cung(x, 1.20, 1.36, 1.96, 2.24)
+    D.xoay("bone8", 16 * hong)
+    D.xoay("bone9", 22 * hong)
+    gv = cong([(1.22, 0), (1.34, -26), (WN_VO1, 48), (1.58, -20), (WN_VO2, 52), (1.86, 30), (2.0, 34), (2.3, 0)], x,
+              [None, vao, ra, vao, ra, None, None])
+    D.xoay("bone5", gv)
+    D.xoay("bone6", 0.45 * gv if gv > 0 else 0.3 * gv)
+    D.xoay("bone7", 0.5 * gv if gv > 0 else 0.4 * gv)
+    vo = (rung(x, WN_VO1 + 0.01, 0.08, 0.24, 5.2) + rung(x, WN_VO2 + 0.01, 0.085, 0.24, 5.2)) * _tat(x, 2.05, 2.35)
+    lac_bung(D, max(-0.2, min(0.2, dap + vo)))
+    vd = (rung(x, WN_DAP1 + 0.09, 1.0, 0.26, 4.6) + 0.7 * rung(x, WN_DAP2 + 0.08, 1.0, 0.24, 4.8) + 0.5 * rung(x, WN_DAP3 + 0.08, 1.0, 0.24, 5.0)
+          + 0.8 * rung(x, WN_VO1 + 0.07, 1.0, 0.26, 5.2) + 0.8 * rung(x, WN_VO2 + 0.07, 1.0, 0.26, 5.2)) * _tat(x, 2.05, 2.35)
+    D.doi("bone43", 0, 7.0 * vd)                                           # đầu nảy trễ sau bụng
+    D.xoay("bone44", 2.0 * vd + cong([(0, 0), (WN_NEN, -4), (WN_BAT + 0.02, 6), (WN_DINH, 8), (WN_DAP1, 0), (1.26, 0), (1.42, 11), (1.95, 10),
+                                      (2.25, 0), (2.4, 0)], x))
+    D.xoay("bone4", 1.2 * vd + cong([(0, 0), (WN_NEN, -3), (WN_BAT + 0.02, 4), (WN_DINH, 6), (WN_DAP1, 0), (1.26, 0), (1.42, 8), (1.95, 7),
+                                     (2.25, 0), (2.4, 0)], x))              # ngửa mặt reo / ngửa mặt tự hào (nghiêng chính đầu)
+    D.xoay("bone8", -9.0 * vo / 0.08)                                       # tay sau bật theo nhịp rung
+    toc_tre(D, cong([(0, 0), (WN_NEN, -6), (WN_BAT + 0.03, 16), (WN_DINH, 0), (WN_DAP1 - 0.04, -14), (WN_DAP1 + 0.05, 18), (0.80, -6),
+                     (WN_DAP2 - 0.03, -8), (WN_DAP2 + 0.04, 12), (WN_DAP3 - 0.02, -5), (WN_DAP3 + 0.04, 8), (1.34, 0), (2.4, 0)], x) + 5.0 * vd)
+    # mắt: quả quyết lúc lấy đà, "> <" reo + nảy, nhắm cười lúc ưỡn bụng; mồm reo to rồi "o" nhỏ khoái chí
+    D.mat = ("P_SL_bq1" if x < 0.08 else "P_SL_bq3" if x < WN_BAT - 0.03 else "P_SL_bq4" if x < 1.26 else "P_SL_bq5" if x < 2.12
+             else "P_SL_bq1")
+    D.ex["mieng"] = max(1.3 * cung(x, WN_BAT - 0.05, WN_BAT + 0.02, WN_DAP1 - 0.06, WN_DAP1 + 0.04), 0.42 * cung(x, 1.36, 1.44, 1.90, 2.0))
+    # lá / hoa: cụp lấy đà, BUNG XOÈ lúc bật (vọt quá), chùng khi đáp, phe phẩy lúc ưỡn bụng, về idle
+    la = cong([(0, 0), (0.06, 0), (WN_NEN, -0.3), (WN_BAT + 0.07, 1.15), (WN_DINH + 0.04, 1.0), (WN_DAP1 - 0.02, 0.95), (WN_DAP1 + 0.04, 0.45),
+               (0.80, 0.95), (WN_DAP2 + 0.03, 0.65), (1.06, 0.9), (WN_DAP3 + 0.03, 0.7), (1.30, 0.9), (1.95, 0.85), (2.32, 0.0), (2.4, 0.0)], x,
+              [None, None, ra, None, None, ra, None, ra, None, ra, None, None, None, None])
+    la += 0.12 * cung(x, 1.30, 1.40, 1.90, 2.0) * math.sin(2 * math.pi * (x - 1.30) / 0.30)
+    D.ex["la"] = la
+    del N
+    return D
+
+
+def win_su_kien(k):
+    q = WIN_DANG[k][0] / WN_D
+    return [(round(WN_GAM * q, 3), "gam", ""), (round(WN_DAP1 * q, 3), "cham_dat", ""), (round(WN_DAP2 * q, 3), "cham_dat", ""),
+            (round(WN_DAP3 * q, 3), "cham_dat", ""), (round(WN_VO1 * q, 3), "vo_bung", ""), (round(WN_VO2 * q, 3), "vo_bung", "")]
+
+
+L_DUR = 2.8
+L_HIT, L_GIU, L_XEP, L_SAU, L_SUT = 1.15, 1.30, 1.66, 2.00, (2.24, 2.46)
+
+
+def tho_dai(x):
+    """hơi thở của clip thua (lặp đúng L_DUR): 0 dáng xìu, +1 hít căng, −1 thở dài xẹp sâu."""
+    x = x % L_DUR
+    return cong([(0, 0), (0.35, 0), (L_HIT, 1.0), (L_GIU, 1.0), (L_XEP, -0.85), (L_SAU, -1.0), (2.50, -0.3), (L_DUR, 0)], x,
+                [None, None, None, None, None, None, None])
+
+
+def lose(t):
+    """THUA (lặp 2,8 s), vẫn ĐỨNG: cả vòng ở dáng xìu: bụng xẹp bè ra, người gục tới, đầu cúi thấp, hai tay thõng, mắt cụp nhìn đất,
+    lá héo rũ (kênh la âm). 0,35 → 1,15 hít một hơi dài (người nhích lên, lá nhấc chút, mắt mở hơn); 1,30 → 2,00 THỞ DÀI: xẹp sâu, đầu
+    gục thêm, mắt nhắm, mồm "haa" nhỏ, lá rũ hẳn, bụng rung nhẹ; 2,24 và 2,46 sụt sịt hai cái (giật nhẹ, mắt nhíu); run nhẹ hai đầu vòng."""
+    x = t % L_DUR
+    D = nghi()
+    b = tho_dai(x)
+    b1 = tho_dai(x - 0.10)                                                  # tay, lá trễ hơn thân
+    sut = sum(cung(x, ts - 0.04, ts, ts + 0.03, ts + 0.12) for ts in L_SUT)
+    e = 0.6 * bao_(x, 0.04, 0.36, 0.08, 0.10) + bao_(x, 2.02, 2.74, 0.10, 0.16)
+    r = e * (1.0 if int(round(x * FPS)) // 2 % 2 == 0 else -1.0)          # run nhẹ hai dáng (đổi mỗi 2 khung)
+    than(D, s=0.95 + (0.03 if b > 0 else 0.04) * b, doc=0.90 + (0.07 if b > 0 else 0.06) * b + 0.02 * sut,
+         goc=-2.0 + 2.0 * b + 0.5 * r)
+    N = nghi()                                                              # đầu co ĐỀU (than() co đầu lệch trục theo thân: lá / hoa
+    i4 = ix("bone4")                                                        # bẻ cụp trong khung co lệch trục thì bị xô méo)
+    kd = 0.975 + (0.01 if b > 0 else 0.02) * b
+    D.u[i4, 3], D.u[i4, 4] = N.u[i4, 3] * kd, N.u[i4, 4] * kd
+    D.doi("bone43", 3.0, -12.0 + 6.0 * b + 4.0 * sut)                       # đầu lún xuống, hơi chúi tới
+    D.xoay("bone44", -12.0 + 5.0 * b + 3.0 * sut)                           # đầu trôi tới theo cung (bone4 không thừa hưởng góc)
+    D.xoay("bone4", -7.0 + 2.5 * b + 1.5 * sut)                             # CÚI mặt: nghiêng chính đầu (cả mắt, tóc) tới trước
+    D.xoay("bone5", 16.0 - 5.0 * b1 + 1.4 * r)                              # tay thõng sát người, hít thì nhấc chút, xẹp thì buông thêm
+    D.xoay("bone6", 8.0 - 3.0 * b1)
+    D.xoay("bone7", 6.0 - 2.0 * b1)
+    D.xoay("bone8", -14.0 + 5.0 * b1 - 1.4 * r)
+    D.xoay("bone9", -6.0 + 2.0 * b1)
+    lac_bung(D, rung(x, L_XEP + 0.02, 0.035, 0.22, 5.0) * _tat(x, 2.3, 2.7))
+    toc_tre(D, 4.0 * sut - 2.0 * b1)
+    xep = L_XEP - 0.14 <= x < L_SAU + 0.12
+    nhiu = any(ts - 0.03 <= x < ts + 0.10 for ts in L_SUT)
+    D.mat = "P_SL_bq5" if xep else ("P_SL_bq6" if nhiu else "P_SL_bq1")
+    # mắt cụp nhìn đất (bộ mắt nào cũng dẹt theo, để khung đổi ảnh trễ một khung của runtime không loé mắt tròn); hít thì mở hơn
+    k = max(0.0, b)
+    D.co("bone13", 1.0, 0.60 + 0.16 * k)
+    D.doi("bone13", 0.0, -7.0 + 3.0 * k)
+    D.ex["mieng"] = 0.30 * cung(x, L_XEP - 0.12, L_XEP, L_SAU - 0.10, L_SAU + 0.06)
+    D.ex["la"] = -1.0 + 0.35 * max(0.0, b1) + 0.28 * min(0.0, b1)          # hít: lá nhấc chút; thở dài: rũ thêm
+    return D
+
+
+def bao_(x, t0, t1, vao_, ra_):
+    """0 → 1 → 0 êm trong [t0, t1]."""
+    return em((x - t0) / max(1e-6, vao_)) * (1 - em((x - (t1 - ra_)) / max(1e-6, ra_)))
+
+
 def hit(t):
     return dk("hit_01", t)
 
@@ -561,12 +717,15 @@ def die(t):
 
 
 CLIP = {"tl_idle": (I_DUR, idle), "tl_walk": (W_DUR, walk), "tl_attack": (A_DUR, attack), "tl_cast": (C_DUR, cast), "tl_skill": (S_DUR, skill),
-        "tl_appear": (P_DUR, appear), "tl_hit": (nap()["hit_01"][0], hit), "tl_die": (nap()["die_01"][0], die)}
-LAP = ("tl_idle", "tl_walk")
+        "tl_appear": (P_DUR, appear), "tl_hit": (nap()["hit_01"][0], hit), "tl_die": (nap()["die_01"][0], die),
+        "tl_win1": (WIN_DANG[1][0], lambda t: win(t, 1)), "tl_win2": (WIN_DANG[2][0], lambda t: win(t, 2)),
+        "tl_win3": (WIN_DANG[3][0], lambda t: win(t, 3)), "tl_lose": (L_DUR, lose)}
+LAP = ("tl_idle", "tl_walk", "tl_win1", "tl_win2", "tl_win3", "tl_lose")
 BAY = {"tl_attack": attack_bay, "tl_skill": skill_bay, "tl_appear": appear_bay}        # cung dời của xương move (đơn vị con gốc)
 SU_KIEN = {"tl_idle": [(I_VO[0], "vo_bung", ""), (I_VO[1], "vo_bung", "")], "tl_walk": [], "tl_hit": [], "tl_die": [],
            "tl_attack": [(A_TAT, "trung", "")], "tl_cast": [(C_PHUN, "phun", ""), (C_HET, "het_phun", "")],
-           "tl_skill": [(S_PHINH, "phinh", ""), (S_HUC, "trung", ""), (S_DAP, "dap", ""), (S_DAP2, "dap", ""), (S_DAP3, "dap", "")], "tl_appear": [(P_ROI, "cham_dat", ""), (P_DAP2, "dap", "")]}
+           "tl_skill": [(S_PHINH, "phinh", ""), (S_HUC, "trung", ""), (S_DAP, "dap", ""), (S_DAP2, "dap", ""), (S_DAP3, "dap", "")], "tl_appear": [(P_ROI, "cham_dat", ""), (P_DAP2, "dap", "")],
+           "tl_win1": win_su_kien(1), "tl_win2": win_su_kien(2), "tl_win3": win_su_kien(3), "tl_lose": []}
 
 
 def dung(xem=False):
@@ -613,7 +772,7 @@ def dung(xem=False):
         n = int(round(dur * FPS)) + 1
         ts = [min(dur, i / FPS) for i in range(n)]
         rieng[ten] = {"dur": dur, "nguoi": [list(fn(t).ex["nguoi"]) for t in ts], "mieng": [float(fn(t).ex["mieng"]) for t in ts],
-                      "bay": [list(BAY[ten](t)) if ten in BAY else [0.0, 0.0] for t in ts], "su_kien": SU_KIEN.get(ten, []), "lap": ten in LAP}
+                      "la": [float(fn(t).ex.get("la", 0.0)) for t in ts], "bay":[list(BAY[ten](t)) if ten in BAY else [0.0, 0.0] for t in ts], "su_kien": SU_KIEN.get(ten, []), "lap": ten in LAP}
     json.dump(rieng, open(os.path.join(SCAN, "kenh_rieng.json"), "w", encoding="utf-8"))
     print(os.path.join(LAM, "tl_extra.json"))
 
@@ -728,7 +887,10 @@ MO_TA = {"tl_idle": "vòng một như họ (mắt liếc); vòng hai tay vỗ b�
          "tl_cast": "hít phồng hai nấc, gập tới há mồm phun lá (mồm chưa có trên rig gốc), giữ rung giật, thở phào",
          "tl_skill": "bơm ba nấc cho BỤNG béo ra (đầu, tay giữ cỡ), ngả lấy đà, ưỡn bụng lao húc, bẹp, bật về theo cung cao, về chỗ nảy tưng tưng ba lần, bụng rung, xì hơi",
          "tl_appear": "rơi từ trên trời, bẹp dí, nảy, đáp lần hai, rung, mở mắt lắc người", "tl_hit": "nguyên hit_01 của họ",
-         "tl_die": "nguyên die_01 của họ"}
+         "tl_die": "nguyên die_01 của họ",
+         "tl_win1": "thắng: nén, nhảy cẫng reo hai tay vung cao, đáp bẹp, nảy tưng hai cú, ưỡn bụng vỗ bụng tự hào (lá bung xoè là kênh riêng)",
+         "tl_win2": "như tl_win1, giờ chuẩn", "tl_win3": "như tl_win1, nặng: chậm hơn, nhảy thấp hơn",
+         "tl_lose": "thua: đứng xìu, đầu cúi, tay thõng, hít dài rồi thở dài xẹp sâu, sụt sịt, run nhẹ (lá héo là kênh riêng)"}
 
 
 def song():

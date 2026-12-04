@@ -732,10 +732,10 @@ namespace PokiClash
         {
             bool win = b.winner == 0;
             LogBattle(win ? "thang" : "thua");
-            // con cuối nằm hẳn (clip chết chạy trọn), bên thắng nhún mừng một cái, rồi mới hiện bảng kết quả
+            // con cuối nằm hẳn (clip chết chạy trọn), rồi đoạn kết trên sân (BattleOutro, ~2 giây: chữ THẮNG! / THUA RỒI, kèn, pháo giấy
+            // hoặc sân tối dần; bên thắng mừng) cho mọi kiểu trận, rồi mới hiện bảng kết quả. Tiếng, rung thắng / thua do đoạn kết lo.
             yield return view.Stage.WaitSettled(4.5f);
-            if (b.winner >= 0 && b.winner < 2 && !view.Stage.IsDown(b.winner)) view.Stage.Dodge(b.winner);
-            yield return new WaitForSecondsRealtime(0.55f);
+            yield return BattleOutro.Run(view.Stage, b, fast);
             if (badge != null)
             {
                 yield return BadgeFinish(win);
@@ -771,8 +771,6 @@ namespace PokiClash
             if (tutCounter) Tutorial.MarkAll(s, Tutorial.CounterIsle, Tutorial.CounterGo, Tutorial.Counter);
             if (firstLoss) Tutorial.Mark(s, Tutorial.FirstLoss);
             App.Save.Save();
-            App.Audio.Play(win ? "win" : "lose");
-            Haptics.Play(win ? Haptic.Win : Haptic.Lose);
 
             // cửa hàng (GD_Claude/26 mục 7.3): báo thua / thắng cho bộ máy ưu đãi; trận có kịch bản hướng dẫn thì không
             bool scripted = b.script != null;
@@ -785,6 +783,7 @@ namespace PokiClash
             var next = d.ZoneStages(stage.zone).FirstOrDefault(x => x.idx == stage.idx + 1);
             var m = App.Modals.Open(resultPrefab, mandatory: true);
             m.Show(win, Loc.F("{0} · Ải {1} · {2}", zone.name, stage.idx, stage.name), 40, Loc.F("{0} hiệp · gây {1} sát thương", b.round, b.dmgDealt[0]));
+            m.Team(team, win);
             if (rw != null)
             {
                 m.Reward().Item(App.Art.Icon("ball"), $"×{rw.balls}", Loc.T("Bi")).Tag(rw.first ? Loc.T("Lần đầu") : rw.reduced ? Loc.T("Đã giảm") : "", Theme.Yellow);

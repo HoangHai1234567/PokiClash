@@ -3,7 +3,8 @@
 // - Items/OThuong (RewardTile): ô thưởng 150 × 190: khung giấy, dải độ hiếm, hình, góc, số lượng, nhãn, tên;
 // - Items/DoiThu: nay dựng ở menu "Hộp chuẩn bị: ô đối thủ trái phải" (PrepStatsMenu), menu này không đụng;
 // - Dialogs/ChuanBiTran: dòng "luc_chien" sau khung đối thủ (địch / mức khó / đội bạn), gán ô thưởng;
-// - Dialogs/MoRuong, RuongDao: gán ô thưởng (RuongDao: hàng thẻ canh giữa, cao một ô); TranKetQua: hàng "thuong" trước dòng lời khuyên;
+// - Dialogs/MoRuong, RuongDao: gán ô thưởng (RuongDao: hàng thẻ canh giữa, cao một ô); TranKetQua: hàng "thuong" trước dòng lời khuyên,
+//   khung đội diễn thắng / thua trên mép tờ (ResultTeamMenu.Patch, có menu riêng "Kết quả trận: đội diễn thắng thua");
 // - Items/TheTuong: viên lực chiến cạnh hàng sao (sao thu nhỏ, dời trái);
 // - Screens/Heroes: khung "doi_hinh" (TeamLineup) đầu màn, khung cuộn lưới tướng dời xuống dưới.
 // "In cây prefab popup" ghi cây RectTransform của các prefab này vào Temp/PopupDump.txt để soát.
@@ -242,6 +243,8 @@ namespace PokiClash.EditorTools
                 });
                 // bản 2 (2026-11-28): viền độ hiếm, giấy lót, vạch số, huy hiệu tướng chủ, tên chữ sáng (RewardTileMenu)
                 RewardTileMenu.Layout(root);
+                // bản 3 (2026-12-04): khung vẽ tay, ô tranh, viên số to (có ảnh Kit/OThuong thì dựng luôn)
+                if (AssetDatabase.LoadAssetAtPath<Sprite>("Assets/03 Art/Kit/OThuong/ot_khung.png")) RewardTileMenu.LayoutV3(root);
                 return PrefabUtility.SaveAsPrefabAsset(root, TilePath).GetComponent<RewardTile>();
             }
             finally
@@ -326,6 +329,7 @@ namespace PokiClash.EditorTools
             so.FindProperty("tilePrefab").objectReferenceValue = tile;
             so.FindProperty("tileRow").objectReferenceValue = row;
             so.ApplyModifiedPropertiesWithoutUndo();
+            ResultTeamMenu.Patch(root);
         }
 
         // ---------- thẻ tướng: lực chiến cạnh hàng sao ----------

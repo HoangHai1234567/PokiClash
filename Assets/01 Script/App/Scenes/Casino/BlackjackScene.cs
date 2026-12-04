@@ -53,15 +53,18 @@ namespace PokiClash
             public TextMeshProUGUI label;
         }
 
-        // bố cục trên sân khấu (đơn vị canvas, gốc ở mép trên giữa sân khấu 1080 x 1920; mép bàn sau ở y −1000, xem CasinoTablesMenu)
+        // bố cục trên sân khấu (đơn vị canvas, gốc ở mép trên giữa sân khấu 1080 x 1920; mép bàn sau ở y −850, xem CasinoTablesMenu)
+        // 2026-12-04 (người dùng: "bỏ header xanh lá"): cả cảnh đẩy lên 150 cho ảnh lều phủ tới mép trên màn (trước ảnh bắt đầu ở y −150,
+        // để lộ dải màu nền xanh sau thanh trên)
         public const float StageW = 1080, StageH = 1920;
-        public static readonly Vector2 DealerRow = new Vector2(0, -1140);
+        public static readonly Vector2 DealerRow = new Vector2(0, -990);
         public const float DealerScale = 0.9f, DealerGap = 74;                       // bài dealer xa người xem hơn nên nhỏ hơn
         public const float HandScale = 1.3f, HandGap = 82, SplitGap = 52, SplitX = 250;  // bài người chơi gần người xem: to, dễ đọc
-        public const float HandY = -1475;
-        public static readonly Vector2 BetSpot = new Vector2(0, -1300);   // = ô cược CHIP (0, 120) của rig: TableY 1000 + 380 x 0,79
-        public static readonly Vector2 WinSpot = new Vector2(96, -1300);
-        public static readonly Vector2 TraySpot = new Vector2(131, -1046);  // khay nhà cái (rig: x 166, TRAY_Y 460)
+        public const float HandY = -1360;   // tổng điểm dưới bài (−122) phải trên dải kết quả HUD (đỉnh y 358 từ đáy khung an toàn)
+        public const float CardW = 108;                                               // lá bài trong prefab 108 x 150
+        public static readonly Vector2 BetSpot = new Vector2(0, -1150);   // = ô cược CHIP (0, 120) của rig: mép bàn 850 + 380 x 0,79
+        public static readonly Vector2 WinSpot = new Vector2(96, -1150);
+        public static readonly Vector2 TraySpot = new Vector2(131, -896);   // khay nhà cái (rig: x 166, TRAY_Y 460)
         public static readonly Vector2 OffTable = new Vector2(0, -2000);  // chip rời bàn về phía người chơi
 
         [SerializeField] RectTransform stage, flyLayer;
@@ -114,6 +117,18 @@ namespace PokiClash
             deal = dealBtn; hit = hitBtn; stand = standBtn; dbl = dblBtn; split = splitBtn; hintToggle = hintBtn;
         }
 
+        // dòng kết quả: prefab có HUD chung thì vào dải kết quả của HUD (CasinoTableHud.Result, màu theo tone); prefab cũ: chữ trên bàn
+        void SetBanner(string text, CasinoTableHud.Tone tone = CasinoTableHud.Tone.Idle)
+        {
+            if (hud)
+            {
+                Result(text, null, tone);
+                if (banner) banner.text = "";
+                return;
+            }
+            if (banner) banner.text = text ?? "";
+        }
+
         public BjGame GameNow => game;
         public DealerRig Dealer => dealerRig;
         public bool Animating => anim;
@@ -131,7 +146,7 @@ namespace PokiClash
             dbl.SetOnClick(() => Act(BjAct.Double));
             split.SetOnClick(() => Act(BjAct.Split));
             hintToggle.SetOnClick(ToggleHint);
-            banner.text = "";
+            SetBanner("");
             if (dealerRig)
             {
                 dealerRig.Fired -= OnDealerEvent;
@@ -226,7 +241,8 @@ namespace PokiClash
             App.Save.Save();
             SetInfo(false);   // bảng thông tin gập (đè góc trái bàn) thì đóng khi chia bài
             ClearTable();
-            banner.text = mode == TableMode.Free ? Loc.T("Ván miễn phí!") : mode == TableMode.Practice ? Loc.T("Ván tập") : "";
+            SetBanner(mode == TableMode.Free ? Loc.T("Ván miễn phí!") : mode == TableMode.Practice ? Loc.T("Ván tập") : "",
+                mode == TableMode.Free ? CasinoTableHud.Tone.Free : CasinoTableHud.Tone.Idle);
             HideBubble();
             Kick();
         }
@@ -261,8 +277,11 @@ namespace PokiClash
             bool anyWin = game.results.Any(r => r > 0), allPush = game.results.All(r => r == 0);
             string head = game.dealerPeekBj ? Loc.T("Dealer có Blackjack!") : game.results.Any(r => r == 2) ? Loc.T("Blackjack!")
                 : anyWin ? Loc.T("Thắng!") : allPush ? Loc.T("Hoà") : Loc.T("Thua");
-            banner.text = head + " " + (game.mode == TableMode.Practice ? Loc.T("(ván tập)")
-                : net > 0 ? Loc.F("+{0} bi", net) : net < 0 ? Loc.F("−{0} bi", -net) : "");
+            var tone = game.mode == TableMode.Practice || allPush ? CasinoTableHud.Tone.Idle
+                : anyWin ? (game.results.Any(r => r == 2) || net >= game.Staked * 2 ? CasinoTableHud.Tone.Big : CasinoTableHud.Tone.Win)
+                : CasinoTableHud.Tone.Lose;
+            SetBanner(head + " " + (game.mode == TableMode.Practice ? Loc.T("(ván tập)")
+                : net > 0 ? Loc.F("+{0} bi", net) : net < 0 ? Loc.F("−{0} bi", -net) : ""), tone);
             if (!anyWin) App.Audio.Play(allPush ? "click" : "stamp", 0.5f);
             AfterRound(net, game.mode == TableMode.Paid ? jar : null, null);
         }
@@ -910,6 +929,10 @@ namespace PokiClash
                     int t = Blackjack.Total(vis, out _);
                     dealerTotal.text = t > 21 ? Loc.F("Dealer: {0} (quá 21)", t) : Loc.F("Dealer: {0}", t);
                 }
+                // prefab mới (neo mép phải): chữ nằm ngay bên trái hàng bài dealer, hàng dài thì lùi theo (màn 9:19,5 chỉ thấy x ±443)
+                var dr = dealerTotal.rectTransform;
+                if (dr.pivot.x > 0.9f)
+                    dr.anchoredPosition = new Vector2(-(DealerGap * (Mathf.Max(1, shownDealer) - 1) * 0.5f + CardW * DealerScale * 0.5f) - 16, DealerRow.y);
             }
             // tay người chơi
             for (int h = 0; h < hands.Length; h++)
@@ -921,7 +944,7 @@ namespace PokiClash
                 if (ui.marker.gameObject.activeSelf) ui.marker.rectTransform.anchoredPosition = new Vector2(shownHands > 1 ? (h == 0 ? -SplitX : SplitX) : 0, HandY - 142);
                 if (hand == null || n == 0)
                 {
-                    ui.total.text = h == 0 && game == null ? Loc.F("Cược {0} bi", BetNow) : "";
+                    ui.total.text = "";   // mức cược hiện ở bộ cược dưới màn, không nhắc lại trên nỉ
                     ui.result.text = "";
                     continue;
                 }
@@ -929,8 +952,8 @@ namespace PokiClash
                 var vis = hand.cards.Take(n).Where((x, k) => !(hid && k == 2)).ToList();
                 int tot = Blackjack.Total(vis, out bool soft);
                 float cx = shownHands > 1 ? (h == 0 ? -SplitX : SplitX) : 0;
-                ui.total.rectTransform.anchoredPosition = new Vector2(cx, HandY - 124);
-                ui.result.rectTransform.anchoredPosition = new Vector2(cx, HandY + 118);
+                ui.total.rectTransform.anchoredPosition = new Vector2(cx, HandY - 122);
+                ui.result.rectTransform.anchoredPosition = new Vector2(cx, HandY + 126);
                 ui.total.text = (hid ? Loc.F("{0} điểm + ?", tot) : Loc.F("{0} điểm", tot)) + (soft && tot < 21 && !hid ? " " + Loc.T("(mềm)") : "") +
                                 (hand.doubled ? " · " + Loc.T("gấp đôi") : "");
                 if (game.phase == BjPhase.Done && settled && h < game.results.Length)
@@ -945,10 +968,14 @@ namespace PokiClash
             deal.gameObject.SetActive(!live && !(game != null && game.phase == BjPhase.Player));
             deal.Locked = anim;
             var mode = Mode;
+            // nút chính: có HUD thì chỉ "Chia bài" như "Quay" của Máy Quả (bộ cược bên trái đã ghi mức cược); prefab cũ thêm dòng giá nhỏ
             deal.SetText(mode == TableMode.Free ? Loc.T("Ván miễn phí") : mode == TableMode.Practice ? Loc.T("Ván tập")
-                : Loc.F("Chia bài · {0} bi", BetNow));
+                : hud ? Loc.T("Chia bài")
+                : Loc.T("Chia bài") + "\n<size=55%>" + Loc.F("{0} bi", NumFmt.Short(BetNow)) + "</size>");
             deal.SetRole(mode == TableMode.Practice ? BtnColor.Blue : BtnColor.Green);
             bool playing = game != null && game.phase == BjPhase.Player;
+            // đang ván: 4 nút phủ cả hàng đáy, bộ cược của HUD ẩn
+            if (hud) hud.ShowBet(!playing);
             foreach (var (b, a) in new[] { (hit, BjAct.Hit), (stand, BjAct.Stand), (dbl, BjAct.Double), (split, BjAct.Split) })
             {
                 b.gameObject.SetActive(playing);
@@ -956,15 +983,40 @@ namespace PokiClash
             }
             hit.SetText(Loc.T("Rút"));
             stand.SetText(Loc.T("Dằn"));
-            dbl.SetText(game != null && game.mode == TableMode.Paid && game.Hand != null ? Loc.F("Gấp đôi · {0}", game.Hand.bet) : Loc.T("Gấp đôi"));
-            split.SetText(Loc.T("Tách"));
-            hintToggle.SetText(HintOn ? Loc.T("Gợi ý: bật") : Loc.T("Gợi ý: tắt"));
-            hint.gameObject.SetActive(live && HintOn);
-            if (live && HintOn)
+            // nút phụ hẹp: tên một dòng, tiền cược thêm dòng nhỏ
+            bool paid = game != null && game.mode == TableMode.Paid && game.Hand != null;
+            dbl.SetText(paid ? Loc.T("Gấp đôi") + "\n<size=60%>+" + NumFmt.Short(game.Hand.bet) + "</size>" : Loc.T("Gấp đôi"));
+            split.SetText(paid ? Loc.T("Tách") + "\n<size=60%>+" + NumFmt.Short(game.Hand.bet) + "</size>" : Loc.T("Tách"));
+            if (hintToggle) hintToggle.SetText(HintOn ? Loc.T("Gợi ý: bật") : Loc.T("Gợi ý: tắt"));
+            DrawHint(live && HintOn);
+        }
+
+        // gợi ý chiến thuật: nhãn "Gợi ý" dán trên đầu nút nên bấm (prefab mới: chữ nằm trong nhãn giấy "goi_y_nhan");
+        // prefab cũ chưa dựng lại: dòng "Nên: Rút" trên nỉ như trước
+        void DrawHint(bool show)
+        {
+            var tag = hint.transform.parent as RectTransform;
+            bool asTag = tag && tag.name == "goi_y_nhan";
+            var go = asTag ? tag.gameObject : hint.gameObject;
+            go.SetActive(show);
+            if (!show) return;
+            var adv = Blackjack.Advice(game);
+            if (!asTag)
             {
-                var adv = Blackjack.Advice(game);
                 hint.text = Loc.F("Nên: {0}", adv == BjAct.Hit ? Loc.T("Rút") : adv == BjAct.Stand ? Loc.T("Dằn") : adv == BjAct.Double ? Loc.T("Gấp đôi") : Loc.T("Tách"));
+                return;
             }
+            var b = adv == BjAct.Hit ? hit : adv == BjAct.Stand ? stand : adv == BjAct.Double ? dbl : split;
+            if (tag.parent != b.transform)
+            {
+                tag.SetParent(b.transform, false);
+                tag.anchorMin = tag.anchorMax = new Vector2(0.5f, 1);
+                tag.pivot = new Vector2(0.5f, 0);
+                tag.anchoredPosition = new Vector2(0, -6);
+                tag.localScale = Vector3.one;
+                StartCoroutine(Pop(tag, 1f, 1.18f, 0.18f));
+            }
+            hint.text = Loc.T("Gợi ý");
         }
 
         // ---------- cho lượt chụp ----------

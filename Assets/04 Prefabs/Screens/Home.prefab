@@ -25548,6 +25548,251 @@ MonoBehaviour:
     pivot: {x: 0.5, y: 0}
     foot: 811
     cells: 0
+  - id: home_b_main_t2
+    sprite: {fileID: 21300000, guid: ccc6d4b1fdc2fd845bba99dacbc3a614, type: 3}
+    pivot: {x: 0.5204, y: 0}
+    foot: 464
+    cells: 6
+  - id: home_e_main_t2
+    sprite: {fileID: 21300000, guid: beb30acbe7c670546be9f33337077002, type: 3}
+    pivot: {x: 0.5204, y: 0}
+    foot: 464
+    cells: 6
+  - id: home_b_main_t3
+    sprite: {fileID: 21300000, guid: 4e91a3590355693438e42c8756d10c0f, type: 3}
+    pivot: {x: 0.517, y: 0}
+    foot: 464
+    cells: 6
+  - id: home_e_main_t3
+    sprite: {fileID: 21300000, guid: 2025459c9159e454e8bea6670f5e0a40, type: 3}
+    pivot: {x: 0.517, y: 0}
+    foot: 464
+    cells: 6
+  - id: home_b_main_t4
+    sprite: {fileID: 21300000, guid: e538c99f764f18e4db2f70530c5e92ab, type: 3}
+    pivot: {x: 0.506, y: 0}
+    foot: 498
+    cells: 6
+  - id: home_e_main_t4
+    sprite: {fileID: 21300000, guid: 21392d639529d0f4ab7b46d77d36e77e, type: 3}
+    pivot: {x: 0.506, y: 0}
+    foot: 498
+    cells: 6
+  - id: home_b_field_t2
+    sprite: {fileID: 21300000, guid: edab167df2005d946bb980a24bcbb74b, type: 3}
+    pivot: {x: 0.5033, y: 0}
+    foot: 450
+    cells: 4
+  - id: home_b_field_t3
+    sprite: {fileID: 21300000, guid: 91f80e907b568f749b971dfd3cd691dd, type: 3}
+    pivot: {x: 0.4885, y: 0}
+    foot: 479
+    cells: 4
+  - id: home_b_field_t4
+    sprite: {fileID: 21300000, guid: c154c81a98cb8b049bc815e008f26a97, type: 3}
+    pivot: {x: 0.482, y: 0}
+    foot: 498
+    cells: 4
+  - id: home_b_orchard_t2
+    sprite: {fileID: 21300000, guid: 90341860e9dbfb545b8270aac9e5f09a, type: 3}
+    pivot: {x: 0.5065, y: 0}
+    foot: 464
+    cells: 4
+  - id: home_b_orchard_t3
+    sprite: {fileID: 21300000, guid: 9c89b111766986540acb09aa1564ac9d, type: 3}
+    pivot: {x: 0.5022, y: 0}
+    foot: 461
+    cells: 4
+  - id: home_b_orchard_t4
+    sprite: {fileID: 21300000, guid: 088dd028e6ff38c4a972f99ffa70ff08, type: 3}
+    pivot: {x: 0.4959, y: 0}
+    foot: 483
+    cells: 4
+  - id: home_b_sawmill_t2
+    sprite: {fileID: 21300000, guid: 305588289e298274fbd0d0eea7c710b1, type: 3}
+    pivot: {x: 0.5133, y: 0}
+    foot: 475
+    cells: 4
+  - id: home_b_sawmill_t3
+    sprite: {fileID: 21300000, guid: ff0307dc8e1e34640a1462f2d4376e2f, type: 3}
+    pivot: {x: 0.4968, y: 0}
+    foot: 471
+    cells: 4
+  - id: home_b_sawmill_t4
+    sprite: {fileID: 21300000, guid: b46c1a11569281b4ea6bb11cafaa26e4, type: 3}
+    pivot: {x: 0.4449, y: 0}
+    foot: 498
+    cells: 4
+  - id: home_b_pond_t2
+    sprite: {fileID: 21300000, guid: f13c1c308ce8c5343ab7297881c2d5b9, type: 3}
+    pivot: {x: 0.4939, y: 0.0312}
+    foot: 445
+    cells: 4
+  - id: home_b_pond_t3
+    sprite: {fileID: 21300000, guid: 6d77eb45861eab94b83f7fa362377196, type: 3}
+    pivot: {x: 0.4896, y: 0.0102}
+    foot: 458
+    cells: 4
+  - id: home_b_pond_t4
+    sprite: {fileID: 21300000, guid: 491c7291d609d1840bcdf7c1b28116d2, type: 3}
+    pivot: {x: 0.4853, y: 0}
+    foot: 506
+    cells: 4
+  - id: home_b_mine_t2
+    sprite: {fileID: 21300000, guid: 762cb93c579d4de49ba6478420a9bff9, type: 3}
+    pivot: {x: 0.5043, y: 0}
+    foot: 467
+    cells: 6
+  - id: home_e_mine_t2
+    sprite: {fileID: 21300000, guid: c630928c56926d440ba02f7abb1a8cd0, type: 3}
+    pivot: {x: 0.5043, y: 0}
+    foot: 467
+    cells: 6
+  - id: home_b_mine_t3
+    sprite: {fileID: 21300000, guid: ef33eb96462ba0d4ca5ef598a86156cb, type: 3}
+    pivot: {x: 0.4842, y: 0}
+    foot: 475
+    cells: 6
+  - id: home_e_mine_t3
+    sprite: {fileID: 21300000, guid: 6d6eda444bcac6047b9da2f3d41f8f4a, type: 3}
+    pivot: {x: 0.4842, y: 0}
+    foot: 475
+    cells: 6
+  - id: home_b_mine_t4
+    sprite: {fileID: 21300000, guid: cc51d9697866d2242b47aeb4f87f7a5d, type: 3}
+    pivot: {x: 0.479, y: 0}
+    foot: 500
+    cells: 6
+  - id: home_e_mine_t4
+    sprite: {fileID: 21300000, guid: cf1c8b4db218a994984a6bca54a8f1a7, type: 3}
+    pivot: {x: 0.479, y: 0}
+    foot: 500
+    cells: 6
+  - id: home_b_forge_t2
+    sprite: {fileID: 21300000, guid: a70b4b90dbb4c164686b26f63a9da36a, type: 3}
+    pivot: {x: 0.4763, y: 0}
+    foot: 464
+    cells: 4
+  - id: home_e_forge_t2
+    sprite: {fileID: 21300000, guid: bef776efb7023ec4ca20678ee3dd653e, type: 3}
+    pivot: {x: 0.4763, y: 0}
+    foot: 464
+    cells: 4
+  - id: home_b_forge_t3
+    sprite: {fileID: 21300000, guid: 03fb1f956e0fad24da46a0edf60ac78e, type: 3}
+    pivot: {x: 0.4935, y: 0}
+    foot: 458
+    cells: 4
+  - id: home_e_forge_t3
+    sprite: {fileID: 21300000, guid: b80c6a6e6babc4e4aa288d7ce60a3c06, type: 3}
+    pivot: {x: 0.4935, y: 0}
+    foot: 458
+    cells: 4
+  - id: home_b_forge_t4
+    sprite: {fileID: 21300000, guid: e09d8b6697a29b8408d30c42f03e04a3, type: 3}
+    pivot: {x: 0.4459, y: 0}
+    foot: 498
+    cells: 4
+  - id: home_e_forge_t4
+    sprite: {fileID: 21300000, guid: 461fbcbe1d7da2340bb5b14d730dce57, type: 3}
+    pivot: {x: 0.4459, y: 0}
+    foot: 498
+    cells: 4
+  - id: home_b_kitchen_t2
+    sprite: {fileID: 21300000, guid: fced62f91567fb64e914c76d83ed5025, type: 3}
+    pivot: {x: 0.5648, y: 0}
+    foot: 439
+    cells: 4
+  - id: home_e_kitchen_t2
+    sprite: {fileID: 21300000, guid: db85f872db8fb204d9cd0d1e6c2040e9, type: 3}
+    pivot: {x: 0.5648, y: 0}
+    foot: 439
+    cells: 4
+  - id: home_b_kitchen_t3
+    sprite: {fileID: 21300000, guid: 1e4a19d6ffec6624bae72c84ea62fb81, type: 3}
+    pivot: {x: 0.5143, y: 0}
+    foot: 455
+    cells: 4
+  - id: home_e_kitchen_t3
+    sprite: {fileID: 21300000, guid: a4c6fd040453b2f46ae0cb6043854d92, type: 3}
+    pivot: {x: 0.5143, y: 0}
+    foot: 455
+    cells: 4
+  - id: home_b_kitchen_t4
+    sprite: {fileID: 21300000, guid: aa0f8742f8a5544429221c22dfa7d848, type: 3}
+    pivot: {x: 0.501, y: 0}
+    foot: 485
+    cells: 4
+  - id: home_e_kitchen_t4
+    sprite: {fileID: 21300000, guid: cb443147fdfc68646b05f226baaad0f2, type: 3}
+    pivot: {x: 0.501, y: 0}
+    foot: 485
+    cells: 4
+  - id: home_b_storage_t2
+    sprite: {fileID: 21300000, guid: 00df562c2ecbba04698b230408f5cfbd, type: 3}
+    pivot: {x: 0.5055, y: 0}
+    foot: 452
+    cells: 4
+  - id: home_e_storage_t2
+    sprite: {fileID: 21300000, guid: 8b821748f2e3cea4c8b2d8a40b95d669, type: 3}
+    pivot: {x: 0.5055, y: 0}
+    foot: 452
+    cells: 4
+  - id: home_b_storage_t3
+    sprite: {fileID: 21300000, guid: e75632a86c5cc2b40bd33e1e6d3f9802, type: 3}
+    pivot: {x: 0.5181, y: 0}
+    foot: 469
+    cells: 4
+  - id: home_e_storage_t3
+    sprite: {fileID: 21300000, guid: ebbbc871af733584db5549898da47124, type: 3}
+    pivot: {x: 0.5181, y: 0}
+    foot: 469
+    cells: 4
+  - id: home_b_storage_t4
+    sprite: {fileID: 21300000, guid: 793d78da94868424c83df111555e0380, type: 3}
+    pivot: {x: 0.4938, y: 0}
+    foot: 483
+    cells: 4
+  - id: home_e_storage_t4
+    sprite: {fileID: 21300000, guid: d1fcce78400e1c74f9fbe35ae83b0fde, type: 3}
+    pivot: {x: 0.4938, y: 0}
+    foot: 483
+    cells: 4
+  - id: home_b_waterwheel_t2
+    sprite: {fileID: 21300000, guid: ab6d09bce9bb8d545901b88561d2d03c, type: 3}
+    pivot: {x: 0.4977, y: 0}
+    foot: 427
+    cells: 4
+  - id: home_e_waterwheel_t2
+    sprite: {fileID: 21300000, guid: 7c32d4cb6babd334a8e4ca5c93c0958e, type: 3}
+    pivot: {x: 0.4977, y: 0}
+    foot: 427
+    cells: 4
+  - id: home_b_waterwheel_t3
+    sprite: {fileID: 21300000, guid: fc937b98607959349bfc04099deb31e7, type: 3}
+    pivot: {x: 0.4988, y: 0}
+    foot: 427
+    cells: 4
+  - id: home_e_waterwheel_t3
+    sprite: {fileID: 21300000, guid: 8ea96783151a1eb45aac73481f951a0c, type: 3}
+    pivot: {x: 0.4988, y: 0}
+    foot: 427
+    cells: 4
+  - id: home_b_hotspring_t2
+    sprite: {fileID: 21300000, guid: 5438bdf4ee8fe5748b29ca7b173b7e11, type: 3}
+    pivot: {x: 0.4988, y: 0}
+    foot: 403
+    cells: 4
+  - id: home_b_well_t2
+    sprite: {fileID: 21300000, guid: 8367e742b63e13646a86e0abc9ed7ff4, type: 3}
+    pivot: {x: 0.4682, y: 0}
+    foot: 515
+    cells: 2
+  - id: home_b_well_t3
+    sprite: {fileID: 21300000, guid: a052be2e87c89694f8d7e2b5a2873c7d, type: 3}
+    pivot: {x: 0.4941, y: 0}
+    foot: 556
+    cells: 2
   glowSprite: {fileID: 21300000, guid: 6060f62422fd7634fbd32d08e21e979f, type: 3}
   treePrefab: {fileID: 1088154540230364055, guid: 6f5f54967a38193449e6a24470ef7d8c, type: 3}
   treeArt:

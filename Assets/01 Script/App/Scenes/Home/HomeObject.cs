@@ -4,6 +4,12 @@
 // - Chọn (người dùng 2026-11-22): nhún (Bounce: nén rồi giãn quanh chân, tắt dần) và đổi vật liệu sáng nhẹ PokiClash/UIHomeSelect
 //   (Select; độ sáng là biến toàn cục _HomeSel do HomeScene đặt). Đổi ảnh (Place) giữ vật liệu chọn.
 // - Bong bóng: hiện thì nảy ra, lơ lửng nhẹ lên xuống; thu xong thì nảy to rồi tắt (Pop).
+// - Đang xây / lên cấp (người dùng 2026-12-04: "phải có 1 thanh progress giảm dần và hiện 1 cái búa gõ gõ thể hiện đang xây"): Work dựng
+//   lúc chạy thanh UiBar của bộ UI (Theme.Assets.prefabs.bar) trên đầu, phần còn lại giảm dần theo giờ, chữ là việc + giờ còn; búa (icon
+//   hammer) ở đầu trái thanh vung lên rồi nện xuống, mỗi nhát loé tia sáng, thanh rung, công trình nhún nhẹ. Bong bóng đẩy lên trên thanh.
+// - Viền mực ngoài cả khối (người dùng 2026-12-04: "các building bị hòa lẫn với phần đất quá nên người chơi feed back không biết tap vào
+//   đâu", học Clash of Critters / Clash of Clans): con "vien" dựng lúc chạy ngay dưới ảnh, cùng sprite, vật liệu Resources/home_rim
+//   (shader PokiClash/UIHomeRim), lưới nới RimPad mỗi phía (HomeRimMesh). Không có vật liệu thì không viền.
 using System;
 using PokiClash.UI;
 using TMPro;
@@ -41,6 +47,28 @@ namespace PokiClash
         bool bubbleInit;
 
         const float BounceLen = 0.8f;
+
+        // thanh xây + búa (Work)
+        UiBar workBar;
+        RectTransform workRt;
+        Image hammer, spark;
+        float hammerT, sparkT = -1;
+        Vector2 barBase;
+        const float BarW = 250, BarH = 40, BarGap = 14, HammerS = 78, HitPeriod = 0.78f;
+        public bool Working => workRt && workRt.gameObject.activeSelf;
+
+        // viền mực ngoài (SyncRim)
+        Image rim;
+        static Material rimMat;
+        static bool rimTried;
+        const float RimPad = 36; // px bản đồ: đủ cho vành mềm 9 px màn khi thu bản đồ còn ~0,25 lần
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetStatics()
+        {
+            rimMat = null;
+            rimTried = false;
+        }
 
         // Dùng khi dựng prefab (Editor).
         public void Setup(Image image, TextMeshProUGUI text, Image bubbleBg, Image icon)
@@ -103,9 +131,178 @@ namespace PokiClash
             rt.sizeDelta = size;
             rt.anchoredPosition = new Vector2(at.x, -at.y);
             Depth = at.y;
+            SyncRim(s);
         }
 
-        public void Tint(Color c) => img.color = c;
+        public void Tint(Color c)
+        {
+            img.color = c;
+            if (rim) rim.color = new Color(1, 1, 1, c.a);
+        }
+
+        // con "vien" ngay dưới ảnh, cùng sprite (bản mùa: SeasonSkin quét Image con nên viền cũng đổi theo); không ảnh thì tắt
+        void SyncRim(Sprite s)
+        {
+            if (!rimTried)
+            {
+                rimTried = true;
+                rimMat = Resources.Load<Material>("home_rim");
+            }
+            if (!rimMat || !img) return;
+            if (!s || Sketch.IsEncoded(s)) // ảnh mã hoá: alpha của texture không phải hình
+            {
+                if (rim) rim.gameObject.SetActive(false);
+                return;
+            }
+            if (!rim)
+            {
+                var go = new GameObject("vien", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(HomeRimMesh));
+                go.layer = img.gameObject.layer;
+                var rt = (RectTransform)go.transform;
+                var it = img.rectTransform;
+                rt.SetParent(it.parent, false);
+                rt.SetSiblingIndex(it.GetSiblingIndex()); // ngay trước ảnh: vẽ dưới
+                rt.anchorMin = it.anchorMin;
+                rt.anchorMax = it.anchorMax;
+                rt.pivot = it.pivot;
+                rt.offsetMin = it.offsetMin;
+                rt.offsetMax = it.offsetMax;
+                rim = go.GetComponent<Image>();
+                rim.raycastTarget = false;
+                rim.material = rimMat;
+                go.GetComponent<HomeRimMesh>().pad = RimPad;
+            }
+            if (!rim.gameObject.activeSelf) rim.gameObject.SetActive(true);
+            rim.sprite = s;
+            rim.preserveAspect = img.preserveAspect;
+            rim.color = new Color(1, 1, 1, img.color.a);
+        }
+
+        // đang xây (upgrade = false) / lên cấp: left / total (cùng đơn vị) là phần còn lại, text là chữ trên thanh; hammerSp: icon búa
+        public void Work(double left, double total, bool upgrade, string text, Sprite hammerSp, Sprite sparkSp)
+        {
+            bool fresh = !workRt;
+            if (fresh && !BuildWork(hammerSp, sparkSp)) return;
+            if (!workRt.gameObject.activeSelf)
+            {
+                workRt.gameObject.SetActive(true);
+                fresh = true;
+                hammerT = Random.value * HitPeriod; // các công trình không gõ cùng nhịp
+            }
+            workBar.SetKind(upgrade ? UiBar.Kind.Mana : UiBar.Kind.Hp);
+            float max = 1000f;
+            float v = total > 0 ? (float)(Math.Max(0, Math.Min(left, total)) / total) * max : 0;
+            workBar.Set(v, max, 0, text, fresh);
+        }
+
+        public void NoWork()
+        {
+            if (workRt && workRt.gameObject.activeSelf) workRt.gameObject.SetActive(false);
+        }
+
+        bool BuildWork(Sprite hammerSp, Sprite sparkSp)
+        {
+            var prefab = Theme.Assets && Theme.Assets.prefabs ? Theme.Assets.prefabs.bar : null;
+            if (!prefab) return false;
+            workRt = new GameObject("dang_xay", typeof(RectTransform)).GetComponent<RectTransform>();
+            workRt.SetParent(transform, false);
+            workRt.anchorMin = workRt.anchorMax = new Vector2(0.5f, 1);
+            workRt.pivot = new Vector2(0.5f, 0);
+            workRt.sizeDelta = new Vector2(BarW, BarH);
+            workRt.anchoredPosition = barBase = new Vector2(HammerS * 0.25f, BarGap); // lệch phải một chút: búa bên trái thanh
+            workBar = Ui.Spawn(prefab, workRt);
+            var brt = (RectTransform)workBar.transform;
+            brt.anchorMin = Vector2.zero;
+            brt.anchorMax = Vector2.one;
+            brt.pivot = new Vector2(0.5f, 0.5f);
+            brt.offsetMin = brt.offsetMax = Vector2.zero;
+            brt.localScale = Vector3.one;
+            foreach (var g in workBar.GetComponentsInChildren<Graphic>(true)) g.raycastTarget = false;
+            if (hammerSp)
+            {
+                // icon búa: đầu búa trên trái, đuôi cán dưới phải (≈ 0,84; 0,07 của ảnh); lật ngang cho đầu búa sang phải (nện vào thanh),
+                // xoay quanh đuôi cán (pivot tính trên ảnh chưa lật)
+                hammer = new GameObject("bua", typeof(RectTransform)).AddComponent<Image>();
+                var hr = hammer.rectTransform;
+                hr.SetParent(workRt, false);
+                hr.anchorMin = hr.anchorMax = new Vector2(0, 0.5f);
+                hr.pivot = new Vector2(0.84f, 0.07f);
+                hr.sizeDelta = new Vector2(HammerS, HammerS);
+                hr.anchoredPosition = new Vector2(-HammerS * 0.62f, -BarH * 0.22f);
+                hr.localScale = new Vector3(-1, 1, 1);
+                Theme.SetSprite(hammer, hammerSp);
+                hammer.raycastTarget = false;
+                hr.SetAsLastSibling();
+            }
+            if (sparkSp)
+            {
+                spark = new GameObject("loe", typeof(RectTransform)).AddComponent<Image>();
+                var sr = spark.rectTransform;
+                sr.SetParent(workRt, false);
+                sr.anchorMin = sr.anchorMax = new Vector2(0, 0.5f);
+                sr.pivot = new Vector2(0.5f, 0.5f);
+                sr.sizeDelta = new Vector2(46, 46);
+                sr.anchoredPosition = new Vector2(4, BarH * 0.3f);
+                Theme.SetSprite(spark, sparkSp);
+                spark.raycastTarget = false;
+                spark.gameObject.SetActive(false);
+            }
+            return true;
+        }
+
+        // một nhịp búa HitPeriod giây: vung lên (0..0,55), nện xuống nhanh (0,55..0,68), nảy nhẹ ở chỗ nện rồi nằm yên (0,68..1)
+        void HammerTick(float dt)
+        {
+            if (!Working) return;
+            float prev = hammerT / HitPeriod;
+            hammerT = (hammerT + dt) % HitPeriod;
+            float a = hammerT / HitPeriod;
+            const float Up = 28, Hit = -46;
+            float ang;
+            if (a < 0.55f)
+            {
+                float k = a / 0.55f;
+                ang = Mathf.Lerp(Hit, Up, 1 - (1 - k) * (1 - k));
+            }
+            else if (a < 0.68f)
+            {
+                float k = (a - 0.55f) / 0.13f;
+                ang = Mathf.Lerp(Up, Hit, k * k);
+            }
+            else
+            {
+                float k = (a - 0.68f) / 0.32f;
+                ang = Hit + 7f * Mathf.Sin(Mathf.Clamp01(k * 2.5f) * Mathf.PI) * (1 - k);
+            }
+            // Unity lật (scale) trước rồi mới xoay: đầu búa đã sang phải, góc âm (theo chiều kim đồng hồ) là nện xuống thanh
+            if (hammer) hammer.rectTransform.localEulerAngles = new Vector3(0, 0, ang);
+            bool hit = prev < 0.68f && a >= 0.68f;
+            if (hit)
+            {
+                sparkT = 0;
+                if (spark) spark.gameObject.SetActive(true);
+                Bounce(0.07f);
+            }
+            // thanh rung nhẹ ngay sau nhát nện
+            float shake = a >= 0.68f && a < 0.8f ? Mathf.Sin((a - 0.68f) / 0.12f * Mathf.PI * 3) * 2.5f * (1 - (a - 0.68f) / 0.12f) : 0;
+            workRt.anchoredPosition = barBase + new Vector2(0, shake);
+            if (sparkT >= 0 && spark)
+            {
+                sparkT += dt;
+                float k = sparkT / 0.24f;
+                if (k >= 1)
+                {
+                    sparkT = -1;
+                    spark.gameObject.SetActive(false);
+                }
+                else
+                {
+                    float s = k < 0.35f ? Mathf.Lerp(0.3f, 1.2f, k / 0.35f) : Mathf.Lerp(1.2f, 0.2f, (k - 0.35f) / 0.65f);
+                    spark.rectTransform.localScale = new Vector3(s, s, 1);
+                    spark.rectTransform.localEulerAngles = new Vector3(0, 0, k * 90);
+                }
+            }
+        }
 
         public void Label(string text)
         {
@@ -222,9 +419,12 @@ namespace PokiClash
                 }
                 else transform.localScale = Squash(bounceT, bounceK);
             }
+            HammerTick(dt);
             if (!bubble || !bubble.gameObject.activeSelf) return;
             var brt = bubble.rectTransform;
-            brt.anchoredPosition = bubbleBase + new Vector2(0, 5f * Mathf.Sin(Time.unscaledTime * 2.4f + bobPhase)); // lơ lửng
+            // lơ lửng; đang có thanh xây thì nằm trên thanh
+            float lift = Working ? BarH + BarGap + 6 : 0;
+            brt.anchoredPosition = bubbleBase + new Vector2(0, lift + 5f * Mathf.Sin(Time.unscaledTime * 2.4f + bobPhase));
             // kho đầy: phập phồng cho thấy nên thu (chỉ khi không đang nảy vào / ra)
             if (bubbleInT < 0 && bubbleOutT < 0)
                 brt.localScale = full && fill >= 0 ? Vector3.one * (1 + 0.07f * Mathf.Max(0, Mathf.Sin(Time.unscaledTime * 5.2f + bobPhase))) : Vector3.one;

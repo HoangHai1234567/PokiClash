@@ -23,6 +23,12 @@
 // tới bảng tổng kết thì ruy băng tiêu đề bay lên cất đi; ô to cố định (4 cột chiếm 92 % bề ngang, không co cả lưới cho vừa chiều cao
 // nữa); lưới nằm trong khung cắt từ sát đỉnh màn xuống trên nút; ô bật tới hàng nằm dưới mép khung thì lưới cuộn lên một hàng rồi
 // mới bật; bật hết thì người chơi kéo lên xuống xem lại.
+// Bố cục 2026-12-04 (người dùng báo ruy băng che thưởng rương đỉnh, rương trên che thưởng rương dưới): thưởng vọt ra nằm lớp riêng
+// trên mọi rương; ruy băng neo theo đỉnh màn, cao hơn; hàng rương tính lại (Homes) để thưởng không chạm ruy băng, không lấn rương trên.
+// Bỏ qua (người dùng 2026-12-04: "khi có nhiều rương quá bắt người chơi mở hết không hay, sau khi mở vài lần đầu nên có nút skip mở
+// rương và show quà luôn"): máy cho canSkip (đã mở đủ vài nhóm) thì cạnh "Mở tất cả" / "Mở tiếp (n)" có nút xanh "Bỏ qua"; bấm thì
+// đóng màn ngay (Skipped, SummaryShown cho máy biết), máy mở hết rương còn lại một lượt rồi gọi PlaySummary: một bảng tổng kết gộp
+// mọi thưởng chưa hiện, ô bật nhanh, nút "Nhận".
 // Rig AtomSpine (2026-11-20, GD_Claude/23): có rig rương (Kit/Ruong con "rig") thì thay ảnh tĩnh: chờ chạm chạy "nhac" (nắp hé, sáng
 // lọt khe), gồng chạy "gong" (tốc theo thời gian gồng của bậc, code lắc nửa biên độ), bật chạy "bat" rồi "mo"; hạt, loé, giấy màu như cũ.
 using System;
@@ -47,14 +53,25 @@ namespace PokiClash
             public List<Reward> rewards;
         }
 
+        // bố cục theo máy tham khảo: (x đơn vị khung 750, hàng; hàng 0 trên cùng). Độ cao hàng tính lúc dựng (Homes, 2026-12-04 người
+        // dùng báo ruy băng che thưởng rương trên, rương trên che thưởng rương dưới): hàng dưới cách hàng trên RowGap, đủ chỗ cho thưởng
+        // đứng trên rương dưới mà không lấn gối mây rương trên; đỉnh ngũ giác cách hàng giữa TopGap (thưởng đỉnh không chạm rương hai
+        // bên). Cả khối canh giữa dải từ dưới ruy băng tới trên nút "Mở tất cả"; dải thấp (màn 16:9) thì nén khoảng hàng cho vừa
         static readonly Vector2[][] Layout =
         {
-            new[] { new Vector2(0, 28) },
-            new[] { new Vector2(-170, 28), new Vector2(170, 28) },
-            new[] { new Vector2(-170, 156), new Vector2(170, 156), new Vector2(0, -193) },
-            new[] { new Vector2(-170, 156), new Vector2(170, 156), new Vector2(-180, -193), new Vector2(170, -193) },
-            new[] { new Vector2(0, 438), new Vector2(-215, 155), new Vector2(-170, -192), new Vector2(170, -192), new Vector2(215, 155) },
+            new[] { new Vector2(0, 0) },
+            new[] { new Vector2(-170, 0), new Vector2(170, 0) },
+            new[] { new Vector2(-170, 0), new Vector2(170, 0), new Vector2(0, 1) },
+            new[] { new Vector2(-170, 0), new Vector2(170, 0), new Vector2(-180, 1), new Vector2(170, 1) },
+            new[] { new Vector2(0, 0), new Vector2(-215, 1), new Vector2(-170, 2), new Vector2(170, 2), new Vector2(215, 1) },
         };
+        const float ChestW = 188 * 1.1f; // bề ngang rương (đơn vị khung 750): rộng như capsule 188 thêm chút
+        const float TileS = 0.9f; // cỡ thưởng vọt ra trên rương
+        // một rương chiếm từ đáy gối mây (SlotDown dưới gốc holder) tới đỉnh thưởng đứng trên rương (SlotUp trên gốc), số theo MakeSlot
+        // (mây tâm -0,42 w cao 0,45 w; rương đáy -0,4 w) và Reveal (thưởng đứng ở đáy rương + 0,62 w)
+        const float SlotDown = ChestW * 0.645f, SlotUp = ChestW * 0.22f + RewardTile.H * TileS;
+        const float RowGap = SlotUp + SlotDown + 12, TopGap = 200;
+        const float RibbonW = 520, RibbonH = 158;
         static readonly float[] Shake = { 0, 7.1f, -2.5f, 7.1f, -2.5f, 7.1f, -2.5f };
         static readonly float[] ShakeGold = { 0, 7.1f, -2.5f, 7.1f, -2.5f, 7.1f, -4f, 10.2f, 0 };
         public const float RefW = 750, OpenAllGap = 0.15f;
@@ -70,13 +87,24 @@ namespace PokiClash
             public float twinkle; // đếm tới lần chớp lấp lánh kế quanh rương / trong chùm tia
             public ChestIcon rig; // rig AtomSpine (GD_Claude/23): có thì thay ảnh "dong" — chờ: nhac, gồng: gong, bật: bat rồi mo
             public RewardTile tile;
+            public RectTransform top; // chỗ của thưởng trong lớp thưởng (trên mọi rương), trùng gốc holder
             public bool opened, opening, landed;
             public Vector2 home;
             public float raysA; // alpha vầng tia đang muốn (Update chạy tới)
             public Vector2 raysAt; // chỗ vầng tia muốn tới (giữa rương, rồi sau thưởng)
         }
 
-        RectTransform root, layer;
+        // bỏ qua: lần Play vừa xong người chơi bấm "Bỏ qua" (Skipped), lúc đó bảng tổng kết của nhóm đã hiện chưa (SummaryShown)
+        public static bool Skipped { get; private set; }
+        public static bool SummaryShown { get; private set; }
+        bool canSkip, skip, summaryShown;
+        SketchButton skipBtn;
+        List<Reward> summaryOnly; // PlaySummary: không rương, chỉ bảng tổng kết các thưởng này
+        float popGap = 0.09f; // nhịp bật ô bảng tổng kết (bỏ qua: nhanh hơn, nhiều ô)
+
+        RectTransform root, layer, tileLayer;
+        float titleY; // tâm ruy băng tiêu đề (neo theo đỉnh màn)
+        float BtnY => -560 * k * 0.95f; // nút "Mở tất cả" / "Nhận"
         Image backdrop;
         TextMeshProUGUI font;
         RewardTile tilePrefab;
@@ -106,13 +134,34 @@ namespace PokiClash
         // đủ prefab (Items/MoRuongNhom, AnhMayBi, NutAnhMayBi) mới mở kiểu nhóm; thiếu thì máy mở từng hộp thoại rương như cũ
         public static bool Ready => MachineGlow.Prefabs.chestOpen && MachineGlow.Prefabs.image && MachineGlow.Prefabs.button;
 
-        public static IEnumerator Play(RectTransform frame, List<Item> items, int left, Vector3 from, TextMeshProUGUI font, Image particle)
+        public static IEnumerator Play(RectTransform frame, List<Item> items, int left, Vector3 from, TextMeshProUGUI font, Image particle,
+            bool canSkip = false)
         {
+            Skipped = SummaryShown = false;
             if (!Ready) yield break;
             var v = Ui.Spawn(MachineGlow.Prefabs.chestOpen, frame);
             v.name = "mo_ruong_nhom";
+            v.canSkip = canSkip;
             v.Build(frame, items, font, particle);
             yield return v.Run(left, from);
+            if (v)
+            {
+                Skipped = v.skip;
+                SummaryShown = v.summaryShown;
+                Destroy(v.gameObject);
+            }
+        }
+
+        // bảng tổng kết không rương (sau "Bỏ qua"): mọi thưởng chưa hiện gộp thành ô, tiêu đề "Mở n rương", nút "Nhận"
+        public static IEnumerator PlaySummary(RectTransform frame, List<Reward> rewards, int chests, TextMeshProUGUI font, Image particle)
+        {
+            if (!Ready || rewards == null || rewards.Count == 0) yield break;
+            var v = Ui.Spawn(MachineGlow.Prefabs.chestOpen, frame);
+            v.name = "mo_ruong_bo_qua";
+            v.summaryOnly = rewards;
+            v.popGap = 0.035f;
+            v.Build(frame, null, font, particle);
+            yield return v.RunSummary(chests);
             if (v) Destroy(v.gameObject);
         }
 
@@ -148,11 +197,46 @@ namespace PokiClash
             layer.Stretch();
             fx = new MachineFx(particle, layer);
 
-            var n = Mathf.Clamp(items.Count, 1, 5);
-            for (int i = 0; i < n; i++) slots.Add(MakeSlot(items[i], Vector2.Scale(Layout[n - 1][i], new Vector2(1, 0.8f)) * k + new Vector2(0, -60 * k))); // dọc nén 0,8 cho chừa chỗ ruy băng
+            if (summaryOnly == null && items != null && items.Count > 0)
+            {
+                var n = Mathf.Min(items.Count, 5);
+                var homes = Homes(n, frame.rect.height);
+                for (int i = 0; i < n; i++) slots.Add(MakeSlot(items[i], homes[i]));
+            }
+            // thưởng vọt ra nằm lớp riêng sau mọi rương (2026-12-04): để trong holder thì rương tạo sau (rương phải giữa của ngũ giác)
+            // đè lên thưởng của rương dưới nó
+            tileLayer = New("lop_thuong", layer);
+            tileLayer.Stretch();
         }
 
         RectTransform New(string name, Transform parent) => MachineGlow.NewRect(name, parent);
+
+        // ruy băng neo cách đỉnh màn 185 (mép trên chừa ~100 cho hàng nút đầu màn máy); rương canh giữa dải từ dưới ruy băng tới trên
+        // nút "Mở tất cả", khoảng hàng RowGap / TopGap, dải không đủ thì nén khoảng hàng (tối đa còn một nửa)
+        List<Vector2> Homes(int n, float height)
+        {
+            titleY = height * 0.5f - 185 * k;
+            var btnPrefab = Theme.Prefabs ? Theme.Prefabs.buttonBig : null;
+            float btnH = btnPrefab ? btnPrefab.Rect.sizeDelta.y : 130;
+            float top = titleY / k - RibbonH * 0.5f - 6, bottom = (BtnY + btnH * 0.5f) / k + 8; // đơn vị khung 750
+            var lay = Layout[n - 1];
+            int rows = Mathf.RoundToInt(lay.Max(p => p.y));
+            float Gap(int r) => n == 5 && r == 0 ? TopGap : RowGap;
+            float spread = 0;
+            for (int r = 0; r < rows; r++) spread += Gap(r);
+            float room = top - bottom - SlotUp - SlotDown;
+            float squeeze = spread > 0 ? Mathf.Clamp(room / spread, 0.5f, 1) : 1;
+            // hàng 0 đặt sao cho khối từ đáy mây hàng cuối tới đỉnh thưởng hàng 0 nằm giữa dải
+            float y0 = (top + bottom) * 0.5f + (spread * squeeze + SlotDown - SlotUp) * 0.5f;
+            var res = new List<Vector2>();
+            foreach (var p in lay)
+            {
+                float y = y0;
+                for (int r = 0; r < Mathf.RoundToInt(p.y); r++) y -= Gap(r) * squeeze;
+                res.Add(new Vector2(p.x, y) * k);
+            }
+            return res;
+        }
 
         // hình hiệu ứng phẳng gen Magnific (cat_magnific.py); thiếu thì dùng hình cũ cùng vai
         const string Sun = "pk_fx_hao_quang", SunOld = "pk_fx_tia_toa", Fan = "pk_fx_quat_sang", FanOld = "pk_o_sang_ruong", Pop = "pk_fx_bung",
@@ -194,7 +278,7 @@ namespace PokiClash
         Slot MakeSlot(Item it, Vector2 home)
         {
             var s = new Slot { item = it, home = home };
-            float w = 188 * k * 1.1f; // rương rộng như capsule (188 đơn vị khung 750) thêm chút
+            float w = ChestW * k;
             s.holder = New("ruong", layer);
             s.holder.anchoredPosition = home;
             // quầng sáng mềm ấm sau rương (cộng sáng, thay vầng tia răng cưa 2026-11-21): nhạt lúc chờ, đậm lên khi gồng, chuyển lên
@@ -278,19 +362,68 @@ namespace PokiClash
             var start = (Vector2)root.InverseTransformPoint(from);
             for (int i = 0; i < slots.Count; i++) StartCoroutine(FlyIn(slots[i], start, i * 0.08f));
             yield return new WaitForSecondsRealtime(0.4f + slots.Count * 0.08f);
-            if (slots.Count > 1) openAll = MakeButton("Mở tất cả", new Vector2(0, -560 * k * 0.95f), Theme.Yellow, OpenAll);
+            if (slots.Count > 1) openAll = MakeButton("Mở tất cả", new Vector2(0, BtnY), Theme.Yellow, OpenAll);
+            if (canSkip)
+            {
+                skipBtn = MakeButton("Bỏ qua", new Vector2(0, BtnY), Theme.Blue, Skip);
+                Pair(openAll, skipBtn);
+            }
             // hướng dẫn người mới (GD_Claude/25_FTUE.md bước C5): rương đầu tiên, chạm để mở
             if (slots.Count > 0)
             {
                 Guide.Mark("chest.open", slots[0].chest);
                 Guide.Force(Tutorial.Chest + "t", "chest.open", Loc.T("Rương! Chạm để mở."));
             }
-            // chờ mở hết
-            while (slots.Any(q => !q.opened)) yield return null;
+            // chờ mở hết (hoặc bỏ qua)
+            while (slots.Any(q => !q.opened) && !skip) yield return null;
             if (openAll) openAll.gameObject.SetActive(false);
-            yield return new WaitForSecondsRealtime(0.6f);
-            yield return Summary(left);
+            if (skipBtn) skipBtn.gameObject.SetActive(false);
+            if (!skip)
+            {
+                yield return new WaitForSecondsRealtime(0.6f);
+                summaryShown = true;
+                yield return Summary(left);
+                while (!done && !skip) yield return null;
+            }
+            yield return Close();
+        }
+
+        IEnumerator RunSummary(int chests)
+        {
+            App.Audio.Play("whoosh");
+            for (float t = 0; t < 0.2f; t += Time.unscaledDeltaTime)
+            {
+                backdrop.color = new Color(0, 0, 0, Dim * t / 0.2f);
+                yield return null;
+            }
+            backdrop.color = new Color(0, 0, 0, Dim);
+            StartCoroutine(Title(chests > 1 ? Loc.F("Mở {0} rương", chests) : Loc.T("Mở rương")));
+            yield return new WaitForSecondsRealtime(0.45f);
+            App.Audio.Play("chestOpen");
+            yield return Summary(0);
             while (!done) yield return null;
+            yield return Close();
+        }
+
+        void Skip()
+        {
+            if (skip || closing) return;
+            skip = true;
+            App.Audio.Play("pick", 0.8f);
+        }
+
+        // hai nút cạnh nhau trên hàng nút: a trái, b phải (thiếu một thì nút kia đứng giữa)
+        void Pair(SketchButton a, SketchButton b)
+        {
+            if (!a || !b) return;
+            float wa = a.Rect.sizeDelta.x, wb = b.Rect.sizeDelta.x, gap = 24 * k, tot = wa + gap + wb;
+            float y = a.Rect.anchoredPosition.y;
+            a.Rect.anchoredPosition = new Vector2(-tot / 2 + wa / 2, y);
+            b.Rect.anchoredPosition = new Vector2(tot / 2 - wb / 2, y);
+        }
+
+        IEnumerator Close()
+        {
             closing = true;
             for (float t = 0; t < 0.2f; t += Time.unscaledDeltaTime)
             {
@@ -303,10 +436,10 @@ namespace PokiClash
         IEnumerator Title(string text)
         {
             var holder = title = New("tieu_de", root);
-            holder.anchoredPosition = new Vector2(0, 470 * k);
+            holder.anchoredPosition = new Vector2(0, titleY);
             var rib = Img("ruy_bang", holder, S("pk_ruy_bang"));
             rib.enabled = rib.sprite;
-            rib.rectTransform.sizeDelta = new Vector2(520 * k, 158 * k);
+            rib.rectTransform.sizeDelta = new Vector2(RibbonW * k, RibbonH * k);
             var t = Ui.Spawn(font, holder);
             t.text = text;
             // canh giữa theo hình chữ thật (dấu tiếng Việt làm khung dòng lệch) và đặt rect giữa holder: chữ mẫu có neo, lề riêng
@@ -689,7 +822,10 @@ namespace PokiClash
             if (!tilePrefab) yield break;
             var best = Best(s.item.rewards);
             if (best == null) yield break;
-            var tiles = ChestDialog.BuildTiles(new List<Reward> { best }, tilePrefab, s.holder);
+            // thưởng ở lớp thưởng (trên mọi rương), chỗ trùng gốc holder nên toạ độ tính theo rương như cũ
+            s.top = New("thuong", tileLayer ? tileLayer : layer);
+            s.top.anchoredPosition = s.holder.anchoredPosition;
+            var tiles = ChestDialog.BuildTiles(new List<Reward> { best }, tilePrefab, s.top);
             if (tiles.Count == 0) yield break;
             var tile = s.tile = tiles[0];
             for (int i = 1; i < tiles.Count; i++) Destroy(tiles[i].gameObject);
@@ -699,7 +835,7 @@ namespace PokiClash
             float w = s.chest.sizeDelta.x;
             float y0 = s.chest.anchoredPosition.y + w * 0.42f; // lòng rương
             float y1 = s.chest.anchoredPosition.y + w * 0.62f; // đứng trên rương
-            float baseS = k * 0.9f;
+            float baseS = k * TileS;
             s.raysAt = new Vector2(0, y1 + RewardTile.H * baseS * 0.5f);
             float[] T = { 0, 0.18f, 0.36f, 0.48f, 0.62f };
             Vector3[] V = { new Vector3(0.4f, 1f, 0), new Vector3(1f, 1.15f, 1.18f), new Vector3(1.3f, 0.9f, 1), new Vector3(0.95f, 1.1f, 1), new Vector3(1, 1, 1) };
@@ -861,14 +997,18 @@ namespace PokiClash
         // dưới mép khung thì lưới cuộn lên rồi mới bật
         IEnumerator Summary(int left)
         {
-            foreach (var s in slots) StartCoroutine(Shrink(s.holder));
+            foreach (var s in slots)
+            {
+                StartCoroutine(Shrink(s.holder));
+                if (s.top) StartCoroutine(Shrink(s.top));
+            }
             if (title) StartCoroutine(HideTitle());
             yield return new WaitForSecondsRealtime(0.25f);
-            var all = slots.SelectMany(q => q.item.rewards ?? new List<Reward>()).ToList();
+            var all = summaryOnly ?? slots.SelectMany(q => q.item.rewards ?? new List<Reward>()).ToList();
             // khung cắt: từ dưới hàng nút đầu màn máy (tên màn, "Ra đảo": lớp phủ tối vẫn lộ mờ, ô đè lên thì rối) xuống ngay trên nút
             // "Nhận"; màn 2:1 chứa vừa 5 hàng
             var btnPrefab = Theme.Prefabs ? Theme.Prefabs.buttonBig : null;
-            float btnY = -560 * k * 0.95f, btnH = btnPrefab ? btnPrefab.Rect.sizeDelta.y : 130;
+            float btnY = BtnY, btnH = btnPrefab ? btnPrefab.Rect.sizeDelta.y : 130;
             float top = layer.rect.height * 0.5f - 150 * k, bottom = btnY + btnH * 0.6f + 24 * k;
             float viewH = top - bottom;
             sumView = MachineGlow.NewMask("khung_tong_ket", layer);
@@ -917,12 +1057,17 @@ namespace PokiClash
                     sumTarget = need;
                     yield return new WaitForSecondsRealtime(0.2f);
                 }
-                StartCoroutine(PopTile(grid, tiles[i].Rect, i < order.Count ? order[i] : null, 1 + i * 0.09f * 0.4f));
-                yield return new WaitForSecondsRealtime(0.09f);
+                StartCoroutine(PopTile(grid, tiles[i].Rect, i < order.Count ? order[i] : null, 1 + Mathf.Min(i, 20) * 0.09f * 0.4f));
+                yield return new WaitForSecondsRealtime(popGap);
             }
             yield return new WaitForSecondsRealtime(0.667f);
             confirm = MakeButton(left > 0 ? $"Mở tiếp ({left})" : "Nhận", new Vector2(0, btnY), Theme.Yellow, () => done = true,
                 left > 0 ? Loc.F("Mở tiếp ({0})", left) : Loc.T("Nhận"));
+            if (canSkip && left > 0)
+            {
+                skipBtn = MakeButton("Bỏ qua", new Vector2(0, btnY), Theme.Blue, Skip);
+                Pair(confirm, skipBtn);
+            }
             sumFree = sumMax > 0;
         }
 

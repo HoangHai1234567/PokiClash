@@ -33,7 +33,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "mo_xe"))
-from quai import anh, xuat, soi  # noqa: E402
+from quai import anh, hoat, xuat, soi  # noqa: E402
 from quai.khung import Sk, Pose  # noqa: E402
 from quai.hoat import Clip  # noqa: E402
 from quai.luoi import Luoi  # noqa: E402
@@ -62,7 +62,7 @@ SL = [s["name"] for s in I["slots"]]
 FPS = 30.0
 WG = {b["name"]: np.array([[b["a"], b["b"], b["x"]], [b["c"], b["d"], b["y"]], [0, 0, 1.0]]) for b in AG["bones"]}
 ZERO5 = np.array([0, 0, 0, 1, 1.0])
-USE = ["idle_01", "run_01", "skill_01", "skill_03", "skill_04", "die_01", "hit_01"]
+USE = ["idle_01", "run_01", "skill_01", "skill_03", "skill_04", "die_01", "hit_01", "stun_01"]   # stun_01: nền clip lose (2026-12-04)
 BO_SLOT = {"shadow", "lujing_A", "lujing_B"}
 W_C, H_C = 1536, 1024
 MAT_PX = (943.0, 689.0)          # tâm tròng mắt trên concept L2_B (khối tối 63 × 51 px)
@@ -459,6 +459,65 @@ def lam_clip(sk, info):
             for sl in sk.slots:
                 P.alpha[sl["name"]] = a_ * P.alpha.get(sl["name"], sl["alpha"])
     out.append(Clip("appear", D_AP, appear, ev=[(T_CHAM, "cham_dat", ""), (0.58, "gam", "")]))
+
+    # ---- WIN / LOSE (2026-12-04, hộp kết quả trận + sân: WinLoseMotion.cs). Ghép từ mẫu của họ (chân IK, gai lưng trên path đã nướng
+    # sẵn trong mẫu: xoay thân bằng tay sẽ làm gai rời thân), thêm nén giãn / rung / nhịp đầu bằng `move`, `bone`, `bone7`.
+    I0 = mau("idle_01", 0.0)
+
+    def kep(t, bang):
+        return tq(min(max(t, bang[0][0]), bang[-1][0]), bang)
+
+    # WIN 2,6 s: thu mình → CHỒM lên hai chân sau (nhanh, không giữ như chiêu cuối) → NỆN hai chân trước 0,69 (cham_dat) → dội, thu mình
+    # → NGÓC ĐẦU GẦM 1,13 (gam), giữ gầm ưỡn ngực, đầu + thân rung → hạ đầu → về idle 0 (khung đầu = khung cuối = idle 0)
+    D_WIN, W_NEN, W_GAM = 2.6, 0.69, 1.13
+    U3_W = [(0.0, 0.0), (0.18, 0.13), (0.55, 0.60), (0.63, 0.67), (W_NEN, 0.73), (1.10, 1.05)]
+    U4_W = [(0.85, 0.30), (1.06, 0.53), (1.15, 0.60), (1.95, 1.27), (2.38, 1.667)]
+
+    def win(t, P):
+        u3, u4 = kep(t, U3_W), kep(t, U4_W)
+        w_ab = em((t - 0.85) / 0.25)
+        d_ = pha_gan(I0, mau("skill_03", u3), em(t / 0.15))
+        d_ = pha_gan(d_, mau("skill_04", u4), w_ab)
+        d_ = pha_gan(d_, I0, em((t - 2.30) / 0.30))
+        g = giat(t, W_NEN, 0.03, 0.22)
+        cong(d_, "bone", y=-0.025 * cao * g)                                  # dội xuống sau cú nện
+        cong(d_, "move", x=tat_dan(t, W_NEN + 0.01, 0.012 * cao, 12.0, 0.12))
+        run = em((t - W_GAM) / 0.10) * (1 - em((t - 1.80) / 0.15))
+        if run > 1e-3:
+            cong(d_, "bone7", rot=1.8 * run * math.sin(2 * math.pi * 17 * t))
+            cong(d_, "bone", x=0.004 * cao * run * math.sin(2 * math.pi * 23 * t + 0.7), y=0.003 * cao * run * math.sin(2 * math.pi * 29 * t))
+        dat(P, d_)
+        P.scale("move", 1 + 0.045 * g - 0.01 * run, 1 - 0.06 * g + 0.03 * run)   # nện: bè ra; gầm: ưỡn cao lên
+        if t < 0.85 + 0.125:
+            hien_theo_ho(sk, P, "skill_03" if t > 0.075 else "idle_01", u3 if t > 0.075 else 0.0)
+        elif t < 2.45:
+            hien_theo_ho(sk, P, "skill_04", u4)
+        else:
+            hien_theo_ho(sk, P, "idle_01", 0.0)
+    out.append(Clip("win", D_WIN, win, loop=True, ev=[(W_NEN, "cham_dat", "nen"), (W_GAM, "gam", "")]))
+
+    # LOSE 2,8 s: cả vòng ở dáng XÌU = stun_01 của họ ở chỗ đầu gục thấp nhất (giây 1,72), mắt mở lừ đừ nhìn đất. Thở dài: hít lên (đầu
+    # nhích lên theo stun 1,8 → 0,6, ngực phồng) → xẹp sâu (đầu gục lại, thân bè xuống, nhắm mắt) → lún về dáng xìu, lắc đầu ngán ngẩm
+    D_LOSE = 2.8
+    D_ST = CD["stun_01"][0]
+    TAU_L = [(0.0, 1.72), (0.30, 1.80), (1.10, D_ST + 0.60), (1.25, D_ST + 0.70), (1.95, D_ST + 1.66), (D_LOSE, D_ST + 1.72)]
+    K_THO = [(0.0, 0.0), (0.30, 0.0), (1.05, 1.0), (1.25, 1.0), (1.80, -0.7), (2.35, 0.0), (D_LOSE, 0.0)]
+
+    def lose(t, P):
+        tau = kep(t, TAU_L)
+        d_ = mau("stun_01", tau, lap=True)
+        b = hoat.cv(t, K_THO)
+        lac = em((t - 2.0) / 0.12) * (1 - em((t - 2.55) / 0.15)) * math.sin(2 * math.pi * (t - 2.0) / 0.32)
+        cong(d_, "bone7", rot=-3.0 + 2.0 * b + 3.5 * lac)
+        cong(d_, "bone", y=(-0.012 + 0.012 * b) * cao)
+        for i, bn in enumerate(("bone32", "bone32b", "bone32c", "bone32d")):     # đuôi rũ, lắc trễ theo nhịp thở
+            cong(d_, bn, rot=(3.0 + 1.5 * i) * (1 - 0.6 * b) + 1.2 * math.sin(2 * math.pi * t / D_LOSE - 0.6 * i))
+        dat(P, d_)
+        P.scale("move", 1.02 - 0.02 * b, 0.97 + 0.04 * b)
+        hien_theo_ho(sk, P, "stun_01", tau % D_ST)
+        nham = 1.30 <= t < 2.02                                                  # nhắm mắt lúc thở ra, ngoài ra mở lừ đừ
+        P.alpha["P_yanpi"] = 1.0 if nham else 0.0
+    out.append(Clip("lose", D_LOSE, lose, loop=True, ev=[(1.25, "tho_dai", "")]))
     return out
 
 

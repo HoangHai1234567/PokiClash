@@ -4,6 +4,8 @@
     py -3 -I ArtGen/Spine/phap_su.py cat 1|2      cắt concept dạng k -> inbox/phap_su_<k>/manh/ (+ manh.json, _soi.png, _nhan.png)
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/phap_su.py rig 1|2    dựng rig một dạng -> inbox/phap_su_<k>/rig/
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/phap_su.py all        dạng 2, rồi dạng 1 gộp bản nhẹ của dạng 2 (clip evolve)
+    PS_RA=<thư mục, "{k}" = số dạng>: ghi rig ra đó thay cho inbox/phap_su_<k>/rig/ (clip thắng / thua "win", "lose" 2026-12-04:
+    ArtGen/Spine/giong_bao_thang_thua.py dựng, ghép vào bản game, kiểm).
 
 Rig thẳng từ concept, không tờ mảnh (skill pokiclash-spine-rig mục 22): mỗi món đồ là một lớp cắt từ concept theo vùng khép kín
 bởi nét mực; phần bị che tô lại bằng vân sáp lát cùng màu. Lớp (sau -> trước): áo choàng (cả tấm), tay áo cầm gậy (tay xa), gậy +
@@ -964,10 +966,11 @@ def clips(sk, info, k):
         for i, b in enumerate(ds):
             P.rot(b, dau * he * am[i] * ln(f - tre * i, keys))
 
-    def tay_gay(P, bl=0.0, tay=(0.0, 0.0), goc=None, lac=0.0, nhac=0.0, truot=0.0):
+    def tay_gay(P, bl=0.0, tay=(0.0, 0.0), goc=None, lac=0.0, nhac=0.0, truot=0.0, tut=0.0):
         """đặt tay xa và gậy; gọi CUỐI hàm dáng. bl = 0: gậy cắm đất (chân gậy đứng yên so với `nhun`, nhấc lên `nhac`), nghiêng
         thêm `lac` độ, tay bám đúng chỗ nắm trên gậy. bl = 1: bàn tay ở chỗ dáng gốc + `tay` (trong hệ ngực, đơn vị con cao 456),
-        trục gậy chĩa góc thế giới `goc`. Ở giữa thì hoà. Ống tay áo là một xương: xoay quanh vai và co giãn dọc trục tới bàn tay."""
+        trục gậy chĩa góc thế giới `goc`. Ở giữa thì hoà. Ống tay áo là một xương: xoay quanh vai và co giãn dọc trục tới bàn tay.
+        tut (chỉ dùng khi bl = 0): bàn tay tụt xuống dọc gậy chừng ấy (gậy trượt ngược lại trong tay, chân gậy vẫn đứng yên trên đất)."""
         W = sk.the_gioi(P)
         ng = khung.goc_mat(W["nguc"])
         P.rot("ch0", -0.75 * ng)
@@ -975,7 +978,8 @@ def clips(sk, info, k):
         P.rot("v0", -0.45 * ng)
         Fw = (W["nhun"] @ np.array([F0[0], F0[1] + nhac, 1.0]))[:2]
         A1 = a0 + lac
-        T = Fw + Lg * np.array([math.cos(math.radians(A1)), math.sin(math.radians(A1))])
+        T = Fw + (Lg - tut) * np.array([math.cos(math.radians(A1)), math.sin(math.radians(A1))])
+        truot = truot + tut
         A = A1
         if bl > 0:
             T2 = (W["nguc"] @ np.array([TAY0[0] + tay[0] * S, TAY0[1] + tay[1] * S, 1.0]))[:2]
@@ -1293,6 +1297,166 @@ def clips(sk, info, k):
         P.scale("cau", cs, cs)
         tay_gay(P)
 
+    # ================ THẮNG / THUA (clip "win", "lose", 2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md) ================
+    def ke(f, keys):
+        """giá trị khoá theo khung thiết kế; mỗi đoạn êm hai đầu, hoặc theo kiểu ghi ở khoá đích (out, in, lin)."""
+        return float(hoat.Track(keys)(f)[0])
+
+    L_TOP = float(sk.bones[sk.bi["gay"]]["length"])                           # chỗ nắm -> đầu gậy
+    TR_GIUA = -(L_TOP - Lg) / 2.0                                             # trượt gậy trong tay cho chỗ nắm về giữa thân gậy
+
+    def bu_hat(P, dgw, A):
+        """hat_ru bù góc gậy đã gói về ±180°: gậy xoay cả vòng thì bù thêm bội 360° cho góc liền (dây hạt không quay ngược một vòng)."""
+        them = 360.0 * round(((A - a0) - dgw) / 360.0)
+        if them:
+            P.rot(info["da"][0], -them)
+            P.rot(info["db"][0], -them)
+
+    # ---------------- win: pháp sư điềm tĩnh mà oai. Thụp lấy đà → giật gậy giơ thẳng lên trời GỌI SẤM (gam: cầu nước bừng, gồng rung),
+    # tay áo buông hất ra, áo choàng tung, mũ ngửa nhìn đầu gậy → XOAY GẬY một vòng trên đầu (gậy trượt cho nắm giữa thân gậy, áo choàng,
+    # chóp mũ, dải đai cuộn theo) → hạ gậy, nhấc cao rồi CHỐNG mạnh xuống đất (cham_dat: người nhún, mũ nảy, gấu áo xoè) → ưỡn ngực ngẩng
+    # mũ đứng oai → về dáng đứng. Trong mã KHÔNG lặp (khung đầu / cuối hoà đúng khung 0 idle; gậy hơn đúng một vòng nên hoà cuối giữ cùng
+    # vòng, khỏi quay ngược), game cho lặp.
+    W_GO, W_LEN, W_GAM, W_X0, W_X1, W_HA, W_DAM, W_DAI = 7.0, 11.0, 12.0, 21.0, 37.0, 41.0, 44.0, 68.0
+
+    def win_fn(t, P):
+        f = t * F
+        go_, len_, gam, x0, x1, ha, dam, D = W_GO, W_LEN, W_GAM, W_X0, W_X1, W_HA, W_DAM, W_DAI
+        u = float(ss(f, x0, x1))                                               # tiến độ vòng xoay gậy (êm hai đầu)
+        ph = 2 * math.pi * u
+        xv = ke(f, [(0, 0), (x0, 0), (x0 + 3, 1), (x1 - 3, 1), (x1, 0), (D, 0)])  # đang xoay: biên độ cuộn của vải
+        r1 = rung(t, (gam + 1) / F, (x0 - 1) / F, moi=1)                       # gồng gọi sấm: hai dáng đổi nhau mỗi khung
+        oai = ke(f, [(0, 0), (dam + 5, 0), (dam + 11, 1), (58, 1), (D - 3, 0), (D, 0)])
+        nen(P, f, 0.5 * oai)
+        sp, cp = math.sin(ph), math.cos(ph)
+        # ---- thân
+        P.move("hong", (ke(f, [(0, 0), (go_, -3), (len_, 3, "out"), (x1, 2), (ha, 4), (dam, 5, "in"), (dam + 5, 1), (D, 0)]) - 2.5 * sp * xv) * S,
+               (ke(f, [(0, 0), (go_ - 1, -9), (go_, -9), (len_, 8, "out"), (len_ + 3, 5), (x0, 6), (x1, 5), (ha, 9), (dam, -5, "in"), (dam + 3, -1),
+                       (dam + 7, 1.5), (dam + 11, 2), (58, 2), (D, 0)]) + 1.0 * r1 + 1.5 * abs(sp) * xv) * S)
+        P.rot("hong", ke(f, [(0, 0), (go_, -3.5), (len_, 5, "out"), (x0, 4), (x1, 3), (ha, 4), (dam, 0.5, "in"), (dam + 4, 2), (dam + 9, 2.5),
+                             (58, 2.5), (D, 0)]) + 3.0 * sp * xv)
+        P.scale("hong", ke(f, [(0, 1), (go_, 1.05), (len_, 0.96, "out"), (len_ + 4, 1.0), (dam - 1, 0.99), (dam, 1.07, "out"), (dam + 3, 0.98),
+                               (dam + 6, 1.0), (D, 1)]),
+                ke(f, [(0, 1), (go_, 0.94), (len_, 1.06, "out"), (len_ + 4, 1.0), (dam - 1, 1.02), (dam, 0.92, "out"), (dam + 3, 1.0),
+                       (dam + 6, 1.0), (D, 1)]))
+        P.rot("nguc", ke(f, [(0, 0), (go_, -4), (len_, 6, "out"), (x0, 5), (x1, 4), (dam, 0, "in"), (dam + 4, 4), (dam + 9, 7.5), (58, 7.5),
+                             (D, 0)]) + 2.0 * math.sin(ph - 0.6) * xv)
+        P.rot("dau", ke(f, [(0, 0), (go_, -6), (len_, 11, "out"), (len_ + 3, 8), (x0, 9), (x1, 6), (ha, 4), (dam, 1.5, "in"), (dam + 3, 3),
+                            (dam + 8, 8), (58, 8), (D, 0)]) + 3.0 * math.sin(ph - 1.0) * xv + 0.8 * r1)
+        P.rot("mu", ke(f, [(0, 0), (go_, -2), (len_, 4, "out"), (x0, 2), (dam, -3, "in"), (dam + 3, 4), (dam + 7, -1), (dam + 11, 1), (58, 1),
+                           (D, 0)]) + 2.5 * math.sin(ph - 1.6) * xv)
+        P.move("mu", 0.0, ke(f, [(0, 0), (dam, 0), (dam + 1.5, -3.5, "out"), (dam + 4, 1.5), (dam + 7, 0), (D, 0)]) * S)
+        # ---- mũ, dải đai, vải: trễ theo thân, cuộn theo vòng gậy
+        tung(P, "chop", f, [(0, 0), (go_, -2), (len_, 4.5), (len_ + 3, -2.5), (len_ + 6, 1.5), (x0, 0.5), (x1, 0), (dam, -3), (dam + 2, 6),
+                            (dam + 6, -2.5), (dam + 10, 1), (dam + 14, 0), (D, 0)], tre=1.5)
+        for i, bn in enumerate(info["chop"]):
+            P.rot(bn, (2.5, 3.5, 4.5, 5.5)[i] * math.sin(ph - 1.4 - 0.5 * i) * xv)
+        for nm in ("vt", "vp"):
+            tung(P, nm, f, [(0, 0), (go_, -1.5), (len_, 3.5), (len_ + 3, -2), (x0, 0), (dam, -2), (dam + 2, 5), (dam + 5, -3), (dam + 9, 0.5), (D, 0)])
+        for nm, tr_ in (("dt", 1.0), ("dd", 1.5)):
+            tung(P, nm, f, [(0, 0), (go_, -2), (len_, 3.5), (len_ + 4, -3), (x0, -1), (x1, 0), (dam, 2), (dam + 3, -4), (dam + 7, 2), (dam + 11, 0),
+                            (D, 0)], tre=tr_)
+        tung(P, "ca", f, [(0, 0), (go_, 1.2), (len_, -4, "out"), (len_ + 4, -3.2), (x0, -3), (x1, -2.5), (ha, -1.5), (dam, -2), (dam + 2, -6),
+                          (dam + 6, -2.8), (dam + 11, 0.8), (dam + 16, 0), (D, 0)], tre=1.4)
+        tung(P, "cb", f, [(0, 0), (go_, 0.8), (len_, -3, "out"), (len_ + 4, -2.5), (x0, -2.5), (x1, -2), (dam, -1.5), (dam + 2, -5), (dam + 6, -2.5),
+                          (dam + 11, 0.6), (D, 0)], tre=1.8)
+        for nm in ("va", "vb"):
+            tung(P, nm, f, [(0, 0), (go_, 2), (len_, -4), (len_ + 3, 3), (x0, 0), (dam, -3), (dam + 2, 5), (dam + 5, -3), (dam + 9, 1), (D, 0)],
+                 tre=1.0 if nm == "va" else 1.6)
+        # gấu áo gần như yên: xoay chuỗi mép gấu ra ngoài thì giữa gấu (bám hai chuỗi mép) thòng xuống dưới đất
+        tung(P, "tt", f, [(0, 0), (go_, 3), (len_, -6), (len_ + 3, 3), (len_ + 6, -1.5), (x0, 0), (dam, 4), (dam + 3, -4), (dam + 7, 1.5), (D, 0)])
+        for nm, he, tr_ in (("ca", 1.6, 0.45), ("cb", 1.3, 0.55), ("va", 2.0, 0.4), ("vb", 2.0, 0.5), ("dt", 1.6, 0.6), ("dd", 1.6, 0.7),
+                            ("tt", 2.0, 0.4)):
+            ds, am, _, dau_ = CH[nm]
+            for i, bn in enumerate(ds):
+                P.rot(bn, he * am[i] * math.sin(ph - 1.0 - tr_ * i) * xv * (0.7 if (nm in ("ca", "cb") and k == 2) else 1.0))
+        # tay áo buông hất ra ngoài lúc giơ gậy (như tay kia vung ra ra lệnh)
+        P.rot(info["tt"][0], -22 * ke(f, [(0, 0), (go_, 0.15), (len_, 1, "out"), (x1, 0.85), (ha, 0.3), (dam, 0.1), (dam + 6, 0.25), (58, 0.25),
+                                          (D, 0)]))
+        P.rot(info["kp"], ke(f, [(0, 0), (go_, -4), (len_, 16, "out"), (x1, 14), (ha, 8), (dam, -6), (dam + 3, 4), (dam + 7, 0), (D, 0)]))
+        P.rot(info["kt"], ke(f, [(0, 0), (go_, 3), (len_, -6), (x1, -4), (dam, 5), (dam + 3, -3), (dam + 7, 0), (D, 0)]))
+        # cầu và gỗ gậy chung một lưới (vùng cầu theo xương cau): phình quá ~1,15 là rách mép cầu – móc gỗ (đỉnh 1,12 như clip cast)
+        cs = ke(f, [(0, 1), (gam - 1, 1.0), (gam, 1.12, "out"), (gam + 2, 1.06), (x0, 1.07), (x1, 1.05), (ha, 1.03), (dam, 0.94, "in"),
+                    (dam + 2, 1.08, "out"), (dam + 5, 1.0), (D, 1)]) * (1 + 0.025 * r1)
+        P.scale("cau", cs, cs)
+        # ---- gậy: cắm đất → giơ (bl 1) → xoay một vòng (góc liền 92 → 92 - 360) → về cắm đất nhấc cao → chống xuống
+        bl = ke(f, [(0, 0), (go_, 0), (len_, 1, "out"), (x1, 1), (ha, 0), (D, 0)])
+        tx = ke(f, [(0, 0), (go_, 2), (len_, -4, "out"), (x0, -4), (x1, -4), (ha, 0), (D, 0)]) + 5.0 * (cp - 1) * xv
+        ty = ke(f, [(0, 0), (go_, -2), (len_, 76, "out"), (len_ + 3, 71), (x0, 73), (x1, 70), (ha, 0), (D, 0)]) + 4.0 * sp * xv + 1.5 * r1
+        goc = ke(f, [(0, a0), (go_, a0 + 3), (len_, 94, "out"), (len_ + 3, 91), (x0, 92), (D, 92)]) - 360.0 * u + 1.2 * r1
+        if f < 0.5 * (x0 + x1):                                                # đổi vòng góc cắm đất giữa lúc xoay (bl = 1: không thấy)
+            lac = ke(f, [(0, 0), (go_ - 2, 3), (go_, 2), (D, 0)])
+        else:
+            lac = -360.0 + ke(f, [(0, 0), (ha, 6), (dam, 0, "in"), (dam + 2, -1.5), (dam + 5, 0.5), (dam + 10, -2.5), (58, -2.5), (D, 0)])
+        nhac = ke(f, [(0, 0), (go_, 0), (len_, 20 * S), (x1, 22 * S), (ha, 22 * S), (dam, 0, "in"), (D, 0)])
+        truot = TR_GIUA * ke(f, [(0, 0), (x0 - 2, 0), (x0 + 3, 1), (x1 - 3, 1), (x1 + 1, 0), (D, 0)])
+        A = (a0 + lac) * (1 - bl) + goc * bl
+        # lúc chống: bàn tay ấn trượt xuống dọc gậy theo người nhún (vành mũ hạ xuống không che mất bàn tay), rồi nắm lại chỗ cũ
+        tut = ke(f, [(0, 0), (dam - 1, 0), (dam + 1, 9 * S, "out"), (dam + 4, 8 * S), (dam + 12, 0), (D, 0)])
+        bu_hat(P, tay_gay(P, bl, (tx, ty), goc, lac=lac, nhac=nhac, truot=truot, tut=tut), A)
+
+    # ---------------- lose (lặp, cả vòng ở dáng xìu): người lún, gù về trước, mũ cúi sụp xuống che kín khoảng tối dưới vành, chóp mũ gập
+    # rũ, dải đai và áo choàng rủ thẳng xuống, khăn vai rũ, tay tụt xuống chống gậy đỡ người (gậy nghiêng vào) → HÍT lên (nhổm, mũ nhích)
+    # → THỞ DÀI xẹp sâu, run nhẹ → mũi giày di di hòn sỏi, mũ cúi nhìn → dáng xìu.
+    L_DAI = 84.0
+
+    def lose_fn(t, P):
+        f = t * F
+        D = L_DAI
+        hi = ke(f, [(0, 0), (8, 0), (26, 1), (31, 1), (40, 0, "in"), (D, 0)])
+        xe = ke(f, [(0, 0), (31, 0), (42, 1, "out"), (52, 0.8), (68, 0), (D, 0)])
+        s = 1.0 - 0.4 * hi + 0.35 * xe
+        run = rung(t, 43 / F, 55 / F, moi=1) * ke(f, [(0, 0), (43, 0), (45, 1), (52, 1), (55, 0), (D, 0)])
+        nhin = ke(f, [(0, 0), (56, 0), (60, 1), (74, 1), (79, 0), (D, 0)])        # cúi nhìn mũi giày đá sỏi
+        lu = math.sin(2 * math.pi * f / D)                                       # đung đưa chậm cả vòng
+        # cúi vừa phải (mũ nghiêng nhiều thì vành bên phải che mất bàn tay cầm gậy): mũ SỤP bằng trượt xuống, không bằng gập
+        P.move("hong", (2.5 * s + 0.8 * lu + 0.6 * run) * S, (-7.0 * s + 2.0 * hi) * S)
+        P.rot("hong", -1.5 * s + 0.6 * lu + 0.5 * run)
+        P.scale("hong", 1 + 0.025 * s + 0.015 * xe, 1 - 0.03 * s + 0.03 * hi - 0.03 * xe)
+        P.rot("nguc", -5.0 * s - 1.5 * xe - 1.0 * nhin)
+        P.move("nguc", 0.0, -2.5 * s * S)
+        P.rot("dau", -6.0 * s - 2.0 * nhin + 0.6 * run - 0.8 * lu)
+        P.move("dau", 1.5 * S, -3.0 * s * S)
+        P.rot("mu", -2.0 * s - 1.0 * nhin)
+        P.move("mu", 1.0 * s * S, -12.0 * s * S)
+        sc_ = 1.0 + 0.35 * xe - 0.5 * hi
+        # chóp mũ ngả rũ ra sau cả khối (gốc chóp xoay, các đốt sau bù lại): gập thêm độ cong thì quả cầu cam chui vào lưới mũ, lộ mép cắt
+        for i, bn in enumerate(info["chop"]):
+            P.rot(bn, (8.0, 0.0, -2.0, -2.0)[i] * sc_ + (1.0 if i == 0 else 0.0) * run)
+        P.rot(info["vt"][0], 4.0 * s)
+        P.rot(info["vt"][1], 5.0 * s)
+        P.rot(info["vp"][0], -4.0 * s)
+        P.rot(info["vp"][1], -5.0 * s)
+        # dải đai rủ xuống: gốc gần như yên (gốc dải nối vào đai mũ và hai dải chung lưới: xoay gốc là rách), hai dải cùng một góc
+        for nm in ("dt", "dd"):
+            for i, bn in enumerate(info[nm]):
+                P.rot(bn, (2.0, 15.0, 20.0)[i] * s)
+        for i, bn in enumerate(info["ca"]):
+            P.rot(bn, (2.0, 2.5, 3.0, 3.0, 3.0)[i] * s)
+        for i, bn in enumerate(info["cb"]):
+            P.rot(bn, (1.5, 2.0, 2.0, 2.5, 2.5)[i] * s)
+        P.rot(info["kt"], 4.0 * s)
+        P.rot(info["kp"], -10.0 * s)
+        for i, bn in enumerate(info["tt"]):
+            P.rot(bn, (6.0, 3.0, 2.0)[i] * s)
+        for nm in ("gt", "gp"):
+            tung(P, nm, f, [(0, -0.6), (D, -0.6)])
+        P.move("giay_p", ke(f, [(0, 0), (60, 0), (63, 5), (66, 0), (69, 5), (72, 0), (D, 0)]) * S,
+               ke(f, [(0, 0), (60, 0), (61.5, 2.5), (63, 0), (66, 0), (67.5, 2.5), (69, 0), (D, 0)]) * S)
+        cs = 0.9 + 0.05 * hi - 0.04 * xe
+        P.scale("cau", cs, cs)
+        tay_gay(P, lac=2.0 + 1.0 * hi - 1.0 * xe + 0.6 * run, tut=(38.0 + 4.0 * xe - 6.0 * hi) * S)
+
+    def mem_tt():
+        """lò xo của clip thắng / thua: như mem(), riêng HAI dây hạt cùng một độ cứng (mép cắt giữa hai lớp dây ở hạt bên phải không
+        tách ra khi gậy xoay, chống), hai dải đai mũ cũng vậy (chung một lưới: lệch nhau là rách ở chỗ chồng), gấu áo
+        cứng hơn."""
+        out = [m for m in mem() if m.bones[0] not in (info["da"][0], info["db"][0], info["gt"][0], info["gp"][0], info["dt"][0], info["dd"][0])]
+        return out + [LoXo(info["dt"], k=[420, 340, 270], damp=0.55, maxang=12), LoXo(info["dd"], k=[420, 340, 270], damp=0.55, maxang=12),
+                      LoXo(info["da"], k=[650, 540, 440], damp=0.55, maxang=10), LoXo(info["db"], k=[650, 540, 440], damp=0.55, maxang=10),
+                      # gấu áo cứng hơn: cú chống gậy không hất mép gấu (giữa gấu bám hai chuỗi mép, thòng xuống dưới mặt đất)
+                      LoXo(info["gt"], k=[1100, 950, 800], damp=0.7, maxang=3), LoXo(info["gp"], k=[1100, 950, 800], damp=0.7, maxang=3)]
+
     info["tay_gay"] = tay_gay
     return [Clip("appear", AP_HET / F, appear_fn, ev=[(1 / F, "vong", ""), (AP_DAT / F, "cham_dat", "")], mem=mem()),
             Clip("idle", 80 / F, idle_fn, loop=True, mem=mem()),
@@ -1304,7 +1468,10 @@ def clips(sk, info, k):
             Clip("skill", K_VE / F, skill_fn, ev=[(K_GIO / F, "trieu_hoi", ""), (K_DAM / F, "dam", ""), (K_GIU / F, "het_dam", "")], trung=K_DAM / F,
                  mem=mem()),   # có het_*: sân để clip tự diễn đoạn giữ (AolaActor.SelfHold), không ghìm ở khung dậm
             Clip("hit", 15 / F, hit_fn, mem=mem()),
-            Clip("die", D_HET / F, die_fn, mem=mem())]
+            Clip("die", D_HET / F, die_fn, mem=mem()),
+            # thắng / thua: game cho lặp cả hai; win viết KHÔNG lặp (nuong_het hoà khung đầu và cuối về khung 0 idle, giữ cùng vòng góc)
+            Clip("win", W_DAI / F, win_fn, ev=[(W_GAM / F, "gam", ""), (W_DAM / F, "cham_dat", "")], mem=mem_tt()),
+            Clip("lose", L_DAI / F, lose_fn, loop=True, mem=mem_tt())]
 
 
 def khop_dau(frames, dich, giay=0.15, fps=30):
@@ -1374,7 +1541,8 @@ def rig(k, tien_hoa=None, so_dang=2):
     sk, info = dung(k)
     cl = clips(sk, info, k)
     fr = nuong_het(sk, cl)
-    ra = os.path.join(d_inbox(k), "rig")
+    # PS_RA: thư mục đầu ra riêng, "{k}" thay bằng số dạng (clip thắng / thua dựng vào thang_thua/dung/giong_bao_{k}, không đè rig/)
+    ra = os.environ.get("PS_RA", "").replace("{k}", str(k)) or os.path.join(d_inbox(k), "rig")
     os.makedirs(ra, exist_ok=True)
     so_concept(sk, fr, k, os.path.join(ra, "so_concept.png"))
     ve = soi.Ve(sk)

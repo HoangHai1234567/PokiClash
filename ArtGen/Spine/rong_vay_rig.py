@@ -52,7 +52,9 @@ CANH_DAI = {"canh_g_canh": "P_chibangR08_2", "canh_x_canh": "P_chibangR08_3"}   
 import rong_vay_clip as RC  # noqa: E402
 CLIPS = [("appear", "rv_appear", False, RC.SU_KIEN["rv_appear"]), ("idle", "idle_01", True, []),
          ("attack", "rv_attack", False, RC.SU_KIEN["rv_attack"]), ("cast", "rv_cast", False, RC.SU_KIEN["rv_cast"]),
-         ("skill", "rv_skill", False, RC.SU_KIEN["rv_skill"]), ("hit", "hit_01", False, []), ("die", "die_01", False, [])]
+         ("skill", "rv_skill", False, RC.SU_KIEN["rv_skill"]), ("hit", "hit_01", False, []), ("die", "die_01", False, []),
+         # thắng / thua (2026-12-04, thang_thua/DAC_TA.md): lặp, dựng ở tầng điều khiển như các rv_* (rong_vay_clip.win / lose)
+         ("win", "rv_win", True, RC.SU_KIEN["rv_win"]), ("lose", "rv_lose", True, RC.SU_KIEN["rv_lose"])]
 HIEN = 0.20                  # appear: hiện dần chừng này giây đầu (khung đầu trống)
 
 # DẠNG (người dùng 2026-11-12: "làm dạng 1 đi"). Hình đang có (rồng trưởng thành, bám con gốc) là dạng 2 trong game; dạng 1 là rồng
@@ -70,6 +72,7 @@ K_THAN = 1.0                 # thân trước (cổ, ngực): chuỗi Q_shenti*
 K_SAU = 1.0                  # thân sau (vòng cuộn): 8 đốt H_shenti*, cũng là hệ số co vị trí các đốt về H_shenti
 K_DUOI = 1.0                 # đuôi: chuỗi weiba*
 DAY_SAU = float(os.environ.get("RV_DAY_SAU", "0.86"))        # bề dày thân sau và đuôi của dạng non so với dạng 2
+NON_NEN_THEM = 52.0           # win dạng non: hạ thêm (px rig) lúc nện, xem chuyen_dong / rong_vay_clip.roi_nen
 THAN = tuple(["Q_shenti"] + [f"Q_shenti{i}" for i in range(2, 6)] + ["H_shenti"] + [f"H_shenti{i}" for i in range(2, 9)]
              + ["weiba"] + [f"weiba{i}" for i in range(2, 6)])
 THAN_SAU = tuple(["H_shenti"] + [f"H_shenti{i}" for i in range(2, 9)] + ["weiba"])      # anh em dưới zhixin, co về H_shenti
@@ -83,13 +86,14 @@ def cau_hinh(dang, res=None):
     global DANG, TI_LE, K_THAN, K_SAU, K_DUOI, SUNG_NU, TEN, RA, RES
     DANG, RES = dang, (res or _RES0)
     TI_LE, K_THAN, K_SAU, K_DUOI, SUNG_NU = {}, 1.0, 1.0, 1.0, 1.0
-    TEN, RA = "rong_vay_1", os.path.join(RV.BASE, "rig")
+    # RV_RA (2026-12-04, thang_thua/DAC_TA.md): dựng ra thư mục khác (không đè inbox/<dạng>/rig)
+    TEN, RA = "rong_vay_1", os.environ.get("RV_RA") or os.path.join(RV.BASE, "rig")
     RV.MANH, RV.MANH_RIG = _MANH0, _MANH_RIG0
     if dang != "non":
         return
     # da của dạng non: inbox/rong_vay_non/manh/{part, part_va, part_noi} + mat_nham.png, canh_g_song.png (rong_vay_non.py)
     TEN = "rong_vay_non"
-    RA = os.path.join(HERE, "inbox", "rong_vay_non", "rig")
+    RA = os.environ.get("RV_RA") or os.path.join(HERE, "inbox", "rong_vay_non", "rig")
     RV.MANH = os.path.join(HERE, "inbox", "rong_vay_non", "manh")
     RV.MANH_RIG = RV.MANH
     SUNG_NU = 0.42
@@ -546,7 +550,7 @@ def dung():
     if min(K_THAN, K_SAU, K_DUOI) != 1.0:
         co_da(sk, Wc, IB, ten)
     for e, m in (("trung", "khung đòn thường trúng"), ("phun", "bắt đầu nhả"), ("het_phun", "hết nhả"), ("gam", "chiêu cuối bung"),
-                 ("het_gam", "hết chiêu cuối")):
+                 ("het_gam", "hết chiêu cuối"), ("cham_dat", "win: nện thân xuống chạm đất, đuôi quật"), ("tho_dai", "lose: thở dài phì hơi")):
         sk.su_kien(e, m)
     return sk, dict(scan=scan, IB=IB, ten=ten, slots=[s["name"] for s in I["slots"]])
 
@@ -579,6 +583,9 @@ def chuyen_dong(sk, info):
             A[:, 0] -= 360.0 * round(A[0, 0] / 360.0)
             if np.abs(A[:, :3]).max() > 1e-3 or np.abs(A[:, 3:] - 1).max() > 1e-4:
                 res[ten[i]] = A
+        if clip == "rv_win" and DANG == "non" and "zhixin" in res:
+            # cú nện của win: dạng non lơ lửng cao hơn (so với thân) nên hạ thêm cả con theo đúng đường rơi cho đáy vòng cuộn chạm đất
+            res["zhixin"][:, 2] -= NON_NEN_THEM * np.array([RC.roi_nen(k / 30.0) for k in range(len(fr))])
         out[clip] = (float(v["dur"]), res, [F["n"][i_nham] is not None for F in fr])
     return out
 

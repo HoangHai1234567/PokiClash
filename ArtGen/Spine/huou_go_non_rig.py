@@ -40,7 +40,8 @@ D_PX = 1.8                   # pixel ảnh atlas cho mỗi đơn vị rig
 BO_TEN = ("shadow",)
 CLIPS = [("appear", "hn_appear", False, None), ("idle", "hn_idle", True, None), ("walk", "hn_walk", True, None),
          ("attack", "hn_attack", False, None), ("cast", "hn_cast", False, None), ("skill", "hn_skill", False, None),
-         ("hit", "hn_hit", False, None), ("die", "hn_die", False, None)]
+         ("hit", "hn_hit", False, None), ("die", "hn_die", False, None),
+         ("win", "hn_win", True, None), ("lose", "hn_lose", True, None)]          # thắng / thua (2026-12-04, thang_thua/DAC_TA.md)
 VE_NGHI = ("appear", "attack", "cast", "skill", "hit")            # clip hết ở dáng nghỉ: hoà 0,2 s cuối về khung 0 idle
 MAT_XA = 3000.0              # mặt nạ cổng nằm xa chừng này ngoài clip appear (không cắt gì)
 TAN = 0.45                   # die: giữ dáng cuối rồi mờ dần chừng này giây
@@ -404,7 +405,8 @@ def dung():
     sk.xuong("cau", "move", 0.0, 0.0)
     for e, m in (("trung", "khung trúng"), ("tu", "bắt đầu tụ cầu"), ("phun", "bắn tia"), ("het_phun", "hết tia"), ("day", "cầu đầy"),
                  ("nem", "cầu rời mồm"), ("cong_mo", "appear: cổng mở"), ("buoc_ra", "appear: bước ra khỏi cổng"),
-                 ("cong_dong", "appear: cổng khép")):
+                 ("cong_dong", "appear: cổng khép"), ("cham_dat", "win: hai chân trước giậm xuống đất"),
+                 ("gam", "win: há mồm reo")):
         sk.su_kien(e, m)
     print(f"{len(sk.bones)} xương, {len(sk.slots)} slot, {tong[0]} đỉnh, {tong[1]} tam giác; mặt đất y = {dat_y:.1f}; ảnh vùng của họ "
           f"{a_tl:.3f} px mỗi đơn vị; cổng: {'có' if co_cong else 'CHƯA có ảnh'}")
@@ -519,7 +521,9 @@ def tien_hoa(sk, info, dat_dang, cao):
     import subprocess
     subprocess.run([sys.executable, "-I", os.path.join(HG.HERE, "huou_go_rig.py"), "nhe"], env=dict(os.environ, HG_NHE="1"), check=True,
                    stdout=subprocess.DEVNULL)
-    N2 = pickle.load(open(os.path.join(HG.HERE, "inbox", "huou_go_2", "rig", "_nhe.pkl"), "rb"))
+    # bản nhẹ ghi vào HG_RA nếu có (huou_go_rig.py main), không thì inbox/huou_go_2/rig: đọc đúng chỗ vừa ghi (2026-12-04)
+    nhe_dir = os.environ.get("HG_RA") or os.path.join(HG.HERE, "inbox", "huou_go_2", "rig")
+    N2 = pickle.load(open(os.path.join(nhe_dir, "_nhe.pkl"), "rb"))
     sk2, ap2, idle2 = N2["sk"], N2["appear"], N2["idle0"]
     ti = cao / N2["cao"]
     M = tienhoa.gop(sk, sk2)

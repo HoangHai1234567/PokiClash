@@ -1,6 +1,7 @@
 // Một vùng đảo trên sảnh (prefab mục Items/BangVung; năm bản sao đặt sẵn theo toạ độ ảnh trong Screens/Hub): vùng chạm tròn,
 // bảng tên (icon hệ, tên, nhãn độ khó, cấp đề nghị và tiến độ, thanh tiến độ), mũi tên nhún khi là đảo nên đánh.
 using System;
+using System.Collections.Generic;
 using PokiClash.Core;
 using PokiClash.UI;
 using TMPro;
@@ -68,12 +69,13 @@ namespace PokiClash
         }
 
         // bảng tên né mép màn, cột thẻ công trình và hàng nút đáy khi kéo bản đồ (soát UI 2026-11-23: nhãn đảo bị cột nút phải che,
-        // cắt mép trái). safe, block: khung trên màn (điểm ảnh); bảng dời tối đa maxShift (điểm ảnh màn), xa hơn thì mờ đi.
+        // cắt mép trái). safe, blocks: khung trên màn (điểm ảnh); bảng dời tối đa maxShift (điểm ảnh màn), xa hơn thì mờ đi.
+        // Né nhiều vùng (2026-12-04, máy tính bảng: bảng tên đảo chui dưới banner người chơi): cột công trình phải, banner, cột ưu đãi trái.
         Vector2 plaqueBase, plaqueOff;
         bool plaqueBaseSet;
         static readonly Vector3[] Corners = new Vector3[4];
 
-        public void KeepInView(Rect safe, Rect block, float maxShift, float dt)
+        public void KeepInView(Rect safe, IReadOnlyList<Rect> blocks, float maxShift, float dt)
         {
             var pr = p.plaque.rectTransform;
             if (!plaqueBaseSet)
@@ -101,25 +103,30 @@ namespace PokiClash
             if (r.yMin < safe.yMin) d.y = safe.yMin - r.yMin;
             else if (r.yMax > safe.yMax) d.y = safe.yMax - r.yMax;
             var m = new Rect(r.position + d, r.size);
-            if (block.width > 0 && m.Overlaps(block))
-            {
-                // né cột: đường ngắn nhất (sang trái, xuống dưới hay lên trên cột) mà vẫn trong khung an toàn
-                float best = block.xMin - m.xMax;
-                bool horiz = true;
-                float down = block.yMin - m.yMax, up = block.yMax - m.yMin;
-                if (Mathf.Abs(down) < Mathf.Abs(best) && m.yMin + down >= safe.yMin)
+            if (blocks != null)
+                foreach (var block in blocks)
                 {
-                    best = down;
-                    horiz = false;
+                    if (block.width <= 0 || !m.Overlaps(block)) continue;
+                    // né vùng: đường ngắn nhất (sang trái, sang phải, xuống dưới, lên trên) mà vẫn trong khung an toàn; không đường nào
+                    // trong khung thì dạt ngang về phía giữa màn (cột phải: sang trái, như cũ)
+                    float left = block.xMin - m.xMax, right = block.xMax - m.xMin, down = block.yMin - m.yMax, up = block.yMax - m.yMin;
+                    float best = block.center.x > (safe.xMin + safe.xMax) * 0.5f ? left : right;
+                    bool horiz = true, ok = false;
+                    void Try(float v, bool h, bool fits)
+                    {
+                        if (!fits || (ok && Mathf.Abs(v) >= Mathf.Abs(best))) return;
+                        best = v;
+                        horiz = h;
+                        ok = true;
+                    }
+                    Try(left, true, m.xMin + left >= safe.xMin);
+                    Try(right, true, m.xMax + right <= safe.xMax);
+                    Try(down, false, m.yMin + down >= safe.yMin);
+                    Try(up, false, m.yMax + up <= safe.yMax);
+                    if (horiz) d.x += best;
+                    else d.y += best;
+                    m = new Rect(r.position + d, r.size);
                 }
-                if (Mathf.Abs(up) < Mathf.Abs(best) && m.yMax + up <= safe.yMax)
-                {
-                    best = up;
-                    horiz = false;
-                }
-                if (horiz) d.x += best;
-                else d.y += best;
-            }
             // điểm ảnh màn → đơn vị khung của cha bảng tên (bản đồ có zoom nên giới hạn dời tính theo điểm ảnh màn)
             var parent = (RectTransform)pr.parent;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, r.center, cam, out var a);

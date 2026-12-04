@@ -497,6 +497,20 @@ namespace PokiClash.Game
         // rig xương vẽ theo thời gian liên tục (mượt ở mọi tốc độ khung màn hình), không theo bậc 25 khung như hình aola
         float shownTime = -1, shownAura = -1;
 
+        // trộn sang clip kế một lần (đoạn kết trận: idle → "lose" bắt đầu ở dáng xìu; runtime không tự trộn khi đổi clip): BlendInto hẹn
+        // clip và độ dài; lúc ShowTime đổi sang đúng clip đó thì giữ tư thế đang hiện rồi trộn sang clip mới theo giờ thật (Time.time),
+        // nên clip mới bắt đầu ở giây nào cũng trộn đủ. Đổi sang clip khác (ShowTime / ShowFrame / Play) thì bỏ hẹn.
+        string blendTo;
+        float blendDur, blendT0;
+        bool blending;
+
+        public void BlendInto(string clip, float secs)
+        {
+            if (atk == null || secs <= 0 || clip == current) return;
+            blendTo = clip;
+            blendDur = secs;
+        }
+
         void RenderAtomik()
         {
             if (apose.Stale) // file .atomik vừa nhập lại khi Editor đang Play: dựng lại theo rig mới (clip, giờ do nơi gọi đặt lại)
@@ -522,6 +536,12 @@ namespace PokiClash.Game
             Version++;
             apose.Sample(ci, t);
             if (atkAura >= 0 && atkAura != ci) apose.Overlay(atkAura, ta);
+            if (blending)
+            {
+                float k = (Time.time - blendT0) / blendDur;
+                if (k >= 1) blending = false;
+                else apose.Mix(Mathf.SmoothStep(0, 1, k));
+            }
             if (farTarget.HasValue && HasFar(current)) FarAtomik(t);
             apose.World();
             if (ngW >= 0 && farTarget.HasValue && HasFar(current)) NgamAtomik(); // xoay thân trên + cung về phía đối thủ thật (tự dựng lại World)
@@ -1006,6 +1026,8 @@ namespace PokiClash.Game
             loop = loopIt;
             time = 0;
             shown = -1;
+            blending = false;
+            blendTo = null;
             Render();
         }
 
@@ -1251,7 +1273,17 @@ namespace PokiClash.Game
                 ShowFrame(clip, loopClip ? ((i % n) + n) % n : Mathf.Clamp(i, 0, n - 1));
                 return;
             }
-            if (clip != current) shown = -1;
+            if (clip != current)
+            {
+                shown = -1;
+                blending = clip == blendTo;
+                if (blending)
+                {
+                    apose.Snapshot();
+                    blendT0 = Time.time;
+                }
+                blendTo = null;
+            }
             current = clip;
             loop = false;
             float len = n / fps;
@@ -1263,7 +1295,12 @@ namespace PokiClash.Game
         {
             if (!HasAnim) return;
             if (!HasClip(clip)) clip = Idle;
-            if (clip != current) shown = -1;
+            if (clip != current)
+            {
+                shown = -1;
+                blending = false;
+                blendTo = null;
+            }
             current = clip;
             loop = false;
             time = (Mathf.Clamp(fi, 0, FrameCount(clip) - 1) + 0.5f) / fps;

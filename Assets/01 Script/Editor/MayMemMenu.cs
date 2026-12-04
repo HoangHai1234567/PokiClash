@@ -5,10 +5,14 @@
 // - ChuyenTau.prefab: dải mây còn 32 đám hình mới (ShipVoyage dùng ~21 cho màn dọc, đám to 600–1000);
 // - Hub.prefab: vành mây rời (may_vien_roi) và mây che từng đảo (suong_mu) dựng lại theo hub_map.json (ArtGen/Islands/sanh_moi/
 //   may_mem_sanh.py --ghi: 506 → ~150 đám vành, mây che soát kín đảo);
-// - Home.prefab, Casino.prefab: vành mây dựng lại bằng HomeSceneMenu.BuildClouds (một hàng đám to quanh mép).
+// - Home.prefab: vành mây dựng lại bằng HomeSceneMenu.BuildClouds (một hàng đám to quanh mép);
+// - Arena.prefab, Casino.prefab: vành mây dày phủ kín biển ngoài mép đảo (người dùng 2026-12-04: "làm mây che thêm phần ngoài rìa này
+//   ở đảo đấu trường và cả đảo casino"; kéo dư trên 420 cho banner nên vành một hàng cũ lộ biển trống): đọc may_ria_dao.json do
+//   ArtGen/Islands/may_ria_dao.py --ghi sinh; menu riêng "Mây rìa: đảo Đấu Trường, Casino" chỉ vá hai màn này.
 // DayNight của từng màn: thay tham chiếu mây cũ bằng mây mới ở clouds / cloudsAbove. Chạy lại được.
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using PokiClash.Core;
 using PokiClash.UI;
@@ -25,6 +29,8 @@ namespace PokiClash.EditorTools
         const string HubPath = "Assets/04 Prefabs/Screens/Hub.prefab";
         const string HomePath = "Assets/04 Prefabs/Screens/Home.prefab";
         const string CasinoPath = "Assets/04 Prefabs/Screens/Casino.prefab";
+        const string ArenaPath = "Assets/04 Prefabs/Screens/Arena.prefab";
+        const string RimJson = "Assets/03 Art/Islands/may_ria_dao.json";
         const string MapJson = "Assets/03 Art/Islands/hub_map.json";
         static readonly string[] Props = { "clouds", "cloudsAbove" };
 
@@ -46,8 +52,52 @@ namespace PokiClash.EditorTools
             Hub();
             Ring(HomePath, "Nhà", layer => HomeSceneMenu.CloudFrame(out var size, out var pierX) ? HomeSceneMenu.BuildClouds(layer, size, pierX) : null);
             Ring(CasinoPath, "Đảo Casino", CasinoSceneMenu.RebuildClouds);
+            Ring(ArenaPath, "Đảo Đấu Trường", ArenaSceneMenu.RebuildClouds);
             AssetDatabase.SaveAssets();
-            Debug.Log("[Mây mềm] Xong: chuyến tàu, sảnh, Nhà, đảo Casino.");
+            Debug.Log("[Mây mềm] Xong: chuyến tàu, sảnh, Nhà, đảo Casino, đảo Đấu Trường.");
+        }
+
+        // vá riêng vành mây hai đảo đi tàu (không dựng lại cả màn, giữ sóng bờ / phần động / đèn đêm đã gắn). Chạy lại được.
+        [MenuItem("PokiClash/Prefab/Sảnh và đảo/Mây rìa: đảo Đấu Trường, Casino", priority = 68)]
+        public static void Isles()
+        {
+            for (int i = 1; i <= 4; i++) AssetDatabase.ImportAsset($"Assets/03 Art/Islands/may_mem_{i}.png");
+            if (!File.Exists(RimJson)) Debug.LogWarning("[Mây rìa] Chưa có " + RimJson + " (ArtGen/Islands/may_ria_dao.py --ghi): dựng vành một hàng như cũ.");
+            Ring(ArenaPath, "Đảo Đấu Trường", ArenaSceneMenu.RebuildClouds);
+            Ring(CasinoPath, "Đảo Casino", CasinoSceneMenu.RebuildClouds);
+            AssetDatabase.SaveAssets();
+        }
+
+        // vành mây dày của đảo đi tàu theo may_ria_dao.json (khoá "arena" / "casino"): mỗi đám [x, y, rộng, lật, hình 0..3, tông], px ảnh đảo
+        // gốc trên trái, đã né khung công trình (như KeepClear) và chừa chỗ tàu đậu, thứ tự vẽ sẵn (đám trắng trước, đám xám sau).
+        // Chưa có file / khoá / hình mây thì null (menu dựng màn dùng vành một hàng cũ).
+        internal static Image[] IsleRim(RectTransform layer, string key)
+        {
+            if (!File.Exists(RimJson)) return null;
+            var isle = J.Obj(J.Obj(MiniJson.Parse(File.ReadAllText(RimJson))), key);
+            var arts = ShipBuild.CloudArts();
+            if (isle == null || arts.Length < 4) return null;
+            float w = (float)J.Num(isle, "w"), h = (float)J.Num(isle, "h");
+            var list = new List<Image>();
+            foreach (var o in J.Arr(isle, "clouds"))
+            {
+                var c = J.Arr(o);
+                if (c.Count < 6) continue;
+                float x = Convert.ToSingle(c[0]), y = Convert.ToSingle(c[1]), cw = Convert.ToSingle(c[2]), tone = Convert.ToSingle(c[5]);
+                var sp = arts[Mathf.Clamp(Convert.ToInt32(c[4]), 0, arts.Length - 1)];
+                var img = HomeSceneMenu.Img(layer, "may_" + list.Count, sp, new Color(tone, tone, tone, 1));
+                img.material = null;
+                var rt = img.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
+                rt.pivot = new Vector2(0.5f, 0.5f);
+                rt.sizeDelta = new Vector2(cw, cw * sp.rect.height / sp.rect.width);
+                rt.localScale = new Vector3(Convert.ToInt32(c[3]) != 0 ? -1 : 1, 1, 1);
+                rt.anchoredPosition = new Vector2(x - w / 2, h / 2 - y);
+                list.Add(img);
+            }
+            if (list.Count == 0) return null;
+            Debug.Log($"[Mây rìa] {key}: {list.Count} đám theo {RimJson}");
+            return list.ToArray();
         }
 
         // Atlas 4 hình mây (gộp lệnh vẽ khi các đám xen kẽ hình) + danh mục ảnh (đảo vùng đất gọi App.Art.Get("may_mem_<k>") cho vành mây,
@@ -161,7 +211,7 @@ namespace PokiClash.EditorTools
                     var c0 = new Vector2(Convert.ToSingle(a[0]), Convert.ToSingle(a[1]));
                     var imgs = HubMapMenu.FogClouds(groot, realm, arts, vw, vh, c0, out var hits);
                     newFog.AddRange(imgs);
-                    built.Add(new HubFog.Group { zone = zone, root = groot, clouds = imgs, hits = hits });
+                    built.Add(new HubFog.Group { zone = zone, root = groot, clouds = imgs, hits = hits, yields = HubMapMenu.FogYields(realm, imgs.Length) });
                 }
                 Kill(oldFog);
                 fog.Setup(built.ToArray());
@@ -176,7 +226,7 @@ namespace PokiClash.EditorTools
             }
         }
 
-        // ---------- Nhà, đảo Casino: vành mây quanh mép ----------
+        // ---------- Nhà, đảo Casino, đảo Đấu Trường: vành mây quanh mép ----------
 
         static void Ring(string path, string label, Func<RectTransform, Image[]> build)
         {

@@ -6,6 +6,9 @@
 // điểm giữa hai ngón; giới hạn kéo tính theo mức phóng (vùng nội dung = lớp kéo + lề kéo + kéo dư trên / dưới luôn phủ khung); chụm quá
 // mức thì nặng tay rồi bật về. Mặc định zoomMin = zoomMax = 1: không phóng, kéo như cũ (sảnh, Nhà nông).
 // Hướng dẫn người mới khoanh một chỗ trên lớp kéo thì lớp phủ lướt bản đồ tới đó trước (Holds, GlideToPoint; người dùng 2026-12-01).
+// content (Nông trại, máy tính bảng 2026-12-04): ảnh nền không lặp, hết ảnh là nền phẳng. Khung nhìn phủ cả bề ngang màn (1440 ở 3:4) thì
+// lớp kéo rộng theo, lề kéo tính theo lớp kéo vượt quá mép ảnh: giới hạn ngang kẹp thêm trong mép ảnh content (dọc giữ như cũ vì
+// kéo dư trên / dưới cho phần ảnh khuất dưới thanh trên, hàng nút đáy).
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -22,6 +25,8 @@ namespace PokiClash
         [SerializeField] float padTop, padBottom;
         [Tooltip("Phóng nhỏ nhất / lớn nhất (bằng nhau: không phóng). Thu nhỏ quá cỡ phủ khung thì giữ mép trên, lộ thêm biển phía dưới")]
         [SerializeField] float zoomMin = 1, zoomMax = 1;
+        [Tooltip("Ảnh nền có mép (không lặp): kéo ngang không lộ quá mép ảnh này (Nông trại); trống thì như cũ")]
+        [SerializeField] RectTransform content;
 
         Vector2 offset, velocity;
         Vector2? glide; // đích lướt tới (đưa một đảo vào giữa màn), kéo tay thì huỷ
@@ -42,6 +47,9 @@ namespace PokiClash
             padTop = top;
             padBottom = bottom;
         }
+
+        // Dùng khi dựng prefab (Editor).
+        public void SetContent(RectTransform c) => content = c;
 
         // kéo dư trên lúc chạy (đảo có banner người chơi: TopBars.BannerCover), giữ kéo dư dưới của prefab
         public void SetPadTop(float top) => padTop = top;
@@ -67,12 +75,22 @@ namespace PokiClash
             var view = target.parent is RectTransform pr ? pr.rect : r;
             var bas = (Vector2)target.localPosition - target.anchoredPosition;
             float cx0 = r.xMin - m.x, cx1 = r.xMax + m.x, cy0 = r.yMin - m.y - padBottom, cy1 = r.yMax + m.y + padTop;
+            if (content && content.IsChildOf(target) && content != target)
+            {
+                // mép ảnh trong toạ độ lớp kéo (chưa phóng)
+                content.GetWorldCorners(Corners);
+                float a = target.InverseTransformPoint(Corners[0]).x, b = target.InverseTransformPoint(Corners[2]).x;
+                cx0 = Mathf.Max(cx0, Mathf.Min(a, b));
+                cx1 = Mathf.Min(cx1, Mathf.Max(a, b));
+            }
             lo = new Vector2(view.xMax - bas.x - z * cx1, view.yMax - bas.y - z * cy1);
             hi = new Vector2(view.xMin - bas.x - z * cx0, view.yMin - bas.y - z * cy0);
             // nội dung hẹp hơn khung (thu nhỏ): ngang canh giữa, dọc giữ mép trên
             if (lo.x > hi.x) lo.x = hi.x = (lo.x + hi.x) * 0.5f;
             if (lo.y > hi.y) hi.y = lo.y;
         }
+
+        static readonly Vector3[] Corners = new Vector3[4];
 
         Vector2 Clamp(Vector2 o) => Clamp(o, zoom);
 

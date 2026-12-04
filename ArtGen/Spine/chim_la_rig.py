@@ -47,7 +47,9 @@ D_PX = float(os.environ.get("CL_DPX", "0.3" if NHE else "0.5"))      # pixel ả
 BO_XUONG = ("shadow", "L1", "L2")
 BO_SLOT = ("shadow", "P_chiabangL_01", "P_chiabangL_04", "P_mao_02") + M.BO   # mao_02: túm lông kem không viền đè lên đùi lục xám, nhìn như miếng vá → bỏ;     # L_01: khúc cành gốc cánh xa nằm ngay sau mỏ, nhìn như chim ngậm que → bỏ
 CLIPS = [("appear", "ca_appear", False), ("idle", "ca_idle", True), ("walk", "ca_walk", True), ("attack", "ca_attack", False),
-         ("cast", "ca_cast", False), ("skill", "ca_skill", False), ("hit", "ca_hit", False), ("die", "ca_die", False)]
+         ("cast", "ca_cast", False), ("skill", "ca_skill", False), ("hit", "ca_hit", False), ("die", "ca_die", False),
+         # thắng / thua (2026-12-04, thang_thua/DAC_TA.md): thân dạng non lơ lửng cao hơn nên có bản clip riêng
+         ("win", "ca_win_non" if DANG == "non" else "ca_win", True), ("lose", "ca_lose_non" if DANG == "non" else "ca_lose", True)]
 VE_NGHI = ("appear", "attack", "cast", "skill", "hit")
 TAN = 0.45
 IMPACT = {"attack": (0.07, 0.36, 0.10), "skill": (0.22, 1.0, 0.18, "#f2ead266")}
@@ -377,7 +379,8 @@ def dung():
     S = json.load(open(os.path.join(scan, "sample_moi.json"), encoding="utf-8"))
     for e, m in (("trung", "khung đòn trúng (mỏ chạm / lá găm / thiên thạch nện)"), ("tu", "bắt đầu lấy đà / tụ lực"), ("nem", "lá rời cánh"),
                  ("ve", "lá rút khỏi đối thủ bay về"), ("toi", "lá về tới cánh / appear: tới chỗ"), ("goi", "bung cánh gọi thiên thạch"),
-                 ("roi", "thiên thạch hiện trên cao, bắt đầu rơi")):
+                 ("roi", "thiên thạch hiện trên cao, bắt đầu rơi"), ("cham_dat", "win: đáp xuống đất sau khi bay lên"),
+                 ("gam", "win: ngửa mỏ kêu vang")):
         sk.su_kien(e, m)
     print(f"{len(sk.bones)} xương, {len(sk.slots)} slot, {tong[0]} đỉnh, {tong[1]} tam giác (lưới của họ); chiều cao game {cao:.0f}; ảnh vùng của họ "
           f"{a_tl:.3f} px mỗi đơn vị; slot ẩn sẵn {len(an_san)}" + (f"; CHƯA có ảnh ({len(THIEU)}): {', '.join(THIEU[:12])}…" if THIEU else ""))

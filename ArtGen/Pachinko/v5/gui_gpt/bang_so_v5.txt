@@ -1,0 +1,20 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\anh_nguoi_dung\4.png: a screenshot of the game today: the score board on top of our pinball cabinet (a gold frame with cream bulbs around a dark-red LED screen; the game draws a purple candy icon and the number on the screen). It does not look like it belongs to the new ship-themed cabinet, and it is too tall: it covers the top of the cabinet's arch.
+image 2 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\bang_so_cu.png: the current score board sprite (1024x324, on white).
+image 3 = C:\Atomik\PokiWar\ArtGen\Pachinko\v4\xem_man_v4_sang.jpg: the whole machine screen (an older composite): the ship-themed cabinet with teal planks, brass bands, red rails with cream bulbs, a dark navy playfield with faint waves, on a wooden pier by the sea. The new board must match THIS cabinet.
+image 4 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\than_may_hien_tai.png: the cabinet sprite itself, for colours and pen.
+image 5 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\khung_bang_so_v5.png: the exact LAYOUT of the new board (a wireframe on magenta, 1536x1024). Numbers, words and blue lines are notes only: never draw them.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Pachinko\tai_ve\hai_trinh\v5\bang_so_v5.png
+If a file with that name already exists, save as bang_so_v5_2.png, bang_so_v5_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw ONE new score board sign for the top of this ship-themed cabinet, exactly at the place and size of image 5: the whole board from x 28 to 1508 and from y 330 to 694 (wide and short, about 4 : 1). It is the cabinet's name board, made of the same parts as the cabinet:
+1. The top edge is a straight, flat brass trim (a seagull of the game sometimes stands on it).
+2. The middle: a big EMPTY SCREEN (x 158..1378, y 390..634), flat dark navy-blue like the playfield of image 3, with a few very faint lighter wave lines and crayon grain, and NOTHING else on it (the game writes a candy icon and the score there).
+3. Around the screen: a red rail frame exactly like the red rails of the cabinet, with thin brass trim on both edges and round cream light bulbs evenly spaced in it: 14 bulbs along the top, 14 along the bottom, 2 at the left end and 2 at the right end, all the same size (about 28 px), clearly separate from each other, as in image 5. Rounded brass corner plates with one rivet each.
+4. At the far left and the far right: short teal-painted wooden end posts with brass bands and round brass caps (like the cabinet's side columns of image 4), holding the red frame between them.
+No rope, no life buoy, no compass, no anchor, no lanterns (the game hangs its own lanterns), no chains. Everything outside the board is perfectly flat solid MAGENTA #FF00FF (no texture); never use magenta inside the board.
+
+STYLE (very important): exactly the hand-drawn style of the reference art: wobbly dark-brown ink outline, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, one flat colour per area, slightly rough paper feel, chunky cute shapes. Not vector, not glossy, not a 3D render. No drop shadows, no cast shadows, no shadow under anything, no gradients, no glow, no white highlight streaks or shine spots. NO TEXT, no letters, no numbers anywhere. Ink outline about 6 px thick at this image size.
+
+CANVAS: landscape 1536x1024, the board exactly where image 5 shows it.

@@ -1,0 +1,16 @@
+image 1 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: drawing style (hand-drawn ink + coloured pencil + wax crayon)
+image 2 = C:\Atomik\PokiWar\ArtGen\Home\levels\refs\storage_lv1.png: the red storage barn exactly as it is in the game now (level 1, 401 x 374 px on white): keep its identity, colours, angle and footprint
+image 3 = C:\Atomik\PokiWar\ArtGen\Home\levels\refs\frame_tiers.png: frame 1536 x 1024: 3 green diamonds numbered 2, 3, 4 = the ground footprint of each upgraded version
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Home\levels\tai_ve\storage_tiers.png (if the name exists add _2, _3...; do not edit, move or delete any other file)
+
+A 1536 x 1024 landscape sheet with 3 upgraded versions of the red storage barn of image 2 (4 x 4 cells footprint), for the upgrade levels of a cozy island base-building mobile game, drawn left to right on the numbered diamonds of image 3.
+SAME BUILDING, GROWING: every version is clearly the same building as image 2 (same main colours and materials, same entrance side, same angle), and each one is visibly bigger, richer and more impressive than the one before it, with a clearly different silhouette, so players see the upgrade at a glance. The base of every version fills its diamond exactly (the same footprint as image 2); higher versions may rise taller inside the grey frame.
+
+2 (upgrade 2): a bigger red barn: a smaller lean-to shed added on the side, more crates, sacks and barrels stacked around, a hay bale.
+3 (upgrade 3): a large red barn with a hayloft door and a pulley hook at the top, a wooden loading ramp, stacks of crates, barrels and sacks, a small hand cart.
+4 (upgrade 4 (max level)): a grand warehouse, the most impressive version: a big red barn joined to a round stone silo with a cone roof, golden trims, a big double door, piles of crates, barrels and sacks, a weathervane on top.
+
+FRAME (most important): follow image 3 exactly. Each green diamond is the ground footprint of one building (twice as wide as tall, bottom corner pointing down). Draw each building standing on its own diamond: its base fills the diamond and follows the diamond edges exactly like the building in image 2 fills its footprint; we see its roof and its left and right walls; it may rise upward inside the grey frame. Do not draw the numbers, the grey lines or the flat green diamonds (the building's own small ground patch replaces them). Everything else pure flat white.
+STYLE: same strict isometric 2:1 angle as image 2, drawn like image 1 and like image 2: hand-drawn, wobbly dark-brown ink outlines (#2B2118), coloured pencil and wax crayon hatching, one flat colour per area, chunky cute shapes, the same low detail density as image 2 (big readable shapes, no tiny clutter). No glossy highlights, no glow, no gradients, no 3D render. No text, no numbers, no letters, no creatures, no people.
+NO SHADOWS: no drop shadow, no hard offset shadow, no cast shadow, no shadow under the building or on the ground or background. Shade only with colour-pencil hatching inside the shapes.
+Background: plain flat pure white everywhere around and between the buildings; the buildings are fully separate with white space between them and nothing crosses the grey frames.

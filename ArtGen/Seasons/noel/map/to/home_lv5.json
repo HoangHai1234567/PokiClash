@@ -1,0 +1,109 @@
+{
+ "sheet": "home_lv5",
+ "W": 1536,
+ "H": 1024,
+ "items": [
+  {
+   "name": "home_b_well_t3",
+   "src": "Home/home_b_well_t3.png",
+   "crop": [
+    0,
+    0,
+    655,
+    962
+   ],
+   "dst": [
+    26,
+    26,
+    407,
+    597
+   ],
+   "scale": 0.6213740458015267
+  },
+  {
+   "name": "home_b_well_t2",
+   "src": "Home/home_b_well_t2.png",
+   "crop": [
+    0,
+    0,
+    616,
+    818
+   ],
+   "dst": [
+    467,
+    26,
+    382,
+    508
+   ],
+   "scale": 0.6201298701298701
+  },
+  {
+   "name": "home_b_storage_t4",
+   "src": "Home/home_b_storage_t4.png",
+   "crop": [
+    0,
+    0,
+    484,
+    717
+   ],
+   "dst": [
+    883,
+    26,
+    301,
+    445
+   ],
+   "scale": 0.621900826446281
+  },
+  {
+   "name": "home_b_storage_t3",
+   "src": "Home/home_b_storage_t3.png",
+   "crop": [
+    0,
+    0,
+    470,
+    616
+   ],
+   "dst": [
+    1218,
+    26,
+    292,
+    382
+   ],
+   "scale": 0.6212765957446809
+  },
+  {
+   "name": "home_b_storage_t2",
+   "src": "Home/home_b_storage_t2.png",
+   "crop": [
+    0,
+    0,
+    455,
+    488
+   ],
+   "dst": [
+    26,
+    657,
+    283,
+    303
+   ],
+   "scale": 0.621978021978022
+  },
+  {
+   "name": "home_b_waterwheel_t2",
+   "src": "Home/home_b_waterwheel_t2.png",
+   "crop": [
+    0,
+    0,
+    428,
+    473
+   ],
+   "dst": [
+    343,
+    657,
+    266,
+    294
+   ],
+   "scale": 0.6214953271028038
+  }
+ ]
+}

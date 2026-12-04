@@ -18,7 +18,9 @@ os.makedirs(DEALER, exist_ok=True)
 
 info = json.load(open(os.path.join(HERE, "tach_lop.json")))
 BAN_TOP = 840   # trên hàng này lớp bàn trong suốt hết (mép khay cao nhất 849 - 2,5)
-nen = Image.open(os.path.join(HERE, "nen_leu_bai.jpg")).convert("RGB")
+# nền bản 2 (2026-12-04: vải lều một màu, mờ nhẹ; ../lam_mo_nen.py bj); chưa có thì nền cũ
+v2 = os.path.join(HERE, "nen_v2", "nen_2k_mo.jpg")
+nen = Image.open(v2 if os.path.exists(v2) else os.path.join(HERE, "nen_leu_bai.jpg")).convert("RGB")
 nen.save(os.path.join(LEU, "bj_nen.jpg"), quality=92)
 ban = Image.open(os.path.join(HERE, "ban_leu_bai.png")).convert("RGBA")
 ban.crop((0, BAN_TOP, ban.width, ban.height)).save(os.path.join(LEU, "bj_ban.png"))

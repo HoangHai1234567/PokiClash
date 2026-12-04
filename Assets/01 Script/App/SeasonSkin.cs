@@ -41,6 +41,10 @@ namespace PokiClash
 
         public static bool IsSkin(Sprite s) => s && origOf.ContainsKey(s);
 
+        // sprite gốc của một bản mùa (không phải bản mùa thì trả lại chính nó): bản mùa dựng FullRect, lưới Tight bám hình nằm ở sprite gốc
+        // (màn Nhà bắt chạm theo hình công trình)
+        public static Sprite OrigOf(Sprite s) => s && origOf.TryGetValue(s, out var o) ? o : s;
+
         static string Folder(SeasonId s) => s == SeasonId.Noel ? "Seasons/noel/map/" : null;
 
         // sprite bản mùa của một sprite gốc (null: không có bản mùa)

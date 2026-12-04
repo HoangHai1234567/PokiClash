@@ -261,6 +261,10 @@ namespace PokiClash
             topNormal = fx.Sprite("pk_nam_dinh") ?? bumperNormal;
             topLit = fx.Sprite("pk_u_loi_sang") ?? bumperLit;
             var ring = fx.Sprite("pk_vong_nam") ?? fx.Sprite("pk_fx_vong_day");
+            // bản 5 (người dùng 2026-12-04: "gen lại 2 ô này cho đẹp hơn và có 1 thanh progress tròn bọc quanh giống clash of critters"): nấm
+            // ô cửa sổ đồng có rãnh tối (pk_bumper, ArtGen/Pachinko/v5); phần đầy pk_vong_nam_v5 vẽ bằng mã đúng rãnh (v5/cat_v5.py), rãnh
+            // tối của ảnh nấm là phần còn trống nên không cần vòng rãnh riêng
+            var ringV5 = fx.Sprite("pk_vong_nam_v5");
             for (int i = 0; i < pegs.Count; i++)
             {
                 var pg = pegs[i];
@@ -279,8 +283,12 @@ namespace PokiClash
                 bumpT[i] = -1;
                 int r = System.Array.IndexOf(Board.ringPeg, i);
                 if (r < 0 || !ring) continue;
-                ringTrack[r] = RingImage("vong_ranh", img.rectTransform, ring, new Color(1, 0.97f, 0.88f, 0.92f));
-                ringFill[r] = RingImage("vong_day", img.rectTransform, ring, RingColor);
+                if (ringV5) ringFill[r] = RingImage("vong_day", img.rectTransform, ringV5, Color.white);
+                else
+                {
+                    ringTrack[r] = RingImage("vong_ranh", img.rectTransform, ring, new Color(1, 0.97f, 0.88f, 0.92f));
+                    ringFill[r] = RingImage("vong_day", img.rectTransform, ring, RingColor);
+                }
                 ringFill[r].type = Image.Type.Filled;
                 ringFill[r].fillMethod = Image.FillMethod.Radial360;
                 ringFill[r].fillOrigin = (int)Image.Origin360.Top;
@@ -311,6 +319,7 @@ namespace PokiClash
             for (int c = host.childCount - 1; c >= 0; c--)
                 if (host.GetChild(c).name == "qua") Destroy(host.GetChild(c).gameObject);
             float d = (float)Board.pegs[peg].r * 2 * K;
+            if (fx.Sprite("pk_vong_nam_v5") && RingRewardV5(host, g)) return;
             // đĩa kem lót sau hình quà cho dễ đọc trên nền nấm
             var plate = Make("qua", host);
             plate.sprite = fx.Sprite("pk_dia_nam");
@@ -358,6 +367,46 @@ namespace PokiClash
             tr.anchorMin = tr.anchorMax = new Vector2(0.5f, 0.5f);
             tr.anchoredPosition = new Vector2(0, -d * 0.18f);
             tr.sizeDelta = new Vector2(d * 0.6f, 20 * K);
+        }
+
+        // bản 5: hình quà trên đĩa kem của nấm ô cửa sổ (đĩa kem có sẵn trong ảnh nấm, đường kính ~0,5 cạnh ảnh): rương bạc vẽ riêng
+        // (pk_qua_ruong_bac), bi là ba viên (pk_qua_bi) kèm "+v" chữ kem viền mực to; quà khác (rương gỗ / vàng, XP) thì false, vẽ như cũ
+        bool RingRewardV5(RectTransform host, GiftStep g)
+        {
+            float S = host.rect.width; // cạnh ảnh nấm
+            bool chest = g.k == "chest_silver", balls = g.k == "balls";
+            var art = chest ? fx.Sprite("pk_qua_ruong_bac") : balls ? fx.Sprite("pk_qua_bi") : null;
+            if (!art) return false;
+            var box = Make("qua", host);
+            box.sprite = null;
+            box.color = new Color(1, 1, 1, 0);
+            var holder = box.rectTransform;
+            holder.anchorMin = holder.anchorMax = new Vector2(0.5f, 0.5f);
+            holder.anchoredPosition = Vector2.zero;
+            holder.sizeDelta = Vector2.one * S * 0.5f;
+            var icon = Make("icon", holder);
+            icon.sprite = art;
+            icon.preserveAspect = true;
+            icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+            icon.rectTransform.anchoredPosition = new Vector2(0, chest ? S * 0.01f : S * 0.05f);
+            icon.rectTransform.sizeDelta = Vector2.one * S * (chest ? 0.38f : 0.29f);
+            if (!balls || !p.floatText) return true;
+            var t = Ui.Spawn(p.floatText, holder);
+            t.name = "so";
+            t.text = "+" + g.v;
+            t.font = Theme.Title;
+            var ol = Theme.Outlined(Theme.Title, 0.3f);
+            t.fontSharedMaterial = ol ? ol : Theme.Title.material;
+            t.fontSize = S * 0.17f;
+            t.fontStyle = FontStyles.Normal;
+            t.color = Theme.Hex("#fff3c4");
+            t.alignment = TextAlignmentOptions.Center;
+            t.raycastTarget = false;
+            var tr = t.rectTransform;
+            tr.anchorMin = tr.anchorMax = new Vector2(0.5f, 0.5f);
+            tr.anchoredPosition = new Vector2(0, -S * 0.13f);
+            tr.sizeDelta = new Vector2(S * 0.5f, S * 0.2f);
+            return true;
         }
 
         // phần đầy của vòng nấm i (0..1); pop: vừa đầy thì vòng chạy tới đầy rồi về số dư

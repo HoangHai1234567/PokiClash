@@ -6,7 +6,10 @@
 // - _Fade: hiện / ẩn dần khi vào, ra chế độ xây; _Spread: lan ra từ một ô lúc vào chế độ xây như Clash of Critters (GD_Claude/22 mục 3).
 // - Chế độ lát ô cũng hiện lưới (người dùng dặn 2026-11-30): _Step = cạnh ô lát (nét theo ô lát), chân thoi là ô lát vừa chạm,
 //   _FarDim cao hơn để lưới xa vẫn rõ.
-// Trộn premultiplied: nét, quầng cộng sáng (alpha 0), phủ chân thoi trộn thường.
+// - Ban ngày trên nền sáng (tuyết, cát) nét cộng sáng không thấy (người dùng 2026-12-04: "ban ngày ô lưới lúc chuyển building nhìn không
+//   rõ màu nhất là nền đất tuyết"): mỗi nét có viền mực sẫm (_InkCol) trộn thường bao quanh lõi sáng, chân thoi có nét viền sẫm theo màu
+//   xanh / đỏ và phủ đậm hơn; quầng cộng sáng giữ cho ban đêm.
+// Trộn premultiplied: viền mực, lõi, phủ chân thoi trộn thường; quầng cộng sáng (alpha 0).
 Shader "PokiClash/UIHomeGrid"
 {
     Properties
@@ -15,6 +18,8 @@ Shader "PokiClash/UIHomeGrid"
         _Color ("Tint", Color) = (1,1,1,1)
         _LineCol ("Màu nét", Color) = (0.8,1,0.95,0.55)
         _GlowCol ("Màu quầng", Color) = (0.45,0.95,1,0.35)
+        _InkCol ("Viền mực của nét (trộn thường)", Color) = (0.1,0.3,0.36,0.62)
+        _InkFar ("Viền mực tối thiểu ở lưới xa", Float) = 0.4
         _GhostCol ("Màu chân thoi", Color) = (0.35,1,0.45,1)
         _GridTop ("Góc trên ô (0,0), px bản đồ", Vector) = (0,0,0,0)
         _Cell ("Ô: ngang, dọc (px)", Vector) = (96,48,0,0)
@@ -95,9 +100,15 @@ Shader "PokiClash/UIHomeGrid"
                 UNITY_VERTEX_OUTPUT_STEREO
             };
 
-            fixed4 _Color, _LineCol, _GlowCol, _GhostCol;
+            fixed4 _Color, _LineCol, _GlowCol, _GhostCol, _InkCol;
             float4 _ClipRect, _GridTop, _Cell, _Size, _Ghost, _Spread;
-            float _Grid, _Lot, _LotsSide, _Fade, _Step, _FarDim;
+            float _Grid, _Lot, _LotsSide, _Fade, _Step, _FarDim, _InkFar;
+
+            // phủ một lớp màu col độ phủ a lên o (premultiplied)
+            float4 Over(float4 o, float3 col, float a)
+            {
+                return float4(col * a + o.rgb * (1.0 - a), a + o.a * (1.0 - a));
+            }
             float _Lots[64]; // ô rừng đã mở (i * cạnh + j), tối đa 8 x 8
 
             v2f vert(appdata_t v)
@@ -156,15 +167,30 @@ Shader "PokiClash/UIHomeGrid"
                 float front = exp(-abs(sd - _Spread.z) * 0.9) * step(_Spread.z, 500.0);
 
                 float k = open * focus * _Fade * reveal;
-                float3 add = (_LineCol.rgb * core * _LineCol.a + _GlowCol.rgb * halo * _GlowCol.a * (on ? near : 0.3)) * k;
-                add += _LineCol.rgb * core * front * open * _Fade;
-                // chân thoi: nét, quầng theo màu xanh / đỏ, viền sáng phập phồng, phủ trộn thường
+                // viền mực: lưới xa vẫn giữ tối thiểu _InkFar để ban ngày thấy khung ô quanh chỗ đặt
+                float kInk = open * max(focus, _InkFar) * _Fade * reveal;
+                float ink = 1.0 - smoothstep(1.3, 2.7, dl);   // viền sẫm rộng ~2,7 px màn, ôm lõi sáng ~1 px
                 float3 gc = _GhostCol.rgb;
-                add = lerp(add, (gc * core + gc * halo * 0.45) * _Fade, inside);
-                add += gc * rim * 0.9 * pulse * _Fade;
-                float fillA = inside * 0.26 * pulse * _Fade;
-                float3 rgb = add + gc * fillA;
-                fixed4 o = fixed4(rgb, fillA) * IN.color.a;
+
+                // đáy: phủ chân thoi (xanh đặt được / đỏ không), đậm hơn trước để thấy trên tuyết
+                float fillA = inside * 0.34 * pulse * _Fade;
+                float4 o = float4(gc * fillA, fillA);
+                // viền mực của nét; trong chân thoi viền theo màu xanh / đỏ sẫm
+                float3 inkC = lerp(_InkCol.rgb, gc * 0.32, inside);
+                o = Over(o, inkC, ink * _InkCol.a * lerp(kInk, _Fade, inside));
+                // lõi sáng mảnh
+                float3 lineC = lerp(_LineCol.rgb, gc, inside);
+                o = Over(o, lineC, saturate(core * lerp(k * 0.9, _Fade, inside)));
+                // viền chân thoi: nét sẫm rộng + nét sáng mảnh ở giữa
+                float ed = abs(edge);
+                o = Over(o, gc * 0.32, on ? (1.0 - smoothstep(1.8, 3.4, ed)) * 0.85 * _Fade : 0);
+                o = Over(o, gc, on ? (1.0 - smoothstep(0.5, 1.5, ed)) * _Fade : 0);
+                // quầng cộng sáng (thấy rõ ban đêm), vệt lan, viền chân thoi phập phồng
+                o.rgb += _GlowCol.rgb * halo * _GlowCol.a * (on ? near : 0.3) * k * (1.0 - inside);
+                o.rgb += gc * halo * 0.45 * _Fade * inside;
+                o.rgb += lineC * core * front * open * _Fade;
+                o.rgb += gc * rim * 0.9 * pulse * _Fade;
+                o *= IN.color.a;
 
                 #ifdef UNITY_UI_CLIP_RECT
                 o *= UnityGet2DClipping(IN.worldPosition.xy, _ClipRect);

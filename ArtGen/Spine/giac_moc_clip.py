@@ -254,15 +254,242 @@ def appear(t):
     return D
 
 
+# ---------------------------------------------------------------- thắng / thua (2026-12-04; ArtGen/Spine/thang_thua/DAC_TA.md)
+# Thú cổ thụ hiền mà oai, NẶNG: không bật nhảy, lấy đà dài, mọi cú dộng đi qua thân rồi tới tán lá trễ.
+# win  2,60 s lặp, khung đầu = khung cuối = khung 0 idle. Nén lùi, NHỔM nửa thân trước co chân trước gần lên ngực (skill_05 của họ),
+#      DẬM xuống (cham_dat): thân dộng, tán lá quật trễ; cúi đầu lấy đà rồi HẤT sừng lên trời, rống (gam), gồng rung; hạ đầu về ngang
+#      tầm, LẮC ĐẦU khoe sừng hai nhịp, tán lá xào xạc lệch pha; về nghỉ.
+# lose 3,20 s lặp, cả vòng ở dáng xìu (đứng): đầu cúi gằm sừng chúc đất, thân sụp, tán lá rũ; hít một hơi (ngực nhô, đầu nhích lên, lá
+#      nhấc) rồi THỞ DÀI xẹp sâu (run nhẹ); chân trước gần cào đất hai lần, đầu cúi nhìn theo.
+import re  # noqa: E402
+
+# chuỗi lá / dây trên lưng và hai túm lá sau đầu (gốc là con của xương sống lưng chạy trên đường cong lujin_bozi_3)
+_LA = [i for i, n in enumerate(TEN) if re.match(r"(timao|baimao|toumao)", n)]
+CHUOI_LA = []
+for _g in _LA:
+    if TEN[PA[_g]].startswith(("timao", "baimao", "toumao")):
+        continue
+    _c = [_g]
+    while True:
+        _k = [i for i in _LA if PA[i] == _c[-1]]
+        if not _k:
+            break
+        _c.append(_k[0])
+    CHUOI_LA.append([TEN[i] for i in _c])
+THAN = ("bone3", "bone5", "bone25", "bone24", "bone52")            # khối thân / cổ / đầu / vai gần (tầng điều khiển của họ)
+
+
+def _nhom(D, ten_xuong, B, w):
+    """cộng w × (B − khung 0 idle) cho một nhóm xương (B: dáng của clip nguồn)."""
+    N = nghi()
+    for n in ten_xuong:
+        D.u[ix(n)] += (B.u[ix(n)] - N.u[ix(n)]) * w
+    return D
+
+
+_CUM = {}
+
+
+def cum_la():
+    """chuỗi lá CHUNG một lưới (vd. tàu lá B_beimao_11 bám ba chuỗi timao_07/08/09) phải động gần như cùng nhau, lệch pha giữa chúng là
+    xé / giãn lưới. Gom chuỗi theo lưới bám chung (att_goc.json); mỗi cụm một pha và một độ trễ theo chỗ đứng dọc sống lưng (đầu → đuôi:
+    sóng chạy về sau, cụm kề nhau pha gần nhau). Trả (cụm của từng chuỗi, pha từng cụm, trễ từng cụm)."""
+    if not _CUM:
+        thuoc = {ix(b): i for i, ch in enumerate(CHUOI_LA) for b in ch}
+        cha = list(range(len(CHUOI_LA)))
+
+        def goc(i):
+            while cha[i] != i:
+                i = cha[i]
+            return i
+        for a in json.load(open(os.path.join(SCAN, "att_goc.json"), encoding="utf-8"))["atts"]:
+            ds = {thuoc[b] for v in (a.get("w") or []) for b, w in v if w > 0.05 and b in thuoc}
+            ds = sorted(ds)
+            for x in ds[1:]:
+                cha[goc(x)] = goc(ds[0])
+        cum = [goc(i) for i in range(len(CHUOI_LA))]
+        B = json.load(open(os.path.join(SCAN, "sample_dk.json"), encoding="utf-8"))["idle_01"]["frames"][0]["b"]
+        x = np.array([B[ix(ch[0])][0] for ch in CHUOI_LA], float)
+        xc = {c: float(x[[i for i in range(len(cum)) if cum[i] == c]].mean()) for c in set(cum)}
+        x1, x0 = max(xc.values()), min(xc.values())
+        _CUM.update(cum=cum, pha={c: 2.4 * (x1 - v) / (x1 - x0) for c, v in xc.items()},
+                    tre={c: 0.09 * (x1 - v) / (x1 - x0) for c, v in xc.items()})
+    return _CUM["cum"], _CUM["pha"], _CUM["tre"]
+
+
+def la_quat(D, t, nguon, tre=0.035, het=1.0):
+    """tán lá trễ: mỗi chuỗi lá cộng góc rung tắt dần của các cú dộng (nguon = [(giây, biên độ, tắt, hz)]), đốt sau trễ hơn và lớn dần
+    ra ngọn; sóng chạy từ đầu ra đuôi theo cụm (cum_la)."""
+    cum, pha, tr = cum_la()
+    for i, ch in enumerate(CHUOI_LA):
+        c = cum[i]
+        for j, b in enumerate(ch):
+            g = 0.0
+            for t0, bien, tan, hz in nguon:
+                g += rung(t, t0 + tre * j + tr[c], bien * (0.55 + 0.18 * j), tan, hz, pha[c])
+            D.xoay(b, g * het)
+
+
+def la_xao(D, t, bao, bien=3.0, hz=4.6):
+    """lá xào xạc: sóng nhỏ chạy từ gốc ra ngọn, lệch pha theo cụm (bao: độ mạnh 0..1)."""
+    if bao <= 0:
+        return
+    cum, pha, _ = cum_la()
+    for i, ch in enumerate(CHUOI_LA):
+        for j, b in enumerate(ch):
+            D.xoay(b, bao * bien * (0.6 + 0.15 * j) * math.sin(2 * math.pi * hz * t - 0.75 * j + 1.5 * pha[cum[i]]))
+
+
+W_D, W_DAM, W_GAM = 2.6, 0.74, 1.20
+W_NHOM = 0.6         # lấy 60 % độ nhổm của skill_05: nhổm trọn thì chân trước gần kéo lên ~580 và đường cong thân cuộn hẳn, lộ mép cắt
+                     # đầu trên mảnh đùi TQ_tuiR_2 và mép bụng P_shenti_01 (soi win 0,45–0,62)
+
+
+def win_het(t):
+    """1 → 0 ở 0,34 s cuối: tắt hẳn mọi rung để khung cuối trùng khung 0 idle."""
+    return 1.0 - em((t - (W_D - 0.34)) / 0.34)
+
+
+def win(t):
+    """WIN 2,60 s lặp (đứng tại chỗ, không rời đất). 0 → 0,24 nén lùi; 0,24 → 0,50 NHỔM nửa thân trước, co chân trước gần lên ngực;
+    treo tới 0,64; 0,74 DẬM (cham_dat): ngực dộng thấp, rung tắt dần, tán lá quật trễ; tới 0,98 cúi đầu lấy đà; 0,98 → 1,20 HẤT sừng lên
+    trời, rống (gam), gồng rung tới 1,60; 1,65 → 2,25 hạ đầu, lắc khoe sừng hai nhịp, lá xào xạc; 2,25 → 2,60 về khung 0 idle."""
+    D = dk("idle_01", 4.0 * t / W_D, True)        # idle chạy trọn một vòng: lá vẫn phất, khung cuối = khung 0 idle
+    tau5 = cong([(0.0, 0.0), (0.24, 0.37), (0.48, 0.64), (0.60, 0.95), (W_DAM, 1.10), (0.98, 1.34)], t,
+                [em, lambda w: ra(w, 1.6), None, lambda w: vao(w, 1.5), lambda w: ra(w, 1.4)])
+    w5 = 1.0 - em((t - 0.90) / 0.34)
+    if w5 > 0:                                     # cộng phần chuyển động của skill_05 (so với khung 0 của nó): khung đầu đúng idle
+        D.u += (dk("skill_05", tau5).u - dk("skill_05", 0.0).u) * (w5 * W_NHOM)
+    i_ = ix("TQR_2")
+    D.u[i_, 1] = max(D.u[i_, 1], B0[i_, 1])        # skill_05 đẩy đích chân xuống dưới đất lúc dậm (chân lún): chặn ở mặt đất
+    # hất sừng: lấy dáng ngẩng của skill_05 (0,98 s) cho thân / cổ / đầu, chân trước giữ trên đất
+    hat = cong([(0.98, 0.0), (W_GAM, 1.0), (1.60, 1.0), (1.86, 0.30), (2.30, 0.0)], t, [lambda w: ra(w, 2.2), None, em, em])
+    if hat > 0:
+        _nhom(D, ("bone3", "bone25", "bone24"), dk("skill_05", 0.98), hat)
+        D.doi("bone5", -30.0 * hat, 46.0 * hat).xoay("bone5", -9.0 * hat)
+        D.xoay("bone24", 17.0 * hat).xoay("bone25", 5.0 * hat)         # ngửa mõm lên trời mà rống
+    gong = cung(t, W_GAM, W_GAM + 0.04, 1.52, 1.62)
+    D.xoay("bone24", giat(t, 1.1, 17.0) * gong)
+    D.doi("bone2", giat(t, 1.6, 21.0, 0.6) * gong, giat(t, 1.2, 19.0, 1.1) * gong)
+    # dậm: thân dộng (rung tắt dần), không lún chân xuống đất
+    D.doi("bone2", rung(t, W_DAM, 7.0, 7.5, 6.5), -rung(t, W_DAM, 13.0, 7.0, 5.5, 1.3))
+    D.xoay("bone24", rung(t, W_DAM, 2.5, 7.0, 6.0, 0.5))
+    # lắc đầu khoe sừng hai nhịp (sừng quét một cung), cổ đánh ngược nhẹ
+    lac = cung(t, 1.62, 1.74, 2.06, 2.26)
+    s_ = math.sin(2 * math.pi * 2.3 * (t - 1.66))
+    D.xoay("bone24", 13.0 * s_ * lac)
+    D.xoay("bone25", -3.0 * s_ * lac)
+    D.doi("bone24", 12.0 * s_ * lac, 0.0)
+    het = win_het(t)
+    la_quat(D, t, [(W_DAM, 9.0, 4.2, 3.2), (W_GAM - 0.06, 7.0, 4.0, 3.0)], het=het)
+    la_xao(D, t, cung(t, 1.55, 1.75, 2.10, 2.40), 3.2, 4.6)
+    return D
+
+
+L_D = 3.2
+
+
+def l_tho(t):
+    """hơi thở: 0 dáng xìu, +1 hít căng, −1 xẹp sâu (lặp đúng L_D, nối vòng êm)."""
+    return cong([(0.0, 0.0), (0.20, 0.0), (1.00, 1.0), (1.16, 1.0), (1.56, -1.0), (1.90, -1.05), (2.60, -0.25), (L_D, 0.0)], t % L_D,
+                [None, em, None, lambda w: ra(w, 1.6), em, em, em])
+
+
+def l_cao(t):
+    """chân trước gần cào đất hai lần: (dời x, nhấc y) của đích TQR_2."""
+    tq = t % L_D
+    if not 1.95 <= tq <= 2.95:
+        return 0.0, 0.0
+    x = cong([(1.95, 0.0), (2.13, 26.0), (2.33, -34.0), (2.50, 18.0), (2.68, -24.0), (2.95, 0.0)], tq, [em, None, em, None, em])
+    y = cong([(1.95, 0.0), (2.13, 22.0), (2.23, 3.0), (2.33, 0.0), (2.50, 16.0), (2.60, 2.0), (2.68, 0.0), (2.95, 0.0)], tq,
+             [em, vao, None, em, vao, None, None])
+    return x, y
+
+
+def _xiu():
+    """dáng xìu gốc (không thở): thân sụp, đầu cúi gằm, sừng chúc đất (khung 0 stun_01 của họ cúi thêm)."""
+    D = nghi()
+    _nhom(D, THAN, dk("stun_01", 0.0), 1.0)
+    D.doi("bone2", 0.0, -34.0)
+    D.doi("bone3", 0.0, -16.0)
+    D.doi("bone5", 0.0, -12.0).xoay("bone5", -6.0)          # vai sụp, ngực chúi
+    D.xoay("bone25", -14.0)                                   # cổ gục xuống (xoay quanh gốc cổ: không kéo dài cổ)
+    D.xoay("bone24", -16.0)                                   # đầu cúi gằm, sừng chúc xuống đất
+    return D
+
+
+def lose(t):
+    """LOSE 3,20 s lặp, đứng, cả vòng ở dáng xìu: hít lên 0,2 → 1,0 (ngực nhô, đầu nhích lên, lá nhấc), THỞ DÀI 1,16 → 1,56 xẹp sâu
+    (run nhẹ), lắng; 1,95 → 2,95 chân trước gần cào đất hai lần, đầu cúi nhìn theo; tán lá rũ cả vòng."""
+    tq = t % L_D
+    D = dk("idle_01", 4.0 * tq / L_D, True)       # giữ lá phất chậm của idle làm nền rồi đè dáng xìu
+    X = _xiu()
+    _nhom(D, THAN + ("bone2",), X, 1.0)
+    b = l_tho(tq)
+    D.doi("bone5", 0.0, (22.0 if b > 0 else 18.0) * b).xoay("bone5", 3.0 * b)
+    D.doi("bone2", 0.0, (10.0 if b > 0 else 14.0) * b)
+    D.xoay("bone24", (7.0 if b > 0 else 5.0) * b)
+    r = cung(tq, 1.50, 1.58, 1.80, 1.98)
+    D.xoay("bone24", giat(tq, 0.8, 14.0) * r)
+    D.doi("bone2", giat(tq, 1.2, 16.0, 0.7) * r, 0.0)
+    cx, cy = l_cao(tq)
+    D.doi("TQR_2", cx, cy)
+    D.xoay("TQR_2", 0.25 * cy)
+    nhin = cung(tq, 1.95, 2.15, 2.75, 2.95)
+    D.xoay("bone24", -4.0 * nhin)
+    # tán lá rũ: đốt gốc chúc về phía sau-dưới, đốt sau cong thêm; hít vào lá nhấc, thở ra lá rũ thêm (trễ dần ra ngọn)
+    ru = ru_la()
+    cum, _, tr = cum_la()
+    for i, ch in enumerate(CHUOI_LA):
+        c = cum[i]
+        g = float(np.mean([ru[CHUOI_LA[k][0]] for k in range(len(CHUOI_LA)) if cum[k] == c]))   # cụm chung lưới rũ cùng góc
+        for j, bn in enumerate(ch):
+            bt = l_tho(tq - 0.05 * j - tr[c])
+            D.xoay(bn, (g if j == 0 else 0.25 * g) * (1.0 - 0.22 * bt) + (2.5 if j else 0.0) * max(0.0, -bt))
+    # mào lá sau đầu (bốn phiến cứng P_toufa2..5): cúi đầu thì chúng dựng ngược lên như đang giận → ép xẹp ra sau dọc gáy (như tai cụp)
+    for k, (bn, g) in enumerate(ru_mao().items()):
+        D.xoay(bn, g - 8.0 * l_tho(tq - 0.06 - 0.03 * k))
+    return D
+
+
+MAO = ("bone26f4", "bone26f5", "bone26f6", "bone26f7")
+
+
+def ru_mao():
+    """góc ép mào: đưa 85 % về hướng thế giới 160° (nằm dọc gáy, chĩa ra sau). Hướng ở dáng xìu ≈ hướng ở khung 0 stun_01 − 19°
+    (_xiu cúi cổ, đầu thêm; đo trên mẫu 2026-12-04)."""
+    if "mao" not in _RU:
+        S = json.load(open(os.path.join(SCAN, "sample_dk.json"), encoding="utf-8"))["stun_01"]["frames"][0]["b"]
+        _RU["mao"] = {bn: 0.85 * (160.0 - (S[ix(bn)][2] - 19.0)) for bn in MAO}
+    return _RU["mao"]
+
+
+_RU = {}
+
+
+def ru_la():
+    """góc rũ đốt gốc từng chuỗi lá ở dáng xìu: quay một phần về hướng thế giới 205° (chúc ra sau, xuống), đọc hướng thế giới đã áp
+    ràng buộc của khung 0 stun_01 (sample_dk.json, đầu cúi gần như dáng xìu). Lá dựng ngược lên khi cúi đầu thì rũ nhiều, lá đã thõng thì
+    rũ ít."""
+    if CHUOI_LA[0][0] not in _RU:
+        S = json.load(open(os.path.join(SCAN, "sample_dk.json"), encoding="utf-8"))["stun_01"]["frames"][0]["b"]
+        for ch in CHUOI_LA:
+            a = S[ix(ch[0])][2]
+            _RU[ch[0]] = float(np.clip(0.55 * ((205.0 - a + 180.0) % 360.0 - 180.0), -6.0, 62.0))
+    return _RU
+
+
 CLIP = {"gm_idle": (4.0, idle), "gm_walk": (1.6667, walk), "gm_attack": (A_DUR, attack), "gm_cast": (C_DUR, cast),
-        "gm_skill": (S_DUR, skill), "gm_appear": (P_DUR, appear), "gm_hit": (0.5, hit), "gm_die": (1.0, die)}
-LAP = {"gm_idle", "gm_walk"}
+        "gm_skill": (S_DUR, skill), "gm_appear": (P_DUR, appear), "gm_hit": (0.5, hit), "gm_die": (1.0, die),
+        "gm_win": (W_D, win), "gm_lose": (L_D, lose)}
+LAP = {"gm_idle", "gm_walk", "gm_win", "gm_lose"}
 BAY = {"gm_appear": appear_bay}
 SU_KIEN = {"gm_attack": [(A_DAM, "dam", ""), (A_TRUNG, "trung", "")],
            "gm_cast": [(C_TU, "tu", ""), (C_PHUN, "phun", ""), (C_HET, "het_phun", "")],
            "gm_skill": [(0.15, "mo", ""), (S_TU, "tu", ""), (S_PHUN, "phun", ""), (S_PHUN + 0.08, "trung", ""), (S_HET, "het_phun", ""),
                         (S_HET + 0.10, "dong", "")],
-           "gm_appear": [(P_DAP, "dap_dat", "")]}
+           "gm_appear": [(P_DAP, "dap_dat", "")],
+           "gm_win": [(W_DAM, "cham_dat", ""), (W_GAM, "gam", "")]}
 
 
 def dung(xem=False):

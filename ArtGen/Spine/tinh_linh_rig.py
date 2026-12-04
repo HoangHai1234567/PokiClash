@@ -39,14 +39,23 @@ import tinh_linh as TL  # noqa: E402
 import tinh_linh_manh as TM  # noqa: E402
 
 TEN = f"tinh_linh_{TL.K}"
-RA = os.path.join(TL.BASE, "rig")
+# TL_RA (tuỳ chọn): dựng ra thư mục khác (<TL_RA>/tinh_linh_<k>/), không đè bản đã vào game ở inbox (clip thắng / thua 2026-12-04)
+RA_GOC = os.environ.get("TL_RA")
+
+
+def thu_muc_rig(k):
+    return os.path.join(RA_GOC, f"tinh_linh_{k}") if RA_GOC else os.path.join(HERE, "inbox", f"tinh_linh_{k}", "rig")
+
+
+RA = thu_muc_rig(TL.K)
 KG = 0.46                    # đơn vị rig con gốc → đơn vị rig của mình
 PXU = 0.62                   # pixel ảnh atlas cho mỗi đơn vị rig con gốc (atlas của họ: 0,5)
 GIU = ["bone", "bone2", "bone3", "bone43", "bone44", "bone4", "bone5", "bone6", "bone7", "bone8", "bone9", "bone10", "bone11", "bone12",
        "bone13", "bone14", "bone15"]
 MAT = {f"P_SL_bq{i}": f"mat{i}" for i in range(1, 7)}
 CLIPS = [("appear", "tl_appear", False), ("idle", "tl_idle", True), ("walk", "tl_walk", True), ("attack", "tl_attack", False),
-         ("cast", "tl_cast", False), ("skill", "tl_skill", False), ("hit", "tl_hit", False), ("die", "tl_die", False)]
+         ("cast", "tl_cast", False), ("skill", "tl_skill", False), ("hit", "tl_hit", False), ("die", "tl_die", False),
+         ("win", f"tl_win{TL.K}", True), ("lose", "tl_lose", True)]       # thắng / thua (2026-12-04): win mỗi dạng một bản, lose chung
 TAN = 0.45                   # die: giữ dáng cuối rồi mờ dần chừng này giây
 # khớp của tóc, đọc trên concept (px khung concept): gốc cuống (giữa vòng lá), rồi dọc gân từng lá từ đỉnh cuống ra ngọn
 J_GOC = (792.0, 300.0)
@@ -62,6 +71,13 @@ MAT_TI, MAT_HA, MAT_TRAI = 1.0, 0.0, 0.0    # phóng thêm MẮT (xương bone13
 NGUON = {"la_trai0": ("bone39", 0.32), "la_trai1": ("bone39b", 0.36), "la_trai2": ("bone39c", 0.4),
          "la_phai0": ("bone49", 0.3), "la_phai1": ("bone49b", 0.32), "la_phai2": ("bone49c", 0.36), "hat": ("bone16", 0.6)}
 CHA_BONE4 = ("bone", "bone2", "bone43", "bone44")
+# kênh riêng "la" (tinh_linh_clip.py, −1..+1; chỉ clip thắng / thua khác 0): góc thêm cho từng đốt chuỗi tóc ứng với |la| = 1.
+# LA_XOE (la > 0): lá BUNG XOÈ vểnh lên; LA_RU (la < 0): lá HÉO RŨ cụp xuống. Dương = ngược kim (nhìn sang phải). HOA_NO: hoa nở to thêm.
+# vòng lá con quanh gốc cuống bám toc_goc nhưng mép của nó pha trọng số sang đốt gốc la_*0: bẻ đốt gốc mạnh là rách vòng lá, nên
+# lá gập ở đốt giữa / ngọn (lá héo gập giữa phiến, lá vui vểnh ngọn)
+LA_XOE = {"la_trai": (-6.0, -16.0, -12.0), "la_phai": (6.0, 14.0, 10.0)}
+LA_RU = {"la_trai": (2.0, 28.0, 22.0), "la_phai": (-2.0, -32.0, -24.0)}
+HOA_NO = 0.0
 if TL.K == 1:
     # DẠNG 1 (hạt mầm): cùng rig, nhỏ hơn; tóc chỉ là MỘT mầm cong tí hon (một chuỗi 4 đốt: cuống lên, vòng qua đỉnh, lá rủ xuống)
     # người dùng 2026-11-12 (xem bản đầu KG 0,38, tỉ lệ y như dạng 2): "dạng 1 cho nhỏ hơn chút, chibi hơn, mặt cũng chibi hơn"
@@ -75,6 +91,8 @@ if TL.K == 1:
     NGUON = {"mam0": ("bone39", 0.3), "mam1": ("bone39b", 0.34), "mam2": ("bone39c", 0.4), "mam3": ("bone49c", 0.4), "hat": ("bone16", 0.6)}
     CAO_TOC = 717.0
     TIEU_DE = "Tinh linh rừng mập (tinh_linh) dạng 1: hạt mầm"
+    LA_XOE = {"mam": (0.0, 14.0, 24.0, 30.0)}          # mầm duỗi cong ra, lá gập vểnh lên
+    LA_RU = {"mam": (-14.0, -14.0, -10.0, -8.0)}       # mầm gục tới, lá rủ thõng
 if TL.K == 3:
     # DẠNG 3 (nở hoa): cùng rig, to hơn; tóc = hai lá lớn + một bông hoa trên cuống (chuỗi `hoa`: cuống, nửa dưới hoa, nửa trên hoa)
     KG = 0.54                # người dùng 2026-11-12 (bản đầu 0,50, to hơn dạng 2 có 9%): "dạng 3 ổn, cho to hơn dạng 2 một chút" → to hơn ~18%
@@ -87,6 +105,11 @@ if TL.K == 3:
     NGUON = dict(NGUON, hoa0=("bone49", 0.22), hoa1=("bone49b", 0.26), hoa2=("bone49c", 0.3))
     CAO_TOC = 793.0
     TIEU_DE = "Tinh linh rừng mập (tinh_linh) dạng 3: nở hoa"
+    # cánh hoa dưới bám tới ~0,7 vào đốt la_*0 / la_*1 (lưới tóc liền một mảnh): bẻ hai đốt gốc lá là kéo méo bông hoa, nên lá chỉ
+    # bẻ mạnh ở đốt NGỌN la_*2; cúi cả vương miện bằng toc_goc (xoay cứng cả lá lẫn hoa), cuống hoa gục nhẹ
+    LA_XOE = {"la_trai": (-4.0, -6.0, -22.0), "la_phai": (4.0, 6.0, 20.0), "hoa": (0.0, 0.0, 0.0)}
+    LA_RU = {"la_trai": (4.0, 8.0, 34.0), "la_phai": (-4.0, -8.0, -36.0), "hoa": (-5.0, 0.0, 0.0), "toc_goc": -9.0}
+    HOA_NO = 0.12
 SO_DANG = 3 if os.path.exists(os.path.join(HERE, "inbox", "tinh_linh_3", "manh", "dat.json")) else 2      # dạng 3 có mảnh rồi thì dòng có 3 dạng
 E_NHUN, E_BAT, E_ROI, E_DUR = 0.42, 0.50, 1.02, 2.86      # tiến hóa: nhún tới E_NHUN, bật E_BAT, dạng sau bắt đầu rơi E_ROI (clip appear 1,8 s)
 CAO_GAME = {1: 1.19, 3: 0.94}.get(TL.K, 1.0)    # game quy mỗi dạng về cùng chiều cao theo game.height rồi nhân `size` của heroes.json (0,9 / 1,02):
@@ -363,7 +386,8 @@ def dung():
     tong[1] += len(Lh.tris)
     print(f"{len(sk.bones)} xương, {len(than)} slot, {tong[0]} đỉnh, {tong[1]} tam giác")
     for e, m in (("trung", "khung đòn trúng (tát / húc)"), ("phun", "há mồm, bắt đầu phun lá (VFX)"), ("het_phun", "hết phun"),
-                 ("phinh", "phình to xong"), ("dap", "đáp đất"), ("cham_dat", "rơi chạm đất"), ("vo_bung", "tay vỗ vào bụng")):
+                 ("phinh", "phình to xong"), ("dap", "đáp đất"), ("cham_dat", "rơi chạm đất"), ("vo_bung", "tay vỗ vào bụng"),
+                 ("gam", "reo há mồm (thắng)")):
         sk.su_kien(e, m)
     return sk, dict(scan=scan, IB=IB, ten=ten, slots=[s["name"] for s in I["slots"]], than=than, chuoi=chuoi_, bong=bong_)
 
@@ -427,6 +451,20 @@ def lam_clip(sk, info):
         bay, _ = noi(kr["bay"], x)
         if abs(bay[0]) > 1e-4 or abs(bay[1]) > 1e-4:
             P.move("move", float(bay[0]) * KG, float(bay[1]) * KG)
+        if "la" in kr:                                   # lá bung xoè / héo rũ (chỉ clip thắng / thua khác 0)
+            la = float(noi(kr["la"], x)[0])
+            if abs(la) > 1e-4:
+                bang = LA_XOE if la > 0 else LA_RU
+                for n_, gs in bang.items():
+                    if n_ not in info["chuoi"]:                  # một xương lẻ (toc_goc: cúi / ngửa cả vương miện)
+                        P.rot(n_, abs(la) * gs)
+                        continue
+                    for b_, g_ in zip(info["chuoi"][n_], gs):
+                        if g_:
+                            P.rot(b_, abs(la) * g_)
+                if HOA_NO and "hoa" in info["chuoi"]:
+                    k_ = 1.0 + HOA_NO * la if la > 0 else 1.0 + 0.4 * HOA_NO * la
+                    P.scale(info["chuoi"]["hoa"][1], k_, k_)
         m, _ = noi(kr["mieng"], x)
         m = float(m)
         P.alpha["mieng"] = min(1.0, m * 4.0)
@@ -441,6 +479,10 @@ def lam_clip(sk, info):
                    (5.0 * cua * (math.cos(2 * math.pi * tau / ck + 1.3 * i) - math.cos(1.3 * i))) if lap else 4.0 * cua * math.sin(2 * math.pi * tau / ck + 1.3 * i))
 
     mem = lambda: [Nay({n_: v_[4] for n_, v_ in MO.items()})] + [LoXo(info["chuoi"][n_], k=k_, damp=0.6, maxang=m_) for n_, (k_, m_) in LO_XO.items()]   # noqa: E731
+    # thắng / thua: mỡ bụng lệch ít hơn, tắt nhanh hơn (cú nhảy đáp mạnh ba lần liền: mỡ trễ đủ 15 đơn vị thì hạt giống / bong bóng thò
+    # ra ngoài mép đáy bụng lúc nảy lại); nhịp rung bụng đã có ở tầng điều khiển (lac_bung)
+    mem_tt = lambda: [Nay({n_: v_[4] * 0.3 for n_, v_ in MO.items()}, zeta=0.35)] + [LoXo(info["chuoi"][n_], k=k_, damp=0.6, maxang=m_)   # noqa: E731
+                                                                                for n_, (k_, m_) in LO_XO.items()]
     out = []
     for ten_, goc, lap in CLIPS:
         dur = CD[goc][0]
@@ -460,7 +502,8 @@ def lam_clip(sk, info):
                     P.alpha[sl] = a * P.alpha.get(sl, 1.0)
             out.append(Clip(ten_, dur, fn, ev=ev, mem=mem()))
         else:
-            out.append(Clip(ten_, dur, (lambda t, P, goc=goc, lap=lap: dat_dang(P, goc, t, lap)), loop=lap, ev=ev, mem=mem()))
+            out.append(Clip(ten_, dur, (lambda t, P, goc=goc, lap=lap: dat_dang(P, goc, t, lap)), loop=lap, ev=ev,
+                            mem=mem_tt() if ten_ in ("win", "lose") else mem()))
     return out, dat_dang, CD, KR, noi
 
 
@@ -506,7 +549,7 @@ def main(a):
         # lên, vừa bay vừa mờ (khung sticker chỉ cao thêm ~0,8 chiều cao nên mờ hẳn trước khi chạm mép); nghỉ một nhịp trống; dạng
         # sau RƠI từ trên xuống bằng đúng clip appear của nó (bẹp, nảy, rung, mở mắt), khung cuối = khung 0 idle dạng sau.
         subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "nhe"], env=dict(os.environ, TL_DANG=str(TL.K + 1), TL_NHE="1"), check=True)
-        N2 = pickle.load(open(os.path.join(HERE, "inbox", f"tinh_linh_{TL.K + 1}", "rig", "_nhe.pkl"), "rb"))
+        N2 = pickle.load(open(os.path.join(thu_muc_rig(TL.K + 1), "_nhe.pkl"), "rb"))
         sk2, idle2, kg2 = N2["sk"], N2["idle0"], N2["kg"]
         ti = cao / N2["cao"]
         M = tienhoa.gop(sk, sk2)
@@ -586,8 +629,34 @@ def main(a):
         _, _, s_ev = tienhoa.lech_cuoi(M, hoat.nuong(M, ev), sk2, idle2, ti)
         noi["evolve"] = s_ev + f" (dạng sau co {ti:.3f} trong rig gộp)"
         print("  evolve:", noi["evolve"])
-    xuat.xuat_het(M, clips, RA, TEN, TIEU_DE, dang=TL.K, so_dang=SO_DANG, dung_yen=("cast",), lao=("skill",),
+    # win lặp mà hai đầu phải TRÙNG khung 0 idle: phần động học đã trùng (tầng điều khiển), hoà phần lò xo (mỡ bụng, lá) hai đầu
+    fr0 = {}
+    if any(c.ten == "win" for c in clips):
+        fr0["idle"] = hoat.nuong(M, next(c for c in clips if c.ten == "idle"))
+        fw = hoat.nuong(M, next(c for c in clips if c.ten == "win"))
+        khop_dau(fw, fr0["idle"][0], 0.2)
+        hoat.khop_cuoi(fw, fr0["idle"][0], 0.2)
+        fr0["win"] = fw
+    xuat.xuat_het(M, clips, RA, TEN, TIEU_DE, frames=fr0, dang=TL.K, so_dang=SO_DANG, dung_yen=("cast",), lao=("skill",),
                   cao=cao, ma_goc=None, tol={"rotate": 0.05, "translate": 0.12, "scale": 0.001}, khop_idle=0.2, noi_them=noi)
+
+
+def khop_dau(frames, dich, giay=0.2, fps=30):
+    """như hoat.khop_cuoi nhưng ở đầu clip lặp: khung 0 = dich, `giay` đầu hoà dần từ dich sang clip (lò xo lúc vào clip)."""
+    m = max(1, min(len(frames) - 1, int(round(giay * fps))))
+    for j in range(m):
+        P = frames[j]
+        w = 1 - hoat.ease(j / m)
+        for b in set(P.t) | set(dich.t):
+            pa, pb = P._g(b), list(dich.t.get(b, khung.ZERO))
+            pb[2] += 360.0 * round((pa[2] - pb[2]) / 360.0)
+            for q in range(5):
+                pa[q] = pa[q] * (1 - w) + pb[q] * w
+        for s in set(dich.alpha) | set(P.alpha):
+            P.alpha[s] = P.alpha.get(s, 1.0) * (1 - w) + dich.alpha.get(s, P.alpha.get(s, 1.0)) * w
+        if j == 0:
+            P.att.clear()
+            P.att.update(dich.att)
 
 
 if __name__ == "__main__":

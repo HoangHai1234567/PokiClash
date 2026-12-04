@@ -12,6 +12,9 @@
 // `sanh` ở đáy màn là QUẦY CƯỢC (tấm quầy gỗ mái sọc cắt 9 mảnh: vé lượt hôm nay, điểm cúp tuần, bảng trả thưởng, 4 đồng chip mức cược,
 // nút Đặt cược / dải băng nhắc chạm chọn; ẩn khi đua), nút Cổ vũ, `ket_qua` (huy hiệu, hạng, thưởng, bảng xếp hạng, Đua tiếp / Xong).
 // Mỗi con ở vạch có vùng chạm `cham` (RaceTap) để chọn con đặt cược.
+// Bản 2026-12-04 (người dùng: "text màn này khó nhìn, khó hiểu, UI/UX không hợp lý"): chữ trên quầy nằm trên ô tối, chữ sáng viền
+// mực; hàng 1 vé lượt + "3/5" | cúp + thanh điểm tuần; hàng 2 bảng thưởng ghi số bi nhận về (tem Lễ Hội ở góc); hàng 3 chip; nút Đặt
+// cược luôn ở đáy (bỏ dải băng nhắc). Thanh đường hôm nay chỉ còn bản đồ nhỏ (không chữ), biển cổng chặng là icon hệ.
 // Cờ Temp/casino_race_build.flag (dựng), Temp/casino_race_tour.flag (vào Play, đua một lượt tự cổ vũ, chụp Temp/PokiShots/casino_dua/).
 using System.Collections;
 using System.Collections.Generic;
@@ -351,6 +354,11 @@ namespace PokiClash.EditorTools
                         At(g.sign.rectTransform, TopMid, new Vector2(0, -ss.x * 0.5f), new Vector2(ss.x * 0.9f, 44), Mid);
                         g.sign.textWrappingMode = TextWrappingModes.NoWrap;
                         g.sign.enableAutoSizing = true; g.sign.fontSizeMin = 14; g.sign.fontSizeMax = 30;
+                        // icon hệ trên mặt biển (RaceStadium.SetTrack gán theo chặng; chữ tên hệ chỉ dùng khi thiếu icon)
+                        g.signIcon = Img(face.transform, "icon", null, Color.white);
+                        g.signIcon.preserveAspect = true;
+                        At(g.signIcon.rectTransform, Mid, Vector2.zero, new Vector2(ss.x * 0.56f, ss.x * 0.56f), Mid);
+                        g.signIcon.enabled = false;
                     }
                     var pf = Img(g.far, "cot", pole, Color.white);
                     var ps = pole.rect.size * 0.8f;
@@ -556,21 +564,18 @@ namespace PokiClash.EditorTools
                 var inner = new Rect(art.boardInner.x * bk, art.boardInner.y * bk, art.boardInner.width * bk, art.boardInner.height * bk);
                 var boardFace = Portrait(kit, board.transform, "dan_dau", 96);
                 TL(boardFace.Rect, inner.x + 56, inner.yMax + 2, new Vector2(96f * HeroArt.W / HeroArt.H, 96), Foot);
-                var talk = Txt(board.transform, "tuong_thuat", 28, Theme.Hex("#f6f1e1"));
-                TL(talk.rectTransform, inner.x + 112, inner.y + 4, new Vector2(inner.width - 124, inner.height - 8), new Vector2(0, 1));
-                talk.alignment = TextAlignmentOptions.MidlineLeft;
-                talk.enableAutoSizing = true; talk.fontSizeMin = 16; talk.fontSizeMax = 28;
+                var talk = Txt(board.transform, "tuong_thuat", 34, Theme.Hex("#f6f1e1"));
+                TL(talk.rectTransform, inner.x + 12, inner.y + 4, new Vector2(inner.width - 24, inner.height - 8), new Vector2(0, 1));
+                talk.alignment = TextAlignmentOptions.Center;
+                talk.enableAutoSizing = true; talk.fontSizeMin = 18; talk.fontSizeMax = 34;
                 var strip = Img(hud, "duong_hom_nay", Sketch.PanelThin, paper, false, true);
                 At(strip.rectTransform, TopMid, new Vector2(0, -(SceneRoot.BarHeight + 2)), new Vector2(1048, 54), TopMid);
-                var track = Txt(strip.transform, "duong", 24, Theme.BlueD);
-                At(track.rectTransform, new Vector2(0, 0.5f), new Vector2(20, 0), new Vector2(190, 40), new Vector2(0, 0.5f));
-                track.alignment = TextAlignmentOptions.MidlineLeft;
-                track.enableAutoSizing = true; track.fontSizeMin = 14; track.fontSizeMax = 24;
-                track.textWrappingMode = TextWrappingModes.NoWrap;
+                // lúc đua: bản đồ nhỏ (3 chặng tô màu hệ, mỗi tướng một chấm, cờ đích); không chữ (hệ của chặng không đổi kết quả)
+                TextMeshProUGUI track = null;
                 var map = N(strip.transform, "ban_do");
-                At(map, new Vector2(0, 0.5f), new Vector2(218, 2), new Vector2(756, 30), new Vector2(0, 0.5f));
+                At(map, new Vector2(0, 0.5f), new Vector2(30, 2), new Vector2(1048 - 30 - 84, 30), new Vector2(0, 0.5f));
                 var segs = new Image[3];
-                var segNames = new TextMeshProUGUI[3];
+                var segNames = new TextMeshProUGUI[0];
                 for (int i = 0; i < 3; i++)
                 {
                     var sg = Img(map, "chang_" + i, null, Color.white);
@@ -579,8 +584,6 @@ namespace PokiClash.EditorTools
                     sg.rectTransform.offsetMin = new Vector2(2, 0);
                     sg.rectTransform.offsetMax = new Vector2(-2, 0);
                     segs[i] = sg;
-                    segNames[i] = Txt(sg.transform, "ten", 20, Theme.Ink);
-                    HomeSceneMenu.Fill(segNames[i].rectTransform);
                 }
                 var mapFlag = Img(strip.transform, "co_dich", art["co_caro"], Color.white);
                 At(mapFlag.rectTransform, new Vector2(1, 0.5f), new Vector2(-16, 0), new Vector2(46, 31), new Vector2(1, 0.5f));
@@ -606,7 +609,7 @@ namespace PokiClash.EditorTools
                 big.gameObject.SetActive(false);
 
                 // quầy cược ở đáy màn (ẩn khi đua): tấm quầy gỗ mái sọc, từ trên xuống: vé lượt hôm nay + điểm cúp tuần, bảng trả thưởng,
-                // 4 đồng chip mức cược, nút Đặt cược (chưa chọn con nào thì chỗ đó là dải băng nhắc chạm chọn)
+                // 4 đồng chip mức cược, nút Đặt cược (luôn ở đó; chưa chọn con nào thì mờ)
                 var lobby = HomeSceneMenu.Fill(N(page, "sanh"));
                 var bottom = new Vector2(0.5f, 0);
                 // Lão Mực đứng sau quầy (rig dùng chung với lều Đêm Bài): lớp thân vẽ SAU tấm quầy, lớp tay vẽ TRÊN tấm quầy (hai tay tì mép
@@ -629,40 +632,80 @@ namespace PokiClash.EditorTools
                 if (!dealerFile) Debug.LogWarning("[Đảo Casino] Thiếu rig Lão Mực " + DealerRigPath + ": quầy cược không có chủ quầy.");
                 dealer.Setup(dealerFile, dealerBack, dealerFront, DealerScale);
                 RectTransform InBooth(RectTransform rt, float x, float y, Vector2 size, Vector2 pivot) => TL(rt, x, y, size, pivot);
-                // hàng 1: vé lượt hôm nay (trái), điểm cúp tuần (phải)
-                var playsLabel = Txt(booth.transform, "luot", 26, Theme.Ink);
-                InBooth(playsLabel.rectTransform, 74, 162, new Vector2(190, 44), new Vector2(0, 0.5f));
-                playsLabel.alignment = TextAlignmentOptions.MidlineLeft;
-                playsLabel.textWrappingMode = TextWrappingModes.NoWrap;
-                playsLabel.enableAutoSizing = true; playsLabel.fontSizeMin = 16; playsLabel.fontSizeMax = 26;
-                playsLabel.text = Loc.T("Lượt hôm nay");
+                // Chữ trên quầy nằm trên ô tối (ván gỗ có vân, chữ đậm màu mực nhỏ đặt thẳng lên gỗ khó đọc): chữ sáng viền mực
+                var lib = Load<ArtLibrary>();
+                var plateC = new Color(0.2f, 0.13f, 0.08f, 0.9f);
+                var cream = Theme.Hex("#fff4d6");
+                Image Plate(string n, float x, float y, float w, float h, bool ray = false)
+                {
+                    var pl = Img(booth.transform, n, Sketch.Pill, plateC, ray, true);
+                    InBooth(pl.rectTransform, x, y, new Vector2(w, h), new Vector2(0, 0.5f));
+                    return pl;
+                }
+                TextMeshProUGUI Light(Transform p, string n, float size, Color c, TextAlignmentOptions align)
+                {
+                    var t = Txt(p, n, size, c);
+                    t.alignment = align;
+                    t.textWrappingMode = TextWrappingModes.NoWrap;
+                    t.enableAutoSizing = true; t.fontSizeMin = 18; t.fontSizeMax = size;
+                    if (outline) t.fontSharedMaterial = outline;
+                    return t;
+                }
+                // hàng 1 trái: vé lượt hôm nay (vàng: còn, xám: đã dùng) + "3/5"
+                const float Row1 = 146, Row1H = 60;
+                var playsPlate = Plate("luot", 36, Row1, 492, Row1H);
                 var tickets = new Image[5];
                 var ticketSp = art["ve"];
                 for (int i = 0; i < tickets.Length; i++)
                 {
-                    tickets[i] = Img(booth.transform, "ve_" + i, ticketSp, Color.white);
-                    InBooth(tickets[i].rectTransform, 306 + i * 78, 162, ticketSp.rect.size * 0.5f, Mid);
+                    tickets[i] = Img(playsPlate.transform, "ve_" + i, ticketSp, Color.white);
+                    At(tickets[i].rectTransform, new Vector2(0, 0.5f), new Vector2(52 + i * 66, 0), ticketSp.rect.size * 0.42f, Mid);
                 }
-                var info = Txt(booth.transform, "tin", 26, Theme.Ink);
-                InBooth(info.rectTransform, 1006, 162, new Vector2(320, 44), new Vector2(1, 0.5f));
-                info.alignment = TextAlignmentOptions.MidlineRight;
-                info.textWrappingMode = TextWrappingModes.NoWrap;
-                info.enableAutoSizing = true; info.fontSizeMin = 16; info.fontSizeMax = 26;
-                // hàng 2: bảng trả thưởng nhất / nhì / ba
+                var ticketCount = Light(playsPlate.transform, "so", 36, cream, TextAlignmentOptions.MidlineRight);
+                At(ticketCount.rectTransform, new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(130, 50), new Vector2(1, 0.5f));
+                // hàng 1 phải: điểm cúp tuần (cúp, thanh, "4/10"); chạm thì báo cách tích điểm
+                var weekPlate = Plate("cup_tuan", 552, Row1, 492, Row1H, true);
+                var weekTap = weekPlate.gameObject.AddComponent<RaceTap>();
+                var weekIcon = Img(weekPlate.transform, "cup", art["cup"], Color.white);
+                weekIcon.preserveAspect = true;
+                At(weekIcon.rectTransform, new Vector2(0, 0.5f), new Vector2(42, 2), new Vector2(54, 54), Mid);
+                var weekTrack = Img(weekPlate.transform, "thanh", Sketch.Pill, new Color(1, 1, 1, 0.18f), false, true);
+                At(weekTrack.rectTransform, new Vector2(0, 0.5f), new Vector2(84, 0), new Vector2(250, 24), new Vector2(0, 0.5f));
+                var weekFillImg = Img(weekTrack.transform, "day", Sketch.Pill, Theme.Yellow, false, true);
+                var weekFill = HomeSceneMenu.Fill(weekFillImg.rectTransform);
+                weekFill.anchorMax = new Vector2(0.4f, 1);
+                var info = Light(weekPlate.transform, "tin", 36, cream, TextAlignmentOptions.MidlineRight);
+                At(info.rectTransform, new Vector2(1, 0.5f), new Vector2(-22, 0), new Vector2(130, 50), new Vector2(1, 0.5f));
+                // hàng 2: bảng thưởng: huy hiệu hạng + bi + số bi nhận về theo mức cược đang chọn (RaceScene điền)
+                const float Row2 = 226, Row2H = 74;
+                var payPlate = Plate("thuong", 36, Row2, 1008, Row2H);
                 var legend = new TextMeshProUGUI[3];
                 var legendIcons = new[] { art["cup"], art["no_bac"], art["no_dong"] };
+                var ballSp = lib ? lib.Icon("ball") : null;
                 for (int i = 0; i < 3; i++)
                 {
-                    float cx = 200 + i * 340;
-                    var icon = Img(booth.transform, "thuong_" + i, legendIcons[i], Color.white);
+                    float cx = 1008f * (i + 0.5f) / 3;
+                    var icon = Img(payPlate.transform, "hang_" + i, legendIcons[i], Color.white);
                     icon.preserveAspect = true;
-                    InBooth(icon.rectTransform, cx - 92, 226, new Vector2(56, 56), Mid);
-                    legend[i] = Txt(booth.transform, "tra_" + i, 30, Theme.Ink);
-                    InBooth(legend[i].rectTransform, cx - 56, 226, new Vector2(230, 48), new Vector2(0, 0.5f));
-                    legend[i].alignment = TextAlignmentOptions.MidlineLeft;
-                    legend[i].textWrappingMode = TextWrappingModes.NoWrap;
-                    legend[i].enableAutoSizing = true; legend[i].fontSizeMin = 16; legend[i].fontSizeMax = 30;
+                    At(icon.rectTransform, new Vector2(0, 0.5f), new Vector2(cx - 96, 2), new Vector2(60, 60), Mid);
+                    var ball = Img(payPlate.transform, "bi_" + i, ballSp, Color.white);
+                    ball.preserveAspect = true;
+                    At(ball.rectTransform, new Vector2(0, 0.5f), new Vector2(cx - 44, 0), new Vector2(38, 38), Mid);
+                    legend[i] = Light(payPlate.transform, "tra_" + i, 42, i == 0 ? Theme.Yellow : cream, TextAlignmentOptions.MidlineLeft);
+                    At(legend[i].rectTransform, new Vector2(0, 0.5f), new Vector2(cx - 20, 0), new Vector2(150, 56), new Vector2(0, 0.5f));
+                    if (i > 0)
+                    {
+                        var sep = Img(payPlate.transform, "vach_" + i, null, new Color(1, 1, 1, 0.16f));
+                        At(sep.rectTransform, new Vector2(0, 0.5f), new Vector2(1008f * i / 3, 0), new Vector2(3, 46), Mid);
+                    }
                 }
+                // tem Lễ Hội Đua (chỉ hiện khi có), dán lệch ở góc trái trên bảng thưởng
+                var festImg = Img(booth.transform, "le_hoi", Sketch.Pill, Theme.Orange, false, true);
+                InBooth(festImg.rectTransform, 52, Row2 - Row2H / 2 - 8, new Vector2(200, 42), new Vector2(0, 0.5f));
+                festImg.rectTransform.localEulerAngles = new Vector3(0, 0, 4);
+                var festText = Light(festImg.transform, "chu", 26, Color.white, TextAlignmentOptions.Center);
+                HomeSceneMenu.Fill(festText.rectTransform);
+                festImg.gameObject.SetActive(false);
                 // hàng 3: 4 đồng chip mức cược; vòng sáng quanh chip đang chọn (RaceScene dời sang chip được chọn)
                 var chips = new RaceTap[4];
                 var chipTexts = new TextMeshProUGUI[4];
@@ -670,28 +713,21 @@ namespace PokiClash.EditorTools
                 {
                     var csp = art["chip_" + i];
                     var chip = Img(booth.transform, "chip_" + i, csp, Color.white, true);
-                    InBooth(chip.rectTransform, 150 + i * 260, 318, new Vector2(112, 112), Mid);
+                    InBooth(chip.rectTransform, 150 + i * 260, 316, new Vector2(106, 106), Mid);
                     chips[i] = chip.gameObject.AddComponent<RaceTap>();
-                    chipTexts[i] = Txt(chip.transform, "so", 30, Theme.Ink);
+                    chipTexts[i] = Txt(chip.transform, "so", 32, Theme.Ink);
                     HomeSceneMenu.Fill(chipTexts[i].rectTransform);
                     chipTexts[i].textWrappingMode = TextWrappingModes.NoWrap;
-                    chipTexts[i].enableAutoSizing = true; chipTexts[i].fontSizeMin = 16; chipTexts[i].fontSizeMax = 30;
+                    chipTexts[i].enableAutoSizing = true; chipTexts[i].fontSizeMin = 16; chipTexts[i].fontSizeMax = 32;
                 }
-                var chipRing = Img(chips[0].transform, "dang_chon", Sketch.Ring, Theme.Yellow);
-                At(chipRing.rectTransform, Mid, Vector2.zero, new Vector2(140, 140), Mid);
+                // vòng tròn vàng ôm mép chip đang chọn (Ring360 tròn; Ring là khung bo góc 9 mảnh, kéo vuông thành ô vàng sau chip)
+                var chipRing = Img(chips[0].transform, "dang_chon", Sketch.Ring360 ? Sketch.Ring360 : Sketch.Ring, Theme.Yellow);
+                At(chipRing.rectTransform, Mid, Vector2.zero, new Vector2(132, 132), Mid);
                 chipRing.transform.SetAsFirstSibling();
-                // hàng 4: nút Đặt cược; chưa chạm chọn con nào thì hiện dải băng nhắc
-                var ribbonSp = art["bang_ron"];
-                var ribbon = Img(lobby, "nhac", ribbonSp, Color.white, false, true);
-                ribbon.pixelsPerUnitMultiplier = ribbonSp.rect.height / 84f;
-                At(ribbon.rectTransform, bottom, new Vector2(0, 58), new Vector2(760, 84), bottom);
-                var hero = Txt(ribbon.transform, "chu", 28, Theme.Paper);
-                HomeSceneMenu.Fill(hero.rectTransform).offsetMin = new Vector2(70, 0);
-                hero.rectTransform.offsetMax = new Vector2(-70, 0);
-                hero.textWrappingMode = TextWrappingModes.NoWrap;
-                hero.enableAutoSizing = true; hero.fontSizeMin = 16; hero.fontSizeMax = 28;
-                var go = HomeSceneMenu.Button(assets, lobby, "dua", Loc.T("Đặt cược"), BtnColor.Green, new Vector2(640, 112));
-                At((RectTransform)go.transform, bottom, new Vector2(0, 44), new Vector2(640, 112), bottom);
+                // hàng 4: nút Đặt cược luôn ở đó (chưa chọn con nào: mờ, "Chọn 1 tướng"); lời nhắc chạm chọn chỉ còn trên bảng treo
+                TextMeshProUGUI hero = null;
+                var go = HomeSceneMenu.Button(assets, lobby, "dua", Loc.T("Đặt cược"), BtnColor.Green, new Vector2(620, 108));
+                At((RectTransform)go.transform, bottom, new Vector2(0, 40), new Vector2(620, 108), bottom);
                 // Nhận quà tuần: nổi ngay trên mép phải quầy khi đủ điểm
                 var claim = HomeSceneMenu.Button(assets, lobby, "nhan_tuan", Loc.T("Nhận quà tuần"), BtnColor.Yellow, new Vector2(340, 80));
                 At((RectTransform)claim.transform, Vector2.zero, new Vector2(24, BoothH + 10), new Vector2(340, 80), Vector2.zero); // mép trái: mép phải là chỗ Lão Mực
@@ -738,6 +774,8 @@ namespace PokiClash.EditorTools
                     cheerText, res.gameObject, rTitle, rInfo, rRows, again, done, lobby.gameObject, hud.gameObject, cer.gameObject,
                     rise, podDim, podSlots, resIcon, new[] { art["cup"], art["no_bac"], art["no_dong"] }, chips, chipTexts, chipRing.rectTransform,
                     legend, tickets, art["ve"], art["ve_het"], trackTap, dealer);
+                scene.SetupBooth(ticketCount, weekFill, weekTap, festImg.gameObject, festText, strip.gameObject);
+                DarkScreensMenu.Race(root); // quầy cược, bảng kết quả tông tối như popup cửa hàng (2026-12-04)
                 PrefabUtility.SaveAsPrefabAsset(root, ScreenPath);
             }
             finally

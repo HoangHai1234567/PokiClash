@@ -6,6 +6,7 @@
 //   không chờ giữ (OnBrushStart từ chỗ nhấn tới chỗ ngón, OnBrushMove, OnBrushEnd). Kéo bản đồ bằng hai ngón (chuột phải / giữa trên máy):
 //   ngón thứ hai chạm giữa nét thì nét dừng (OnBrushCancel; nét còn non dưới BrushUndo giây thì trả lại các ô vừa tô, vì người chơi
 //   định đặt hai ngón), ngón đầu nhập vào LandView để chụm / kéo cùng ngón kia.
+// - Bắt đầu kéo / chụm bản đồ: OnPan (HomeScene tắt vòng nút của vật đang chọn, người dùng 2026-12-04: "khi drag thì tắt phần Ui vừa click").
 // - Còn lại (kéo bản đồ, chụm hai ngón): chuyển nguyên sự kiện cho LandView ở lớp cha. Mặt đất bắt IDragHandler nên EventSystem gửi kéo
 //   tới đây trước; không chuyển thì bản đồ hết kéo được.
 using System;
@@ -23,6 +24,7 @@ namespace PokiClash
         public Func<Vector2, bool> OnHold;
         public Action<Vector2> OnGrabMove;
         public Action<Vector2> OnGrabEnd;
+        public Action OnPan;
         public GameObject pass; // LandView
 
         public const float BrushUndo = 0.3f;
@@ -59,7 +61,11 @@ namespace PokiClash
             {
                 // ngón thứ hai: để LandView chụm; huỷ giữ-nhấc của ngón đầu (quét Nhà 2026-11-28: một ngón đặt trên công trình, ngón kia
                 // kéo bản đồ thì sau 0,45 giây công trình bị nhấc, bản đồ khựng)
-                if (!grab) held = true;
+                if (!grab)
+                {
+                    held = true;
+                    OnPan?.Invoke(); // hai ngón: chụm / kéo bản đồ
+                }
                 // chế độ cọ: hai ngón là kéo bản đồ, ngón đầu thôi tô (chưa kéo thì nhấc tay cũng không lát ô)
                 if (stroke) Handover();
                 else if (brush)
@@ -153,6 +159,7 @@ namespace PokiClash
                 return;
             }
             if (down != null && e.pointerId == down.pointerId) panned = true;
+            OnPan?.Invoke();
             if (pass) ExecuteEvents.Execute(pass, e, ExecuteEvents.beginDragHandler);
         }
 

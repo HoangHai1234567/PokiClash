@@ -173,6 +173,172 @@ namespace PokiClash.EditorTools
             return true;
         }
 
+        // ---------------- bản 3 (người dùng 2026-12-04: "gen lại hết tất cả những icon này, ảnh xấu, số lượng không rõ và không cần chữ
+        // common/rare ... gen lại cả khung viền") ----------------
+        // Ảnh vẽ tay ArtGen/Pachinko/v5 (tờ o_thuong_v5, cắt bằng v5/cat_v5.py): viền trắng tô màu độ hiếm, khung quý có sao góc, viên số
+        // xanh than, vòng huy hiệu. Cây sau khi chạy (trong "khung", ảnh của khung tắt): giay (nền màu độ hiếm nhạt) → o_tranh (RectMask2D,
+        // ArtW × ArtH, trên cùng: khung_tuong, hinh) + vach (viên số, đáy) → so; vien (viền tô màu, đè mép giấy); goc; huy_hieu (góc trên trái:
+        // mặt nạ tròn + vòng vẽ tay). Chạy lại được; gọi Layout (bản 2) trước để cây đủ mảnh.
+        const string KitDir = "Assets/03 Art/Kit/OThuong/";
+        const float PaperInset = 13, PlateW = 116, PlateH = 33, PlateY = 3, RingD = 52, RingMaskR = 20.5f;
+        static readonly Vector2 RingAt = new Vector2(12, -12);
+
+        [MenuItem("PokiClash/Prefab/Hộp thoại và màn/Ô thưởng bản 3: khung vẽ tay, tranh thẻ, số to", priority = 67)]
+        static void BuildV3()
+        {
+            var guids = AssetDatabase.FindAssets("t:UiAssets");
+            if (guids.Length == 0) { Debug.LogError("[Ô thưởng] Không thấy UiAssets"); return; }
+            Theme.Init(AssetDatabase.LoadAssetAtPath<UiAssets>(AssetDatabase.GUIDToAssetPath(guids[0])));
+            var root = PrefabUtility.LoadPrefabContents(TilePath);
+            try
+            {
+                // bản 2 chạy rồi (có giấy lót) thì không chạy lại: Layout dựng "khung_tuong" ngay dưới giấy, bản 3 đã dời nó vào ô tranh
+                var fr = Find(root.transform, "khung");
+                if ((!fr || !fr.Find("giay")) && !Layout(root)) return;
+                if (!LayoutV3(root)) return;
+                PrefabUtility.SaveAsPrefabAsset(root, TilePath);
+                Debug.Log("[Ô thưởng] Đã sửa " + TilePath + " sang bản 3 (khung vẽ tay tô màu độ hiếm, ô tranh, viên số to, không chữ độ hiếm).");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        static Sprite Kit(string name)
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>(KitDir + name + ".png");
+            if (!s) Debug.LogError("[Ô thưởng] Thiếu ảnh " + KitDir + name + ".png (py -3 -I ArtGen/Pachinko/v5/cat_v5.py)");
+            return s;
+        }
+
+        public static bool LayoutV3(GameObject root)
+        {
+            var tile = root.GetComponent<RewardTile>();
+            var frame = Find(root.transform, "khung")?.GetComponent<Image>();
+            var paper = frame ? frame.transform.Find("giay")?.GetComponent<Image>() : null;
+            var heroBox = paper ? Find(paper.transform, "khung_tuong") as RectTransform : null;
+            var icon = Find(root.transform, "hinh")?.GetComponent<Image>();
+            var hero = Find(root.transform, "tuong")?.GetComponent<HeroPortrait>();
+            var owner = Find(root.transform, "chu_the")?.GetComponent<HeroPortrait>();
+            var corner = Find(root.transform, "goc")?.GetComponent<Image>();
+            var strip = paper ? Find(paper.transform, "vach")?.GetComponent<Image>() : null;
+            var count = Find(root.transform, "so")?.GetComponent<TextMeshProUGUI>();
+            var band = frame ? Find(frame.transform, "dai")?.GetComponent<Image>() : null;
+            var bandText = band ? band.transform.Find("chu")?.GetComponent<TextMeshProUGUI>() : null;
+            var badge = frame ? frame.transform.Find("huy_hieu") as RectTransform : null;
+            var mask = badge ? badge.Find("mat_na") : null;
+            var face = mask ? mask.Find("mat_chu")?.GetComponent<Image>() : null;
+            var tagBg = root.transform.Find("nhan")?.GetComponent<Image>();
+            var tag = tagBg ? tagBg.transform.Find("chu")?.GetComponent<TextMeshProUGUI>() : null;
+            var caption = root.transform.Find("ten")?.GetComponent<TextMeshProUGUI>();
+            Sprite rimS = Kit("ot_khung"), rimQ = Kit("ot_khung_quy"), plateS = Kit("ot_vien_so"), ringS = Kit("ot_vong");
+            if (!tile || !frame || !paper || !heroBox || !icon || !hero || !owner || !corner || !strip || !count || !band || !bandText || !badge
+                || !mask || !face || !tagBg || !tag || !caption || !rimS || !plateS || !ringS)
+            {
+                Debug.LogError("[Ô thưởng] Bản 3: thiếu mảnh bản 2 trong " + TilePath + " hoặc thiếu ảnh Kit/OThuong");
+                return false;
+            }
+
+            // khung: ảnh của khung tắt (viền vẽ tay "vien" thay), giấy lùi vào dưới mép viền
+            frame.enabled = false;
+            paper.sprite = null;
+            paper.type = Image.Type.Simple;
+            paper.color = Theme.CardFill;
+            paper.rectTransform.Stretch(PaperInset, PaperInset, PaperInset, PaperInset);
+
+            // ô tranh trên cùng của giấy, cắt tranh theo khung chữ nhật (góc giấy khuất dưới góc bo của viền)
+            var art = Child(paper.transform, "o_tranh", typeof(RectMask2D));
+            art.anchorMin = new Vector2(0, 1);
+            art.anchorMax = new Vector2(1, 1);
+            art.pivot = new Vector2(0.5f, 1);
+            art.anchoredPosition = Vector2.zero;
+            art.sizeDelta = new Vector2(0, RewardTile.ArtH);
+            art.SetSiblingIndex(0);
+            heroBox.SetParent(art, false);
+            heroBox.Stretch(2, 2, 2, 2);
+            icon.transform.SetParent(art, false);
+            var ir = icon.rectTransform;
+            ir.anchorMin = Vector2.zero;
+            ir.anchorMax = Vector2.one;
+            ir.pivot = new Vector2(0.5f, 0.5f);
+            ir.offsetMin = new Vector2(12, 6);
+            ir.offsetMax = new Vector2(-12, -6);
+            icon.preserveAspect = true;
+            icon.transform.SetAsLastSibling();
+
+            // viên số xanh than ở đáy giấy, đè mép dưới ô tranh; số to chữ kem viền mực
+            strip.sprite = plateS;
+            strip.type = Image.Type.Simple;
+            strip.preserveAspect = false;
+            strip.color = Color.white;
+            strip.rectTransform.Place(new Vector2(0.5f, 0), new Vector2(0, PlateY), new Vector2(PlateW, PlateH), new Vector2(0.5f, 0));
+            strip.transform.SetAsLastSibling();
+            count.transform.SetParent(strip.transform, false);
+            count.rectTransform.Stretch(12, 1, 12, 3);
+            count.alignment = TextAlignmentOptions.Center;
+            count.color = Theme.Hex("#fff3c4");
+            count.enableAutoSizing = true;
+            count.fontSizeMin = 18;
+            count.fontSizeMax = 30;
+            count.fontSize = 30;
+            count.textWrappingMode = TextWrappingModes.NoWrap;
+            count.overflowMode = TextOverflowModes.Overflow;
+            var cm = Theme.Outlined(count.font, 0.3f);
+            if (cm) count.fontSharedMaterial = cm;
+
+            // viền vẽ tay trắng (RewardTile tô màu độ hiếm), đè lên mép giấy
+            var rim = Child(frame.transform, "vien", typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
+            rim.sprite = rimS;
+            rim.type = Image.Type.Simple;
+            rim.preserveAspect = false;
+            rim.color = RewardTile.ItemRim;
+            rim.raycastTarget = false;
+            rim.rectTransform.Stretch();
+            rim.transform.SetSiblingIndex(paper.transform.GetSiblingIndex() + 1);
+
+            // icon góc (mảnh, vương miện): góc trên phải, đè viền
+            corner.rectTransform.Place(new Vector2(1, 1), new Vector2(-2, -2), new Vector2(40, 40), new Vector2(1, 1));
+            corner.transform.SetAsLastSibling();
+            band.gameObject.SetActive(false);
+
+            // huy hiệu tướng chủ: góc trên trái đè góc viền; mặt nạ tròn + vòng vẽ tay (bỏ hai vòng tô của bản 2)
+            badge.Place(new Vector2(0, 1), RingAt, Vector2.one * RingD, new Vector2(0.5f, 0.5f));
+            foreach (var n in new[] { "vien_muc", "vien_giay" })
+                badge.Find(n)?.gameObject.SetActive(false);
+            var mrt = (RectTransform)mask;
+            mrt.Place(new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.one * RingMaskR * 2, new Vector2(0.5f, 0.5f));
+            var poly = mask.GetComponent<PolyGraphic>();
+            if (poly)
+            {
+                var pts = new Vector2[48];
+                for (int i = 0; i < pts.Length; i++)
+                {
+                    float a = i * Mathf.PI * 2 / pts.Length;
+                    pts[i] = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * RingMaskR;
+                }
+                poly.Points = pts;
+            }
+            var ring = Child(badge, "vong", typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
+            ring.sprite = ringS;
+            ring.color = Theme.Hex("#f3dfb0");
+            ring.raycastTarget = false;
+            ring.rectTransform.Stretch();
+            ring.transform.SetAsLastSibling();
+            badge.SetAsLastSibling();
+            badge.gameObject.SetActive(false);
+
+            tile.Setup(new RewardTile.Parts
+            {
+                frame = frame, band = band, icon = icon, corner = corner, tagBg = tagBg, hero = hero, owner = owner,
+                bandText = bandText, count = count, tag = tag, caption = caption,
+                paper = paper, strip = strip, ownerFace = face, heroBox = heroBox, ownerBadge = badge, ownerMask = mrt,
+                rim = rim, rimNormal = rimS, rimPrecious = rimQ ? rimQ : rimS, artBox = art,
+            });
+            EditorUtility.SetDirty(tile);
+            return true;
+        }
+
         static Transform Find(Transform t, string name)
         {
             foreach (var c in t.GetComponentsInChildren<Transform>(true))

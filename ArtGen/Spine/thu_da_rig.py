@@ -768,6 +768,133 @@ def lam_clip(sk, info, cao=730.0):
                 dat_tg(P, b, p0 + dl, ang, t=t)
         dam(P, float(np.clip(1.0 - (t - (D_DIE - TAN)) / (TAN - 0.05), 0.0, 1.0)))
 
+    # ------------------------------------------------ win / lose (2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md; dựng + ghép: thu_da_tt.py)
+    # win  = (Claude) CHỒM DẬM rồi GẦM: nén lấy đà và chồm nửa thân trước (đoạn skill_01_1 0 → 0,36 của họ: chân trước xa giơ cao), túi
+    #        họng phồng → DẬM sập xuống (cham_dat, bẹp, pha lê rung, chớp mắt) → túi họng phồng to → ngửa cổ GẦM há hàm (dáng skill_02_1 0,62:
+    #        gam, rung hai dáng, túi xẹp dần như tiếng ộp) → hất sừng lên trời + nảy bụng rời đất một cái (cham_dat) → về khung 0 idle.
+    # lose = (Claude) XÌU: ngực sụp sát đất, chân co bám đất (dáng stun_01 0,5 của họ, khép hàm), cổ gục, sừng chúc xuống, túi họng xẹp,
+    #        pha lê rũ; thở dài (hít căng lên, xẹp sâu hơn dáng nền, nhắm mắt, hàm hé "hà", nấc run), khịt mũi buồn hai cái; cả vòng ở dáng xìu.
+    D_WIN, T_DAM_W, T_GAM_W, T_NAY_W = 2.40, 0.66, 1.02, 1.90
+    D_LOSE = 2.80
+    K_XIU = 0.6
+    PL_B = ("bone28", "bone27", "bone26", "bone32", "bone31", "bone29", "bone30")
+    DAU_W = {"bone13", "bone23", "bone40", "bone12", "bone24", "bone25", "bone26", "bone27", "bone28", "bone34", "bone35", "bone36",
+             "bone37", "bone38", "mieng"}                        # cổ + mọi xương con của cổ
+
+    def tron_vao(P, Q, w):
+        """P ← P·(1 − w) + Q·w từng thành phần (độ lệch so với dáng gốc)."""
+        if w <= 1e-6:
+            return
+        for b in set(P.t) | set(Q.t):
+            a_, b_ = P.t.get(b, list(khung.ZERO)), Q.t.get(b, list(khung.ZERO))
+            P.t[b] = [a_[q] + (b_[q] - a_[q]) * w for q in range(5)]
+
+    def pl_rung(P, t, cu):
+        """pha lê rung trễ (mỗi viên trễ 0,025 s) sau từng cú chạm cu = [(giờ, biên độ °)]."""
+        for t0, amp in cu:
+            for k, bn in enumerate(PL_B):
+                dt_ = t - t0 - 0.025 * k
+                if dt_ > 0:
+                    P.rot(bn, amp * math.exp(-dt_ / 0.14) * math.sin(dt_ * 2 * math.pi / 0.24))
+
+    def f_win(t, P):
+        P0 = khung.Pose()
+        f_idle(0.0, P0)                                          # khung 0 idle: đầu và cuối clip
+        P.t = {k: list(v) for k, v in P0.t.items()}
+        # 1) nén lấy đà + chồm (skill_01_1 0 → 0,36, chậm hơn của họ), giữ đỉnh, rồi DẬM sập về dáng đứng trong 2 khung
+        Q = khung.Pose()
+        dat(Q, "skill_01_1", tmap(t, [(0.0, 0.0), (0.30, 0.20, "io"), (0.52, 0.36, "out"), (0.58, 0.37)]), mat=False)
+        w = hoat.cv(t, [(0.0, 0.0), (0.12, 1.0, "io"), (0.56, 1.0), (0.60, 0.85, "in"), (T_DAM_W, 0.0, "lin")])
+        tron_vao(P, Q, w)
+        chom = hoat.cv(t, [(0.26, 0.0), (0.52, 1.0, "out"), (0.56, 1.0), (0.60, 0.85, "in"), (T_DAM_W, 0.0, "lin")])
+        P.rot("bone13", 7.0 * chom)                              # cổ ngửa thêm lúc chồm: sừng chĩa trời
+        P.scale("day", 1.0 - 0.03 * chom, 1.0 + 0.05 * chom)
+        nen = hoat.cv(t, [(0.0, 0.0), (0.16, 1.0, "io"), (0.30, 0.0, "io")])
+        P.scale("day", 1.0 + 0.04 * nen, 1.0 - 0.06 * nen)
+        # 2) chạm đất: bẹp nảy tắt dần, đầu gật theo đà
+        if t >= T_DAM_W:
+            dt_ = t - T_DAM_W
+            b = math.exp(-dt_ / 0.08) * math.cos(dt_ * 2 * math.pi / 0.26)
+            P.scale("day", 1.0 + 0.11 * b, 1.0 - 0.12 * b)
+            P.rot("bone12", -5.0 * math.exp(-dt_ / 0.10))
+        # 3) túi họng phồng to sau cú dậm, xẹp dần lúc gầm (ộp); ngực ưỡn theo
+        tui = hoat.cv(t, [(0.30, 0.0), (0.52, 0.35, "out"), (T_DAM_W, 0.25, "in"), (0.95, 1.0, "out"), (1.06, 1.0), (1.40, 0.0, "io")])
+        P.scale("bone23", 1.0 + 0.16 * tui, 1.0 + 0.26 * tui)
+        P.rot("bone3", 2.5 * hoat.cv(t, [(T_DAM_W, 0.0), (0.95, 1.0, "out"), (1.10, 0.0, "io")]))
+        # 4) GẦM: dáng skill_02_1 0,62 của họ (thân hạ, cổ chồm, đầu ngửa há hàm), cổ ngửa thêm, rung hai dáng lúc giữ
+        # thân, chân chỉ theo 15 % (ngực gần như giữ cao: đầu ngửa lên trời; dáng ngực hạ của họ làm khuỷu chân trước gần phình lún xuống
+        # đất như clip cast), cổ + đầu theo đủ
+        G = khung.Pose()
+        dat(G, "skill_02_1", 0.62, mat=False)
+        wg = hoat.cv(t, [(0.95, 0.0), (1.10, 1.0, "out"), (1.48, 1.0), (1.70, 0.0, "io")])
+        if wg > 1e-6:
+            for b in set(P.t) | set(G.t):
+                k = wg if b in DAU_W else 0.15 * wg
+                a_, b_ = P.t.get(b, list(khung.ZERO)), G.t.get(b, list(khung.ZERO))
+                P.t[b] = [a_[q] + (b_[q] - a_[q]) * k for q in range(5)]
+        P.rot("bone13", 13.0 * wg)
+        P.rot("bone12", 1.6 * hoat.rung(t, 1.10, 1.46, 2) * wg)
+        P.rot("bone13", 0.8 * hoat.rung(t, 1.11, 1.46, 2) * wg)
+        P.scale("day", 1.0 - 0.02 * wg, 1.0 + 0.04 * wg)
+        # 5) hất sừng lên trời + nảy bụng: nhún, bật rời đất, đáp T_NAY_W
+        hat = hoat.cv(t, [(1.58, 0.0), (1.74, 1.0, "out"), (1.86, 0.8), (2.20, 0.0, "io")])
+        P.rot("bone13", 13.0 * hat)
+        P.rot("bone12", 4.0 * hat)
+        nhun = hoat.cv(t, [(1.56, 0.0), (1.66, 1.0, "io"), (1.72, 0.0, "out")])
+        P.scale("day", 1.0 + 0.05 * nhun, 1.0 - 0.07 * nhun)
+        if 1.69 < t < T_NAY_W:
+            u = (t - 1.69) / (T_NAY_W - 1.69)
+            P.move("move", 0.0, 0.05 * cao * math.sin(math.pi * u))
+            gi = math.sin(math.pi * min(1.0, u * 1.6))
+            P.scale("day", 1.0 - 0.03 * gi, 1.0 + 0.05 * gi)
+        if t >= T_NAY_W:
+            dt_ = t - T_NAY_W
+            b = math.exp(-dt_ / 0.08) * math.cos(dt_ * 2 * math.pi / 0.24)
+            P.scale("day", 1.0 + 0.09 * b, 1.0 - 0.10 * b)
+        # pha lê: ngả ra sau lúc chồm (trễ), rung sau mỗi cú chạm đất, lắc lúc gầm
+        for k, bn in enumerate(PL_B):
+            P.rot(bn, 7.0 * hoat.cv(t, [(0.30 + 0.02 * k, 0.0), (0.56 + 0.02 * k, 1.0, "io"), (T_DAM_W + 0.02 * k, 0.0, "in")]))
+            P.rot(bn, 1.5 * hoat.rung(t, 1.12 + 0.01 * k, 1.46, 2) * wg)
+        pl_rung(P, t, [(T_DAM_W, 7.0), (T_NAY_W, 5.0)])
+        # mắt: chớp lúc dậm và lúc đáp
+        if T_DAM_W - 0.02 < t < T_DAM_W + 0.08 or T_NAY_W - 0.02 < t < T_NAY_W + 0.06:
+            P.alpha["eyes1"] = 1.0
+
+    def f_lose(t, P):
+        # dáng xìu của họ (stun_01 0,5: ngực sụp, chân co bám đất) lấy K_XIU phần pha với khung 0 idle: co hết thì khớp gối chân trước gần
+        # gập gắt, lộ một khe sáng giữa hai khúc chân; đầu giữ góc với cổ như idle (khép hàm, họ để hàm trễ há)
+        dat(P, "idle_01", 0.0, mat=False)
+        Q = khung.Pose()
+        dat(Q, "stun_01", 0.50, mat=False, bo=("bone12",))
+        dat(Q, "idle_01", 0.0, mat=False, chi=("bone12",))
+        tron_vao(P, Q, K_XIU)
+        P.rot("bone13", -13.0)                                   # cổ gục thêm: sừng chúc xuống
+        P.scale("day", 1.04, 0.93)
+        P.scale("bone23", 0.94, 0.88)                            # túi họng xẹp
+        for k, bn in enumerate(PL_B):                            # pha lê rũ ra sau
+            P.rot(bn, 6.0 + 1.0 * math.sin(2 * math.pi * t / D_LOSE + 0.5 * k))
+        # thở dài: h > 0 hít căng, h < 0 xẹp sâu hơn dáng nền
+        h = hoat.cv(t, [(0.40, 0.0), (1.10, 1.0, "io"), (1.28, 1.0), (2.05, -1.0, "io"), (2.40, 0.0, "io")])
+        P.rot("bone13", (7.0 if h > 0 else 5.0) * h)
+        P.rot("bone3", 3.0 * h)
+        P.scale("day", 1.0 - 0.01 * h, 1.0 + 0.035 * h)
+        P.scale("bone23", 1.0 + 0.05 * h, 1.0 + 0.08 * h)
+        for k, bn in enumerate(PL_B):
+            P.rot(bn, -3.0 * hoat.cv(t, [(0.45 + 0.03 * k, 0.0), (1.15 + 0.03 * k, 1.0, "io"), (1.33 + 0.03 * k, 1.0),
+                                         (2.10 + 0.03 * k, -0.6, "io"), (2.45 + 0.03 * k, 0.0, "io")]))
+        ha = hoat.cv(t, [(1.30, 0.0), (1.50, 1.0, "out"), (1.85, 0.7), (2.10, 0.0, "io")])
+        P.rot("bone12", 7.0 * ha)                                # hàm hé "hà" lúc thở ra
+        P.rot("bone12", 0.8 * hoat.rung(t, 1.86, 2.08, 2))       # nấc run cuối hơi thở
+        P.rot("bone13", 0.5 * hoat.rung(t, 1.87, 2.08, 2))
+        # khịt mũi buồn hai cái
+        for tk in (2.50, 2.66):
+            k_ = hoat.cv(t, [(tk - 0.04, 0.0), (tk, 1.0, "out"), (tk + 0.12, 0.0, "io")])
+            P.rot("bone12", 2.5 * k_)
+            P.rot("bone13", 1.5 * k_)
+            P.scale("bone23", 1.0 + 0.03 * k_, 1.0 + 0.05 * k_)
+        if not (0.75 < t < 1.32):                                # nhắm buồn cả vòng, chỉ mở lúc hít lên (ngước nhìn)
+            P.alpha["eyes1"] = 1.0
+
     clips = [
         Clip("appear", D_APPEAR, f_appear, ev=[(T_TOI, "cham_dat", ""), (T_BUNG_A, "bung", ""), (T_DAP_A, "cham_dat", ""),
                                                (T_DAP_A + 0.40, "gam", "")]),
@@ -779,6 +906,8 @@ def lam_clip(sk, info, cao=730.0):
                                              (T_VE, "cham_dat", ""), (T_BUNG, "bung", ""), (T_BUNG + 0.26, "cham_dat", "")], trung=T_NEN),
         Clip("hit", CD["hit_01"][0], f_hit),
         Clip("die", D_DIE, f_die, ev=[(T_LAT0, "lat", ""), (T_RUNG, "rung_pl", ""), (T_LAT1, "cham_dat", "")]),
+        Clip("win", D_WIN, f_win, loop=True, ev=[(T_DAM_W, "cham_dat", ""), (T_GAM_W, "gam", ""), (T_NAY_W, "cham_dat", "")]),
+        Clip("lose", D_LOSE, f_lose, loop=True),
     ]
     return clips
 

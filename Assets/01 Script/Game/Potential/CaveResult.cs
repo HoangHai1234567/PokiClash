@@ -28,12 +28,12 @@ namespace PokiClash
                 cw = Potential.WinCave(s, cfg, cave.day, cave.tier);
             }
             App.Save.Save();
-            App.Audio.Play(win ? "win" : "lose");
-            Haptics.Play(win ? Haptic.Win : Haptic.Lose);
+            // tiếng và rung thắng / thua do đoạn kết trên sân lo (BattleOutro, chạy trước hộp này)
             var ct = cfg.cave.tiers[cave.tier];
             var m = App.Modals.Open(resultPrefab, mandatory: true);
             m.Show(win, Loc.F("Hang · Tầng {0}: {1} · {2}", cave.tier + 1, ct.Name, Elements.Name(cave.zone)), 38,
                 Loc.F("{0} hiệp · gây {1} sát thương", b.round, b.dmgDealt[0]));
+            m.Team(team, win);
             int left = Potential.CaveLeft(s, cfg, cave.day);
             if (cw != null)
             {

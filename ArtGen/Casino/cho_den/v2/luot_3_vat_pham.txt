@@ -1,0 +1,21 @@
+IMAGES (attached as references, in this order):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\cho_den\v2\tai_ve\nen_quay_v2.png: the Black Market background (a crow smuggler opening his coat, a closed battered leather suitcase at his feet). Use its suitcase design, palette and hand-drawn crayon technique.
+
+SAVE: C:\Atomik\PokiWar\ArtGen\Casino\cho_den\v2\tai_ve\vat_pham.png (if the name exists, add _2, _3 ...). Do not edit, move or delete any other file.
+
+A sheet of separate game UI props on a TRANSPARENT background, landscape 2:1. Every prop stands alone with clear empty space around it; nothing touches or overlaps.
+
+Layout:
+- LEFT HALF (one big prop): the SAME suitcase as image 1 (battered brown leather, brass corners, patches, moon charm), now OPEN. Front view like in image 1, seen slightly from above: the lid is flipped up and stands behind the box; the inside is lined with dark purple velvet and split by a divider into two EMPTY square compartments (left and right). The brass padlock hangs open on the front. Nothing inside the compartments.
+- RIGHT HALF, a 2 x 2 grid of small props:
+  1. top-left: a blank kraft-paper price tag, horizontal rounded rectangle (about 2.6 times wider than tall), pinned at its top middle with a small brass safety pin. Plain paper, nothing written on it.
+  2. top-right: a rubber stamp mark in red ink: an empty rectangular frame with a double border, rough and slightly patchy like a real ink stamp, nothing written inside.
+  3. bottom-left: a small woven wicker fish basket with a fish tail and a fish head sticking out of the top.
+  4. bottom-right: the tail of a comic speech bubble: a cream paper triangle pointing down, dark brown ink outline on its two slanted sides only, the top side open (no line).
+
+Drawing technique exactly like image 1: hand-drawn on paper, slightly wobbly dark brown ink outlines, colored pencil and wax crayon texture, flat colors (one color per area, pencil strokes only as texture). Pretty and clean, not glossy digital.
+
+Rules:
+- Transparent background, no paper texture behind the props, no white sticker border.
+- No cast shadows, no drop shadows, no glow, no light rays.
+- NO TEXT AT ALL: no letters, no numbers, no symbols written on the tag or in the stamp.

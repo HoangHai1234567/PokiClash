@@ -496,6 +496,138 @@ def lam_clip(sk, info, cao=370.0):
         k = math.exp(-((t - T_DAT_APP - 0.03) / 0.06) ** 2)
         P.scale("move", 1 + 0.07 * k, 1 - 0.07 * k)
 
+    # ---------------------------------------------------------------- WIN / LOSE (2026-12-04, hộp kết quả trận + sân: WinLoseMotion.cs)
+    # Dựng thẳng bằng xương trên dáng idle khung 0 (không mẫu nào của họ hợp): thân / đầu / gai xoay riêng, bàn chân giữ chỗ bằng IK hai
+    # đoạn (chân con gốc là IK đã nướng: xương bàn chân là con của `bone`, đùi + cẳng con của thân). Không có hàm há được (zui_01 chỉ kéo
+    # giãn cằm, không lộ lòng miệng) nên dạng 1 KHÔNG gầm; mừng bằng nảy bật, hất mai khoe sừng, dậm chân.
+    P0 = dat_moi("idle_01", 0.0)
+    W0 = sk.the_gioi(P0)
+    CHAN = (("qianjiao_l_01", "qianjiao_l_02", "qianjiao_l_03"), ("qianjiao_r_01", "qianjiao_r_02", "qianjiao_r_03"),
+            ("houjiao_l_01", "houjiao_l_02", "houjiao_l_03"), ("st_07", "st_08", "st_09"))
+
+    def _ngon(W, cang):
+        L = sk.bones[sk.bi[cang]]["length"] or 10.0
+        return (W[cang] @ np.array([L, 0.0, 1.0]))[:2]
+
+    BAM, UON = {}, {}
+    for dui, cang, ban in CHAN:
+        BAM[ban] = np.linalg.solve(W0[ban], np.array([*_ngon(W0, cang), 1.0]))[:2]       # ngọn cẳng theo hệ xương bàn chân
+        A_, B_, C_ = W0[dui][:2, 2], W0[cang][:2, 2], _ngon(W0, cang)
+        UON[dui] = 1.0 if (C_ - A_)[0] * (B_ - A_)[1] - (C_ - A_)[1] * (B_ - A_)[0] >= 0 else -1.0
+
+    def bam_chan(P):
+        """gọi CUỐI: đùi + cẳng mỗi chân xoay cho ngọn cẳng chạm lại chỗ của nó trên xương bàn chân (bàn chân đứng yên / nhấc theo khoá)."""
+        for dui, cang, ban in CHAN:
+            W = sk.the_gioi(P)
+            dich = (W[ban] @ np.array([BAM[ban][0], BAM[ban][1], 1.0]))[:2]
+            hoat.ik_hai_doan(sk, P, dui, cang, dich, uon=UON[dui])
+
+    def dich_tg(P, b, dx, dy):
+        """dời xương b một đoạn tính theo THẾ GIỚI (dáng idle 0)."""
+        M = W0[sk.bones[sk.bi[b]]["parent"]][:2, :2]
+        lp = np.linalg.solve(M, np.array([dx, dy], float))
+        P.move(b, float(lp[0]), float(lp[1]))
+
+    def gai_ru(P, k):
+        """gai lưng ngả RA SAU, xa phương thẳng đứng (rũ); k < 0 thì dựng lên."""
+        for b, (g, dau) in GAI.items():
+            d = ((90.0 - g + 180.0) % 360.0) - 180.0
+            P.rot(b, -dau * 0.3 * d * k)
+
+    def cv(t, keys):
+        return hoat.cv(t, keys)
+
+    def bay(t, t0, t1, h):
+        if t0 < t < t1:
+            u = (t - t0) / (t1 - t0)
+            return h * 4.0 * u * (1.0 - u)
+        return 0.0
+
+    # WIN 2,4 s: nén → NẢY 1 (đáp 0,60) → nén sâu → NẢY 2 cao, hất mai khoe sừng lên trời, gai xoè (đỉnh 1,08) → ĐÁP nặng 1,30 → ưỡn ngực,
+    # mai ngẩng, gai rung lách cách; DẬM chân trước gần 1,62 rồi chân trước xa 1,84 → về idle 0 lúc 2,4 (khung đầu = khung cuối = idle 0)
+    D_WIN = 2.4
+    W_C1, W_L1, W_C2, W_L2 = 0.24, 0.60, 0.86, 1.30
+    W_D1, W_D2 = 1.62, 1.84
+    K_SY = [(0, 1), (0.22, 0.86), (0.27, 1.12, "out"), (0.40, 1.0), (0.58, 1.0), (0.63, 0.83, "out"), (0.72, 0.9), (0.83, 0.84),
+            (0.89, 1.15, "out"), (1.04, 1.0), (1.28, 1.0), (1.33, 0.78, "out"), (1.46, 1.05), (1.56, 1.0), (W_D1 - 0.01, 1.0),
+            (W_D1 + 0.03, 0.95, "out"), (W_D1 + 0.12, 1.0), (W_D2 - 0.01, 1.0), (W_D2 + 0.03, 0.95, "out"), (W_D2 + 0.12, 1.0), (D_WIN, 1.0)]
+    K_MAI = [(0, 0), (0.22, -8), (0.40, 10, "out"), (0.58, 2), (0.64, -6, "out"), (0.83, -10), (1.06, 16, "out"), (1.20, 13),
+             (1.30, 2, "in"), (1.35, -8, "out"), (1.52, 9), (1.92, 8), (2.20, 0), (D_WIN, 0)]
+    K_NGUC = [(0, 0), (1.35, 0), (1.52, 5), (1.95, 4), (2.30, 0), (D_WIN, 0)]          # ưỡn ngực (st_02) lúc khoe
+    K_NGHIENG = [(0, 0), (0.24, 0), (0.42, 5, "out"), (0.60, 0, "in"), (0.86, 0), (1.08, 10, "out"), (1.30, 0, "in"), (D_WIN, 0)]
+    K_XOE = [(0, 0), (0.30, 0), (0.42, 0.6, "out"), (0.58, 0), (0.92, 0), (1.06, 1.0, "out"), (1.22, 0.7), (1.30, 0, "in"), (D_WIN, 0)]
+    K_LOE = [(0, 0), (1.30, 0), (1.36, 1.0, "out"), (1.55, 0.25), (1.95, 0.2), (2.25, 0), (D_WIN, 0)]   # gai phình sau cú đáp nặng
+    K_RUNG = [(0, 0), (1.36, 0), (1.42, 1.0), (1.95, 0.8), (2.15, 0), (D_WIN, 0)]       # biên rung lách cách
+    K_CG_Y = [(0, 0), (W_D1 - 0.16, 0), (W_D1 - 0.05, 0.08, "out"), (W_D1, 0, "in"), (W_D2 - 0.15, 0), (W_D2 - 0.05, 0.07, "out"),
+              (W_D2, 0, "in"), (D_WIN, 0)]
+    K_GAT = [(0, 0), (W_D1 - 0.01, 0), (W_D1 + 0.04, 1.0, "out"), (W_D1 + 0.16, 0), (W_D2 - 0.01, 0), (W_D2 + 0.04, 1.0, "out"),
+             (W_D2 + 0.16, 0), (D_WIN, 0)]                                     # mai gật xuống theo mỗi cú dậm
+
+    def f_win(t, P):
+        dat(P, "idle_01", 0.0)
+        y = bay(t, W_C1, W_L1, 0.20 * cao) + bay(t, W_C2, W_L2, 0.36 * cao)
+        sy = cv(t, K_SY)
+        P.scale("move", sy ** -0.6, sy)
+        P.move("move", 0.0, y)
+        P.rot("bone", cv(t, K_NGHIENG))                                   # chỉ khác 0 lúc trên không: cả con ngửa mũi lên
+        mai = cv(t, K_MAI) - 6.0 * cv(t, K_GAT)
+        P.rot("tougu_01", mai)
+        P.rot("st_03", 0.35 * cv(t - 0.04, K_MAI))                       # đầu dẫn, cổ theo trễ
+        P.rot("st_02", 0.2 * cv(t - 0.08, K_MAI) + cv(t, K_NGUC))
+        for i, b in enumerate(("st_04", "st_05", "st_06")):              # đuôi trễ dần, ngược chiều mai
+            P.rot(b, -0.25 * (i + 1) * cv(t - 0.06 * (i + 1), K_MAI))
+        xoe = cv(t, K_XOE)
+        if xoe > 1e-3:
+            gai_dung(P, -xoe)
+        loe = cv(t, K_LOE)
+        gai_co(P, 1 + 0.06 * xoe + 0.16 * loe)
+        if loe > 1e-3:
+            gai_dung(P, 0.35 * loe)
+        lach_cach(P, t, 3.0 * cv(t, K_RUNG))
+        # chân: trên không co bàn chân lên một chút; dậm: nhấc chân trước gần rồi chân trước xa, nện xuống
+        kh = (y / (0.36 * cao)) if y > 0 else 0.0
+        for _, _, ban in CHAN:
+            dich_tg(P, ban, 0.0, 0.05 * cao * kh)
+        dg = cv(t, K_CG_Y)
+        if dg > 1e-4:
+            ban = "qianjiao_r_03" if t < (W_D1 + W_D2) / 2 else "qianjiao_l_03"
+            dich_tg(P, ban, 0.04 * dg * cao, dg * cao)
+            P.rot(ban, 120.0 * dg)
+            P.rot("st_01", 45.0 * dg)                                     # dồn trọng tâm ra sau khi nhấc chân trước
+        bam_chan(P)
+
+    # LOSE 2,8 s: cả vòng ở dáng XÌU (mai cúi, cổ gục, thân lún, gai + đuôi rũ, mắt lim dim nhìn đất). Thở dài: hít lên (0,3 → 1,0, mai nhích
+    # lên, ngực phồng, mắt hé) → xẹp sâu (1,15 → 1,75, nhắm mắt) → lún về dáng xìu; đá hòn sỏi bằng chân trước gần (2,05 → 2,6), mai cúi nhìn
+    D_LOSE = 2.8
+    K_THO = [(0, 0), (0.30, 0), (1.00, 1.0), (1.15, 1.0), (1.75, -0.5, "io"), (2.30, 0), (D_LOSE, 0)]
+    K_MAT = [(0, 0.62), (0.40, 0.62), (1.00, 0.78), (1.18, 0.78), (1.30, 0.12, "in"), (1.80, 0.12), (1.97, 0.62, "out"), (D_LOSE, 0.62)]
+    K_SOI_X = [(0, 0), (2.05, 0), (2.25, -0.035), (2.33, 0.06, "out"), (2.42, 0.055), (2.62, 0), (D_LOSE, 0)]
+    K_SOI_Y = [(0, 0), (2.25, 0), (2.31, 0.03, "out"), (2.42, 0.012), (2.55, 0), (D_LOSE, 0)]
+    K_NHIN = [(0, 0), (2.0, 0), (2.18, 1.0), (2.5, 1.0), (2.72, 0), (D_LOSE, 0)]
+
+    def f_lose(t, P):
+        dat(P, "idle_01", 0.0)
+        b = cv(t, K_THO)
+        bd = b if b > 0 else 0.15 * b                                    # thở ra: thân xẹp (scale) nhưng mai không cắm xuống đất
+        nhin = cv(t, K_NHIN)
+        lac = math.sin(2 * math.pi * t / D_LOSE)
+        P.rot("tougu_01", -21.0 + 7.0 * bd - 4.0 * nhin + 1.2 * lac)
+        P.rot("st_03", -8.0 + 3.0 * bd)
+        P.rot("st_02", -7.0 + 3.0 * bd)
+        P.rot("st_01", -3.0 + 2.0 * bd)
+        dich_tg(P, "st_01", 0.0, (-0.020 + 0.010 * bd) * cao)
+        P.scale("move", 1.04 - 0.025 * b, 0.955 + 0.05 * b)
+        for i, x in enumerate(("st_04", "st_05", "st_06")):
+            P.rot(x, (5.0 + i) - 3.0 * b + 1.5 * math.sin(2 * math.pi * t / D_LOSE - 0.5 * (i + 1)))
+        gai_ru(P, 1.0 - 0.7 * b)
+        dich_tg(P, MAT, -3.0, -9.0)
+        P.scale(MAT, 1.0, cv(t, K_MAT))
+        sx, sy_ = cv(t, K_SOI_X), cv(t, K_SOI_Y)
+        if abs(sx) > 1e-5 or sy_ > 1e-5:
+            dich_tg(P, "qianjiao_r_03", sx * cao, sy_ * cao)
+            P.rot("qianjiao_r_03", 400.0 * sy_)
+        bam_chan(P)
+
     clips = [
         Clip("appear", 1.5 - APP0, f_appear, ev=[(round(T_DAT_APP, 3), "dap_dat", "")]),
         Clip("idle", CD["idle_01"][0], f_idle, loop=True),
@@ -507,6 +639,9 @@ def lam_clip(sk, info, cao=370.0):
                                             (round(T_DAP + 0.13, 3), "loe", ""), (T_NAY2, "nay", "cham2")], trung=T_DAP),
         Clip("hit", CD["hit_01"][0], f_hit),
         Clip("die", D_DIE, f_die, ev=[(0.53, "sup", ""), (0.58, "rung_gai", "")]),
+        Clip("win", D_WIN, f_win, loop=True, ev=[(W_L1, "cham_dat", "nay1"), (W_L2, "cham_dat", "nay2"), (W_D1, "cham_dat", "dam_gan"),
+                                                 (W_D2, "cham_dat", "dam_xa")]),
+        Clip("lose", D_LOSE, f_lose, loop=True, ev=[(1.15, "tho_dai", ""), (2.33, "da_soi", "")]),
     ]
     return clips
 

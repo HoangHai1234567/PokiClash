@@ -98,6 +98,7 @@ namespace PokiClash.EditorTools
 
                 var dlgComp = root.AddComponent<InnDialog>();
                 dlgComp.Setup(title, sub, clock, rows, all, allText, allReward, allClaim);
+                DarkScreensMenu.Inn(root); // tông tối như popup cửa hàng (2026-12-04)
                 var dlg = PrefabUtility.SaveAsPrefabAsset(root, DialogPath).GetComponent<InnDialog>();
                 kit.dialogs.RemoveAll(x => !x || (x is InnDialog && x != dlg));
                 if (!kit.dialogs.Contains(dlg)) kit.dialogs.Add(dlg);

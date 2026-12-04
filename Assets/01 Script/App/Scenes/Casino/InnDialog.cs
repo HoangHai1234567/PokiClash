@@ -37,7 +37,9 @@ namespace PokiClash
         static GameData D => App.Data;
         static double Now => SaveService.Now();
         static Sprite Icon(string n) => App.Art ? App.Art.Icon(n) : null;
-        static readonly Color DoneTint = Theme.Hex("#e6f7d9");
+        // thẻ việc trên tấm tối (DarkScreensMenu, 2026-12-04): lòng chàm; đã nhận xanh rêu sẫm; quà cả ngày tím, đủ điều kiện vàng sẫm
+        public static readonly Color Card = Theme.Hex("#2e2b4f"), CardDone = Theme.Hex("#2b4a3c"), CardAll = Theme.Hex("#3a3462"),
+            CardReady = Theme.Hex("#5b4a1f");
 
         Action<string> goTo;
         float nextTick;
@@ -102,7 +104,7 @@ namespace PokiClash
                 row.text.text = q.Text;
                 row.reward.text = CasinoUi.Items(q.items);
                 row.bar.Set(Mathf.Min(prog, q.n), q.n, 0, $"{Mathf.Min(prog, q.n)}/{q.n}", true);
-                row.card.color = got ? DoneTint : Theme.Paper;
+                row.card.color = got ? CardDone : Card;
                 var b = row.act;
                 string id = q.id;
                 if (got)
@@ -132,7 +134,7 @@ namespace PokiClash
             bool allGot = st.innAll, allReady = Casino.InnAllReady(s, d, now);
             allText.text = Loc.F("Xong cả {0} việc hôm nay ({1}/{0})", qs.Count, claimed);
             allReward.text = CasinoUi.Items(d.Cfg.casino.inn.all);
-            allCard.color = allGot ? DoneTint : allReady ? Theme.Hex("#fff1c2") : Theme.Paper2;
+            allCard.color = allGot ? CardDone : allReady ? CardReady : CardAll;
             allClaim.SetText(allGot ? Loc.T("Đã nhận") : Loc.T("Nhận"));
             allClaim.SetRole(allReady ? BtnColor.Yellow : BtnColor.Paper);
             allClaim.Locked = !allReady;

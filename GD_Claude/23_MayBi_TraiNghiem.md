@@ -184,3 +184,41 @@ duyệt kế hoạch ("làm đi") với các lựa chọn Claude đề xuất. N
     chữ kem viền mực vừa lòng rãnh, giữa phần rãnh lộ ra (cả chữ đếm túi bi);
   - ô quà đĩa 86 (trước 66), icon quà 60% đĩa, số "+120" viền mực đè mép dưới đĩa; MachineScene nhún ô quà quanh cỡ gốc prefab (trước
     nhún xong trả về cỡ 1 = 124, to gấp đôi bản dựng).
+- 2026-12-04: **bản 5 hải trình** (người dùng gửi 4 ảnh: ô thưởng "ảnh xấu, số lượng không rõ, không cần chữ common/rare, gen lại cả khung";
+  phần dưới máy "bỏ cuộn dây và la bàn, đẩy x1 lên trên… nằm trên mặt phẳng; ô quà cũng vậy… khi nhận quà rương lơ lửng kiểu 3D"; hai nấm
+  "đẹp hơn, có thanh progress tròn bọc quanh như Clash of Critters"; bảng điểm "chưa liên quan máy mới, đẹp hơn, không che máy"). Gói gen
+  `ArtGen/Pachinko/v5/` (`build_v5.py` → `gui_gpt/*.txt`, ảnh về `tai_ve/hai_trinh/v5/`), cắt bằng `v5/cat_v5.py` (số đo `v5/refs/v5_do.json`),
+  ghép thử ngoài Unity `v5/xem_v5.py` → `v5/xem_v5.jpg`:
+  - ô thưởng bản 3 (`RewardTile` + menu "Ô thưởng bản 3: khung vẽ tay, tranh thẻ, số to", `RewardTileMenu.LayoutV3`, PopupUiMenu gọi
+    lại): khung vẽ tay `Kit/OThuong/ot_khung` (Sử thi trở lên `ot_khung_quy` có đinh sao) tô màu độ hiếm, bỏ dải chữ độ hiếm; trong ô là
+    tranh: thẻ dùng tranh thẻ `tranh_<id>`, món dùng 6 tranh mới `Cards/tranh_mon_*` (bi, XP, đá tiềm năng, đá tiến hoá, pha lê, gói thẻ;
+    `RewardTile.ItemArt`), không có tranh thì icon như cũ; số "×N" chữ kem viền mực to trong vạch xanh than `ot_vien_so` đáy ô; huy hiệu
+    tướng chủ vòng `ot_vong`. Icon bay về ô chứa vẫn là icon (`FlyIcon`).
+  - bàn điều khiển gen lại (`ban_dieu_khien_v5`, ghép vào `pk_than_may_v2` bằng `v2/cat_v2.py --chi-than-may`, ép dọc ~7,5 %): bỏ cuộn
+    dây + la bàn, giữ dây hoa; tấm cược bầu dục bên trái và khay rương bên phải vẽ nằm trên mặt bàn cùng mặt nút bấm. Menu "Máy bi: bàn
+    điều khiển bản 5" (`Editor/MachineV5Menu.cs`, bố cục bản 2 gọi ở cuối): `nut_cuoc` đè tấm (`pk_v5_cuoc`, mức cao `pk_v5_cuoc_max`),
+    chữ "×N" co dọc 0,5 nằm phẳng; rương chờ lơ lửng trên khay (cao 104, tâm cao hơn khay 68), `MachineScene.TrayFloat` nhấp nhô 9 px, bóng
+    elip `pk_v5_bong` trên khay co + nhạt khi rương lên; chữ "(trống)" nằm phẳng mờ. Nút bấm dời theo hốc mới (`MachineV2Menu.SocketV5`).
+  - nấm: ô cửa sổ đồng có rãnh tối (`pk_bumper` / `_sang` đè), phần đầy vòng `pk_vong_nam_v5` vẽ bằng mã đúng rãnh, màu xanh lá (vàng lẫn
+    vào vành), Filled Radial360 từ đỉnh; quà trong nấm `pk_qua_ruong_bac`, `pk_qua_bi` + "+N" (`MachineBoard.RingRewardV5`).
+  - bảng số gen lại (`pk_bang_so_v2` đè: ray đỏ 32 bóng kem, màn xanh than sóng mờ, cột xanh ngọc hai đầu; `MachineScoreBoard.ScreenUvV2`,
+    `BulbsV2` theo số đo); thu về rộng 600, đáy y 152 ngay trên đỉnh vòm nên không che máy, đèn lồng treo giữa bảng.
+  - ảnh nhỏ không mipmap lưu sát cỡ hiện (thu nhỏ ≤ 2 lần): tranh món 300 px, quà trong nấm 128 px.
+  - lượt 2 cùng ngày (người dùng: "ô x1 x2.. làm to hơn"; "phần rương ở trên ô phần quà làm nhỏ đi, để vài cái vào, nếu vượt quá 5 để 5
+    cái, nhỏ nhỏ, mờ thôi nhưng đừng mờ quá"): tấm cược phóng ×1,22 (dời phải 14, ảnh tấm che kín tấm vẽ), chữ "×N" cỡ 96 co dọc 0,62
+    (`MachineV5Menu.BetScale`…); trên khay lơ lửng tối đa 5 rương nhỏ (một rương chờ một cái, quý trước; 1 cái rộng 66, 5 cái rộng 54; từ 4
+    cái xếp hai hàng, hàng sau cao 30, ×0,88), nhóm mờ 0,8, nhấp nhô lệch nhịp, rương quý nhất chạy rig nhắc mở; nhiều hơn 5 thì "+n" nhỏ;
+    nút khay giấu rương to, phủ cả khay để chạm mở (`MachineScene.TrayMinis`, `CoverTray`). Ghép thử `v5/xem_v5.py --ban` → `v5/xem_v5_ban.jpg`.
+  - thêm mức cược ×20 (từ 1400 bi), ×50 (từ 3500 bi) ở `balance.json` `progression.xSteps` (người dùng: "cho người chơi có thể x20 x50
+    luôn"); mốc theo nhịp cũ ~70 × N bi = 3,5 đợt thả đầy. Tấm cược bấm vòng qua mọi mức đã mở; men đỏ chỉ ở mức cao nhất (giờ là ×50).
+  - nút "Bỏ qua" ở màn mở rương (người dùng: "khi có nhiều rương quá bắt người chơi mở hết không hay, sau khi mở vài lần đầu nên có nút
+    skip mở rương và show quà luôn"): từ nhóm thứ 4 (đếm cả đời `extra["chestGroups"]`; bản lưu cũ đã thả từ 600 bi thì có ngay), nút
+    xanh cạnh "Mở tất cả" và cạnh "Mở tiếp (n)"; bấm thì máy mở hết rương còn lại một lượt (không hỏi nâng rương gỗ) và hiện một bảng
+    tổng kết gộp mọi thưởng chưa hiện, ô bật nhanh 0,035 giây, nút "Nhận" (`MachineChestOpen.PlaySummary`, `MachineScene.OpenRest`).
+  - cột đỡ bảng số (người dùng: "nối bản thông báo điểm với máy pachinko đi nhìn tách rời không hợp lý"): gen một cột gỗ xanh ngọc đai
+    đồng (`v5/gui_gpt/cot_bang_v5.txt` → `pk_cot_bang` 64 x 516), menu bố cục bản 2 đặt hai cột (cột phải lật ngang) dưới hai trụ đầu
+    bảng, rộng 34, từ giữa bảng xuống y 360, nằm sau thân máy nên chân khuất sau vành vòm; bảng hạ đáy 152 → 168 cho khe trời hẹp lại.
+    Ghép thử `v5/xem_v5.py --bang` → `v5/xem_v5_bang.jpg`.
+
+  - bỏ icon kẹo trên bảng số (người dùng: "bỏ cái logo kẹo đi căn số vào giữa"): `MachineScoreBoard.MakeV2` không dựng icon, số
+    và quầng sáng ở giữa màn; kẹo bay lên bảng / bay khỏi bảng nhắm vào số (`IconWorld` lùi về hộp số).

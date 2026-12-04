@@ -20,6 +20,19 @@ Mỗi lượt một file prompt, gửi GPT (Codex) đường dẫn file là đ�
 - `gui_gpt\banner_kim.txt` -> `tai_ve\banner_kim.png`: Xưởng Máy (ảnh đảo kim)
 - `gui_gpt\banner_tho.txt` -> `tai_ve\banner_tho.png`: Hẻm Đá (ảnh đảo tho)
 
+## Nền hồ sơ bản tối (dọc 1024x1536, 2026-12-04)
+
+Người dùng: "thiết kế lại profile background ít chi tiết đi, phối màu tối, làm nổi bật banner và các tướng cùng các chỉ số lên".
+
+- `gui_gpt\ho_so_nen_toi.txt` -> `tai_ve\ho_so_nen_toi.png`. Ảnh mẫu: world_style (nét vẽ) và nền cam cũ
+  `C:\Atomik\PokiWar\Assets\03 Art\Hud\ho_so_nen.png` (phòng chiến tích cam 1024x1536, chỉ lấy chỗ đặt bục; bản cam gốc giữ ở
+  `tai_ve\ho_so_nen.png`).
+- Kiểm: tường chàm tối một màu, hoa văn thoi rất mờ; đĩa tròn tím sáng hơn tường, vành vàng mảnh, sau bục; bục tròn xanh đá, vành vàng,
+  mặt bục elip tâm y ~1006 rộng ~600 (lệch nhiều thì sửa StageY / PowerY trong Editor/HubHudMenu.cs); không đồ vật, không ánh đèn, không chữ.
+- Đưa vào game: `py -3 -I ArtGen/Hud/sanh_v4/nen_ho_so_toi.py` (chép nền + dựng vành kem banner `Hud/v4/khung_xien_vanh.png`), rồi menu
+  "PokiClash/Prefab/Sảnh và đảo/Sảnh bản 4: hồ sơ người chơi"; soi không Play: "PokiClash/Thử/Hồ sơ: chụp xem trước (không Play)"
+  -> `Temp/PokiShots/ho_so/`.
+
 ## Cách kiểm
 
 - Icon: một vật to, hình bóng rõ, tối đa 3 màu tươi + nét mực nâu; không lấp lánh, không chữ, không bóng; nền hồng sen phẳng không vân.

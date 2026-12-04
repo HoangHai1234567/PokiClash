@@ -1,0 +1,17 @@
+REFERENCE IMAGES (in this order):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\may_qua\leu\nen_leu_qua_1k.png: the current background of this scene (inside a circus-like tent, portrait 752 x 1344): yellow and purple vertical stripes on the tent wall, a scalloped valance with gold fringe, four round paper lanterns, bunting with five element flags, a round wooden stage with a red carpet in the lower middle, a wooden counter with green felt top and two poker-chip discs on the right, a barrel with a sack of marbles and a brass rope post on the left, wooden floor planks at the bottom.
+image 2 = C:\Atomik\PokiWar\ArtGen\Islands\refs\world_style.png: the game's drawing style reference (hand-drawn map: slightly wobbly dark brown ink lines, colored pencil and wax crayon fill).
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Casino\may_qua\leu\nen_v2\tai_ve\nen_leu_tron.png (if the name exists, add _2, _3 ...). Do not edit, move or delete any other file.
+
+Redraw image 1 as the same vertical full-screen mobile game background (portrait, same 9:16 framing), keeping EXACTLY the same layout:
+- the round wooden stage with the red carpet stays at the same place and size (lower middle, slightly left of center);
+- the wooden counter on the right keeps its place and size; its top edge (green felt) stays one perfectly straight horizontal line at the same height (about 59% of the image height from the top);
+- the barrel with the sack of marbles and the brass rope post stay on the left; the floor planks stay at the bottom;
+- the valance, the four lanterns and the bunting with the five element flags stay at the top, same places.
+
+The ONE change: the tent wall is no longer striped. Paint the whole tent wall (everything behind the stage and counter, from the valance down to the floor) in ONE single plain color: a muted plum purple (like the purple stripes of image 1, a little lighter and less saturated). No stripes, no pattern, no folds drawn as dark lines, no spots, no decorations on the wall: just the plain plum color with soft colored-pencil grain. The valance is the same plum purple with its gold fringe. Everything else keeps its own colors from image 1.
+
+Drawing technique exactly like image 2: hand-drawn on paper with a slightly wobbly dark brown ink outline, filled with colored pencil and wax crayon texture, one flat color per area (the pencil strokes are only texture), clean and pretty, not scribbly, not glossy digital painting.
+
+No people, no characters, no animals, no faces, no slot machine. No text, no letters, no numbers, no logos, no UI. No cast shadows, no drop shadows, no dark gradients or vignette, no glowing halos or bloom around the lanterns (lanterns are simply flat bright yellow). Do not blur anything (the game blurs it later).

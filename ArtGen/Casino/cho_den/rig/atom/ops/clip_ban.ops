@@ -1,0 +1,15 @@
+anim.add ban dur=1.6 loop=false
+key ban hip.translate 0:0,0:easeOut 0.14:0,-12:easeIn 0.3:0,18:easeOut 0.46:0,-6:easeOut 0.62:0,2:easeInOut 0.78:0,-2:easeInOut 0.94:0,1:easeInOut 1.2:0,0
+key ban nguc.scale 0:1,1 0.14:0.94,1.05:easeIn 0.3:1.06,0.96:easeOut 0.46:0.97,1.03 0.7:1,1
+key ban vai_t.rotate 0:0:easeOut 0.14:2:easeIn 0.3:-8:easeOut 0.5:-3:easeInOut 0.72:-4:easeInOut 1:-1:easeInOut 1.3:0
+key ban vai_p.rotate 0:0:easeOut 0.14:-2:easeIn 0.3:8:easeOut 0.5:3:easeInOut 0.72:4:easeInOut 1:1:easeInOut 1.3:0
+key ban vat_t1.rotate 0:0:easeOut 0.14:-1.7:easeIn 0.3:6.8:easeOut 0.5:2.55:easeInOut 0.72:3.4:easeInOut 1:0.85:easeInOut 1.3:0
+key ban vat_p1.rotate 0:0:easeOut 0.14:1.7:easeIn 0.3:-6.8:easeOut 0.5:-2.55:easeInOut 0.72:-3.4:easeInOut 1:-0.85:easeInOut 1.3:0
+key ban head.rotate 0:0 0.14:-3:easeIn 0.3:4:easeOut 0.55:-2:easeInOut 0.68:2:easeInOut 0.81:-2:easeInOut 0.94:1:easeInOut 1.2:0
+key ban mat.attachment 0:mat_01 0.14:mat_06 1.18:mat_01
+key ban mieng.attachment 0:mieng_08 0.14:mieng_04 0.95:mieng_02 1.2:mieng_01
+event ban 0.22 ting
+anim.spring ban bones=vat_t1,vat_t2,vat_t3,vat_t4 stiffness=0.22 damping=0.55
+anim.spring ban bones=vat_p1,vat_p2,vat_p3,vat_p4 stiffness=0.22 damping=0.55
+anim.spring ban bones=long1,long2 stiffness=0.2 damping=0.4
+anim.spring ban bones=no stiffness=0.28 damping=0.45

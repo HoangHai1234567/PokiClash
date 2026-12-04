@@ -381,6 +381,7 @@ namespace PokiClash.EditorTools
                 var pan = khung.GetComponent<HubPan>();
                 if (!pan) pan = khung.gameObject.AddComponent<HubPan>();
                 pan.Setup(keo, new Vector2(110 / 1080f, 70 / 1920f));
+                TabletHudMenu.FarmWide(khung, pan, frame);
 
                 foreach (var n in new[] { "bang_khu", "cho_lam", "vung", "thu", "hat" })
                 {

@@ -34,11 +34,11 @@ namespace PokiClash
             if (win) s.stats.wins++;
             ArenaOutcome o = r.practice ? null : Arena.Finish(s, d, r, win, now, new Rng(Rng.RandomSeed()));
             App.Save.Save();
-            App.Audio.Play(win ? "win" : "lose");
-            Haptics.Play(win ? Haptic.Win : Haptic.Lose);
+            // tiếng và rung thắng / thua do đoạn kết trên sân lo (BattleOutro, chạy trước hộp này)
             var m = App.Modals.Open(resultPrefab, mandatory: true);
             string head = r.practice ? Loc.F("Sân tập: {0}", r.foe.name) : Loc.F("Đấu trường: {0}", r.foe.name);
             m.Show(win, head, 38, Loc.F("{0} hiệp · gây {1} sát thương", b.round, b.dmgDealt[0]));
+            m.Team(team, win);
             if (o != null)
             {
                 var pts = m.Reward().Item(Icon("trophy"), o.delta >= 0 ? $"+{o.delta}" : o.delta.ToString(), Loc.T("Cúp"), Rarity.Epic);

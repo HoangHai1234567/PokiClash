@@ -1,0 +1,15 @@
+anim.add idle dur=4 loop=true
+key idle hip.translate 0:0,0:easeInOut 1:0,-4:easeInOut 2:0,0:easeInOut 3:0,-4:easeInOut 4:0,0
+key idle nguc.scale 0:1,1:easeInOut 1:0.985,1.015:easeInOut 2:1,1:easeInOut 3:0.985,1.015:easeInOut 4:1,1
+key idle head.translate 0:0,0 0.9:0,0:easeOut 1.12:-6,1:easeInOut 1.8:-6,1:easeInOut 2.02:0,0 2.55:0,0:easeOut 2.78:6,0:easeInOut 3.4:6,0:easeInOut 3.62:0,0 4:0,0
+key idle head.rotate 0:0 0.9:0:easeOut 1.12:3.5:easeInOut 1.8:3:easeInOut 2.02:0 2.55:0:easeOut 2.78:-3:easeInOut 3.4:-2.5:easeInOut 3.62:0 4:0
+key idle mu.rotate 0:0 1:0:easeOut 1.22:1:easeInOut 1.9:0.6:easeInOut 2.12:0 2.65:0:easeOut 2.88:-1:easeInOut 3.5:-0.6:easeInOut 3.72:0 4:0
+key idle mat.attachment 0:mat_01 1.05:mat_02 1.85:mat_01 2.12:mat_04 2.16:mat_05 2.22:mat_04 2.26:mat_01 2.7:mat_03 3.45:mat_01 3.78:mat_04 3.82:mat_05 3.88:mat_04 3.92:mat_01
+key idle mieng.attachment 0:mieng_01 2.75:mieng_08 3.42:mieng_01
+key idle vai_t.rotate 0:0:easeInOut 1:-0.8:easeInOut 2:0:easeInOut 3:-0.8:easeInOut 4:0
+key idle vai_p.rotate 0:0:easeInOut 1:0.8:easeInOut 2:0:easeInOut 3:0.8:easeInOut 4:0
+anim.wave idle bones=vat_t1,vat_t2,vat_t3,vat_t4 prop=rotate amp=0.5 period=4 lag=0.08 growth=1.35 phase=0
+anim.wave idle bones=vat_p1,vat_p2,vat_p3,vat_p4 prop=rotate amp=0.5 period=4 lag=0.08 growth=1.35 phase=0.35
+anim.wave idle bones=long1,long2 prop=rotate amp=2.5 period=2 lag=0.15 growth=1.4
+anim.wave idle bones=no prop=rotate amp=1.5 period=2 lag=0 phase=0.2
+anim.loopfix idle

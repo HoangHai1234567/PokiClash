@@ -5,6 +5,8 @@
     py -3 -I ArtGen/Spine/ti_tach.py mat         cắt tờ nét mặt M01 (dùng chung hai dạng) -> inbox/ti_tach_1/mat/ (+ _soi.png)
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/ti_tach.py rig 1|2   dựng rig một dạng (không có evolve) -> inbox/ti_tach_<k>/rig/
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/ti_tach.py all       dạng 2 rồi dạng 1 gộp dạng 2 (clip evolve)
+Clip thắng / thua "win", "lose" (2026-12-04) dựng cùng các clip khác; chỉ ghép hai clip này vào file trong Assets bằng
+ArtGen/Spine/thang_thua/ghep_clip.py (giữ nguyên mọi thứ khác của bản game).
 
 Cách cắt (khớp concept 100 %): thân = cụm lớn nhất sau khi loang nền trắng từ mép; mặt (hai mắt, hai vệt má) tách theo màu rồi
 XOÁ khỏi thân bằng cách chép vân sáp từ vùng thân sạch bên cạnh (không nhờ GPT vẽ lại thân: GPT vẽ lại thì lệch dáng). Giọt con là
@@ -651,6 +653,188 @@ def clips(sk, info, k):
         if f > 32:
             an_het(P, ln(f, [(32, 1), (43, 0), (44, 0)]))
 
+    # ================ win / lose (2026-12-04): hộp kết quả trận + sân lúc kết trận (WinLoseMotion.cs phát lặp, thân không diễn thêm)
+    # win: lặp liền, khung đầu = khung cuối = khung 0 idle (nuong_het hoà phần lò xo hai đầu về idle). lose: lặp liền, cả vòng ở dáng
+    # xìu (khung đầu = khung cuối = dáng xìu). Khoá theo khung thiết kế (30/giây, dạng 2 chậm theo CHAM); độ dời theo cỡ thân Wb, Hb, H.
+    cv = hoat.cv
+    rong = len(gb) > 2                                                        # dạng 2: vương miện 5 giọt
+
+    def giu_tron(P, sx, sy, a=0.7):
+        """giọt con đỡ bị bóp méo khi thân nén giãn mạnh: co ngược xương cum (thẳng trục thế giới ở dáng gốc) theo tỉ lệ thân."""
+        P.scale("cum", (1.0 / sx) ** a, (1.0 / sy) ** a)
+
+    def giot_vong(P, pha, no=1.0, nhac=0.0):
+        """dạng 1: cụm hai giọt quay quanh tâm như idle (pha tính bằng vòng, pha nguyên = dáng gốc); no: nới giọt khỏi tâm (văng ra lúc
+        lộn); nhac: nhấc cả cụm thêm (px thế giới)."""
+        a = 2 * math.pi * pha
+        c, sn = math.cos(-a), math.sin(-a)
+        for g, (lx, ly) in zip(gb, gl):
+            P.move(g, no * (c * lx - sn * ly) - lx, no * (sn * lx + c * ly) - ly)
+        P.move("cum", *tg_cum(0, 0.05 * H * (1 - math.cos(a)) / 2 + nhac))
+
+    def mom_to(P, f, f0, f1, r=0.0):
+        """miệng há to (reo, gầm) trong [f0, f1): bật ra, giữ, khép; r: rung hai dáng lúc gầm."""
+        if f0 <= f < f1:
+            P.att["mieng"] = "mieng_to"
+            g = ln(f, [(f0, .45), (f0 + 2, 1.14), (f0 + 3.5, 1), (f1 - 2, 1), (f1, .45)]) * (1 + 0.04 * r)
+            P.scale("mom", g * (1 - 0.02 * r), g)
+
+    # ---------------- win dạng 1 (Tí Tách, nhỏ, lanh): nén lấy đà, bật cao LỘN NGƯỢC một vòng (hai giọt con văng ra xoay tít theo),
+    # đáp bẹp (cham_dat), nảy lên ưỡn người hét "ya!" (gam, mắt > <), mắt cười ^ ^ tự đắc, về dáng đứng
+    W1 = 66
+    BAY1 = (12.0, 34.0)                                                       # rời đất, chạm đất (khung thiết kế)
+
+    def win1_fn(t, P):
+        f = t * F
+        sx = cv(f, [(0, 1), (4, 1.04), (10, 1.25), (11.2, 1.19), (13.5, .8, "out"), (17, .98), (22, 1.02), (28, .97), (32, .88, "in"),
+                    (34, .9), (35.5, 1.29, "out"), (37, 1.25), (39.5, .92), (42, 1.05), (45, .96), (52, .95), (56, 1.03), (60, .99), (66, 1)])
+        sy = cv(f, [(0, 1), (4, .96), (10, .72), (11.2, .79), (13.5, 1.3, "out"), (17, 1.04), (22, .99), (28, 1.04), (32, 1.14, "in"),
+                    (34, 1.12), (35.5, .7, "out"), (37, .73), (39.5, 1.12), (42, .96), (45, 1.08), (52, 1.09), (56, .97), (60, 1.01), (66, 1)])
+        P.scale("day", sx, sy)
+        P.rot("day", cv(f, [(0, 0), (10, -5), (13, 4, "out"), (17, 0), (34, 0), (36, -3, "out"), (40, 3), (45, 6), (52, 6), (57, -1.5),
+                            (62, .7), (66, 0)]))
+        b0, b1 = BAY1
+        if b0 < f < b1:                                                       # cung nhảy (tâm thân lên 0,78 Hb) + lộn ngược một vòng
+            u = (f - b0) / (b1 - b0)
+            P.move("lon", 0, 0.78 * Hb * 4 * u * (1 - u))
+        a = cv(f, [(0, 0), (14, 0), (31, 360, "io")])
+        P.rot("lon", a if a < 359.999 else 0.0)                               # quay ngược kim (ngả ra sau, mặt nhìn phải); xong vòng = 0
+        P.move("than", Wb * cv(f, [(0, 0), (10, -.02), (13, .02), (18, 0), (40, 0), (45, -.03), (52, -.035), (58, .005), (66, 0)]),
+               Hb * cv(f, [(0, 0), (10, -.04), (13, .07, "out"), (18, -.01), (22, 0), (34, 0), (36, -.07, "out"), (40, .05), (44, .02),
+                           (52, .03), (57, -.01), (62, 0), (66, 0)]))
+        P.move("mat", Wb * cv(f, [(0, 0), (10, .01), (14, -.015), (22, 0), (40, 0), (45, -.03), (52, -.03), (58, .004), (66, 0)]),
+               Hb * cv(f, [(0, 0), (10, -.035), (14, .03), (20, .01), (34, 0), (36, -.04, "out"), (40, .02), (45, .035), (52, .035),
+                           (58, 0), (66, 0)]))
+        r = rung(t, 40 / F, 50 / F)
+        g = cv(f, [(0, 1), (38, 1), (41, 1.06, "out"), (50, 1.04), (55, 1), (66, 1)])
+        P.scale("mat", g * (1 + 0.012 * r), g)
+        mom_to(P, f, 38, 52, r)
+        # giọt con: idle quay 1 vòng / 40 khung; ở đây 2 vòng nền + 1 vòng xoay tít lúc lộn (tổng nguyên: hai đầu trùng dáng gốc)
+        pha = f / 33.0 + cv(f, [(0, 0), (12, 0), (34, 1, "io")])
+        no = 1 + 0.5 * hoat.bao(f, 13, 33, 5, 6)
+        nhac = 0.07 * H * hoat.bao(f, 40, 50, 3, 6)                           # reo: hai giọt bật lên theo
+        giot_vong(P, pha, no, nhac)
+        giu_tron(P, sx, sy)
+        if 4 <= f < 13:
+            mat(P, "mat_nhan")
+        elif 13 <= f < 34:
+            mat(P, "mat_cuoi")
+        elif 34 <= f < 52:
+            mat(P, "mat_nhan")
+        elif 52 <= f < 60:
+            mat(P, "mat_cuoi")
+
+    # ---------------- win dạng 2 (Sóng Thần, to, nặng): gom mình, DÂNG LÊN như con sóng cuộn mào về trước, sóng đổ ập xuống
+    # (cham_dat) làm vương miện 5 giọt bắn tung lên (giữa trước, hai bên trễ dần), gầm tự hào (gam) trong lúc giọt rơi về chỗ nảy nhẹ,
+    # nện thêm một nhịp (cham_dat), mắt cười tự đắc, về dáng đứng. Giọt bay lúc thân đã đứng yên (gầm): giọt là con của vòm, thân
+    # đổ ập mà giọt đang bay thì giọt bị kéo theo như dính.
+    W2 = 66
+    DO2, DO2b = 23.0, 50.0                                                    # hai lần đáy chạm đất
+
+    def win2_fn(t, P):
+        f = t * F
+        sx = cv(f, [(0, 1), (3, 1.02), (12, 1.18), (18, .86, "out"), (21, .88), (23, .92, "in"), (24.5, 1.3, "out"), (26.5, 1.26),
+                    (29.5, .93), (33, 1.04), (36, .95), (44, .96), (45.5, 1.08), (47, .94, "out"), (49, .96), (50, .98, "in"),
+                    (51.5, 1.15, "out"), (54, .98), (58, 1.01), (66, 1)])
+        sy = cv(f, [(0, 1), (3, .98), (12, .82), (18, 1.26, "out"), (21, 1.22), (23, 1.12, "in"), (24.5, .7, "out"), (26.5, .73),
+                    (29.5, 1.09), (33, .97), (36, 1.08), (44, 1.07), (45.5, .9), (47, 1.07, "out"), (49, 1.05), (50, 1.03, "in"),
+                    (51.5, .86, "out"), (54, 1.02), (58, .99), (66, 1)])
+        P.scale("day", sx, sy)
+        P.rot("day", cv(f, [(0, 0), (12, 4), (18, -5, "out"), (23, -3), (25, 0, "out"), (30, 4), (36, 5), (44, 4), (47, 0), (52, -1.5),
+                            (58, .8), (66, 0)]))
+        P.move("lon", 0, Hb * cv(f, [(0, 0), (16, 0), (19.5, .1, "out"), (DO2, 0, "in"), (45.5, 0), (48, .05, "out"), (DO2b, 0, "in"),
+                                     (66, 0)]))
+        P.move("than", Wb * cv(f, [(0, 0), (12, -.04), (20, .09, "out"), (23, .07), (26, -.01, "out"), (32, -.03), (44, -.03), (52, .01),
+                                   (58, 0), (66, 0)]),
+               Hb * cv(f, [(0, 0), (12, -.04), (20, .05, "out"), (23, .03), (25, -.07, "out"), (29, .03), (34, .02), (44, .02),
+                           (51.5, -.04, "out"), (54, .01), (66, 0)]))
+        P.rot("than", cv(f, [(0, 0), (12, 3), (20, -12, "out"), (23, -9), (26, 2, "out"), (32, 3), (44, 3), (50, 0), (66, 0)]))
+        P.rot("dinh", cv(f, [(0, 0), (12, 5), (21, -22, "out"), (24, -10), (27, 6, "out"), (32, 0), (66, 0)]))   # mào sóng cuộn tới
+        P.move("mat", Wb * cv(f, [(0, 0), (12, -.01), (20, .03), (25, 0), (32, -.025), (44, -.025), (55, 0), (66, 0)]),
+               Hb * cv(f, [(0, 0), (12, -.03), (20, .03), (25, -.03, "out"), (30, .03), (44, .03), (51, -.01), (58, 0), (66, 0)]))
+        r = rung(t, 28 / F, 42 / F)
+        g = cv(f, [(0, 1), (26, 1), (29, 1.06, "out"), (42, 1.04), (48, 1), (66, 1)])
+        P.scale("mat", g * (1 + 0.012 * r), g)
+        mom_to(P, f, 27, 43, r)
+        # vương miện: giọt nhấp nhô nền (2 nhịp, hai đầu = 0) + bắn tung khi sóng đổ (giữa trước, hai bên trễ 1 khung mỗi bậc), rơi về
+        # chỗ nảy nhẹ
+        for i, (gn, (lx, ly)) in enumerate(zip(gb, gl)):
+            j = abs(i - (len(gb) - 1) / 2.0)
+            v = 0.012 * H * (math.sin(2 * math.pi * f / 33.0 - 1.1 * i) - math.sin(-1.1 * i))
+            s0 = 14 + 1.5 * j
+            T = 20.0
+            hx = hy = 0.0
+            ssx = ssy = 1.0
+            if s0 <= f < s0 + T:
+                u = (f - s0) / T
+                hy = H * (0.36 - 0.05 * j) * 4 * u * (1 - u)
+                hx = 0.22 * lx * math.sin(math.pi * u)
+                st = math.cos(math.pi * u) ** 2                                # giãn dọc lúc bay nhanh (đầu, cuối), tròn ở đỉnh
+                ssx, ssy = 1 - 0.1 * st, 1 + 0.14 * st
+            elif s0 + T <= f < s0 + T + 7:
+                u = (f - s0 - T) / 7.0
+                hy = 0.035 * H * 4 * u * (1 - u)
+                k = max(0.0, 1 - u * 3)                                       # vừa đáp: bẹp một nhịp
+                ssx, ssy = 1 + 0.22 * k, 1 - 0.2 * k
+            P.move(gn, hx, v + hy)
+            P.scale(gn, ssx, ssy)
+        giu_tron(P, sx, sy)
+        if 4 <= f < 13:
+            mat(P, "mat_nhan")
+        elif 13 <= f < 24:
+            pass                                                              # mắt mở to lúc dâng sóng
+        elif 24 <= f < 51:
+            mat(P, "mat_nhan")
+        elif 51 <= f < 60:
+            mat(P, "mat_cuoi")
+
+    # ---------------- lose (cả hai dạng, dạng 2 xìu sâu hơn và chậm theo CHAM): đứng xìu, bè ra, đỉnh vòm gục về trước, mắt lim dim nhìn
+    # xuống, miệng méo; hít lên phồng người, thở dài xẹp sâu hơn (mắt nhắm, miệng chu "haa"), run nhẹ, sụt sịt hai cái, về dáng xìu
+    L1 = 80
+
+    def lose_fn(t, P):
+        f = t * F
+        q = cv(f, [(0, 1), (8, 1.04), (30, .42), (34, .38), (45, 1.4, "out"), (58, 1.3), (68, 1.2), (L1, 1)])
+        h = cv(f, [(0, 0), (58, 0), (59.5, 1, "out"), (62, 0), (63.5, .8, "out"), (66.5, 0), (L1, 0)])   # sụt sịt: hai cái nấc ngắn
+        r = rung(t, 47 / F, 57 / F)                                            # run nhẹ lúc xẹp sâu
+        kx, ky = (0.135, 0.17) if rong else (0.12, 0.15)
+        sx = (1 + kx * q) * (1 - 0.02 * h) * (1 + 0.008 * r)
+        sy = (1 - ky * q) * (1 + 0.035 * h)
+        P.scale("day", sx, sy)
+        P.rot("day", -2.5 * q)
+        P.move("than", Wb * (0.02 * q + 0.003 * r), Hb * (-0.045 * q + 0.02 * h))
+        P.rot("than", -3 * q)
+        ph = max(0.0, 1 - q)                                                  # hít vào: phồng người (ngực, vòm căng lên)
+        P.scale("than", 1 + 0.035 * ph, 1 + 0.06 * ph)
+        P.rot("dinh", -7 * q)                                                 # đỉnh vòm gục về trước
+        # mặt cúi: thấp xuống, lùi về giữa thân (thân gục tới thì mặt nằm sát mép trước, dễ lòi ra ngoài)
+        P.move("mat", Wb * (-0.03 * q + 0.004 * r), Hb * (-0.08 * q + 0.012 * h))
+        es = 0.6 + 0.2 * ph                                                   # mắt lim dim (bóp dọc), hít vào chỉ mở thêm chút
+        P.scale("mat", 1.04, es)
+        P.rot("mat", -5 * q)                                                  # mặt nghiêng theo đầu gục
+        nham = 35 <= f < 63
+        if nham:
+            mat(P, "mat_chop")
+        # miệng: vạch méo (miệng nhỏ bóp dẹt, nghiêng); thở dài: chu tròn "haa"; nấc: run môi
+        P.att["mieng"] = "mieng_nho"
+        o = hoat.bao(f, 35, 49, 3, 5)
+        mx = 1.05 * (1.5 - 0.62 * o) * (1 + 0.06 * h)
+        my = 1.05 * (0.4 + 0.5 * o) * (1 + 0.5 * h) / es                     # chia es: không bị bóp theo mắt
+        P.scale("mom", mx, my)
+        P.rot("mom", -13 * (1 - o))
+        P.move("mom", -0.01 * Wb * q, 0.012 * Hb * q)
+        # giọt con: rũ thấp theo nhịp thở, nhấp nhô chậm (không quay)
+        if rong:
+            for i, (gn, (lx, ly)) in enumerate(zip(gb, gl)):
+                j = abs(i - (len(gb) - 1) / 2.0)
+                v = 0.006 * H * math.sin(2 * math.pi * f / 40.0 - 0.9 * i)
+                P.move(gn, -0.03 * lx * q, -(0.003 + 0.005 * j / 2) * H * q + v)
+        else:
+            for i, gn in enumerate(gb):
+                P.move(gn, 0, 0.008 * H * math.sin(2 * math.pi * f / 40.0 - 1.6 * i))
+            P.move("cum", *tg_cum(0.03 * H * q, -0.03 * H * q))
+        giu_tron(P, sx, sy, 0.6)
+
     return [Clip("appear", 24 / F, appear_fn, mem=mem()),
             Clip("idle", 80 / F, idle_fn, loop=True, mem=mem()),
             Clip("attack", 32 / F, attack_fn, ev=[(12 / F, "trung", "")], mem=mem()),
@@ -658,7 +842,13 @@ def clips(sk, info, k):
             Clip("skill", 36 / F, skill_fn, ev=[(25 / F, "bat", "")], trung=25 / F, mem=mem()),
             Clip("skill_land", 26 / F, land_fn, ev=[(4.5 / F, "cham_dat", "")], trung=4.5 / F, mem=mem()),
             Clip("hit", 16 / F, hit_fn, mem=mem()),
-            Clip("die", 44 / F, die_fn, mem=mem())]
+            Clip("die", 44 / F, die_fn, mem=mem()),
+            (Clip("win", W2 / F, win2_fn, loop=True, ev=[(DO2 / F, "cham_dat", ""), (28 / F, "gam", ""), (DO2b / F, "cham_dat", "")],
+                  mem=mem()) if rong else
+             Clip("win", W1 / F, win1_fn, loop=True, ev=[(BAY1[1] / F, "cham_dat", ""), (40 / F, "gam", "")],
+                  mem=[LoXo(["dinh"], k=[240], damp=0.42, maxang=9), LoXo(can, k=[520, 420], damp=0.55, maxang=22)])),   # lộn nhanh:
+            # cần mềm của idle trễ quá nửa vòng thì góc lệch đổi dấu (nhảy 60°/khung), nên cần cứng hơn trong clip này
+            Clip("lose", L1 / F, lose_fn, loop=True, mem=mem())]
 
 
 def ngoai_than(sk, ve, P, s=0.5, le=4.0):
@@ -746,6 +936,25 @@ def ep_mat(sk, frames, ten=""):
     return so, truoc, sau
 
 
+def khop_dau(frames, dich, giay=0.2, fps=30):
+    """như hoat.khop_cuoi nhưng ở đầu clip: khung 0 = dich, `giay` đầu hoà dần từ dich sang clip (lò xo lúc vào clip lặp)."""
+    anh, hoat, khung, luoi, soi, tienhoa, trongso, xuat = _quai()
+    m = max(1, min(len(frames) - 1, int(round(giay * fps))))
+    for j in range(m):
+        P = frames[j]
+        w = 1 - hoat.ease(j / m)
+        for b in set(P.t) | set(dich.t):
+            pa, pb = P._g(b), list(dich.t.get(b, khung.ZERO))
+            pb[2] += 360.0 * round((pa[2] - pb[2]) / 360.0)
+            for q in range(5):
+                pa[q] = pa[q] * (1 - w) + pb[q] * w
+        for s in set(dich.alpha) | set(P.alpha):
+            P.alpha[s] = P.alpha.get(s, 1.0) * (1 - w) + dich.alpha.get(s, P.alpha.get(s, 1.0)) * w
+        if j == 0:
+            P.att.clear()
+            P.att.update(dich.att)
+
+
 def nuong_het(sk, cl):
     """nướng mọi clip; clip kết thúc ở dáng nghỉ thì hoà phần lò xo còn dư về khung 0 idle (skill kết thúc trên không: để nguyên)."""
     anh, hoat, khung, luoi, soi, tienhoa, trongso, xuat = _quai()
@@ -753,6 +962,9 @@ def nuong_het(sk, cl):
     for c in cl:
         if not c.loop and c.ten not in ("die", "evolve", "skill"):
             hoat.khop_cuoi(fr[c.ten], fr["idle"][0], 0.2)
+    if "win" in fr:                       # win lặp mà hai đầu phải TRÙNG khung 0 idle: phần động học đã trùng, hoà phần lò xo hai đầu
+        khop_dau(fr["win"], fr["idle"][0], 0.2)
+        hoat.khop_cuoi(fr["win"], fr["idle"][0], 0.2)
     for c in cl:
         ep_mat(sk, fr[c.ten], c.ten)
     return fr

@@ -39,7 +39,8 @@ D_PX = float(os.environ.get("GM_DPX", "0.5"))        # pixel ảnh atlas cho m�
 BO_TEN = ("shadow",)
 BO_PART = M.BO_PART
 CLIPS = [("appear", "gm_appear", False), ("idle", "gm_idle", True), ("walk", "gm_walk", True), ("attack", "gm_attack", False),
-         ("cast", "gm_cast", False), ("skill", "gm_skill", False), ("hit", "gm_hit", False), ("die", "gm_die", False)]
+         ("cast", "gm_cast", False), ("skill", "gm_skill", False), ("hit", "gm_hit", False), ("die", "gm_die", False),
+         ("win", "gm_win", True), ("lose", "gm_lose", True)]      # win / lose: 2026-12-04, thang_thua/DAC_TA.md (giac_moc_tt.py)
 VE_NGHI = ("appear", "attack", "cast", "skill", "hit")
 TAN = 0.45
 IMPACT = {"attack": (0.07, 0.42, 0.07), "skill": (0.22, 1.0, 0.18, "#fff3c066")}
@@ -296,7 +297,7 @@ def dung():
     sk.xuong("cau", "mieng", 0.0, 0.0)
     for e, m in (("trung", "khung trúng"), ("dam", "attack: chân dậm xuống đất"), ("tu", "bắt đầu tụ năng lượng"), ("phun", "bắn tia"),
                  ("het_phun", "hết tia"), ("mo", "skill: vỏ ngực bắt đầu mở"), ("dong", "skill: vỏ ngực đóng lại"),
-                 ("dap_dat", "appear: đáp xuống đất")):
+                 ("dap_dat", "appear: đáp xuống đất"), ("cham_dat", "win: chân trước dậm đất"), ("gam", "win: hất sừng rống")):
         sk.su_kien(e, m)
     print(f"{len(sk.bones)} xương, {len(sk.slots)} slot, {tong[0]} đỉnh, {tong[1]} tam giác (lưới của họ); mặt đất y = {dat_y:.1f}; "
           f"tim ở ({tam_tim[0]:.0f}, {tam_tim[1]:.0f}) bám {xg_tim} {[(n, round(w, 2)) for n, w in nang]}, lòng ngực rộng nhất {2 * rong_long:.0f}; "

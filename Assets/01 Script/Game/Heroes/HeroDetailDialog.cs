@@ -29,6 +29,9 @@
 //   hóa thì bong bóng xanh "Tiến hóa!" hiện cạnh tướng trên sân khấu (nhún khi đủ đá + cấp, dòng giá đá ngay trên), ô tướng ngoài lưới
 //   viền sáng xanh (HeroTile), sảnh báo một lần mỗi tướng mỗi bậc (Tutorial.NextUnlock "h_evo_<mã>_<bậc>"). Chọn dạng hiển thị: nút "Dạng"
 //   mở lớp "lop_dang" (thanh tiến hóa ở chế độ bảng dạng: chân dung + tên bậc). Prefab chưa chạy menu (evoBubble null) thì như cũ.
+// - Phản hồi tăng sức mạnh (người dùng 2026-12-04, học Clash of Critters; ShowGain + App/PowerGainFx.cs, dựng lúc chạy): mỗi lần Nâng
+//   cấp, Lên cấp thẻ, Tiến hóa, đổi Tiềm năng, hack thì viên lực chiến đếm từ số cũ lên số mới, "+chênh" bật ra; dòng Công / Máu / Thủ
+//   tăng nảy lên trên đầu tướng; tướng nén rồi bật, chớp trắng. Thay thông báo chữ "+2% chỉ số" / "lên cấp!" ở đầu màn.
 // Mọi phần có sẵn trong prefab, Render bật tắt và gán dữ liệu.
 using System;
 using PokiClash.Core;
@@ -643,6 +646,8 @@ namespace PokiClash
             var hp = s.Hero(id);
             var hero = App.Data.Hero(id);
             bool unlock = !hp.owned;
+            var before = unlock ? default : Measure();
+            bool crossed = false; // qua bậc (đổi dạng): chờ clip tiến hóa rồi mới hiện số tăng
             if (unlock)
             {
                 Progress.UnlockHero(s, id);
@@ -652,7 +657,8 @@ namespace PokiClash
             {
                 int tier0 = StarTier.TierOf(App.Data.Cfg, hero, hp.star);
                 hp.star = hp.star < StarTier.MaxStar ? StarTier.NextStop(App.Data.Cfg, hero, hp.star) : 1;
-                if (StarTier.TierOf(App.Data.Cfg, hero, hp.star) != tier0) hp.look = 0; // qua bậc như tiến hóa: về dạng hiển thị mặc định
+                crossed = StarTier.TierOf(App.Data.Cfg, hero, hp.star) != tier0;
+                if (crossed) hp.look = 0; // qua bậc như tiến hóa: về dạng hiển thị mặc định
             }
             App.Save.Save();
             App.Toasts.Show($"Hack: {hero.name} {StarTier.Label(App.Data.Cfg, hero, hp.star)} ({HeroArt.FormOf(hero).name})", Icon("star"));
@@ -664,7 +670,9 @@ namespace PokiClash
                 FitStage();
             }
             BindViewer();
-            Render(HeroViewer.Skill);
+            Render(crossed ? HeroViewer.Skill : null);
+            // thử phản hồi tăng sức mạnh trên máy: sao lên thì như nút Nâng cấp (về 1 sao thì chỉ đếm lực chiến xuống)
+            if (!unlock) ShowGain(before, crossed ? EvolveGainDelay : 0, null, null, !crossed);
         }
 
         // vẽ lại theo bản lưu; playClip: clip cho ô xem chạy (bản cũ dựng lại ô xem nên clip về Đứng)
@@ -710,7 +718,8 @@ namespace PokiClash
             p.line.text = hero.line;
             double[] values = { stats.hp, stats.atk, stats.def };
             for (int i = 0; i < p.stats.Length && i < values.Length; i++) p.stats[i].text = NumFmt.Short(values[i]);
-            if (p.power) p.power.text = NumFmt.Short(HeroStats.Power(cfg, stats, s.level));
+            // lực chiến như ô tướng, đội hình (gồm cấp thẻ, 2026-12-04): lên cấp thẻ cũng thấy số tăng
+            if (p.power) p.power.text = NumFmt.Short(HeroStats.Power(cfg, hero, Teams.MemberOf(s, id, d)));
             p.statNote.text = Loc.F("Ở cấp {0}", s.level) + (hp.owned && !NoStars ? $", {tierText}" : "") +
                               (badge > 0 ? Loc.F(", huy hiệu {0} +{1:0}%", Badges.TierName(cfg, badge), Badges.Bonus(cfg, badge) * 100) : "");
             if (p.evolution)
@@ -790,8 +799,10 @@ namespace PokiClash
                 string label = Loc.F("Lên cấp {0}", cp.lv + 1);
                 c.up.name = "nut_" + label;
                 c.up.SetText(label);
+                var cardRt = (RectTransform)c.card.transform;
                 c.up.SetOnClick(() =>
                 {
+                    var before = Measure();
                     if (!Progress.UpCard(s, cfg, id, slot)) return;
                     if (tutUp)
                     {
@@ -800,10 +811,11 @@ namespace PokiClash
                     }
                     App.Audio.Play("level");
                     Haptics.Play(Haptic.LevelUp);
-                    App.Toasts.Show(Loc.F("{0} lên cấp!", card.name), Icon("up"));
                     App.Save.Save();
                     onChange?.Invoke();
                     Render(HeroViewer.Skill);
+                    // thẻ nảy, dòng "Cấp n" + lực chiến tăng trôi lên trên thẻ (thay thông báo chữ "lên cấp!" ở đầu màn)
+                    ShowGain(before, 0, cardRt, new GainLine(Icon("up"), Loc.F("Cấp {0}", hp.Card(slot).lv)));
                 });
             }
             // nút Thẻ bài phồng nhịp khi có thẻ lên cấp được (thẻ không còn nằm sẵn trong hộp để thấy nút Lên cấp)
@@ -820,11 +832,16 @@ namespace PokiClash
             if (!hp.owned) return;
 
             // tiềm năng: mở hộp khoá ô, khai phá; nhịp phồng khi còn kết quả khai phá chưa chọn
-            p.potentialButton.SetOnClick(() => PotentialPanel.Open(id, () =>
+            p.potentialButton.SetOnClick(() =>
             {
-                onChange?.Invoke();
-                Render(null);
-            }));
+                var before = Measure();
+                PotentialPanel.Open(id, () =>
+                {
+                    onChange?.Invoke();
+                    Render(null);
+                    ShowGain(before); // khoá / đổi dòng tiềm năng làm chỉ số đổi: đếm lại lực chiến, dòng tăng trên đầu tướng
+                });
+            });
             bool fresh = hp.potentialNew != null;
             p.potentialPulse.enabled = fresh;
             if (!fresh) p.potentialButton.transform.localScale = Vector3.one;
@@ -923,7 +940,7 @@ namespace PokiClash
             p.evolveButton.SetOnClick(() =>
             {
                 var st = Progress.NextStep(s, d, id);
-                int gain = st == Progress.StarStep.StarUp ? Gain(s.Hero(id).star, StarTier.NextStop(cfg, hero, s.Hero(id).star)) : 0;
+                var before = Measure();
                 if (!Progress.StarUp(s, d, id))
                 {
                     App.Toasts.Show(st == Progress.StarStep.Max ? (NoStars ? Loc.T("Đã tối đa") : Loc.T("Đã tối đa sao"))
@@ -935,11 +952,12 @@ namespace PokiClash
                 }
                 App.Audio.Play("level");
                 Haptics.Play(Haptic.LevelUp);
-                App.Toasts.Show(NoStars ? Loc.F("{0} mạnh hơn: +{1}% chỉ số!", hero.name, gain)
-                    : Loc.F("{0} lên {1}!", hero.name, StarTier.Label(cfg, hero, s.Hero(id).star)), Icon("star"));
+                // hướng A: không còn thông báo chữ "+2% chỉ số" ở đầu màn; tăng bao nhiêu hiện ngay trên tướng và viên lực chiến (ShowGain)
+                if (!NoStars) App.Toasts.Show(Loc.F("{0} lên {1}!", hero.name, StarTier.Label(cfg, hero, s.Hero(id).star)), Icon("star"));
                 App.Save.Save();
                 onChange?.Invoke();
-                Render(HeroViewer.Skill);
+                Render(null);
+                ShowGain(before);
             });
             p.evolveButton.Interactable = ok;
             p.evolvePulse.enabled = ok;
@@ -993,6 +1011,7 @@ namespace PokiClash
         {
             var s = App.Save.Data;
             var d = App.Data;
+            var before = Measure();
             if (!Progress.Evolve(s, d, id))
             {
                 App.Toasts.Show(Loc.T("Chưa đủ đá tiến hóa hoặc cấp"), Icon("info"));
@@ -1007,6 +1026,75 @@ namespace PokiClash
             onChange?.Invoke();
             BindViewer(); // qua bậc là đổi dạng
             Render(HeroViewer.Skill);
+            ShowGain(before, EvolveGainDelay, null, null, false); // chờ clip tiến hóa khoe dạng mới rồi mới hiện số tăng
+        }
+
+        // ---------- phản hồi tăng sức mạnh (người dùng 2026-12-04, học Clash of Critters; PowerGainFx) ----------
+        // Mỗi lần nâng (Nâng cấp, Lên cấp thẻ, Tiến hóa, Tiềm năng, hack): viên lực chiến đếm từ số cũ lên số mới rồi nảy, "+chênh" bật ra;
+        // các dòng Công / Máu / Thủ tăng nảy lên lần lượt trên đầu tướng và trôi đi; tướng nén xuống rồi bật lên, chớp trắng, vòng sakuga
+        // dưới chân + lấp lánh. Lên cấp thẻ: dòng "Cấp n" + lực chiến tăng trôi lên trên chính thẻ đó (lớp thẻ phủ kín sân khấu), thẻ nảy.
+        const float EvolveGainDelay = 1.1f;
+
+        struct Snap
+        {
+            public Stats st;
+            public int power;
+        }
+
+        Snap Measure()
+        {
+            var s = App.Save.Data;
+            var d = App.Data;
+            var h = d.Hero(id);
+            return new Snap
+            {
+                st = HeroStats.Compute(d.Cfg, h, s.level, s.Hero(id).star, false, Potential.Mods(s, d, h)),
+                power = HeroStats.Power(d.Cfg, h, Teams.MemberOf(s, id, d)),
+            };
+        }
+
+        // gọi sau Render; card: thẻ vừa lên cấp (dòng tăng hiện trên thẻ); extra: dòng đầu thêm; boost: tướng bung sức
+        void ShowGain(Snap before, float delay = 0, RectTransform card = null, GainLine? extra = null, bool boost = true)
+        {
+            if (App.Save?.Data == null || !App.Save.Data.Hero(id).owned) return;
+            var after = Measure();
+            if (p.power && after.power != before.power)
+                PowerGainFx.Count(p.power, before.power, after.power, v => NumFmt.Short(v), delay + 0.12f);
+            var lines = new System.Collections.Generic.List<GainLine>();
+            if (extra.HasValue) lines.Add(extra.Value);
+            void Add(string icon, double a, double b)
+            {
+                if (b - a >= 1) lines.Add(new GainLine(Icon(icon), PowerGainFx.Plus(b - a)));
+            }
+            if (card)
+            {
+                Add("sword", before.power, after.power);
+                var layer = p.cardsLayer ? (RectTransform)p.cardsLayer.transform : (RectTransform)card.parent;
+                var r = card.rect;
+                var at = layer.InverseTransformPoint(card.TransformPoint(new Vector3(r.center.x, r.yMax - r.height * 0.3f, 0)));
+                PowerGainFx.Tips(layer, at, lines, delay);
+                UiMotion.Of(card).Punch(1.4f);
+                PowerGainFx.Sparkle(this, card, 4);
+                return;
+            }
+            Add("fist", before.st.atk, after.st.atk);
+            Add("heart", before.st.hp, after.st.hp);
+            Add("shield", before.st.def, after.st.def);
+            if (lines.Count == 0) return;
+            var stage = (RectTransform)p.viewer.transform.parent;
+            PowerGainFx.Tips(stage, stage.InverseTransformPoint(p.viewer.BodyPoint(0.8f)), lines, delay + 0.08f);
+            if (!boost) return;
+            p.viewer.Boost();
+            var fx = SakugaFx.For(this);
+            if (!fx || !fx.isActiveAndEnabled) return;
+            var feet = fx.Local(p.viewer.BodyPoint(0));
+            fx.Ring(feet, 70, 16, 0.5f, 5);
+            for (int i = 0; i < 4; i++)
+            {
+                var q = fx.Local(p.viewer.BodyPoint(UnityEngine.Random.Range(0.35f, 1f))) +
+                        new Vector2(UnityEngine.Random.Range(-1f, 1f) * viewSize * 0.22f * fx.ScaleOf(stage), 0);
+                fx.Later(0.1f + i * 0.07f, () => fx.Kira(q, UnityEngine.Random.Range(8f, 12f), 0.6f));
+            }
         }
 
         // dạng hiển thị (người dùng dặn 2026-11-30): chạm chân dung mốc tier trên thanh tiến hóa. Mốc đã tới thì tướng hiện hình đó ở

@@ -16,6 +16,9 @@ Xương, lưới và chuyển động là của nhà phát hành game gốc; hì
 
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/bach_tuoc_rig.py        → inbox/bach_tuoc_2/rig/ (xem.html, khung_*.png)
     py -3 -I ArtGen/Spine/bach_tuoc_rig.py soi <clip> <giây,giây,...> [tỉ lệ]                 → rig/soi_<clip>.png (khung lớn nền xám)
+Clip thắng / thua "win", "lose" (2026-12-04, hàm thang_thua): dựng ra thư mục riêng (BT_DANG=1|2, BT_RA=ArtGen/Spine/thang_thua/dung/
+so_ngoc_<k>, PYTHONHASHSEED=0), rồi CHỈ ghép hai clip này vào file trong Assets bằng thang_thua/ghep_clip.py (dạng 1 dựng ra rig gộp tiến
+hóa như bản game); kiểm + GIF + tờ khung: ArtGen/Spine/bach_tuoc_tt_kiem.py so_ngoc_<k>.
 """
 import json
 import math
@@ -36,7 +39,8 @@ import bach_tuoc as BT  # noqa: E402
 import bach_tuoc_clip as BC  # noqa: E402
 
 TEN = f"bach_tuoc_{BT.K}"
-RA = os.path.join(BT.BASE, "rig")
+# BT_RA: thư mục đầu ra khác (2026-12-04, clip win / lose: dựng ra ArtGen/Spine/thang_thua/dung/<dạng> rồi chỉ ghép hai clip mới vào bản game)
+RA = os.environ.get("BT_RA") or os.path.join(BT.BASE, "rig")
 KG = 0.44                    # đơn vị rig con gốc → đơn vị rig của mình
 PXU = 0.64                   # pixel ảnh atlas cho mỗi đơn vị rig con gốc (atlas của họ: 0,5)
 # BẢN NHẸ (BT_NHE=1): dạng 2 gộp vào file dạng 1 cho clip evolve (chỉ hiện ~1,3 giây cuối): ảnh nhỏ, không hố, không tay chống, không
@@ -604,7 +608,289 @@ def lam_clip(sk, info):
             out.append(Clip(ten_, dur, attack, ev=ev[goc]))
         else:
             out.append(Clip(ten_, dur, (lambda t, P, goc=goc, lap=lap: dat_dang(P, goc, t, lap)), loop=lap, ev=ev.get(goc, [])))
+    if not NHE:
+        out += thang_thua(sk, dat_dang, HN)
     return out
+
+
+# ================================================================ win / lose (2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md)
+# Hộp kết quả trận + sân lúc kết trận phát lặp. Dựng ở tầng rig: ghép DÁNG KHOÁ lấy từ clip của con gốc (đã nướng IK) theo nhóm xương
+# rồi nội suy dáng → dáng, cộng lớp phủ (nảy, nén giãn quanh mặt đất, phồng đầu, sóng xúc tu gốc → ngọn, đổi mắt).
+#   GIO: hai vòi ngoài giơ cao (xúc tu 1 từ skill_04 0,6 s; xúc tu 6 từ skill_04 0,42 s, như dáng múa của chiêu cuối)
+#   CAO: đầu vươn cao (đầu của die_01 0,38 s)          XOE: các xúc tu xoè bẹt sát đất (die_01 0,42 s)
+#   XEP: cả con xẹp bè, xúc tu bè ra (stun_01 0,75 s)  — dáng nền của lose
+# win: khung đầu = khung cuối = khung 0 idle (mọi lớp phủ về 0 ở hai đầu). lose: cả vòng quanh dáng XEP (dao động chia hết độ dài).
+# Bạch tuộc con (con0..) là đồ của chiêu cuối: giữ ẩn.
+TT_T1 = BC.T1 + ["bone77", "bone78", "bone79"]          # xúc tu 1 (to, trước bên trái) + khối gốc của nó
+TT_T6 = BC.T6                                         # xúc tu 6 (sau đầu, bên phải: phía đối thủ)
+TT_T2 = BC.T2                                         # xúc tu 2 (móc, giữa)
+TT_NG = [b for ch in BC.NGON for b in ch]             # ba ngón nhỏ phía trước
+TT_DAU = ["bone4", "bone5", "bone6", "bone75", "bone76"]
+TT_XT = TT_T1 + TT_T6 + TT_T2 + TT_NG
+
+
+def thang_thua(sk, dat_dang, HN):
+    ease, cv, bao, rung = hoat.ease, hoat.cv, hoat.bao, hoat.rung
+    Z = [0.0, 0.0, 0.0, 1.0, 1.0]
+
+    def tu(goc, tau):
+        Q = khung.Pose()
+        dat_dang(Q, goc, tau, False)
+        return Q
+
+    N = tu("idle_01", 0.0)
+
+    def lai(*phan):
+        """dáng ghép: idle khung 0, các nhóm xương thay bằng dáng nguồn [(Pose, [xương])]."""
+        Q = N.copy()
+        for S, bs in phan:
+            for b in bs:
+                Q.t[b] = list(S.t.get(b, Z))
+        return Q
+
+    def noi(A, B, w):
+        Q = khung.Pose()
+        for b in set(A.t) | set(B.t):
+            a, c = A.t.get(b, Z), list(B.t.get(b, Z))
+            c[2] = a[2] + ((c[2] - a[2] + 180.0) % 360.0 - 180.0)          # góc đi đường ngắn
+            Q.t[b] = [a[i] + (c[i] - a[i]) * w for i in range(5)]
+        return Q
+
+    def chuoi(t, keys):
+        """keys [(giây, Pose, kiểu êm của đoạn tới khoá đó)] → Pose nội suy."""
+        if t <= keys[0][0]:
+            return keys[0][1].copy()
+        for (t0, A, _), (t1, B, e) in zip(keys[:-1], keys[1:]):
+            if t <= t1:
+                return noi(A, B, ease((t - t0) / max(1e-9, t1 - t0), e))
+        return keys[-1][1].copy()
+
+    def dat(P, Q):
+        for b, v in Q.t.items():
+            P.t[b] = list(v)
+
+    def keo(Q, b, s):
+        Q.t.setdefault(b, list(Z))[3] *= s
+        return Q
+
+    def xoay(Q, b, a):
+        Q.t.setdefault(b, list(Z))[2] += a
+        return Q
+
+    y2 = float(sk.W0["bone2"][1, 2])                  # gốc xương bone2 ở dáng gốc (thế giới rig)
+    ve_ = soi.Ve(sk)
+    y_dat = ve_.bao(N)[1]                             # mặt đất = đáy hình ở khung 0 idle
+
+    def ha(Q):
+        """dời dọc để đáy dáng Q nằm đúng mặt đất (dáng nguồn của die / stun lún xuống, dáng giơ vòi thì hổng chân)."""
+        return y_dat - ve_.bao(Q)[1]
+
+    def nen(P, sx, sy):
+        """nén giãn cả con quanh mặt đất: tỉ lệ ở bone2, bù dời cho đáy đứng yên."""
+        P.scale("bone2", sx, sy)
+        P.move("bone2", 0.0, -(y_dat - y2) * (sy - 1.0))
+
+    def song(P, ten, t, chu_ky, bien_do, tre, pha=0.0):
+        """sóng gốc → ngọn (gốc dẫn, mỗi đốt về ngọn trễ `tre` giây), biên độ theo từng đốt."""
+        for i, b in enumerate(ten):
+            P.rot(b, bien_do[i] * math.sin(2 * math.pi * (t - i * tre) / chu_ky + pha))
+
+    def song_len(P, ten, t, chu_ky, bien_do, tre, pha=0.0):
+        """sóng một phía (0 → bien_do → 0): xúc tu nằm sát đất chỉ ngóc ngọn LÊN, không cắm xuống đất (dấu theo hướng xúc tu)."""
+        for i, b in enumerate(ten):
+            P.rot(b, bien_do[i] * (0.5 - 0.5 * math.cos(2 * math.pi * (t - i * tre) / chu_ky + pha)))
+
+    def mat(P, ten):
+        for sl, h in (("mat", "mat"), ("mat_lim", "lim"), ("mat_nham", "nham")):
+            P.alpha[sl] = 1.0 if ten == h else 0.0
+
+    def tang(n, a0, a1):
+        return [a0 + (a1 - a0) * i / max(1, n - 1) for i in range(n)]
+
+    s04a, s04b = tu("skill_04", 0.6), tu("skill_04", 0.42)
+    GIO = lai((s04a, TT_T1), (s04b, TT_T6))
+    keo(GIO, "bone14", 1.22)
+    keo(GIO, "bone29", 1.22)
+    d38, d42 = tu("die_01", 0.38), tu("die_01", 0.42)
+    CAO = lai((d38, TT_DAU))
+    CAO_GIO = lai((d38, TT_DAU), (s04a, TT_T1), (s04b, TT_T6))
+    keo(CAO_GIO, "bone14", 1.22)
+    keo(CAO_GIO, "bone29", 1.22)
+    XOE = lai((d42, TT_XT))
+    XEP = tu("stun_01", 0.75)
+    H = HN
+    clips = []
+
+    if BT.K == 2:
+        # ---------------- win dạng 2 (Bát Trảo, to, nặng, ngạo): nén lấy đà, nhổm VƯƠN CAO đầu, hai vòi ngoài vụt GIƠ CAO (nảy nhẹ, đáp
+        # cham_dat), GẦM (đầu phồng, rung, vòi uốn sóng gốc → ngọn, hai vòi lệch pha), vung hai vòi lên rồi ĐẬP xuống đất hai bên
+        # (cham_dat, người dằn xuống), mắt lim dim tự đắc, hai cái nhún "hừ hừ", về dáng đứng.
+        D = 2.6
+        GIO_LEN = CAO_GIO.copy()                  # vòi vung ngược lên cao hơn trước cú đập
+        for b, a in (("bone13", 10.0), ("bone14", 8.0), ("bone28", -10.0), ("bone29", -8.0)):
+            xoay(GIO_LEN, b, a)
+        keo(GIO_LEN, "bone14", 1.08 / 1.22)       # thu bớt độ vươn trước khi quật ngang (khung bao ngang ≤ ~1,6 lần chiều cao)
+        XOE_DAP = noi(N, XOE, 0.8)                # đập: xoè bẹt sát đất (bớt một chút cho khỏi vươn ngang quá 1,6 lần chiều cao)
+        KEYS = [(0.0, N, "io"), (0.26, N, "io"), (0.50, CAO_GIO, "out"), (1.36, CAO_GIO, "io"), (1.50, GIO_LEN, "io"),
+                (1.68, XOE_DAP, "in"), (1.92, XOE_DAP, "io"), (2.60, N, "io")]
+        T_DAT1, T_GAM, T_DAT2 = 0.64, 0.80, 1.68
+
+        def win(t, P):
+            Q = chuoi(t, KEYS)
+            dat(P, Q)
+            # đáy dáng luôn chạm đất; nảy nhẹ (con nặng) và nén giãn quanh mặt đất
+            P.move("bone2", 0.0, ha(Q) + H * cv(t, [(0, 0), (0.30, 0), (0.50, 0.075, "out"), (T_DAT1, 0, "in"), (1.48, 0), (1.56, 0.02, "out"),
+                                            (T_DAT2, 0, "in"), (2.6, 0)]))
+            sx = cv(t, [(0, 1), (0.26, 1.08), (0.40, 0.94, "out"), (0.58, 0.97), (T_DAT1 + 0.02, 1.09, "out"), (0.80, 0.98), (0.95, 1.0),
+                        (1.50, 0.97), (T_DAT2 + 0.02, 1.10, "out"), (1.86, 0.98), (2.0, 1.0), (2.07, 1.035), (2.15, 0.99), (2.25, 1.03),
+                        (2.34, 1.0), (2.6, 1.0)])
+            sy = cv(t, [(0, 1), (0.26, 0.90), (0.40, 1.09, "out"), (0.58, 1.04), (T_DAT1 + 0.02, 0.91, "out"), (0.80, 1.03), (0.95, 1.0),
+                        (1.50, 1.04), (T_DAT2 + 0.02, 0.89, "out"), (1.86, 1.03), (2.0, 1.0), (2.07, 0.955), (2.15, 1.015), (2.25, 0.965),
+                        (2.34, 1.0), (2.6, 1.0)])
+            nen(P, sx, sy)
+            # gầm: đầu phồng + rung hai dáng, ngửa đầu tự hào; cuối clip ngửa nhẹ "hừ hừ"
+            ph = cv(t, [(0, 0), (T_GAM - 0.1, 0), (T_GAM + 0.04, 1, "out"), (1.25, 0.85), (1.42, 0)])
+            P.scale("bone5", 1.0 + 0.07 * ph, 1.0 + 0.09 * ph)
+            r = rung(t, T_GAM, 1.24, moi=1)
+            P.rot("bone4", 5.0 * ph + 1.6 * r + cv(t, [(0, 0), (1.9, 0), (2.08, 4.0), (2.4, 3.0), (2.6, 0)]))
+            P.scale("bone75", 1.0 + 0.10 * ph)
+            # sóng trên hai vòi đang giơ (gốc dẫn, hai vòi lệch pha) và sóng nhỏ trên các xúc tu còn lại
+            e = bao(t, 0.48, 1.44, 0.14, 0.12)
+            song(P, BC.T1, t, 0.52, [x * e for x in tang(6, 3.0, 17.0)], 0.06)
+            song(P, BC.T6, t, 0.52, [-x * e for x in tang(5, 3.0, 16.0)], 0.06, pha=2.0)
+            e2 = bao(t, 0.1, 2.5, 0.3, 0.4)
+            song(P, BC.T2, t, 0.65, [x * e2 for x in tang(5, 2.0, 9.0)], 0.07)
+            for j, ch in enumerate(BC.NGON):
+                song(P, ch, t, 0.65, [x * e2 for x in (3.0, 6.0, 9.0)], 0.06, pha=1.3 * j)
+            if 0.06 <= t < 0.42 or 1.60 <= t < 1.74 or 1.86 <= t < 2.42:
+                mat(P, "lim")
+            else:
+                mat(P, "mat")
+
+        clips.append(Clip("win", D, win, loop=True, ev=[(T_DAT1, "cham_dat", ""), (T_GAM, "gam", ""), (T_DAT2, "cham_dat", "")]))
+
+        # ---------------- lose dạng 2: xẹp bè sát đất, xúc tu rũ mềm như bún (sóng chậm), mắt lim dim; THỞ DÀI (hít phồng đầu, ngóc
+        # lên rồi xẹp sâu, nhắm mắt), rồi vòi trước (xúc tu 6, phía đối thủ) lấy ngọn VẼ VÒNG dưới đất, dỗi.
+        L = 3.0
+        X = XEP.copy()
+        xoay(X, "bone4", -7.0)                    # cúi gằm: mắt nhìn xuống đất
+        X_HA = ha(X)
+
+        def lose(t, P):
+            dat(P, X)
+            P.move("bone2", 0.0, X_HA)
+            hit = cv(t, [(0, 0), (0.40, 0), (1.10, 1, "io"), (1.20, 1)])
+            tho = cv(t, [(0, 0), (1.20, 0), (1.62, 1, "out"), (2.15, 1), (2.80, 0, "io"), (3.0, 0)])
+            hit = hit * (1 - min(1.0, max(0.0, (t - 1.20) / 0.22)))
+            P.scale("bone5", 1.0 + 0.06 * hit - 0.02 * tho, 1.0 + 0.10 * hit - 0.08 * tho)
+            P.rot("bone4", 7.0 * hit - 6.0 * tho)
+            P.move("bone2", 0.0, H * (0.025 * hit - 0.006 * tho))
+            nen(P, 1.0 + 0.04 * tho - 0.02 * hit, 1.0 - 0.05 * tho + 0.03 * hit)
+            # xúc tu rũ như bún: sóng chậm (một vòng / clip), gốc dẫn, lệch pha giữa các xúc tu
+            song_len(P, BC.T1, t, L, tang(6, -1.0, -10.0), 0.12)
+            song(P, BC.T2, t, L, tang(5, 2.0, 8.0), 0.12, pha=1.7)
+            for j, ch in enumerate(BC.NGON):
+                song(P, ch, t, L / 2, [2.0, 4.0, 7.0], 0.1, pha=0.9 * j)
+            # vẽ vòng: xúc tu 6 (phía đối thủ) lấy ngọn quay hai vòng nhỏ dưới đất (các đốt lệch pha) trong 1,85 → 2,9
+            v = bao(t, 1.85, 2.9, 0.2, 0.22)
+            w = 2 * math.pi * (t - 1.85) / 0.46
+            for b, a, p in (("bone27", 2.0, 0.6), ("bone28", 4.0, 0.0), ("bone29", 10.0, -0.9), ("bone30", 18.0, -1.8), ("bone31", 28.0, -2.7)):
+                P.rot(b, v * a * (0.5 + 0.5 * math.sin(w + p)))       # một phía (ngóc lên): ngọn vẽ trên mặt đất, không cắm xuống
+            song_len(P, BC.T6, t, L, [x * (1 - v) for x in tang(5, 1.0, 7.0)], 0.12, pha=3.1)
+            mat(P, "nham" if 1.22 <= t < 2.0 else "lim")
+
+        clips.append(Clip("lose", L, lose, loop=True))
+    else:
+        # ---------------- win dạng 1 (Trảo Nhi, nhỏ, lanh, tinh quái): hai cú nảy liền (cú sau cao hơn), trên không các xúc tu xoè quẫy
+        # sóng, đáp (cham_dat ×2); rồi giơ vòi to (xúc tu 1) lên VẪY như phất cờ, người nhún theo nhịp, phồng đầu reo (gam), mắt lim
+        # dim tinh quái, về dáng đứng.
+        D = 2.3
+        GIO1 = lai((s04a, TT_T1))
+        keo(GIO1, "bone14", 1.18)
+        xoay(GIO1, "bone12", 12.0)                # nghiêng ra ngoài (trái) cho khỏi che mắt lúc vẫy
+        xoay(GIO1, "bone13", 6.0)
+        KEYS = [(0.0, N, "io"), (0.12, N, "io"), (0.26, XOE, "out"), (0.44, N, "io"), (0.52, N, "io"), (0.70, XOE, "out"),
+                (0.86, XOE, "io"), (1.04, N, "io"), (1.26, GIO1, "io"), (1.80, GIO1, "io"), (2.30, N, "io")]
+        T_DAT1, T_DAT2, T_GAM = 0.40, 0.94, 1.22
+
+        def win(t, P):
+            Q = chuoi(t, KEYS)
+            dat(P, Q)
+            P.move("bone2", 0.0, ha(Q) + H * cv(t, [(0, 0), (0.14, 0), (0.27, 0.13, "out"), (T_DAT1, 0, "in"), (0.53, 0), (0.73, 0.24, "out"),
+                                            (T_DAT2, 0, "in"), (2.3, 0)]))
+            sx = cv(t, [(0, 1), (0.12, 1.12), (0.20, 0.90, "out"), (0.36, 0.97), (T_DAT1 + 0.02, 1.13, "out"), (0.50, 1.12),
+                        (0.58, 0.88, "out"), (0.85, 0.96), (T_DAT2 + 0.02, 1.15, "out"), (1.08, 0.97), (1.16, 1.0),
+                        (1.30, 1.04), (1.40, 0.98), (1.52, 1.04), (1.62, 0.98), (1.74, 1.03), (1.86, 1.0), (2.3, 1.0)])
+            sy = cv(t, [(0, 1), (0.12, 0.86), (0.20, 1.12, "out"), (0.36, 1.03), (T_DAT1 + 0.02, 0.85, "out"), (0.50, 0.86),
+                        (0.58, 1.14, "out"), (0.85, 1.04), (T_DAT2 + 0.02, 0.83, "out"), (1.08, 1.04), (1.16, 1.0),
+                        (1.30, 0.95), (1.40, 1.03), (1.52, 0.95), (1.62, 1.03), (1.74, 0.96), (1.86, 1.0), (2.3, 1.0)])
+            nen(P, sx, sy)
+            P.rot("bone3", cv(t, [(0, 0), (0.55, 0), (0.70, -6.0, "out"), (0.88, 4.0), (1.0, 0), (2.3, 0)]))
+            # trên không: mọi xúc tu quẫy sóng nhanh (gốc dẫn)
+            e = bao(t, 0.16, 0.40, 0.06, 0.06) + bao(t, 0.55, 0.95, 0.08, 0.08)
+            song(P, BC.T1, t, 0.30, [x * e for x in tang(6, 4.0, 18.0)], 0.04)
+            song(P, BC.T6, t, 0.30, [x * e for x in tang(5, 3.0, 13.0)], 0.04, pha=1.6)
+            song(P, BC.T2, t, 0.30, [x * e for x in tang(5, 3.0, 12.0)], 0.04, pha=3.0)
+            for j, ch in enumerate(BC.NGON):
+                song(P, ch, t, 0.30, [x * e for x in (4.0, 7.0, 10.0)], 0.04, pha=0.8 * j)
+            # vẫy cờ: vòi to đang giơ quét qua lại (gốc dẫn), các ngón nhỏ nhịp theo
+            e3 = bao(t, 1.10, 1.86, 0.12, 0.16)
+            song(P, BC.T1, t, 0.44, [x * e3 for x in tang(6, 4.0, 15.0)], 0.05)
+            for j, ch in enumerate(BC.NGON):
+                song(P, ch, t, 0.22, [x * e3 for x in (3.0, 6.0, 9.0)], 0.04, pha=0.8 * j)
+            ph = cv(t, [(0, 0), (T_GAM - 0.1, 0), (T_GAM + 0.04, 1, "out"), (1.55, 0.8), (1.75, 0)])
+            P.scale("bone5", 1.0 + 0.06 * ph, 1.0 + 0.08 * ph)
+            P.rot("bone4", 4.0 * ph + 1.2 * rung(t, T_GAM, 1.48, moi=1) + cv(t, [(0, 0), (1.6, 0), (1.8, 3.0), (2.05, 2.0), (2.3, 0)]))
+            if 0.04 <= t < 0.14 or 0.46 <= t < 0.56:
+                mat(P, "lim")
+            elif T_DAT1 - 0.01 <= t < T_DAT1 + 0.05 or T_DAT2 - 0.01 <= t < T_DAT2 + 0.06:
+                mat(P, "nham")
+            elif 1.58 <= t < 2.1:
+                mat(P, "lim")
+            else:
+                mat(P, "mat")
+
+        clips.append(Clip("win", D, win, loop=True, ev=[(T_DAT1, "cham_dat", ""), (T_DAT2, "cham_dat", ""), (T_GAM, "gam", "")]))
+
+        # ---------------- lose dạng 1: xẹp bè, xúc tu rũ; SỤT SỊT hai cái (giật hít ngắn), THỞ DÀI xẹp sâu nhắm mắt, rồi vòi to đưa lên
+        # GÃI ĐẦU ngượng ngùng (ngọn gãi nhanh trên đỉnh đầu), thả xuống.
+        L = 2.8
+        X = XEP.copy()
+        xoay(X, "bone4", -6.0)
+        GAI = lai((s04a, TT_T1))
+        for b, a in (("bone14", -6.0), ("bone15", -10.0), ("bone16", -14.0), ("bone17", -12.0)):  # ngọn khum vào chạm đỉnh đầu
+            xoay(GAI, b, a)
+        for b in TT_DAU + ["bone", "bone3"] + TT_T2 + TT_T6 + TT_NG:              # chỉ lấy xúc tu 1 của dáng gãi
+            GAI.t[b] = list(X.t.get(b, Z))
+        KL = [(0.0, X, "io"), (1.50, X, "io"), (1.92, GAI, "io"), (2.30, GAI, "io"), (2.74, X, "io"), (2.8, X, "io")]
+
+        def lose(t, P):
+            Q = chuoi(t, KL)
+            dat(P, Q)
+            P.move("bone2", 0.0, ha(Q))
+            sut = cv(t, [(0, 0), (0.28, 0), (0.33, 1, "out"), (0.42, 0), (0.50, 0), (0.55, 1, "out"), (0.66, 0), (2.8, 0)])
+            hit = cv(t, [(0, 0), (0.75, 0), (1.12, 1, "io"), (1.18, 1)]) * (1 - min(1.0, max(0.0, (t - 1.18) / 0.15)))
+            tho = cv(t, [(0, 0), (1.18, 0), (1.55, 1, "out"), (1.95, 1), (2.65, 0, "io"), (2.8, 0)])
+            P.scale("bone5", 1.0 + 0.03 * sut + 0.05 * hit - 0.035 * tho, 1.0 + 0.05 * sut + 0.075 * hit - 0.07 * tho)
+            P.rot("bone4", 2.5 * sut + 4.0 * hit - 5.0 * tho)
+            P.move("bone2", 0.0, H * (0.012 * sut + 0.012 * hit - 0.008 * tho))
+            nen(P, 1.0 + 0.03 * tho, 1.0 - 0.035 * tho)
+            song(P, BC.T2, t, L, tang(5, 1.5, 5.0), 0.12, pha=1.7)
+            song_len(P, BC.T6, t, L, tang(5, 1.0, 6.0), 0.12, pha=3.1)
+            for j, ch in enumerate(BC.NGON):
+                song(P, ch, t, L / 2, [1.5, 3.0, 4.5], 0.1, pha=0.9 * j)
+            g = bao(t, 1.88, 2.34, 0.06, 0.06)                       # gãi: ngọn rung nhanh hai dáng
+            r = math.sin(2 * math.pi * (t - 1.88) / 0.11)
+            P.rot("bone16", 7.0 * g * r)
+            P.rot("bone17", 12.0 * g * r)
+            song_len(P, BC.T1, t, L, [x * (1 - g) for x in tang(6, -1.0, -8.0)], 0.12)
+            if 0.30 <= t < 0.36 or 0.52 <= t < 0.58 or 1.20 <= t < 1.95:
+                mat(P, "nham")
+            else:
+                mat(P, "lim")
+
+        clips.append(Clip("lose", L, lose, loop=True))
+    return clips
 
 
 def tien_hoa(skA, clipsA):

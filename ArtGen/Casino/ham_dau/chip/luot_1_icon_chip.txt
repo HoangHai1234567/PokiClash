@@ -1,0 +1,17 @@
+IMAGES (in this order):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\ham_dau\chip\icon_mau.png : six existing icons of the same game on a brown strip (shield badges, crown, trophy, ball). Copy their drawing style only.
+
+SAVE: C:\Atomik\PokiWar\ArtGen\Casino\ham_dau\chip\tai_ve\icon_chip.png (if the name exists add _2, _3...). Do not edit, move or delete any other file.
+
+Draw ONE game icon, centred, filling about 80% of a square canvas, on a FULLY TRANSPARENT background.
+
+What it is: the "fight token" of an underground pit arena on a gambling island. Players tap a row of these tokens to pick the opponent tier; the game prints the tier number in the middle.
+- A chunky round medallion, seen straight from the front.
+- Rim: a thick dark iron ring (blue-grey) with 6 round rivets spaced evenly around it.
+- Behind the medallion: two short swords crossed in an X. Only their ends show outside the medallion: the two blade tips poke out at the upper-left and upper-right, the two hilts (bronze-gold crossguard and grip, round pommel) poke out at the lower-left and lower-right. Steel blades light grey.
+- Centre: a large flat round plate of cream parchment colour, about 55% of the medallion diameter, COMPLETELY EMPTY (no number, no letter, no symbol, no drawing on it).
+- Shape simple and bold, readable at 48 px.
+
+Style (same as image 1): hand-drawn, thick dark-brown ink outline (#2B2118), flat colour filled with coloured pencil / crayon strokes, light hatching inside shapes, one small white highlight on the iron rim. A white paper-sticker border about 8 px wide around the whole silhouette, like the shield badges in image 1.
+
+Do NOT draw: any text, number, letter or symbol anywhere; drop shadow, cast shadow, glow or shadow under the icon; background colour, frame or ground; extra objects.

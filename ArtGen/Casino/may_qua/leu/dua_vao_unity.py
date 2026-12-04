@@ -1,5 +1,7 @@
 # Đưa hình lều Hội Máy Quả vào Unity (Assets/03 Art/Casino/Leu/sl_*, rig Assets/03 Art/Casino/MayQua/may_qua.bytes).
-# - sl_nen.jpg: nền lều 1144 x 2048 (nen_leu_qua_2k.jpg; ArtPostprocessor nhập 2048 theo tên "/Casino/Leu/sl_nen").
+# - sl_nen.jpg: nền lều 1144 x 2048, lấy bản mới nhất có: nen_v3/nen_2k_mo.jpg (2026-12-04, bỏ bệ tròn liền nền; bệ là lớp riêng sl_be.png
+#   do nen_v3/be.py làm), rồi nen_v2/nen_2k_mo.jpg (tường một màu trơn, mờ nhẹ), rồi nen_leu_qua_2k.jpg bản cũ.
+#   ArtPostprocessor nhập 2048 theo tên "/Casino/Leu/sl_nen".
 # - sl_bt_0..8.png: 9 biểu tượng cuộn cắt từ bieu_tuong_1k.png (nền hồng), theo mã biểu tượng của Core/Casino/Slots.cs:
 #   0..4 ngọc hệ (Elements.All = Kim, Mộc, Thủy, Hỏa, Thổ), 5 bi, 6 huy hiệu khách mời, 7 Sao, 8 Rương. 200 x 200 px (hiện ~90).
 # - sl_bt_0..8_nhoe.png: cùng biểu tượng kéo nhoè dọc, 200 x 380 (cuộn chạy nhanh thì SlotReels đổi sang hình này).
@@ -19,7 +21,9 @@ os.makedirs(LEU, exist_ok=True)
 os.makedirs(MQ, exist_ok=True)
 sys.path.insert(0, os.path.join(HERE, "..", "rig"))
 
-nen = Image.open(os.path.join(HERE, "nen_leu_qua_2k.jpg")).convert("RGB")
+nen_src = next(p for p in (os.path.join(HERE, "nen_v3", "nen_2k_mo.jpg"), os.path.join(HERE, "nen_v2", "nen_2k_mo.jpg"),
+                           os.path.join(HERE, "nen_leu_qua_2k.jpg")) if os.path.exists(p))
+nen = Image.open(nen_src).convert("RGB")
 nen.save(os.path.join(LEU, "sl_nen.jpg"), quality=92)
 
 a = np.asarray(Image.open(os.path.join(HERE, "bieu_tuong_1k.png")).convert("RGB")).astype(np.float32)

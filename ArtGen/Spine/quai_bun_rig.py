@@ -587,7 +587,9 @@ def dung():
                  ("troi", "cast: nắm đấm khổng lồ trồi dưới chân đối thủ"), ("hut", "skill: hút đất đá vào miệng"),
                  ("ha", "skill: đầu phình thành hàm khổng lồ"), ("phun", "skill: phun dòng bùn đá"), ("khep", "skill: khép hàm"),
                  ("dap", "appear: bập xuống đất (VFX toé bùn)"), ("gam", "appear: gầm"), ("bong", "idle: bong bóng bùn vỡ trên lưng"),
-                 ("chay", "die: chảy sụp thành vũng")):
+                 ("chay", "die: chảy sụp thành vũng"),
+                 ("nuot", "win: đớp ực (tiếng nuốt)"), ("cham_dat", "win: nảy bùn đáp bẹp xuống đất (VFX toé bùn, rung)"),
+                 ("vo_bung", "win: vỗ bụng (tiếng bẹp)"), ("o", "win: ợ một cái"), ("tho_dai", "lose: thở dài (VFX sủi bọt bùn)")):
         sk.su_kien(e, m)
     if NON:
         # dạng non: nhân tỉ lệ dáng gốc (xương con thừa hưởng; điểm gắn lưu theo hệ xương nên mảnh co / phình theo). Quả bóng, cục đất co quanh
@@ -1167,6 +1169,218 @@ def lam_clip(sk, info, cao=1000.0):
         P.move("all", 0.0, (1.0 - sy) * (info["y_day"] - info["y_all"]))
         dam(P, float(np.clip(1.0 - (t - D_DIE) / TAN, 0.0, 1.0)))
 
+    # ================================================ WIN / LOSE (2026-12-04, thang_thua/DAC_TA.md, mã tướng ho_kim_cuong): hộp kết quả
+    # trận + sân lúc kết trận, phát LẶP. win: khung đầu = khung cuối = khung 0 idle; lose: cả vòng ở dáng xìu. Nền là idle_01 CHẠY (chu kỳ
+    # nền 1,333 s: idle_01 ở 0 / 1,333 / 2,667 trùng nhau) để dải bùn trên lưng, vai vẫn lượn và đầu cuối khớp; dáng mượn của họ (show_01
+    # há to, hit_02 ngậm, stun_01 gục, die_01 chảy) chỉ pha vào LÕI thân, không pha vào dải bùn (STRAND: dải bùn tự rũ / quất bằng mã).
+    # Không tự xoay bone3 / bone4 (mảnh thân `than` bám path lujing của họ: xoay riêng là rách cổ); nén giãn, nảy, lắc đi bằng `all` (quanh
+    # điểm mặt đất dưới bụng), `bone2`; há / ngậm miệng chỉ bằng dáng của họ (hàm dưới = bụng, bản lề bone37) và xoay nhẹ bone37.
+    D_WIN, D_LOSE = 2.4, 2.8
+    W_NEN, W_GAM, W_DOP, W_NUOT, W_BAT, W_DAP = 0.26, 0.50, 0.66, 0.82, 0.96, 1.14
+    W_VO = (1.42, 1.70)                          # hai cú vỗ bụng (nắm đá tay gần chạm bụng)
+    W_O = 2.04                                   # ợ một cái (há hé, đầu giật)
+    H_NAY = 85.0 if NON else 80.0                # độ cao cú nảy (đơn vị rig; cao thật 694 / 1020: dạng non nhẹ, nảy 0,12 × cao, dạng 2 0,08)
+    K_HA_NON = 0.35                              # dạng non: lúc há to khép bớt hàm dưới (bụng to theo đầu) cho khỏi thụt dưới đất
+    STRAND_CHUOI = [["bone50", "bone50b", "bone50b2"], ["bone51", "bone51b", "bone51c", "bone51d"],
+                    ["bone52", "bone51b2", "bone51c2", "bone51d2"], ["lujing_09", "lujing_010", "lujing_011", "lujing_012", "lujing_013"],
+                    ["bone48", "bone49", "bone49b"], ["bone47", "bone47b", "bone47c", "bone47c2"],
+                    ["bone46", "bone57", "bone58", "bone59", "bone60", "bone61", "bone62"], ["bone45", "bone45b", "bone45c", "bone45c2"],
+                    ["bone53", "bone54", "bone55", "bone56"]]
+    STRAND = {b for ch in STRAND_CHUOI for b in ch}
+    # chiều "rũ" của từng dải: gốc chĩa sang trái (lưng) thì xoay ngược kim đồng hồ, chĩa sang phải thì xuôi (đổ về phía nó đang nghiêng)
+    RU = [1.0 if sk.W0[ch[0]][0, 0] < 0 else -1.0 for ch in STRAND_CHUOI]
+    P_HA = dang("show_01", 1.05)                 # há to, dang tay (như gầm ở appear)
+    P_NGAM = dang("hit_02", 0.30)                # ngậm chặt, nhe răng, ưỡn người, hai nắm đá thả hai bên bụng
+    P_GUC = dang("stun_01", 1.70)                # gù gục, đầu cúi
+    P_CHAY = dang("die_01", 0.70)                # chảy bè xuống đất
+    P_I0 = dang("idle_01", 0.0)
+
+    def nen_idle(P, s):
+        """idle ở giây s (không chớp mắt): idle_01 + thân nở xẹp như f_idle."""
+        dat(P, "idle_01", s, True)
+        P.scale("bone2", 1.0 + 0.012 * song_(s, D_IDLE / 2, 0.2), 1.0 - 0.012 * song_(s, D_IDLE / 2, 0.2))
+
+    TAY_XA = {"bone19", "bone20", "bone21", "bone22"} | {f"bone{k}" for k in range(23, 31)}   # tay xa (vai → nắm đá)
+
+    def pha_loi(P, Pb, w, bo=(), chi=None):
+        """pha dáng Pb vào lõi thân (mọi xương trừ dải bùn, trừ `bo`; chi: chỉ các xương này)."""
+        if w <= 1e-4:
+            return
+        for b in ((set(P.t) | set(Pb.t)) if chi is None else set(chi)) - STRAND - set(bo):
+            a_ = P._g(b)
+            b_ = Pb.t.get(b, [0.0, 0.0, 0.0, 1.0, 1.0])
+            for q in range(5):
+                a_[q] += (b_[q] - a_[q]) * w
+
+    def nen_gian(P, sx, sy):
+        """co / giãn cả thân quanh điểm mặt đất dưới bụng (như co_than, khác tỉ lệ hai trục)."""
+        if abs(sx - 1.0) < 1e-5 and abs(sy - 1.0) < 1e-5:
+            return
+        ax, ay = sk.W0["all"][:2, 2]
+        px_, py_ = sk.W0["bong"][0, 2], info["y_day"]
+        P.scale("all", sx, sy)
+        P.move("all", (1 - sx) * (px_ - ax), (1 - sy) * (py_ - ay))
+
+    def lach(t, t0, A, chu_ky=0.24, tat=0.14):
+        """rung tắt dần sau giây t0 (bắt đầu từ 0, cực trị đầu ở 1/4 chu kỳ)."""
+        return A * math.exp(-(t - t0) / tat) * math.sin((t - t0) * 2 * math.pi / chu_ky) if t > t0 else 0.0
+
+    def day_bun(P, t, ru, quat):
+        """dải bùn: rũ `ru` (độ mỗi đốt, lớn dần ra ngọn), quất theo tín hiệu quat(giây) trễ 0,03 s mỗi đốt (> 0 = đổ xuống)."""
+        for j, ch in enumerate(STRAND_CHUOI):
+            n = len(ch)
+            k_ = 4.0 / n                                              # dải dài nhiều đốt thì mỗi đốt xoay ít hơn
+            for i, b in enumerate(ch):
+                a = ru * (0.6 + 0.4 * i) * k_ + 7.0 * k_ * (0.6 + 0.4 * i) * quat(t - 0.03 * i - 0.02 * j)
+                if abs(a) > 1e-4:
+                    P.rot(b, RU[j] * a)
+
+    G37_KHEP = list(dang("hit_01", 0.05).t["bone37"])           # hàm dưới (bone37) lúc ngậm chặt của họ: nâng bụng lên sát đầu
+
+    def khep_mieng(P, c):
+        """khép miệng mức c (0 = để nguyên, 1 = ngậm chặt như hit_01): chỉ pha xương bản lề hàm bone37 (cách họ khép miệng)."""
+        if c <= 1e-4:
+            return
+        a_ = P._g("bone37")
+        for q in range(5):
+            a_[q] += (G37_KHEP[q] - a_[q]) * c
+
+    def vo_tay(P, w):
+        """tay gần vỗ bụng: IK hai đoạn (bone8 → bone9, ngọn ở cổ tay bone10) đưa cổ tay vào mép trái bụng; w = 1 chạm, < 0 nhấc ra."""
+        if abs(w) < 1e-4:
+            return
+        Q = P.copy()
+        W = sk.the_gioi(Q)
+        co = W["bone10"][:2, 2]
+        bung = W["bone38b"][:2, 2]
+        dich = co + (bung - co) * 0.42
+        b10 = sk.bones[sk.bi["bone10"]]
+        hoat.ik_hai_doan(sk, Q, "bone8", "bone9", dich, ngon=(b10["x"], b10["y"]))
+        for b in ("bone8", "bone9"):
+            d = Q.t[b][2] - P._g(b)[2]
+            P.rot(b, w * (((d + 180.0) % 360.0) - 180.0))
+
+    # ---- win 2,4 s (quái bùn háu ăn khoái chí): NÉN lấy đà → PHÌNH TO vươn lên HÁ TO (gam 0,50, dáng show_01) → ĐỚP "ực" 0,66 (sập về
+    # dáng ngậm hit_02, mắt nhắm tịt, cục nuốt chạy xuống làm bụng phồng) → NẢY bùn nhão, ĐÁP BẸP (cham_dat 1,14, thân rung thạch, dải
+    # bùn quất) → VỖ BỤNG hai cái (1,42 / 1,70, mắt nhắm khoái chí, thân lắc lư) → Ợ một cái 2,04 → idle.
+    K_HA = [(0, 0), (W_NEN, 0.12), (W_GAM, 1.0, "out"), (W_DOP - 0.10, 1.0), (W_DOP, 0.0, "io")]
+    K_NGAM = [(0, 0), (W_DOP - 0.10, 0.0), (W_DOP + 0.01, 1.0, "io"), (1.98, 1.0), (D_WIN - 0.06, 0.0, "io")]
+    K_SY_W = [(0, 1.0), (W_NEN, 0.86), (W_GAM, 1.10, "out"), (W_DOP - 0.05, 1.06), (W_DOP + 0.03, 0.92, "out"), (W_NUOT, 1.03),
+              (W_BAT - 0.02, 0.90), (W_BAT + 0.06, 1.12, "out"), (W_DAP - 0.03, 1.05), (W_DAP + 0.03, 0.80, "out")]
+    K_PHINH = [(0, 1.0), (W_NEN, 1.0), (W_GAM, 1.10, "out"), (W_DOP, 1.07), (W_NUOT + 0.12, 1.0, "io")]
+    K_GAT = [(0, 0), (W_DOP - 0.02, 0.0), (W_DOP + 0.05, -7.0, "out"), (W_NUOT + 0.06, 3.0, "io"), (1.95, 4.0), (D_WIN - 0.08, 0.0, "io")]
+    K_QUAT = [(0, 0), (W_NEN, -0.4), (W_GAM, 0.6, "out"), (W_DOP, -0.3, "out"), (W_NUOT, 0.0), (W_BAT, 0.0), (W_BAT + 0.07, 0.8, "out"),
+              (W_DAP - 0.02, -0.4, "io"), (W_DAP + 0.01, 0.0)]
+
+    def f_win(t, P):
+        nen_idle(P, t * D_IDLE / D_WIN)                               # hai chu kỳ nền trong 2,4 s: đầu, cuối trùng khung 0 idle
+        o = xung_(t, W_O, 0.20)
+        ha = hoat.cv(t, K_HA)
+        pha_loi(P, P_HA, ha)
+        if NON:                                                       # đầu × 1,45: há hết cỡ thì hàm dưới (bụng) thụt xuống dưới đất
+            khep_mieng(P, K_HA_NON * ha)
+            pha_loi(P, P_I0, 0.8 * ha, chi=TAY_XA)                    # tay xa gần như giữ dáng idle (bề ngang ≤ ~1,6 × cao)
+        pha_loi(P, P_NGAM, hoat.cv(t, K_NGAM) * (1.0 - 0.45 * o))   # ợ: hé miệng (bớt dáng ngậm)
+        # nén giãn (giữ thể tích) + phình to + nảy
+        if t <= W_DAP + 0.03:
+            sy = hoat.cv(t, K_SY_W)
+        else:
+            u = t - (W_DAP + 0.03)
+            sy = 1.0 - 0.20 * math.exp(-u / 0.13) * math.cos(2 * math.pi * u / 0.26)
+        for tv in W_VO:
+            sy -= 0.035 * xung_(t, tv - 0.02, 0.14)
+        sy += 0.03 * o
+        if t > D_WIN - 0.5:                                           # đuôi rung tắt hẳn trước khi khép vòng
+            sy = 1.0 + (sy - 1.0) * hoat.cv(t, [(D_WIN - 0.5, 1.0), (D_WIN - 0.1, 0.0, "io")])
+        ph = hoat.cv(t, K_PHINH)
+        if NON:                                                       # dạng non idle đã rộng 1,55 × cao: phình / bè ngang ít, phình cao
+            nen_gian(P, (1.0 + 0.3 * (ph - 1.0)) * sy ** -0.4, ph * sy)
+        else:
+            nen_gian(P, ph * sy ** -0.7, ph * sy)
+        if W_BAT + 0.02 < t < W_DAP:
+            u = (t - W_BAT - 0.02) / (W_DAP - W_BAT - 0.02)
+            P.move("all", 0.0, H_NAY * 4.0 * u * (1.0 - u))
+        # đầu: gật "ực" rồi hếch cằm khoái chí; ợ: giật ngửa
+        P.rot("bone5", hoat.cv(t, K_GAT) + 5.0 * o)
+        # cục nuốt chạy xuống: bụng (hàm dưới) phồng tròn rồi xẹp, vỗ thì rung
+        g = xung_(t, W_DOP + 0.04, 0.34)
+        rb = sum(lach(t, tv, 0.05, 0.16, 0.10) for tv in W_VO) + lach(t, W_DAP + 0.02, 0.05, 0.22, 0.12)
+        P.scale("bone38", 1.0 + 0.18 * g + rb, 1.0 + 0.18 * g + rb)
+        # lắc lư khoái chí lúc vỗ bụng
+        lu = hoat.bao(t, 1.24, 2.0, 0.2, 0.25)
+        P.rot("bone2", 2.5 * lu * math.sin(2 * math.pi * (t - 1.24) / 0.56))
+        # vỗ bụng: nhấc ra (−0,35) → vỗ vào (1) → bật ra
+        v = 0.0
+        for tv in W_VO:
+            v += hoat.cv(t, [(tv - 0.24, 0.0), (tv - 0.10, -0.35, "io"), (tv, 1.0, "io"), (tv + 0.04, 1.0), (tv + 0.18, 0.0, "io")])
+        vo_tay(P, v)
+        # dải bùn: quất theo nén / nảy / đáp, rung sau mỗi cú vỗ
+        day_bun(P, t, 0.0, lambda x: hoat.cv(x, K_QUAT) + lach(x, W_DAP, 1.0, 0.26, 0.16)
+                + sum(lach(x, tv, 0.3, 0.2, 0.1) for tv in W_VO) + lach(x, W_O, 0.3, 0.2, 0.1))
+        if W_DOP - 0.01 <= t < W_DOP + 0.12 or 1.28 <= t < 1.96:
+            P.att["mat"] = "mat_nham"                                 # nhắm tịt lúc ực; nhắm khoái chí lúc vỗ bụng
+
+    # ---- lose 2,8 s: cả vòng ở dáng XÌU như bùn sắp tan (dáng gục stun_01 + một phần dáng chảy die_01, thân bè ra, dải bùn rũ, mắt nhắm,
+    # hàm trễ). Thở dài: hít lên (0,3 → 1,0: thân nhô, đầu nhích lên, hé mắt) → xẹp sâu bè ra (tho_dai 1,10: hàm trễ thêm, đầu gục, game
+    # sủi bọt) → lắc lư nhão tắt dần → về.
+    K_THO = [(0, 0), (0.30, 0.0), (1.00, 1.0), (1.10, 1.0), (1.85, -1.0), (2.45, 0.0), (D_LOSE, 0.0)]
+
+    W_I0 = sk.the_gioi(P_I0)
+    CO_XA0 = W_I0["bone22"][:2, 2].copy()                          # cổ tay xa ở khung 0 idle (nắm đá chống đất)
+    VAI_XA0 = W_I0["bone20"][:2, 2].copy()
+    K_VAI = 0.8
+
+    def ghim_tay_xa(P):
+        """tay xa (sau hàm) khi thân gục / xệ: vai xa (bone19, khuất sau đầu) chỉ tụt (1 − K_VAI) phần độ tụt thân, rồi IK bone20 →
+        bone21 cho cổ tay (bone22) bám chỗ cũ trên đất: khuỷu, nắm đá không thụt xuống dưới đất (đo 2026-12-04: không nâng vai thì vai tụt
+        ~150, tay gập hết cỡ, cánh tay trên lòi dưới đáy ~80)."""
+        W = sk.the_gioi(P)
+        tut = float(VAI_XA0[1] - W["bone20"][1, 2])
+        if tut > 0.0:
+            cha = sk.bones[sk.bi["bone19"]]["parent"]
+            dl = np.linalg.solve(W[cha][:2, :2], np.array([0.0, K_VAI * tut]))
+            P.move("bone19", float(dl[0]), float(dl[1]))
+        b22 = sk.bones[sk.bi["bone22"]]
+        hoat.ik_hai_doan(sk, P, "bone20", "bone21", CO_XA0, ngon=(b22["x"], b22["y"]))
+
+    DAY_BUN = [f"bone{k}" for k in range(31, 37)]                   # xương mép đáy lưới thân (con trực tiếp của bone2, sát đất)
+
+    def giu_day(P, th):
+        """lắc lư thân (xoay bone2 th độ) mà mép đáy bùn vẫn nằm yên trên đất: xoay ngược vị trí + góc các xương đáy quanh gốc bone2
+        (đo 2026-12-04: xoay cả khối thì mép đáy phía nghiêng thụt đất ~30)."""
+        c, s = math.cos(math.radians(-th)), math.sin(math.radians(-th))
+        for nm in DAY_BUN:
+            b = sk.bones[sk.bi[nm]]
+            g = P.t.get(nm, khung.ZERO)
+            x, y = b["x"] + g[0], b["y"] + g[1]
+            P.move(nm, c * x - s * y - x, s * x + c * y - y)
+            P.rot(nm, -th)
+
+    def f_lose(t, P):
+        nen_idle(P, t * (D_IDLE / 2) / D_LOSE)                      # một chu kỳ nền, chậm: thở mệt
+        pha_loi(P, P_GUC, 0.60, bo=TAY_XA)                            # tay xa giữ dáng đứng (dáng gục ấn nắm đá xuống dưới đất)
+        pha_loi(P, P_CHAY, 0.15)
+        b = hoat.cv(t, K_THO)
+        if NON:                                                       # bè ra; hít thì nhô, thở ra thì xẹp sâu (dạng non idle đã rộng: bè ít)
+            nen_gian(P, 1.04 - 0.025 * b, 0.90 + 0.045 * b)
+        else:
+            nen_gian(P, 1.08 - 0.035 * b, 0.90 + 0.045 * b)
+        lu = 2.0 * math.sin(2 * math.pi * t / D_LOSE) + lach(t, 1.85, 2.2, 0.36, 0.28)
+        P.rot("bone2", lu)
+        giu_day(P, lu)
+        # gục đầu, mõm chúc xuống; hít thì ngẩng lên, thở ra gục thêm, hàm trễ hé. Dạng non đầu × 1,45, hàm dưới là khối bụng chạm đất:
+        # gục / trễ hàm ít (đo 2026-12-04: gục thêm 3° + trễ hàm 0,15 làm bụng thụt đất ~30)
+        if NON:
+            P.rot("bone5", -7.0 + 3.0 * max(b, 0.0) + 1.0 * min(b, 0.0))
+            khep_mieng(P, 0.85 - 0.06 * max(0.0, -b))
+        else:
+            P.rot("bone5", -12.0 + 4.0 * b)
+            khep_mieng(P, 0.85 - 0.40 * max(0.0, -b))
+        P.scale("bone38", 1.0 + 0.03 * b, 1.0 + 0.03 * b)
+        day_bun(P, t, 14.0 - 3.0 * b, lambda x: 0.25 * math.sin(2 * math.pi * x / D_LOSE) + lach(x, 1.85, 0.5, 0.36, 0.28))
+        ghim_tay_xa(P)
+        P.att["mat"] = "mat" if 0.62 <= t < 0.98 else "mat_nham"
+
     clips = [
         Clip("appear", D_APPEAR, f_appear, ev=[(0.02, "roi", ""), (T_NAY1, "nay", ""), (T_NAY2, "nay", ""), (T_BUNG, "bung", ""),
                                                 (T_GAM_A, "gam", "")]),
@@ -1180,6 +1394,9 @@ def lam_clip(sk, info, cao=1000.0):
                                             (T_VE0, "ve", "")], trung=T_TRUNG_S),
         Clip("hit", CD["hit_01"][0], f_hit),
         Clip("die", D_DIE + TAN, f_die, ev=[(0.55, "chay", "")]),
+        Clip("win", D_WIN, f_win, loop=True, ev=[(W_GAM, "gam", ""), (W_DOP, "nuot", ""), (W_DAP, "cham_dat", ""), (W_VO[0], "vo_bung", ""),
+                                                 (W_VO[1], "vo_bung", ""), (W_O, "o", "")]),
+        Clip("lose", D_LOSE, f_lose, loop=True, ev=[(1.10, "tho_dai", "")]),
     ]
     if NON:
         # dạng non đầu to 1,45 lần: hàm dưới lúc gầm (appear), hàm khổng lồ lúc nhổ (skill), hàm lúc chảy sụp (die) thụt sâu hơn mép mặt nạ

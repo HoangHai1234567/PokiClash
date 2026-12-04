@@ -1,0 +1,109 @@
+{
+ "sheet": "home_lv2",
+ "W": 1536,
+ "H": 1024,
+ "items": [
+  {
+   "name": "home_b_orchard_t4",
+   "src": "Home/home_b_orchard_t4.png",
+   "crop": [
+    0,
+    0,
+    486,
+    753
+   ],
+   "dst": [
+    26,
+    26,
+    349,
+    540
+   ],
+   "scale": 0.7181069958847737
+  },
+  {
+   "name": "home_b_field_t4",
+   "src": "Home/home_b_field_t4.png",
+   "crop": [
+    0,
+    0,
+    499,
+    715
+   ],
+   "dst": [
+    409,
+    26,
+    358,
+    513
+   ],
+   "scale": 0.717434869739479
+  },
+  {
+   "name": "home_b_field_t3",
+   "src": "Home/home_b_field_t3.png",
+   "crop": [
+    0,
+    0,
+    480,
+    607
+   ],
+   "dst": [
+    801,
+    26,
+    344,
+    436
+   ],
+   "scale": 0.7166666666666667
+  },
+  {
+   "name": "home_b_orchard_t3",
+   "src": "Home/home_b_orchard_t3.png",
+   "crop": [
+    0,
+    0,
+    462,
+    570
+   ],
+   "dst": [
+    1179,
+    26,
+    331,
+    409
+   ],
+   "scale": 0.7164502164502164
+  },
+  {
+   "name": "home_b_orchard_t2",
+   "src": "Home/home_b_orchard_t2.png",
+   "crop": [
+    0,
+    0,
+    465,
+    516
+   ],
+   "dst": [
+    26,
+    600,
+    334,
+    370
+   ],
+   "scale": 0.7182795698924731
+  },
+  {
+   "name": "home_b_field_t2",
+   "src": "Home/home_b_field_t2.png",
+   "crop": [
+    0,
+    0,
+    451,
+    514
+   ],
+   "dst": [
+    394,
+    600,
+    324,
+    369
+   ],
+   "scale": 0.7184035476718403
+  }
+ ]
+}

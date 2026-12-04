@@ -75,6 +75,17 @@ namespace PokiClash
             public SketchButton ok;
         }
 
+        // thanh đáy bản 2 (người dùng 2026-12-04 "thiết kế lại bộ UI ở dưới nữa, xấu quá"): nút CÂU xanh lá có chip số mồi; ô Sổ Cá, Mồi,
+        // Giỏ cá (icon + số ở chân tối; chữ chân là Label của SketchButton). Giỏ cá chỉ hiện khi có cá, icon hộp mồi thở khi hết mồi.
+        [Serializable]
+        public struct BarUi
+        {
+            public RectTransform baitChip;
+            public TextMeshProUGUI baitLeft, pack;
+            public Breathe baitBreath;
+            public GameObject sellRoot;
+        }
+
         // cảnh: nền + shader nước, người câu, dây, phao, đồ ngắm, giọt nước, cá vọt
         [Serializable]
         public struct SceneUi
@@ -103,6 +114,7 @@ namespace PokiClash
         [SerializeField] TextMeshProUGUI baitText;
         [Header("Dưới")]
         [SerializeField] SketchButton dexBtn, sellBtn, baitBtn;
+        [SerializeField] BarUi bar;
         [Header("Kết quả")]
         [SerializeField] ResultUi res;
         [Header("Sổ Cá")]
@@ -220,6 +232,9 @@ namespace PokiClash
 
         // Dùng khi dựng prefab (Editor): lớp hiệu ứng chạm trúng
         public void SetupFx(HitFx f) => fx = f;
+
+        // Dùng khi dựng prefab (Editor): phần riêng của thanh đáy bản 2
+        public void SetupBar(BarUi b) => bar = b;
 
         // ---------- cảm giác chạm ----------
 
@@ -481,12 +496,43 @@ namespace PokiClash
             var d = D;
             double now = Now;
             int free = Fishing.FreeLeft(s, d, now);
-            baitText.text = Loc.F("Mồi: {0} miễn phí · {1} mua", free, Casino.Of(s).bait);
+            int bought = Casino.Of(s).bait;
+            baitText.text = Loc.F("Mồi: {0} miễn phí · {1} mua", free, bought);
             int v = Fishing.CreelValue(s, d);
-            sellBtn.SetText(v > 0 ? Loc.F("Bán cá · {0} bi", NumFmt.Short(v)) : Loc.T("Bán cá"));
-            sellBtn.Locked = v <= 0;
-            baitBtn.SetText(Loc.F("Mua {0} mồi · {1} bi", C.baitPack, Fishing.BaitCost(s, d)));
-            dexBtn.SetText(Loc.F("Sổ Cá {0}/{1}", Casino.Of(s).dex.Count(kv => kv.Value.n > 0 && C.fish.Any(f => f.id == kv.Key)), C.fish.Count));
+            int caught = Casino.Of(s).dex.Count(kv => kv.Value.n > 0 && C.fish.Any(f => f.id == kv.Key));
+            if (bar.sellRoot)
+            {
+                // thanh đáy bản 2: ô chỉ mang số (icon nói việc), giỏ trống thì ẩn ô giỏ
+                sellBtn.SetText(NumFmt.Short(v));
+                baitBtn.SetText(NumFmt.Short(Fishing.BaitCost(s, d)));
+                dexBtn.SetText(caught + "/" + C.fish.Count);
+                if (bar.pack) bar.pack.text = "+" + C.baitPack;
+                int left = Fishing.BaitLeft(s, d, now);
+                if (bar.baitLeft)
+                {
+                    bar.baitLeft.text = "×" + left;
+                    bar.baitLeft.color = left > 0 ? Color.white : NoBait;
+                }
+                if (bar.baitBreath) bar.baitBreath.enabled = left <= 0;   // hết mồi: hộp mồi thở mời mua
+            }
+            else
+            {
+                sellBtn.SetText(v > 0 ? Loc.F("Bán cá · {0} bi", NumFmt.Short(v)) : Loc.T("Bán cá"));
+                sellBtn.Locked = v <= 0;
+                baitBtn.SetText(Loc.F("Mua {0} mồi · {1} bi", C.baitPack, Fishing.BaitCost(s, d)));
+                dexBtn.SetText(Loc.F("Sổ Cá {0}/{1}", caught, C.fish.Count));
+            }
+            SideUi();
+        }
+
+        static readonly Color NoBait = new Color32(0xff, 0x8a, 0x7a, 0xff);
+
+        // giỏ cá chỉ hiện khi có cá và không lúc đang kéo (tấm kéo đè lên chỗ đó)
+        void SideUi()
+        {
+            if (!bar.sellRoot) return;
+            bool show = Fishing.CreelValue(S, D) > 0 && st != St.Reel && st != St.Pull;
+            if (bar.sellRoot.activeSelf != show) bar.sellRoot.SetActive(show);
         }
 
         void Sell()
@@ -521,6 +567,7 @@ namespace PokiClash
             {
                 case St.Idle:
                     actBtn.SetRole(BtnColor.Green);
+                    if (bar.sellRoot) actBtn.SetColor(ShopHue.Lime);   // thanh đáy bản 2: xanh lá tươi như nút giá cửa hàng
                     actBtn.SetText(Loc.T("Câu"));
                     break;
                 case St.Bite:
@@ -540,6 +587,7 @@ namespace PokiClash
                     actBtn.SetText(Loc.T("Chờ cá..."));
                     break;
             }
+            SideUi();
         }
 
         void Clip(string name, bool loop, string then = null)

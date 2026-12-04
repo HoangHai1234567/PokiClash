@@ -1,0 +1,24 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\anh_nguoi_dung\3.png: a screenshot of the game today: two big round bumpers on the dark-blue playfield of our ship-themed pinball machine (left one gives a chest, right one gives +5 balls), drawn like red-and-white life buoys. The players find them plain, and they cannot see how many more hits a bumper needs.
+image 2 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\nam_hien_tai.png: the current bumper sprites (normal and lit) on the playfield colour.
+image 3 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\khung_nam_v5.png: the exact LAYOUT of the new sprite sheet (a wireframe on magenta, 1024x1024, 2x2 grid). Letters, numbers and blue lines are notes only: never draw them.
+image 4 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\than_may_hien_tai.png: our pinball cabinet (teal planks, brass bands, red rails with cream bulbs), for colours and pen.
+image 5 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\ruong_bac_hien_tai.png: the game's silver chest (the left bumper gives this chest).
+image 6 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\icon_mon_hien_tai.png: the game's reward icons; the first one is the PINBALL (pink, dark-brown band, cream button).
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Pachinko\tai_ve\hai_trinh\v5\nam_v5.png
+If a file with that name already exists, save as nam_v5_2.png, nam_v5_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a sprite sheet of NEW bumper parts for this ship-themed pinball machine, one part in each quarter, exactly at the places and sizes of image 3, on a perfectly flat solid MAGENTA #FF00FF background (no texture on the magenta, never use magenta inside a part).
+1. top-left quarter, BUMPER NORMAL: a perfectly round chunky bumper like a ship's brass porthole, centred (256, 256), outer diameter 440 px. From the outside in:
+   a. a thick brass outer rim (radius 220 down to 180) with eight small round brass rivets evenly spaced around it;
+   b. a wide EMPTY CHANNEL ring (radius 180 down to 132), flat very dark navy-black (#151a30) with a little crayon grain and a dark-brown ink line on both edges. Keep this channel completely plain and evenly wide all around: the game fills it with a glowing progress arc;
+   c. a thin brass inner lip (radius 132 down to 118);
+   d. a round inner plate (radius 118), cream paper colour with crayon grain and a thin teal ring just inside its edge. The centre is empty: the game puts the reward icon there.
+2. top-right quarter, BUMPER LIT (the instant a ball hits it): IDENTICAL shape, size and position (centred (768, 256), same radii), only brighter: brass rim in a lighter, warmer gold, rivets pale cream, the channel stays the same dark navy-black, the inner plate warm butter yellow. No glow around it, no rays.
+3. bottom-left quarter: a SILVER CHEST icon for the left bumper, about 300 px wide, centred (256, 768): the chest of image 5 seen from the front and slightly above, closed, chunky and cute, same colours as image 5.
+4. bottom-right quarter: a BALLS icon for the right bumper, about 300 px wide, centred (768, 768): three pink pinballs exactly like the pinball icon of image 6, two at the bottom and one on top, touching.
+
+STYLE (very important): exactly the hand-drawn style of the reference art: wobbly dark-brown ink outline, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, one flat colour per area, slightly rough paper feel, chunky cute shapes. Not vector, not glossy, not a 3D render. No drop shadows, no cast shadows, no shadow under anything, no gradients, no glow, no white highlight streaks or shine spots. NO TEXT, no letters, no numbers anywhere. Ink outline about 6 px thick at this image size.
+
+CANVAS: square 1024x1024, the parts exactly where image 3 shows them.

@@ -4,7 +4,7 @@
 // thanh giữ chậm lại phần đang nằm trên bảng (MachineExpBar.Held).
 // Dựng lúc vào màn bằng code (không cần nướng prefab): khung pk_bang_so (ArtGen/Pachinko/build_mo_ruong.py, cắt 9 mảnh theo
 // refs/bang_so.json để kéo dài vừa đầu máy; chưa có ảnh thì tấm tím sẫm), màn tối có lớp chấm LED (pk_g_led lát), quầng sau số,
-// vệt sáng lia qua (pk_g_lia, cộng sáng), bóng đèn viền chạy (pk_den_*), icon kẹo, số.
+// vệt sáng lia qua (pk_g_lia, cộng sáng), bóng đèn viền chạy (pk_den_*), icon kẹo (bản 2 không có, 2026-12-04), số.
 using System.Collections;
 using System.Collections.Generic;
 using PokiClash.UI;
@@ -45,19 +45,24 @@ namespace PokiClash
         // 1024 x 324 (bản hải trình 2026-11-28; casino 1024 x 316), màn tối theo ScreenUvV2, 26 bóng vẽ sẵn (tắt) phủ lớp sáng fx2_den_* theo BulbsV2 (u, v tâm theo tỉ lệ ảnh, r theo
         // chiều cao), số vẽ bằng hình pk_so_0..9. Nhịp đèn theo bảng số máy tham khảo (bản đục 2026-11-20): rảnh chu kỳ 2,22 giây (cả
         // bảng sáng 0,36 → nhóm A 0,75 → tắt hết 0,36 → nhóm B 0,75), đang cộng 0,83 giây (mỗi nhóm 0,415).
-        public static readonly Vector4 ScreenUvV2 = new Vector4(0.0615f, 0.1914f, 0.9385f, 0.8025f);
+        // bản 5 (người dùng 2026-12-04: "phần ô điểm này nhìn chưa liên quan lắm với máy mới, gen lại đẹp hơn nữa và căn chỉnh không che mất
+        // máy"; ArtGen/Pachinko/v5, đo bằng v5/cat_v5.py -> refs/v5_do.json): bảng tên tủ hải trình 1024 x 267, ray đỏ 32 bóng kem quanh màn
+        // xanh than, trụ gỗ xanh ngọc hai đầu. Thứ tự bóng: trái giữa, chạy theo chiều kim đồng hồ.
+        public static readonly Vector4 ScreenUvV2 = new Vector4(0.1064f, 0.2285f, 0.8936f, 0.7903f);
         public const float BulbCoreV2 = 0.597f; // lõi bóng trong ảnh fx2_den_vang (phần còn lại là quầng)
         static readonly Vector3[] BulbsV2 =
         {
-            new Vector3(0.0325f, 0.3563f, 0.0337f), new Vector3(0.119f, 0.1019f, 0.0339f), new Vector3(0.1949f, 0.102f, 0.0338f),
-            new Vector3(0.2715f, 0.1019f, 0.034f), new Vector3(0.3473f, 0.102f, 0.0337f), new Vector3(0.4232f, 0.1022f, 0.0338f),
-            new Vector3(0.4995f, 0.1024f, 0.0337f), new Vector3(0.5755f, 0.1021f, 0.0337f), new Vector3(0.6519f, 0.1022f, 0.0338f),
-            new Vector3(0.728f, 0.102f, 0.0338f), new Vector3(0.8041f, 0.1021f, 0.034f), new Vector3(0.8802f, 0.1022f, 0.0336f),
-            new Vector3(0.9669f, 0.3566f, 0.0331f), new Vector3(0.9671f, 0.6303f, 0.0331f), new Vector3(0.8805f, 0.8894f, 0.034f),
-            new Vector3(0.8043f, 0.8895f, 0.034f), new Vector3(0.7282f, 0.8892f, 0.0341f), new Vector3(0.6521f, 0.8893f, 0.0339f),
-            new Vector3(0.5758f, 0.8894f, 0.0342f), new Vector3(0.4995f, 0.8891f, 0.0341f), new Vector3(0.4232f, 0.8893f, 0.0341f),
-            new Vector3(0.3473f, 0.8894f, 0.0343f), new Vector3(0.2713f, 0.8893f, 0.0342f), new Vector3(0.1949f, 0.8893f, 0.0343f),
-            new Vector3(0.1188f, 0.8891f, 0.0339f), new Vector3(0.0324f, 0.6302f, 0.0334f),
+            new Vector3(0.078f, 0.3794f, 0.034f), new Vector3(0.1247f, 0.1286f, 0.0338f), new Vector3(0.1822f, 0.1287f, 0.0336f),
+            new Vector3(0.2403f, 0.1294f, 0.0341f), new Vector3(0.2976f, 0.1293f, 0.0341f), new Vector3(0.3559f, 0.1309f, 0.0359f),
+            new Vector3(0.4125f, 0.1287f, 0.0334f), new Vector3(0.4702f, 0.1292f, 0.0341f), new Vector3(0.5279f, 0.1305f, 0.0352f),
+            new Vector3(0.5855f, 0.1301f, 0.0356f), new Vector3(0.6428f, 0.1302f, 0.0347f), new Vector3(0.6999f, 0.1293f, 0.0345f),
+            new Vector3(0.7573f, 0.128f, 0.0335f), new Vector3(0.8147f, 0.1299f, 0.0345f), new Vector3(0.8731f, 0.1293f, 0.0347f),
+            new Vector3(0.9196f, 0.3816f, 0.0357f), new Vector3(0.9193f, 0.6284f, 0.0335f), new Vector3(0.8725f, 0.8809f, 0.0332f),
+            new Vector3(0.8147f, 0.882f, 0.0335f), new Vector3(0.7573f, 0.8804f, 0.0329f), new Vector3(0.7004f, 0.8841f, 0.0355f),
+            new Vector3(0.6424f, 0.8805f, 0.0327f), new Vector3(0.5848f, 0.8815f, 0.0334f), new Vector3(0.5276f, 0.8802f, 0.033f),
+            new Vector3(0.4702f, 0.8816f, 0.0341f), new Vector3(0.4127f, 0.8798f, 0.0329f), new Vector3(0.3554f, 0.8816f, 0.0336f),
+            new Vector3(0.2974f, 0.8805f, 0.0333f), new Vector3(0.2401f, 0.8795f, 0.0325f), new Vector3(0.1827f, 0.8816f, 0.0346f),
+            new Vector3(0.1248f, 0.8802f, 0.0334f), new Vector3(0.0783f, 0.6274f, 0.0331f),
         };
         public const float IdleCycleV2 = 2.22f, BusyCycleV2 = 0.83f;
         bool v2;
@@ -69,7 +74,8 @@ namespace PokiClash
         public int Value => target;
         public bool Busy => incoming > 0 || Mathf.RoundToInt(shown) != target;
         public RectTransform Rect => rt;
-        public Vector3 IconWorld => icon ? icon.rectTransform.position : rt.position;
+        // chỗ kẹo bay tới / bay đi: icon kẹo (bảng cũ); bản 2 bỏ icon (người dùng 2026-12-04: "bỏ cái logo kẹo đi căn số vào giữa") nên là số
+        public Vector3 IconWorld => icon ? icon.rectTransform.position : digitBox ? digitBox.position : num ? num.rectTransform.position : rt.position;
         public Vector3 NumWorld => num ? num.rectTransform.position : rt.position;
 
         public static Sprite Candy => MachineGlow.Sprite("pk_keo_exp") ?? (App.Art ? App.Art.Icon("exp") : null);
@@ -209,17 +215,10 @@ namespace PokiClash
                 led.pixelsPerUnitMultiplier = led.sprite.rect.height / 9f;
                 led.rectTransform.Stretch();
             }
-            // quầng sau số (ảnh sáng vẽ tay fx2_quang, gỡ nền đen), thở nhẹ, bừng khi cộng
+            // quầng sau số (ảnh sáng vẽ tay fx2_quang, gỡ nền đen), thở nhẹ, bừng khi cộng. Không icon kẹo (người dùng 2026-12-04): số giữa màn
             glow = MachineGlow.Make("quang", screen, MachineGlow.Sprite("fx2_quang") ? "fx2_quang" : MachineGlow.Glow, MachineGlow.Hex("#ffd468", 0.25f));
-            float iconX = -sw / 2 + sh * 0.62f;
-            float numX = (iconX + sh * 0.45f + sw / 2) / 2; // giữa phần màn bên phải icon
-            if (glow) glow.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(numX, 0), new Vector2(sh * 3.6f, sh * 1.7f));
-
-            icon = Child<Image>("keo", screen);
-            icon.sprite = Candy;
-            icon.preserveAspect = true;
-            icon.raycastTarget = false;
-            icon.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(iconX, 0), new Vector2(sh * 0.9f, sh * 0.78f));
+            if (glow) glow.rectTransform.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(sh * 3.6f, sh * 1.7f));
+            float numW = sw - sh * 0.4f;
 
             // chữ số TMP giữ làm dự phòng (thiếu hình số) và cho chỗ đặt; có hình thì ẩn chữ
             num = Ui.Spawn(font, screen);
@@ -233,13 +232,13 @@ namespace PokiClash
             num.raycastTarget = false;
             num.outlineWidth = 0.18f;
             num.outlineColor = Theme.Hex("#2B2118");
-            num.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(numX, 0), new Vector2(sw - sh * 1.2f, sh), new Vector2(0.5f, 0.5f));
+            num.rectTransform.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(numW, sh), new Vector2(0.5f, 0.5f));
             bool all = true;
             for (int i = 0; i < 10; i++) all &= digitSprites[i] = MachineGlow.Sprite("pk_so_" + i);
             if (all)
             {
                 digitBox = Child<RectTransform>("so_hinh", screen);
-                digitBox.Place(new Vector2(0.5f, 0.5f), new Vector2(numX, 0), new Vector2(sw - sh * 1.2f, sh), new Vector2(0.5f, 0.5f));
+                digitBox.Place(new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(numW, sh), new Vector2(0.5f, 0.5f));
                 digitH = sh * 0.72f;  // hình chữ số cắt sát (chữ cao ~94 % hình, cùng đáy) từ 2026-11-21
                 num.alpha = 0;
                 SetNumber(0);

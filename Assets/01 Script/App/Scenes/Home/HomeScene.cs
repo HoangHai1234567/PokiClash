@@ -163,7 +163,7 @@ namespace PokiClash
         readonly List<Image> tileImgs = new List<Image>();
         Dictionary<string, Sprite> tileMap;
         string tileSig;
-        readonly List<(Image img, int id)> lights = new List<(Image, int)>();
+        readonly List<(Image img, int id, int lv)> lights = new List<(Image, int, int)>();
         HomeObject ghost;
         string ghostDef, paintTile = "dirt";
         bool paintStroke, paintDirty; // đang kéo tô ô lát; nét tô đã đổi ô (lưu khi nhấc tay)
@@ -419,30 +419,179 @@ namespace PokiClash
 
         bool IsTree(HomeBuilding b) => Home.Def(D.Cfg, b.def)?.kind == "tree";
 
-        // khung bắt chạm của hình cây (px bản đồ, y xuống): khung ảnh bỏ bớt lề trong suốt hai bên và trên
-        static Rect TreeRect(HomeObject o)
-        {
-            var r = ViewRect(o.Rt);
-            float mx = r.width * 0.12f, my = r.height * 0.06f;
-            return Rect.MinMaxRect(r.xMin + mx, r.yMin + my, r.xMax - mx, r.yMax);
-        }
+        // công trình ở điểm chạm p (px bản đồ), cell = ô của p: trúng ô dưới chân hoặc trúng hình (mái, tường, tán lá Cây bi; người dùng
+        // 2026-11-23 với Cây bi, 2026-12-04 với mọi công trình: "tap ở trên không được phải tap hơi dưới mới được"); trùng nhau thì cái vẽ
+        // sau (thứ tự anh em ở lớp vật, gần người xem) thắng: chạm mái nhà trước đè lên chân nhà sau là chọn nhà trước
+        HomeBuilding HitAt(Vector2 p, Vector2Int cell) => HitAt(p, cell, out _, out _);
 
-        // công trình ở điểm chạm p (px bản đồ), cell = ô của p: Cây bi bắt chạm theo hình, cả tán lá (người dùng 2026-11-23: chạm thân
-        // mới hái được, chạm lá thì không); công trình khác theo ô dưới chân; trùng nhau thì cái vẽ sau (gần người xem) thắng
-        HomeBuilding HitAt(Vector2 p, Vector2Int cell)
+        // Luật (người dùng 2026-12-04: "phần cây tap cũng chưa ổn lắm nhiều khi vẫn bị nhận nhầm sang các bụi cây lân cận"): trúng điểm có
+        // hình thật (mặt nạ alpha, không phải lưới Tight ôm rộng) thì vật trước nhất thắng; không trúng hình vật nào thì ô dưới chân; vẫn
+        // không thì vật có hình gần ngón nhất trong TapTol px (ngón chạm hụt mép tán lá, mép mái). exact: trúng hình thật; order: thứ tự vẽ.
+        HomeBuilding HitAt(Vector2 p, Vector2Int cell, out int order, out bool exact)
         {
             var foot = Home.InMap(C, cell.x, cell.y) ? Home.At(S.home, D.Cfg, cell.x, cell.y) : null;
-            HomeBuilding tree = null;
-            float treeDepth = float.MinValue;
+            HomeBuilding hit = null, near = null;
+            int hitOrd = int.MinValue, nearOrd = int.MinValue, footOrd = int.MinValue;
             foreach (var b in S.home.buildings)
             {
-                if (b.id == moveId || !IsTree(b) || !objs.TryGetValue(b.id, out var o) || !o || !o.gameObject.activeSelf) continue;
-                if (!TreeRect(o).Contains(p) || o.Depth < treeDepth) continue;
-                tree = b;
-                treeDepth = o.Depth;
+                if (b.id == moveId || !objs.TryGetValue(b.id, out var o) || !o || !o.gameObject.activeSelf) continue;
+                int ord = o.transform.GetSiblingIndex();
+                if (b == foot) footOrd = ord;
+                if (OnImage(o, p))
+                {
+                    if (ord > hitOrd)
+                    {
+                        hit = b;
+                        hitOrd = ord;
+                    }
+                }
+                else if (hit == null && ord > nearOrd && OnImage(o, p, TapTol))
+                {
+                    near = b;
+                    nearOrd = ord;
+                }
             }
-            if (tree == null || foot == null || foot == tree) return tree ?? foot;
-            return objs.TryGetValue(foot.id, out var fo) && fo && fo.Depth > treeDepth ? foot : tree;
+            exact = hit != null;
+            if (hit != null)
+            {
+                order = hitOrd;
+                return hit;
+            }
+            if (foot != null)
+            {
+                order = footOrd;
+                return foot;
+            }
+            order = nearOrd;
+            return near;
+        }
+
+        const float TapTol = 18; // px bản đồ: ngón chạm hụt mép hình vẫn tính (khi không trúng hình vật nào, ô dưới ngón cũng trống)
+
+        // lưới Tight của sprite (dự phòng khi không đọc được mặt nạ alpha), giữ lại theo sprite
+        static readonly Dictionary<Sprite, (Vector2[] v, ushort[] t)> spriteMesh = new Dictionary<Sprite, (Vector2[], ushort[])>();
+
+        // mặt nạ alpha thu nhỏ của sprite (≤ MaskMax px mỗi chiều), đọc một lần từ GPU như mặt nạ biển (ảnh không bật Read/Write); null:
+        // không đọc được (ảnh mã hoá Kit, lỗi) thì dùng lưới Tight
+        sealed class AlphaMask
+        {
+            public byte[] a;
+            public int w, h;
+        }
+
+        static readonly Dictionary<Sprite, AlphaMask> alphaMasks = new Dictionary<Sprite, AlphaMask>();
+        const int MaskMax = 160;
+
+        static AlphaMask MaskOf(Sprite sp)
+        {
+            if (alphaMasks.TryGetValue(sp, out var m)) return m;
+            m = null;
+            try
+            {
+                var tex = sp.texture;
+                if (tex && !Sketch.IsEncoded(sp))
+                {
+                    var tr = sp.textureRect;
+                    float k = Mathf.Min(1f, MaskMax / Mathf.Max(tr.width, tr.height));
+                    int w = Mathf.Max(4, Mathf.RoundToInt(tr.width * k)), h = Mathf.Max(4, Mathf.RoundToInt(tr.height * k));
+                    var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+                    var prev = RenderTexture.active;
+                    Graphics.Blit(tex, rt, new Vector2(tr.width / tex.width, tr.height / tex.height), new Vector2(tr.x / tex.width, tr.y / tex.height));
+                    RenderTexture.active = rt;
+                    var read = new Texture2D(w, h, TextureFormat.RGBA32, false, true);
+                    read.ReadPixels(new Rect(0, 0, w, h), 0, 0, false);
+                    read.Apply(false);
+                    RenderTexture.active = prev;
+                    RenderTexture.ReleaseTemporary(rt);
+                    var px = read.GetPixels32();
+                    Destroy(read);
+                    m = new AlphaMask { a = new byte[px.Length], w = w, h = h };
+                    for (int i = 0; i < px.Length; i++) m.a[i] = px[i].a;
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning("[Nhà] Không đọc được mặt nạ chạm của " + sp.name + ": " + e.Message);
+                m = null;
+            }
+            alphaMasks[sp] = m;
+            return m;
+        }
+
+        static bool OnImage(HomeObject o, Vector2 p, float tol = 0) => o && OnSprite(o.Img, ViewRect(o.Rt), o.Rt.localScale.x < 0, p, tol);
+
+        // p (px bản đồ, y xuống) trên phần có hình của ảnh img vẽ trong khung r (px bản đồ; flip: lật ngang), tol: cách hình tối đa bao nhiêu
+        // px bản đồ. Bản mùa (SeasonSkin dựng FullRect) dùng sprite gốc (tuyết phủ chỉ thêm chút viền trên mái, nằm trong dung sai). Không có
+        // sprite thì cả khung.
+        static bool OnSprite(Image img, Rect r, bool flip, Vector2 p, float tol)
+        {
+            if (r.width <= 0 || r.height <= 0) return false;
+            var big = new Rect(r.xMin - tol, r.yMin - tol, r.width + 2 * tol, r.height + 2 * tol);
+            if (!big.Contains(p)) return false;
+            var sp = img ? SeasonSkin.OrigOf(img.sprite) : null;
+            if (!sp) return r.Contains(p);
+            float u = (p.x - r.xMin) / r.width, v = (r.yMax - p.y) / r.height; // 0..1 trong khung, v hướng lên
+            if (flip) u = 1 - u;
+            var m = MaskOf(sp);
+            if (m != null)
+            {
+                float mx = u * m.w, my = v * m.h;
+                int rad = Mathf.CeilToInt(tol / r.width * m.w);
+                float rad2 = (tol / r.width * m.w) * (tol / r.width * m.w);
+                int cx = Mathf.FloorToInt(mx), cy = Mathf.FloorToInt(my);
+                for (int dy = -rad; dy <= rad; dy++)
+                for (int dx = -rad; dx <= rad; dx++)
+                {
+                    if (dx * dx + dy * dy > rad2 + 0.5f) continue;
+                    int x = cx + dx, y = cy + dy;
+                    if (x < 0 || y < 0 || x >= m.w || y >= m.h) continue;
+                    if (m.a[y * m.w + x] > 96) return true;
+                }
+                return false;
+            }
+            if (!r.Contains(p)) return false;
+            if (!spriteMesh.TryGetValue(sp, out var mesh))
+                spriteMesh[sp] = mesh = (sp.vertices, sp.triangles);
+            if (mesh.v == null || mesh.t == null || mesh.t.Length < 3) return true;
+            var sr = sp.rect;
+            // đơn vị lưới: px ảnh / pixelsPerUnit, gốc ở pivot
+            var lp = new Vector2((u * sr.width - sp.pivot.x) / sp.pixelsPerUnit, (v * sr.height - sp.pivot.y) / sp.pixelsPerUnit);
+            for (int i = 0; i + 2 < mesh.t.Length; i += 3)
+                if (InTri(lp, mesh.v[mesh.t[i]], mesh.v[mesh.t[i + 1]], mesh.v[mesh.t[i + 2]])) return true;
+            return false;
+        }
+
+        // ô rừng có cây (ảnh thật) dưới điểm chạm p, cây trước nhất thắng (-1: không trúng cây nào); order: thứ tự vẽ của cây đó. Tán cây cao
+        // chờm lên ô phía sau nên chọn theo ô đất dưới ngón là nhận nhầm sang ô rừng bên cạnh (người dùng 2026-12-04)
+        int TreeLotAt(Vector2 p, out int order)
+        {
+            order = int.MinValue;
+            int lot = -1;
+            foreach (var kv in forestTrees)
+            {
+                if (kv.Key == RimKey) continue;
+                foreach (var (img, _) in kv.Value)
+                {
+                    if (!img || !img.gameObject.activeInHierarchy) continue;
+                    var rt = img.rectTransform;
+                    if (rt.parent != objLayer) continue;
+                    if (!OnSprite(img, FlipRect(rt), rt.localScale.x < 0, p, 4)) continue;
+                    int ord = rt.GetSiblingIndex();
+                    if (ord <= order) continue;
+                    order = ord;
+                    lot = kv.Key;
+                }
+            }
+            return lot;
+        }
+
+        static bool InTri(Vector2 p, Vector2 a, Vector2 b, Vector2 c)
+        {
+            float d1 = (p.x - b.x) * (a.y - b.y) - (a.x - b.x) * (p.y - b.y);
+            float d2 = (p.x - c.x) * (b.y - c.y) - (b.x - c.x) * (p.y - c.y);
+            float d3 = (p.x - a.x) * (c.y - a.y) - (c.x - a.x) * (p.y - a.y);
+            bool neg = d1 < 0 || d2 < 0 || d3 < 0, pos = d1 > 0 || d2 > 0 || d3 > 0;
+            return !(neg && pos);
         }
 
         // hái mọi cây (Trees.Harvest như nút Hái của hộp Cây bi sảnh); cây vừa chạm loé + nhún, cây khác nhún nhẹ, bi bay từ từng cây
@@ -758,6 +907,7 @@ namespace PokiClash
             tap.OnHold = OnHold;
             tap.OnGrabMove = OnGrabMove;
             tap.OnGrabEnd = OnGrabEnd;
+            tap.OnPan = PanStarted;
             tap.Brush = () => mode == Mode.Paint && paintTile != null; // chưa chọn ô: một ngón kéo bản đồ
             tap.OnBrushStart = OnBrushStart;
             tap.OnBrushMove = OnBrushMove;
@@ -1018,20 +1168,28 @@ namespace PokiClash
         {
             var c = C;
             int n = Home.TilesPerSide(c);
-            string sig = string.Join(",", h.tiles.OrderBy(kv => kv.Key).Select(kv => kv.Key + kv.Value));
+            // mùa Noel nền đảo là tuyết (SeasonSkin đã đổi lip_grass_* sang bản tuyết): ô tuyết cùng một chất với nền, không có mép giữa
+            // hai bên (người dùng 2026-12-04: "cùng là ghép tuyết lại có viền xung quanh với phần đất gốc"); màu ô tuyết đã trùng màu nền
+            // tuyết (240, 245, 252) nên chỉ cần bỏ môi, vỏ sò, cung góc giữa ô tuyết và nền.
+            // Xét theo mùa hiện tại + có bản mùa của môi cỏ, không theo sprite đang giữ: ô lát dựng trong Enter, SeasonSkin (MapSeason gắn ở
+            // Router.Entered) đổi ảnh SAU đó, tileMap còn giữ sprite gốc nên IsSkin luôn sai (2026-12-04 người dùng vẫn thấy răng cưa)
+            var lipGrass = TileSp("lip_grass_0");
+            bool snowBase = SeasonSkin.IsSkin(lipGrass) || SeasonSkin.SkinOf(Season.Current, lipGrass) != null;
+            string sig = (snowBase ? "S|" : "") + string.Join(",", h.tiles.OrderBy(kv => kv.Key).Select(kv => kv.Key + kv.Value));
             if (sig == tileSig) return;
             tileSig = sig;
             // dùng lại ảnh cũ theo thứ tự thay vì huỷ / tạo lại (kéo tô dựng lại mỗi khung): thứ tự trong danh sách là thứ tự anh em, cũng
             // là thứ tự vẽ; ảnh mới luôn thêm cuối; thừa thì tắt
             tileImgs.RemoveAll(im => !im);
             tileUsed = 0;
-            string T(int x, int y) => Home.TileAt(h, c, x, y) ?? "grass";
+            string Kind(string t) => snowBase && t == "tuyet" ? "grass" : t;
+            string T(int x, int y) => Kind(Home.TileAt(h, c, x, y) ?? "grass");
             var keys = h.tiles.Keys.OrderBy(k => k / n + k % n).ToList();
             foreach (var k in keys) AddTile("fill_" + h.tiles[k], k / n, k % n);
             foreach (var k in keys)
             {
                 int x = k / n, y = k % n;
-                string t = h.tiles[k];
+                string t = Kind(h.tiles[k]);
                 if (t == "water")
                     for (int e = 2; e <= 3; e++)
                         if (T(x + Home.Around[e].dx, y + Home.Around[e].dy) != "water") AddTile("bank_" + e, x, y);
@@ -1247,7 +1405,7 @@ namespace PokiClash
             foreach (var b in h.buildings)
             {
                 var df = Home.Def(cfg, b.def);
-                var m = Meta("home_b_" + b.def);
+                var m = LookMeta(b.def, b.level);
                 if (!objs.TryGetValue(b.id, out var o))
                 {
                     o = Ui.Spawn(objPrefab, objLayer);
@@ -1375,6 +1533,15 @@ namespace PokiClash
         }
 
         // khung hình của vật trên bản đồ (px, y xuống): neo góc trên trái lớp, pivot ở góc dưới chân thoi
+        // khung ViewRect lật quanh pivot khi localScale.x âm (cây rừng lật ngang): ảnh vẽ ở phía bên kia pivot
+        static Rect FlipRect(RectTransform rt)
+        {
+            var r = ViewRect(rt);
+            if (rt.localScale.x >= 0) return r;
+            float ax = rt.anchoredPosition.x;
+            return new Rect(2 * ax - r.xMax, r.y, r.width, r.height);
+        }
+
         static Rect ViewRect(RectTransform rt)
         {
             var s = rt.sizeDelta;
@@ -1396,8 +1563,14 @@ namespace PokiClash
             foreach (var b in h.buildings)
             {
                 if (!objs.TryGetValue(b.id, out var o)) continue;
-                string text = b.job != 0 ? $"{(b.job == 1 ? Loc.T("Xây") : Loc.T("Lên cấp"))} {Clock((b.until - now) / 60000)}" : null;
-                o.Label(text);
+                // đang xây / lên cấp: thanh còn lại giảm dần + búa gõ (HomeObject.Work, người dùng 2026-12-04), chữ trên thanh thay nhãn cũ
+                o.Label(null);
+                if (b.job != 0)
+                {
+                    string text = $"{(b.job == 1 ? Loc.T("Xây") : Loc.T("Lên cấp"))} {Clock((b.until - now) / 60000)}";
+                    o.Work(b.until - now, JobTotal(b, now), b.job == 2, text, Icon("hammer"), App.Art ? App.Art.Get("anim_sparkle") : null);
+                }
+                else o.NoWork();
                 if (IsTree(b))
                 {
                     // Cây bi: bong bóng ghi số bi đang có (từ 1 bi), chạm cây là hái
@@ -1417,6 +1590,14 @@ namespace PokiClash
             ForestBubbles(now); // đang dọn: giờ còn; dọn được: bong bóng bi thưởng (HomeScene.Forest.cs)
             if (ghost) return; // đang đặt / dời: vòng ✓ ✗ do UpdateGhost lo
             if (selBuilding >= 0 || selLot >= 0) RefreshPanel();
+        }
+
+        // tổng thời gian việc đang làm (ms): xây theo giá xây, lên cấp theo giá cấp kế (cấp chỉ tăng lúc xong); không nhỏ hơn phần còn lại
+        double JobTotal(HomeBuilding b, double now)
+        {
+            var df = Home.Def(D.Cfg, b.def);
+            double min = df == null ? 0 : b.job == 1 ? Home.BuildCost(df).minutes : Home.UpgradeCost(D.Cfg, b)?.minutes ?? 0;
+            return Math.Max(min * 60000, b.until - now);
         }
 
         // phần kho đã đầy: tổng đồ chờ thu / tổng sức chứa của các ô có tướng (tướng rút hết mà còn đồ thì coi là đầy)
@@ -1483,7 +1664,7 @@ namespace PokiClash
             foreach (var b in h.buildings)
             {
                 if (!Lit(b)) continue;
-                if (k >= lights.Count || lights[k].id != b.id)
+                if (k >= lights.Count || lights[k].id != b.id || lights[k].lv != b.level)
                 {
                     same = false;
                     break;
@@ -1498,17 +1679,17 @@ namespace PokiClash
                 {
                     if (!Lit(b)) continue;
                     var img = Ui.Spawn(glowPrefab, lightLayer);
-                    Theme.SetSprite(img, EmitArt(b.def));
+                    Theme.SetSprite(img, EmitArt(b.def, b.level));
                     img.material = emitMat;
                     img.preserveAspect = false;
                     img.raycastTarget = false;
                     img.color = new Color(1f, 0.86f, 0.58f, 1f); // màu sáng cộng thêm (UIIslandEmit)
-                    lights.Add((img, b.id));
+                    lights.Add((img, b.id, b.level));
                 }
             }
             for (int i = 0; i < lights.Count; i++)
             {
-                var (img, id) = lights[i];
+                var (img, id, _) = lights[i];
                 var o = objs[id];
                 var rt = img.rectTransform;
                 var ort = o.Rt;
@@ -1522,15 +1703,54 @@ namespace PokiClash
             }
         }
 
-        readonly Dictionary<string, Sprite> emitArt = new Dictionary<string, Sprite>(); // loại công trình → mặt nạ đèn (null: không có)
+        readonly Dictionary<string, Sprite> emitArt = new Dictionary<string, Sprite>(); // ảnh công trình → mặt nạ đèn (null: không có)
 
-        Sprite EmitArt(string def)
+        // mặt nạ đèn cùng khung với ảnh đang dùng (home_b_<x> → home_e_<x>, kể cả ảnh theo bậc cấp home_b_<loại>_t<bậc>): ảnh bậc chưa có mặt
+        // nạ riêng thì không sáng (mặt nạ của ảnh gốc lệch khung)
+        Sprite EmitArt(string def, int level)
         {
-            if (!emitArt.TryGetValue(def, out var sp)) emitArt[def] = sp = Meta("home_e_" + def).sprite;
+            string id = LookId(def, level);
+            if (!emitArt.TryGetValue(id, out var sp)) emitArt[id] = sp = Meta("home_e_" + id.Substring(7)).sprite;
             return sp;
         }
 
-        bool Lit(HomeBuilding b) => b.job != 1 && objs.ContainsKey(b.id) && EmitArt(b.def);
+        bool Lit(HomeBuilding b) => b.job != 1 && objs.ContainsKey(b.id) && EmitArt(b.def, b.level);
+
+        // ---------- hình theo cấp ----------
+        // Người dùng 2026-12-04: "các cấp building khác nhau cũng phải có hình ảnh khác nhau". Mỗi loại tối đa 4 bậc hình chia đều theo số
+        // cấp (Nhà chính 10 cấp: 1–3, 4–6, 7–9, 10; công trình 7 cấp: 1–2, 3–4, 5–6, 7; 3 cấp, 2 cấp: mỗi cấp một hình). Bậc 1 là ảnh gốc
+        // home_b_<loại>, bậc n là home_b_<loại>_t<n> (ArtGen/Home/levels); bậc chưa có ảnh thì lùi về bậc thấp hơn gần nhất.
+        public const int MaxLooks = 4;
+
+        public static int LookTier(int level, int maxLevel)
+        {
+            int tiers = Mathf.Min(MaxLooks, maxLevel);
+            if (tiers <= 1) return 1;
+            int lv = Mathf.Clamp(level, 1, maxLevel);
+            return 1 + (lv - 1) * (tiers - 1) / Mathf.Max(1, maxLevel - 1);
+        }
+
+        readonly Dictionary<(string, int), string> lookId = new Dictionary<(string, int), string>();
+
+        // khoá ảnh của công trình def ở cấp level (giữ lại theo cặp, không ghép chuỗi mỗi lần dựng)
+        string LookId(string def, int level)
+        {
+            if (lookId.TryGetValue((def, level), out var id)) return id;
+            var df = Home.Def(D.Cfg, def);
+            int max = df == null ? 1 : Home.MaxLevel(D.Cfg, df);
+            id = "home_b_" + def;
+            for (int t = LookTier(level, max); t >= 2; t--)
+            {
+                string k = $"home_b_{def}_t{t}";
+                if (!Meta(k).sprite) continue;
+                id = k;
+                break;
+            }
+            return lookId[(def, level)] = id;
+        }
+
+        // ảnh (sprite hiện tại, kể cả bản mùa SeasonSkin đã đổi trong art) của công trình def ở cấp level
+        ArtMeta LookMeta(string def, int level) => Meta(LookId(def, level));
 
         // ---------- hướng dẫn đặt Cây bi (GD_Claude/25_FTUE.md chặng G, G3a–G3d) ----------
 
@@ -2009,6 +2229,16 @@ namespace PokiClash
 
         bool SelOn => ring ? ring.On : panel && panel.gameObject.activeSelf;
 
+        // bắt đầu kéo / chụm bản đồ: bỏ chọn, tắt vòng nút (người dùng 2026-12-04: "khi click vào 1 building xong drag đi thì Ui bị drag
+        // theo, tốt nhất xử lý là khi drag thì tắt phần Ui vừa click"). Đang dẫn FTUE bấm nút vòng thì giữ, không thì mất chỗ chỉ.
+        void PanStarted()
+        {
+            if (mode != Mode.Normal || (selBuilding < 0 && selLot < 0)) return;
+            if (Guide.Pending(Tutorial.HireRing) || Guide.Pending(Tutorial.MainRing)) return;
+            selBuilding = selLot = -1;
+            HideSel();
+        }
+
         void BuildTray()
         {
             for (int i = tray.childCount - 1; i >= 0; i--) Destroy(tray.GetChild(i).gameObject);
@@ -2221,8 +2451,8 @@ namespace PokiClash
             var cell = CellAt(p);
             int n = Home.Def(D.Cfg, ghostDef).size;
             bool foot = cell.x >= ghostAt.x && cell.y >= ghostAt.y && cell.x < ghostAt.x + n && cell.y < ghostAt.y + n;
-            // bóng ma Cây bi: nhấn trúng tán lá cũng cầm được
-            if (!foot && !(ghostDef == "tree" && TreeRect(ghost).Contains(p))) return false;
+            // nhấn trúng hình bóng ma (mái, tán lá) cũng cầm được, không chỉ chân thoi
+            if (!foot && !OnImage(ghost, p)) return false;
             grabOffset = cell - ghostAt;
             UpdateGhost();
             return true;
@@ -2310,7 +2540,8 @@ namespace PokiClash
         {
             if (!ghost) return;
             var df = Home.Def(D.Cfg, ghostDef);
-            PlaceObject(ghost, df, Meta("home_b_" + ghostDef), ghostAt.x, ghostAt.y);
+            var mb = moveId >= 0 ? Home.Find(S.home, moveId) : null;
+            PlaceObject(ghost, df, LookMeta(ghostDef, mb?.level ?? 1), ghostAt.x, ghostAt.y);
             bool ok = Home.CanPlace(S, D, ghostDef, ghostAt.x, ghostAt.y, moveId) == HomeErr.Ok;
             ghost.Tint(ok ? new Color(0.75f, 1f, 0.75f, 0.85f) : new Color(1f, 0.6f, 0.6f, 0.85f));
             GridGhost(ok);
@@ -2538,7 +2769,15 @@ namespace PokiClash
                 return;
             }
             // chạm trúng tán lá cây bi cũng tính (HitAt), không chỉ ô dưới chân (người dùng 2026-11-23)
-            var b = HitAt(p, cell);
+            var b = HitAt(p, cell, out int bOrd, out bool bExact);
+            // cây rừng dưới ngón (ảnh thật) đứng trước công trình, hoặc công trình chỉ trúng nhờ ô chân / dung sai: chọn ô rừng của cây đó,
+            // không theo ô đất dưới ngón (tán cây cao chờm lên ô rừng phía sau, người dùng 2026-12-04). Ô rừng khoá thì như không có cây.
+            int treeLot = TreeLotAt(p, out int tOrd);
+            if (treeLot >= 0 && (b == null || !bExact || tOrd > bOrd) && !s.home.lots.Contains(treeLot) && Home.LotKind(C, treeLot) != "hill" && LotTappable(treeLot))
+            {
+                SelectLot(treeLot);
+                return;
+            }
             if (b == null && !Home.InMap(C, cell.x, cell.y))
             {
                 selBuilding = selLot = -1; // không thì Labels (mỗi giây) gọi RefreshPanel, vòng nút hiện lại
@@ -2567,16 +2806,21 @@ namespace PokiClash
             int lot = Home.LotOfCell(C, cell.x, cell.y);
             if (!s.home.lots.Contains(lot) && Home.LotKind(C, lot) != "hill" && LotTappable(lot))
             {
-                selLot = lot;
-                selBuilding = -1;
-                App.Audio.Play("click");
-                selPop = true;
-                PickLot(lot);
-                RefreshPanel();
+                SelectLot(lot);
                 return;
             }
             selBuilding = selLot = -1;
             HideSel();
+        }
+
+        void SelectLot(int lot)
+        {
+            selLot = lot;
+            selBuilding = -1;
+            App.Audio.Play("click");
+            selPop = true;
+            PickLot(lot);
+            RefreshPanel();
         }
 
         // ô rừng chạm vào có hiện bảng không (người dùng 2026-11-20: "click vào mấy ô rừng chưa mở được thì đừng hiện gì"): đang dọn hoặc
@@ -2928,13 +3172,15 @@ namespace PokiClash
             return near;
         }
 
-        // thả ra chỗ không đi được (công trình, nước, rừng) thì về ô đi được gần nhất
+        // thả ra chỗ không đi được (công trình, nước, rừng, biển ngoài lưới) thì về ô đi được gần nhất. Thả xa ngoài biển: tìm từ ô lưới
+        // gần chỗ thả nhất (trước đây chỉ dò 24 vòng quanh chỗ thả, ngoài xa thì không thấy ô nào, quái đứng giữa biển)
         public Vector2 ClampMeadow(Vector2 pt)
         {
             var c0 = CellF(ToMap(pt));
             if (WalkableAt(c0)) return pt;
-            int cx = Mathf.FloorToInt(c0.x), cy = Mathf.FloorToInt(c0.y);
-            for (int r = 1; r < 24; r++)
+            int g = C.grid;
+            int cx = Mathf.Clamp(Mathf.FloorToInt(c0.x), 0, g - 1), cy = Mathf.Clamp(Mathf.FloorToInt(c0.y), 0, g - 1);
+            for (int r = 0; r < g; r++)
             for (int x = cx - r; x <= cx + r; x++)
             for (int y = cy - r; y <= cy + r; y++)
             {
@@ -2942,6 +3188,65 @@ namespace PokiClash
                 if (Home.Walkable(S.home, D.Cfg, x, y)) return ToLocal(CellTop(x + 0.5f, y + 0.5f));
             }
             return pt;
+        }
+
+        // ---------- nước (quái bơi, FarmPet.Water) ----------
+
+        // điểm chân quái (toạ độ lớp vật) ở nước: biển quanh đảo (mặt nạ A của ảnh biển _SeaTex trên ảnh nền), hồ / suối của bản đồ, ô lát nước
+        bool WaterAt(Vector2 local)
+        {
+            if (SeaAt(local)) return true;
+            var cf = CellF(ToMap(local));
+            int x = Mathf.FloorToInt(cf.x), y = Mathf.FloorToInt(cf.y);
+            var c = C;
+            if (!Home.InMap(c, x, y)) return false;
+            var k = Home.FeatureAt(c, x, y)?.kind;
+            if (k == "lake" || k == "stream") return true;
+            int t = Mathf.Max(1, c.tile);
+            return Home.TileAt(S.home, c, x / t, y / t) == "water";
+        }
+
+        // mặt nạ biển thu nhỏ, đọc một lần từ GPU (ảnh không bật Read/Write): true = biển
+        bool[] seaMap;
+        int seaW, seaH;
+        bool seaTried;
+
+        bool SeaAt(Vector2 local)
+        {
+            if (!seaTried)
+            {
+                seaTried = true;
+                BuildSeaMap();
+            }
+            if (seaMap == null || !ground) return false;
+            var grt = ground.rectTransform;
+            Vector2 gl = grt.InverseTransformPoint(objLayer.TransformPoint(local));
+            var gr = grt.rect;
+            int x = Mathf.FloorToInt((gl.x - gr.xMin) / gr.width * seaW), y = Mathf.FloorToInt((gl.y - gr.yMin) / gr.height * seaH);
+            if (x < 0 || y < 0 || x >= seaW || y >= seaH) return true; // ngoài ảnh nền là biển mở
+            return seaMap[y * seaW + x];
+        }
+
+        void BuildSeaMap()
+        {
+            var mat = ground ? ground.material : null;
+            var tex = mat && mat.HasProperty("_SeaTex") ? mat.GetTexture("_SeaTex") : null;
+            if (!tex) return;
+            seaW = 280;
+            seaH = Mathf.Max(1, Mathf.RoundToInt(seaW * tex.height / (float)Mathf.Max(1, tex.width)));
+            var rt = RenderTexture.GetTemporary(seaW, seaH, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            var prev = RenderTexture.active;
+            Graphics.Blit(tex, rt);
+            RenderTexture.active = rt;
+            var read = new Texture2D(seaW, seaH, TextureFormat.RGBA32, false, true);
+            read.ReadPixels(new Rect(0, 0, seaW, seaH), 0, 0, false);
+            read.Apply(false);
+            RenderTexture.active = prev;
+            RenderTexture.ReleaseTemporary(rt);
+            var px = read.GetPixels32();
+            Destroy(read);
+            seaMap = new bool[px.Length];
+            for (int i = 0; i < px.Length; i++) seaMap[i] = px[i].a > 127;
         }
 
         // chỗ thả quái lúc mới vào màn: rải khắp đất đã mở
@@ -3000,6 +3305,7 @@ namespace PokiClash
                     pet.Bind(this, d.Hero(kv.Key));
                     pet.UseRig(true); // rig chạy walk / idle, đêm sáng nhẹ (người dùng 2026-11-20)
                     pet.PassPan = false; // kéo trên tướng đang làm / nghỉ không dời máy (FarmPet.OnBeginDrag)
+                    pet.Water = WaterAt; // thả ra biển, hồ, ô nước: bơi vào bờ (người dùng 2026-12-04)
                     pets[kv.Key] = pet;
                     if (mode == FarmPet.Mode.Roam) pet.Place(mode, RoamStart(), -1, null);
                     else if (!petsPlaced || mode == FarmPet.Mode.Sleep) pet.Place(mode, at, spot, kind);

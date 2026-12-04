@@ -1,6 +1,7 @@
 // Hộp thoại dùng ở nhiều scene: "Lên cấp!" (con dấu tím, cấp mới, thẻ chung vừa vào bộ rút) và màn giới thiệu.
 // Prefab Dialogs/LenCap, Dialogs/GioiThieu (tra trong Theme.Prefabs.dialogs).
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using PokiClash.Core;
 
@@ -20,10 +21,42 @@ namespace PokiClash
             // mọi tướng mạnh lên bao nhiêu và tính năng vừa mở theo cấp (GD_Claude/25_FTUE.md bước C4, chặng H)
             // thẻ chung vừa vào bộ rút: hộp "Lên cấp!" đóng thì diễn màn mở thẻ mới (người dùng 2026-11-30: "khi unlock thẻ nào phải có pop up
             // thông báo như kiểu unlock tướng"), onClose của chỗ gọi chạy sau màn đó
-            var dlg = App.Modals.Open<LevelUpDialog>(newCards.Count > 0 ? () => CardUnlockView.Play(newCards, onClose) : onClose);
+            // xong hộp (và màn mở thẻ) thì chồng thông báo kiểu Clash of Critters: mọi tướng đã có, mỗi tướng một viên công / máu / thủ
+            // tăng bao nhiêu (LevelUpToasts; người dùng 2026-12-04 "lên cấp phải có toast hiện nâng cấp tất cả các tướng hiện có")
+            // nên hộp không còn các dòng lực chiến của đội (người dùng: "nếu đã hiện thì bỏ phần này ở pop up level đi")
+            var all = AllGains(d, from, to);
+            Action after = () =>
+            {
+                LevelUpToasts.Play(all);
+                onClose?.Invoke();
+            };
+            var dlg = App.Modals.Open<LevelUpDialog>(newCards.Count > 0 ? () => CardUnlockView.Play(newCards, after) : after);
             dlg.Show(to, Gains(d, from, to),
                 newCards.Count > 0 ? Loc.T("Thẻ mới vào bộ rút: ") + string.Join(", ", newCards.Select(c => c.name)) : null);
             return dlg.Modal;
+        }
+
+        // mọi tướng đã có: công / máu / thủ tăng từ cấp from lên cấp to (cùng sao, tiềm năng); tướng trong đội trước theo thứ tự đội, rồi
+        // các tướng khác theo lực chiến giảm dần
+        static List<LevelUpToasts.Gain> AllGains(GameData d, int from, int to)
+        {
+            var s = App.Save?.Data;
+            var list = new List<LevelUpToasts.Gain>();
+            if (s == null) return list;
+            var keys = new Dictionary<string, long>();
+            foreach (var h in d.Heroes)
+            {
+                var hp = s.Hero(h.id);
+                if (hp == null || !hp.owned) continue;
+                var mods = Potential.Mods(s, d, h);
+                var a = HeroStats.Compute(d.Cfg, h, from, hp.star, false, mods);
+                var b = HeroStats.Compute(d.Cfg, h, to, hp.star, false, mods);
+                list.Add(new LevelUpToasts.Gain { hero = h, atk = b.atk - a.atk, hp = b.hp - a.hp, def = b.def - a.def });
+                int slot = s.team != null ? s.team.IndexOf(h.id) : -1;
+                keys[h.id] = slot >= 0 ? slot : 100 + (long)int.MaxValue - HeroStats.Power(d.Cfg, h, Teams.MemberOf(s, h.id, d));
+            }
+            list.Sort((x, y) => keys[x.hero.id].CompareTo(keys[y.hero.id]));
+            return list;
         }
 
         // "Mọi tướng mạnh hơn x%" và các mốc cấp vừa qua (Hang, cây bi, ô đội, tiến hóa, 30 bi mỗi lần thả)

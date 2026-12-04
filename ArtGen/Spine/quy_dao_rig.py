@@ -19,6 +19,8 @@
     die     (tự làm) die_01 của họ (bật ngửa, đao cắm đất, đổ sấp) + lửa bờm lụi dần, mờ dần
     hit     hit_01
     aura    lửa bờm + râu uốn lượn liên tục (lặp, phủ lên mọi clip)
+    win, lose  (2026-12-04, thang_thua/DAC_TA.md; hàm thang_thua) mừng thắng / ủ rũ thua, lặp liền. Dựng cùng mọi clip, chỉ ghép HAI clip
+            này vào file trong Assets (ArtGen/Spine/quy_dao_tt.py → thang_thua/ra/). Đao = MỘT mảnh cứng gắn tay xa như idle ở mọi khung.
 - Vệt chém, lửa, bụi, nổ: VFX của game (rig chỉ đặt sự kiện + xương `mui_dao`, `than_dao`, `mieng`).
 
     quy_dao_rig.py                              dựng, xuất inbox/quy_dao_1/rig/
@@ -614,7 +616,8 @@ def dung():
         sk.luoi_gan("vet", "vet", Luoi(np.array(pts), np.array(tris), len(pts), len(pts), tw, th, ten="vet"), W_, the_gioi=np.array(V), ten="vet")
     for e, m in (("trung", "khung đòn trúng"), ("chem", "một nhát chém (vệt chém theo mui_dao / than_dao)"), ("nen", "đao bổ cắm xuống đất"),
                  ("tu", "gồng tụ lửa, bờm bùng"), ("lao", "bắt đầu lao tới"), ("nhay", "bật nhảy lên cao"), ("gam", "gầm"),
-                 ("xoc", "xốc đao"), ("tat", "lửa bờm tắt"), ("nga", "đổ xuống đất"), ("buoc", "chân giậm đất")):
+                 ("xoc", "xốc đao"), ("tat", "lửa bờm tắt"), ("nga", "đổ xuống đất"), ("buoc", "chân giậm đất"),
+                 ("cham_dat", "clip win: đao bổ / đặt xuống chạm đất (bụi, rung)")):
         sk.su_kien(e, m)
     tk = sk.tom_tat()
     off = np.linalg.inv(Wi["shou_l"]) @ Wi["wuqi_02"]
@@ -941,10 +944,320 @@ def lam_clip(sk, info):
             P.scale(ch[-1], 1.0 - 0.5 * lui, 1.0 - 0.5 * lui)
         mo_dan(sk, P, 1.0 - em((t - (D_DIE - 0.35)) / 0.35))
     out.append(Clip("die", D_DIE, die, ev=[(0.69, "nga", ""), (1.20, "tat", "")]))
+    out += thang_thua(sk, info, idle)
     for c in out:
         kh = {"attack": (0.60, 1.15), "cast": (0.95, 1.45), "skill": None, "appear": (0.0, 0.50)}      # vệt chỉ ở nhát chém, không ở lúc xốc / thu đao
         c.mem = list(c.mem) + ([VetDao(c, info, kh[c.ten])] if c.ten in kh else []) + [GoVong()]
     return out
+
+
+# ---------------------------------------------------------------- THẮNG / THUA (2026-12-04, thang_thua/DAC_TA.md)
+def thang_thua(sk, info, idle):
+    """hai clip lặp cho hộp kết quả trận + sân lúc kết trận (game trộn 0,4 s từ dáng đang đứng rồi phát lặp).
+    win: khung đầu = khung cuối = khung 0 idle; lose: cả vòng ở dáng ủ rũ (khung đầu = khung cuối). Khoá theo khung thiết kế 30/giây.
+    ĐAO = MỘT mảnh cứng (lưới bám mỗi wuqi_03) gắn CỨNG bàn tay xa đúng như idle (dao_theo_tay; không phóng, không xoay trong tay như
+    clip của họ): tay xa giải hai khúc (dabi_l → xiaobi_l → shou_l) cho CHỖ NẮM (gốc wuqi_02) tới đích + đao đúng góc thế giới, nên
+    tay luôn thật sự cầm cán. Khuỷu tay xa đổi phía chỉ ở khung tay duỗi thẳng (không giật). Bàn chân (con của bone2) đứng yên, đùi +
+    ống giải IK. Hai dạng cùng bộ xương: chung khoá, dạng 1 (nhỏ, lanh) nhanh hơn chút."""
+    from quai.khung import Pose as KP
+    cv, ease = hoat.cv, hoat.ease
+    F = FPS
+    P0 = KP()
+    idle(0.0, P0)
+    W0 = sk.the_gioi(P0)
+    TH0 = goc_mat(W0["wuqi_02"])                     # góc thế giới của đao lúc đứng (≈ −60°: mũi chúc xuống đất trước mặt)
+    A_OFF = goc_mat(info["off"])                     # đao lệch bàn tay xa (độ)
+    OFF_T = info["off"][:2, 2]                       # chỗ nắm (gốc wuqi_02) theo bàn tay xa
+    G0 = W0["wuqi_02"][:2, 2].copy()
+
+    def dai(a, b, W=W0):
+        return float(np.hypot(*(W[b][:2, 2] - W[a][:2, 2])))
+    R_GAN = dai("dabi_r", "xiaobi_r") + dai("xiaobi_r", "shou_r")
+    NAM_GAN = np.linalg.solve(W0["wuqi_02"], np.array([*W0["shou_r"][:2, 2], 1.0]))[:2]   # tay gần bấu trên bản đao lúc đứng
+    GOC_GAN = goc_mat(W0["shou_r"]) - TH0
+    BE_GAN = goc_mat(W0["shou_r"]) - goc_mat(W0["xiaobi_r"])                             # độ gập cổ tay gần lúc đứng
+    CHAN = (("datui_r", "xiaotui_r", "xiaotui_r2"), ("datui_l", "xiaotui_l", "xiaotui_l2"))
+    NGON_CHAN = {ca: tuple(np.linalg.solve(W0[ca], W0[ban][:, 2])[:2]) for _, ca, ban in CHAN}
+    NGON = ["shouzhi_02", "shouzhi_03", "shouzhi_04", "shouzhi_05", "shouzhi_06", "shouzhi_07", "shouzhi_08", "shouzhi_09", "shouzhi_010"]
+    a_dao = next(iter(sk.atts["wuqi_02"].values()))
+    V_DAO = np.array([[x, y] for row in a_dao["verts"] for b_, x, y, w in row if w > 0.5])     # lưới đao (toạ độ riêng wuqi_03)
+
+    def sgn(W, b):
+        p = sk.bones[sk.bi[b]]["parent"]
+        return 1.0 if p is None or np.linalg.det(W[p][:2, :2]) > 0 else -1.0
+
+    def wrap(a):
+        return (a + 180.0) % 360.0 - 180.0
+
+    def huong(a):
+        return np.array([math.cos(math.radians(a)), math.sin(math.radians(a))])
+
+    def ik_tay(P, b1, b2, b3, H, uon, goc3=None):
+        """xoay b1 (vai), b2 (khuỷu) cho gốc b3 tới H (thế giới); khuỷu về phía uon (+1: bên ngược kim của đường vai → đích);
+        goc3: góc thế giới của b3 (None: giữ nguyên)."""
+        W = sk.the_gioi(P)
+        S, E, Hc = (W[b][:2, 2] for b in (b1, b2, b3))
+        L1, L2 = float(np.hypot(*(E - S))), float(np.hypot(*(Hc - E)))
+        D = np.asarray(H, float) - S
+        d = min(L1 + L2 - 1e-3, max(abs(L1 - L2) + 1e-3, float(np.hypot(*D))))
+        a = math.atan2(D[1], D[0])
+        al = math.acos(max(-1.0, min(1.0, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))))
+        P.rot(b1, sgn(W, b1) * wrap(math.degrees(a + uon * al - math.atan2(*(E - S)[::-1]))))
+        sk.cap_nhat(W, [b1, b2, b3], P)
+        E, Hc = W[b2][:2, 2], W[b3][:2, 2]
+        Tc = S + d * huong(math.degrees(a))
+        P.rot(b2, sgn(W, b2) * wrap(math.degrees(math.atan2(*(Tc - E)[::-1]) - math.atan2(*(Hc - E)[::-1]))))
+        sk.cap_nhat(W, [b2, b3], P)
+        if goc3 is not None:
+            P.rot(b3, sgn(W, b3) * wrap(goc3 - goc_mat(W[b3])))
+        return W
+
+    def tay_xa(P, G, th, uon):
+        """chỗ nắm (gốc wuqi_02) tới G, đao góc thế giới th; đao gắn cứng bàn tay như idle."""
+        gh = th - A_OFF
+        c, s = math.cos(math.radians(gh)), math.sin(math.radians(gh))
+        H = np.asarray(G, float) - np.array([c * OFF_T[0] - s * OFF_T[1], s * OFF_T[0] + c * OFF_T[1]])
+        ik_tay(P, "dabi_l", "xiaobi_l", "shou_l", H, uon, gh)
+        dao_theo_tay(sk, info, P)
+
+    def chan(P):
+        """bàn chân đứng yên (con của bone2), đùi + ống giải hai khúc, gối gập về trước."""
+        for du, ca, ban in CHAN:
+            W = sk.the_gioi(P)
+            hoat.ik_hai_doan(sk, P, du, ca, W[ban][:2, 2], ngon=NGON_CHAN[ca], uon=1.0)
+
+    def day_dao(W):
+        """y thấp nhất của lưới đao ở tư thế W."""
+        M = W["wuqi_03"]
+        return float((M[1, 0] * V_DAO[:, 0] + M[1, 1] * V_DAO[:, 1] + M[1, 2]).min())
+    Y_DAO0 = day_dao(W0)                             # đáy đao lúc đứng (mũi tựa đất)
+    V_DAO2 = (np.linalg.solve(W0["wuqi_02"], W0["wuqi_03"]) @ np.c_[V_DAO, np.ones(len(V_DAO))].T)[:2].T    # lưới đao theo wuqi_02
+
+    def day_tai(G, th):
+        """y thấp nhất của lưới đao khi chỗ nắm ở G, đao góc th."""
+        c, s_ = math.cos(math.radians(th)), math.sin(math.radians(th))
+        return float(G[1] + (s_ * V_DAO2[:, 0] + c * V_DAO2[:, 1]).min())
+
+    def diem(k, S):
+        if k[1] == "p":                              # quanh vai: (góc, bán kính)
+            return S + k[3] * huong(k[2])
+        return np.array([k[2], k[3]], float)         # thế giới
+
+    def theo_khoa(f, keys, S):
+        """(điểm, góc) theo khoá [(khung, "p" | "w", a, b, góc[, kiểu êm tới khoá])]; hai khoá "p" liền nhau: đi CUNG quanh vai."""
+        if f <= keys[0][0]:
+            return diem(keys[0], S), keys[0][4]
+        for k0, k1 in zip(keys, keys[1:]):
+            if f <= k1[0]:
+                u = ease((f - k0[0]) / max(1e-9, k1[0] - k0[0]), k1[5] if len(k1) > 5 else "io")
+                if k0[1] == "p" and k1[1] == "p":
+                    p = S + (k0[3] + (k1[3] - k0[3]) * u) * huong(k0[2] + (k1[2] - k0[2]) * u)
+                else:
+                    p = diem(k0, S) * (1 - u) + diem(k1, S) * u
+                return p, k0[4] + (k1[4] - k0[4]) * u
+        return diem(keys[-1], S), keys[-1][4]
+
+    # ================= WIN: "quỷ lửa khoái chí": nén → giơ thẳng đao quá đầu → gập tay trên đỉnh đầu, đao buông chéo sau lưng (lấy đà),
+    # tay gần nắm chặt kéo xuống hông → QUẬT qua đầu, BỔ cắm xuống đất trước mặt (cham_dat), hai tay ghì đao → đứng dậy NGỬA ĐẦU GẦM, tay
+    # gần giơ nắm đấm lên cao, lửa bờm bùng to (gam) → nhổ đao vung NGƯỢC ra sau rồi VÁC LÊN VAI (lưỡi chĩa sau lưng), chống nạnh ưỡn ngực,
+    # gật đầu tự đắc → dỡ đao vung xuống ra trước, mũi chạm đất (cham_dat) → dáng đứng. Đao chỉ nằm ngang chĩa tới trước ở khung quét
+    # nhanh (giơ lên, nhát bổ): dáng giữ đều trong ~1,6 lần chiều cao (đao nằm ngang chĩa ra sau thì đè lên bóng thân).
+    CH = 0.92 if NON else 1.0
+    D_W = int(round(78 * CH))
+    THP = TH0 - 3.0                                  # đao cắm đất: xa hơn lúc đứng (thân chồm tới vẫn thấy đao), mũi lún 14 dưới đáy lúc đứng
+    GP = G0 + np.array([70.0, 0.0])
+    GP[1] += (Y_DAO0 - 14.0) - day_tai(GP, THP)
+    STR = 600.0                                      # bán kính "với quá tầm": tay duỗi thẳng
+    DAO_W = [(0, "w", G0[0], G0[1], TH0), (7, "w", G0[0] - 12, G0[1] - 28, TH0 + 16), (14, "p", 97, STR, 95, "out"),
+             (17, "p", 74, 400, 150), (19, "p", 62, 350, 185), (22, "p", 72, 300, 228), (25, "p", 76, 290, 234),
+             (26, "p", 75, 310, 228, "lin"), (27, "p", 73, 350, 214, "lin"), (28, "p", 72, 400, 190, "lin"), (29, "p", 74, 450, 158, "lin"),
+             (30, "p", 78, STR, 118, "lin"), (31, "p", 80, STR, 68, "lin"), (32, "p", 80, 470, 6, "lin"), (33, "w", GP[0], GP[1], THP, "lin"),
+             (44, "w", GP[0], GP[1], THP), (54, "w", GP[0], GP[1], THP),
+             (57, "p", 62, 330, THP - 40, "in"), (59, "p", 58, 350, -175), (61, "p", 40, 230, -222, "out"), (64, "p", 40, 232, -225),
+             (65, "p", 44, 250, -220, "lin"), (66, "p", 50, 290, -208, "lin"), (67, "p", 56, 330, -186, "lin"), (68, "p", 60, 350, -150, "lin"),
+             (69, "w", G0[0] + 90, G0[1] + 96, -105, "lin"), (70, "w", G0[0] + 4, G0[1] - 8, TH0 - 2.5, "lin"), (74, "w", G0[0], G0[1] + 3, TH0 + 0.8, "out"), (78, "w", G0[0], G0[1], TH0)]
+    Y_SAN = Y_DAO0 - 14.0                            # đáy đao không thấp hơn chỗ mũi cắm lúc bổ (đao vung sát đất thì nhấc chỗ nắm)
+    F_DOI0, F_DOI1 = 14, 30                          # khuỷu tay xa đổi phía (lúc tay duỗi thẳng)
+    GAN_W = [(0, "dao"), (4, "dao"), (10, "p", -28, 0.8), (18, "p", -22, 0.78), (25, "p", -22, 0.78), (30, "p", -10, 0.8), (33, "p", -14, 0.8),
+             (36, "dao", -150, "out"), (40, "dao", -150), (42, "p", -90, 0.5), (45, "p", -128, 0.6, "out"), (54, "p", -124, 0.58), (57, "p", -80, 0.52),
+             (60, "p", -30, 0.85), (68, "p", -28, 0.86),
+             (73, "dao"), (78, "dao")]                       # tay gần chỉ bấu lại bản đao khi đao đã nằm yên (sau cú chạm đất)
+    EV_W = [(33, "cham_dat"), (44, "gam"), (70, "cham_dat")]
+
+    def gan_khoa(f, W, th_dao, Wd):
+        """đích tay gần (thế giới) + góc bàn tay (None: giữ độ gập cổ tay như lúc đứng) theo GAN_W."""
+        SN = W["dabi_r"][:2, 2]
+
+        def mot(k):
+            if k[1] == "dao":                        # bấu bản đao (k[2]: trượt dọc đao về phía chuôi khi đao ở xa)
+                tr = k[2] if len(k) > 2 and not isinstance(k[2], str) else 0.0
+                return (Wd @ np.array([NAM_GAN[0] + tr, NAM_GAN[1], 1.0]))[:2], GOC_GAN + th_dao
+            if k[1] == "hong":
+                return W["yao"][:2, 2] + np.array([k[2], k[3]]), None
+            return SN + k[3] * R_GAN * huong(k[2]), None
+        if f <= GAN_W[0][0]:
+            return mot(GAN_W[0])
+        for k0, k1 in zip(GAN_W, GAN_W[1:]):
+            if f <= k1[0]:
+                kieu = k1[-1] if isinstance(k1[-1], str) and k1[-1] in ("in", "out", "io") else "io"
+                u = ease((f - k0[0]) / max(1e-9, k1[0] - k0[0]), kieu)
+                (p0, g0), (p1, g1) = mot(k0), mot(k1)
+                if k0[1] == "p" and k1[1] == "p":
+                    p = SN + R_GAN * (k0[3] + (k1[3] - k0[3]) * u) * huong(k0[2] + (k1[2] - k0[2]) * u)
+                else:
+                    p = p0 * (1 - u) + p1 * u
+                return p, (g0, g1, u)
+        return mot(GAN_W[-1])
+
+    def tay_gan(P, f, th_dao):
+        W = sk.the_gioi(P)
+        H, g = gan_khoa(f, W, th_dao, W["wuqi_02"])
+        W = ik_tay(P, "dabi_r", "xiaobi_r", "shou_r", H, -1.0)
+        fa = goc_mat(W["xiaobi_r"])
+        if isinstance(g, tuple):
+            g0, g1, u = g
+            g0 = fa + BE_GAN if g0 is None else g0
+            g1 = fa + BE_GAN if g1 is None else g1
+            goc = g0 + wrap(g1 - g0) * u
+        else:
+            goc = fa + BE_GAN if g is None else g
+        P.rot("shou_r", sgn(W, "shou_r") * wrap(goc - goc_mat(W["shou_r"])))
+
+    def win(t, P):
+        f = t * F / CH
+        idle(0.0, P)
+        T33 = 33 * CH / F
+        hy = cv(f, [(0, 0), (7, -42, "io"), (14, -2, "out"), (22, -12), (25, -10), (29, -4), (33, -66, "in"), (36, -60), (40, -54),
+                    (46, -6, "out"), (54, -8), (60, -4), (64, -5), (70, -18, "in"), (73, -9, "out"), (78, 0)])
+        lean = cv(f, [(0, 0), (7, -7), (14, 6, "out"), (22, 14), (25, 15), (29, 8), (33, -10, "in"), (36, -9), (40, -8), (46, 5, "out"),
+                      (54, 5), (60, 7), (64, 6), (70, -3, "in"), (74, 1), (78, 0)])
+        nguc = cv(f, [(0, 0), (7, -4), (14, 3), (22, 8), (29, 2), (33, -8, "in"), (40, -6), (46, 7, "out"), (54, 6), (60, 8), (64, 7),
+                      (70, -2), (78, 0)])
+        dau = cv(f, [(0, 0), (7, -6), (14, 8, "out"), (22, 10), (29, 6), (33, -6, "in"), (40, -5), (46, 20, "out"), (54, 19), (59, 5),
+                     (62, 11, "out"), (65, 4), (68, 8), (71, -3), (78, 0)])
+        uon_ = cv(f, [(0, 0), (14, 0.4), (29, 0.4), (33, -0.5), (40, -0.4), (46, 1.0, "out"), (54, 1.0), (60, 1.0), (65, 1.0), (70, 0.0),
+                      (78, 0)])                                                  # +1 ưỡn ngực (thở căng), −1 nén
+        b = tat_dan(t, T33, 1.0, 4.0, 0.10)                                        # bổ: bẹp rồi nảy tắt dần
+        r = hoat.rung(t, 44 * CH / F, 54 * CH / F) * hoat.bao(t, 43 * CH / F, 55 * CH / F, 0.05, 0.08)    # gầm: rung hai dáng
+        gam = hoat.bao(f, 43, 60, 3.0, 6.0)                                        # độ "đang gầm" (0 → 1 → 0)
+        P.move("yao", 55.0 * gam, hy)
+        P.rot("yao2", lean + 1.2 * r)
+        P.rot("shenti", nguc + 1.4 * r)
+        P.rot("lian_01", dau * (0.8 if NON else 1.0) - 1.6 * r)
+        P.scale("yao2", 1 - 0.055 * b, 1 + 0.045 * b)                              # trục x của yao2 chĩa lên: bẹp = x ngắn lại
+        P.scale("shenti", 1 + 0.02 * uon_, 1 + 0.035 * uon_)
+        P.move("move", tat_dan(t, T33, 10.0, 14.0, 0.11) + 2.0 * r, tat_dan(t, T33, -8.0, 12.0, 0.10))
+        chan(P)
+        W = sk.the_gioi(P)
+        G, th = theo_khoa(f, DAO_W, W["dabi_l"][:2, 2])
+        G = G + np.array([0.0, max(0.0, Y_SAN - day_tai(G, th))])
+        tay_xa(P, G, th, -1.0 if F_DOI0 <= f < F_DOI1 else 1.0)
+        tay_gan(P, f, th)
+        nam = cv(f, [(0, 0), (4, 0), (9, 1), (31, 1), (33, -0.3), (36, 0.6), (41, 0.6), (45, 1.2), (54, 1.2), (59, 0.8), (66, 0.8), (70, 0),
+                     (78, 0)])
+        for i, bn in enumerate(NGON):                                              # nắm tay (dương) / bấu vuốt
+            P.rot(bn, -17.0 * nam - 13.0 * hoat.bao(f, 33, 40, 1.0, 2.0) * (0.6 + 0.4 * (i % 2)))
+        lua = cv(f, [(0, 1.0), (7, 0.95), (14, 1.06), (29, 1.08), (33, 1.2, "out"), (40, 1.06), (43, 1.08), (46, 1.2, "out"), (54, 1.18),
+                     (60, 1.1), (66, 1.05), (78, 1.0)])
+        lua_bung(P, lua, rung=3.0 * hoat.bao(f, 44, 55, 2.0, 3.0), t=t)
+        P.rot("toufa_01", -18.0 * gam)                                               # bờm sau gáy bùng VỌT LÊN (lửa bốc), không xoè ngang
+
+    # ================= LOSE: CHỐNG ĐAO thở dài. Đao cắm chúc mũi xuống đất trước mặt (dáng cuối nhát bổ skill_01 của họ: tay xa nắm đỉnh
+    # cán, tay gần bấu bản đao), dựa cả người vào đao: hông sụp, lưng còng, ngực xẹp, đầu gục, lửa bờm co nhỏ rũ ra sau. Mũi đao đứng yên
+    # trên đất (điểm tựa); thân sụp thì đao NGẢ quanh mũi theo vai (tay xa giữ nguyên độ duỗi), tay gần bấu trượt nhẹ dọc bản. Hít một hơi
+    # (thân nhấc, đầu ngóc, lửa nhích lên) → THỞ DÀI xẹp sâu, run nhẹ → sụt sịt hai cái → lả dần về dáng đầu vòng.
+    CHL = 0.94 if NON else 1.0
+    D_L = int(round(90 * CHL))
+    U_L = 1.75
+    BASE = mau("skill_01_1", U_L)
+    BASE.pop("wuqi_03", None)
+    QL = [(0, 1.0), (24, 1.0), (36, 0.5, "io"), (41, 0.46), (51, 1.42, "out"), (62, 1.3), (76, 1.1), (90, 1.0, "io")]     # độ xìu
+
+    def nen_lose(P):
+        dat(P, BASE)
+        hien_theo_ho(sk, P, "skill_01_1", U_L)
+        dao_theo_tay(sk, info, P)
+    Pb = KP()
+    nen_lose(Pb)
+    Wb = sk.the_gioi(Pb)
+    GL, THL = Wb["wuqi_02"][:2, 2].copy(), goc_mat(Wb["wuqi_02"])
+    L_DAY = float(np.linalg.norm(GL - Wb["wuqi_02"][:2, :2] @ np.zeros(2)))          # (chỉ để rõ: chỗ nắm theo thế giới)
+    MUI_L = np.array([GL[0], GL[1]])                                                # mũi tựa: điểm thấp nhất của đao ở dáng nền
+    c_, s_ = math.cos(math.radians(THL)), math.sin(math.radians(THL))
+    vv = np.c_[c_ * V_DAO2[:, 0] - s_ * V_DAO2[:, 1], s_ * V_DAO2[:, 0] + c_ * V_DAO2[:, 1]]
+    k_ = int(np.argmin(vv[:, 1]))
+    V_MUI = V_DAO2[k_]                                                              # đỉnh lưới đao làm mũi tựa (toạ độ wuqi_02)
+    MUI_L = GL + vv[k_]
+    MUI_L[1] += Y_DAO0 - MUI_L[1]                                                   # mũi tựa đúng mặt đất như lúc đứng
+    D_VAI = float(np.hypot(*(Wb["shou_l"][:2, 2] - Wb["dabi_l"][:2, 2])))          # độ duỗi tay xa ở dáng nền
+
+    def phia(W, b1, b2, b3):
+        S, E, H = (W[b][:2, 2] for b in (b1, b2, b3))
+        return 1.0 if (H - S)[0] * (E - S)[1] - (H - S)[1] * (E - S)[0] < 0 else -1.0
+    UON_XA_L = phia(Wb, "dabi_l", "xiaobi_l", "shou_l")
+    UON_GAN_L = phia(Wb, "dabi_r", "xiaobi_r", "shou_r")
+    NAM_GAN_L = np.linalg.solve(Wb["wuqi_02"], np.array([*Wb["shou_r"][:2, 2], 1.0]))[:2]
+    GOC_GAN_L = goc_mat(Wb["shou_r"]) - THL
+
+    def dao_nga(S):
+        """chỗ nắm + góc đao xoay quanh mũi tựa MUI_L sao cho bàn tay xa cách vai đúng D_VAI (tay không bị kéo duỗi khi thân sụp)."""
+        def tai(th):
+            c, s = math.cos(math.radians(th)), math.sin(math.radians(th))
+            G = MUI_L - np.array([c * V_MUI[0] - s * V_MUI[1], s * V_MUI[0] + c * V_MUI[1]])
+            gh = th - A_OFF
+            ch, sh = math.cos(math.radians(gh)), math.sin(math.radians(gh))
+            H = G - np.array([ch * OFF_T[0] - sh * OFF_T[1], sh * OFF_T[0] + ch * OFF_T[1]])
+            return G, float(np.hypot(*(H - S)))
+        lo, hi = THL - 25.0, THL + 25.0
+        th = THL
+        best = None
+        for th_ in np.linspace(lo, hi, 101):
+            e = abs(tai(th_)[1] - D_VAI)
+            if best is None or e < best[0]:
+                best = (e, th_)
+        th = best[1]
+        a, b = th - 0.5, th + 0.5
+        for _ in range(20):
+            m1, m2 = a + (b - a) / 3, b - (b - a) / 3
+            if abs(tai(m1)[1] - D_VAI) < abs(tai(m2)[1] - D_VAI):
+                b = m2
+            else:
+                a = m1
+        th = 0.5 * (a + b)
+        return tai(th)[0], th
+
+    def lose(t, P):
+        f = t * F / CHL
+        nen_lose(P)
+        q = cv(f, QL)
+        q1 = cv(f - 3, QL)                                                         # đầu trễ thân 0,1 s
+        q2 = cv(f - 5, QL)                                                         # lửa trễ hơn
+        lu = math.sin(2 * math.pi * f / 90.0)                                       # lắc lư rất nhẹ (khép vòng)
+        r = hoat.rung(t, 51 * CHL / F, 60 * CHL / F) * hoat.bao(f, 50, 61, 1.0, 3.0)  # run nhẹ sau tiếng thở dài
+        sut = cv(f, [(0, 0), (64, 0), (65.5, 1, "out"), (68, 0), (70, 0), (71.5, 0.8, "out"), (74.5, 0), (90, 0)])   # sụt sịt
+        P.move("yao", -4.0 * q, -28.0 * q + 3.0 * sut)
+        P.rot("yao2", -4.0 * q + 0.8 * lu)
+        P.rot("shenti", -6.0 * q + 2.0 * sut + 0.7 * r)
+        P.scale("shenti", 1.0 - 0.02 * q, 1.0 - 0.05 * q)
+        P.rot("lian_01", (-10.0 * q1 + 4.0 * sut + 0.6 * r) * (1.6 if NON else 1.3) - 1.0 * lu)
+        chan(P)
+        W = sk.the_gioi(P)
+        G, th = dao_nga(W["dabi_l"][:2, 2])
+        tay_xa(P, G, th, UON_XA_L)
+        W = sk.the_gioi(P)
+        SN = W["dabi_r"][:2, 2]
+        H = SN + 0.56 * R_GAN * huong(-72.0 + 5.0 * (q2 - 1.0) + 2.5 * lu)            # tay gần buông thõng khỏi bản đao, đung đưa
+        W = ik_tay(P, "dabi_r", "xiaobi_r", "shou_r", H, -1.0)
+        P.rot("shou_r", sgn(W, "shou_r") * wrap(goc_mat(W["xiaobi_r"]) - 8.0 - goc_mat(W["shou_r"])))   # cổ tay rủ
+        for bn in NGON:                                                            # vuốt duỗi lả
+            P.rot(bn, 9.0 - 2.0 * q2)
+        lua_bung(P, 0.74 - 0.14 * (q2 - 1.0))
+        for ch in BOM:                                                             # búi lửa rũ ra sau
+            P.rot(ch[0], (8.0 + 5.0 * (q2 - 1.0)) * (0.4 if ch[0] == "huzi" else 1.0))
+
+    # sự kiện đặt ĐÚNG khung nướng (30/giây) đầu tiên đã chạm đất / đang gầm (dạng 1 giãn giờ CH: khung thiết kế lọt giữa hai khung nướng)
+    return [Clip("win", D_W / F, win, loop=True, ev=[(math.ceil(a * CH - 1e-6) / F, b, "") for a, b in EV_W]),
+            Clip("lose", D_L / F, lose, loop=True)]
 
 
 # Khung vẽ khai cho game (2026-11-14): nhát bổ và liên hoàn chém vươn tới 2,3-2,9 lần chiều cao khai quanh chân, đao quật xuống dưới chân

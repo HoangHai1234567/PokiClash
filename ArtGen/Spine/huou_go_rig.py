@@ -43,7 +43,8 @@ BO_PART = ("P_z_jingshi1", "P_z_jingshi", "P_y_jingshi", "P_y_jingshi1", "P_y_ji
            "P_y_maofa1", "P_tou")
 CLIPS = [("appear", "hg_appear", False, None), ("idle", "hg_idle", True, None), ("walk", "hg_walk", True, None),
          ("attack", "hg_attack", False, None), ("cast", "hg_cast", False, None), ("skill", "hg_skill", False, None),
-         ("hit", "hg_hit", False, None), ("die", "hg_die", False, None)]
+         ("hit", "hg_hit", False, None), ("die", "hg_die", False, None),
+         ("win", "hg_win", True, None), ("lose", "hg_lose", True, None)]          # thắng / thua (2026-12-04, thang_thua/DAC_TA.md)
 VE_NGHI = ("appear", "attack", "cast", "skill", "hit")
 MAT_XA = 4000.0
 TAN = 0.45
@@ -460,7 +461,8 @@ def dung():
     sk.xuong("cau", "move", 0.0, 0.0)
     for e, m in (("trung", "khung trúng"), ("tu", "bắt đầu tụ cầu"), ("phun", "bắn tia"), ("het_phun", "hết tia"), ("day", "cầu đầy"),
                  ("nem", "cầu rời mõm"), ("cong_mo", "appear: cổng mở"), ("buoc_ra", "appear: bước ra khỏi cổng"),
-                 ("cong_dong", "appear: cổng khép")):
+                 ("cong_dong", "appear: cổng khép"), ("cham_dat", "win: hai chân trước giậm xuống đất"),
+                 ("gam", "win: há mồm hí vang")):
         sk.su_kien(e, m)
     print(f"{len(sk.bones)} xương, {len(sk.slots)} slot, {tong[0]} đỉnh, {tong[1]} tam giác (lưới của họ); mặt đất y = {dat_y:.1f}; ảnh vùng "
           f"của họ {a_tl:.3f} px mỗi đơn vị; cổng: {'có' if co_cong else 'CHƯA có ảnh'}; slot ẩn sẵn {an_san}")

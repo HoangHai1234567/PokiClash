@@ -1,0 +1,18 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\anh_nguoi_dung\1.png: a screenshot of the game's reward popup today: square reward tiles with a pale frame, a "COMMON" ribbon on top, a tiny dark strip with "x1" that is hard to read, a round hero badge at the bottom-left. The players find the frames plain and the numbers unreadable.
+image 2 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\khung_o_thuong_v5.png: the exact LAYOUT of the new sprite sheet (a wireframe on magenta, 1024x1024, 2x2 grid). Numbers and blue lines are notes only: never draw them.
+image 3 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\tranh_the_mau.png: card paintings of the same game (the tiles will show these paintings inside the frame), for the pen, paper and crayon look.
+image 4 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\than_may_hien_tai.png: our ship-themed pinball cabinet, for the brass and ink look.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Pachinko\tai_ve\hai_trinh\v5\o_thuong_v5.png
+If a file with that name already exists, save as o_thuong_v5_2.png, o_thuong_v5_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw a sprite sheet of NEW reward-tile parts, one part in each quarter of a 2x2 grid, at exactly the places and sizes of image 2, on a perfectly flat solid MAGENTA #FF00FF background (no texture on the magenta, never use magenta inside a part):
+1. top-left quarter: the TILE FRAME: a square frame 400 x 400 px centred in the quarter (x 56..456, y 56..456), rounded outer corners. A thick rim about 44 px wide, painted almost WHITE (very light warm grey) with clearly visible coloured-pencil hatching, so the game can tint it in the colour of the item's rarity; a dark-brown ink outline about 6 px on the outer edge and on the inner edge, and a thin second ink line just inside the outer edge like a small bevel. The whole inside of the rim (x 100..412, y 100..412) is EMPTY: flat magenta (the game puts a painting there).
+2. top-right quarter: the COUNT PLAQUE: a horizontal pill 380 x 104 px centred in the quarter (x 578..958, y 204..308): flat dark navy-blue with crayon grain, dark-brown ink outline about 6 px, a thin cream line running just inside the outline. Empty inside (the game writes a big number like x12 on it).
+3. bottom-left quarter: the HERO BADGE RING: a round ring, outer diameter 220 px, centred (256, 768), rim about 26 px wide, almost WHITE crayon (tintable), ink outline on both edges; the inside of the ring is flat magenta (the game puts a hero face there).
+4. bottom-right quarter: the PRECIOUS TILE FRAME for epic and legendary items: EXACTLY the same frame as part 1 (same size, same rim, same empty inside, x 568..968, y 568..968), plus a small four-point star stud in pale gold on each of the four corners of the rim. The rim stays almost WHITE (tintable); only the four studs are pale gold.
+
+No ribbon, no banner, no rarity word, no shadow under any part. STYLE (very important): exactly the hand-drawn style of the reference art: wobbly dark-brown ink outline, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, one flat colour per area, slightly rough paper feel, chunky cute shapes. Not vector, not glossy, not a 3D render. No drop shadows, no cast shadows, no shadow under anything, no gradients, no glow, no white highlight streaks or shine spots. NO TEXT, no letters, no numbers anywhere.
+
+CANVAS: square 1024x1024, the parts exactly where image 2 shows them.

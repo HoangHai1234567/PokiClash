@@ -5,6 +5,8 @@
 //   (tự mở lần đầu vào lều).
 // - Không popup bán bi / ưu đãi ở đây (OfferHost bỏ qua scene bàn); hết bi thì chỉ báo, mời đi chỗ khác.
 // - Hiệu ứng thắng tỉ lệ với số thắng thật (thắng nhỏ kêu nhỏ).
+// - Bản HUD (2026-12-04, CasinoTableHud): prefab có hud thì bộ cược −/+ ở hàng đáy, chip Hũ bàn mở popup thông tin to, dải kết quả;
+//   các trường bảng gập cũ (tiers, today, ...) để trống. Prefab chưa dựng lại thì chạy như cũ.
 using System.Linq;
 using PokiClash.Core;
 using PokiClash.Game;
@@ -23,6 +25,8 @@ namespace PokiClash
         // bản gọn (cả ba lều): bậc cược, tờ tin, Hũ bàn, Cách chơi nằm trong MỘT bảng gập; nút gập ở góc trái dưới ghi mức cược đang chọn
         [SerializeField] protected SketchButton infoToggle;
         [SerializeField] protected RectTransform infoPanel;
+        // bản HUD (CasinoTableHud): bộ cược, chip Hũ bàn, popup thông tin, dải kết quả
+        [SerializeField] protected CasinoTableHud hud;
 
         public override string BackTo => SceneIds.Casino;
 
@@ -55,10 +59,20 @@ namespace PokiClash
             infoToggle = toggle; infoPanel = panel;
         }
 
-        protected bool InfoOpen => infoPanel && infoPanel.gameObject.activeSelf;
+        // Dùng khi dựng prefab (Editor/CasinoTableHudMenu).
+        public void SetupHud(CasinoTableHud h) => hud = h;
+
+        public CasinoTableHud Hud => hud;
+
+        protected bool InfoOpen => hud ? hud.IsOpen : infoPanel && infoPanel.gameObject.activeSelf;
 
         protected void SetInfo(bool open)
         {
+            if (hud)
+            {
+                hud.SetOpen(open);
+                return;
+            }
             if (!infoPanel) return;
             infoPanel.gameObject.SetActive(open);
             if (infoToggle) infoToggle.SetRole(open ? BtnColor.Yellow : BtnColor.Paper);
@@ -76,17 +90,22 @@ namespace PokiClash
             var s = S;
             Guide.MucActor = StageDealer;
             bool howto = !Casino.Of(s).seen.Contains("howto:" + Game) && Casino.BoothOpen(s, D, Game, Now);
-            Guiding = howto && CasinoGuide.Table(Game, Mode == TableMode.Free);
+            Guiding = howto && CasinoGuide.Table(Game, Mode == TableMode.Free, hud);
             // bậc mặc định: bậc cao nhất đã mở mà còn đủ bi cho 5 ván, không thì bậc 1
             tier = Enumerable.Range(0, Table.bets.Length).LastOrDefault(i => Casino.BetOpen(s, Table, i) && s.balls >= 5 * Casino.Bet(s, D, Table, i));
-            for (int i = 0; i < tiers.Length; i++)
+            if (tiers != null)
+                for (int i = 0; i < tiers.Length; i++)
+                {
+                    int k = i;
+                    if (tiers[i]) tiers[i].SetOnClick(() => PickTier(k));
+                }
+            if (help)
             {
-                int k = i;
-                tiers[i].SetOnClick(() => PickTier(k));
+                help.SetText(Loc.T("Cách chơi"));
+                help.SetOnClick(ShowHelp);
             }
-            help.SetText(Loc.T("Cách chơi"));
-            help.SetOnClick(ShowHelp);
-            if (infoToggle)
+            if (hud) hud.Bind(() => StepTier(-1), () => StepTier(1), PickTier, ShowHelp, () => Busy, TimerText);
+            else if (infoToggle)
             {
                 infoToggle.SetOnClick(() =>
                 {
@@ -116,7 +135,22 @@ namespace PokiClash
         // lượt chụp: gieo lại bộ sinh số của bàn để ván kế ra đúng bài đã dò trước (Editor/CasinoDealerTour.cs)
         public void SeedForTest(uint seed) => rng = new Rng(seed);
 
-        void PickTier(int k)
+        // nút − / + của bộ cược: sang bậc kề (bậc chưa mở thì PickTier báo cấp mở)
+        protected void StepTier(int dir)
+        {
+            if (Busy) return;
+            int k = tier + dir;
+            if (k < 0 || k >= Table.bets.Length) return;
+            PickTier(k);
+        }
+
+        string TimerText()
+        {
+            var span = Casino.Booth(D, Game, Now);
+            return span != null ? Loc.F("Còn {0}", ShopUi.Clock(Casino.Left(span, Now))) : Loc.T("Lều đã đóng");
+        }
+
+        protected void PickTier(int k)
         {
             if (Busy) return;
             if (!Casino.BetOpen(S, Table, k))
@@ -128,7 +162,7 @@ namespace PokiClash
             App.Audio.Play("bet");
             RenderTable();
             OnTierChanged();
-            SetInfo(false);   // chọn xong mức cược thì gập bảng
+            if (!hud) SetInfo(false);   // bảng gập cũ: chọn xong mức cược thì gập bảng (popup HUD giữ mở, người chơi tự đóng)
         }
 
         protected virtual void OnTierChanged() { }
@@ -146,6 +180,11 @@ namespace PokiClash
             var d = D;
             double now = Now;
             var st = Casino.Roll(s, d, now);
+            if (hud)
+            {
+                RenderHud(st);
+                return;
+            }
             if (infoToggle) infoToggle.SetText(Loc.F("Cược {0} bi", NumFmt.Short(BetNow)));
             for (int i = 0; i < tiers.Length; i++)
             {
@@ -174,6 +213,44 @@ namespace PokiClash
             var g = d.Hero(Casino.GuestOf(d, Game, now) ?? "");
             guestText.text = (span != null ? Loc.F("{0} · còn {1}", span.ev.Name, ShopUi.Clock(Casino.Left(span, now))) : Loc.T("Lều đã đóng")) +
                              (g != null ? "\n" + Loc.F("Khách mời: {0} (mảnh ở Hũ bàn bậc cao)", g.name) : "");
+        }
+
+        void RenderHud(CasinoState st)
+        {
+            var s = S;
+            var d = D;
+            double now = Now;
+            var c = Table;
+            var jar = st.Jar(Game);
+            int jt = Mathf.Clamp(Mathf.Max(jar.tier, PlayTier), 0, c.jar.Count - 1);
+            var span = Casino.Booth(d, Game, now);
+            hud.Render(new CasinoTableHud.View
+            {
+                title = span != null ? span.ev.Name : Title,
+                timer = TimerText(),
+                guest = d.Hero(Casino.GuestOf(d, Game, now) ?? ""),
+                betToday = st.betToday,
+                wonToday = st.wonToday,
+                left = Casino.PlaysLeft(s, d, Game, now),
+                daily = c.daily,
+                mode = Mode,
+                jarFrac = (float)Casino.JarFrac(s, d, Game, now),
+                jarItems = c.jar.Count > 0 ? c.jar[jt].items : null,
+                bet = Casino.Bet(s, d, c, tier),
+                canMinus = tier > 0,
+                canPlus = tier < c.bets.Length - 1,
+                tierCount = c.bets.Length,
+                tierSel = tier,
+                tier = i => Casino.BetOpen(s, c, i)
+                    ? (NumFmt.Short(Casino.Bet(s, d, c, i)), true)
+                    : (Loc.F("Cấp {0}", Casino.BetLevel(c, i)), false),
+            });
+        }
+
+        // chữ dải kết quả (bản HUD); bản cũ không có dải chung, lều tự vẽ chữ của mình
+        protected void Result(string main, string sub = null, CasinoTableHud.Tone tone = CasinoTableHud.Tone.Idle)
+        {
+            if (hud) hud.Result(main, sub, tone);
         }
 
         void ShowHelp()

@@ -1,0 +1,13 @@
+IMAGES (attached as references, in this order):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\cho_den\v2\tai_ve\nen_quay_v2.png: the Black Market background with the crow trader standing in the middle of his stall, a suitcase at his feet.
+
+SAVE: C:\Atomik\PokiWar\ArtGen\Casino\cho_den\rig\tai_ve\nen_trong.png (if the name exists, add _2, _3 ...). Do not edit, move or delete any other file.
+
+Edit image 1: REMOVE the crow trader completely (his hat and feather, head, coat with both opened flaps and all pockets, gloved hands, body, legs and shoes) and REMOVE the suitcase at his feet. Where they were, continue what is behind them: the back wall of the stall (the same vertical dark reddish-brown wooden planks) down to the floor, and the same purple cobblestone ground. The middle of the stall becomes empty.
+
+Keep EVERYTHING ELSE exactly as in image 1, same positions and sizes: the lanterns and bunting at the top, the awnings, the stall posts, crates, barrels, jars and hanging trinkets along the left and right edges, the palette and the hand-drawn crayon technique with slightly wobbly dark brown ink outlines.
+
+Rules:
+- Nothing new in the middle: no character, no objects, no shelves, no signs.
+- No cast shadows, no drop shadows, no glow, no light rays, no vignette.
+- NO TEXT AT ALL.

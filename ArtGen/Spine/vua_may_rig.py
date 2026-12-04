@@ -12,6 +12,8 @@ hai CHÂN ROBOT và BỐN CÁNH lơ lửng tự dựng.
   cánh `cw_<k>` (con của ngực xiabanshen_03, lơ lửng sau lưng) → `cw_<k>_tay` → `cw_<k>_l<j>` (j = 0 lông ngoài cùng). Vỗ cánh tự viết:
   hất lên chậm (60 % chu kỳ), đập xuống nhanh (40 %), lông xoè khi giơ, khép khi đập, trễ nhịp theo thứ tự từ trong ra ngoài.
 - Hình: mỗi hình của họ một hình của mình, NGUYÊN lưới của họ. Chân, cánh: ô cứng 4 đỉnh bám một xương.
+- Clip "win" / "lose" (2026-12-04, hàm thang_thua, đặc tả thang_thua/DAC_TA.md): dựng ra thư mục riêng (VM_RA), gộp tiến hoá dạng 1,
+  ghép vào file game và kiểm bằng vua_may_tt.py.
 
     vua_may_rig.py                         dựng, xuất inbox/vua_may_1/rig/
     vua_may_rig.py soi <clip> <giây,..> [tỉ lệ]   khung lớn nền xám → rig/soi_<clip>.png
@@ -1291,7 +1293,298 @@ def lam_clip(sk, info):
         def aura(t, P):
             P.rot("hao_quang", -360.0 * (t % D_AU) / D_AU)
         out.append(Clip("aura", D_AU, aura, loop=True))
+    out += thang_thua(sk, info)
     return out
+
+
+# ---------------------------------------------------------------- THẮNG / THUA (2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md)
+# win (lặp 2,6 s, khung đầu = khung cuối = khung 0 idle) "vua giương Mặt Trời": khuỵu nhẹ lấy đà, rút trượng khỏi đất vung lên (dáng giơ trượng
+#   của skill_04 họ) tới thẳng tay trên trời, ngửa đầu nhìn Mặt Trời, cánh giương cao; Mặt Trời phồng to và quay một vòng (scale + xoay xương,
+#   tâm đĩa giữ đúng đỉnh tháp trượng; sự kiện "gam"), hành tinh quay quanh rộng ra; giữ một nhịp → DỘNG trượng thẳng xuống đất (nhanh dần,
+#   sự kiện "cham_dat"): thân lún, cánh đập xuống, áo choàng / râu / vương miện nảy trễ, Mặt Trời loé; trượng cắm yên (tay giải IK theo trượng)
+#   → ưỡn ngực ngẩng đầu đứng oai → về dáng đứng.
+# lose (lặp 3,0 s, cả vòng ở dáng xìu): hông sụp, ngực gù, đầu cúi, vương miện lệch, tay xa buông thõng, cánh rủ, hào quang mờ (rig không có mắt
+#   đổi được: "đèn" hết năng lượng là hào quang + Mặt Trời teo), trượng cắm đất nghiêng vào người làm chỗ chống (tay giải IK giữ cầm trượng);
+#   hành tinh lờ đờ quay chậm, sà thấp; hít một hơi (ngực nhấc, đầu ngẩng chút, cánh nhấc) rồi THỞ DÀI xẹp sâu, run nhẹ, lắc đầu chán nản.
+W_D, L_D = 2.6, 3.0
+
+
+def thang_thua(sk, info):
+    from quai import hoat
+    from quai.khung import goc_mat
+    cao = info["cao"]
+    D_ID = CD["idle_01"][0]
+    D_IDL = 2 * D_ID
+    Wi = info["Wi"]
+    # đáy trượng (điểm thấp nhất của lưới cán, hệ xương fazhang_01): chỗ cắm đất
+    assert all(r_[0][0] == "fazhang_01" for a in sk.atts["fazhang_01"].values() for r_ in a["verts"])
+    lx = [r_[0][1] for a in sk.atts["fazhang_01"].values() for r_ in a["verts"]]
+    ly = [r_[0][2] for a in sk.atts["fazhang_01"].values() for r_ in a["verts"]]
+    j0 = int(np.argmin(lx))
+    DAY_T = np.array([lx[j0], float(np.mean([y_ for x_, y_ in zip(lx, ly) if x_ < lx[j0] + 25.0]))])
+    DAY_PTS = np.array([[x_, y_, 1.0] for x_, y_ in zip(lx, ly) if x_ < lx[j0] + 25.0])   # cả đầu đáy cán (nghiêng thì góc đáy chạm trước)
+    # tâm đĩa Mặt Trời trong hệ xương cán (dáng gốc): phồng / xoay xương fazhang_06 rồi dời bù cho tâm đĩa đứng yên trên đỉnh tháp
+    SUN_T = (np.linalg.inv(Wi["fazhang_01"]) @ Wi["fazhang_06"] @ np.array([*info["sun_c"], 1.0]))[:2]
+
+    def sgn(W, b):
+        par = sk.bones[sk.bi[b]]["parent"]
+        return 1.0 if par is None or np.linalg.det(W[par][:2, :2]) > 0 else -1.0
+
+    def mat_troi(P, k_, quay=0.0, bu=1.0):
+        """Mặt Trời phồng k_ và xoay `quay` độ quanh TÂM ĐĨA (không quanh gốc xương): trượng + đĩa vẫn là một vật cứng. bu: phần dời bù
+        đưa tâm đĩa về đúng đỉnh cán (idle của họ tự lệch tới ~15 đơn vị; khi bắt đầu xoay / phồng thì hoà dần, không giật)."""
+        if bu <= 1e-6 and abs(k_ - 1.0) < 1e-6 and abs(quay) < 1e-6:
+            return
+        P.scale("fazhang_06", k_, k_)
+        P.rot("fazhang_06", quay)
+        W = sk.the_gioi(P)
+        dich = (W["fazhang_01"] @ np.array([*SUN_T, 1.0]))[:2]
+        co = (W["fazhang_06"] @ np.array([*info["sun_c"], 1.0]))[:2]
+        dl = np.linalg.solve(W["fazhang_01"][:2, :2], dich - co)
+        P.move("fazhang_06", float(dl[0]) * bu, float(dl[1]) * bu)
+
+    def truong_tg(P):
+        W = sk.the_gioi(P)
+        return W["fazhang_01"][:2, 2].copy(), goc_mat(W["fazhang_01"])
+
+    def cam_truong(P, p_dich, a_dich, k=1.0, uon=None):
+        """tay gần (bắp dabi_r_02, cẳng xiaobi_r_01, cổ tay shouwan__r) đặt sao cho cán trượng (con cứng của cổ tay) tới gốc p_dich, góc
+        a_dich (thế giới), trộn k với chỗ đang có: trượng là vật dẫn, tay cầm theo (IK hai đoạn + xoay cổ tay)."""
+        if k <= 1e-4:
+            return
+        W = sk.the_gioi(P)
+        p0, a0 = W["fazhang_01"][:2, 2], goc_mat(W["fazhang_01"])
+        da = ((a_dich - a0 + 180.0) % 360.0 - 180.0) * k
+        p = p0 * (1 - k) + np.asarray(p_dich, float) * k
+        v = p0 - W["shouwan__r"][:2, 2]
+        c, s_ = math.cos(math.radians(da)), math.sin(math.radians(da))
+        co_tay = p - np.array([c * v[0] - s_ * v[1], s_ * v[0] + c * v[1]])
+        ngon = np.linalg.solve(W["xiaobi_r_01"], np.array([*W["shouwan__r"][:2, 2], 1.0]))[:2]
+        ik_hai_doan(sk, P, "dabi_r_02", "xiaobi_r_01", co_tay, ngon=(float(ngon[0]), float(ngon[1])), uon=uon)
+        W = sk.the_gioi(P)
+        d2 = (a0 + da - goc_mat(W["fazhang_01"]) + 180.0) % 360.0 - 180.0
+        P.rot("shouwan__r", sgn(W, "shouwan__r") * d2)
+
+    def quay_hanh_tinh(P, th_cua, k_r=1.0, ha=0.0, lui=0.0):
+        """như quanh_mat_troi, góc quỹ đạo từng hành tinh do th_cua(b_, n, ph) cho; bán kính × k_r; tâm quỹ đạo sà xuống `ha`, lùi ra
+        sau lưng (trái hình) `lui`."""
+        W = sk.the_gioi(P)
+        S_ = (W["fazhang_06"] @ np.array([*info["sun_c"], 1.0]))[:2] + np.array([-lui, -ha])
+        c, s_ = math.cos(NGHIENG), math.sin(NGHIENG)
+        for b_, (rx, kk, n, ph) in QUY.items():
+            if b_ not in sk.bi:
+                continue
+            th = th_cua(b_, n, ph)
+            x, y = k_r * rx * math.cos(th), k_r * rx * kk * math.sin(th)
+            dich = S_ + np.array([c * x - s_ * y, s_ * x + c * y])
+            Wp = W[sk.bones[sk.bi[b_]]["parent"]]
+            lp = np.linalg.solve(Wp, np.array([dich[0], dich[1], 1.0]))[:2] - np.linalg.solve(Wp, np.array([*W[b_][:2, 2], 1.0]))[:2]
+            P.move(b_, float(lp[0]), float(lp[1]))
+            truoc = math.sin(th) < -1e-9                 # (ngưỡng: khung đầu / cuối clip lặp chọn cùng một bản)
+            k_ = 1.0 + 0.12 * (-math.sin(th))
+            P.scale(b_, k_, k_)
+            hien = 0.0
+            for sl in sk.slots:
+                if sl["name"].split("@")[0] == b_:
+                    hien = max(hien, P.alpha.get(sl["name"], sl["alpha"]))
+                    if not truoc:
+                        P.alpha[sl["name"]] = 0.0
+            if f"sau_{b_}" in sk.si:
+                P.alpha[f"sau_{b_}"] = hien if not truoc else 0.0
+
+    def dao(t, t0, tau, chu, het=2.40):
+        """dao động tắt dần sau va chạm ở t0, tắt hẳn trước `het` (clip lặp khép vòng)."""
+        if t <= t0:
+            return 0.0
+        return math.exp(-(t - t0) / tau) * math.sin((t - t0) * 2 * math.pi / chu) * (1.0 - em((t - (het - 0.30)) / 0.30))
+
+    CAPE = ("pifengqian2", "pifengqian3", "pifengqian4")
+    CAPE2 = ("xiabanshen_010", "xiabanshen_011", "xiabanshen_012", "xiabanshen_013")
+    RAU = ("toufa_01", "toufa_04")
+
+    # ================================================================ WIN
+    T_LAY, T_GIO, T_DINH, T_HA0, T_CHAM = 0.34, 1.00, 0.92, 1.42, 1.56
+    E_HET = 2.40                                       # mọi lệch tự viết tắt hẳn trước giờ này (0,2 s cuối là idle + cánh như dáng đứng)
+    # xương lấy theo idle cả lúc giơ trượng: Mặt Trời (skill_04 của họ nhấc đĩa rời đỉnh tháp ~100 đơn vị: trượng phải là MỘT vật cứng), ba
+    # hành tinh (quỹ đạo tự đặt; xoay của họ lật 85°/khung), xích chân (bàn chân bám đất như dáng đứng)
+    GIU_IDLE = ("fazhang_06", "fazhang_03", "fazhang_04", "fazhang_05", "fazhang_07", "fazhang_08", "fazhang_09", "fazhang_010",
+                "fazhang_011", "fazhang_012", "jiao_l_03", "jiao_r_3", "jiao_l_04", "jiao_r_4", "lz", "lz1", "lz3", "lz4", "shadow")
+    KHUYU = mau("skill_04", 0.45).get("dabi_r_01", ZERO5)   # chén khuỷu dabi_r_01: họ lật 197° trong 3 khung → trải ra theo cả cú giơ
+
+    def u_win(t):
+        return hoat.cv(t, [(0, 0), (T_LAY, 0.17, "io"), (T_GIO, 1.20, "sin"), (T_HA0, 1.42, "io")])
+
+    def w_win(t):
+        if t < T_HA0:
+            return hoat.cv(t, [(0, 0), (0.22, 1.0, "io")])
+        s = min(1.0, (t - T_HA0) / (T_CHAM - T_HA0))
+        return 1.0 - s * s                              # dộng: nhanh dần tới lúc chạm
+
+    def cv_w(t, keys):
+        return hoat.cv(t, keys)
+
+    HONG = [(0, 0), (T_LAY, -26.0, "io"), (0.80, 22.0, "out"), (T_HA0, 14.0, "io"), (T_CHAM, -4.0, "in"), (T_CHAM + 0.09, -40.0, "out"),
+            (T_CHAM + 0.46, 10.0, "io"), (2.05, 7.0, "io"), (E_HET, 0.0, "io")]
+    NGUC = [(0, 0), (T_LAY, -4.0, "io"), (0.86, 5.0, "out"), (T_HA0, 6.0, "io"), (T_CHAM, -2.0, "in"), (T_CHAM + 0.10, -6.0, "out"),
+            (T_CHAM + 0.50, 4.0, "io"), (2.05, 3.5, "io"), (E_HET, 0.0, "io")]
+    DAU = [(0, 0), (T_LAY, -5.0, "io"), (0.90, 11.0, "out"), (T_HA0, 12.0, "io"), (T_CHAM, 1.0, "in"), (T_CHAM + 0.10, -5.0, "out"),
+           (T_CHAM + 0.50, 7.0, "io"), (2.05, 6.0, "io"), (E_HET - 0.12, 0.0, "io")]
+    CANH = [(0, 0), (T_LAY, 8.0, "io"), (0.90, -24.0, "out"), (T_HA0, -20.0, "io"), (T_CHAM, 22.0, "in"), (T_CHAM + 0.12, 24.0),
+            (T_CHAM + 0.55, -6.0, "io"), (2.05, -4.0, "io"), (E_HET, 0.0, "io")]
+    BIEN = [(0, 5.0), (0.55, 5.0), (0.95, 9.0, "io"), (T_HA0, 9.0), (T_CHAM, 5.0, "io")]
+    SUN = [(0, 1.0), (0.62, 1.0), (0.94, 1.45, "out"), (1.16, 1.36, "io"), (T_HA0, 1.42, "io"), (T_CHAM, 1.22, "in"),
+           (T_CHAM + 0.07, 1.55, "out"), (T_CHAM + 0.50, 1.0, "io")]
+    VONG = [(0, 0), (0.66, 0.0), (0.96, 1.0, "out"), (T_HA0, 0.8, "io"), (T_CHAM, 0.3, "in"), (T_CHAM + 0.10, 1.0, "out"),
+            (2.05, 0.2, "io"), (E_HET, 0.0, "io")]
+
+    def day_y(P):
+        return float((sk.the_gioi(P)["fazhang_01"] @ DAY_PTS.T)[1].min())
+
+    UON = -1.0                                         # khuỷu tay cầm trượng gập như dáng đứng (dấu tích chéo của ik_hai_doan)
+    _gio = {}
+
+    def win(t, P):
+        tw = t * D_IDL / W_D                            # nhịp idle + cánh chạy đúng hai vòng idle_01 trong clip: khép vòng
+        ti = tw % D_ID
+        if D_ID - ti < 1e-6 or t >= W_D - 1e-6:
+            ti = 0.0
+        u, w = u_win(t), w_win(t)
+        d_i, d_s = mau("idle_01", ti), mau("skill_04", u)
+        for b_ in GIU_IDLE:
+            if b_ in d_i:
+                d_s[b_] = d_i[b_]
+            else:
+                d_s.pop(b_, None)
+        d_s["dabi_r_01"] = ZERO5 + (np.asarray(KHUYU, float) - ZERO5) * em((u - 0.17) / 0.55)
+        dat(P, pha_gan(d_i, d_s, w))
+        if w >= 0.5:
+            hien_theo_ho(sk, P, "skill_04", u)
+        else:
+            hien_theo_ho(sk, P, "idle_01", ti)
+        Pi = Pose()
+        dat(Pi, d_i)
+        p_cam, a_cam = truong_tg(Pi)                    # chỗ cán trượng của dáng đứng (cắm đất)
+        y_dat = day_y(Pi)                               # đáy cán lúc cắm: mặt đất của trượng
+        if t > T_HA0 and not _gio:                      # trượng ở đỉnh cú giơ (khung T_HA0 của chính clip): điểm đầu đường dộng
+            Pg = Pose()
+            win(T_HA0, Pg)
+            _gio["p"], _gio["a"] = truong_tg(Pg)
+            _gio["s"] = sk.the_gioi(Pg)["dabi_r_02"][:2, 2].copy()
+        # ---- thân: khuỵu lấy đà, rướn lên, ngửa nhìn Mặt Trời, lún khi dộng, ưỡn ngực đứng oai, về
+        P.move("xiabanshen_02", 0.0, cv_w(t, HONG))
+        P.rot("xiabanshen_03", cv_w(t, NGUC))
+        dau = cv_w(t, DAU)
+        P.rot("xiabanshen_04", dau)
+        gong = hoat.rung(t, T_DINH + 0.08, T_HA0 - 0.04, 2) * hoat.bao(t, T_DINH, T_HA0, 0.1, 0.1)   # gồng giữ trượng trên trời
+        P.rot("xiabanshen_01", 0.8 * gong)
+        # vương miện, râu: trễ theo đầu + nảy sau cú dộng
+        tre = cv_w(t - 0.08, DAU) - dau
+        P.rot("touguan", 0.45 * tre + 4.5 * dao(t, T_CHAM + 0.02, 0.10, 0.20, E_HET))
+        for j, b_ in enumerate(RAU):
+            P.rot(b_, (0.6 + 0.3 * j) * tre - 9.0 * dao(t, T_CHAM + 0.03 + 0.04 * j, 0.12, 0.24, E_HET))
+        # áo choàng: trễ khi vung lên (rủ ra sau), hất lên khi dộng rồi rơi, đốt dưới trễ hơn
+        nhac = hoat.bao(t, T_LAY, T_HA0 + 0.05, 0.30, 0.15)
+        for j, b_ in enumerate(CAPE):
+            P.rot(b_, -4.0 * (j + 1) * nhac + (6.0 + 3.0 * j) * dao(t, T_CHAM + 0.02 + 0.04 * j, 0.13, 0.30, E_HET))
+        for j, b_ in enumerate(CAPE2):
+            P.rot(b_, 3.0 * (j + 1) * nhac - (5.0 + 2.5 * j) * dao(t, T_CHAM + 0.03 + 0.04 * j, 0.13, 0.30, E_HET))
+        # ---- cánh: khép nhẹ lấy đà, giương cao, đập mạnh xuống lúc dộng, về
+        vo_canh(P, info, tw, D_ID, cv_w(t, BIEN), 4.0, 0.010, cao, them=cv_w(t, CANH))
+        if "hao_quang" in sk.bi:
+            k_ = 1.0 + 0.10 * cv_w(t, VONG)
+            P.scale("hao_quang", k_, k_)
+        dat_chan(sk, P, info)
+        # ---- trượng: cắm yên khi đứng (tay giải theo trượng), rời đất theo dáng giơ của họ; không lúc nào cắm sâu hơn mặt đất của nó
+        if T_HA0 < t < T_CHAM:
+            # dộng: trượng (vật dẫn) vạch cung quanh vai, từ trên đầu bổ xuống TRƯỚC NGỰC (phải vai, chiều kim đồng hồ) tới chỗ cắm, nhanh
+            # dần; cán giữ gần thẳng đứng; tay cầm theo bằng IK, khuỷu gập một chiều như dáng đứng. Đi thẳng xuống thì tay lướt sát vai
+            # (cánh tay gập gấp); vòng ra ngoài thì cẳng tay phải quay ~290° mà cán vẫn đứng: cổ tay bẻ ngược 170°, trượng lật. Vòng
+            # trước ngực cẳng tay chỉ quay ~70°, cổ tay gập trong khoảng như cú giơ.
+            e = ((t - T_HA0) / (T_CHAM - T_HA0)) ** 2
+            s_vai = sk.the_gioi(P)["dabi_r_02"][:2, 2]
+            v0, v1 = _gio["p"] - _gio["s"], p_cam - s_vai
+            g0, g1 = math.atan2(v0[1], v0[0]), math.atan2(v1[1], v1[0])
+            g_ = g0 - ((g0 - g1) % (2 * math.pi)) * e   # chiều kim đồng hồ: từ trên đầu qua trước ngực
+            r_ = float(np.hypot(*v0)) * (1 - e) + float(np.hypot(*v1)) * e - 120.0 * math.sin(math.pi * e)   # cung ôm sát người
+            a_t = _gio["a"] + ((a_cam - _gio["a"] + 180.0) % 360.0 - 180.0) * e
+            cam_truong(P, s_vai + r_ * np.array([math.cos(g_), math.sin(g_)]), a_t, 1.0, uon=UON)
+        else:
+            cam_truong(P, p_cam, a_cam, 1.0 - w, uon=UON)
+        nhac_len = 30.0 * w if t < T_HA0 else 0.0       # lúc lấy đà / giơ: đáy cán nhấc khỏi đất, không cắm sâu, không cào đất
+        thieu = y_dat + nhac_len - day_y(P)
+        if thieu > 0.5:
+            p_, a_ = truong_tg(P)
+            cam_truong(P, p_ + np.array([0.0, thieu]), a_, 1.0, uon=UON)
+        # ---- Mặt Trời: phồng + quay một vòng quanh tâm đĩa, nhịp phồng khi giữ, loé lúc dộng
+        k_s = cv_w(t, SUN) + 0.035 * math.sin(2 * math.pi * (t - 0.94) / 0.26) * hoat.bao(t, 1.00, T_HA0, 0.08, 0.08)
+        mat_troi(P, k_s, -360.0 * em((t - 0.62) / 1.0), bu=em((t - 0.40) / 0.22))
+        quay_hanh_tinh(P, lambda b_, n, ph: 2 * math.pi * ((n * t / W_D + ph) % 1.0), k_r=1.0 + 0.7 * (cv_w(t, SUN) - 1.0))
+
+    # ================================================================ LOSE
+    L_HIT0, L_HIT1, L_THO0, L_THO1 = 0.40, 1.10, 1.30, 1.80
+    L_LAC0, L_LAC1 = 2.08, 2.78
+
+    def tho(t):
+        """hơi thở: 0 dáng xìu, +1 hít căng, −1 xẹp sâu."""
+        return hoat.cv(t % L_D, [(0, 0), (L_HIT0, 0.0), (L_HIT1, 1.0, "io"), (L_THO0, 1.0, "io"), (1.42, 0.52, "in"), (L_THO1, -1.0, "out"),
+                                 (2.25, -0.8, "io"), (L_D, 0.0, "io")])
+
+    def lose(t, P):
+        b, b1 = tho(t), tho(t - 0.10)
+        vi = math.sin(2 * math.pi * t / L_D)                                   # lắc lư rất nhẹ (khép vòng)
+        dat(P, mau("idle_01", 0.0))
+        hien_theo_ho(sk, P, "idle_01", 0.0)
+        Pi = P.copy()
+        W0 = sk.the_gioi(Pi)
+        r = hoat.rung(t, L_THO1 - 0.04, 2.10, 2) * hoat.bao(t, L_THO1 - 0.04, 2.10, 0.05, 0.10)     # run nhẹ sau tiếng thở dài
+        lac = math.sin(2 * math.pi * (t - L_LAC0) / 0.36) * hoat.bao(t, L_LAC0, L_LAC1, 0.12, 0.16)  # lắc đầu chán nản
+        # thân sụp: hông hạ, ngả về phía trượng, ngực gù, đầu cúi
+        P.move("xiabanshen_02", -14.0 + 2.0 * vi, -62.0 + (30.0 if b > 0 else 22.0) * b)
+        P.rot("xiabanshen_02", 3.0 + 1.5 * b)
+        P.rot("xiabanshen_01", -7.0 + 3.5 * b + 0.8 * vi)
+        P.rot("xiabanshen_03", -9.0 + 4.0 * b1 + 0.6 * r)
+        P.rot("xiabanshen_04", -22.0 + 10.0 * b1 + 1.2 * vi + 4.0 * lac + 0.4 * r)
+        P.rot("touguan", 12.0 - 3.0 * b1 + 1.5 * vi)                            # vương miện lệch, lắc lẻo theo đầu
+        P.move("touguan", -6.0, -8.0)
+        for j, b_ in enumerate(RAU):
+            P.rot(b_, -4.0 - 2.0 * b1 + 2.0 * math.sin(2 * math.pi * (t - 0.1 * j) / L_D))
+        for b_, g_ in (("jianjia_l", -6.0), ("jianjia_r", 6.0), ("jian_l", -4.0), ("jian_r", 4.0)):   # vai, giáp vai sụp
+            P.rot(b_, g_ * (1.0 - 0.5 * b))
+        # tay xa buông thõng (nắm tay rời ngực xuống cạnh bụng)
+        P.rot("dabi_l", 8.0 - 3.0 * b + 1.0 * vi)
+        P.rot("xiaobi_l_01", 30.0 - 6.0 * b1 + 1.5 * vi)
+        P.rot("shouwan_l", 10.0 - 3.0 * b1)
+        # áo choàng rủ, lay rất nhẹ
+        for j, b_ in enumerate(CAPE):
+            P.rot(b_, 4.0 + 2.0 * j - 2.0 * b1 + 1.5 * math.sin(2 * math.pi * (t - 0.12 * j) / L_D))
+        for j, b_ in enumerate(CAPE2):
+            P.rot(b_, -3.0 - 1.5 * j + 1.5 * b1 + 1.2 * math.sin(2 * math.pi * (t - 0.12 * j) / L_D))
+        # cánh rủ: hạ ít, nửa ngoài gập rủ xuống (cánh dưới rủ hơn), nhấc khi hít, sụp khi thở dài
+        vo_canh(P, info, t, L_D / 2, 2.0, 2.0, 0.0, cao, them=8.0 - 7.0 * b1)
+        for k, ct in info["canh"].items():
+            q = ct["q"]
+            P.rot(f"cw_{k}", q * (14.0 if k.startswith("duoi") else 0.0))
+            if ct.get("luoi"):
+                P.rot(f"cw_{k}_co", q * (15.0 - 5.0 * b1))
+                P.rot(f"cw_{k}_ngon", q * (12.0 - 4.0 * b1))
+        if "hao_quang" in sk.bi:                                                 # hào quang mờ, teo, sà xuống: hết năng lượng
+            k_ = 0.90 + 0.03 * b
+            P.scale("hao_quang", k_, k_)
+            P.move("hao_quang", 0.0, -22.0 + 6.0 * b)
+            P.alpha["hao_quang"] = 0.55 + 0.12 * b
+        dat_chan(sk, P, info)
+        # trượng cắm đất như dáng đứng, nghiêng vào người (đỉnh ngả về thân) làm chỗ chống; tay giữ cầm (IK theo trượng)
+        p0, a0 = W0["fazhang_01"][:2, 2], goc_mat(W0["fazhang_01"])
+        day = (W0["fazhang_01"] @ np.array([*DAY_T, 1.0]))[:2]
+        nghieng = -5.0 - 1.5 * max(0.0, -b) + 1.0 * b
+        c, s_ = math.cos(math.radians(nghieng)), math.sin(math.radians(nghieng))
+        v = p0 - day
+        cam_truong(P, day + np.array([c * v[0] - s_ * v[1], s_ * v[0] + c * v[1]]), a0 + nghieng, 1.0)
+        mat_troi(P, 0.86 + 0.04 * b)
+        quay_hanh_tinh(P, lambda b_, n, ph: 2 * math.pi * ((t / L_D + ph) % 1.0), k_r=0.60 + 0.04 * b, ha=0.05 * cao - 0.02 * cao * b, lui=0.08 * cao)
+
+    return [Clip("win", W_D, win, loop=True, ev=[(T_DINH, "gam", ""), (T_CHAM, "cham_dat", "")]),
+            Clip("lose", L_D, lose, loop=True)]
 
 
 # ---------------------------------------------------------------- nướng (góc liền mạch) + chạy

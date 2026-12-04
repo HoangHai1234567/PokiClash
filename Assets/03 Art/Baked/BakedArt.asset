@@ -454,6 +454,16 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: d8179b21901783b429609db6681e7685, type: 3}
   - name: bam
     clip: {fileID: 8300000, guid: 2f8db50bede55eb4ba44210d8891d8fc, type: 3}
+  - name: battleWin
+    clip: {fileID: 8300000, guid: a07834adcc743524aa431b0809eeda49, type: 3}
+  - name: battleLose
+    clip: {fileID: 8300000, guid: 131c314a2e205cd45821424ab67fdc98, type: 3}
+  - name: outroWinSlam
+    clip: {fileID: 8300000, guid: cdeaf9748ee2d744a98b97a1aac46a96, type: 3}
+  - name: outroLoseThud
+    clip: {fileID: 8300000, guid: 8daa314affd51e041b3dd5cbccae24fa, type: 3}
+  - name: confetti
+    clip: {fileID: 8300000, guid: 94038ceb606f0e742a23163aab3d631b, type: 3}
   music:
   - name: chude
     clip: {fileID: 8300000, guid: 277ae208646531048a97dea61d0aa06f, type: 3}

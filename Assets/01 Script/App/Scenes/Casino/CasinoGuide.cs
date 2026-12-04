@@ -112,8 +112,8 @@ namespace PokiClash
             new Line(Loc.T("Bảng việc của quán trọ: mỗi ngày ba việc nhỏ quanh đảo. Xong việc nào thì về đây lĩnh thưởng việc đó, xong cả ba còn có quà thêm."), "greet", key),
         });
 
-        // ba lều: free = còn ván đầu miễn phí
-        public static bool Table(string game, bool free)
+        // ba lều: free = còn ván đầu miễn phí; hud = lều đã dùng giao diện chung mới (CasinoTableHud: chip Hũ bàn góc trên trái mở popup)
+        public static bool Table(string game, bool free, bool hud = false)
         {
             var lines = new List<Line>();
             string freeLine;
@@ -135,7 +135,8 @@ namespace PokiClash
                     return false;
             }
             if (free) lines.Add(new Line(freeLine));
-            lines.Add(new Line(Loc.T("Luật đầy đủ ở nút Cách chơi, trong bảng gập góc dưới bên trái.")));
+            lines.Add(new Line(hud ? Loc.T("Chạm ô Hũ bàn góc trên bên trái để xem mức cược, quà hũ và nút Cách chơi.")
+                : Loc.T("Luật đầy đủ ở nút Cách chơi, trong bảng gập góc dưới bên trái.")));
             return First(game, lines);
         }
 

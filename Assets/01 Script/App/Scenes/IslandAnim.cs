@@ -187,6 +187,10 @@ namespace PokiClash
             int nTB = per.Count > 0 ? Convert.ToInt32(per[0]) : 16, nSide = per.Count > 1 ? Convert.ToInt32(per[1]) : 16;
             f.gap = (float)J.Num(o, "gap", 0.36);
             foreach (var t in J.Arr(o, "t")) f.tones.Add(Convert.ToSingle(t));
+            // lùi thêm từng cạnh (trên, dưới, trái, phải; lần bề ngang mây) cho vành mây khỏi đè cờ ải sát mép ảnh (đảo Kim cạnh trái,
+            // 2026-12-04; ArtGen/Islands/may_vung_nhuong.py tự tính)
+            var push = J.Arr(o, "push");
+            for (int i = 0; i < 4 && i < push.Count; i++) f.push[i] = Convert.ToSingle(push[i]);
             for (int i = 0; i < 4; i++)
             {
                 var img = Ui.Spawn(itemPrefab, transform); // khối phủ ngoài vẽ trước, mây đè lên
@@ -338,6 +342,7 @@ namespace PokiClash
             public int rowsTB = 5, rowsSide = 2;
             public float gap = 0.36f; // khoảng hàng (lần bề ngang mây)
             public readonly List<float> tones = new List<float>(); // tông từng hàng (rỗng: trắng)
+            public readonly float[] push = new float[4]; // lùi thêm từng cạnh: trên, dưới, trái, phải (lần bề ngang mây)
             public readonly Image[] fills = new Image[4];
             public readonly List<Cloud> clouds = new List<Cloud>();
             const float Far = 30000; // khối phủ ngoài trải xa (zoom ra hết vẫn kín)
@@ -355,16 +360,17 @@ namespace PokiClash
                 fc.a = 1;
                 // khối phủ bắt đầu sau hàng mây ngoài cùng
                 float insetTB = cw * (RowOff(rowsTB - 1) + 0.05f), inset = cw * (RowOff(rowsSide - 1) + 0.04f);
-                Rect(fills[0], new Vector2(L * 0.5f, H + insetTB + Far * 0.5f), new Vector2(L + 2 * Far, Far), fc);
-                Rect(fills[1], new Vector2(L * 0.5f, -insetTB - Far * 0.5f), new Vector2(L + 2 * Far, Far), fc);
-                Rect(fills[2], new Vector2(-inset - Far * 0.5f, H * 0.5f), new Vector2(Far, H + 2 * insetTB), fc);
-                Rect(fills[3], new Vector2(L + inset + Far * 0.5f, H * 0.5f), new Vector2(Far, H + 2 * insetTB), fc);
+                float iT = insetTB + push[0] * cw, iB = insetTB + push[1] * cw, iL = inset + push[2] * cw, iR = inset + push[3] * cw;
+                Rect(fills[0], new Vector2(L * 0.5f, H + iT + Far * 0.5f), new Vector2(L + 2 * Far, Far), fc);
+                Rect(fills[1], new Vector2(L * 0.5f, -iB - Far * 0.5f), new Vector2(L + 2 * Far, Far), fc);
+                Rect(fills[2], new Vector2(-iL - Far * 0.5f, H * 0.5f), new Vector2(Far, H + 2 * Mathf.Max(iT, iB)), fc);
+                Rect(fills[3], new Vector2(L + iR + Far * 0.5f, H * 0.5f), new Vector2(Far, H + 2 * Mathf.Max(iT, iB)), fc);
                 foreach (var c in clouds)
                 {
                     bool horiz = c.side < 2;
                     float span = horiz ? L + 2 * cw : H + 2 * cw, step = span / Mathf.Max(1, c.count - 1);
                     float along = -cw + c.k * step + c.jitter.x * step * 0.5f;
-                    float off = RowOff(c.row) * cw + c.jitter.y * cw * 0.12f; // ra ngoài mép
+                    float off = (RowOff(c.row) + push[c.side]) * cw + c.jitter.y * cw * 0.12f; // ra ngoài mép
                     Vector2 p = c.side switch
                     {
                         0 => new Vector2(along, H + off),

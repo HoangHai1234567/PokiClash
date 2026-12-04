@@ -1,0 +1,22 @@
+IMAGES (attached as references, in this order):
+image 1 = C:\Atomik\PokiWar\ArtGen\Casino\cho_den\v2\bo_cuc.png: layout guide (9:16), flat colored boxes that are NOT to be drawn, only positions. Red = the crow trader's head, hat and body. Purple = the two opened flaps of his long coat, seen from the inside (the lining). Blue = six EMPTY stitched pockets on the lining (three on each flap). Orange = a closed travel suitcase standing on the ground at his feet. Green = keep calm and simple (the game puts its UI there): the top strip, a speech-bubble area at the upper left, the bottom strip.
+image 2 = C:\Atomik\PokiWar\ArtGen\Casino\dealer\huong_A_dealer_co_dien.png: character style reference, the casino dealer of this game (1930s rubber-hose cartoon look, big yellow eyes with black pupils, a gold tooth, white cartoon gloves, ink and colored pencil). Use only his drawing style and proportions, not his design.
+image 3 = C:\Atomik\PokiWar\Assets\03 Art\Casino\Cho\cho_nen_dem.jpg: the current Black Market background at night (palette, props, hand-drawn crayon technique).
+
+SAVE: C:\Atomik\PokiWar\ArtGen\Casino\cho_den\v2\tai_ve\nen_quay.png (if the name exists, add _2, _3 ...). Do not edit, move or delete any other file.
+
+Draw a vertical full-screen mobile game background (portrait 9:16): night, the back alley of the island's Black Market.
+
+In the middle stands the black-market trader, an original character: a tall lanky CROW smuggler drawn in the same 1930s rubber-hose cartoon style as image 2. Black feathers drawn flat, big round yellow eyes with black pupils peeking from under a wide-brimmed dark purple hat, a short curved yellow beak with a sly grin and a gold-capped tip, white cartoon gloves, long rubber-hose arms. He holds his long deep-purple trench coat wide open with both hands, like a shady street seller showing off his goods: the two coat flaps spread to the left and to the right and show their inside lining, midnight-blue satin with small embroidered gold stars and crescent moons. Sewn on the lining are six empty patch pockets with visible stitching (three on the left flap, three on the right flap, exactly at the blue boxes of image 1); each pocket is a simple rounded rectangle of slightly lighter cloth, open at the top. Between the flaps: his vest (dark red with gold buttons) and thin legs in big shoes. At his feet, in the orange box: a closed, battered leather travel suitcase with brass corners, a big brass padlock and a small moon-shaped tag without writing.
+
+Background: a narrow stone-paved alley at night between the market stalls: dark indigo and purple canvas awnings, round paper lanterns in flat warm yellow, a string of small triangle bunting across the top, crates, barrels and clay jars along the left and right edges, dim cobblestone ground. Same props and palette as image 3, at night.
+
+Drawing technique exactly like images 2 and 3: hand-drawn on paper, slightly wobbly dark brown ink outlines, filled with colored pencil and wax crayon texture, flat colors (one color per area, pencil strokes only as texture). Pretty and clean, not scribbly, not a glossy digital painting.
+
+Rules:
+- The crow looks sly and cunning, a little shady but cute and friendly (casual game): not scary, no sharp teeth.
+- The six pockets are EMPTY: no goods, no items, no price tags in or around them.
+- Keep the green areas of image 1 calm: plain dark sky and awning edge at the top, plain dark wall at the upper left (the game places a speech bubble there), plain cobblestones at the bottom.
+- No cast shadows, no drop shadows, no glowing halos or bloom, no light rays, no vignette.
+- NO TEXT AT ALL: no letters, no numbers, no signs with writing, no logos, in any language.
+- Do not draw the colored boxes of image 1; they are only a position guide.

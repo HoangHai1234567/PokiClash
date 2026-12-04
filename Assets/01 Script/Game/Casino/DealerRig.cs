@@ -24,6 +24,10 @@ namespace PokiClash
         // slot vẽ ở lớp trước (trên mặt bàn): tên bắt đầu bằng một trong các tiền tố này (ống tay, nịt tay, nơ, bàn tay, lá bài trên tay,
         // lá xoè bài); còn lại (thân, mặt, giọt mồ hôi, lưỡi trai) vẽ ở lớp sau. Theo tiền tố để slot mới của rig tự vào đúng lớp.
         [SerializeField] string[] frontPrefixes = { "tay_", "nit_", "no", "ban_tay_", "la_", "xao_" };
+        // viền sticker trắng + mực quanh nhân vật (người dùng 2026-12-04; DealerLayer: lưới vào RenderTexture, tấm qua shader RigOutline).
+        // Bề viền tính bằng đơn vị canvas của lớp (sân khấu 1080 x 1920 của các lều). Trường mới: prefab cũ chưa lưu thì lấy mặc định (bật).
+        [SerializeField] bool outline = true;
+        [SerializeField] float outlineWhite = 8f, outlineInk = 3.5f;
 
         public float Scale => scale;
         public AtomikAsset Asset { get; private set; }
@@ -192,8 +196,64 @@ namespace PokiClash
             if (!Ready()) return;
             if (Application.isPlaying && !scrubbing) State.Advance(Time.deltaTime);
             State.Apply();
-            if (back) back.SetVerticesDirty();
-            if (front) front.SetVerticesDirty();
+            if (Application.isPlaying && outline && DealerLayer.OutlineReady && RenderOutline()) return;
+            if (back)
+            {
+                back.PlainMode();
+                back.SetVerticesDirty();
+            }
+            if (front)
+            {
+                front.PlainMode();
+                front.SetVerticesDirty();
+            }
+        }
+
+        // ---- viền sticker ----
+        // Khung chung của hai lớp (đơn vị canvas của lớp, lớp sau và lớp trước đặt cùng chỗ): chỉ nới ra, không co, để RenderTexture không
+        // đổi cỡ mỗi khung; độ nét theo điểm ảnh màn (đổi cỡ màn thì dựng lại). Cạnh RenderTexture tối đa MaxRt, quá thì giảm độ nét.
+        const int MaxRt = 2048;
+        Rect outWin;
+        bool outHas;
+        float outD;
+
+        public bool Outline
+        {
+            get => outline;
+            set => outline = value;
+        }
+
+        bool RenderOutline()
+        {
+            bool hb = false, hf = false;
+            Rect bb = default, bf = default;
+            if (back) hb = back.Prepare(out bb);
+            if (front) hf = front.Prepare(out bf);
+            if (!hb && !hf && !outHas) return true; // chưa có gì để vẽ (rig trống): giữ nguyên
+            Rect box = hb && hf ? Rect.MinMaxRect(Mathf.Min(bb.xMin, bf.xMin), Mathf.Min(bb.yMin, bf.yMin), Mathf.Max(bb.xMax, bf.xMax), Mathf.Max(bb.yMax, bf.yMax))
+                : hb ? bb : hf ? bf : outWin;
+            float pad = outlineWhite * 1.25f + outlineInk + 6;
+            var lay = back ? back : front;
+            float d = Mathf.Clamp(lay.ScreenDensity(), 0.35f, 2.5f);
+            bool grow = !outHas || box.xMin - pad * 0.5f < outWin.xMin || box.yMin - pad * 0.5f < outWin.yMin
+                        || box.xMax + pad * 0.5f > outWin.xMax || box.yMax + pad * 0.5f > outWin.yMax;
+            if (grow)
+            {
+                // nới rộng hơn cần một chút (clip vươn xa thì ít lần dựng lại)
+                float mx = Mathf.Max(pad, box.width * 0.08f), my = Mathf.Max(pad, box.height * 0.06f);
+                var want = Rect.MinMaxRect(box.xMin - mx, box.yMin - my, box.xMax + mx, box.yMax + my);
+                outWin = outHas ? Rect.MinMaxRect(Mathf.Min(outWin.xMin, want.xMin), Mathf.Min(outWin.yMin, want.yMin),
+                    Mathf.Max(outWin.xMax, want.xMax), Mathf.Max(outWin.yMax, want.yMax)) : want;
+                outHas = true;
+            }
+            if (grow || Mathf.Abs(d - outD) > outD * 0.08f) outD = d;
+            float dd = Mathf.Min(outD, MaxRt / Mathf.Max(1f, Mathf.Max(outWin.width, outWin.height)));
+            int w = Mathf.Clamp(Mathf.CeilToInt(outWin.width * dd), 16, MaxRt), h = Mathf.Clamp(Mathf.CeilToInt(outWin.height * dd), 16, MaxRt);
+            float white = outlineWhite * dd, ink = outlineInk * dd;
+            if (back) back.Render(outWin, w, h, white, ink, null, 0);
+            // lớp trước: bỏ viền chỗ lớp sau phủ, phía trên mép bàn của rig (TableY; thân dưới mép bàn khuất sau bàn / quầy)
+            if (front) front.Render(outWin, w, h, white, ink, back ? back.Rt : null, TableY * scale);
+            return true;
         }
 
         void OnDisable() => FinishPending();

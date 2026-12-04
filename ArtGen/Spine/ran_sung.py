@@ -10,6 +10,11 @@ vẽ lại DA từng mảnh theo thiết kế của mình (GPT vẽ đè lên t�
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/ran_sung.py rig 1     nướng rig gốc + da mới -> inbox/ran_sung_1/rig/
     py -3 -I ArtGen/Spine/quai/khoa.py nang -- py -3 -I ArtGen/Spine/ran_sung.py all       dạng 2, rồi dạng 1 gộp bản nhẹ của dạng 2 (clip evolve)
     py -3 -I ArtGen/Spine/ran_sung.py xem 1 <clip> <khung,khung,...>                       soi lớn vài khung
+    py -3 -I ArtGen/Spine/ran_sung.py them_tt       clip thắng / thua (win, lose; 2026-12-04): khoá trên bộ xương gốc, runtime Spine thật lấy mẫu
+                                                    -> <scan>/mau_tt.json (extra_tt.json trong rig gốc); không đụng extra.json, mau_them.json
+    py -3 -I ArtGen/Spine/ran_sung.py lo_tt 1|2     khung win / lose lộ đoạn mép đã bỏ mực -> da/_lien/_lo_tt.json (không ghi lại ảnh da, _lo.json)
+    RS_RA=<thư mục>: rig / all dựng ra <thư mục>/ran_sung_<k>/ thay vì inbox/ran_sung_<k>/rig/ (bản trong Assets ghép clip bằng
+    thang_thua/ghep_clip.py; xem nhanh, kiểm, GIF: ran_sung_tt.py)
 
 Dữ liệu gốc (đã rút bằng mo_xe, xem skill pokiclash-spine-rig mục 00): <SXS_SCAN>/monster_3247/ gồm rig/ (skel, atlas, png), info.json,
 att_goc.json (mọi hình ở dáng gốc: đỉnh, uv, trọng số), mau_khung.json (mọi clip lấy mẫu 30 khung/giây: ma trận thế giới từng xương,
@@ -698,6 +703,9 @@ def clips(sk, info, k):
     p_them = os.path.join(scan(), "mau_them.json")
     if os.path.exists(p_them):
         mau.update(json.load(open(p_them, encoding="utf-8")))
+    p_tt = os.path.join(scan(), "mau_tt.json")                                 # win / lose (lệnh them_tt)
+    if os.path.exists(p_tt):
+        mau.update(json.load(open(p_tt, encoding="utf-8")))
     KG = {n: khung_goc(info, mau, n) for n in mau}
 
     def lay(ten, f):
@@ -775,10 +783,28 @@ def clips(sk, info, k):
                     ev=[(fn_ / 30.0 * ch, "chem", huong) for fn_, huong in NHAT])]
     else:
         print("  CHƯA có cast, skill: chạy `ran_sung.py them` trước")
-    # khung mà mép đã bỏ mực lộ ra thành viền ngoài: đổi khúc đó sang bản còn nét (bước lien ghi da/_lien/_lo.json)
+    T_WIN, T_LOSE = TEN_TT[k]
+    if T_WIN in KG and T_LOSE in KG:
+        # win / lose (2026-12-04, thang_thua/DAC_TA.md): lặp liền; khoá viết trên bộ xương gốc (lech_win, lech_lose), runtime Spine thật
+        # lấy mẫu (them_tt). Hai đầu win trùng khung 0 idle (mọi lệch = 0 ở khung 0 và khung cuối); lose cả vòng ở dáng xìu.
+        def win_fn(t, P):
+            dat_khung(P, info, slots_goc, lay(T_WIN, t / ch * 30.0))
+
+        def lose_fn(t, P):
+            dat_khung(P, info, slots_goc, lay(T_LOSE, t / ch * 30.0))
+
+        ra += [Clip("win", N_WIN / 30.0 * ch, win_fn, loop=True, ev=[(W_GAM / 30.0 * ch, "gam", ""), (W_CHAM / 30.0 * ch, "cham_dat", "")]),
+               Clip("lose", N_LOSE / 30.0 * ch, lose_fn, loop=True)]
+    else:
+        print("  CHƯA có win, lose: chạy `ran_sung.py them_tt` trước")
+    # khung mà mép đã bỏ mực lộ ra thành viền ngoài: đổi khúc đó sang bản còn nét (bước lien ghi da/_lien/_lo.json; win / lose:
+    # `ran_sung.py lo_tt <k>` ghi _lo_tt.json, không đụng _lo.json)
     p_lo = os.path.join(d_inbox(k), "da", "_lien", "_lo.json")
     if info.get("co_vien") and os.path.exists(p_lo):
         lo = json.load(open(p_lo, encoding="utf-8"))
+        p_lo_tt = os.path.join(d_inbox(k), "da", "_lien", "_lo_tt.json")
+        if os.path.exists(p_lo_tt):
+            lo.update(json.load(open(p_lo_tt, encoding="utf-8")))
 
         def boc(ds, fn):
             def g(t, P):
@@ -900,6 +926,151 @@ def them():
     print("->", out)
 
 
+# ---------------------------------------------------------------- clip thắng / thua (2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md)
+# Viết như cast / skill: lệch cộng lên khoá idle_01 giây 0 trên BỘ XƯƠNG GỐC (IK A1 / A2, path B1 vẫn chạy; vòng cuộn nằm trên path
+# bám xương `bone` nên đứng yên trên đất), runtime Spine thật lấy mẫu (`them_tt`: <scan>/rig/extra_tt.json -> <scan>/mau_tt.json,
+# không đụng extra.json / mau_them.json của cast, skill), nướng chung một đường với các clip khác.
+# win (lặp; khung đầu = khung cuối = khung 0 idle): rụt cổ nén lấy đà (mắt liếc xuống) -> VƯƠN CAO: gốc cổ nhấc lên, cổ duỗi thẳng
+#   dần, ngửa đầu, há mồm RÍT (gam, gồng rung hai dáng) -> sừng đuôi giơ cao phồng to dần (đèn sáng: chỉ tỉ lệ, không quầng) ->
+#   vung thêm rồi QUẬT ĐUÔI đập đất (cham_dat) -> thân uốn sóng chữ S tự hào (sóng đầu -> gốc cổ -> đuôi trễ pha, đầu bù góc gần như
+#   đứng yên) -> hạ về.
+# lose (lặp; cả vòng ở dáng xìu): cổ đổ rạp cong về trước, gốc cổ lún, đầu gục thấp nghiêng buồn, mắt nhìn xuống, sừng đuôi rũ co
+#   nhỏ; một hơi thở dài (hít ngóc lên, mắt ngước -> thở ra xẹp sâu, há hé, nhắm tịt mắt > <, run nhẹ), sụt sịt hai cái, đuôi nằm bẹp
+#   ve vẩy buồn.
+# Khung (30 khung/giây, trước khi nhân CHAM: dạng 2 chậm 1,1 lần): win 68 = 2,27 / 2,49 s; lose 84 = 2,80 / 3,08 s.
+N_WIN, W_GAM, W_CHAM = 68, 16, 37
+N_LOSE, L_NHAM, L_MO = 84, 30, 48            # lose: khung nhắm tịt mắt > < (thở ra) và mở lại
+TEN_TT = {1: ("win_moi", "lose_moi"), 2: ("win_moi_2", "lose_moi_2")}
+NHIN = math.radians(-77.0)                   # góc thế giới xương đầu bone16 ở dáng đứng: đổi hướng nhìn (mặt) sang khoá dời bone17 (con ngươi)
+
+
+def nhin(xuong, phai):
+    """dời con ngươi theo hướng trên MẶT (xuong > 0: nhìn xuống, phai > 0: nhìn sang phải) -> dời cục bộ của bone17 (cha là bone16)."""
+    wx, wy = phai, -xuong
+    c, s = math.cos(NHIN), math.sin(NHIN)
+    return np.array([wx * c + wy * s, -wx * s + wy * c])
+
+
+def lech_win(k):
+    q = {1: 1.0, 2: 0.9}[k]                                                   # dạng 2 nặng: nhấc ít hơn
+    bao = lambda f: float(noi(f, [(0, 0), (38, 0), (43, 1), (52, 1), (62, 0)])[0])
+    S = lambda f, tre, a: a * bao(f) * math.sin(2 * math.pi * (f - 38.0 - tre) / 15.0)    # sóng chữ S sau cú quật: đầu dẫn, mỗi đốt trễ
+    rung = lambda f: (1.0 if int(f) % 4 < 2 else -1.0) * float(noi(f, [(0, 0), (16, 0), (18, 1), (28, 1), (31, 0)])[0])   # gồng lúc rít
+    s3 = lambda f: S(f, 4.0, 3.0)
+    s4 = lambda f: -S(f, 2.5, 6.0)
+    s5 = lambda f: S(f, 1.0, 7.0)
+    g3 = lambda f: float(noi(f, [(0, 0), (9, 4), (14, 2, "o"), (18, 1), (33, 1), (37, -4, "l"), (42, 0), (56, 0), (N_WIN, 0)])[0])
+    g4 = lambda f: float(noi(f, [(0, 0), (9, -7), (14, -18, "o"), (18, -16), (33, -16), (37, -10, "l"), (42, -14), (56, -5), (N_WIN, 0)])[0])
+    g5 = lambda f: float(noi(f, [(0, 0), (9, 10), (14, 23, "o"), (18, 21), (33, 21), (37, 13, "l"), (42, 18), (56, 6), (N_WIN, 0)])[0])
+    g6 = lambda f: float(noi(f, [(0, 0), (9, 4), (14, -4, "o"), (18, -3), (33, -3), (37, -1), (56, -1), (N_WIN, 0)])[0])
+    # góc thế giới của đầu (so với idle): cúi khi nén, ngửa lên khi vươn, giữ ngửa lúc rít
+    dau = lambda f: float(noi(f, [(0, 0), (9, -6), (14, 12, "o"), (18, 14), (33, 14), (37, 9, "l"), (42, 11), (56, 4), (N_WIN, 0)])[0])
+    co = lambda f: g3(f) + s3(f) + g4(f) + s4(f) + g5(f) + s5(f) + g6(f)
+    # dạng 1 đuôi ngắn, sừng đuôi to so với thân: lúc giơ đẩy gốc đuôi ra phải thêm, ngả sừng ra ngoài (không lấp nửa phải đầu), phồng ít hơn
+    giu = lambda f: float(noi(f, [(0, 0), (12, 1), (30, 1), (35, 0.6), (W_CHAM, 0, "l"), (N_WIN, 0)])[0])
+    dx_d, ng_d, ph_d = {1: (6.0, -10.0, 0.75), 2: (0.0, 0.0, 1.0)}[k]
+    return {
+        # gốc cổ chỉ nhích (vòng cuộn bám bone3 / bone7 một phần: nhấc gốc cổ là vòng cuộn hổng khỏi đất); vươn cao bằng cổ duỗi thẳng +
+        # giãn nhẹ dọc cổ (dời bone4, bone5 theo trục đốt cha, <= 9 % chiều dài đốt), nén lấy đà thì co lại
+        ("bone2", "translate"): lambda f: q * noi(f, [(0, (0, 0)), (9, (-2, -1)), (14, (2, 2), "o"), (18, (2, 2)), (33, (2, 2)), (37, (3, 0), "l"),
+                                                     (41, (2, 1)), (56, (1, 1)), (N_WIN, (0, 0))]),
+        ("bone4", "translate"): lambda f: q * noi(f, [(0, (0, 0)), (9, (-5, 0)), (14, (8, 0), "o"), (18, (7, 0)), (33, (7, 0)), (37, (3, 0), "l"),
+                                                     (41, (6, 0)), (56, (3, 0)), (N_WIN, (0, 0))]),
+        ("bone5", "translate"): lambda f: q * noi(f, [(0, (0, 0)), (9, (-4, 0)), (14, (7, 0), "o"), (18, (6, 0)), (33, (6, 0)), (37, (3, 0), "l"),
+                                                     (41, (5, 0)), (56, (2, 0)), (N_WIN, (0, 0))]),
+        ("bone3", "rotate"): lambda f: g3(f) + s3(f) + 0.8 * rung(f),
+        ("bone4", "rotate"): lambda f: g4(f) + s4(f) - 0.8 * rung(f),
+        ("bone5", "rotate"): lambda f: g5(f) + s5(f),
+        ("bone6", "rotate"): lambda f: g6(f),
+        ("bone16", "rotate"): lambda f: dau(f) - co(f) + 1.4 * rung(f),
+        ("bone20", "rotate"): lambda f: noi(f, [(0, 0), (12, 0), (16, -24, "o"), (29, -22), (34, 0), (N_WIN, 0)]) + 1.5 * rung(f),
+        ("bone17", "translate"): lambda f: (nhin(3.0, 0.0) * float(noi(f, [(0, 0), (6, 1), (10, 1), (13, 0), (N_WIN, 0)])[0])
+                                            + nhin(-2.0, 2.0) * float(noi(f, [(0, 0), (10, 0), (14, 1), (34, 1), (40, 0.4), (56, 0), (N_WIN, 0)])[0])),
+        # đuôi: nhấc gốc đuôi (A2) và giơ cao lúc vươn, sừng phồng; vung thêm rồi quật xuống đất (khung W_CHAM), nảy lại, sóng chữ S
+        # gốc đuôi giơ (bone11 dương) còn hai đốt ngọn gập ngược lại (âm): sừng giơ cao mà vẫn dựng đứng bên phải, không ngả vào đầu
+        ("A2", "translate"): lambda f: noi(f, [(0, (0, 0)), (10, (4, 6)), (18, (6, 12)), (30, (6, 12)), (34, (8, 16)), (W_CHAM, (2, 2), "l"),
+                                              (40, (2, 3)), (48, (0, 0)), (N_WIN, (0, 0))]) + np.array([dx_d * giu(f), 0.0]),
+        ("bone11", "rotate"): lambda f: noi(f, [(0, 0), (10, 8), (18, 14), (30, 14), (34, 17), (W_CHAM, -2, "l"), (40, 1), (48, 0), (N_WIN, 0)]) + S(f, 6.0, 4.0),
+        ("bone12", "rotate"): lambda f: noi(f, [(0, 0), (11, 0), (19, -4), (30, -4), (34, 0), (W_CHAM, -12, "l"), (40, -5), (50, 0), (N_WIN, 0)]) + S(f, 8.0, 6.0),
+        ("bone13", "rotate"): lambda f: noi(f, [(0, 0), (12, -6), (20, -12), (30, -12), (34, -10), (W_CHAM, -8, "l"), (41, -3), (52, 0), (N_WIN, 0)]) + S(f, 10.0, 8.0) + ng_d * giu(f),
+        ("bone13", "scale"): lambda f: np.repeat(1.0 + ph_d * (noi(f, [(0, 1), (8, 1), (20, 1.25), (33, 1.28), (W_CHAM, 1.3), (42, 1.12), (52, 1.0),
+                                                                    (N_WIN, 1.0)]) - 1.0), 2),
+    }
+
+
+def lech_lose(k):
+    N = N_LOSE
+    # thở dài: 0 = dáng xìu; hít ngóc lên (8-26), thở ra xẹp sâu (30-42), giữ, hồi về dáng xìu (54-72)
+    th = lambda f: float(noi(f, [(0, 0), (8, 0), (26, 1), (30, 1), (42, -1, "o"), (54, -1), (72, 0), (N, 0)])[0])
+    hit = lambda f: max(0.0, th(f))
+    xep = lambda f: max(0.0, -th(f))
+    sut = lambda f: sum(max(0.0, 1.0 - abs(f - c) / 2.5) for c in (61, 67))                   # sụt sịt hai cái
+    run = lambda f: (1.0 if int(f) % 4 < 2 else -1.0) * float(noi(f, [(0, 0), (40, 0), (43, 1), (52, 1), (56, 0)])[0])
+    vay = lambda f, tre, a: a * math.sin(2 * math.pi * (f - tre) / 42.0)                      # đuôi ve vẩy: 2 vòng một clip
+    g3 = lambda f: -6 + 4 * hit(f) - 3 * xep(f)
+    g4 = lambda f: -17 + 8 * hit(f) - 5 * xep(f) + 0.8 * run(f)
+    g5 = lambda f: -15 + 7 * hit(f) - 6 * xep(f)
+    g6 = lambda f: 4 - 2 * hit(f) + 3 * xep(f)
+    # góc thế giới của đầu (so với idle): đầu ngả theo cổ (gục), đầu chỉ bù ít so với đốt cổ trên cùng: bù nhiều thì đầu trượt khỏi đỉnh
+    # cổ, lộ khúc cổ trên (mảng bụng sáng, mép cắt) bên trái đầu
+    dau = lambda f: -26 + 12 * hit(f) - 6 * xep(f) + 3 * sut(f)
+    return {
+        # gốc cổ không lún (vòng cuộn bám một phần vào cổ sẽ lún xuống đất): cổ co lại dọc trục (dời bone4, bone5 âm) và đổ cong
+        ("A1", "translate"): lambda f: np.array([2.0, 0.0]) + sut(f) * np.array([0, 1.0]),
+        ("bone2", "translate"): lambda f: np.array([2.0, -1.0]) + hit(f) * np.array([0.0, 3.0]) + xep(f) * np.array([1.0, -0.5]),
+        ("bone4", "translate"): lambda f: np.array([-5.0 + 4.0 * hit(f) - 2.0 * xep(f), 0.0]),
+        ("bone5", "translate"): lambda f: np.array([-4.0 + 3.0 * hit(f) - 2.0 * xep(f), 0.0]),
+        ("bone3", "rotate"): lambda f: g3(f),
+        ("bone4", "rotate"): lambda f: g4(f),
+        ("bone5", "rotate"): lambda f: g5(f) + 2 * sut(f),
+        ("bone6", "rotate"): lambda f: g6(f),
+        ("bone16", "rotate"): lambda f: dau(f) - (g3(f) + g4(f) + g5(f) + 2 * sut(f) + g6(f)),
+        ("bone20", "rotate"): lambda f: noi(f, [(0, 0), (28, 0), (33, -9), (42, -7), (48, 0), (N, 0)]),
+        ("bone17", "translate"): lambda f: nhin(3.5, 0.5) * (1.0 - hit(f)) + nhin(-1.5, 0.5) * hit(f),
+        ("bone11", "rotate"): lambda f: -1.0 - 1 * xep(f) + vay(f, 0.0, 2.0),
+        ("bone12", "rotate"): lambda f: -4.0 - 1 * xep(f) + vay(f, 4.0, 3.5),
+        ("bone13", "rotate"): lambda f: -6.0 - 2 * xep(f) + vay(f, 8.0, 6.0),
+        ("bone13", "scale"): lambda f: np.repeat(0.88 - 0.04 * xep(f), 2),
+    }
+
+
+def _khoa_tt(nen, lech, n):
+    """khoá Spine mỗi khung cho một clip win / lose: giá trị = khoá idle_01 giây 0 + lệch (tỉ lệ: nhân)."""
+    bones = {}
+    for (b, kind) in sorted(set(nen) | set(lech)):
+        v0 = nen.get((b, kind), np.zeros(1 if kind == "rotate" else 2) if kind != "scale" else np.ones(2))
+        ks = []
+        for f in range(n + 1):
+            d = np.atleast_1d(np.array(lech[(b, kind)](f), float)) if (b, kind) in lech else None
+            v = v0 if d is None else (v0 * d if kind == "scale" else v0 + d)
+            ks.append([round(f / 30.0, 5)] + [round(float(x), 4) for x in v])
+        bones.setdefault(b, {})[kind] = ks
+    return bones
+
+
+def them_tt():
+    """ghi <scan>/rig/extra_tt.json (win_moi, lose_moi, win_moi_2, lose_moi_2) rồi lấy mẫu bằng runtime Spine thật -> <scan>/mau_tt.json."""
+    import subprocess
+    keys = json.load(open(os.path.join(scan(), "keys.json"), encoding="utf-8"))
+    att = json.load(open(os.path.join(scan(), "att_goc.json"), encoding="utf-8"))
+    ten = [b["name"] for b in att["bones"]]
+    loai = {"RotateTimeline": "rotate", "TranslateTimeline": "translate", "ScaleTimeline": "scale"}
+    nen = {(ten[t["boneIndex"]], loai[t["type"]]): np.array(t["f"][1:t["n"]], float) for t in keys["idle_01"]["tls"] if t["type"] in loai}
+    mat = {"P_yanjing03": ("P_yanjing03", "P_shouji01"), "P_yanjing04": ("P_yanjing04", "P_shouji02")}    # mắt > < lúc thở ra
+    ra = []
+    for k in (1, 2):
+        ra.append({"name": TEN_TT[k][0], "dur": N_WIN / 30.0, "bones": _khoa_tt(nen, lech_win(k), N_WIN)})
+        ra.append({"name": TEN_TT[k][1], "dur": N_LOSE / 30.0, "bones": _khoa_tt(nen, lech_lose(k), N_LOSE),
+                   "slots": {s: {"attachment": [[0.0, a], [L_NHAM / 30.0, b], [L_MO / 30.0, a]]} for s, (a, b) in mat.items()}})
+    rig_ = os.path.join(scan(), "rig")
+    json.dump(ra, open(os.path.join(rig_, "extra_tt.json"), "w", encoding="utf-8"))
+    out = os.path.join(scan(), "mau_tt.json")
+    cmd = [sys.executable, "-I", os.path.join(HERE, "quai", "khoa.py"), "chrome", "--", sys.executable, "-I",
+           os.path.join(HERE, "mo_xe", "chay.py"), "sample", rig_, GOC, out, ",".join(TEN_TT[1] + TEN_TT[2]), "30", "extra_tt.json"]
+    subprocess.run(cmd, check=True)
+    print("->", out)
+
+
 # ---------------------------------------------------------------- bỏ nét mực ở chỗ NỐI giữa các khúc thân (liền khối)
 # Người dùng dặn 2026-11-11: "phần nối giữa các part bỏ viền đen đi tạo cảm giác liền khối". Con gốc viền đen quanh từng khúc nên chỗ
 # khúc trước đè lên khúc sau có một nét mực cắt ngang thân. Luật: nét mực trên mép một khúc thân bị BỎ ở đoạn mà suốt clip idle nó nằm
@@ -911,7 +1082,9 @@ KHONG_BO = ("P_weiba01", "P_weiba02")      # hai mảnh đuôi: vẫn tính là 
 NGUONG_LO = 0.40               # phần đoạn mép đã bỏ mực lộ ra thành viền ngoài tới chừng này thì khung đó dùng bản còn nét
 
 
-def lien(k):
+def lien(k, chi_lo=None):
+    """chi_lo = (tên clip, ...): KHÔNG ghi lại ảnh da; chỉ tính lại đoạn mép bỏ mực rồi đo khung lộ của các clip đó -> _lo_tt.json
+    (clip thêm sau như win / lose, không đụng ảnh và _lo.json đã dùng)."""
     import cv2
     from quai.soi import _tris
     anh, hoat, khung, luoi, soi, tienhoa, trongso, xuat = _quai()
@@ -1052,6 +1225,8 @@ def lien(k):
         bo = chay(bo, True, 9)
         bo = np.array([bo[(np.arange(-5, 6) + i) % N].any() for i in range(N)])   # nới hai đầu đoạn bỏ: không để lại mẩu mực cụt
         m["bo"] = bo
+        if chi_lo:
+            continue
         im = m["im"]
         Z = np.zeros(im.shape[:2], np.uint8)
         for (x, y) in m["c"][bo].astype(int):
@@ -1093,6 +1268,8 @@ def lien(k):
     # nhau như dáng đứng) -> khung đó slot ấy dùng bản còn nét (<hình>_vien). Ghi da/_lien/_lo.json: {clip: [[slot, ...] mỗi khung]}
     lo = {}
     for c in clips(sk, info, k):
+        if chi_lo and c.ten not in chi_lo:
+            continue
         ds, ti_le = [], {}
         for P in hoat.nuong(sk, c):
             hien = set()
@@ -1107,7 +1284,10 @@ def lien(k):
         lo[c.ten] = ds
         print(f"  {c.ten}: {sum(1 for d in ds if d)}/{len(ds)} khung có khúc dùng bản còn nét; phần mép đã bỏ mực bị lộ, lớn nhất: "
               + ", ".join(f"{n_} {max(v):.2f}" for n_, v in ti_le.items() if max(v) > 0.05))
-    json.dump(lo, open(os.path.join(ra, "_lo.json"), "w", encoding="utf-8"))
+    json.dump(lo, open(os.path.join(ra, "_lo_tt.json" if chi_lo else "_lo.json"), "w", encoding="utf-8"))
+    if chi_lo:
+        print("  ->", os.path.join(ra, "_lo_tt.json"))
+        return
     Wt = sum(a.width + b.width + 30 for _, a, b in o_soi)
     Ht = max(a.height for _, a, b in o_soi) + 30
     tong = Image.new("RGB", (Wt, Ht), (120, 125, 140))
@@ -1135,7 +1315,8 @@ def rig(k, tien_hoa=None):
     sk, info = dung(k)
     cl = clips(sk, info, k)
     fr = nuong_het(sk, cl)
-    ra = os.path.join(d_inbox(k), "rig")
+    # RS_RA: dựng ra thư mục khác (vd. ArtGen/Spine/thang_thua/dung) -> <RS_RA>/ran_sung_<k>/, không đè bản dựng cũ trong inbox
+    ra = os.path.join(os.environ["RS_RA"], f"{CODE}_{k}") if os.environ.get("RS_RA") else os.path.join(d_inbox(k), "rig")
     os.makedirs(ra, exist_ok=True)
     ve = soi.Ve(sk)
     cao = soi.chieu_cao(ve, fr["idle"][0])
@@ -1218,6 +1399,10 @@ if __name__ == "__main__":
         nhan(int(arg[1]))
     elif arg[:1] == ["them"]:
         them()
+    elif arg[:1] == ["them_tt"]:
+        them_tt()
+    elif arg[:1] == ["lo_tt"]:
+        lien(int(arg[1]), chi_lo=("win", "lose"))
     elif arg[:1] == ["lien"]:
         lien(int(arg[1]))
     elif arg[:1] == ["rig"]:

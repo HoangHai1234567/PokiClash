@@ -8,6 +8,12 @@
 //   2026-11-30): hệ chưa biết tướng nào thì chip mờ, icon ổ khoá, chạm báo cách mở. Dải đáy: đội mình, Đổi đội, Đấu tập (vào trận ngay, ArenaRef.practice).
 // - Kết trận: "Đấu lại" hoặc "Về Sân tập" (ArenaReturn.practice), giữ hệ / độ mạnh đang chọn trong phiên.
 // - Lần đầu vào: gà MC (góc màn) khoanh hàng chip hệ, chip độ mạnh, nút Đấu tập (ArenaGuide.Training).
+// Bản 2 (người dùng 2026-12-04: "tướng đứng díu nhau quá, chọn hệ chưa nổi bật"; sprite ArtGen/Arena/tap/ve_tap.py):
+// - Mỗi đội xếp tam giác có chiều sâu: tướng đại diện đứng trước sát giữa, một con lùi sau, một con ở giữa phía ngoài; giữa sân chừa khe
+//   giữa hai đội; tướng xa nhỏ hơn.
+// - Chọn hệ trên tấm ván đóng đinh: năm khiên tròn (lòng + vành), khiên đang chọn to, nhô lên, nhún nhẹ, lòng màu hệ, vành vàng, vầng
+//   tia xoay phía sau, băng rôn tên hệ phía dưới (tia + băng trượt theo khiên đang chọn). Độ mạnh: thanh gỗ ba nấc, núm màu trượt tới nấc chọn.
+// - Bảng gỗ: icon hệ, tên đội tập, viên độ mạnh màu + kiếm + lực chiến (không còn dòng chữ dài xuống hàng).
 using System;
 using System.Collections;
 using System.Linq;
@@ -26,7 +32,7 @@ namespace PokiClash
         public struct Chip
         {
             public RectTransform root;
-            public Image fill, icon;
+            public Image fill, icon, rim; // rim: vành khiên (chip hệ)
             public TextMeshProUGUI label;
             public ClickCatcher click;
         }
@@ -34,12 +40,14 @@ namespace PokiClash
         public static readonly Elem[] Elems = { Elem.Kim, Elem.Moc, Elem.Thuy, Elem.Hoa, Elem.Tho };
 
         [Header("Bảng gỗ")]
-        [SerializeField] Image signIcon;
-        [SerializeField] TextMeshProUGUI signName, signInfo;
+        [SerializeField] Image signIcon, signLevelFill;
+        [SerializeField] TextMeshProUGUI signName, signLevel, signPower;
         [Header("Bãi tập")]
         [SerializeField] ArenaSquad mine, partner;
         [SerializeField] SwipeArea swipe;
         [SerializeField] Chip[] elems, levels;
+        [SerializeField] Image pickRays, pickTag, levelKnob; // vầng tia sau khiên chọn, băng rôn tên hệ, núm độ mạnh
+        [SerializeField] TextMeshProUGUI pickName;
         [Header("Khung an toàn")]
         [SerializeField] TextMeshProUGUI mode;
         [SerializeField] ArenaFightScene.Face[] myFaces;
@@ -54,39 +62,51 @@ namespace PokiClash
         static GameData D => App.Data;
         static double Now => SaveService.Now();
 
-        // chỗ đứng trên bãi (toạ độ sân khấu, arena_tap.json "san" 861..1415): đội mình nửa trái nhìn sang phải, đội tập đối xứng
+        // chỗ đứng trên bãi (toạ độ sân khấu, arena_tap.json "san" 861..1415): đội mình nửa trái nhìn sang phải, đội tập đối xứng.
+        // Tam giác có chiều sâu (bản 2): chỗ 0 (đại diện, vẽ trước nhất) đứng trước sát giữa, chỗ 1 lùi sau, chỗ 2 giữa phía ngoài; xa thì nhỏ.
+        // Khe giữa hai đội ~130 (tướng đại diện cao 225 rộng ~250). Thứ tự vẽ của ArenaSquad: 1, 2, 0 (sau ra trước) khớp chiều sâu.
         static readonly Vector3[][] Left =
         {
-            new[] { new Vector3(-260, -1320, 275) },
-            new[] { new Vector3(-210, -1330, 255), new Vector3(-400, -1205, 215) },
-            new[] { new Vector3(-230, -1335, 245), new Vector3(-420, -1215, 205), new Vector3(-85, -1195, 195) },
+            new[] { new Vector3(-250, -1290, 250) },
+            new[] { new Vector3(-205, -1315, 232), new Vector3(-385, -1112, 192) },
+            new[] { new Vector3(-190, -1325, 225), new Vector3(-232, -1066, 172), new Vector3(-408, -1196, 196) },
         };
+        // khiên hệ: cỡ khi chọn / không chọn, độ nhô của khiên chọn; màu
+        public const float SelScale = 1.22f, IdleScale = 0.84f, Raise = 12f, EaseLen = 0.24f; // Raise khớp ArenaFightMenu.TRaise
+        public static readonly Color RimOn = new Color32(0xff, 0xcf, 0x3f, 0xff), RimIdle = new Color32(0x9a, 0x64, 0x36, 0xff), RimLock = new Color32(0x8b, 0x84, 0x7b, 0xff);
+        public static readonly Color DiscIdle = new Color32(0xf6, 0xea, 0xd2, 0xff), DiscLock = new Color32(0xbd, 0xb6, 0xab, 0xff);
+        public static readonly string[] KnobHex = { "#8fd65e", "#ffd04a", "#ff7d5c" };
         static readonly Vector2 Gate = new Vector2(0, -790); // lối giữa cổng gỗ (arena_tap.json "cong")
         static readonly Vector2 FromLeft = new Vector2(-760, -1350);
-        static readonly string[] LevelHex = { "#9fd38a", "#f2d27a", "#f09a7a" };
 
         static int elemPick = 3, levelPick = 1; // nhớ trong phiên (mặc định Hỏa, Ngang)
 
         ArenaFoe foe;
         float dragX;
-        Coroutine swapCo;
+        Coroutine swapCo, easeCo, popCo;
+        Vector2[] elemBase; // chỗ gốc của khiên hệ (prefab)
 
         static Vector3[] Pick(int n) => Left[Mathf.Clamp(n, 1, Left.Length) - 1];
 
         static Vector3[] Mirror(Vector3[] a) => a.Select(v => new Vector3(-v.x, v.y, v.z)).ToArray();
 
+        // chỗ đứng của n tướng (partner: đội tập bên phải); dùng cả ở bản chụp xem trước (Editor/ArenaTrainingPreview)
+        public static Vector3[] Stand(int n, bool partner) => partner ? Mirror(Pick(n)) : Pick(n);
+
         public static string LevelName(int k) => k == 0 ? Loc.T("Yếu") : k == 1 ? Loc.T("Ngang") : Loc.T("Mạnh");
 
         // ---------- dựng prefab (Editor) ----------
 
-        public void SetupSign(Image icon, TextMeshProUGUI nameText, TextMeshProUGUI infoText)
+        public void SetupSign(Image icon, TextMeshProUGUI nameText, Image levelFill, TextMeshProUGUI levelText, TextMeshProUGUI powerText)
         {
-            signIcon = icon; signName = nameText; signInfo = infoText;
+            signIcon = icon; signName = nameText; signLevelFill = levelFill; signLevel = levelText; signPower = powerText;
         }
 
-        public void SetupYard(ArenaSquad mineSquad, ArenaSquad partnerSquad, SwipeArea swipeArea, Chip[] elemChips, Chip[] levelChips)
+        public void SetupYard(ArenaSquad mineSquad, ArenaSquad partnerSquad, SwipeArea swipeArea, Chip[] elemChips, Chip[] levelChips, Image rays, Image tag,
+            TextMeshProUGUI tagText, Image knob)
         {
             mine = mineSquad; partner = partnerSquad; swipe = swipeArea; elems = elemChips; levels = levelChips;
+            pickRays = rays; pickTag = tag; pickName = tagText; levelKnob = knob;
         }
 
         public void SetupSafe(TextMeshProUGUI modeText, ArenaFightScene.Face[] faces, TextMeshProUGUI power, SketchButton teamBtn, SketchButton fightBtn,
@@ -119,11 +139,13 @@ namespace PokiClash
                 levels[i].click.OnClick = () => Choose(elemPick, k);
             }
             mode.text = Loc.T("Sân tập: không mất vé, không tính cúp, không thưởng");
+            elemBase = elems.Select(c => c.root.anchoredPosition).ToArray();
             if (!Open(elemPick)) elemPick = FirstOpen();
             mine.Fill(ArenaSquad.Of(S, D, Arena.Team(S)), Pick(Arena.Team(S).Count), false);
             StartCoroutine(mine.RunFrom(FromLeft, 0.85f));
             MakeFoe();
             Render();
+            Settle();
             swapCo = StartCoroutine(RunPartner());
             Guide.MarkGroup(ArenaGuide.KElems, elems.Select(c => (Component)c.root).ToArray());
             Guide.MarkGroup(ArenaGuide.KLevels, levels.Select(c => (Component)c.root).ToArray());
@@ -187,28 +209,35 @@ namespace PokiClash
             int my = Arena.MyPower(s, d);
             Theme.SetSprite(signIcon, App.Art ? App.Art.Icon(CasinoTableScene.ElemIcon(e)) : null);
             signName.text = foe?.name ?? Loc.F("Đội tập {0}", Elements.Name(e));
-            signInfo.text = foe == null ? "" : Loc.F("{0} · lực chiến {1} (đội bạn {2})", LevelName(levelPick), NumFmt.Short(foe.power), NumFmt.Short(my));
+            var knob = Theme.Hex(KnobHex[Mathf.Clamp(levelPick, 0, KnobHex.Length - 1)]);
+            if (signLevel) signLevel.text = LevelName(levelPick);
+            if (signLevelFill) signLevelFill.color = knob;
+            if (signPower) signPower.text = foe == null ? "" : NumFmt.Short(foe.power);
             for (int k = 0; k < elems.Length; k++)
             {
                 bool on = k < Elems.Length;
                 elems[k].root.gameObject.SetActive(on);
                 if (!on) continue;
-                // hệ chưa biết tướng nào: chip mờ, icon ổ khoá
-                bool open = Open(k);
+                // hệ chưa biết tướng nào: khiên xám, icon ổ khoá
+                bool open = Open(k), sel = k == elemPick;
                 Theme.SetSprite(elems[k].icon, App.Art ? App.Art.Icon(open ? CasinoTableScene.ElemIcon(Elems[k]) : "lock") : null);
-                elems[k].icon.color = open ? Color.white : new Color(1, 1, 1, 0.6f);
-                elems[k].fill.color = !open ? new Color(0.62f, 0.6f, 0.58f, 0.75f)
-                    : k == elemPick ? Color.Lerp(Theme.Of(Elems[k]), Color.white, 0.25f) : new Color(1, 0.98f, 0.92f, 0.9f);
-                float sc = k == elemPick ? 1.15f : 0.92f;
-                elems[k].root.localScale = new Vector3(sc, sc, 1);
+                elems[k].icon.color = open ? Color.white : new Color(1, 1, 1, 0.7f);
+                // lòng khiên chọn: màu hệ pha trắng (icon hệ cùng màu vẫn nổi)
+                elems[k].fill.color = !open ? DiscLock : sel ? Color.Lerp(Theme.Of(Elems[k]), Color.white, 0.5f) : DiscIdle;
+                if (elems[k].rim) elems[k].rim.color = !open ? RimLock : sel ? RimOn : RimIdle;
             }
+            var ec = Theme.Of(e);
+            if (pickRays) pickRays.color = new Color(Mathf.Lerp(ec.r, 1, 0.55f), Mathf.Lerp(ec.g, 1, 0.55f), Mathf.Lerp(ec.b, 1, 0.55f), 0.8f);
+            if (pickTag) pickTag.color = Color.Lerp(ec, Color.black, 0.12f);
+            if (pickName) pickName.text = Elements.Name(e);
+            if (levelKnob) levelKnob.color = knob;
             for (int k = 0; k < levels.Length; k++)
             {
                 levels[k].label.text = LevelName(k);
-                levels[k].fill.color = k == levelPick ? Theme.Hex(LevelHex[Mathf.Min(k, LevelHex.Length - 1)]) : new Color(1, 0.98f, 0.92f, 0.9f);
-                float sc = k == levelPick ? 1.1f : 0.94f;
-                levels[k].root.localScale = new Vector3(sc, sc, 1);
-                levels[k].label.color = k == levelPick ? Theme.Text : Theme.Ink2;
+                bool sel = k == levelPick;
+                levels[k].label.color = sel ? Color.white : new Color(0.95f, 0.86f, 0.72f, 0.9f);
+                float sc = sel ? 1.08f : 0.94f;
+                levels[k].label.transform.localScale = new Vector3(sc, sc, 1);
             }
             var mineTeam = Arena.Team(s);
             for (int k = 0; k < myFaces.Length; k++) ArenaFightScene.BindFace(myFaces[k], k < mineTeam.Count ? d.Hero(mineTeam[k]) : null);
@@ -217,6 +246,86 @@ namespace PokiClash
             fight.Locked = foe == null || mineTeam.Count == 0;
             fight.SetText(Loc.T("Đấu tập"));
             fight.SetRole(BtnColor.Yellow);
+        }
+
+        // khiên đang chọn nhún nhẹ khi không trượt
+        void Update()
+        {
+            if (easeCo != null || elemBase == null || elemPick < 0 || elemPick >= elems.Length) return;
+            var b = elemBase[elemPick];
+            elems[elemPick].root.anchoredPosition = new Vector2(b.x, b.y + Raise + Mathf.Sin(Time.unscaledTime * 2.6f) * 4f);
+        }
+
+        static float BackOut(float a)
+        {
+            const float c = 1.9f;
+            float x = a - 1;
+            return 1 + (c + 1) * x * x * x + c * x * x;
+        }
+
+        // đặt ngay khiên / tia / băng / núm theo lựa chọn
+        void Settle()
+        {
+            if (easeCo != null) StopCoroutine(easeCo);
+            easeCo = null;
+            Pose(null, 1);
+        }
+
+        void Animate()
+        {
+            if (elemBase == null) return;
+            if (easeCo != null) StopCoroutine(easeCo);
+            easeCo = StartCoroutine(Ease());
+        }
+
+        // from: cỡ / độ cao / x tia / x núm lúc bắt đầu trượt (null = đặt thẳng chỗ đích)
+        void Pose(float[] from, float a)
+        {
+            if (elemBase == null) return;
+            int n = elems.Length;
+            float e = 1 - Mathf.Pow(1 - a, 3), back = BackOut(a);
+            for (int k = 0; k < n; k++)
+            {
+                bool sel = k == elemPick;
+                float s1 = sel ? SelScale : IdleScale, y1 = elemBase[k].y + (sel ? Raise : 0), w = sel ? back : e;
+                float s = from == null ? s1 : Mathf.LerpUnclamped(from[k], s1, w);
+                float y = from == null ? y1 : Mathf.LerpUnclamped(from[n + k], y1, w);
+                elems[k].root.localScale = new Vector3(s, s, 1);
+                elems[k].root.anchoredPosition = new Vector2(elemBase[k].x, y);
+            }
+            float mx = elemBase[Mathf.Clamp(elemPick, 0, n - 1)].x;
+            foreach (var g in new Graphic[] { pickRays, pickTag })
+                if (g)
+                {
+                    var rt = g.rectTransform;
+                    rt.anchoredPosition = new Vector2(from == null ? mx : Mathf.LerpUnclamped(from[2 * n], mx, e), rt.anchoredPosition.y);
+                }
+            if (levelKnob && levelPick >= 0 && levelPick < levels.Length)
+            {
+                var rt = levelKnob.rectTransform;
+                float kx = levels[levelPick].root.anchoredPosition.x;
+                rt.anchoredPosition = new Vector2(from == null ? kx : Mathf.LerpUnclamped(from[2 * n + 1], kx, back), rt.anchoredPosition.y);
+            }
+        }
+
+        IEnumerator Ease()
+        {
+            int n = elems.Length;
+            var from = new float[2 * n + 2];
+            for (int k = 0; k < n; k++)
+            {
+                from[k] = elems[k].root.localScale.x;
+                from[n + k] = elems[k].root.anchoredPosition.y;
+            }
+            from[2 * n] = pickRays ? pickRays.rectTransform.anchoredPosition.x : 0;
+            from[2 * n + 1] = levelKnob ? levelKnob.rectTransform.anchoredPosition.x : 0;
+            for (float u = 0; u < EaseLen; u += Time.unscaledDeltaTime)
+            {
+                Pose(from, Mathf.Clamp01(u / EaseLen));
+                yield return null;
+            }
+            Pose(null, 1);
+            easeCo = null;
         }
 
         // ---------- đội tập ----------
@@ -242,10 +351,18 @@ namespace PokiClash
             if (elem == elemPick && level == levelPick) return;
             SketchButton.Sound?.Invoke("pick");
             Haptics.Play(Haptic.UiTap);
+            bool newElem = elem != elemPick;
             elemPick = elem;
             levelPick = level;
             MakeFoe();
             Render();
+            Animate();
+            if (newElem && signIcon)
+            {
+                if (popCo != null) StopCoroutine(popCo);
+                signIcon.transform.localScale = Vector3.one;
+                popCo = StartCoroutine(ArenaUi.PopIn(signIcon.transform, 0, 0.26f));
+            }
             if (swapCo != null) StopCoroutine(swapCo);
             swapCo = StartCoroutine(Swap());
         }

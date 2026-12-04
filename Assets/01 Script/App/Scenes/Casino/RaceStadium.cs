@@ -5,7 +5,7 @@
 // neo mép dưới, mặt đường giãn ở giữa theo chiều cao màn.
 // Thế giới cuộn ngang theo máy quay (px = đơn vị đường đua × K), khung nhìn đứng yên. Các lớp từ xa tới gần:
 // - khán đài mái sọc hai tầng (dải lát lật gương, trôi chậm hơn mặt đường) + cờ mái phất + 6 hàng khán giả ngồi;
-// - tường trước khán đài, mặt đường (lát theo chặng, nhuộm màu hệ), cổng chặng (cột cờ màu hệ, biển tên hệ, vạch phấn; cổng cuối là
+// - tường trước khán đài, mặt đường (lát theo chặng, nhuộm màu hệ), cổng chặng (cột cờ màu hệ, biển icon hệ, vạch phấn; cổng cuối là
 //   vạch đích ca rô), trang trí theo hệ hai mép đường;
 // - [tướng do RaceScene vẽ chen vào giữa];
 // - hàng rào dây, hai hàng cổ động viên quay lưng ở sát máy quay (trôi nhanh hơn mặt đường).
@@ -41,7 +41,8 @@ namespace PokiClash
             public RectTransform flagFar, flagNear; // lá cờ, phất quanh cán
             public Image clothFar, clothNear; // vải cờ trắng để nhuộm màu hệ (cổng đích: cờ ca rô, để trống)
             public Image signFill; // mặt biển tròn
-            public TextMeshProUGUI sign; // tên hệ của chặng bắt đầu ở cổng này
+            public TextMeshProUGUI sign; // tên hệ của chặng bắt đầu ở cổng này (chỉ dùng khi không có icon hệ)
+            public Image signIcon; // icon hệ trên mặt biển (2026-12-04: chữ tên hệ nhỏ khó đọc, thay bằng icon)
         }
 
         [Serializable]
@@ -133,9 +134,15 @@ namespace PokiClash
                 if (g.clothFar) g.clothFar.color = c;
                 if (g.clothNear) g.clothNear.color = c;
                 if (g.signFill) g.signFill.color = Color.Lerp(c, Color.white, 0.72f);
+                var icon = g.signIcon && App.Art ? App.Art.Icon(CasinoTableScene.ElemIcon(terrain[i])) : null;
+                if (g.signIcon)
+                {
+                    g.signIcon.sprite = icon;
+                    g.signIcon.enabled = icon;
+                }
                 if (g.sign)
                 {
-                    g.sign.text = Elements.Name(terrain[i]);
+                    g.sign.text = icon ? "" : Elements.Name(terrain[i]);
                     g.sign.color = Color.Lerp(c, Theme.Text, 0.45f);
                 }
             }

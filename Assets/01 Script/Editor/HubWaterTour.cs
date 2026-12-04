@@ -92,7 +92,6 @@ namespace PokiClash.EditorTools
                                  ("e_nui", "cham_nui_lua", new Vector2(375 / 1024f, 230 / 1796f), 2.6f, 8, 0.2f),
                                  ("e_den", "cham_hai_dang", new Vector2(302 / 1024f, 1290 / 1796f), 2.6f, 6, 0.35f),
                                  ("e_tau", "cham_xac_tau", new Vector2(405 / 1024f, 1435 / 1796f), 3.0f, 8, 0.4f),
-                                 ("e_xoay", "cham_xoay_nuoc", new Vector2(745 / 1024f, 1245 / 1796f), 2.4f, 5, 0.25f),
                                  ("e_sanho", "cham_san_ho", new Vector2(150 / 1024f, 1380 / 1796f), 3.0f, 6, 0.12f),
                              })
                     {
@@ -104,14 +103,6 @@ namespace PokiClash.EditorTools
                         {
                             yield return new WaitForSecondsRealtime(gap);
                             yield return Shot($"{name}_{k:00}");
-                        }
-                        if (name == "e_xoay")
-                        {
-                            yield return new WaitForSecondsRealtime(0.5f);
-                            Tap(anim, "cham_chai_thu");
-                            yield return new WaitForSecondsRealtime(0.6f);
-                            yield return Shot("e_xoay_thu");
-                            App.Modals.CloseAll();
                         }
                     }
                     // rùa: chạm theo chỗ hiện tại

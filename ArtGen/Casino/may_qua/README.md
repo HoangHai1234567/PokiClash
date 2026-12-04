@@ -34,6 +34,8 @@ dưới thân); 4 đốt cong bậc hai + đốt cuối thẳng (gãy ở khớp
 | `rig/L4_mat.png` | 8 cặp mắt: trung tính, nhìn xuống, lồi, nhắm chặt, cười nhắm, chớp, buồn, mắt sao |
 | `rig/L5_mieng.png` | 6 miệng: cười, nghiến, rớt hàm, chữ o, mếu, cười to |
 | `leu/nen_leu_qua_1k.png` → `_2k.jpg` | nền lều 9:16 trống: bục thảm đỏ giữa, quầy bên phải (mép quầy thẳng ngang ở y 1204 px ảnh 2k), thùng bi bên trái |
+| `leu/nen_v2/tai_ve/nen_leu_tron_mg.png` | nền bản 2 (2026-12-04, người dùng: "một màu trơn, mờ nhẹ để nổi hai nhân vật"): cùng bố cục, tường tím mận một màu, không hoa văn; Magnific GPT 2.6 9:16 (Codex chỉ ra 2:3, bục bị dẹt, bỏ). `leu/nen_v2/lam_mo.py` phóng 1144 x 2048, mờ theo chiều sâu (trên 3,4 px, dưới 1,4 px), nhạt màu 10 %, ghi `nen_2k_mo.jpg` + `Assets/03 Art/Casino/Leu/sl_nen.jpg`; mép quầy vẫn y 1207 như bản cũ |
+| `leu/nen_v3/` | nền bản 3 + bệ lớp riêng (2026-12-04, người dùng: "cái bệ chân của slotmachine làm cảm giác con slotmachine đứng lệch"): `prompt_magnific.txt` → `tai_ve/nen_khong_be_mg.png` (bản 2 bỏ bệ, sàn gỗ chạy liền; 95 credit); `../nen_v2/lam_mo.py --src ../nen_v3/tai_ve/nen_khong_be_mg.png --ra ../nen_v3` ghi `sl_nen.jpg`; `be.py` cắt bệ từ `nen_v2/nen_2k.jpg` (dải trái bị cột dây che lấy đối xứng, uốn dọc cho vạch liền) → `Assets/03 Art/Casino/Leu/sl_be.png` + `be.json`; menu đặt tâm thảm ở `bo_cuc.json` "be" (giữa hai chân máy, rộng 580 cho bệ nằm trọn màn 18:9) |
 | `leu/bieu_tuong_1k.png` | 9 biểu tượng cuộn (vẽ lại theo icon của game: lửa, nước, lá, thỏi, đá, bi, vương miện, sao, rương) |
 
 ## Script (chạy `py -3 -I <tên>`; đường dẫn tính từ chỗ đặt script)

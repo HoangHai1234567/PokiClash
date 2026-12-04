@@ -64,9 +64,11 @@ namespace PokiClash
         public struct Chip
         {
             public RectTransform root;
-            public Image dot, ring;
+            public Image dot, ring;        // dot: huy hiệu (bản cũ: chấm màu); ring: viền của bản cũ (bản huy hiệu không có)
             public GameObject won;
             public ClickCatcher click;
+            public TextMeshProUGUI num;    // số bậc giữa lòng huy hiệu
+            public GameObject crown;       // bậc Nhà Vô Địch: vương miện thay số
         }
 
         [SerializeField] RectTransform squad;
@@ -118,6 +120,9 @@ namespace PokiClash
         static readonly string[] TierHex =
             { "#9aa0a6", "#c8824a", "#cfd8e2", "#f2c230", "#e3f1ef", "#3fbf7f", "#7fd4ff", "#e0559a", "#f08a2c", "#9a5bd0" };
         const string ChampHex = "#e8553f";
+        // chip huy hiệu: bậc đang chọn to ChipPick lần, bậc khác ngả tối
+        public const float ChipPick = 1.3f;
+        static readonly Color ChipDim = new Color(0.72f, 0.72f, 0.74f, 1f);
         // tiếng khán giả (ArtGen/Sfx/ham_dau): ồn ào nền lặp suốt lúc ở trong hầm, reo bùng lên khi đội mới ra / Lão Mực phản ứng mạnh
         const float CrowdHum = 0.3f, CheerVolume = 0.75f, CheerGap = 1.1f;
         const float SlideOut = 0.13f, SlideX = 560, ChipGap = 76, ChipRow = 860;
@@ -381,10 +386,20 @@ namespace PokiClash
                 chips[k].root.gameObject.SetActive(on);
                 if (!on) continue;
                 int tier = tiers[k];
-                chips[k].dot.color = Theme.Hex(cfg.tiers[tier].weekly ? ChampHex : TierHex[Mathf.Min(tier, TierHex.Length - 1)]);
-                chips[k].ring.color = k == cur ? Theme.Yellow : Theme.Ink;
+                bool champ = cfg.tiers[tier].weekly;
+                if (chips[k].num)
+                {
+                    // huy hiệu (người dùng 2026-12-04 "không để màu"): số bậc thường 1–10, Nhà Vô Địch vương miện; bậc khác bậc đang
+                    // chọn ngả tối một chút
+                    chips[k].dot.color = k == cur ? Color.white : ChipDim;
+                    chips[k].num.gameObject.SetActive(!champ);
+                    chips[k].num.text = (cfg.tiers.Take(tier).Count(t => !t.weekly) + 1).ToString();
+                    if (chips[k].crown) chips[k].crown.SetActive(champ);
+                }
+                else chips[k].dot.color = Theme.Hex(champ ? ChampHex : TierHex[Mathf.Min(tier, TierHex.Length - 1)]);
+                if (chips[k].ring) chips[k].ring.color = k == cur ? Theme.Yellow : Theme.Ink;
                 chips[k].won.SetActive(Underground.WonToday(s, d, tier, now));
-                float sc = k == cur ? 1.45f : 1f;
+                float sc = k == cur ? (chips[k].num ? ChipPick : 1.45f) : 1f;
                 chips[k].root.localScale = new Vector3(sc, sc, 1);
                 float gap = Mathf.Min(ChipGap, ChipRow / Mathf.Max(1, tiers.Count - 1));
                 chips[k].root.anchoredPosition = new Vector2((k - (tiers.Count - 1) / 2f) * gap, chips[k].root.anchoredPosition.y);

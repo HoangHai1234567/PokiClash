@@ -47,6 +47,35 @@ namespace PokiClash
         // nên chỗ đứng, cỡ, hạt không đổi. Hộp chi tiết đặt tới mép trên sân khấu (2026-11-29).
         public float MaskTop;
 
+        // bung sức khi nâng cấp (người dùng 2026-12-04: bấm nâng cấp phải thấy phản hồi ngay): chồng lên clip đang chạy một nhịp nén
+        // xuống (lấy đà) rồi bật cao, vượt rồi về, chân giữ ở đất; thân chớp trắng lúc bật. 0,45 giây
+        public void Boost() => boostT = 0;
+
+        float boostT = -1;
+        static readonly float[] BoostT = { 0, 0.07f, 0.17f, 0.28f, 0.45f };
+        static readonly float[] BoostY = { 1, 0.86f, 1.14f, 0.97f, 1 }; // cao (rộng nghịch theo)
+        static readonly float[] BoostLift = { 0, 0, 0.045f, 0, 0 }; // nhấc khỏi đất (phần cạnh ô)
+        static readonly float[] BoostFlash = { 0, 0.2f, 0.12f, 0, 0 }; // AolaSticker: 0,2 là chớp trắng đủ
+
+        // một điểm trên dáng đứng giữa (fy: phần chiều cao khung dáng đứng, 0 ở chân, 1 ở đỉnh), toạ độ thế giới: chỗ hiện chỉ số tăng
+        public Vector3 BodyPoint(float fy)
+        {
+            if (!box) return transform.position;
+            var r = box.rect;
+            return box.TransformPoint(new Vector3(r.center.x + ShiftX, r.yMin + size * (0.06f + 0.7f * ShiftScale * fy), 0));
+        }
+
+        // hệ số bung đang chạy: (rộng, cao, nhấc, chớp)
+        Vector4 BoostStep(float dt)
+        {
+            if (boostT < 0) return new Vector4(1, 1, 0, 0);
+            boostT += dt;
+            float u = boostT;
+            if (u >= BoostT[BoostT.Length - 1]) boostT = -1;
+            float y = PowerGainFx.Key(u, BoostT, BoostY);
+            return new Vector4(1 + (1 - y) * 0.7f, y, PowerGainFx.Key(u, BoostT, BoostLift), PowerGainFx.Key(u, BoostT, BoostFlash));
+        }
+
         // clip đang chạy; Resting: đang Đứng (không tiến hóa), hộp chi tiết dựa vào đó để tự diễn đòn kế
         public string Clip => clip;
         public bool Resting => clip == Idle && !evolving;
@@ -312,22 +341,24 @@ namespace PokiClash
             float ax = centre ? 0.5f : AttackX, ay = centre ? 0.06f : 0.2f;
             float sc = centre ? ShiftScale : 0.6f / 0.7f;
             Vector2 pos = new Vector2((ax - 0.5f) * size + (centre ? ShiftX : 0), ay * size);
+            var boost = BoostStep(dt);
+            pos.y += boost.z * size;
             if (aola != null)
             {
                 // chiêu cuối nhảy đè (AolaSticker.Jump): nhảy tới trước mặt trong khung rồi bật về
                 if (aola.Jump(clip, t, new Vector2(size * 0.34f, 0), size * 0.42f, out var jump)) pos += jump;
                 body.anchoredPosition = pos;
-                body.localScale = new Vector3(sc, sc, 1);
+                body.localScale = new Vector3(sc * boost.x, sc * boost.y, 1);
                 // hiệu ứng ở xa của đòn bắn (đạn, vụ nổ ở chỗ đối thủ của trận gốc): hiện trước mặt trong khung
                 if (clip == Attack || clip == Skill || clip == Cast) aola.FarAhead(clip, 1.3f);
                 else aola.Far(clip, null, false);
                 aola.Tint = Tint;
-                aola.Show(clip, t, loops, 1, silhouette, 0);
+                aola.Show(clip, t, loops, 1, silhouette, boost.w);
                 return;
             }
-            // hình giữ chỗ: hoạt cảnh giả cho từng clip
+            // hình giữ chỗ: hoạt cảnh giả cho từng clip (nhân thêm nhịp bung)
             float k = t / Len(clip);
-            float sx = sc, sy = sc, rot = 0, fl = 0;
+            float sx = sc * boost.x, sy = sc * boost.y, rot = 0, fl = boost.w;
             switch (clip)
             {
                 case Idle:

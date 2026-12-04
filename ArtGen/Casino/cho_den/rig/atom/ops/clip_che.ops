@@ -1,0 +1,10 @@
+anim.add che dur=1.4 loop=false
+key che head.rotate 0:0:easeOut 0.15:4:easeInOut 0.32:-4:easeInOut 0.5:3.5:easeInOut 0.68:-3:easeInOut 0.86:1.5:easeInOut 1.05:0
+key che head.translate 0:0,0:easeOut 0.15:-3,0:easeInOut 0.32:3,0:easeInOut 0.5:-3,0:easeInOut 0.68:2,0:easeInOut 0.86:-1,0:easeInOut 1.05:0,0
+key che bung.rotate 0:0:easeOut 0.2:2.5:easeInOut 0.95:2:easeInOut 1.3:0
+key che mat.attachment 0:mat_08 1.15:mat_01
+key che mieng.attachment 0:mieng_05 0.55:mieng_07 0.9:mieng_05 1.2:mieng_01
+anim.spring che bones=vat_t1,vat_t2,vat_t3,vat_t4 stiffness=0.22 damping=0.55
+anim.spring che bones=vat_p1,vat_p2,vat_p3,vat_p4 stiffness=0.22 damping=0.55
+anim.spring che bones=long1,long2 stiffness=0.2 damping=0.4
+anim.spring che bones=no stiffness=0.28 damping=0.45

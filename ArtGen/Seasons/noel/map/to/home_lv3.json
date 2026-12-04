@@ -1,0 +1,109 @@
+{
+ "sheet": "home_lv3",
+ "W": 1536,
+ "H": 1024,
+ "items": [
+  {
+   "name": "home_b_sawmill_t4",
+   "src": "Home/home_b_sawmill_t4.png",
+   "crop": [
+    0,
+    0,
+    499,
+    785
+   ],
+   "dst": [
+    26,
+    26,
+    367,
+    577
+   ],
+   "scale": 0.7354709418837675
+  },
+  {
+   "name": "home_b_sawmill_t3",
+   "src": "Home/home_b_sawmill_t3.png",
+   "crop": [
+    0,
+    0,
+    472,
+    616
+   ],
+   "dst": [
+    427,
+    26,
+    347,
+    453
+   ],
+   "scale": 0.7351694915254238
+  },
+  {
+   "name": "home_b_pond_t4",
+   "src": "Home/home_b_pond_t4.png",
+   "crop": [
+    0,
+    0,
+    509,
+    544
+   ],
+   "dst": [
+    808,
+    26,
+    374,
+    400
+   ],
+   "scale": 0.7347740667976425
+  },
+  {
+   "name": "home_b_pond_t3",
+   "src": "Home/home_b_pond_t3.png",
+   "crop": [
+    0,
+    0,
+    482,
+    491
+   ],
+   "dst": [
+    26,
+    637,
+    355,
+    361
+   ],
+   "scale": 0.7365145228215768
+  },
+  {
+   "name": "home_b_sawmill_t2",
+   "src": "Home/home_b_sawmill_t2.png",
+   "crop": [
+    0,
+    0,
+    487,
+    488
+   ],
+   "dst": [
+    415,
+    637,
+    358,
+    359
+   ],
+   "scale": 0.7351129363449692
+  },
+  {
+   "name": "home_b_pond_t2",
+   "src": "Home/home_b_pond_t2.png",
+   "crop": [
+    0,
+    0,
+    489,
+    448
+   ],
+   "dst": [
+    807,
+    637,
+    360,
+    330
+   ],
+   "scale": 0.7361963190184049
+  }
+ ]
+}

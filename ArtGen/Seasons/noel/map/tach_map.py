@@ -44,19 +44,35 @@ def water_of(rgb):
     return (h >= 88) & (h <= 128) & (s > 80) & (v > 90)
 
 
+def ink_score(src_rgb, dst_rgb, warp, mask):
+    """Phần nét mực của ảnh gốc (đã thu) rơi trúng nét mực ảnh GPT sau khi dời theo warp: thước chọn cách khớp (nét viền không đổi
+    khi phủ tuyết, khác điểm ảnh mái / đất đã trắng xoá)."""
+    al = cv2.warpAffine(src_rgb, warp, (src_rgb.shape[1], src_rgb.shape[0]), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+                        borderMode=cv2.BORDER_REPLICATE)
+    ir = (cv2.cvtColor(dst_rgb, cv2.COLOR_RGB2GRAY) < 90) & (mask > 0)
+    ig = cv2.dilate((cv2.cvtColor(al, cv2.COLOR_RGB2GRAY) < 90).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
+    return float((ir & ig).sum()) / max(1, int(ir.sum()))
+
+
 def align(src_rgb, dst_rgb, mask):
+    """Khớp ảnh GPT về ảnh gốc. Ứng viên: ECC affine (bỏ nếu méo: co giãn > 6 %, nghiêng > 0,05), ECC chỉ dời, dò dời ±12 px theo nét
+    mực; mỗi ứng viên tinh chỉnh dời ±3 px; chọn cái trùng nét mực nhiều nhất (2026-12-04: kho bậc 2 ECC affine hội tụ ra nghiêng 0,12,
+    dời 36 px; kho bậc 3, Nhà chính bậc 2 lệch 2–4 px, viền kem thành bóng đôi). Trả (warp, tỉ lệ trùng nét mực)."""
     g1 = cv2.GaussianBlur(cv2.cvtColor(dst_rgb, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255, (5, 5), 0)
     g2 = cv2.GaussianBlur(cv2.cvtColor(src_rgb, cv2.COLOR_RGB2GRAY).astype(np.float32) / 255, (5, 5), 0)
-    # affine; vật mảnh (cọc dây) ECC affine không hội tụ thì thử chỉ dời
+    cands = []
     for motion in (cv2.MOTION_AFFINE, cv2.MOTION_TRANSLATION):
         warp = np.eye(2, 3, dtype=np.float32)
         try:
-            cc, warp = cv2.findTransformECC(g1, g2, warp, motion,
-                                            (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), mask, 5)
-            return warp, cc
+            _, warp = cv2.findTransformECC(g1, g2, warp, motion,
+                                           (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), mask, 5)
         except cv2.error:
-            pass
-    # ECC không hội tụ (mái phủ tuyết dày đổi quá nhiều điểm): dò dời ±12 px cho nét mực hai ảnh trùng nhiều nhất (nét viền không đổi)
+            continue
+        if motion == cv2.MOTION_AFFINE and (abs(warp[0, 0] - 1) > 0.06 or abs(warp[1, 1] - 1) > 0.06
+                                            or abs(warp[0, 1]) > 0.05 or abs(warp[1, 0]) > 0.05):
+            continue
+        cands.append(warp)
+    # dò dời ±12 px cho nét mực hai ảnh trùng nhiều nhất
     ink_r = (g1 < 0.35) & (mask > 0)
     ink_g = cv2.dilate((g2 < 0.35).astype(np.uint8), np.ones((3, 3), np.uint8)) > 0
     best, bd = -1, (0, 0)
@@ -65,8 +81,18 @@ def align(src_rgb, dst_rgb, mask):
             sc = int((ink_r & np.roll(ink_g, (-dy, -dx), (0, 1))).sum())
             if sc > best:
                 best, bd = sc, (dx, dy)
-    print(f"   ECC không hội tụ, dò nét mực: dời {bd}, trùng {best / max(1, int(ink_r.sum())):.2f}")
-    return np.array([[1, 0, bd[0]], [0, 1, bd[1]]], np.float32), best / max(1, int(ink_r.sum()))
+    cands.append(np.array([[1, 0, bd[0]], [0, 1, bd[1]]], np.float32))
+    top = (-1.0, cands[0])
+    for warp in cands:
+        for dy in range(-3, 4):
+            for dx in range(-3, 4):
+                w2 = warp.copy()
+                w2[0, 2] += dx
+                w2[1, 2] += dy
+                s = ink_score(src_rgb, dst_rgb, w2, mask)
+                if s > top[0]:
+                    top = (s, w2)
+    return top[1], top[0]
 
 
 def unpremul_resize(rgba, size):
@@ -234,7 +260,7 @@ def run(sheet):
             out = bo_suoi(out)
             out = xoa_do_nho(out)
         results[it["name"]] = (it, out)
-        print(f"  {it['name']:22s} ECC {cc:.3f}  tuyết {pct:4.0f}%")
+        print(f"  {it['name']:22s} trùng mực {cc:.3f}  tuyết {pct:4.0f}%")
         x, y, w, h = it["dst"]
         comp.alpha_composite(Image.fromarray(out).resize((w, h), Image.LANCZOS), (x, y))
     # ghi ảnh ghép: ảnh rời theo tên; ảnh cắt từ atlas thì ghép lại atlas đúng bố cục

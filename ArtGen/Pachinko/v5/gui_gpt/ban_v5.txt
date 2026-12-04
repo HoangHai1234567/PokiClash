@@ -1,0 +1,29 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\ban_dieu_khien_cu.png: the CURRENT front console of our ship-themed pinball cabinet (1720x600, on white). Keep its colours, ink, crayon texture, red rails with cream bulbs, teal planks, brass, corner posts, anchor, rope garland, feet. It is the part BELOW the five prize slots.
+image 2 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\khung_ban_v5.png: the exact LAYOUT of the new console (a wireframe on magenta, 1536x1024; the console fills the band from y=244 to y=780). Numbers, blue lines and dashed lines are notes only: never draw them.
+image 3 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\anh_nguoi_dung\2.png: a screenshot of the game today: the console with the game's own bet button "x1" and chest tray "(empty)" stuck on the FRONT face, plus a coiled rope and a compass on the desk. This is what must change.
+image 4 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\than_may_hien_tai.png: the whole cabinet (the console is its bottom part), for colours and pen.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Pachinko\tai_ve\hai_trinh\v5\ban_v5.png
+If a file with that name already exists, save as ban_v5_2.png, ban_v5_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: redraw the front console in fake 3D, like a desk sticking out toward the viewer under the upright playfield. The camera looks slightly down at it: we see its flat horizontal TOP SURFACE (strongly foreshortened) and, under the front edge, its upright FRONT FACE. Follow image 2 exactly: same zones, same positions, same sizes, filling the band y=244..780 across the full width 0..1536.
+
+Zones (left and right as seen by the viewer):
+1. Top band (y 244..298): the red rail with a row of round cream bulbs and thin brass trim, exactly like image 1.
+2. TOP SURFACE of the desk (y 298..456), between the corner posts: warm honey wooden planks running away from the viewer (plank lines slightly converging toward the back). REMOVE the coiled rope and the compass of image 1: no loose objects on the desk at all.
+3. The round brass socket in the middle of the desk, EXACTLY where it is in image 1 (outer ring x 585..951, y 340..436; dark recess x 632..904, y 358..412): a flat elliptical brass ring plate with rivets and a dark round recess. Empty (the game puts its push button in it).
+6. LEFT of the socket, lying FLAT on the desk top (centre x 308, y 386; outer size about 312 x 103): an oval BET PLATE inlaid in the desk: a flat brass oval rim with 4 small rivets (front, back, left, right) and a flat dark NAVY-BLUE inner oval with crayon grain, empty (the game writes the bet on it). It lies flat like the socket: same squashed perspective, about 3 times wider than tall.
+7. RIGHT of the socket, lying FLAT on the desk top (centre x 1228, y 386): a rectangular CHEST TRAY inlaid in the desk, seen in the same perspective: a trapezoid, back edge about 268 px long (x 1094..1362, y 333), front edge about 322 px long (x 1067..1389, y 436), with a flat brass frame (4 corner rivets) and a flat dark NAVY-BLUE inner floor with crayon grain, empty (the game puts a floating chest above it). It is a shallow tray seen from above, not a box standing up.
+   The socket, the bet plate and the tray are all flat things on the SAME desk surface, drawn with the SAME camera angle.
+4. Under the desk: a rounded brass-trimmed front lip (y 456..483), then the upright FRONT FACE of painted teal planks with brass rivets (y 483..695), with the rope garland hanging in loops just under the lip on both sides of the brass mount plate, like image 1.
+5. A brass mount plate under the socket on the front face (x 643..893, y 483..570), slightly narrower at the bottom, with rivets.
+8. The two dashed zones on the front face (x 98..500 and x 1027..1438, y 606..683) stay PLAIN teal planks: the game puts its own bars there. No frames, no panels, no portholes there.
+9. A small golden anchor at the bottom-left corner of the front face, like image 1.
+Corner posts at the far left (x 0..85) and far right (x 1451..1536): teal posts with brass bands and round brass caps, from the base up to the desk top, like image 1. Bottom: a red base strip with small brass studs (y 695..744) and two short red feet (y 744..780).
+
+No push button, no bet text, no chest, no rope coil, no compass, no ship's wheel. Everything outside the console (above y 244, below the feet, between the feet) is perfectly flat solid MAGENTA #FF00FF with no texture; never use magenta inside the console.
+
+STYLE (very important): exactly the hand-drawn style of the reference art: wobbly dark-brown ink outline, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, one flat colour per area, slightly rough paper feel, chunky cute shapes. Not vector, not glossy, not a 3D render. No drop shadows, no cast shadows, no shadow under anything, no gradients, no glow, no white highlight streaks or shine spots. NO TEXT, no letters, no numbers anywhere. Ink outline about 6 px thick at this image size.
+
+CANVAS: landscape 1536x1024, the console exactly in the band of image 2.

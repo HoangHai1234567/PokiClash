@@ -14,11 +14,11 @@ W1, H1 = 1024, 1796
 # k, x, y, s (bề ngang hình), thêm: r (bán kính điểm chạm), tx/ty (đích bò / chỗ chai trôi), lx/ly (đèn), pts, rx/ry
 # Bản đảo rời ít chi tiết (2026-11-29, ArtGen/Islands/sanh_moi/dao_rieng): xoáy nước dời sang biển bên phải đồi Thủy (phần động
 # "whirlpool"), hai cụm san hô dưới dời khỏi bờ mới, rùa sang biển bên trái (chỗ cũ thành xoáy nước). Toạ độ cũ xem git trước 2026-11-29.
+# 2026-12-04 bỏ xoáy nước (người dùng: "bỏ cái xoáy này đi") nên bỏ luôn bí mật chai thư e_xoay (chạm xoáy nhả chai): còn 7 bí mật.
 EGGS = [
     {"k": "e_nui", "x": 366, "y": 195, "s": 95, "r": 48},                       # miệng núi lửa
     {"k": "e_den", "x": 305, "y": 1318, "s": 150, "r": 34, "lx": 307, "ly": 1294},  # hải đăng (điểm chạm thân, đèn dưới mái đỏ)
     {"k": "e_tau", "x": 360, "y": 1428, "s": 34, "r": 40, "tx": 452, "ty": 1450},   # xác tàu → bãi cát
-    {"k": "e_xoay", "x": 895, "y": 1215, "s": 30, "r": 62, "tx": 985, "ty": 1300},  # xoáy nước → chai trôi ra biển (phải đồi Thủy)
     {"k": "e_sanho", "x": 135, "y": 1355, "s": 15, "r": 26, "pts": [[135, 1355], [155, 1474], [248, 1520], [330, 1560]]},
     # sinh vật đặt trong dải biển gần bờ: mây vành phủ biển cách đất từ ~100 px (tach_dao.ring_clouds; mây trong game to hơn ước lượng,
     # soát với elip mây phóng 1,35 lần), cách bờ 18–70 px

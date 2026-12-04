@@ -1,0 +1,9 @@
+image 1 = C:\Atomik\PokiWar\ArtGen\Seasons\noel\map\to\home_lv2.png: sheet 1536 x 1024 with 6 hand-drawn isometric buildings of a cozy island base on a flat plain blue background (summer version, no snow)
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Seasons\noel\map\gen\home_lv2.png (overwrite this file only; do not edit, move or delete any other file)
+
+Redraw image 1 as its winter Christmas version: the SAME sheet, same 1536 x 1024 size, every building at exactly the same position, the same size, the same outlines and the same colours, on the same flat plain blue background. Only ADD snow:
+- thick soft white snow caps on every roof, roof ridge, chimney top, tower top, window ledge, fence top, crate, barrel and tree crown, slightly bulging over the edges;
+- the small ground patch of each building covered with snow (white with light blue-grey pencil hatching), paths and water stay visible (water is not covered);
+- a few small icicles under the roof eaves.
+Draw the snow in the same hand-drawn style as the buildings: wobbly dark-brown ink outline (#2B2118) around each snow heap, very light blue-grey coloured-pencil hatching inside, flat, no glow, no glossy highlight.
+Do NOT move, resize, rotate, recolour or redraw the buildings; do not add new objects, people, creatures, decorations, Christmas lights or text; do not draw falling snowflakes; keep the blue background perfectly flat and plain; no shadows (no drop shadow, no cast shadow on the background).

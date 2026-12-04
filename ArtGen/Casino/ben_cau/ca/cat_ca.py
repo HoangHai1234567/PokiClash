@@ -4,7 +4,9 @@
 # - Gán loài theo vị trí: thành phần lớn sắp theo hàng (y tâm) rồi theo x; thứ tự id lấy từ balance.json (casino.fishing.fish theo hệ,
 #   rồi kings).
 # - Tối ưu dung lượng: cạnh dài 256 px (Cá Vua 320), PNG tối ưu; Unity nén ASTC (CasinoFishingMenu đặt maxTextureSize 256 / 512).
-# Ra: Assets/03 Art/Casino/BenCau/Ca/<id>.png, xem_ca.png (soát). Chạy: py -3 -I cat_ca.py
+# Ra: Assets/03 Art/Casino/BenCau/Ca/<id>.png, xem_ca.png (soát). Chạy: py -3 -I cat_ca.py [--src <thư mục tờ>]
+# Bộ cá bản 2 (2026-12-04, học Clash of Critters, Codex, nền #FF00FF): tờ ở ../ca_v2/tai_ve, chạy với --src ../ca_v2/tai_ve
+# (mặc định vẫn đọc tờ bản 1 cạnh script; xem_ca.png ghi vào thư mục tờ).
 import os, sys, json
 import numpy as np
 import cv2
@@ -15,6 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", ".."))
 OUT = os.path.join(ROOT, "Assets", "03 Art", "Casino", "BenCau", "Ca")
 os.makedirs(OUT, exist_ok=True)
+SRC = HERE
+if "--src" in sys.argv:
+    SRC = os.path.abspath(sys.argv[sys.argv.index("--src") + 1])
 SHEETS = {"thuy": "to_thuy.png", "kim": "to_kim.png", "moc": "to_moc.png", "hoa": "to_hoa.png", "tho": "to_tho.png"}
 MAXS, MAXS_KING = 256, 320
 
@@ -30,7 +35,7 @@ def species():
 
 
 def cut(sheet, ids):
-    src = Image.open(os.path.join(HERE, sheet))
+    src = Image.open(os.path.join(SRC, sheet))
     a = np.asarray(src.convert("RGB")).astype(np.float32)
     h, w, _ = a.shape
     transparent = src.mode == "RGBA" and np.asarray(src)[..., 3][:8, :8].mean() < 20
@@ -86,7 +91,7 @@ def main():
     sp = species()
     allims = []
     for e, sheet in SHEETS.items():
-        if not os.path.exists(os.path.join(HERE, sheet)):
+        if not os.path.exists(os.path.join(SRC, sheet)):
             print("chưa có", sheet)
             continue
         r = cut(sheet, sp[e])
@@ -101,7 +106,7 @@ def main():
         t = im.copy()
         t.thumbnail((cell - 10, cell - 10))
         sheet.alpha_composite(t, ((k % cols) * cell + (cell - t.width) // 2, (k // cols) * cell + (cell - t.height) // 2))
-    sheet.save(os.path.join(HERE, "xem_ca.png"))
+    sheet.save(os.path.join(SRC, "xem_ca.png"))
     tot = sum(os.path.getsize(os.path.join(OUT, f)) for f in os.listdir(OUT) if f.endswith(".png"))
     print(f"{len(allims)} con, tổng {tot / 1024:.0f} KB")
 

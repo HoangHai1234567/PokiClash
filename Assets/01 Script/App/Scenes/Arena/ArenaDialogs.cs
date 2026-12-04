@@ -1,23 +1,24 @@
-// Hộp của Đảo Đấu Trường (GD_Claude/40 mục 5): một prefab danh sách dùng chung Dialogs/DauTruong (ArenaListDialog, menu
-// "PokiClash/Prefab/Đảo Đấu Trường/Hộp danh sách", Editor/ArenaFightMenu.cs): băng tiêu đề màu (chữ sáng viền mực), dòng phụ, danh sách
-// cuộn (dòng nhân từ mẫu ẩn lúc chạy), nút cuối. Ba cách mở:
-// - ArenaBoardDialog: bảng vàng mùa này (50 người, dòng của mình tô vàng, cuộn tới dòng mình);
-// - ArenaSeasonDialog: bậc và quà mùa (bậc đang đứng tô vàng), quà top 3; quà mùa trước chờ nhận ở dòng đầu, nút Nhận;
-// - ArenaShopDialog: Quầy đổi xu (giá, lượt còn trong tuần, nút đổi).
+// Hộp của Đảo Đấu Trường (GD_Claude/40 mục 5). Bản 2 (người dùng 2026-12-04: "thiết kế lại 3 pop up này cho đẹp hơn, nhìn phải ra chất
+// luôn, hiện nhìn quá đơn giản và xấu quá"): mỗi hộp một prefab riêng nền tối kiểu cửa hàng bản 3, viền vàng, huy hiệu gắn băng tên (menu
+// "PokiClash/Prefab/Đảo Đấu Trường/Hộp bản 2: Bảng vàng, Quầy, Bục", Editor/ArenaPopupMenu.cs):
+// - ArenaBoardDialog → ArenaHallDialog (Dialogs/DauTruongBangVang): bục ba bậc có tướng rig đứng, danh sách hạng 4–50, dòng của bạn ghim đáy;
+// - ArenaSeasonDialog → ArenaPodiumDialog (Dialogs/DauTruongBuc): thẻ bậc hiện tại + thanh tới bậc sau, thang bậc có trục vàng, quà bằng ô
+//   thưởng; quà mùa trước chờ nhận ở thẻ vàng đầu danh sách, nút Nhận;
+// - ArenaShopDialog → ArenaExchangeDialog (Dialogs/DauTruongQuay): số xu to, lưới thẻ món màu tươi, nút giá xanh lá [icon xu][giá].
 // Tự mở hộp nào thì gà MC không giới thiệu công trình đó nữa (ArenaGuide.Saw); quà mùa trước lần đầu thì gà MC khoanh nút Nhận.
+// Hộp danh sách bản 1 (ArenaListDialog, Dialogs/DauTruong) không còn ai mở.
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using PokiClash.Core;
 using PokiClash.Game;
 using PokiClash.UI;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace PokiClash
 {
-    // chữ, icon món thưởng của đảo
+    // chữ, icon, ô thưởng, màu của đảo
     public static class ArenaUi
     {
         static Sprite Icon(string n) => App.Art ? App.Art.Icon(n) : null;
@@ -52,137 +53,169 @@ namespace PokiClash
             }
         }
 
+        // chữ trong một nhãn dựng sẵn (nhãn BẠN, dấu Hết): chữ trong prefab không tự dịch, gán lúc chạy
+        public static void Label(GameObject go, string text)
+        {
+            if (!go) return;
+            var t = go.GetComponentInChildren<TMPro.TextMeshProUGUI>(true);
+            if (t) t.text = text;
+        }
+
         public static string ItemsText(IEnumerable<CasinoItem> items) => string.Join(" · ", items.Select(x => ItemText(x)));
+
+        // tên ngắn của món (đầu thẻ quầy): mảnh thì tên tướng
+        public static string ItemName(CasinoItem it, HeroDef hero = null)
+        {
+            switch (it.k)
+            {
+                case ArenaConfig.Coin: return Loc.T("Xu Đấu Trường");
+                case "stones": return Loc.T("Đá tiềm năng");
+                case "evo": return Loc.T("Đá tiến hóa");
+                case "crystal": return Loc.T("Đá tinh");
+                case "shards": return hero != null ? hero.name : Loc.T("Mảnh tướng");
+                case "balls": return Loc.T("Bi");
+                default: return it.k;
+            }
+        }
+
+        // ô thưởng dùng chung (Items/OThuong) cho một món của đảo: xu viền hổ phách, đá tranh riêng, mảnh là mặt tướng + icon mảnh
+        public static RewardTile Fill(RewardTile t, CasinoItem it, HeroDef hero = null)
+        {
+            string n = "×" + NumFmt.Short(it.n);
+            switch (it.k)
+            {
+                case ArenaConfig.Coin: return t.Item(Icon("arena_coin"), n, Loc.T("Xu"));
+                case "stones": return t.Item(Icon("rock"), n, Loc.T("Đá tiềm năng"), Rarity.Epic);
+                case "evo": return t.EvoStones(it.n);
+                case "crystal":
+                    ShopUi.Tile(t, new ShopItem { k = "crystal", n = it.n });
+                    return t;
+                case "shards":
+                    return hero != null ? t.Hero(hero, n) : t.Item(Icon("shard"), n, Loc.T("Mảnh tướng"), Rarity.Epic);
+                case "balls": return t.Item(Icon("ball"), n, Loc.T("Bi"));
+                default: return t.Item(Icon("chest"), n, it.k);
+            }
+        }
+
+        // ô thưởng của một danh sách món, xếp vào parent (xoá ô cũ trong list)
+        public static void Tiles(RewardTile prefab, Transform parent, IEnumerable<CasinoItem> items, List<RewardTile> list, bool caption = false)
+        {
+            foreach (var t in list)
+                if (t) UnityEngine.Object.Destroy(t.gameObject);
+            list.Clear();
+            if (!prefab || !parent) return;
+            foreach (var it in items)
+            {
+                var t = Ui.Spawn(prefab, parent);
+                Fill(t, it);
+                t.Caption(Color.white, caption);
+                list.Add(t);
+            }
+        }
+
+        // màu chữ tên bậc trên nền tối: Đồng, Bạc, Vàng, Bạch Kim, Kim Cương, Cao Thủ, Huyền Thoại
+        static readonly Color[] TierInk =
+        {
+            Theme.Hex("#f0a46c"), Theme.Hex("#d5ddf0"), Theme.Hex("#ffd24a"), Theme.Hex("#86ead8"), Theme.Hex("#9ad6ff"),
+            Theme.Hex("#dcb0ff"), Theme.Hex("#ffb84d"),
+        };
+
+        public static Color TierColor(int k) => TierInk[Mathf.Clamp(k, 0, TierInk.Length - 1)];
+
+        // màu hạng 1 / 2 / 3 (huy chương, bục): vàng, bạc, đồng
+        public static readonly Color[] PlaceColor = { Theme.Hex("#ffc93a"), Theme.Hex("#c7d1e4"), Theme.Hex("#d98a52") };
+
+        public static Color Place(int place) => place >= 1 && place <= 3 ? PlaceColor[place - 1] : Color.white;
+
+        // món thưởng thêm của hạng place (top 1 / 3 / 10); null nếu ngoài top
+        public static ArenaPlace PlaceGift(ArenaConfig c, int place) => c.places.OrderBy(p => p.upTo).FirstOrDefault(p => place <= p.upTo);
+
+        public static int CoinsOf(IEnumerable<CasinoItem> items) => items?.Where(x => x.k == ArenaConfig.Coin).Sum(x => x.n) ?? 0;
+
+        // hiện vào: mờ → rõ, trượt từ bên phải vào, phanh gấp (vượt nhẹ rồi về); inner là con của dòng (dòng nằm trong layout, không dời được)
+        public static IEnumerator SlideIn(RectTransform inner, CanvasGroup g, float delay, float from = 70)
+        {
+            if (!inner) yield break;
+            var home = inner.anchoredPosition;
+            inner.anchoredPosition = home + new Vector2(from, 0);
+            if (g) g.alpha = 0;
+            float t = -delay;
+            while (t < 0.26f)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(t / 0.26f);
+                float e = 1 - Mathf.Pow(1 - k, 3);
+                float over = Mathf.Sin(k * Mathf.PI) * 0.06f;
+                if (inner) inner.anchoredPosition = home + new Vector2(from * (1 - e) - from * over, 0);
+                if (g) g.alpha = Mathf.Clamp01(k * 2.2f);
+                yield return null;
+            }
+            if (inner) inner.anchoredPosition = home;
+            if (g) g.alpha = 1;
+        }
+
+        // nảy hiện: phóng từ nhỏ, vượt 10% rồi về
+        public static IEnumerator PopIn(Transform tr, float delay, float len = 0.32f)
+        {
+            if (!tr) yield break;
+            var baseScale = tr.localScale;
+            tr.localScale = Vector3.zero;
+            float t = -delay;
+            while (t < len)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(t / len);
+                float s = k < 0.6f ? Mathf.Lerp(0, 1.12f, k / 0.6f) : Mathf.Lerp(1.12f, 1, (k - 0.6f) / 0.4f);
+                if (tr) tr.localScale = baseScale * s;
+                yield return null;
+            }
+            if (tr) tr.localScale = baseScale;
+        }
+
+        // trồi lên từ dưới (khối bục): dời y từ +depth xuống, vượt rồi về
+        public static IEnumerator RiseIn(RectTransform rt, float delay, float depth = 260, float len = 0.34f)
+        {
+            if (!rt) yield break;
+            var home = rt.anchoredPosition;
+            rt.anchoredPosition = home - new Vector2(0, depth);
+            float t = -delay;
+            while (t < len)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(t / len);
+                float e = 1 - Mathf.Pow(1 - k, 3);
+                float over = Mathf.Sin(k * Mathf.PI) * 0.08f;
+                if (rt) rt.anchoredPosition = home - new Vector2(0, depth * (1 - e) - depth * over);
+                yield return null;
+            }
+            if (rt) rt.anchoredPosition = home;
+        }
     }
 
     public static class ArenaBoardDialog
     {
         public static void Open()
         {
-            var s = App.Save.Data;
-            var d = App.Data;
-            double now = SaveService.Now();
             ArenaGuide.Saw(ArenaGuide.Board);
-            var dlg = App.Modals.Open<ArenaListDialog>();
-            var rows = Arena.Board(s, d, now, Loc.T("Bạn"));
-            int me = rows.FindIndex(r => r.me);
-            dlg.Header(Loc.T("Bảng vàng"), Loc.F("Hạng {0}/{1} · hết mùa sau {2} · top 3 có quà thêm", me + 1, rows.Count, ShopUi.Clock(Arena.SeasonLeft(now))));
-            dlg.Clear();
-            for (int i = 0; i < rows.Count; i++)
-            {
-                var r = rows[i];
-                int tier = Arena.TierOf(d, r.pts);
-                dlg.Row().Set((i + 1).ToString(), null, d.Hero(r.hero), r.name, Arena.C(d).tiers[tier].Name, Loc.F("{0} cúp", NumFmt.Short(r.pts)), r.me);
-            }
-            dlg.Footer(null, BtnColor.Paper, null);
-            dlg.Focus(me);
+            App.Modals.Open<ArenaHallDialog>().Show();
         }
     }
 
     public static class ArenaSeasonDialog
     {
-        static Sprite Icon(string n) => App.Art ? App.Art.Icon(n) : null;
-
         public static void Open(Action changed = null)
         {
             ArenaGuide.Saw(ArenaGuide.Season);
-            var dlg = App.Modals.Open<ArenaListDialog>(changed);
-            Fill(dlg, changed);
-        }
-
-        static void Fill(ArenaListDialog dlg, Action changed)
-        {
-            var s = App.Save.Data;
-            var d = App.Data;
-            double now = SaveService.Now();
-            var c = Arena.C(d);
-            var st = Arena.Roll(s, d, now);
-            int tier = Arena.TierOf(d, st.pts);
-            dlg.Header(Loc.T("Bục vinh quang"), Loc.F("Bạn: {0} · {1} cúp · hạng {2} · hết mùa sau {3}", c.tiers[tier].Name, NumFmt.Short(st.pts),
-                Arena.Place(s, d, now), ShopUi.Clock(Arena.SeasonLeft(now))));
-            dlg.Clear();
-            if (st.prevSeason >= 0)
-            {
-                int pt = Arena.TierOf(d, st.prevPts);
-                var items = Arena.SeasonItems(d, pt, st.prevPlace);
-                ArenaRowView row = null;
-                row = dlg.Row().Set(null, ArenaFightScene.Emblem(pt), null, Loc.F("Quà mùa trước: {0}, hạng {1}", c.tiers[pt].Name, st.prevPlace),
-                    ArenaUi.ItemsText(items), null, true, Loc.T("Nhận"), BtnColor.Yellow, false, () =>
-                    {
-                        var r = Arena.ClaimSeason(s, d, SaveService.Now(), new Rng(Rng.RandomSeed()));
-                        App.Save.Save();
-                        if (r != null)
-                        {
-                            App.Audio.Play("coin");
-                            RewardFly.Rewards(r.rewards, row ? row.Act.transform.position : Vector3.zero);
-                            App.Toasts.Show(Loc.F("Nhận quà mùa: {0} xu", r.coins), Icon("arena_coin"));
-                        }
-                        changed?.Invoke();
-                        Fill(dlg, changed);
-                    });
-                if (row)
-                {
-                    Guide.Mark(ArenaGuide.KClaim, row.Act);
-                    ArenaGuide.ClaimTip();
-                }
-            }
-            for (int k = c.tiers.Count - 1; k >= 0; k--)
-            {
-                var t = c.tiers[k];
-                dlg.Row().Set(null, ArenaFightScene.Emblem(k), null, t.Name, Loc.F("Từ {0} cúp", NumFmt.Short(t.pts)), ArenaUi.ItemsText(t.season), k == tier);
-            }
-            foreach (var p in c.places)
-                dlg.Row().Set(null, Icon("trophy"), null, p.upTo == 1 ? Loc.T("Hạng 1 cuối mùa") : Loc.F("Top {0} cuối mùa", p.upTo), Loc.T("Thêm vào quà bậc"),
-                    ArenaUi.ItemsText(p.items), false);
-            dlg.Footer(null, BtnColor.Paper, null);
+            App.Modals.Open<ArenaPodiumDialog>(changed).Show(changed);
         }
     }
 
     public static class ArenaShopDialog
     {
-        static Sprite Icon(string n) => App.Art ? App.Art.Icon(n) : null;
-
         public static void Open(Action changed = null)
         {
             ArenaGuide.Saw(ArenaGuide.Shop);
-            var dlg = App.Modals.Open<ArenaListDialog>(changed);
-            Fill(dlg, changed);
-        }
-
-        static void Fill(ArenaListDialog dlg, Action changed)
-        {
-            var s = App.Save.Data;
-            var d = App.Data;
-            double now = SaveService.Now();
-            var st = Arena.Roll(s, d, now);
-            dlg.Header(Loc.T("Quầy đổi xu"), Loc.F("Bạn có {0} xu · hàng mới sau {1}", NumFmt.Short(st.coins), ShopUi.Clock(Arena.SeasonLeft(now))));
-            dlg.Clear();
-            foreach (var w in Arena.C(d).shop)
-            {
-                var it = w.items.FirstOrDefault();
-                if (it == null) continue;
-                string hero = Arena.WareHero(d, w, now);
-                int left = Arena.Left(s, d, w, now);
-                var hd = hero != null ? d.Hero(hero) : null;
-                ArenaRowView row = null;
-                string id = w.id;
-                row = dlg.Row().Set(null, ArenaUi.ItemIcon(it), hd, ArenaUi.ItemText(it, hero), Loc.F("Còn {0}/{1} lượt tuần này", left, w.limit), null, false,
-                    left <= 0 ? Loc.T("Hết") : Loc.F("{0} xu", w.price), left <= 0 ? BtnColor.Paper : BtnColor.Green, left <= 0 || st.coins < w.price, () =>
-                    {
-                        if (!Arena.Buy(s, d, id, SaveService.Now(), new Rng(Rng.RandomSeed()), out var got, out var why))
-                        {
-                            App.Audio.Play("error");
-                            App.Toasts.Show(why, Icon("lock"));
-                            return;
-                        }
-                        App.Save.Save();
-                        App.Audio.Play("coin");
-                        RewardFly.Rewards(got, row ? row.Act.transform.position : Vector3.zero);
-                        changed?.Invoke();
-                        Fill(dlg, changed);
-                    });
-            }
-            dlg.Footer(null, BtnColor.Paper, null);
+            App.Modals.Open<ArenaExchangeDialog>(changed).Show(changed);
         }
     }
 }

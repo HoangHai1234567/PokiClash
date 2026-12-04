@@ -10,6 +10,8 @@ Người dùng:
   (ảnh chụp cả tảng cẳng tay + đai rễ + ngón) → thứ bay đi là CẢ TẢNG CẲNG TAY kèm bàn tay; ở lại chỉ còn tấm vai và mấy viên đá nhỏ.
 - chiêu cuối: đưa hai tay lên trời, xoè bàn tay tụ một quả cầu năng lượng (VFX: gió / lá bị hút vào cầu), rồi hai tay đổ về trước ném.
 - die: lõi tắt ngỏm, chân tay từ đó rụng rời.
+- win / lose (2026-12-04, thang_thua/DAC_TA.md, lặp cho hộp kết quả trận): win = nén, giơ hai tảng tay chữ V gầm, nện đất, giơ nắm đấm,
+  đấm đất chốt; lose = sụp người cúi gạc, thở dài, lõi chập chờn, sụt sịt, cào đất. Xem nhanh / kiểm: tuong_da_tt.py.
 
 Rig gốc: FK thuần (4 IK tay mặc định tắt, không dùng), MỌI mảnh cứng bám một xương:
   bone > bone31 > bone2 (THÂN: vòng ngực dưới + vỏ sau; con: ba chóp đá bone24-26, pha lê lõi bone27, khoá bone43)
@@ -709,11 +711,175 @@ def appear(t):
     return D
 
 
+# ---------------------------------------------------------------- thắng / thua (2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md)
+# Hai clip LẶP cho hộp kết quả trận. Tượng đá nặng: không bật nhảy, lấy đà dài; hai tảng tay là "chân" chống đất (mỗi lần nện đất ghi
+# cham_dat). Con không có mặt đổi hình: cảm xúc đọc qua dáng thân + đầu (gạc / mầm), và lõi pha lê (trái tim rừng): loé to khi mừng,
+# chập chờn khi buồn. Hai dạng dùng chung clip như mọi clip khác.
+BAN0 = {b: np.array([W0[ix(TAY[b]["ban"])][0, 2], W0[ix(TAY[b]["ban"])][1, 2]]) for b in "RL"}    # lòng bàn tay dáng nghỉ (thế giới, chạm đất)
+GBAN0 = {b: goc_cua(W0[ix(TAY[b]["ban"])]) for b in "RL"}
+CHOP = ("bone24", "bone25", "bone26")           # ba chóp đá lơ lửng dưới thân
+
+
+def goc_dat(ben, ban, goc):
+    """gốc tảng cẳng tay (thế giới) để lòng bàn tay nằm ở `ban` khi trục cẳng tay chĩa `goc`."""
+    r = math.radians(goc)
+    c, s_ = math.cos(r), math.sin(r)
+    ox, oy = B0[ix(TAY[ben]["ban"]), :2]                 # chỗ lòng bàn tay trong hệ tảng cẳng tay (đúng từng số, khớp dáng nghỉ)
+    return np.asarray(ban, float) - np.array([c * ox - s_ * oy, s_ * ox + c * oy])
+
+
+NAM_HA = 16.0             # nắm tay siết thì viên đá ngón co lên: hạ lòng bàn tay chừng này mỗi đơn vị siết để nắm tay vẫn chạm đất
+
+
+def tay_tg(D, ben, goc_tg, goc, vai=0.6, tam=0.55, giu=0.0):
+    """đặt gốc tảng cẳng tay ở điểm THẾ GIỚI goc_tg; giu = phần giữ góc thế giới của lòng bàn tay như dáng nghỉ (tay chống đất: các viên
+    đá ngón nằm trên đất như lúc nghỉ, không cắm xuống)."""
+    tay(D, ben, np.asarray(goc_tg, float) - D.vt("bone4"), goc, vai, tam)
+    if giu > 0:
+        T = TAY[ben]
+        g = goc_cua(D.W(T["ban"]))
+        D.xoay(T["ban"], (gan(GBAN0[ben], g) - g) * giu)
+    return D
+
+
+def chop_tre(D, f_dy, t, tre=0.07, k=0.55, them=0.0):
+    """ba chóp đá dưới thân trễ theo thân (thân bật lên thì chóp còn ở dưới, thân sụp thì chóp còn ở trên), mỗi chóp trễ thêm một chút."""
+    for j, n in enumerate(CHOP):
+        d = f_dy(t - tre * (1 + 0.35 * j)) - f_dy(t)
+        D.doi(n, 0.0, k * d + them * (1 + 0.2 * j))
+        D.xoay(n, (2.5 - 2.0 * j) * k * d / 20.0)
+    return D
+
+
+WIN_DUR = 2.50
+WIN_NEN = 0.30            # nén người lấy đà, hai nắm tay siết, tay vẫn chống đất
+WIN_GIO = 0.62            # hai tảng tay giơ chữ V trên đầu, ngửa gạc, lõi loé: GẦM
+WIN_HA = 0.96             # giữ chữ V (gồng rung) tới đây rồi nện
+WIN_NEN_DAT = 1.20        # hai nắm tay nện đất cùng lúc
+WIN_DAY = 1.52            # đứng dậy ưỡn ngực, tay gần giơ nắm đấm
+WIN_DINH = 1.84           # nắm đấm lên đỉnh
+WIN_GIU = 2.00            # giữ nắm đấm tới đây rồi đấm xuống
+WIN_DAM2 = 2.22           # tay gần đấm đất lần hai, chốt
+WIN_V = {"R": ((-205.0, 185.0), 101.0), "L": ((228.0, 172.0), 79.0)}       # gốc cẳng tay (so với ngực) và góc trục lúc giơ chữ V
+WIN_CU = ((-158.0, 200.0), 94.0)                                            # tay gần giơ nắm đấm (so với ngực)
+# đường tay (nhìn 3/4 sang phải): tay GẦN giơ / nện qua PHÍA TRƯỚC thân (trục xoay ngược kim đồng hồ qua 0°, như chiêu cuối), tay XA
+# vung ra ngoài phía sau; nhờ vậy hình không bè ngang giữa đường vung
+WIN_CUNG = {"R": (-78.0, 20.0), "L": (22.0, 28.0)}
+WIN_TRE_X = 0.05          # tay xa giơ trễ chừng này (không đối xứng cứng)
+
+
+def _win_dy(t):
+    return cong([(0, 0.0), (WIN_NEN, -22.0), (WIN_GIO, 30.0), (WIN_HA, 36.0), (WIN_NEN_DAT, -26.0), (1.40, -18.0), (WIN_DINH, 12.0),
+                 (WIN_GIU, 14.0), (WIN_DAM2, -9.0), (WIN_DUR, 0.0)], t, [em, vot, em, vao, ra, em, em, vao, em])
+
+
+def win(t):
+    D = nghi()
+    nen_dat = rung(t, WIN_NEN_DAT, 1.0, 0.09, 13.0)                                  # dội lúc nện đất
+    nen_2 = rung(t, WIN_DAM2, 1.0, 0.08, 13.0)
+    gong = (1.0 if WIN_GIO + 0.06 < t < WIN_HA else 0.0) * em((t - WIN_GIO - 0.06) / 0.12)   # gồng rung lúc giữ chữ V
+    run_ = giat(t, 1.6 * gong, 19.0)
+    goc = cong([(0, 0.0), (WIN_NEN, -4.0), (WIN_GIO, 6.0), (WIN_HA, 7.0), (WIN_NEN_DAT, -6.0), (1.40, -4.0), (WIN_DINH, 5.0), (WIN_GIU, 5.0),
+                (WIN_DAM2, -3.0), (WIN_DUR, 0.0)], t, [em, vot, em, vao, ra, em, em, vao, em])
+    dau = cong([(0, 0.0), (WIN_NEN, -7.0), (WIN_GIO, 15.0), (WIN_HA, 12.0), (WIN_NEN_DAT, -9.0), (1.40, -5.0), (WIN_DINH, 11.0),
+                (WIN_GIU, 10.0), (WIN_DAM2, -4.0), (WIN_DUR, 0.0)], t, [em, vot, em, vao, ra, em, em, vao, em])
+    # lá trên gạc rung rinh: run khi gồng, giật tắt dần sau mỗi cú nện
+    dau += giat(t, 1.4 * gong, 13.0, 1.0) + rung(t, WIN_NEN_DAT, 5.0, 0.14, 11.0) + rung(t, WIN_DAM2, 3.5, 0.12, 11.0)
+    than(D, dx=run_ * 0.8 + 7.0 * nen_dat + 4.0 * nen_2, dy=_win_dy(t) + 4.0 * nen_dat + 2.5 * nen_2, goc=goc + 1.5 * nen_dat,
+         dau=dau, nguc=0.7 * goc + 0.6 * run_)
+    D.xoay("bone5", -0.4 * dau)                                                       # quả cầu cổ trễ ngược đầu
+    chop_tre(D, _win_dy, t, them=-4.0 * nen_dat)
+    nguc = D.vt("bone4")
+    for b in "RL":
+        s_ = -1.0 if b == "R" else 1.0
+        g0 = NGHI[b]["goc"]
+        tre = WIN_TRE_X if b == "L" else 0.0
+        nen_ = lambda x: vao(x, 1.6)                                                  # nện: nhanh dần tới lúc chạm  # noqa: E731
+        wv = cong([(0, 0.0), (WIN_NEN + tre, 0.0), (WIN_GIO + tre, 1.0), (WIN_HA, 1.0), (WIN_NEN_DAT, 0.0)], t, [None, ra, None, nen_])
+        wc = cong([(0, 0.0), (WIN_DAY, 0.0), (WIN_DINH, 1.0), (WIN_GIU, 1.0), (WIN_DAM2, 0.0)], t, [None, ra, None, nen_]) if b == "R" else 0.0
+        (vx, vy), gv = WIN_V[b]
+        xv = cong([(0, 0.0), (WIN_NEN, -0.5), (WIN_GIO, 1.0), (WIN_HA, 0.9), (WIN_NEN_DAT, -0.6), (1.45, -0.3), (WIN_DAY, -0.2),
+                   (WIN_DINH, -0.7 if b == "R" else -0.1), (WIN_DAM2, -0.6 if b == "R" else 0.0), (WIN_DUR, 0.0)], t)    # xoè (+) / siết (−)
+        gd = goc_dat(b, BAN0[b] + np.array([-s_ * 8.0, 0.0]) * cong([(0, 0.0), (WIN_NEN, 1.0), (WIN_GIO, 0.0)], t)
+                     + np.array([0.0, NAM_HA * min(0.0, xv) + 0.8 * max(0.0, _win_dy(t))]), g0)
+        # lúc nén: tay kéo vào chút; nắm tay siết vẫn chạm đất; thân nhấc lên thì tay chống cũng nhổm theo (như idle, không bị bỏ lại dưới)
+        gv_tg = nguc + np.array([vx, vy + 10.0 * em((t - WIN_GIO) / (WIN_HA - WIN_GIO))]) + np.array([s_ * 3.0, 4.0]) * run_
+        gc_tg = nguc + np.array(WIN_CU[0]) + np.array([0.0, 3.0]) * giat(t, 1.0 * (WIN_DINH < t < WIN_GIU), 17.0)
+        # gốc cẳng tay đi trước (vai nhấc tảng tay lên sát sườn), trục cẳng tay xoay sau rồi hất lên
+        rv, rc = 1.0 - (1.0 - wv) ** 1.5, 1.0 - (1.0 - wc) ** 1.5
+        av, ac = wv ** 1.5, wc ** 1.5
+        p = gd + (gv_tg - gd) * rv + (gc_tg - gd) * rc
+        w = max(wv, wc)
+        p = p + np.array(WIN_CUNG[b]) * math.sin(math.pi * w)                         # cung vung: tảng tay gần né ra ngoài, không quét ngang lõi
+        gc = g0 + (gv - g0) * av + ((WIN_CU[1] - g0) * ac if b == "R" else 0.0)
+        tay_tg(D, b, p, gc, vai=0.62, tam=0.6, giu=1.0 - w)
+        xoe(D, b, xv)
+        # pha lê nhỏ: dồn xuống lúc nén, bốc lên khi giơ tay, nảy lên lúc nện đất (trễ, nhẹ hơn đá)
+        pl = cong([(0, 0.0), (WIN_NEN, -9.0), (WIN_GIO + 0.08, 16.0), (WIN_HA, 14.0), (WIN_NEN_DAT, -6.0), (1.50, 0.0), (WIN_DINH, 8.0),
+                   (WIN_DAM2, -3.0), (WIN_DUR, 0.0)], t)
+        pha_le(D, b, s_ * 4.0 * wv, pl + 9.0 * max(0.0, -rung(t, WIN_NEN_DAT + 0.03, 1.0, 0.12, 6.0)) + 3.0 * run_, 0.5)
+    # lõi: loé to lúc gầm, đập mạnh khi gồng, nháy mỗi cú nện
+    loe = (0.34 * cong([(0, 0.0), (WIN_NEN, -0.15), (WIN_GIO, 1.0), (WIN_HA, 0.7), (WIN_NEN_DAT + 0.1, 0.0), (WIN_DINH, 0.6), (WIN_GIU, 0.5),
+                        (WIN_DUR - 0.1, 0.0)], t, [em, vot, em, em, em, em, em])
+           + 0.06 * gong * math.sin(2 * math.pi * 6.0 * t) + 0.12 * max(0.0, rung(t, WIN_NEN_DAT, 1.0, 0.07, 5.0, math.pi / 2)))
+    D.co("bone27", 1.0 + loe)
+    return nhip_loi(D, t, WIN_DUR / 3.0, 0.05)
+
+
+LOSE_DUR = 2.80
+LOSE_HIT = 1.00           # hít một hơi dài
+LOSE_XEP = 1.55           # thở dài xẹp xuống sâu nhất
+LOSE_SUT = (1.80, 2.04)   # hai cái sụt sịt
+LOSE_TAT = ((1.17, 1.29), (1.37, 1.44))     # lõi chập chờn tắt (giờ tắt, giờ sáng lại)
+LOSE_GOM = {"R": (20.0, -82.0), "L": (4.0, -104.0)}      # tay buông thõng: lòng bàn tay dời (thế giới), trục cẳng tay gần thẳng đứng
+
+
+def _lose_tho(t):
+    """hơi thở: 0 = dáng xìu, +1 hít đầy, −1 xẹp hết."""
+    return cong([(0, 0.0), (LOSE_HIT, 1.0), (LOSE_XEP, -1.0), (2.25, -0.7), (LOSE_DUR, 0.0)], t, [em, lambda x: ra(x, 1.7), em, em])
+
+
+def _lose_dy(t):
+    s = _lose_tho(t)
+    return -20.0 + (12.0 * s if s > 0 else 8.0 * s)
+
+
+def lose(t):
+    D = nghi()
+    s = _lose_tho(t)
+    sut = sum(math.exp(-((t - x) / 0.045) ** 2) for x in LOSE_SUT)               # sụt sịt: hai cái giật lên nhỏ, gấp
+    run_ = giat(t, 1.0, 9.0) * em((t - 1.05) / 0.12) * (1.0 - em((t - 1.45) / 0.2))  # run khi xẹp hơi
+    goc = -2.5 + (1.5 * s if s > 0 else 2.5 * s)
+    than(D, dx=0.9 * run_, dy=_lose_dy(t) + 3.0 * sut, goc=goc, dau=-5.0 + 3.0 * s + 2.0 * sut + 0.8 * run_,
+         nguc=-3.0 + 3.0 * s + 1.5 * sut)
+    # cúi gạc: đầu tụt xuống giữa hai vai, chỉ gục tới chút (con nhìn gần chính diện: nghiêng nhiều thì thành ngoẹo cổ)
+    D.dat("bone5", D.vt("bone5") + np.array([2.0, -15.0 + 4.0 * s + 1.5 * sut]))
+    D.dat("bone6", D.vt("bone6") + np.array([3.0, -36.0 + 10.0 * s + 4.0 * sut]))
+    chop_tre(D, _lose_dy, t, tre=0.10, k=0.5, them=-5.0)
+    for b in "RL":
+        s_ = -1.0 if b == "R" else 1.0
+        dx, gc = LOSE_GOM[b]
+        xv = -0.25 + (0.2 * math.sin(math.pi * thang((t - 1.86) / 0.78)) if b == "R" else 0.0)
+        ban = BAN0[b] + np.array([dx, NAM_HA * min(0.0, xv)])
+        if b == "R":                                                                  # tay gần cào đất một cái (dỗi)
+            w = thang((t - 1.86) / 0.78)
+            ban = ban + np.array([16.0 * math.sin(math.pi * em(w)), 3.0 * math.sin(2 * math.pi * w) ** 2])
+        tay_tg(D, b, goc_dat(b, ban, gc + s_ * 2.0 * s), gc + s_ * 2.0 * s, vai=0.5, tam=0.5, giu=1.0)
+        xoe(D, b, xv)
+        D.xoay(TAY[b]["tam"], -s_ * (7.0 - 3.0 * s))                                 # tấm vai rũ xuống, nhích lên khi hít
+        pha_le(D, b, -s_ * 3.0, -9.0 + 5.0 * s + 2.0 * sut, 0.6)                    # pha lê nhỏ lơ lửng thấp, uể oải
+    # lõi: đập yếu, co lại khi xẹp hơi, chập chờn tắt hai lần
+    D.co("bone27", 1.0 - 0.07 * max(0.0, -s))
+    D.ex["loi"] = 0.2 if any(a <= t < b for a, b in LOSE_TAT) else 1.0
+    return nhip_loi(D, t, LOSE_DUR / 2.0, 0.03)
+
+
 CLIP = {"td_idle": (I_DUR, idle), "td_walk": (W_DUR, walk), "td_attack": (A_DUR, attack), "td_cast": (C_DUR, cast), "td_skill": (S_DUR, skill),
-        "td_appear": (P_DUR, appear), "td_hit": (H_DUR, hit), "td_die": (X_DUR, die)}
-LAP = ("td_idle", "td_walk")
+        "td_appear": (P_DUR, appear), "td_hit": (H_DUR, hit), "td_die": (X_DUR, die), "td_win": (WIN_DUR, win), "td_lose": (LOSE_DUR, lose)}
+LAP = ("td_idle", "td_walk", "td_win", "td_lose")
 BAY = {"td_attack": attack_bay}                 # cung dời của xương move (đơn vị con gốc)
-SU_KIEN = {"td_idle": [], "td_walk": [], "td_hit": [],
+SU_KIEN = {"td_idle": [], "td_walk": [], "td_hit": [], "td_lose": [],
+           "td_win": [(WIN_GIO - 0.04, "gam", ""), (WIN_NEN_DAT, "cham_dat", ""), (WIN_DAM2, "cham_dat", "g")],
            "td_attack": [(A_TRUNG, "trung", "")],
            "td_cast": [(C_GIO, "tu", ""), (C_BAN[0], "phun", "g"), (C_BAN[1], "phun", "x"), (C_BAN[0] + C_TOI, "trung", "g"), (C_BAN[1] + C_TOI, "trung", "x"),
                        (C_VE_R, "ve", "g"), (C_VE_L, "ve", "x")],
@@ -819,7 +985,8 @@ def _chay(*a):
 
 
 VIEW = "0,330,1500,1000"
-VIEW_RIENG = {"td_attack": "260,330,1900,1000", "td_cast": "330,330,1900,1000", "td_skill": "260,430,1900,1200", "td_appear": "0,360,1500,1100"}
+VIEW_RIENG = {"td_attack": "260,330,1900,1000", "td_cast": "330,330,1900,1000", "td_skill": "260,430,1900,1200", "td_appear": "0,360,1500,1100",
+              "td_win": "0,400,1500,1100"}
 
 TRANG = r"""<!doctype html><html><head><meta charset="utf-8"><title>tuong_da: clip trên rig gốc</title>
 <style>body{background:#22252b;color:#ddd;font:14px sans-serif;margin:14px}button{background:#333842;color:#ddd;border:1px solid #555;
@@ -895,7 +1062,9 @@ MO_TA = {"td_idle": "nguyên idle_01 của họ, thêm nhịp đập của lõi 
          "td_skill": "hai tay giơ lên trời, xoè ngón; tụ cầu (cầu lớn dần, người rung, pha lê nhỏ bị hút lên); ngả sau; đổ hai tay về trước NÉM cầu; dư lực; thu về",
          "td_appear": "lõi hạ xuống trước, rồi từng mảnh bay vào ráp: ngực, chóp đá, quả cầu cổ, mào đầu, hai vai, hai cẳng tay, bàn tay, ngón, pha lê nhỏ; ráp xong gồng một nhịp",
          "td_hit": "nguyên hit_01 của họ",
-         "td_die": "giật ngửa, lõi chập chờn rồi TẮT (0,34 s); các mảnh xệ xuống, rồi rụng dần: ngón, pha lê, bàn tay, cẳng tay, vai, ngực, lõi, quả cầu lăn đi, mào đầu úp lên đống"}
+         "td_die": "giật ngửa, lõi chập chờn rồi TẮT (0,34 s); các mảnh xệ xuống, rồi rụng dần: ngón, pha lê, bàn tay, cẳng tay, vai, ngực, lõi, quả cầu lăn đi, mào đầu úp lên đống",
+         "td_win": "mừng thắng (lặp): nén người siết tay, giơ hai tảng tay chữ V ngửa gạc GẦM (lõi loé, gồng rung, lá rung rinh), nện hai nắm tay xuống đất (đất rung), ưỡn ngực giơ nắm đấm tay gần, đấm đất chốt",
+         "td_lose": "ủ rũ thua (lặp, vẫn đứng): sụp người, cúi gạc, vai rũ, tay buông thõng chống đất; hít một hơi dài rồi thở dài xẹp xuống (run, lõi chập chờn tắt), sụt sịt hai cái, tay gần cào đất"}
 
 
 def song():

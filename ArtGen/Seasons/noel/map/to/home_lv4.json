@@ -1,0 +1,109 @@
+{
+ "sheet": "home_lv4",
+ "W": 1536,
+ "H": 1024,
+ "items": [
+  {
+   "name": "home_b_kitchen_t4",
+   "src": "Home/home_b_kitchen_t4.png",
+   "crop": [
+    0,
+    0,
+    486,
+    934
+   ],
+   "dst": [
+    26,
+    26,
+    297,
+    571
+   ],
+   "scale": 0.6111111111111112
+  },
+  {
+   "name": "home_b_forge_t4",
+   "src": "Home/home_b_forge_t4.png",
+   "crop": [
+    0,
+    0,
+    499,
+    902
+   ],
+   "dst": [
+    357,
+    26,
+    305,
+    552
+   ],
+   "scale": 0.6112224448897795
+  },
+  {
+   "name": "home_b_forge_t3",
+   "src": "Home/home_b_forge_t3.png",
+   "crop": [
+    0,
+    0,
+    459,
+    765
+   ],
+   "dst": [
+    696,
+    26,
+    281,
+    468
+   ],
+   "scale": 0.6122004357298475
+  },
+  {
+   "name": "home_b_kitchen_t3",
+   "src": "Home/home_b_kitchen_t3.png",
+   "crop": [
+    0,
+    0,
+    456,
+    729
+   ],
+   "dst": [
+    1011,
+    26,
+    279,
+    446
+   ],
+   "scale": 0.6118421052631579
+  },
+  {
+   "name": "home_b_forge_t2",
+   "src": "Home/home_b_forge_t2.png",
+   "crop": [
+    0,
+    0,
+    465,
+    600
+   ],
+   "dst": [
+    26,
+    631,
+    285,
+    367
+   ],
+   "scale": 0.6129032258064516
+  },
+  {
+   "name": "home_b_kitchen_t2",
+   "src": "Home/home_b_kitchen_t2.png",
+   "crop": [
+    0,
+    0,
+    440,
+    534
+   ],
+   "dst": [
+    345,
+    631,
+    269,
+    327
+   ],
+   "scale": 0.6113636363636363
+  }
+ ]
+}

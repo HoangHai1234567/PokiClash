@@ -204,6 +204,9 @@ namespace PokiClash.EditorTools
         // trong casino_art.json, không nhập lại ảnh.
         internal static Image[] RebuildClouds(RectTransform layer)
         {
+            // vành mây dày phủ kín biển ngoài mép đảo (người dùng 2026-12-04, ArtGen/Islands/may_ria_dao.py); chưa có thì một hàng như cũ
+            var rim = MayMemMenu.IsleRim(layer, "casino");
+            if (rim != null) return rim;
             if (!File.Exists(ArtJson))
             {
                 Debug.LogError("[Đảo Casino] Thiếu " + ArtJson + ": không dựng lại được vành mây.");
@@ -403,7 +406,7 @@ namespace PokiClash.EditorTools
                 cg.blocksRaycasts = false;
                 cg.interactable = false;
                 Vector2 L(Vector2 px) => new Vector2(px.x - art.w / 2, art.h / 2 - px.y);
-                var cloudImgs = KeepClear(HomeSceneMenu.BuildClouds(clouds, new Vector2(art.w, art.h), DockPx.x), art);
+                var cloudImgs = MayMemMenu.IsleRim(clouds, "casino") ?? KeepClear(HomeSceneMenu.BuildClouds(clouds, new Vector2(art.w, art.h), DockPx.x), art);
                 clouds.gameObject.AddComponent<CloudRing>().Setup(cloudImgs, 290);
 
                 // bến tàu: con tàu của game (ShipBuild.Pier), trên lớp mây, dưới lớp sáng tối

@@ -166,6 +166,54 @@ namespace PokiClash
             }
         }
 
+        // Hàng quà kèm không được nằm dưới nút (người dùng 2026-12-04 "căn chỉnh lỗi": màn 18:9 trừ vùng an toàn, nút ×2 đè nửa dưới hàng kèm
+        // và che số; màn 9:16 còn đè sâu hơn). Prefab neo nội dung theo tâm, neo nút theo đáy, nên khe giữa hai bên đổi theo chiều cao màn. Lúc chạy
+        // đo khe: thiếu chỗ thì đẩy cả cụm nội dung (chữ, ánh sáng, quà, số, hàng kèm) lên, không quá mép trên; còn thiếu thì hạ hai nút xuống,
+        // nút thường vẫn cách đáy tối thiểu. Gọi trước khi ghi vị trí gốc của quà và tiêu đề.
+        const float FitGap = 36, FitTopPad = 40, FitBottomPad = 70; // khe chừa cả lúc nút bật ra 1,18 và quầng mềm tràn lên
+
+        void FitLayout(bool hasExtra, bool canX2)
+        {
+            if (!hasExtra) return;
+            var root = (RectTransform)transform;
+            var rr = root.rect;
+            if (rr.height <= 0) return;
+            // y tâm một con trực tiếp của root (neo một điểm), toạ độ theo pivot root
+            float CenterY(RectTransform r) => Mathf.Lerp(rr.yMin, rr.yMax, r.anchorMin.y) + r.anchoredPosition.y + (0.5f - r.pivot.y) * r.rect.height;
+
+            // đỉnh nút cao nhất: khung ×2 thở tới 1,1; không có ×2 thì nút thường phóng 1,3 (Run)
+            float plainH = p.plain.Rect.rect.height * (canX2 ? 1f : 1.3f);
+            float btnTop = canX2
+                ? CenterY(p.x2Wrap) + p.x2.Rect.anchoredPosition.y + p.x2.Rect.rect.height * 0.5f * 1.1f
+                : CenterY((RectTransform)p.plainGroup.transform) + plainH * 0.5f;
+            float need = btnTop + FitGap - (CenterY(p.extras) - p.extras.rect.height * 0.5f);
+            if (need <= 0) return;
+
+            var titleRt = p.title.rectTransform;
+            float room = rr.yMax - FitTopPad - (CenterY(titleRt) + titleRt.rect.height * 0.5f);
+            float up = Mathf.Clamp(need, 0, Mathf.Max(0, room));
+            if (up > 0)
+            {
+                var shift = new Vector2(0, up);
+                foreach (var r in new[]
+                         {
+                             titleRt, p.item, p.count.rectTransform, p.itemName.rectTransform, p.extrasTitle.rectTransform, p.extras,
+                             p.rays.rectTransform, p.rays2.rectTransform, p.halo.rectTransform, p.haloCore.rectTransform, p.flare.rectTransform,
+                             p.ring.rectTransform,
+                         })
+                    r.anchoredPosition += shift;
+            }
+
+            float rest = need - up;
+            if (rest <= 0) return;
+            var plainRt = (RectTransform)p.plainGroup.transform;
+            float plainBottom = CenterY(plainRt) - plainH * 0.5f;
+            float down = Mathf.Clamp(rest, 0, Mathf.Max(0, plainBottom - (rr.yMin + FitBottomPad)));
+            if (down <= 0) return;
+            p.x2Wrap.anchoredPosition -= new Vector2(0, down);
+            plainRt.anchoredPosition -= new Vector2(0, down);
+        }
+
         // ---------- dữ liệu ----------
 
         // quà chính (hình to) và các món kèm (hàng nhỏ): quà hôm nay trước, rồi quà thẻ, gói theo ngày
@@ -241,6 +289,7 @@ namespace PokiClash
             if (!canX2) p.plain.Rect.localScale = Vector3.one * 1.3f;
             CenterX2();
             FitGlow();
+            FitLayout(hasExtra, canX2);
 
             // trạng thái đầu
             itemHome = p.item.anchoredPosition;

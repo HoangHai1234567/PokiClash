@@ -1,0 +1,15 @@
+Magnific gpt-2-6, 9:16, 1k high (95 credit), project PokiWar. 2026-12-04, người dùng: "background blackjack ... đang rõ quá, nên làm đơn sắc và mờ đi chút như slotmachine".
+image 1 = ArtGen/Casino/dealer/d3/nen_leu_bai_1k.png (creation IfGU1hrtvE), image 2 = ArtGen/Islands/refs/world_style.png (jUhW3gWLD0).
+
+Image 1 is the current background of a card-game tent scene seen from the player's seat (portrait 9:16): green and cream vertical stripes on the tent wall, a red central tent pole and two red side poles, gold fringed valance swags, four round paper lanterns, bunting with four card-suit flags (spade, heart, diamond, club), stacked wooden treasure chests on the left, wooden barrels and a red-and-cream diamond-pattern crate on the right, the curved wooden rim of a green felt card table across the middle with a chip tray holding four chip stacks (red, yellow, blue, green) at its center, and green felt filling the lower part of the image. Image 2 is the drawing style reference.
+
+Redraw image 1 as the same vertical full-screen mobile game background, keeping EXACTLY the same layout and framing:
+- the wooden table rim and the chip tray stay at exactly the same place, size and curve (the top of the chip tray at about 41% of the image height from the top, the rim reaching the left and right edges at about 46%); the green felt below stays the same;
+- the chests on the left, the barrels and the diamond crate on the right stay the same places and sizes;
+- the three red poles, the valance swags, the four lanterns and the card-suit bunting stay at the top, same places.
+
+The ONE change: the tent wall is no longer striped. Paint the whole tent canvas (the wall behind everything, from the very top edge of the image down to the table rim, and the valance swags) in ONE single plain color: a soft muted sage green (lighter and less saturated than the green stripes of image 1). No stripes, no pattern, no folds drawn as dark lines, no spots, no decorations on the canvas: just the plain sage green with soft colored-pencil grain, reaching all the way to the top edge with no gap. Everything else keeps its own colors from image 1.
+
+Drawing technique exactly like image 2: hand-drawn on paper with a slightly wobbly dark brown ink outline, filled with colored pencil and wax crayon texture, one flat color per area (the pencil strokes are only texture), clean and pretty, not scribbly, not glossy digital painting.
+
+No people, no characters, no animals, no faces, no cards on the table. No text, no letters, no numbers, no logos, no UI. No cast shadows, no drop shadows, no dark gradients or vignette, no glowing halos or bloom around the lanterns (lanterns are simply flat bright yellow). Do not blur anything (the game blurs it later).

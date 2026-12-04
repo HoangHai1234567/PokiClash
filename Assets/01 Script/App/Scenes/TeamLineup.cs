@@ -53,6 +53,7 @@ namespace PokiClash
         }
 
         [SerializeField] Parts p;
+        [SerializeField] bool dark; // khung đội tông tối (DarkScreensMenu, 2026-12-04): chấm vị trí vàng, tên độ hiếm / bậc sao màu sáng
         [SerializeField] TeamPickerDialog pickerPrefab;
         // nút Tương khắc dưới chữ "Đội hình" ở góc trên trái khung (người dùng 2026-12-02: để ở khung đội, không để trong thẻ tướng / hộp
         // chi tiết; menu "PokiClash/Prefab/Hộp thoại và màn/Tương khắc: nút lên khung đội màn Tướng"); trống thì như cũ
@@ -341,7 +342,8 @@ namespace PokiClash
         void Focus()
         {
             int c = Center;
-            for (int i = 0; i < p.dots.Length; i++) p.dots[i].color = i == c ? Theme.Ink : Theme.Paper3;
+            for (int i = 0; i < p.dots.Length; i++)
+                p.dots[i].color = i == c ? (dark ? Theme.Hex("#ffd84a") : Theme.Ink) : (dark ? Theme.Hex("#5d5888") : Theme.Paper3);
             var id = ids[c];
             foreach (var st in p.stats) st.transform.parent.gameObject.SetActive(id != null);
             if (id == null)
@@ -356,8 +358,12 @@ namespace PokiClash
             var stats = HeroStats.Compute(d.Cfg, h, s.level, hp.star, false, Potential.Mods(s, d, h)); // như hộp chi tiết
             // tên · độ hiếm (màu sẫm của độ hiếm) · bậc sao (màu sẫm của bậc: Đồng, Bạc, Vàng, Kim Cương)
             int tier = StarTier.TierOf(d.Cfg, h, hp.star); // bậc theo dạng của tướng (2026-11-19)
-            string tierHex = ColorUtility.ToHtmlStringRGB(Color.Lerp(UiStars.TierColor(tier), Theme.Text, 0.4f));
-            p.focusName.text = $"{h.name} · {Theme.RarityRich(h.rarity)} · <color=#{tierHex}>{StarTier.Label(d.Cfg, h, hp.star)}</color>";
+            string tierHex = ColorUtility.ToHtmlStringRGB(dark ? Color.Lerp(UiStars.TierColor(tier), Color.white, 0.25f)
+                : Color.Lerp(UiStars.TierColor(tier), Theme.Text, 0.4f));
+            string rarity = dark // nền tối: màu độ hiếm sáng (RarityRich pha mực nâu, chìm trên chàm)
+                ? $"<color=#{ColorUtility.ToHtmlStringRGB(Color.Lerp(Theme.Of(h.rarity), Color.white, 0.2f))}>{Elements.RarityName(h.rarity)}</color>"
+                : Theme.RarityRich(h.rarity);
+            p.focusName.text = $"{h.name} · {rarity} · <color=#{tierHex}>{StarTier.Label(d.Cfg, h, hp.star)}</color>";
             double[] v = { stats.hp, stats.atk, stats.def };
             if (p.stats.Length == 4) Ui.DropLastCell(System.Array.ConvertAll(p.stats, x => (RectTransform)x.transform.parent)); // bỏ ô Tốc
             for (int i = 0; i < p.stats.Length && i < v.Length; i++) p.stats[i].text = NumFmt.Short(v[i]);

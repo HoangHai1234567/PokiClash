@@ -1,0 +1,109 @@
+{
+ "sheet": "home_lv1",
+ "W": 1536,
+ "H": 1024,
+ "items": [
+  {
+   "name": "home_b_mine_t4",
+   "src": "Home/home_b_mine_t4.png",
+   "crop": [
+    0,
+    0,
+    501,
+    903
+   ],
+   "dst": [
+    26,
+    26,
+    325,
+    585
+   ],
+   "scale": 0.6487025948103793
+  },
+  {
+   "name": "home_b_main_t4",
+   "src": "Home/home_b_main_t4.png",
+   "crop": [
+    0,
+    0,
+    500,
+    809
+   ],
+   "dst": [
+    385,
+    26,
+    324,
+    525
+   ],
+   "scale": 0.648
+  },
+  {
+   "name": "home_b_main_t3",
+   "src": "Home/home_b_main_t3.png",
+   "crop": [
+    0,
+    0,
+    470,
+    703
+   ],
+   "dst": [
+    743,
+    26,
+    305,
+    456
+   ],
+   "scale": 0.648936170212766
+  },
+  {
+   "name": "home_b_mine_t3",
+   "src": "Home/home_b_mine_t3.png",
+   "crop": [
+    0,
+    0,
+    476,
+    677
+   ],
+   "dst": [
+    1082,
+    26,
+    309,
+    439
+   ],
+   "scale": 0.6491596638655462
+  },
+  {
+   "name": "home_b_main_t2",
+   "src": "Home/home_b_main_t2.png",
+   "crop": [
+    0,
+    0,
+    465,
+    544
+   ],
+   "dst": [
+    26,
+    645,
+    302,
+    353
+   ],
+   "scale": 0.6494623655913978
+  },
+  {
+   "name": "home_b_mine_t2",
+   "src": "Home/home_b_mine_t2.png",
+   "crop": [
+    0,
+    0,
+    468,
+    501
+   ],
+   "dst": [
+    362,
+    645,
+    303,
+    325
+   ],
+   "scale": 0.6474358974358975
+  }
+ ]
+}

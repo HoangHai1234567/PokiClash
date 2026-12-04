@@ -80,15 +80,19 @@ namespace PokiClash
         float bodyW = 1, bodyA = 1, bodyX;
 
         // clip đi bộ của rig .atomik (màn Nhà: tướng đi lại; dạng chưa có clip này thì nơi gọi dùng dáng đứng)
+        // clip thắng / thua "win" / "lose" (WinLoseMotion, 2026-12-04): rig có thì phát thẳng, không có thì nơi gọi dùng dáng đứng + diễn bằng mã
         public const string Walk = "walk";
 
         static string ClipName(string c) =>
             c == StageView.Attack ? AolaActor.Attack : c == StageView.Skill ? AolaActor.Skill : c == StageView.Cast ? AolaActor.Cast :
             c == StageView.Hit ? AolaActor.Hit : c == AolaActor.Evolve ? AolaActor.Evolve :
-            c == AolaActor.Appear || c == AolaActor.Die || c == Walk ? c : AolaActor.Idle;
+            c == AolaActor.Appear || c == AolaActor.Die || c == Walk || c == WinLoseMotion.Win || c == WinLoseMotion.Lose ? c : AolaActor.Idle;
 
         // dạng có clip này không (clip tiến hóa: chỉ dạng .atomik có, HeroViewer phát trước khi đổi dạng)
         public bool HasClip(string clip) => actor.HasClip(ClipName(clip));
+
+        // lần tới Show đổi sang clip này thì trộn từ dáng đang hiện trong secs giây (AolaActor.BlendInto; đoạn kết trận)
+        public void BlendInto(string clip, float secs) => actor.BlendInto(ClipName(clip), secs);
 
         // aola: tên dạng cần hiện (HeroDef.Form theo sao). maxPx: cạnh RenderTexture tối đa (mặc định 1024; màn mở khoá tướng hiện tướng
         // to giữa màn thì 2048, đỡ nhoè)

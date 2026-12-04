@@ -18,6 +18,10 @@
 //   code còn 30% (người dùng 2026-11-20: "tỉ lệ không đúng và bị vỡ"; nét vỡ do atlas thu nhỏ nhiều: PetPart lấy mẫu nhiều điểm);
 // - đêm (chạng vạng sáng dần theo DayCycle): tướng sáng hơn cảnh đã nhuộm (sticker _Lift) và vầng sáng màu hệ thật nhạt sau lưng (aura,
 //   cộng sáng, cùng lớp với tướng nên khuất sau công trình như tướng).
+// - Bơi (màn Nhà gán Water; người dùng 2026-12-04: "khi kéo quân ra biển làm nó kiểu chìm nổi như đang bơi vào bờ"): chân ở nước (biển,
+//   hồ, ô nước) thì thân chìm SinkK chiều cao, phần dưới mặt nước bị cắt (RectMask2D của lớp "nuoc" chèn lúc chạy giữa gốc và thân),
+//   nhấp nhô, nghiêng lắc, bơi chậm hơn đi; vòng sóng ôm quanh (nửa sau vẽ sau thân, nửa trước vẽ trước thân), sóng loang để lại sau
+//   lưng; rơi xuống nước thì bắn nước, lên bờ thì rũ nước.
 using System;
 using PokiClash.Core;
 using PokiClash.UI;
@@ -113,6 +117,20 @@ namespace PokiClash
         Canvas rootCanvas;
 
         RectTransform Rt => (RectTransform)transform;
+
+        // bơi (chú thích đầu file): cảnh chủ cho biết điểm chân (localPosition trong lớp thú) ở nước không; null = không bơi (Trang trại)
+        public Func<Vector2, bool> Water;
+        const float SwimSpeed = 88, SinkK = 0.42f, RingLife = 1.15f;
+        float swim; // 0 trên bờ .. 1 đang bơi (chuyển mềm)
+        bool wet;
+        float rippleT, splashT = -1;
+        bool swimBuilt;
+        RectTransform swimRt;
+        RectMask2D swimMask;
+        Image collarB, collarF, splashImg;
+        readonly Image[] ringB = new Image[3], ringF = new Image[3];
+        readonly float[] ringAge = { -1, -1, -1 };
+        readonly Vector2[] ringAt = new Vector2[3];
 
         public void Bind(IFarmPetHost owner, HeroDef h)
         {
@@ -413,6 +431,7 @@ namespace PokiClash
             sx *= 1 + squash * 0.7f;
             float l = lift + extraLift;
             if (l > 1) sy *= 1.05f; // đang bay: dãn ra
+            float bodyY = SwimTick(dt, t, l, ref rot);
 
             if (RigOn)
             {
@@ -421,11 +440,11 @@ namespace PokiClash
             }
             faceShown = RigOn ? face : Mathf.MoveTowards(faceShown, face, dt * 10); // rig: quay mặt ngay, không bóp dẹt qua 0
             p.flip.localScale = new Vector3(faceShown, 1, 1);
-            p.body.anchoredPosition = new Vector2(0, l);
+            p.body.anchoredPosition = new Vector2(0, bodyY);
             p.body.localScale = new Vector3(sx, sy, 1);
             p.body.localEulerAngles = new Vector3(0, 0, rot);
-            // bóng co theo độ cao nhảy; rig chạy thì loang / co thêm theo thân (AolaSticker.TrackBody, 2026-12-02)
-            float shadow = Mathf.Clamp01(1 - l / 160) * (RigOn ? sticker.ShadowW : 1);
+            // bóng co theo độ cao nhảy; rig chạy thì loang / co thêm theo thân (AolaSticker.TrackBody, 2026-12-02); dưới nước không có bóng
+            float shadow = Mathf.Clamp01(1 - l / 160) * (RigOn ? sticker.ShadowW : 1) * (1 - swim);
             p.shadow.rectTransform.localScale = new Vector3(shadow * sizeK * (State == Mode.Sleep ? 1.25f : 1), shadow * sizeK, 1);
 
             // cảm xúc nổi trên đầu
@@ -531,7 +550,7 @@ namespace PokiClash
             float hopH = !rigWalk ? HopHeight : hasWalk ? 0 : 6;
             lift = Mathf.Sin(Mathf.Clamp01(hopT) * Mathf.PI) * hopH;
             var d = walkTo - pos;
-            float step = WalkSpeed * dt;
+            float step = Mathf.Lerp(WalkSpeed, SwimSpeed, swim) * dt; // bơi chậm hơn đi
             if (d.magnitude <= step) pos = walkTo;
             else pos += d.normalized * step;
             Rt.localPosition = pos;
@@ -547,8 +566,190 @@ namespace PokiClash
                 }
                 hopT = 0;
                 Look(walkTo.x - pos.x);
-                if (Random.value < 0.3f) scene.Fx(scene.Prop(FarmProp.Dust), new Color(1, 1, 1, 0.7f), pos + new Vector2(-face * 20, 4), new Vector2(-face * 30, 20), 0, 0.5f, 26, 40);
+                if (swim < 0.1f && Random.value < 0.3f) scene.Fx(scene.Prop(FarmProp.Dust), new Color(1, 1, 1, 0.7f), pos + new Vector2(-face * 20, 4), new Vector2(-face * 30, 20), 0, 0.5f, 26, 40);
             }
+        }
+
+        // ---------- bơi ----------
+
+        // độ cao thân trong khung này (l: độ nhấc trên bờ); ở nước thì chìm, nhấp nhô, nghiêng lắc, vòng sóng, sóng loang
+        float SwimTick(float dt, float t, float l, ref float rot)
+        {
+            bool look = Water != null && (State == Mode.Walk || State == Mode.Roam);
+            bool inWater = look && Water(pos);
+            if (inWater && !swimBuilt) BuildSwim();
+            if (inWater != wet)
+            {
+                wet = inWater;
+                if (inWater) SplashIn();
+                else if (swim > 0.3f) ShakeOff();
+            }
+            swim = Mathf.MoveTowards(swim, inWater ? 1 : 0, dt * (inWater ? 3.2f : 2.4f));
+            if (!swimBuilt) return l;
+            bool on = swim > 0.001f;
+            if (swimMask.enabled != on) swimMask.enabled = on;
+            float w = H * 0.62f; // bề ngang vòng sóng ôm thân
+            float y = l;
+            if (on)
+            {
+                float bob = Mathf.Sin(t * 3.1f + phase * 6) * 5f * sizeK;
+                y = Mathf.Lerp(l, bob - TopH * SinkK, swim);
+                rot += swim * Mathf.Sin(t * 2.2f + phase * 4) * 5f;
+                // vòng sóng ôm thân: phập phồng nhẹ theo nhịp nhấp nhô
+                float k = 1 + 0.06f * Mathf.Sin(t * 3.1f + phase * 6 + 1.2f);
+                Ring(collarB, collarF, Vector2.zero, w * k, 0.9f * swim);
+                // sóng loang để lại sau lưng: đang bơi thì cứ ~0,5 giây một vòng, đứng yên thì thưa hơn
+                if (inWater && (rippleT -= dt) <= 0)
+                {
+                    rippleT = State == Mode.Walk ? 0.5f : 1.1f;
+                    int i = Array.IndexOf(ringAge, -1f);
+                    if (i < 0) i = 0;
+                    ringAge[i] = 0;
+                    ringAt[i] = pos;
+                }
+            }
+            else Ring(collarB, collarF, Vector2.zero, w, 0);
+            for (int i = 0; i < ringAge.Length; i++)
+            {
+                if (ringAge[i] < 0) continue;
+                ringAge[i] += dt;
+                float a = ringAge[i] / RingLife;
+                if (a >= 1)
+                {
+                    ringAge[i] = -1;
+                    Ring(ringB[i], ringF[i], Vector2.zero, 0, 0);
+                    continue;
+                }
+                // nở ra từ vòng ôm thân, mờ dần; đứng yên ở chỗ sinh ra (con đi tiếp thì vòng ở lại sau lưng)
+                Ring(ringB[i], ringF[i], ringAt[i] - pos, w * Mathf.Lerp(1f, 2.1f, 1 - (1 - a) * (1 - a)), 0.7f * (1 - a));
+            }
+            // bắn nước lúc rơi xuống: tia nước nảy to rồi mờ
+            if (splashT >= 0 && splashImg)
+            {
+                splashT += dt;
+                float a = splashT / 0.55f;
+                if (a >= 1)
+                {
+                    splashT = -1;
+                    splashImg.gameObject.SetActive(false);
+                }
+                else
+                {
+                    float s = a < 0.3f ? Mathf.Lerp(0.3f, 1.15f, a / 0.3f) : Mathf.Lerp(1.15f, 1.3f, (a - 0.3f) / 0.7f);
+                    splashImg.rectTransform.localScale = new Vector3(s, s, 1);
+                    var c = splashImg.color;
+                    c.a = a < 0.45f ? 1 : 1 - (a - 0.45f) / 0.55f;
+                    splashImg.color = c;
+                }
+            }
+            return y;
+        }
+
+        // một vòng sóng hai nửa (nửa sau vẽ sau thân, nửa trước vẽ trước thân) tâm at (so với chân), rộng w, độ đục a (0 = tắt)
+        static void Ring(Image back, Image front, Vector2 at, float w, float a)
+        {
+            RingHalf(back, at, w, a);
+            RingHalf(front, at, w, a);
+        }
+
+        static void RingHalf(Image im, Vector2 at, float w, float a)
+        {
+            if (!im) return;
+            bool on = a > 0.01f && w > 1;
+            if (im.gameObject.activeSelf != on) im.gameObject.SetActive(on);
+            if (!on) return;
+            var rt = im.rectTransform;
+            rt.anchoredPosition = at;
+            rt.sizeDelta = new Vector2(w, w * 0.44f);
+            im.color = new Color(1, 1, 1, a);
+        }
+
+        // chèn lớp cắt "nuoc" giữa gốc và thân (mặt nạ cắt mọi thứ dưới đường chân khi bơi), dựng các ảnh sóng; một lần, lúc chạm nước lần đầu
+        void BuildSwim()
+        {
+            swimBuilt = true;
+            var root = Rt;
+            swimRt = new GameObject("nuoc", typeof(RectTransform)).GetComponent<RectTransform>();
+            swimRt.SetParent(root, false);
+            swimRt.anchorMin = swimRt.anchorMax = swimRt.pivot = new Vector2(0.5f, 0);
+            swimRt.anchoredPosition = Vector2.zero;
+            swimRt.sizeDelta = new Vector2(2400, 2400); // đáy khung là đường chân: mặt nạ chỉ cắt phía dưới
+            swimRt.SetSiblingIndex(p.body.GetSiblingIndex());
+            // thân neo đáy giữa gốc (0,5; 0), lớp cắt cũng neo đáy giữa gốc nên giữ nguyên toạ độ neo khi đổi cha
+            p.body.SetParent(swimRt, false);
+            swimMask = swimRt.gameObject.AddComponent<RectMask2D>();
+            swimMask.enabled = false;
+            var ring = App.Art ? App.Art.Get("anim_vong") : null;
+            collarB = Half(ring, false);
+            collarF = Half(ring, true);
+            for (int i = 0; i < ringB.Length; i++)
+            {
+                ringB[i] = Half(ring, false);
+                ringF[i] = Half(ring, true);
+            }
+            var foam = App.Art ? App.Art.Get("anim_foam") : null;
+            if (foam)
+            {
+                splashImg = new GameObject("te_nuoc", typeof(RectTransform)).AddComponent<Image>();
+                var rt = splashImg.rectTransform;
+                rt.SetParent(root, false);
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0);
+                rt.pivot = new Vector2(0.5f, 0.15f);
+                rt.anchoredPosition = Vector2.zero;
+                float sw = H * 0.9f;
+                rt.sizeDelta = new Vector2(sw, sw * foam.rect.height / Mathf.Max(1, foam.rect.width));
+                Theme.SetSprite(splashImg, foam);
+                splashImg.raycastTarget = false;
+                rt.SetSiblingIndex(swimRt.GetSiblingIndex() + 1);
+                splashImg.gameObject.SetActive(false);
+            }
+        }
+
+        // nửa vòng sóng (ảnh anim_vong cắt nửa bằng Filled dọc): nửa sau (trên) đặt ngay trước lớp cắt, nửa trước (dưới) ngay sau lớp cắt
+        Image Half(Sprite s, bool front)
+        {
+            if (!s) return null;
+            var im = new GameObject(front ? "song_truoc" : "song_sau", typeof(RectTransform)).AddComponent<Image>();
+            var rt = im.rectTransform;
+            rt.SetParent(Rt, false);
+            rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            Theme.SetSprite(im, s);
+            im.type = Image.Type.Filled;
+            im.fillMethod = Image.FillMethod.Vertical;
+            im.fillOrigin = front ? (int)Image.OriginVertical.Bottom : (int)Image.OriginVertical.Top;
+            im.fillAmount = 0.5f;
+            im.raycastTarget = false;
+            int at = swimRt.GetSiblingIndex();
+            rt.SetSiblingIndex(front ? at + 1 : at);
+            im.gameObject.SetActive(false);
+            return im;
+        }
+
+        // rơi xuống nước: tiếng tõm, tia nước, giọt bắn
+        void SplashIn()
+        {
+            App.Audio.Play("splash", 0.55f);
+            rippleT = 0;
+            if (splashImg)
+            {
+                splashT = 0;
+                splashImg.gameObject.SetActive(true);
+                splashImg.color = Color.white;
+                splashImg.rectTransform.localScale = Vector3.one * 0.3f;
+            }
+            var drop = scene.Prop(FarmProp.Drop);
+            for (int i = 0; i < 6; i++)
+                scene.Fx(drop, Color.white, pos + new Vector2(Random.Range(-30f, 30f), 14), new Vector2(Random.Range(-140f, 140f), Random.Range(220f, 340f)), 760, 0.75f, 26, 16, Random.Range(-90f, 90f));
+        }
+
+        // lên bờ: nảy nhẹ, rũ nước
+        void ShakeOff()
+        {
+            Kick(0.22f);
+            var drop = scene.Prop(FarmProp.Drop);
+            for (int i = 0; i < 4; i++)
+                scene.Fx(drop, Color.white, pos + new Vector2(Random.Range(-26f, 26f), TopH * Random.Range(0.3f, 0.7f)), new Vector2(Random.Range(-160f, 160f), Random.Range(80f, 180f)), 700, 0.6f, 20, 12);
         }
 
         // cử động làm việc theo loại chỗ; nhịp một vòng ~1 giây

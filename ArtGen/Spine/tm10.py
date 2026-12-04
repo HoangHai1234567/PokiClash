@@ -533,6 +533,8 @@ def rig(k):
              HL.clip_trung_don(info), HL.clip_chet(info), HL.clip_aura(info)]
     tiB, b0, vis, hB = merge_next(sk, pc, k, info)
     clips.append(clip_evolve(info, b0, vis, sk))
+    import hai_long_tt                      # clip thắng / thua (thang_thua/DAC_TA.md, 2026-12-04), tính trên rig dạng này
+    clips += hai_long_tt.them_vao_rig(sk, info, clips, height_of(info) if lai_meta is None else round(lai_meta["height_rig"] + 60.0, 2))
     # bỏ khoá của xương / slot không có (hàm clip của hai_long viết cho 5 đầu)
     slot_names = {s["name"] for s in sk.slots}
     for c in clips:

@@ -16,7 +16,9 @@ DEALER = os.path.join(PROJECT, "Assets", "03 Art", "Casino", "Dealer")
 os.makedirs(LEU, exist_ok=True)
 
 BAN_TOP = 680   # trên hàng này lớp bàn trong suốt hết (mép thanh gỗ cao nhất 684 − 3)
-Image.open(os.path.join(HERE, "nen_leu_xoay.jpg")).convert("RGB").save(os.path.join(LEU, "rl_nen.jpg"), quality=92)
+# nền bản 2 (2026-12-04: vải lều một màu, mờ nhẹ; ../lam_mo_nen.py rl); chưa có thì nền cũ
+v2 = os.path.join(HERE, "nen_v2", "nen_2k_mo.jpg")
+Image.open(v2 if os.path.exists(v2) else os.path.join(HERE, "nen_leu_xoay.jpg")).convert("RGB").save(os.path.join(LEU, "rl_nen.jpg"), quality=92)
 ban = Image.open(os.path.join(HERE, "ban_leu_xoay.png")).convert("RGBA")
 ban.crop((0, BAN_TOP, ban.width, ban.height)).save(os.path.join(LEU, "rl_ban.png"))
 for n in ("rl_chao.png", "rl_vanh_truoc.png", "rl_mam.png", "rl_truc.png", "rl_bi.png"):

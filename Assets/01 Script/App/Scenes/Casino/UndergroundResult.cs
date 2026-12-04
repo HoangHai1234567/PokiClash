@@ -24,11 +24,11 @@ namespace PokiClash
             if (win) s.stats.wins++;
             var r = Underground.Finish(s, d, ug.tier, win, now, new Rng(Rng.RandomSeed()));
             App.Save.Save();
-            App.Audio.Play(win ? "win" : "lose");
-            Haptics.Play(win ? Haptic.Win : Haptic.Lose);
+            // tiếng và rung thắng / thua do đoạn kết trên sân lo (BattleOutro, chạy trước hộp này)
             var t = d.Cfg.casino.underground.tiers[ug.tier];
             var m = App.Modals.Open(resultPrefab, mandatory: true);
             m.Show(win, Loc.F("Hầm đấu · {0}: {1}", t.Name, stage.name), 38, Loc.F("{0} hiệp · gây {1} sát thương", b.round, b.dmgDealt[0]));
+            m.Team(team, win);
             if (win)
             {
                 if (r.balls > 0) m.Reward().Item(Icon("ball"), $"×{r.balls}", Loc.T("Bi"), Rarity.Common).Tag(r.first ? Loc.T("Lần đầu") : Loc.T("Thắng lại"), Theme.Yellow);

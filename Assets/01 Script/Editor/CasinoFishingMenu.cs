@@ -311,31 +311,11 @@ namespace PokiClash.EditorTools
             At(hint.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -SceneRoot.BarHeight - 104), new Vector2(980, 60), new Vector2(0.5f, 1));
             if (outline) hint.fontSharedMaterial = outline;
 
-            // dưới (kiểu Critters): nút to giữa đáy; trái Sổ Cá + Bán cá; phải Mua mồi
-            var act = HomeSceneMenu.Button(assets, panel, "nut_cau", Loc.T("Câu"), BtnColor.Green, new Vector2(440, 160));
-            At((RectTransform)act.transform, new Vector2(0.5f, 0), new Vector2(0, 36), new Vector2(440, 160), new Vector2(0.5f, 0));
-            act.ClickSound = ""; // tiếng theo bước (FishingPanel)
-            var actTap = act.gameObject.AddComponent<HoldArea>(); // bắt lúc nhấn xuống cho đúng nhịp
-            if (act.Label)
-            {
-                act.Label.enableAutoSizing = true;
-                act.Label.fontSizeMin = 36;
-                act.Label.fontSizeMax = 64;
-                act.Label.fontSize = 64;
-            }
-            var dexBtn = HomeSceneMenu.Button(assets, panel, "so_ca", Loc.T("Sổ Cá"), BtnColor.Paper, new Vector2(270, 110));
-            At((RectTransform)dexBtn.transform, new Vector2(0, 0), new Vector2(24, 40), new Vector2(270, 110), new Vector2(0, 0));
-            var sellBtn = HomeSceneMenu.Button(assets, panel, "ban_ca", Loc.T("Bán cá"), BtnColor.Yellow, new Vector2(270, 110));
-            At((RectTransform)sellBtn.transform, new Vector2(0, 0), new Vector2(24, 164), new Vector2(270, 110), new Vector2(0, 0));
-            var baitBtn = HomeSceneMenu.Button(assets, panel, "mua_moi", Loc.T("Mua mồi"), BtnColor.Green, new Vector2(270, 110));
-            At((RectTransform)baitBtn.transform, new Vector2(1, 0), new Vector2(-24, 40), new Vector2(270, 110), new Vector2(1, 0));
-            foreach (var b in new[] { dexBtn, sellBtn, baitBtn })
-                if (b.Label)
-                {
-                    b.Label.enableAutoSizing = true;
-                    b.Label.fontSizeMin = 18;
-                    b.Label.fontSizeMax = 30;
-                }
+            // dưới, bản 2 (người dùng 2026-12-04: "thiết kế lại bộ UI ở dưới nữa, xấu quá"): học Critters + cửa hàng bản 3, ít chữ (icon + số).
+            // Giữa: nút CÂU xanh lá to (tấm nut_gia tô Lime) có icon phao + chip số mồi còn lại ở góc. Hai bên: ô kem viền mực chân tối
+            // (o_tron_nut) cùng một hàng đáy: Sổ Cá (icon sách, chân "2/30"), Mồi (icon hộp mồi, chân giá bi, nhãn "+5"). Giỏ cá (icon giỏ,
+            // chân giá bán) đứng trên Sổ Cá, chỉ hiện khi giỏ có cá, icon thở nhẹ. Icon: ArtGen/Casino/ben_cau/ca_v2 (cat_icon.py).
+            var barUi = BuildBar(panel, out var act, out var actTap, out var dexBtn, out var sellBtn, out var baitBtn);
 
             // thanh kéo (Critters: tấm tím ở phần ba dưới): hàng nhịp + đồng hồ, thanh ngang có vùng vàng và kim, dòng gợi ý
             var rp = Img(panel, "keo", Sketch.PanelThin, new Color(0.29f, 0.18f, 0.47f, 0.94f), false, true);
@@ -504,6 +484,7 @@ namespace PokiClash.EditorTools
                 rig = AssetDatabase.LoadAssetAtPath<TextAsset>(RigPath), water = AssetDatabase.LoadAssetAtPath<TextAsset>(WaterCpuPath),
             };
             fp.Setup(sceneUi, act, actTap, reelUi, bait, dexBtn, sellBtn, baitBtn, resUi, dex.gameObject, dHead, cells, close);
+            fp.SetupBar(barUi);
             fp.SetupFx(new FishingPanel.HitFx
             {
                 root = fxRoot, glow = fxGlow, ring = fxRing, rays = fxRays, bobGlow = bobGlow, sparks = fxSparks, rating = fxRating,
@@ -512,6 +493,140 @@ namespace PokiClash.EditorTools
                 .Where(x => x).OrderBy(x => x.name).ToArray());
             panel.gameObject.SetActive(false);
             return fp;
+        }
+
+        // ---------- thanh đáy bản 2 ----------
+
+        const string IconDir = "Assets/03 Art/Icons/";
+        static readonly Vector2 TileSize = new Vector2(172, 196);
+        const float BarY = 34, BarSide = 30;
+
+        static Sprite Ico(string n)
+        {
+            var s = AssetDatabase.LoadAssetAtPath<Sprite>(IconDir + n + ".png");
+            if (!s) Debug.LogError("[Bến câu] Thiếu icon " + IconDir + n + ".png (ArtGen/Casino/ben_cau/ca_v2/cat_icon.py)");
+            return s;
+        }
+
+        // viên tối chứa [icon nhỏ] + chữ, bề ngang theo chữ (HorizontalLayoutGroup điều khiển bề rộng con theo chữ)
+        static TextMeshProUGUI IconRow(Transform parent, string name, Sprite icon, float iconSize, float font, out Image iconImg)
+        {
+            var row = N(parent, name, typeof(HorizontalLayoutGroup));
+            var hl = row.GetComponent<HorizontalLayoutGroup>();
+            hl.spacing = 4;
+            hl.childAlignment = TextAnchor.MiddleCenter;
+            hl.childControlWidth = true;
+            hl.childControlHeight = false;
+            hl.childForceExpandWidth = hl.childForceExpandHeight = false;
+            iconImg = Img(row, "icon", icon, Color.white);
+            iconImg.preserveAspect = true;
+            iconImg.rectTransform.sizeDelta = new Vector2(iconSize, iconSize);
+            var le = iconImg.gameObject.AddComponent<LayoutElement>();
+            le.preferredWidth = le.minWidth = iconSize;
+            le.preferredHeight = iconSize;
+            if (!icon) iconImg.gameObject.SetActive(false);
+            var t = ShopPageMenu.KitLabel(row, font);
+            t.enableAutoSizing = false;   // bề rộng theo chữ: cỡ cố định
+            t.fontSize = font;
+            t.color = Color.white;
+            t.rectTransform.sizeDelta = new Vector2(10, font * 1.3f);
+            var (outlined, _) = ShopPageMenu.KitLabelMats();
+            if (outlined) t.fontSharedMaterial = outlined;
+            return t;
+        }
+
+        // ô kem viền mực có chân tối (o_tron_nut của cửa hàng bản 3, viền 9 mảnh thu nửa): icon to ở phần kem, số ở chân. Chữ chân là Label
+        // của SketchButton (Tuỳ chỉnh: SketchButton không đổi màu chữ theo vai trò).
+        static SketchButton Tile(Transform parent, string name, Sprite icon, Vector2 anchor, Vector2 pos, Sprite footIcon, out Image iconImg)
+        {
+            var spr = ShopPageMenu.V3Sprite("o_tron_nut", ShopPageMenu.TileBorder);
+            var bg = Img(parent, name, spr, Theme.CardFill, true, true);
+            bg.pixelsPerUnitMultiplier = 2;
+            At(bg.rectTransform, anchor, pos, TileSize, anchor);
+            iconImg = Img(bg.transform, "icon", icon, Color.white);
+            iconImg.preserveAspect = true;
+            iconImg.raycastTarget = false;
+            At(iconImg.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -8), new Vector2(150, 132), new Vector2(0.5f, 1));
+            var foot = IconRow(bg.transform, "chan", footIcon, 38, 36, out _);
+            var fr = (RectTransform)foot.transform.parent;
+            fr.anchorMin = new Vector2(0, 0);
+            fr.anchorMax = new Vector2(1, 0);
+            fr.pivot = new Vector2(0.5f, 0);
+            fr.anchoredPosition = new Vector2(0, 4);
+            fr.sizeDelta = new Vector2(-16, 46);
+            var b = bg.gameObject.AddComponent<SketchButton>();
+            var (outlined, plain) = ShopPageMenu.KitLabelMats();
+            b.Setup(bg, foot, false, spr, spr, outlined, plain);
+            b.SetColor(Theme.CardFill);
+            return b;
+        }
+
+        static FishingPanel.BarUi BuildBar(RectTransform panel, out SketchButton act, out HoldArea actTap, out SketchButton dexBtn,
+            out SketchButton sellBtn, out SketchButton baitBtn)
+        {
+            var bar = new FishingPanel.BarUi();
+            var (outlined, plain) = ShopPageMenu.KitLabelMats();
+            var ball = Ico("icon_ball");
+
+            // nút CÂU: tấm nút giá bản 3 (mặt sáng + môi tối, viền mực) tô xanh lá; icon phao bên trái chữ
+            var btnSpr = ShopPageMenu.V3Sprite("nut_gia", ShopPageMenu.BtnBorder);
+            var ai = Img(panel, "nut_cau", btnSpr, ShopHue.Lime, true, true);
+            At(ai.rectTransform, new Vector2(0.5f, 0), new Vector2(0, BarY), new Vector2(470, TileSize.y), new Vector2(0.5f, 0));
+            var bob = Img(ai.transform, "icon", Ico("icon_cau_phao"), Color.white);
+            bob.preserveAspect = true;
+            bob.raycastTarget = false;
+            At(bob.rectTransform, new Vector2(0, 0.5f), new Vector2(26, 8), new Vector2(124, 124), new Vector2(0, 0.5f));
+            bob.gameObject.AddComponent<Breathe>().amount = 0.05f;
+            var label = ShopPageMenu.KitLabel(ai.transform, 78);
+            label.fontSizeMin = 30;
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.offsetMin = new Vector2(150, 30);   // chừa icon trái, môi tối dưới
+            label.rectTransform.offsetMax = new Vector2(-24, -14);
+            act = ai.gameObject.AddComponent<SketchButton>();
+            act.Setup(ai, label, false, btnSpr, ShopPageMenu.V3Sprite("nut_gia_an", ShopPageMenu.BtnBorder), outlined, plain);
+            act.SetRole(BtnColor.Green);
+            act.SetColor(ShopHue.Lime);
+            act.SetText(Loc.T("Câu"));
+            act.ClickSound = ""; // tiếng theo bước (FishingPanel)
+            actTap = ai.gameObject.AddComponent<HoldArea>(); // bắt lúc nhấn xuống cho đúng nhịp
+
+            // chip số mồi còn lại (miễn phí + đã mua) ở góc phải trên nút CÂU: viên xanh thẫm, icon hộp mồi + "×N"
+            var chip = Img(ai.transform, "so_moi", ShopPageMenu.V3Sprite("vien", ShopPageMenu.PillBorder), ShopPageMenu.Navy, false, true);
+            At(chip.rectTransform, new Vector2(1, 1), new Vector2(16, 26), new Vector2(150, 62), new Vector2(1, 1));
+            chip.raycastTarget = false;
+            var left = IconRow(chip.transform, "hang", Ico("icon_cau_moi"), 50, 36, out _);
+            Fill((RectTransform)left.transform.parent);
+            bar.baitChip = chip.rectTransform;
+            bar.baitLeft = left;
+
+            // Sổ Cá (trái) và Mồi (phải) cùng hàng đáy với nút CÂU
+            dexBtn = Tile(panel, "so_ca", Ico("icon_cau_so_ca"), new Vector2(0, 0), new Vector2(BarSide, BarY), null, out _);
+            dexBtn.SetText("0/30");
+            baitBtn = Tile(panel, "mua_moi", Ico("icon_cau_moi"), new Vector2(1, 0), new Vector2(-BarSide, BarY), ball, out var baitIcon);
+            baitBtn.SetText("60");
+            var br = baitIcon.gameObject.AddComponent<Breathe>();
+            br.amount = 0.1f;
+            br.enabled = false;   // thở khi hết mồi (FishingPanel)
+            bar.baitBreath = br;
+            // nhãn "+5" xanh lá ở góc phải trên ô Mồi
+            var tag = Img(baitBtn.transform, "goi", ShopPageMenu.V3Sprite("vien", ShopPageMenu.PillBorder), ShopHue.Lime, false, true);
+            At(tag.rectTransform, new Vector2(1, 1), new Vector2(18, 18), new Vector2(96, 58), new Vector2(1, 1));
+            tag.raycastTarget = false;
+            var pack = IconRow(tag.transform, "hang", null, 0, 38, out _);
+            Fill((RectTransform)pack.transform.parent);
+            pack.text = "+5";
+            bar.pack = pack;
+
+            // Giỏ cá: trên Sổ Cá, chỉ hiện khi giỏ có cá; icon thở nhẹ mời bán
+            sellBtn = Tile(panel, "ban_ca", Ico("icon_cau_gio"), new Vector2(0, 0), new Vector2(BarSide, BarY + TileSize.y + 22), ball, out var sellIcon);
+            sellBtn.SetText("0");
+            var sb = sellIcon.gameObject.AddComponent<Breathe>();
+            sb.amount = 0.07f;
+            sb.phase = 0.4f;
+            bar.sellRoot = sellBtn.gameObject;
+            sellBtn.gameObject.SetActive(false);
+            return bar;
         }
 
         static void MakeScene()

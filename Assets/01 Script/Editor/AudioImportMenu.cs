@@ -64,6 +64,10 @@ namespace PokiClash.EditorTools
             ("mucBoing", "casino_muc_boing.mp3"),
             // mùa Noel (gen Magnific 2026-11-27, ArtGen/Sfx/noel): chuông xe tuần lộc lúc ông già Noel bay ngang sảnh (SantaFlyby)
             ("noelBells", "noel_chuong_xe.mp3"),
+            // kết trận thắng / thua (gen Magnific 2026-12-04, ArtGen/Sfx/ket_tran/dua_vao_unity.py; BattleOutro): kèn thắng, nhạc thua, chữ THẮNG đập,
+            // chữ THUA rơi chạm đất, pháo giấy
+            ("battleWin", "ket_thang.ogg"), ("battleLose", "ket_thua.ogg"), ("outroWinSlam", "ket_chu_dap.ogg"),
+            ("outroLoseThud", "ket_chu_roi.ogg"), ("confetti", "ket_phao_giay.ogg"),
         };
 
         // khoá nhạc (AudioService.MusicFor, SceneRoot.Music) → Assets/03 Art/Audio/Music/bgm_<khoá>.mp3

@@ -22,9 +22,10 @@ import atomik_dang as A  # noqa: E402
 
 ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 RES = os.path.join(ROOT, "Assets", "03 Art", "Heroes", "Resources")
-RA = os.path.join(HERE, "inbox", "golem_lua_non", "rig")
+# GL_RA / GL_RA_B: thư mục rig dạng 1 / dạng 2 khác inbox (vd. clip thắng / thua: thang_thua/dung/nham_than_1, nham_than_2)
+RA = os.environ.get("GL_RA") or os.path.join(HERE, "inbox", "golem_lua_non", "rig")
 SRC_A = os.path.join(RA, "golem_lua_non.atomik")
-SRC_B = os.path.join(HERE, "inbox", "golem_lua_1", "rig", "golem_lua_1.atomik")
+SRC_B = os.path.join(os.environ.get("GL_RA_B") or os.path.join(HERE, "inbox", "golem_lua_1", "rig"), "golem_lua_1.atomik")
 SIZE_A, SIZE_B = 0.92, 1.1                       # cỡ dạng 1, 2 trong heroes.json (khối nham_than)
 
 

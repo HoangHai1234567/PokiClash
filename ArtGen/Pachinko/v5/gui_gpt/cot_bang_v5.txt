@@ -1,0 +1,18 @@
+IMAGES (attached in this order; open each from its path):
+image 1 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\bang_so_cu.png: our score board sign (1024x267, on white). Look at its two short END POSTS at the far left and far right: teal-painted wooden posts with vertical plank lines, brass bands with three small rivets, dark-brown wobbly ink outline, crayon grain. This is the exact look to copy.
+image 2 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\dinh_tu_hien_tai.png: the top of our ship-themed pinball cabinet today, on a light-blue sky: the sign floats above the cabinet's teal arch and does not touch it, which looks wrong.
+image 3 = C:\Atomik\PokiWar\ArtGen\Pachinko\v5\refs\than_may_hien_tai.png: the whole cabinet sprite, for colours and pen.
+
+SAVE: save it as a PNG to C:\Atomik\PokiWar\ArtGen\Pachinko\tai_ve\hai_trinh\v5\cot_bang_v5.png
+If a file with that name already exists, save as cot_bang_v5_2.png, cot_bang_v5_3.png ... in the same folder. Do not edit, move or delete any other file.
+
+TASK: draw ONE long vertical support POLE that the game will put under each end of the sign of image 2, from the end post of the sign down to behind the arch, so the sign stands on two poles. The pole continues the end post of image 1 downward:
+- a straight vertical wooden pole, teal painted like the end posts of image 1 (same teal, same vertical plank lines and crayon grain), 120 px wide and 960 px tall, centred in the canvas (x 452..572, y 32..992);
+- brass bands across it like the bands of image 1 (warm gold, thin brown ink lines, three small rivets each), one every 190 px, the first one 120 px from the top;
+- both ends are cut straight and plain (no caps, no feet, no tips): the top end hides behind the sign and the bottom end hides behind the arch;
+- dark-brown wobbly ink outline about 7 px on both long sides.
+Nothing else: no rope, no flag, no lantern, no bracket, no background objects. Everything outside the pole is perfectly flat solid MAGENTA #FF00FF (no texture); never use magenta inside the pole.
+
+STYLE (very important): exactly the hand-drawn style of the reference art: wobbly dark-brown ink outline, coloured-pencil hatching and wax-crayon grain clearly visible inside every filled area, one flat colour per area, slightly rough paper feel, chunky cute shapes. Not vector, not glossy, not a 3D render. No drop shadows, no cast shadows, no shadow under anything, no gradients, no glow, no white highlight streaks or shine spots. NO TEXT, no letters, no numbers anywhere.
+
+CANVAS: square 1024x1024, the pole standing straight up in the middle.

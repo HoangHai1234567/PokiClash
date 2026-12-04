@@ -25,6 +25,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 HERE = os.path.dirname(os.path.abspath(__file__))
 RIG = os.path.join(HERE, "inbox", "dat_nung_non", "rig")
 SIZE_A, SIZE_B = 0.85, 0.95                        # cỡ trong heroes.json: dạng 1, dạng 2 (quai/doi_dat_nung.py CO_NON, CO_LON)
+SRC_B = None                                       # rig dạng 2 để gộp (None: bản dựng lại inbox/dat_nung_1/rig_moi, không có thì bản trong game); dat_nung_tt.py đặt
 
 
 def th():
@@ -34,9 +35,9 @@ def th():
     sys.path.insert(0, os.path.join(HERE, "mo_xe"))
     import atomik_dang as A
     src_a = os.path.join(RIG, "dat_nung_non.atomik")
-    src_b = os.path.join(HERE, "inbox", "dat_nung_1", "rig_moi", "dat_nung_1.atomik")
-    if not os.path.exists(src_b):                  # máy chưa dựng lại rig dạng 2: lấy bản đang ở trong game (chỉ đọc)
-        src_b = os.path.normpath(os.path.join(HERE, "..", "..", "Assets", "03 Art", "Heroes", "Resources", "dat_nung_1", "dat_nung_1.atomik"))
+    src_b = SRC_B or os.path.join(HERE, "inbox", "dat_nung_1", "rig_moi", "dat_nung_1.atomik")
+    if not os.path.exists(src_b):                  # máy chưa dựng lại rig dạng 2: lấy bản đang ở trong game (chỉ đọc; gói tải sau ở Forms/)
+        src_b = os.path.normpath(os.path.join(HERE, "..", "..", "Assets", "03 Art", "Heroes", "Forms", "dat_nung_1", "dat_nung_1.atomik"))
     J, img, ver = A.load(src_a)
     JB, imgB, _ = A.load(src_b)
     an_A = {i for i, s in enumerate(J["slots"]) if s.get("fade", 0) >= 1}

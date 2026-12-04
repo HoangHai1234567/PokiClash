@@ -585,6 +585,103 @@ def lam_clip(sk, info, cao=760.0):
             nham(P)
         dam(P, float(np.clip(1.0 - (t - (D_DIE - TAN)) / (TAN - 0.05), 0.0, 1.0)))
 
+    # ------------------------------------------------ win / lose (2026-12-04, ArtGen/Spine/thang_thua/DAC_TA.md; dựng + ghép: thu_da_tt.py)
+    # win  = (Claude) GIƠ KHỐI PHA LÊ LÊN TRỜI rồi QUẬT VÁC VAI GẦM (nặng, chậm hơn dạng 1; không nhảy, không bổ): nhún lấy đà, khối chúc
+    #        xuống → giơ bổng khối lên cao trên đầu (cánh tay vung lên, gai dài dựng đứng chĩa trời, ưỡn ngực ngẩng đầu), gồng rung → QUẬT khối
+    #        ra sau vác lên vai, thân dậm phịch xuống (dáng skill_04 0,95 của họ: cham_dat, bẹp, gai phụ rung, đuôi quất) → ngửa đầu GẦM há
+    #        hàm, rung hai dáng (gam; skill_04 0,95 → 1,5) → hạ khối về dáng đứng (skill_04 1,5 → 2,0, trùng khung 0 idle).
+    # lose = (Claude) GỤC: dáng stun_01 0,6 của họ (lưng còng, đầu gục, tay buông, khối pha lê chúc xuống) giữ cả vòng, nhắm mắt; một hơi
+    #        thở dài chậm (hít căng ngước lên mở mắt, xẹp sâu, hàm hé, khối trĩu thêm, nấc run), đuôi rũ đung đưa, khịt mũi buồn hai cái.
+    D_WIN, T_GIO_W, T_QUAT_W, T_DAM_W, T_GAM_W = 2.60, 0.76, 1.06, 1.20, 1.30
+    D_LOSE = 3.00
+    DUOI = ("all34", "all35", "all39", "all44")
+    GIO = {"all18": -60.0, "all19": 30.0, "all4": 8.0, "all6": 12.0, "all3": 3.0}     # dáng giơ khối: cộng lên khung 0 idle
+    z5 = np.array([0.0, 0.0, 0.0, 1.0, 1.0])
+
+    def giu_tai_cho(dd, k):
+        """họ xê cả người theo all2 (skill_04 lùi ~95 đơn vị lúc giơ): chỉ giữ k phần."""
+        if "all2" in dd:
+            v = dd["all2"].copy()
+            v[1] *= k
+            dd["all2"] = v
+        return dd
+
+    def dang_gio(w):
+        dd = {k: v.copy() for k, v in IDLE0.items()}
+        for b, r in GIO.items():
+            v = dd.get(b, z5).copy()
+            v[0] += r * w
+            dd[b] = v
+        return dd
+
+    def f_win(t, P):
+        S95 = giu_tai_cho(delta("skill_04", 0.95), 0.3)
+        if t < T_QUAT_W:                                          # nhún → giơ khối lên trời → gồng giữ
+            w = hoat.cv(t, [(0.30, 0.0), (T_GIO_W, 1.0, "out"), (T_QUAT_W, 1.03, "lin")])
+            ap(P, dang_gio(w))
+            nen = hoat.cv(t, [(0.0, 0.0), (0.30, 1.0, "io"), (0.48, 0.0, "io")])
+            P.scale("day", 1.0 + 0.04 * nen, 1.0 - 0.06 * nen)
+            P.rot("all18", 7.0 * nen)                             # khối chúc xuống lấy đà
+            P.rot("all6", -5.0 * nen)
+            P.scale("day", 1.0 - 0.015 * w, 1.0 + 0.035 * w)      # ưỡn người
+            gong = hoat.cv(t, [(T_GIO_W - 0.02, 0.0), (T_GIO_W + 0.04, 1.0, "io")])
+            P.rot("all18", 2.0 * hoat.rung(t, T_GIO_W, T_QUAT_W, 2) * gong)
+            P.rot("all6", 1.2 * hoat.rung(t, T_GIO_W + 0.01, T_QUAT_W, 2) * gong)
+        elif t < T_DAM_W:                                         # QUẬT khối ra sau vác vai (nhanh dần)
+            u = ease((t - T_QUAT_W) / (T_DAM_W - T_QUAT_W), "in")
+            ap(P, tron(dang_gio(1.03), S95, u))
+            P.scale("day", 1.0 - 0.015 * (1 - u), 1.0 + 0.035 * (1 - u))
+        else:                                                     # vác vai gầm (skill_04 0,95 → 1,5) → hạ khối về idle (1,5 → 2,0)
+            tau = tmap(t, [(T_DAM_W, 0.95), (1.85, 1.50, "lin"), (D_WIN, 2.0, "io")])
+            ap(P, giu_tai_cho(delta("skill_04", tau), 0.3))
+            # lúc hạ khối về, gai dài dưới khối của họ cắm xuống đất (~100 đơn vị): nhấc cánh tay lên một chút
+            P.rot("all18", -28.0 * hoat.cv(t, [(1.85, 0.0), (2.20, 1.0, "io"), (2.40, 0.75, "lin"), (D_WIN, 0.0, "io")]))
+            dt_ = t - T_DAM_W                                     # dậm phịch: bẹp nảy tắt dần
+            b = math.exp(-dt_ / 0.09) * math.cos(dt_ * 2 * math.pi / 0.30)
+            P.scale("day", 1.0 + 0.10 * b, 1.0 - 0.11 * b)
+            for k, bn in enumerate(DUOI):                         # đuôi quất trễ dần ra ngọn
+                d2 = dt_ - 0.04 * k
+                if d2 > 0:
+                    P.rot(bn, (5.0 + 3.0 * k) * math.exp(-d2 / 0.16) * math.sin(d2 * 2 * math.pi / 0.32))
+            for bn in ("all45", "all46"):                         # gai phụ trên khối rung
+                P.rot(bn, 4.0 * math.exp(-dt_ / 0.12) * math.sin(dt_ * 2 * math.pi / 0.2))
+            g = hoat.cv(t, [(T_DAM_W, 0.0), (1.32, 1.0, "out"), (1.76, 1.0), (1.95, 0.0, "io")])
+            P.rot("all6", 6.0 * g + 1.3 * hoat.rung(t, 1.32, 1.74, 2) * g)
+            P.rot("bone", -6.0 * g - 2.0 * hoat.rung(t, 1.33, 1.74, 2) * g)
+            P.rot("all4", 2.0 * g)
+            P.scale("day", 1.0 - 0.015 * g, 1.0 + 0.03 * g)
+        if T_DAM_W - 0.02 < t < T_DAM_W + 0.09:
+            nham(P)
+
+    def f_lose(t, P):
+        dd = delta("stun_01", 0.60)
+        if "all2" in dd:                                          # họ xê người 25 đơn vị: giữ tại chỗ
+            v = dd["all2"].copy()
+            v[1] *= 0.0
+            dd["all2"] = v
+        ap(P, dd)
+        P.rot("all6", -8.0)                                       # gục đầu, còng lưng thêm
+        P.rot("all4", -3.0)
+        P.rot("all18", -10.0)                                     # khối chúc nằm ngang, gai dài không cắm xuống đất
+        P.rot("all19", 12.0)
+        P.scale("day", 1.03, 0.95)
+        for k, bn in enumerate(DUOI):                             # đuôi rũ, đung đưa chậm (chu kỳ = cả vòng)
+            P.rot(bn, 1.5 + 2.5 * math.sin(2 * math.pi * t / D_LOSE - 0.6 * k))
+        h = hoat.cv(t, [(0.45, 0.0), (1.25, 1.0, "io"), (1.45, 1.0), (2.35, -1.0, "io"), (2.70, 0.0, "io")])
+        P.rot("all4", 4.0 * h)
+        P.rot("all6", (6.0 if h > 0 else 5.0) * h)
+        P.rot("all18", (-2.5 if h > 0 else -1.2) * h)             # khối pha lê nhấc lên lúc hít, trĩu xuống lúc thở ra
+        P.scale("day", 1.0 - 0.01 * h, 1.0 + 0.03 * h)
+        ha = hoat.cv(t, [(1.45, 0.0), (1.68, 1.0, "out"), (2.10, 0.7), (2.38, 0.0, "io")])
+        P.rot("bone", -9.0 * ha)                                  # hàm hé "hà" lúc thở ra
+        P.rot("all6", 0.8 * hoat.rung(t, 2.12, 2.36, 2))          # nấc run cuối hơi thở
+        P.rot("all4", 0.5 * hoat.rung(t, 2.13, 2.36, 2))
+        for tk in (2.72, 2.88):                                   # khịt mũi buồn
+            k_ = hoat.cv(t, [(tk - 0.04, 0.0), (tk, 1.0, "out"), (tk + 0.12, 0.0, "io")])
+            P.rot("all6", 3.0 * k_)
+        if not (0.70 < t < 1.55):                                 # nhắm buồn, chỉ mở lúc hít lên
+            nham(P)
+
     clips = [
         Clip("appear", D_APPEAR, f_appear, ev=[(T_DAP, "cham_dat", "")]),
         Clip("idle", D_IDLE, f_idle, loop=True, ev=[(T_KHIT, "khit", "")]),
@@ -595,6 +692,8 @@ def lam_clip(sk, info, cao=760.0):
                                              (T_GAM0, "gam", "")], trung=T_BO),
         Clip("hit", CD["hit_01"][0], f_hit),
         Clip("die", D_DIE, f_die, ev=[(0.62, "cham_dat", "")]),
+        Clip("win", D_WIN, f_win, loop=True, ev=[(T_DAM_W, "cham_dat", ""), (T_GAM_W, "gam", "")]),
+        Clip("lose", D_LOSE, f_lose, loop=True),
     ]
     return clips
 

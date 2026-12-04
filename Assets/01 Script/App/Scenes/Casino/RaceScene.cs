@@ -39,6 +39,15 @@
 // - Quầy cược ở đáy màn: vé lượt còn lại hôm nay, điểm cúp tuần (+ Nhận quà tuần), dải băng báo con đang chọn, bảng trả thưởng, 4 đồng
 //   chip mức cược, nút Đặt cược (chỉ hiện sau khi chạm chọn một con). Hết lượt thì nút thành Đua thử (không cược).
 // - Lúc đua: nút Cổ vũ chỉ để khán đài hò reo (kết quả do lõi định theo mức cược, Core/Casino/Race.cs).
+// Người dùng 2026-12-04: "text màn này khó nhìn, khó hiểu, UI/UX không hợp lý". Sửa:
+// - Chữ trên quầy nằm trên ô tối, chữ sáng viền mực (không còn chữ đậm màu mực nhỏ trên vân gỗ). Hàng 1: vé lượt + "3/5" (trái), cúp +
+//   thanh điểm cúp tuần + "4/10" (phải; chạm thì báo cách tích điểm). Hàng 2: bảng thưởng ghi SỐ BI NHẬN VỀ theo mức cược đang chọn
+//   (cúp 300 · nơ bạc 200 · nơ đồng 100), đã nhân Lễ Hội Đua; có Lễ Hội thì dán tem "Lễ Hội ×3" ở góc bảng.
+// - Một lời nhắc duy nhất trên bảng treo (bỏ dải băng nhắc trùng ở đáy). Nút Đặt cược luôn ở đó: chưa chọn con nào thì mờ, ghi
+//   "Chọn 1 tướng". Bảng treo chưa có mặt tướng thì chữ căn giữa cả bảng.
+// - Chưa chọn: vòng nét đứt trắng nhịp nhàng dưới chân cả 5 con (báo là chạm được); chọn rồi chỉ con đó có vòng vàng.
+// - Thanh "đường hôm nay" chỉ hiện lúc đua, làm bản đồ nhỏ (bỏ chữ tên hệ): hệ của chặng không đổi kết quả nên ở sảnh chỉ làm rối.
+//   Biển ở cổng chặng là icon hệ thay chữ.
 // Mọi vật dựng sẵn trong prefab (5 làn), không sinh lúc chạy.
 using System.Collections.Generic;
 using System.Linq;
@@ -84,7 +93,7 @@ namespace PokiClash
 
         [SerializeField] RaceTap[] chips; // đồng chip mức cược (RaceConfig.chips)
         [SerializeField] TextMeshProUGUI[] chipTexts, legend; // số trên chip; bảng trả thưởng nhất / nhì / ba
-        [SerializeField] RectTransform chipRing; // vòng sáng quanh chip đang chọn
+        [SerializeField] RectTransform chipRing; // vòng tròn vàng ôm mép chip đang chọn (2026-12-04: bỏ khung vuông bo góc, người dùng chê xấu)
         [SerializeField] Image[] tickets; // vé lượt hôm nay
         [SerializeField] Sprite ticketOn, ticketOff;
         [SerializeField] RaceTap trackTap; // vùng chạm chung trên đường đua (chọn con gần chỗ chạm nhất)
@@ -111,6 +120,11 @@ namespace PokiClash
         [SerializeField] Image podDim, resIcon;
         [SerializeField] PodSlot[] podSlots;
         [SerializeField] Sprite[] resIcons; // cúp, nơ bạc, nơ đồng
+        [SerializeField] TextMeshProUGUI ticketCount, festText; // "3/5" cạnh hàng vé; chữ trên tem Lễ Hội Đua
+        [SerializeField] RectTransform weekFill; // vạch đầy của thanh điểm cúp tuần (neo trái, anchorMax.x = tỉ lệ)
+        [SerializeField] RaceTap weekTap; // chạm ô cúp tuần: báo cách tích điểm
+        [SerializeField] GameObject fest, strip; // tem Lễ Hội Đua trên bảng thưởng; thanh đường kiêm bản đồ nhỏ (chỉ hiện lúc đua)
+        public const float BoardFaceW = 100; // bảng treo: chừa bấy nhiêu px bên trái cho mặt tướng
 
         public override string Title => Loc.T("Trường đua");
         public override string BackTo => SceneIds.Casino;
@@ -166,6 +180,8 @@ namespace PokiClash
         static readonly float[] PodHeight = { 250, 215, 205 };
         static readonly float[] PodMarks = { 0.77f, 1.07f, 1.37f, 1.8f }; // ba tướng chạm bục, rồi hiện bảng thưởng
         string boardHero;
+        Vector2[] chipHome; // chỗ đứng gốc của từng chip (chip đang chọn nhấc lên ChipLift px)
+        const float ChipLift = 12;
 
         public RaceGame Game => game;
 
@@ -197,11 +213,19 @@ namespace PokiClash
             chips = chipTaps; chipTexts = chipLabels; chipRing = chipSel; legend = legendTexts; tickets = ticketImgs; ticketOn = ticketFull; ticketOff = ticketUsed;
         }
 
+        // Dùng khi dựng prefab (Editor): phần quầy cược bản 2026-12-04.
+        public void SetupBooth(TextMeshProUGUI ticketText, RectTransform weekBar, RaceTap weekArea, GameObject festTag, TextMeshProUGUI festLabel,
+            GameObject trackStrip)
+        {
+            ticketCount = ticketText; weekFill = weekBar; weekTap = weekArea; fest = festTag; festText = festLabel; strip = trackStrip;
+        }
+
         public override void Enter(object args)
         {
             rng = new Rng(Rng.RandomSeed());
             trackTap.onTap = null;
             trackTap.onTapAt = TapAt;
+            if (chipHome == null) chipHome = chips.Select(c => ((RectTransform)c.transform).anchoredPosition).ToArray();
             for (int i = 0; i < chips.Length; i++)
             {
                 chips[i].index = i;
@@ -210,6 +234,7 @@ namespace PokiClash
             go.SetOnClick(StartRace);
             cheer.SetOnClick(Cheer);
             claim.SetOnClick(ClaimWeek);
+            if (weekTap) weekTap.onTap = WeekHelp;
             resAgain.SetOnClick(BackToLobby);
             resDone.SetOnClick(BackToLobby);
             if (!homeSet) podHome = podRise.anchoredPosition;
@@ -246,7 +271,19 @@ namespace PokiClash
                 for (int i = 0; i < C.chips.Length; i++)
                     if (C.chips[i] <= balls && (bet == 0 || i <= 1)) bet = C.chips[i];
             }
-            talk.text = Loc.T("Chạm vào một con để đặt cược. Về nhất, nhì thì thắng lớn!");
+            talk.text = PickHint();
+        }
+
+        // lời nhắc trên bảng treo khi chưa chọn con nào
+        string PickHint() => Casino.PlaysLeft(S, D, Casino.Race, Now) > 0
+            ? Loc.T("Chạm vào 1 tướng trên đường đua để chọn")
+            : Loc.T("Hết lượt cược hôm nay. Chạm 1 tướng để đua thử, không thưởng");
+
+        // chạm ô cúp tuần
+        void WeekHelp(int _)
+        {
+            App.Toasts.Show(Loc.F("Về top 3 để tích điểm cúp tuần. Đủ {0} điểm thì nhận quà tuần!", C.weekPts), Icon("star"));
+            App.Audio.Play("pick");
         }
 
         void BackToLobby()
@@ -294,7 +331,9 @@ namespace PokiClash
             App.Audio.Play("pick");
             Haptics.Play(Haptic.UiTap);
             var h = D.Hero(mine);
-            talk.text = Loc.F("Bạn chọn {0}. Chọn mức cược rồi bấm Đặt cược!", h != null ? h.name : mine);
+            string who = "<color=#f7c948>" + (h != null ? h.name : mine) + "</color>";
+            talk.text = Casino.PlaysLeft(S, D, Casino.Race, Now) > 0
+                ? Loc.F("Bạn chọn {0}. Chọn mức cược rồi bấm Đặt cược!", who) : Loc.F("Bạn chọn {0}. Bấm Đua thử!", who);
             stadium.Pulse(stadium.ViewX(0), 500, 14);
             if (dealer && dealer.IsIdle) dealer.Play("bet_watch");
             Render();
@@ -479,19 +518,27 @@ namespace PokiClash
             double now = Now;
             cup = Race.WeekCup(s, d);
             var tr = game != null ? game.terrain : Race.TrackOf(C, Casino.Today(now));
-            track.text = Loc.T("Đường hôm nay");
+            if (track) track.text = Loc.T("Đường hôm nay");
+            if (strip) strip.SetActive(game != null); // bản đồ nhỏ chỉ lúc đua
             for (int i = 0; i < segs.Length; i++)
             {
                 bool has = i < tr.Length;
                 segs[i].gameObject.SetActive(has);
                 if (!has) continue;
                 segs[i].color = Color.Lerp(Theme.Of(tr[i]), Theme.Paper, 0.45f);
-                if (i < segNames.Length) segNames[i].text = Elements.Name(tr[i]);
+                if (segNames != null && i < segNames.Length && segNames[i]) segNames[i].text = Elements.Name(tr[i]);
             }
             int pts = Race.Points(s, d, cup, now);
             int left = Casino.PlaysLeft(s, d, Casino.Race, now);
             double mult = Casino.RaceMult(d, now);
-            info.text = Loc.F("Cúp tuần {0}/{1}", pts, C.weekPts) + (mult > 1 ? " · " + Loc.F("Lễ Hội Đua ×{0}", mult.ToString("0.#")) : "");
+            info.text = Mathf.Min(pts, C.weekPts) + "/" + C.weekPts;
+            if (weekFill) weekFill.anchorMax = new Vector2(Mathf.Clamp01(pts / (float)Mathf.Max(1, C.weekPts)), 1);
+            if (fest)
+            {
+                fest.SetActive(mult > 1);
+                if (festText) festText.text = Loc.F("Lễ Hội ×{0}", mult.ToString("0.#"));
+            }
+            if (ticketCount) ticketCount.text = left + "/" + C.daily;
             claim.gameObject.SetActive(Race.WeekReady(s, d, cup, now));
             claim.SetText(Loc.T("Nhận quà tuần"));
             for (int i = 0; i < tickets.Length; i++)
@@ -499,14 +546,13 @@ namespace PokiClash
                 tickets[i].gameObject.SetActive(i < C.daily);
                 tickets[i].sprite = i < left ? ticketOn : ticketOff;
             }
+            // bảng thưởng: số bi nhận về nếu con mình về nhất / nhì / ba với mức cược đang chọn (hết lượt: đua thử, không thưởng)
             for (int i = 0; i < legend.Length; i++)
             {
-                double k = i < C.pay.Length ? C.pay[i] : 0;
-                legend[i].text = k > 1 ? Loc.F(i == 0 ? "Nhất ×{0}" : i == 1 ? "Nhì ×{0}" : "Ba ×{0}", k.ToString("0.#"))
-                    : k == 1 ? Loc.T(i == 0 ? "Nhất: hoàn tiền" : i == 1 ? "Nhì: hoàn tiền" : "Ba: hoàn tiền") : "";
+                int got = left > 0 ? Race.Payout(C, bet, i, mult) : 0;
+                legend[i].text = got > 0 ? got.ToString() : "–";
             }
-            var h = pick >= 0 ? d.Hero(mine) : null;
-            hero.text = Loc.T("Chạm vào một con để đặt cược");
+            if (hero) hero.text = Loc.T("Chạm vào một con để đặt cược");
             bool racing = game != null && !game.done;
             lobby.SetActive(game == null);
             trackTap.gameObject.SetActive(game == null);
@@ -525,6 +571,7 @@ namespace PokiClash
                 if (img) img.color = can ? Color.white : new Color(1, 1, 1, 0.45f);
                 bool sel = left > 0 && C.chips[i] == bet && can;
                 chips[i].transform.localScale = Vector3.one * (sel ? 1.12f : 1f);
+                if (chipHome != null && i < chipHome.Length) ((RectTransform)chips[i].transform).anchoredPosition = chipHome[i] + new Vector2(0, sel ? ChipLift : 0);
                 if (sel)
                 {
                     chosen = true;
@@ -534,11 +581,11 @@ namespace PokiClash
                 }
             }
             chipRing.gameObject.SetActive(chosen);
-            // nút Đặt cược chỉ hiện sau khi chạm chọn một con
-            go.gameObject.SetActive(game == null && pick >= 0);
-            hero.transform.parent.gameObject.SetActive(pick < 0); // dải băng nhắc chạm chọn nằm đúng chỗ nút Đặt cược
-            go.SetText(left > 0 ? Loc.F("Đặt cược · {0} bi", bet) : Loc.T("Đua thử (hết lượt hôm nay)"));
-            go.Locked = left > 0 && (!chosen || bet > s.balls);
+            // nút Đặt cược luôn ở đáy quầy: chưa chọn con nào thì mờ, ghi "Chọn 1 tướng"
+            go.gameObject.SetActive(game == null);
+            if (hero) hero.transform.parent.gameObject.SetActive(false);
+            go.SetText(pick < 0 ? Loc.T("Chọn 1 tướng") : left > 0 ? Loc.F("Đặt cược · {0} bi", bet) : Loc.T("Đua thử"));
+            go.Locked = pick < 0 || left > 0 && (!chosen || bet > s.balls);
             if (game == null) Preview();
         }
 
@@ -567,7 +614,8 @@ namespace PokiClash
                 var show = D.Hero(lineup[i]);
                 ln.portrait.gameObject.SetActive(false); // chân dung chỉ hiện khi không dựng được rig (TendRigs)
                 if (show != null) BindPortrait(ln, show, n);
-                SetMark(ln, i == pick, PortraitH(n) * 0.9f);
+                SetMark(ln, pick < 0 || i == pick, PortraitH(n) * 0.9f); // chưa chọn: vòng trắng dưới cả đoàn (chạm được)
+                MarkTint(ln, i == pick);
             }
             SetLaneHeroes(lineup.ToArray(), dark, n);
             BindBoard(pick >= 0 ? D.Hero(mine) : null);
@@ -601,16 +649,26 @@ namespace PokiClash
             ln.badge.rectTransform.anchoredPosition = new Vector2(-ph * 0.46f, ph * 0.78f);
         }
 
-        // vòng vàng dưới chân: chỉ tướng của mình
+        // vòng dưới chân: vàng cho tướng của mình; trước khi chọn, vòng trắng dưới cả đoàn
         static void SetMark(Lane ln, bool on, float width)
         {
             ln.mark.gameObject.SetActive(on);
             if (on) ln.mark.sizeDelta = new Vector2(width, width);
         }
 
+        static void MarkTint(Lane ln, bool mine)
+        {
+            var img = ln.markSpin ? ln.markSpin.GetComponent<Image>() : null;
+            if (img) img.color = mine ? Theme.Yellow : new Color(1, 1, 1, 0.9f);
+            ln.mark.localScale = new Vector3(1, 0.34f, 1);
+        }
+
         void BindBoard(HeroDef h)
         {
             boardFace.gameObject.SetActive(h != null);
+            // không có mặt tướng thì chữ căn giữa cả bảng, có thì chừa chỗ bên trái
+            talk.margin = new Vector4(h != null ? BoardFaceW : 0, 0, 0, 0);
+            talk.alignment = h != null ? TextAlignmentOptions.MidlineLeft : TextAlignmentOptions.Center;
             if (h == null || boardHero == h.id) return;
             boardHero = h.id;
             boardFace.Bind(h, 88);
@@ -696,6 +754,7 @@ namespace PokiClash
                     ln.edgeFace.Bind(h, 54);
                 }
                 SetMark(ln, r.player, PortraitH(n) * 0.8f);
+                MarkTint(ln, true);
                 ln.chip.gameObject.SetActive(true);
                 ln.chip.localScale = Vector3.one * (r.player ? 1.35f : 1f);
                 ln.chipFill.color = r.player ? Theme.Yellow : Theme.Of(r.elem);
@@ -753,6 +812,16 @@ namespace PokiClash
                 stadium.SetCamera(cam);
                 stadium.Tick(dt);
                 TendRigs(dt);
+                float tm = Time.unscaledTime;
+                if (chipRing.gameObject.activeSelf) chipRing.localScale = Vector3.one * (1 + 0.035f * Mathf.Sin(tm * 3.4f)); // vòng chọn nhịp nhẹ
+                for (int i = 0; i < laneCount && i < lanes.Length; i++)
+                {
+                    var ln = lanes[i];
+                    if (!ln.mark.gameObject.activeSelf) continue;
+                    ln.markSpin.localEulerAngles = new Vector3(0, 0, -tm * 70f);
+                    float k = pick < 0 ? 1 + 0.09f * Mathf.Sin(tm * 4.2f - i * 0.8f) : 1; // chưa chọn: vòng nhịp lần lượt từng con
+                    ln.mark.localScale = new Vector3(k, 0.34f * k, 1);
+                }
                 for (int i = 0; i < laneCount; i++)
                 {
                     if (rigs[i] == null) continue;
@@ -1215,7 +1284,7 @@ namespace PokiClash
                 if (!has) continue;
                 var r = game.runners[order[i]];
                 resRows[i].text = Loc.F("{0}. {1} · húc trúng {2} · bị choáng {3}", i + 1, NameOf(order[i]), r.hits, r.stuns);
-                resRows[i].color = r.player ? Theme.RedD : Theme.Text;
+                resRows[i].color = r.player ? Theme.Yellow : Theme.Hex("#f3ead6"); // bảng kết quả tối (DarkScreensMenu)
             }
             for (int k = 0; k < podSlots.Length; k++)
             {

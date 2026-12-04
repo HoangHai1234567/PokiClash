@@ -51,6 +51,12 @@ CLIPS = [("appear", "xr_appear", False, None), ("idle", "xr_idle", True, None), 
          ("attack", "xr_attack", False, None), ("cast", "xr_cast", False, None), ("skill", "xr_skill", False, RC.S_BAT),
          ("skill_land", "xr_skill_land", False, RC.L_CHAM), ("hit", "xr_hit", False, None), ("die", "xr_die", False, None)]
 VE_NGHI = ("appear", "attack", "cast", "skill_land", "hit")       # clip hết ở dáng nghỉ: hoà 0,2 s cuối về khung 0 idle
+# thắng / thua (hộp kết quả trận, 2026-12-04): mỗi dạng một cặp riêng (dạng 2 nặng hơn, mừng kiểu khác), game lặp cả hai. win của dạng
+# 1 lộn một vòng (xương `bone` quay −360°) nên đánh dấu KHÔNG lặp: nuong() khép vòng bằng cách hoà số 6 khung cuối về khung 0 sẽ quay
+# ngược cả vòng. Khung đầu và khung cuối của win vẫn trùng khung 0 idle (bao_cao: "khung cuối lệch khung 0 idle") nên game lặp vẫn liền.
+CLIPS_K = {1: [("win", "xr_win1", False, None), ("lose", "xr_lose1", True, None)],
+           2: [("win", "xr_win2", False, None), ("lose", "xr_lose2", True, None)]}
+QUAY_VONG = ("xr_skill", "xr_win1")    # clip quay trọn vòng: chuẩn góc theo khung ĐẦU (khung đầu trùng dáng nghỉ)
 MAT_SAU = 3000.0             # mặt nạ đất nằm sâu chừng này ngoài clip appear
 TAN = 0.45                   # die: giữ dáng cuối rồi mờ dần chừng này giây
 # chiều cao game (game.height, game co mỗi dạng về cùng chiều cao rồi nhân `size`) đo trên THÂN: không tính vành hoa và gai. Tính cả
@@ -349,7 +355,7 @@ def chuyen_dong(sk, info):
                            F["l"][i][3] / (b0["sx"] or 1.0), F["l"][i][4] / (b0["sy"] or 1.0)] for F in fr])
             A[:, 0] = np.degrees(np.unwrap(np.radians(A[:, 0])))
             # quả cầu xoay nhiều vòng: chuẩn góc theo đầu clip còn ở dáng nghỉ; clip hết ở dáng nghỉ thì chuẩn theo khung cuối
-            moc = A[0, 0] if clip == "xr_skill" else A[-1, 0]
+            moc = A[0, 0] if clip in QUAY_VONG else A[-1, 0]
             A[:, 0] -= 360.0 * round(moc / 360.0)
             if np.abs(A[:, :3]).max() > 1e-3 or np.abs(A[:, 3:] - 1).max() > 1e-4:
                 res[ten[i]] = A
@@ -415,7 +421,7 @@ def lam_clip(sk, info):
         P.alpha["u_dat"] = float(np.clip(t / 0.06, 0, 1) * (1.0 - e((t - U_C - 0.05) / 0.40)))
 
     out = []
-    for ten_, goc, lap, trung in CLIPS:
+    for ten_, goc, lap, trung in CLIPS + CLIPS_K[info["k"]]:
         dur = CD[goc][0]
         ev = RC.SU_KIEN.get(goc, [])
         if ten_ == "die":
