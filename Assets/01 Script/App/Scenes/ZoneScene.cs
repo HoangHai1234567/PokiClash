@@ -598,7 +598,7 @@ namespace PokiClash
             var gift = next.drops.FirstOrDefault(x => x.gift);
             var shards = next.drops.Where(x => !x.gift).Select(x => d.Hero(x.hero).name).Distinct().ToList();
             string extra = gift != null ? Loc.F(" · {0} gia nhập đội!", d.Hero(gift.HeroFor(s)).name) : shards.Count > 0 ? Loc.F(" · rơi mảnh {0}", string.Join(", ", shards)) : "";
-            p.reward.text = Loc.F("+{0} bi", Progress.StageBalls(d, next, true)) + extra;
+            p.reward.text = Ico.Plus(Progress.StageBalls(d, next, true), Ico.Ball) + extra;
             int id = next.id;
             p.fight.SetOnClick(() => StagePrep.Open(id));
             // hướng dẫn người mới: ải 1 đảo của tướng đồng hành (A8), ải 1 đảo mình khắc (trận 2)

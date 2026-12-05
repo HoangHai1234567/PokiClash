@@ -892,5 +892,10 @@ namespace PokiClash.Core
         public static string GiftName(GiftStep g) =>
             g is BannerGiftStep bg ? Loc.F("Banner {0}", Loc.T(Profile.Banner(bg.banner)?.name ?? bg.banner))
             : g.k == "balls" ? Loc.F("+{0} bi", g.v) : g.k == "exp" ? $"+{g.v} XP" : ChestName(FromKey(g.k));
+
+        // như GiftName nhưng bi / EXP hiện bằng icon trong chữ (Ico, người dùng 2026-12-05), cho chữ TMP trên UI; công cụ Editor vẫn dùng GiftName
+        public static string GiftLabel(GiftStep g) =>
+            g is BannerGiftStep ? GiftName(g)
+            : g.k == "balls" ? Ico.Plus(g.v, Ico.Ball) : g.k == "exp" ? Ico.Plus(g.v, Ico.Exp) : ChestName(FromKey(g.k));
     }
 }

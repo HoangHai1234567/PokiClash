@@ -618,12 +618,12 @@ namespace PokiClash
                 {
                     if (objs.TryGetValue(tapped.id, out var full)) full.Bounce(0.5f);
                     App.Audio.Play("error", 0.6f);
-                    App.Toasts.Show(Loc.F("Túi bi đầy ({0}/{1}). Thả bi ở máy bi rồi quay lại hái.", s.balls, bag), Icon("ball"));
+                    App.Toasts.Show(Loc.F("Túi bi đầy ({0}). Thả bi ở máy bi rồi quay lại hái.", Ico.N(s.balls + "/" + bag, Ico.Ball)), Icon("ball"));
                 }
                 return;
             }
             int left = Trees.Stock(s, cfg, now);
-            App.Toasts.Show(left > 0 ? Loc.F("+{0} bi · túi bi đầy, còn {1} bi trên cây", n, left) : Loc.F("+{0} bi · túi {1}/{2}", n, s.balls, bag), Icon("ball"));
+            App.Toasts.Show(left > 0 ? Loc.F("{0} · túi bi đầy, còn {1} trên cây", Ico.Plus(n, Ico.Ball), Ico.N(left, Ico.Ball)) : Loc.F("{0} · túi {1}", Ico.Plus(n, Ico.Ball), Ico.N(s.balls + "/" + bag, Ico.Ball)), Icon("ball"));
             if (App.Bars) App.Bars.HoldBalls(n); // chip giữ số cũ tới khi bi bay tới (lưu xong thanh trên tự làm mới)
             App.Save.Save();
             selBuilding = selLot = -1;
@@ -1085,7 +1085,7 @@ namespace PokiClash
             if (fly > 0) FlyBalls(from, fly);
             else App.Audio.Play("coin");
             string what = n > 1 ? Loc.F("Đã dọn {0} ô rừng", n) : Loc.T("Đã dọn rừng");
-            App.Toasts.Show(balls > 0 ? Loc.F("{0}: +{1} bi để thả", what, balls) : what, Icon("ball"));
+            App.Toasts.Show(balls > 0 ? Loc.F("{0}: {1} để thả", what, Ico.Plus(balls, Ico.Ball)) : what, Icon("ball"));
         }
 
         // ---------- dựng ----------
@@ -2270,7 +2270,7 @@ namespace PokiClash
                         btn = it.Button;
                     }
                     else btn = Ui.Spawn(trayPrefab, tray);
-                    string cost = (w > 0 ? Loc.F("{0} gỗ", w) : "") + (o > 0 ? Loc.F(" {0} quặng", o) : "");
+                    string cost = (w > 0 ? Ico.N(w, Ico.Wood) : "") + (o > 0 ? " " + Ico.N(o, Ico.Ore) : "");
                     btn.SetText($"{df.Name}\n{(e == HomeErr.Ok ? cost : Why(e, df))}");
                     btn.Interactable = e == HomeErr.Ok;
                     var id = df.id;
@@ -2294,7 +2294,7 @@ namespace PokiClash
                         btn = it.Button;
                     }
                     else btn = Ui.Spawn(trayPrefab, tray);
-                    string price = (t.wood > 0 ? t.wood + Loc.T(" gỗ") : "") + (t.ore > 0 ? Loc.F(" {0} quặng", t.ore) : "");
+                    string price = (t.wood > 0 ? Ico.N(t.wood, Ico.Wood) : "") + (t.ore > 0 ? " " + Ico.N(t.ore, Ico.Ore) : "");
                     btn.SetText($"{t.Name}\n{(price.Length > 0 ? price : Loc.T("Miễn phí"))}");
                     if (t.id == paintTile) btn.SetRole(BtnColor.Green); // ô đang chọn tô xanh (phông không có dấu ✓, soát UI 2026-11-23)
                     var id = t.id;
@@ -2406,7 +2406,7 @@ namespace PokiClash
         }
 
         static string Cost(int wood, int ore) => wood <= 0 && ore <= 0 ? null
-            : (wood > 0 ? Loc.F("{0} gỗ", wood) : "") + (wood > 0 && ore > 0 ? " · " : "") + (ore > 0 ? Loc.F("{0} quặng", ore) : "");
+            : (wood > 0 ? Ico.N(wood, Ico.Wood) : "") + (wood > 0 && ore > 0 ? " · " : "") + (ore > 0 ? Ico.N(ore, Ico.Ore) : "");
 
         // dời công trình (người dùng dặn 2026-11-18, như Clash of Critters): ở chế độ xây chạm công trình để nhấc lên; bóng ma xanh / đỏ thay
         // chỗ nó, chạm đất để đổi chỗ, Đặt thì dời (không tốn gì, tướng, đồ tích, giờ xây vẫn giữ), Thôi thì về chỗ cũ
@@ -2513,7 +2513,7 @@ namespace PokiClash
         {
             var (w, o, _, min) = Home.BuildCost(df);
             string what = df.kind == "prod" ? Loc.F("Làm ra: {0}. Hợp hệ {1}.", OutName(df.output), Elements.Name(df.elem)) : df.kind == "support" ? Support(df) : Loc.F("Điểm đẹp +{0}.", df.beauty);
-            return Loc.F("{0}\nGiá: {1} gỗ{2}{3}. Cỡ {4}x{5}.", what, w, (o > 0 ? Loc.F(", {0} quặng", o) : ""), (min > 0 ? $", {Clock(min)}" : ""), df.size, df.size);
+            return Loc.F("{0}\nGiá: {1}{2}{3}. Cỡ {4}x{5}.", what, Ico.N(w, Ico.Wood), (o > 0 ? ", " + Ico.N(o, Ico.Ore) : ""), (min > 0 ? $", {Clock(min)}" : ""), df.size, df.size);
         }
 
         static string Support(HomeBuildingDef df) => df.id switch
@@ -2853,10 +2853,10 @@ namespace PokiClash
                 var e = Home.CanClear(s, d, selLot);
                 var ring = Home.RingOf(C, selLot);
                 int reward = ring?.reward ?? 0, balls = ring?.balls ?? 0;
-                string detail = Loc.F("Mở từ cấp {0}. Miễn phí, mở ngay. Mở xong rơi {1} gỗ, {2} bi để thả.", Home.LotPlayer(C, selLot), reward, balls) +
+                string detail = Loc.F("Mở từ cấp {0}. Miễn phí, mở ngay. Mở xong rơi {1}, {2} để thả.", Home.LotPlayer(C, selLot), Ico.N(reward, Ico.Wood), Ico.N(balls, Ico.Ball)) +
                                 (e == HomeErr.Ok ? "" : $"\n{ErrText(e)}.");
                 int lot = selLot;
-                ShowSel(mk, Loc.T("Ô rừng"), e == HomeErr.Ok ? Loc.F("Mở miễn phí · rơi {0} gỗ", reward) : ErrText(e), detail,
+                ShowSel(mk, Loc.T("Ô rừng"), e == HomeErr.Ok ? Loc.F("Mở miễn phí · rơi {0}", Ico.N(reward, Ico.Wood)) : ErrText(e), detail,
                     new RingItem(Icon("hammer"), Loc.T("Dọn"), BtnColor.Green, () => ClearLot(lot), Loc.T("Miễn phí"), e == HomeErr.Ok,
                         () => App.Toasts.Show(ErrText(e), Icon("lock"))));
                 return;
@@ -2882,7 +2882,7 @@ namespace PokiClash
             int stock = Home.Stock(b);
             if (df.kind == "prod")
             {
-                lines.Add(Loc.F("Làm ra {0}. Có {1} chờ thu.", OutName(df.output), stock));
+                lines.Add(Loc.F("Làm ra {0}. Có {1} chờ thu.", OutName(df.output), FarmHeroRow.Amount(stock.ToString(), df.output)));
                 int working = 0;
                 for (int i = 0; i < b.slots.Count; i++)
                 {
@@ -3085,17 +3085,17 @@ namespace PokiClash
             if (y.stones > 0) gotStones = true;
             if (!y.Any)
             {
-                App.Toasts.Show(y.bagFull ? Loc.F("Túi bi đầy ({0}/{1}). Thả bi ở máy bi rồi quay lại thu.", S.balls, BallBag.Cap(S, D.Cfg, Now)) : Loc.T("Chưa có gì để thu"),
+                App.Toasts.Show(y.bagFull ? Loc.F("Túi bi đầy ({0}). Thả bi ở máy bi rồi quay lại thu.", Ico.N(S.balls + "/" + BallBag.Cap(S, D.Cfg, Now), Ico.Ball)) : Loc.T("Chưa có gì để thu"),
                     Icon(y.bagFull ? "ball" : "info"));
                 return;
             }
             var parts = new List<string>();
-            if (y.balls > 0) parts.Add(Loc.F("+{0} bi", y.balls));
-            if (y.wood > 0) parts.Add(Loc.F("+{0} gỗ", y.wood));
-            if (y.ore > 0) parts.Add(Loc.F("+{0} quặng", y.ore));
-            if (y.evo > 0) parts.Add(Loc.F("+{0} đá tiến hóa", y.evo));
-            if (y.stones > 0) parts.Add(Loc.F("+{0} đá tiềm năng", y.stones));
-            if (y.bread > 0) parts.Add(Loc.F("+{0} bánh", y.bread));
+            if (y.balls > 0) parts.Add(Ico.Plus(y.balls, Ico.Ball));
+            if (y.wood > 0) parts.Add(Ico.Plus(y.wood, Ico.Wood));
+            if (y.ore > 0) parts.Add(Ico.Plus(y.ore, Ico.Ore));
+            if (y.evo > 0) parts.Add(Ico.Plus(y.evo, Ico.Evo));
+            if (y.stones > 0) parts.Add(Ico.Plus(y.stones, Ico.Stone));
+            if (y.bread > 0) parts.Add(Ico.Plus(y.bread, Ico.Bread));
             if (y.other.Count > 0) parts.Add(Loc.F("+{0} thưởng câu", y.other.Count));
             if (y.deco.Count > 0) parts.Add(Loc.T("+cúp câu cá"));
             if (y.bagFull) parts.Add(Loc.T("túi bi đầy"));
@@ -3355,8 +3355,8 @@ namespace PokiClash
                 double left = Home.RestLeft(h, id, Now) / 60000;
                 selBuilding = selLot = -1;
                 selPop = true;
-                ShowSel(pet, Loc.F("{0} đang nghỉ", hd.name), Loc.F("Còn {0:0} phút · có {1} bánh", Math.Ceiling(left), h.bread),
-                    Loc.F("Còn {0:0} phút. Có {1} bánh (Bếp làm ra): cho ăn thì hết nghỉ ngay.", Math.Ceiling(left), h.bread),
+                ShowSel(pet, Loc.F("{0} đang nghỉ", hd.name), Loc.F("Còn {0:0} phút · có {1}", Math.Ceiling(left), Ico.N(h.bread, Ico.Bread)),
+                    Loc.F("Còn {0:0} phút. Có {1} (Bếp làm ra): cho ăn thì hết nghỉ ngay.", Math.Ceiling(left), Ico.N(h.bread, Ico.Bread)),
                     new RingItem(Icon("bun"), Loc.T("Cho ăn"), BtnColor.Orange, () =>
                     {
                         var e = Home.Feed(S, D, Now, id);
@@ -3448,7 +3448,7 @@ namespace PokiClash
             App.Save.Save();
             App.Audio.Play("buff");
             bool match = df.hasElem && hd.elem == df.elem;
-            App.Toasts.Show(Loc.F("{0} vào {1}: {2} {3}/giờ{4}", hd.name, df.Name, FarmScene.Dec(Home.Rate(s, d, pet.Hero, b)), FarmHeroRow.Unit(df.output), (match ? Loc.T(" (hợp hệ)") : "")), Icon(OutIcon(df.output)));
+            App.Toasts.Show(Loc.F("{0} vào {1}: {2}/giờ{3}", hd.name, df.Name, FarmHeroRow.Amount(FarmScene.Dec(Home.Rate(s, d, pet.Hero, b)), df.output), (match ? Loc.T(" (hợp hệ)") : "")), Icon(OutIcon(df.output)));
             pet.Place(FarmPet.Mode.Work, ToLocal(SlotMap(b, slot)), SpotOf(b.id, slot), WorkKind(b));
             Render();
             return true;

@@ -270,17 +270,17 @@ namespace PokiClash
             int tier = Arena.TierOf(d, st.pts);
             emblem.sprite = Emblem(tier);
             tierName.text = c.tiers[tier].Name;
-            points.text = Loc.F("{0} cúp", NumFmt.Short(st.pts));
+            points.text = Ico.N(NumFmt.Short(st.pts), Ico.Trophy);
             int nextPts = Arena.NextPts(d, st.pts);
-            nextTier.text = nextPts < 0 ? Loc.T("Bậc cao nhất") : Loc.F("{0}: {1}", c.tiers[tier + 1].Name, NumFmt.Short(nextPts));
+            nextTier.text = nextPts < 0 ? Loc.T("Bậc cao nhất") : Loc.F("{0}: {1}", c.tiers[tier + 1].Name, Ico.N(NumFmt.Short(nextPts), Ico.Trophy));
             tierBar.Set((float)Arena.TierProgress(d, st.pts), 1, 0, "", true);
 
             // vé, mốc ngày
             int left = Arena.Tickets(s, d, now);
-            tickets.text = Loc.F("{0} vé", left);
+            tickets.text = left.ToString(); // ô vé đã có hình vé trong prefab
             int adLeft = Mathf.Min(Arena.AdLeft(s, d, now), Ads.Left(Arena.AdKey));
             adTicket.gameObject.SetActive(phase == Phase.Lobby && adLeft > 0 && left <= 0);
-            if (adTicket.gameObject.activeSelf) Ads.Bind(adTicket, Loc.T("+1 vé"), Arena.AdKey, adLeft > 0);
+            if (adTicket.gameObject.activeSelf) Ads.Bind(adTicket, Ico.Plus(1, Ico.ArenaTicket), Arena.AdKey, adLeft > 0);
             int maxWins = c.daily.Count > 0 ? c.daily.Max(g => g.wins) : 1;
             dayBar.Set(Mathf.Min(st.wins, maxWins), maxWins, 0, Loc.F("Thắng hôm nay {0}/{1}", Mathf.Min(st.wins, maxWins), maxWins), true);
             for (int i = 0; i < gifts.Length; i++)
@@ -429,7 +429,7 @@ namespace PokiClash
             spinner.gameObject.SetActive(true);
             searchEmblem.sprite = Emblem(tier);
             searchEmblem.rectTransform.localScale = Vector3.one;
-            searchHint.text = Loc.F("Cùng bậc {0} · quanh {1} cúp", Arena.C(d).tiers[tier].Name, NumFmt.Short(st.pts));
+            searchHint.text = Loc.F("Cùng bậc {0} · quanh {1}", Arena.C(d).tiers[tier].Name, Ico.N(NumFmt.Short(st.pts), Ico.Trophy));
             searchTime.text = Elapsed(0);
             StartCoroutine(ChestBox.Pop(searchRoot, 1.06f));
             bool wide = false;
@@ -520,7 +520,7 @@ namespace PokiClash
             StartCoroutine(Shake(stage, 14, 0.25f));
             Cheer(1.2f);
             if (mc) mc.Say(Loc.T("Trận đấu bắt đầu!"), ArenaAnnouncer.Pose.Cheer, 0);
-            stakes.text = Loc.F("Thắng +{0} cúp · Thua −{1} cúp", Arena.WinCups(d, st.pts, f.pts), Arena.LoseCups(d, st.pts, f.pts));
+            stakes.text = Loc.F("Thắng {0} · Thua {1}", Ico.Plus(Arena.WinCups(d, st.pts, f.pts), Ico.Trophy), Ico.Minus(Arena.LoseCups(d, st.pts, f.pts), Ico.Trophy));
             stakesRoot.gameObject.SetActive(true);
             StartCoroutine(ChestBox.Pop(stakesRoot, 1.08f));
             // ghép trận đầu: gà MC giải thích cúp được / mất và lực chiến, đếm vào trận chờ nghe xong
@@ -704,7 +704,7 @@ namespace PokiClash
             int tier = Arena.TierOf(d, pts);
             p.emblem.sprite = Emblem(tier);
             p.name.text = name;
-            p.sub.text = Loc.F("{0} · {1} cúp · cấp {2}", Arena.C(d).tiers[tier].Name, NumFmt.Short(pts), level);
+            p.sub.text = Loc.F("{0} · {1} · cấp {2}", Arena.C(d).tiers[tier].Name, Ico.N(NumFmt.Short(pts), Ico.Trophy), level);
             p.power.text = NumFmt.Short(power);
             p.power.color = mine < 0 ? Theme.Yellow : power > mine * 1.05f ? Theme.Hex("#ff8a7a") : power < mine * 0.95f ? Theme.Hex("#9be38c") : Theme.Yellow;
             p.ready.SetActive(false);

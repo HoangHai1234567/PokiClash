@@ -80,7 +80,7 @@ namespace PokiClash
             p.ring.fillAmount = working ? Mathf.Clamp01((float)(sp.energy / hours)) : 1;
             p.ringText.text = working ? FarmScene.Clock(sp.energy) : Loc.T("hết");
             p.ringText.color = working ? Theme.Text : Theme.Ink3;
-            p.info.text = working ? Loc.F("{0}\n{1} bi/giờ", h.name, FarmScene.Dec(Farm.Rate(s, d, sp.hero, i))) : Loc.F("{0}\nHết sức: đổi ca", h.name);
+            p.info.text = working ? Loc.F("{0}\n{1}/giờ", h.name, Ico.N(FarmScene.Dec(Farm.Rate(s, d, sp.hero, i)), Ico.Ball)) : Loc.F("{0}\nHết sức: đổi ca", h.name);
             p.info.color = working ? Theme.Text : Theme.RedD;
         }
 

@@ -1031,7 +1031,7 @@ namespace PokiClash
                 if ((bits & (1 << i)) != 0) n++;
             App.Audio?.Play("coin");
             RewardFly.Balls(gift, world, 0.15f);
-            App.Toasts?.Show(Loc.F("Bí mật cầu tàu {0}/{1}: {2} +{3} bi", n, EggCount, EggName(e), gift), App.Art ? App.Art.Icon("chest") : null);
+            App.Toasts?.Show(Loc.F("Bí mật cầu tàu {0}/{1}: {2} {3}", n, EggCount, EggName(e), Ico.Plus(gift, Ico.Ball)), App.Art ? App.Art.Icon("chest") : null);
             App.Save.Save();
         }
 

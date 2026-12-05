@@ -89,7 +89,7 @@ namespace PokiClash
             if (have < price)
             {
                 App.Audio.Play("error");
-                App.Toasts.Show(Loc.F("Thiếu {0} xu. Thắng trận đấu trường để kiếm thêm.", price - have), Icon("arena_coin"));
+                App.Toasts.Show(Loc.F("Thiếu {0}. Thắng trận đấu trường để kiếm thêm.", Ico.N(price - have, Ico.Coin)), Icon("arena_coin"));
                 if (coinIcon) StartCoroutine(ArenaUi.PopIn(coinIcon, 0, 0.24f));
                 return;
             }

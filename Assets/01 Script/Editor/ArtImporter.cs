@@ -53,7 +53,9 @@ namespace PokiClash.EditorTools
                 || assetPath.Contains("/Den/den_huy_hieu_") // huy hiệu 10 bậc (ArtGen/Den): ~300 px, hiện từ 60 px (ô hệ, thanh) tới 330 px (hốc đền)
                 // banner người chơi 1020 x 300: KHÔNG mipmap (cạnh không lũy thừa 2 + mipmap thì Unity để RGBA32, 1,3 MB / ảnh trong APK; hiện
                 // 680 / 920 / 1040 nên thu nhỏ không quá ~2 lần, song tuyến đủ); chỉ hạt fx/ (thu nhỏ 3–4 lần) giữ mipmap
-                || assetPath.Contains("/PlayerBanners/fx/");
+                || assetPath.Contains("/PlayerBanners/fx/")
+                // ảnh gói icon trong chữ (Kit/IconChu, IconChuMenu): ô 128 px hiện 30–60 px trong dòng chữ; 1024 x 512 nên mipmap vẫn nén
+                || assetPath.Contains("/Kit/IconChu/");
             ti.mipmapEnabled = mip;
             if (mip)
             {
@@ -104,8 +106,9 @@ namespace PokiClash.EditorTools
             var astc = face || banner ? TextureImporterFormat.ASTC_8x8 : TextureImporterFormat.ASTC_6x6;
             // sao nét mảnh của thẻ màn Tướng (128 px, ArtGen/Heroes/the_tuong/ve_sao.py, hiện ~85 px): 6x6 làm nét mực răng cưa
             if (assetPath.EndsWith("/HeroCards/_sao.png")) astc = TextureImporterFormat.ASTC_4x4;
-            // thanh cuộn + mũi tên gợi ý (Kit/ui_cuon_*, 20–56 px, trắng viền nâu mảnh; UI/Kit/ScrollCue): 6x6 làm bết viền
-            if (assetPath.Contains("/Kit/ui_cuon_")) astc = TextureImporterFormat.ASTC_4x4;
+            // thanh cuộn + mũi tên gợi ý (Kit/ui_cuon_*, 20–56 px, trắng viền nâu mảnh; UI/Kit/ScrollCue) và icon trong chữ (Kit/IconChu,
+            // Core/Ico.cs): 6x6 làm bết viền mực mảnh
+            if (assetPath.Contains("/Kit/ui_cuon_") || assetPath.Contains("/Kit/IconChu/")) astc = TextureImporterFormat.ASTC_4x4;
             // màn máy bi bản 2 (ArtGen/Pachinko/v2, GD_Claude/23): vân chì sáp mảnh bị ASTC 6x6 làm bết (người dùng chê mờ, vỡ 2026-11-20):
             // thân máy, bảng số, chữ số, nút, món nén 4x4; nền phòng phủ cả màn nén 5x5 cho nhẹ hơn
             string file = System.IO.Path.GetFileName(assetPath);

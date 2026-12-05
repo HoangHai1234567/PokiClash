@@ -43,7 +43,7 @@ namespace PokiClash
                 if (cw.evo > 0) m.Reward().EvoStones(cw.evo).Tag(Loc.T("Lần đầu"), Theme.Yellow);
                 string note = cw.stones > 0 ? "" : Loc.T("Hết lượt hôm nay: không có đá của lượt. ");
                 if (cw.first && cave.tier + 1 < cfg.cave.tiers.Count) note += Loc.F("Mở tầng {0}: {1}. ", cave.tier + 2, cfg.cave.tiers[cave.tier + 1].Name);
-                m.Tips(note + Loc.F("Còn {0} lượt hôm nay · có {1} đá, {2} đá tinh", Mathf.Max(0, left), s.potentialStones, s.potentialCrystals));
+                m.Tips(note + Loc.F("Còn {0} lượt hôm nay · có {1}, {2}", Mathf.Max(0, left), Ico.N(s.potentialStones, Ico.Stone), Ico.N(s.potentialCrystals, Ico.Crystal)));
             }
             else
                 m.Tips(Loc.F("Thua không mất lượt (còn {0} lượt). Chọn tướng khắc hệ {1}, khai phá tiềm năng hoặc thử tầng dễ hơn.", Mathf.Max(0, left), Elements.Name(cave.zone)));

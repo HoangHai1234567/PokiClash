@@ -314,7 +314,7 @@ namespace PokiClash
             int minePower = TeamPower.Of(d.Cfg, d, Teams.Player(App.Save.Data, team, d));
             string head = arena == null ? Loc.F("{0} · Ải {1}", zone.name, stage.idx)
                 : arena.practice ? Loc.T("Sân tập")
-                : Loc.F("Đấu trường · {0} · {1} cúp", Arena.Tier(d, arena.foe.pts).Name, NumFmt.Short(arena.foe.pts));
+                : Loc.F("Đấu trường · {0} · {1}", Arena.Tier(d, arena.foe.pts).Name, Ico.N(NumFmt.Short(arena.foe.pts), Ico.Trophy));
             yield return view.Intro.Play(head, stage.name, Members(0), Members(1), minePower, foePower);
         }
 
@@ -797,7 +797,7 @@ namespace PokiClash
                     var hero = d.Hero(sh.hero);
                     // nhãn: mở khoá, mảnh đổi thành bản sao thẻ (tướng 20 sao), hoặc tiến độ mảnh (chưa có: tới mở khoá; đã có: tới sao kế)
                     var goal = Progress.ShardGoal(s, d, sh.hero);
-                    var tile = m.Reward().Hero(hero, $"×{sh.n}").Tag(sh.unlocked ? Loc.T("MỞ KHÓA!") : sh.converted > 0 ? Loc.F("→ {0} thẻ", sh.converted)
+                    var tile = m.Reward().Hero(hero, $"×{sh.n}").Tag(sh.unlocked ? Loc.T("MỞ KHÓA!") : sh.converted > 0 ? "→ " + Ico.N(sh.converted, Ico.Card)
                         : goal.need > 0 ? $"{goal.have}/{goal.need}" : $"{goal.have}", sh.unlocked ? Theme.Red : Theme.Paper2);
                     if (sh.unlocked) App.Audio.Play("chest");
                     if (tutCounter && sh.hero != s.starter && goal.need > 0)

@@ -378,7 +378,7 @@ namespace PokiClash.Core
             if (bet > 0)
             {
                 if (Casino.PlaysLeft(s, d, Casino.Race, now) <= 0) { why = Loc.T("Hết lượt hôm nay"); return null; }
-                if (bet < c.betMin || bet > c.betMax) { why = Loc.F("Đặt từ {0} tới {1} bi", c.betMin, c.betMax); return null; }
+                if (bet < c.betMin || bet > c.betMax) { why = Loc.F("Đặt từ {0} tới {1}", Ico.N(c.betMin, Ico.Ball), Ico.N(c.betMax, Ico.Ball)); return null; }
                 if (!Casino.Spend(s, bet)) { why = Loc.T("Không đủ bi"); return null; }
                 Casino.UsePlay(s, d, Casino.Race, now);
             }

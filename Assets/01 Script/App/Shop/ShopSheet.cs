@@ -287,13 +287,13 @@ namespace PokiClash
             int n = (int)Math.Floor(st.piggy);
             double cap = Shop.PiggyCap(S, C);
             var pk = C.Pack("piggy");
-            var c = Cell(Loc.T("Lọ Bi"), Loc.F("Lọ đang có {0}/{1} bi. Mỗi bi bạn thả bỏ 1 bi vào lọ.", n, cap), ShopHue.Gold)
+            var c = Cell(Loc.T("Lọ Bi"), Loc.F("Lọ đang có {0}. Mỗi bi bạn thả bỏ 1 bi vào lọ.", Ico.N(n + "/" + cap, Ico.Ball)), ShopHue.Gold)
                 .Items(new[] { new ShopItem { k = "balls", n = Math.Max(n, 0) } })
                 .Value(pk.price > 0 ? n / (pk.price * C.valuePerUsd) : 0);
             if (Shop.PiggyCanBreak(S, C, Now))
                 c.Button(Loc.F("Đập lọ {0}", ShopService.Price(pk.price)), BtnColor.Orange, () => ShopService.BuyPack("piggy", ok => AfterBuy(ok, popup)));
             else if (Shop.PiggyWait(S, C, Now) > 0) c.Note(Loc.F("Lọ vừa đập. Đập lại được sau {0}.", ShopUi.Clock(Shop.PiggyWait(S, C, Now))));
-            else c.Note(Loc.F("Đủ {0} bi mới đập được.", Math.Ceiling(cap * C.piggy.minPct)));
+            else c.Note(Loc.F("Đủ {0} mới đập được.", Ico.N((long)Math.Ceiling(cap * C.piggy.minPct), Ico.Ball)));
         }
 
         static void DrawChainOn(ShopSheet s)
@@ -451,7 +451,7 @@ namespace PokiClash
                 var c = s.Cell(h.name, (S.Hero(hid).owned ? Loc.T("Đã có · ") : Loc.T("Chưa có · ")) + Elements.RarityName(h.rarity) + " · " + Elements.Name(h.elem),
                     ShopHue.Tier((int)h.rarity));
                 c.HeroTile(h, "×" + n).Tag(g.need > 0 ? $"{g.have}/{g.need}" : "", Theme.Paper2);
-                c.Button(Loc.T("Chọn"), BtnColor.Green, () => App.Modals.Confirm(Loc.T("Chọn tướng"), Loc.F("Dùng vé lấy {0} mảnh {1}?", n, h.name), Loc.T("Chọn"), () =>
+                c.Button(Loc.T("Chọn"), BtnColor.Green, () => App.Modals.Confirm(Loc.T("Chọn tướng"), Loc.F("Dùng vé lấy {0} {1}?", Ico.N(n, Ico.Shard), h.name), Loc.T("Chọn"), () =>
                 {
                     s.Close();
                     ShopService.UseTicket(week, index, hid);
@@ -527,7 +527,7 @@ namespace PokiClash
                     break;
                 }
                 case "refill":
-                    if (pop.warn) Header(Loc.T("Sắp hết bi!"), Loc.F("Còn {0} bi. Bổ sung để thả tiếp, lên cấp cho mọi tướng.", S.balls));
+                    if (pop.warn) Header(Loc.T("Sắp hết bi!"), Loc.F("Còn {0}. Bổ sung để thả tiếp, lên cấp cho mọi tướng.", Ico.N(S.balls, Ico.Ball)));
                     else Header(Loc.T("Hết bi!"), Loc.T("Bi để thả máy bi, lên cấp cho mọi tướng."));
                     redraw = () => DrawRefill(pop.first);
                     break;
@@ -561,7 +561,7 @@ namespace PokiClash
             int stock = Trees.Stock(S, D.Cfg, now);
             if (Trees.Open(S, D.Cfg) > 0)
             {
-                var c = Cell(Loc.T("Cây bi"), stock > 0 ? Loc.F("Cây đang có {0} bi chờ hái ở Nhà.", stock) : Loc.T("Cây bi ra bi theo giờ ở Nhà."), ShopHue.Mint);
+                var c = Cell(Loc.T("Cây bi"), stock > 0 ? Loc.F("Cây đang có {0} chờ hái ở Nhà.", Ico.N(stock, Ico.Ball)) : Loc.T("Cây bi ra bi theo giờ ở Nhà."), ShopHue.Mint);
                 if (stock > 0) c.Button(Loc.T("Tới Nhà"), BtnColor.Green, () =>
                 {
                     Close();

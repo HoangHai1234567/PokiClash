@@ -116,7 +116,7 @@ namespace PokiClash
             icon.color = open ? Color.white : new Color(0.3f, 0.29f, 0.38f, 0.75f);
             title.text = n.FaceCount > 1 && !n.IsElem ? n.FaceName(face) : n.Name; // ô chọn: mặt đang chọn; ô 5 hệ: tên ô (hệ ở bảng đáy)
             title.color = open ? SoPhepColors.Cream : SoPhepColors.Dim;
-            sub.text = maxed ? Loc.T("Đã vẽ") : n.stones > 0 && lv == 0 ? Loc.F("{0} nét · {1} đá", cost, n.stones) : Loc.F("{0} nét", cost);
+            sub.text = maxed ? Loc.T("Đã vẽ") : n.stones > 0 && lv == 0 ? Loc.F("{0} nét · {1}", cost, Ico.N(n.stones, Ico.Evo)) : Loc.F("{0} nét", cost);
             sub.color = !open ? SoPhepColors.Dim : maxed ? chc : canBuy ? SoPhepColors.Gold : SoPhepColors.Muted;
             bool multi = n.MaxLv > 1;
             badge.gameObject.SetActive(multi);

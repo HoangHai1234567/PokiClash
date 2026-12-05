@@ -105,14 +105,14 @@ namespace PokiClash
             int cost = Potential.SpinCost(s, cfg, id, locks);
             int lk = Potential.LockCount(s, cfg, id, locks);
             bool canSpin = open - lk > 0 && s.potentialStones >= cost;
-            spin.SetText(canSpin ? Loc.F("Khai phá ({0} đá)", cost) : open - lk <= 0 ? Loc.T("Không còn ô để quay") : Loc.F("Cần {0} đá", cost));
+            spin.SetText(canSpin ? Loc.F("Khai phá ({0})", Ico.N(cost, Ico.Stone)) : open - lk <= 0 ? Loc.T("Không còn ô để quay") : Loc.F("Cần {0}", Ico.N(cost, Ico.Stone)));
             spin.Interactable = canSpin;
             if (spinCrystal)
             {
                 int cc = Potential.SpinCost(s, cfg, id, locks, true);
                 bool canC = open - lk > 0 && s.potentialCrystals >= Potential.CrystalCost && s.potentialStones >= cc;
                 spinCrystal.gameObject.SetActive(s.potentialCrystals > 0 || canC);
-                spinCrystal.SetText(cc > 0 ? Loc.F("Đá tinh (1 + {0} đá)", cc) : Loc.T("Đá tinh (1)"));
+                spinCrystal.SetText(cc > 0 ? Loc.F("Đá tinh ({0} + {1})", Ico.N(1, Ico.Crystal), Ico.N(cc, Ico.Stone)) : Loc.F("Đá tinh ({0})", Ico.N(1, Ico.Crystal)));
                 spinCrystal.Interactable = canC;
             }
             note.text = Loc.F("Mỗi ô quay 1 đá, mỗi ô khoá thêm {0} đá, khoá tối đa {1} ô. ", cfg.potential.lockCost, cfg.potential.maxLocks) +

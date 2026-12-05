@@ -202,7 +202,7 @@ namespace PokiClash
             var jar = Blackjack.Finish(S, D, game, game.tier, Now, rng);
             App.Save.Save();
             int net = game.mode == TableMode.Paid ? game.payout - staked : game.mode == TableMode.Free ? Casino.FreeWin(game.payout, staked) : 0;
-            if (game.mode != TableMode.Practice) App.Toasts.Show(Loc.F("Đêm Bài: ván bỏ dở đã tính, {0} bi", net >= 0 ? "+" + net : net.ToString()), Icon("ball"));
+            if (game.mode != TableMode.Practice) App.Toasts.Show(Loc.F("Đêm Bài: ván bỏ dở đã tính, {0}", net >= 0 ? Ico.Plus(net, Ico.Ball) : Ico.Minus(-net, Ico.Ball)), Icon("ball"));
             if (jar.full && jar.rewards.Count > 0) App.Toasts.Show(Loc.T("Hũ bàn đầy: ") + CasinoUi.Rewards(jar.rewards), Icon("chest"));
             game = null;
         }
@@ -281,7 +281,7 @@ namespace PokiClash
                 : anyWin ? (game.results.Any(r => r == 2) || net >= game.Staked * 2 ? CasinoTableHud.Tone.Big : CasinoTableHud.Tone.Win)
                 : CasinoTableHud.Tone.Lose;
             SetBanner(head + " " + (game.mode == TableMode.Practice ? Loc.T("(ván tập)")
-                : net > 0 ? Loc.F("+{0} bi", net) : net < 0 ? Loc.F("−{0} bi", -net) : ""), tone);
+                : net > 0 ? Ico.Plus(net, Ico.Ball) : net < 0 ? Ico.Minus(-net, Ico.Ball) : ""), tone);
             if (!anyWin) App.Audio.Play(allPush ? "click" : "stamp", 0.5f);
             AfterRound(net, game.mode == TableMode.Paid ? jar : null, null);
         }
@@ -796,7 +796,7 @@ namespace PokiClash
                 }
             }
             int staked = game.Staked;
-            bet.label.text = game.mode == TableMode.Paid ? Loc.F("{0} bi", NumFmt.Short(staked)) : game.mode == TableMode.Free ? Loc.T("miễn phí") : "";
+            bet.label.text = game.mode == TableMode.Paid ? Ico.N(NumFmt.Short(staked), Ico.Ball) : game.mode == TableMode.Free ? Loc.T("miễn phí") : "";
             if (bump && bet.root.gameObject.activeSelf) StartCoroutine(Pop(bet.root, 1f, 1.15f, 0.16f));
         }
 
@@ -971,7 +971,7 @@ namespace PokiClash
             // nút chính: có HUD thì chỉ "Chia bài" như "Quay" của Máy Quả (bộ cược bên trái đã ghi mức cược); prefab cũ thêm dòng giá nhỏ
             deal.SetText(mode == TableMode.Free ? Loc.T("Ván miễn phí") : mode == TableMode.Practice ? Loc.T("Ván tập")
                 : hud ? Loc.T("Chia bài")
-                : Loc.T("Chia bài") + "\n<size=55%>" + Loc.F("{0} bi", NumFmt.Short(BetNow)) + "</size>");
+                : Loc.T("Chia bài") + "\n<size=55%>" + Ico.N(NumFmt.Short(BetNow), Ico.Ball) + "</size>");
             deal.SetRole(mode == TableMode.Practice ? BtnColor.Blue : BtnColor.Green);
             bool playing = game != null && game.phase == BjPhase.Player;
             // đang ván: 4 nút phủ cả hàng đáy, bộ cược của HUD ẩn

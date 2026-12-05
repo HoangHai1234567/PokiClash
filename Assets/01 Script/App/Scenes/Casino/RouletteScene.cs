@@ -406,9 +406,9 @@ namespace PokiClash
             var tone = mode == TableMode.Practice ? CasinoTableHud.Tone.Idle : r.wins.Count == 0 ? (mode == TableMode.Free ? CasinoTableHud.Tone.Idle : CasinoTableHud.Tone.Lose)
                 : r.pocket == Roulette.StarPocket || r.payout >= r.staked * 4 ? CasinoTableHud.Tone.Big : CasinoTableHud.Tone.Win;
             SetBanner(name + " · " + (r.wins.Count == 0
-                ? (mode == TableMode.Practice ? Loc.T("trượt (vòng tập)") : mode == TableMode.Free ? Loc.T("trượt, không mất gì") : Loc.F("trượt · −{0} bi", r.staked))
+                ? (mode == TableMode.Practice ? Loc.T("trượt (vòng tập)") : mode == TableMode.Free ? Loc.T("trượt, không mất gì") : Loc.F("trượt · {0}", Ico.Minus(r.staked, Ico.Ball)))
                 : mode == TableMode.Practice ? Loc.F("trúng {0} cửa (vòng tập)", r.wins.Count)
-                : Loc.F("trúng {0} cửa · {1} bi", r.wins.Count, net >= 0 ? "+" + net : net.ToString())), tone);
+                : Loc.F("trúng {0} cửa · {1}", r.wins.Count, net >= 0 ? Ico.Plus(net, Ico.Ball) : Ico.Minus(-net, Ico.Ball))), tone);
             PlaceMarker(r.pocket);
             Draw();
             Say(Loc.F("{0}!", name), 1.6f);
@@ -699,7 +699,7 @@ namespace PokiClash
         {
             var sp = stackSprites != null && stackSprites.Length > 0 ? stackSprites[Mathf.Clamp(playTier, 0, stackSprites.Length - 1)] : null;
             if (sp) win.img.sprite = sp;
-            win.label.text = Loc.F("+{0} bi", NumFmt.Short(amount));
+            win.label.text = Ico.N("+" + NumFmt.Short(amount), Ico.Ball);
             win.root.gameObject.SetActive(false);
             if (!dealerRig || !dealerRig.Has("pay"))
             {
@@ -922,11 +922,11 @@ namespace PokiClash
             Tint(star, shown, lastPocket == Roulette.StarPocket);
             if (!spinning && !shown)
                 SetBanner(bets.Count == 0 ? Loc.T("Chạm ô trên bảng cược để đặt chip")
-                    : Loc.F("Chip {0}/{1} · mỗi chip {2} bi", bets.Count, Mathf.Min(C.chips, chips.Length), bet) +
+                    : Loc.F("Chip {0}/{1} · mỗi chip {2}", bets.Count, Mathf.Min(C.chips, chips.Length), Ico.N(bet, Ico.Ball)) +
                       (mode == TableMode.Paid ? "" : " · " + (mode == TableMode.Free ? Loc.T("miễn phí") : Loc.T("vòng tập"))));
             // nút chính: chữ to, tổng tiền cược dòng nhỏ dưới (như Chia bài của Đêm Bài)
             spin.SetText(mode == TableMode.Free ? Loc.T("Quay miễn phí") : mode == TableMode.Practice ? Loc.T("Quay tập")
-                : bets.Count > 0 ? Loc.T("Quay") + "\n<size=55%>" + Loc.F("{0} bi", NumFmt.Short(bets.Count * bet)) + "</size>" : Loc.T("Quay"));
+                : bets.Count > 0 ? Loc.T("Quay") + "\n<size=55%>" + Ico.N(NumFmt.Short(bets.Count * bet), Ico.Ball) + "</size>" : Loc.T("Quay"));
             spin.SetRole(mode == TableMode.Practice ? BtnColor.Blue : BtnColor.Green);
             spin.Locked = spinning || bets.Count == 0;
             clear.SetText(Loc.T("Bỏ chip"));

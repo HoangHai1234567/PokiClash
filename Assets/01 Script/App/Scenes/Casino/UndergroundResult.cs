@@ -48,7 +48,7 @@ namespace PokiClash
             // hết lượt đánh trong ngày thì không mời đánh lại
             if (Underground.FightsLeft(s, d, now) > 0 && Underground.TierOpen(s, d, tier) && Underground.TiersToday(d, now).Contains(tier)
                 && !(t.weekly && Underground.WonToday(s, d, tier, now)))
-                m.Button(Loc.F("Đánh lại · {0} bi", Underground.Fee(s, d, tier)), win ? BtnColor.Paper : BtnColor.Green, 300, () =>
+                m.Button(Loc.F("Đánh lại · {0}", Ico.N(Underground.Fee(s, d, tier), Ico.Ball)), win ? BtnColor.Paper : BtnColor.Green, 300, () =>
                 {
                     if (!Underground.Pay(s, d, tier, SaveService.Now(), out var why))
                     {

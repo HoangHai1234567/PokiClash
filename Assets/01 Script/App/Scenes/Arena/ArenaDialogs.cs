@@ -42,13 +42,13 @@ namespace PokiClash
         {
             switch (it.k)
             {
-                case ArenaConfig.Coin: return Loc.F("{0} xu", it.n);
-                case "stones": return Loc.F("{0} đá tiềm năng", it.n);
-                case "evo": return Loc.F("{0} đá tiến hóa", it.n);
-                case "crystal": return Loc.F("{0} đá tinh", it.n);
+                case ArenaConfig.Coin: return Ico.N(it.n, Ico.Coin);
+                case "stones": return Ico.N(it.n, Ico.Stone);
+                case "evo": return Ico.N(it.n, Ico.Evo);
+                case "crystal": return Ico.N(it.n, Ico.Crystal);
                 case "shards":
-                    return hero != null && App.Data.Hero(hero) is HeroDef h ? Loc.F("{0} mảnh {1}", it.n, h.name) : Loc.F("{0} mảnh tướng nổi bật", it.n);
-                case "balls": return Loc.F("{0} bi", it.n);
+                    return hero != null && App.Data.Hero(hero) is HeroDef h ? Ico.N(it.n, Ico.Shard) + " " + h.name : Loc.F("{0} tướng nổi bật", Ico.N(it.n, Ico.Shard));
+                case "balls": return Ico.N(it.n, Ico.Ball);
                 default: return it.n + " " + it.k;
             }
         }

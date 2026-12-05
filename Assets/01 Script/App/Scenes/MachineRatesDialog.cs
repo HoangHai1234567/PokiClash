@@ -76,7 +76,7 @@ namespace PokiClash
                 var g = cfg.rings[i];
                 string side = i == 0 ? Loc.T("Nấm trái") : Loc.T("Nấm phải");
                 double hits = i < cfg.ringHits.Length ? cfg.ringHits[i] : 0;
-                list.Add((Loc.F("{0}: đủ {1} lần chạm ra {2}", side, g.n, Pachinko.GiftName(g)), hits > 0 ? Loc.F("≈ {0} lần/bi", Num(hits)) : "",
+                list.Add((Loc.F("{0}: đủ {1} lần chạm ra {2}", side, g.n, Pachinko.GiftLabel(g)), hits > 0 ? Loc.F("≈ {0} lần/bi", Num(hits)) : "",
                     g.k.StartsWith("chest") ? g.k : g.k == "balls" ? "ball" : "exp"));
             }
             return list;
@@ -120,8 +120,8 @@ namespace PokiClash
             double tot = tb.rolls.Sum(q => q.w);
             var parts = tb.rolls.Select(q =>
             {
-                string what = q.k == "balls" ? "bi" : q.k == "exp" ? "EXP" : q.k == "cards" ? Loc.T("thẻ") : q.k == "stones" ? Loc.T("đá tiềm năng") :
-                    q.k == "evo" ? Loc.T("Đá tiến hóa") : q.k == "egg" ? ShopUi.EggName(q.tier) : Loc.T("mảnh tướng");
+                string what = q.k == "balls" ? Ico.Ball : q.k == "exp" ? Ico.Exp : q.k == "cards" ? Ico.Card : q.k == "stones" ? Ico.Stone :
+                    q.k == "evo" ? Ico.Evo : q.k == "egg" ? ShopUi.EggName(q.tier) : Ico.Shard;
                 string range = q.max > q.min ? $"{q.min}–{q.max}" : q.min.ToString();
                 string rar = q.rar.Count > 0
                     ? " (" + string.Join(", ", q.rar.Select(rw => $"{Elements.RarityName(rw.rarity)} {rw.w.ToString("0.##").Replace('.', ',')}")) + ")"

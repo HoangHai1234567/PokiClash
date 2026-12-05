@@ -43,7 +43,7 @@ namespace PokiClash
             portrait.Bind(h, 92, false);
             heroName.text = h.name;
             heroName.color = free ? Theme.Text : Theme.Ink3;
-            stats.text = Loc.F("{0} {1}/giờ · {2} giờ", FarmScene.Dec(Home.Rate(s, d, id, b)), Unit(df.output), FarmScene.Dec(Home.Hours(s, d, id))) + (match ? Loc.F(" · Hợp hệ ×{0}", FarmScene.Num(d.Cfg.farm.match)) : "");
+            stats.text = Loc.F("{0}/giờ · {1} giờ", Amount(FarmScene.Dec(Home.Rate(s, d, id, b)), df.output), FarmScene.Dec(Home.Hours(s, d, id))) + (match ? Loc.F(" · Hợp hệ ×{0}", FarmScene.Num(d.Cfg.farm.match)) : "");
             stats.color = match ? Theme.GreenD : Theme.Ink2;
             place.gameObject.SetActive(free);
             why.gameObject.SetActive(!free);
@@ -53,6 +53,13 @@ namespace PokiClash
                 place.SetOnClick(onPlace);
             }
             else why.text = at >= 0 ? Loc.F("Đang làm ở {0}", Home.Def(d.Cfg, Home.Find(hs, at).def).Name) : Loc.F("Nghỉ còn {0} phút", Math.Ceiling(rest / 60000));
+        }
+
+        // số lượng thứ làm ra: "3,5 <icon>" (icon trong chữ); thứ không có icon (lò câu) thì giữ chữ đơn vị
+        public static string Amount(string n, string output)
+        {
+            string ic = Ico.OfOutput(output);
+            return ic != null ? Ico.N(n, ic) : n + " " + Unit(output);
         }
 
         public static string Unit(string output) => output switch
@@ -79,7 +86,7 @@ namespace PokiClash
             portrait.Bind(h, 92, false);
             heroName.text = h.name;
             heroName.color = free ? Theme.Text : Theme.Ink3;
-            stats.text = Loc.F("{0} bi/giờ · {1} giờ", FarmScene.Dec(Farm.Rate(s, d, id, spot)), FarmScene.Dec(Farm.Hours(s, d, id))) + (match ? Loc.F(" · Hợp hệ ×{0}", FarmScene.Num(d.Cfg.farm.match)) : "");
+            stats.text = Loc.F("{0}/giờ · {1} giờ", Ico.N(FarmScene.Dec(Farm.Rate(s, d, id, spot)), Ico.Ball), FarmScene.Dec(Farm.Hours(s, d, id))) + (match ? Loc.F(" · Hợp hệ ×{0}", FarmScene.Num(d.Cfg.farm.match)) : "");
             stats.color = match ? Theme.GreenD : Theme.Ink2;
             place.gameObject.SetActive(free);
             why.gameObject.SetActive(!free);

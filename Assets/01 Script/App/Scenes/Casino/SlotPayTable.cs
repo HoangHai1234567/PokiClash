@@ -76,7 +76,7 @@ namespace PokiClash
                     continue;
                 }
                 string note = p.sym == Slots.Badge
-                    ? (c.badgeShards.Length > 0 ? Loc.F("Thêm {0} mảnh tướng khách mời (theo mức cược)", string.Join(" / ", c.badgeShards)) : Loc.T("Huy hiệu khách mời"))
+                    ? (c.badgeShards.Length > 0 ? Loc.F("Thêm {0} tướng khách mời (theo mức cược)", Ico.N(string.Join(" / ", c.badgeShards), Ico.Shard)) : Loc.T("Huy hiệu khách mời"))
                     : p.sym == Slots.BallSym ? Loc.T("Ba viên bi") : Loc.F("Ba {0}", SlotScene.SymName(p.sym));
                 list.Add((new[] { p.sym, p.sym, p.sym }, "×" + p.pays, note));
             }
@@ -113,8 +113,8 @@ namespace PokiClash
                 if (r.note) r.note.text = note;
             }
             if (footer)
-                footer.text = Loc.F("Cược {0} bi chia 5 đường, mỗi đường {1} bi: trúng trả × số này", bet,
-                    (bet / (float)Slots.Lines).ToString("0.#")) + (string.IsNullOrEmpty(rtp) ? "" : "\n" + rtp);
+                footer.text = Loc.F("Cược {0} chia 5 đường, mỗi đường {1}: trúng trả × số này", Ico.N(bet, Ico.Ball),
+                    Ico.N((bet / (float)Slots.Lines).ToString("0.#"), Ico.Ball)) + (string.IsNullOrEmpty(rtp) ? "" : "\n" + rtp);
         }
 
         public void Hide()

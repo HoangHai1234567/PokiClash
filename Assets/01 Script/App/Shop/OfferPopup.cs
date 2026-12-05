@@ -514,7 +514,7 @@ namespace PokiClash
             double wait = Shop.PiggyWait(S, C, Now);
             p.sub.text = can ? Loc.T("Đập lọ để lấy hết bi đã tích. Mỗi bi bạn thả bỏ 1 bi vào lọ.")
                 : wait > 0 ? Loc.F("Lọ vừa đập. Đập lại được sau {0}.", ShopUi.Clock(wait))
-                : Loc.F("Đủ {0} bi mới đập được. Mỗi bi bạn thả bỏ 1 bi vào lọ.", Math.Ceiling(cap * C.piggy.minPct));
+                : Loc.F("Đủ {0} mới đập được. Mỗi bi bạn thả bỏ 1 bi vào lọ.", Ico.N((long)Math.Ceiling(cap * C.piggy.minPct), Ico.Ball));
             p.sub.fontSizeMax = 32;
             HeadRow(0, pk != null && pk.price > 0 ? n / (pk.price * C.valuePerUsd) : 0);
             float h = ItemsNode(new List<ShopItem> { new ShopItem { k = "balls", n = Math.Max(n, 0) } }, ShopHue.Gold,
@@ -759,7 +759,7 @@ namespace PokiClash
             p.bannerTitle.text = pop.warn ? Loc.T("Sắp hết bi!") : Loc.T("Hết bi!");
             Theme.SetSprite(p.packArt, ShopUi.Balls(3));
             p.packArt.preserveAspect = true;
-            p.sub.text = pop.warn ? Loc.F("Còn {0} bi. Bổ sung để thả tiếp, lên cấp cho mọi tướng.", S.balls) : Loc.T("Bi để thả máy bi, lên cấp cho mọi tướng.");
+            p.sub.text = pop.warn ? Loc.F("Còn {0}. Bổ sung để thả tiếp, lên cấp cho mọi tướng.", Ico.N(S.balls, Ico.Ball)) : Loc.T("Bi để thả máy bi, lên cấp cho mọi tướng.");
             float contentH = FreeColumns();
             Mute(!pop.free);
             LayoutGroup(contentH + 30, true);
@@ -776,7 +776,7 @@ namespace PokiClash
             p.bannerTitle.text = pop.warn ? Loc.T("Sắp hết bi!") : Loc.T("Hết bi!");
             Theme.SetSprite(p.packArt, ShopUi.Balls(3));
             p.packArt.preserveAspect = true;
-            p.sub.text = pop.warn ? Loc.F("Còn {0} bi. Bổ sung để thả tiếp, lên cấp cho mọi tướng.", S.balls) : Loc.T("Bi để thả máy bi, lên cấp cho mọi tướng.");
+            p.sub.text = pop.warn ? Loc.F("Còn {0}. Bổ sung để thả tiếp, lên cấp cho mọi tướng.", Ico.N(S.balls, Ico.Ball)) : Loc.T("Bi để thả máy bi, lên cấp cho mọi tướng.");
             const float hMax = 720;
             RefillColumns(packs, hMax);
             FreeStrip();
@@ -881,7 +881,7 @@ namespace PokiClash
             p.freeAd.gameObject.SetActive(ad);
             if (ad)
             {
-                Ads.Bind(p.freeAd, Loc.F("Xem: +{0} bi", ShopService.FreeBallsN), Ads.FreeBalls);
+                Ads.Bind(p.freeAd, Loc.F("Xem: {0}", Ico.Plus(ShopService.FreeBallsN, Ico.Ball)), Ads.FreeBalls);
                 p.freeAd.SetColor(Theme.Blue);
                 p.freeAd.SetOnClick(WatchAd);
             }

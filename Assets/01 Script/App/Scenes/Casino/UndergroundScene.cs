@@ -367,7 +367,7 @@ namespace PokiClash
                 else
                 {
                     fight.Locked = false;
-                    fight.SetText(won ? Loc.F("Đánh lại · {0}", fee) : Loc.F("Đánh · {0} bi", fee));
+                    fight.SetText(won ? Loc.F("Đánh lại · {0}", Ico.N(fee, Ico.Ball)) : Loc.F("Đánh · {0}", Ico.N(fee, Ico.Ball)));
                     fight.SetRole(won ? BtnColor.Paper : BtnColor.Green);
                     fight.SetOnClick(Fight);
                 }
@@ -732,10 +732,10 @@ namespace PokiClash
         {
             switch (it.k)
             {
-                case "evo": return Loc.F("{0} đá tiến hóa", it.n);
-                case "stones": return Loc.F("{0} đá tiềm năng", it.n);
-                case "crystal": return Loc.F("{0} đá tinh", it.n);
-                case "balls": return Loc.F("{0} bi", it.n);
+                case "evo": return Ico.N(it.n, Ico.Evo);
+                case "stones": return Ico.N(it.n, Ico.Stone);
+                case "crystal": return Ico.N(it.n, Ico.Crystal);
+                case "balls": return Ico.N(it.n, Ico.Ball);
                 default: return it.n + " " + it.k;
             }
         }
@@ -756,7 +756,7 @@ namespace PokiClash
                 sb.AppendLine(Loc.F("{0} cấp {1}, {2} sao", d.Hero(m.hero)?.name ?? m.hero, m.level, m.star));
             sb.AppendLine().AppendLine(Loc.F("Luật hôm nay: {0}", Underground.RuleText(e.rule)));
             var lead = d.Hero(Underground.Lead(e));
-            string reward = Loc.F("Thắng lần đầu: {0} bi + {1} mảnh {2}", Mathf.RoundToInt((float)(Underground.Fee(s, d, tier) * cfg.winMult)), tr.shards, lead?.name ?? "");
+            string reward = Loc.F("Thắng lần đầu: {0} + {1} {2}", Ico.N(Mathf.RoundToInt((float)(Underground.Fee(s, d, tier) * cfg.winMult)), Ico.Ball), Ico.N(tr.shards, Ico.Shard), lead?.name ?? "");
             if (tr.items.Count > 0) reward += " + " + string.Join(" + ", tr.items.Select(ItemText));
             sb.AppendLine().AppendLine(reward);
             sb.Append(Loc.T("Thắng lại trong ngày: hoàn lệ phí và quà nhỏ. Thua: mất lệ phí."));

@@ -305,7 +305,7 @@ namespace PokiClash
             u.sellFish.Locked = fishV <= 0;
             int spareN = BlackMarket.SpareCopies(s, d), spareV = BlackMarket.SpareValue(s, d, now);
             bool spareCap = spareN >= c.copyPerStone && BlackMarket.SpareStonesLeft(s, d, now) <= 0; // đủ thẻ nhưng hết lượt đổi hôm nay
-            u.spareText.text = spareN > 0 ? Loc.F("Bản sao thẻ thừa: {0} ({1} bản đổi 1 đá tiềm năng)", spareN, c.copyPerStone)
+            u.spareText.text = spareN > 0 ? Loc.F("Bản sao thẻ thừa: {0} ({1} đổi {2})", Ico.N(spareN, Ico.Card), Ico.N(c.copyPerStone, Ico.Card), Ico.N(1, Ico.Stone))
                 : Loc.T("Chưa có bản sao thẻ thừa (thẻ đã tối đa cấp)");
             Row(u.sellSpare, u.spareRow, spareCap && spareV <= 0 ? Loc.T("Hết lượt hôm nay") : Loc.T("Đổi"), spareV > 0 ? spareV.ToString() : "");
             u.sellSpare.Locked = spareV <= 0;
@@ -410,14 +410,15 @@ namespace PokiClash
         static string ItemName(MkSlot sl)
         {
             var o = sl.offer;
-            if (o.kind == Casino.Bait) return Loc.F("{0} mồi câu", o.n);
+            if (o.kind == Casino.Bait) return Ico.N(o.n, Ico.Bait);
             if (o.kind == "mystery") return Loc.T("Túi hàng lậu");
             if (o.kind == "home") return Mathf.Max(1, o.n) + " " + (D.Cfg.home.Def(sl.deco)?.Name ?? sl.deco);
             if (sl.items.Count == 0) return o.kind;
             var it = sl.items[0];
-            if (it.k == "shards") return Loc.F("{0} mảnh {1}", it.n, D.Hero(it.h)?.name ?? it.h);
-            if (it.k == "copies") return Loc.F("{0} bản sao thẻ {1}", it.n, D.Hero(it.h)?.name ?? it.h);
-            return it.n + " " + ShopUi.ItemName(it);
+            if (it.k == "shards") return Ico.N(it.n, Ico.Shard) + " " + (D.Hero(it.h)?.name ?? it.h);
+            if (it.k == "copies") return Ico.N(it.n, Ico.Card) + " " + (D.Hero(it.h)?.name ?? it.h);
+            string ic = Ico.OfItem(it.k);
+            return ic != null ? Ico.N(it.n, ic) : it.n + " " + ShopUi.ItemName(it);
         }
 
         // ---------- thao tác ----------
@@ -435,7 +436,7 @@ namespace PokiClash
             if (!u.buyPanel)
             {
                 if (Poor(sl.price)) return;
-                App.Modals.Confirm(Loc.T("Mua hàng"), Loc.F("Mua {0} với {1} bi?", ItemName(sl), sl.price), Loc.T("Mua"), () => DoBuy(idx), null,
+                App.Modals.Confirm(Loc.T("Mua hàng"), Loc.F("Mua {0} với {1}?", ItemName(sl), Ico.N(sl.price, Ico.Ball)), Loc.T("Mua"), () => DoBuy(idx), null,
                     BtnColor.Green);
                 return;
             }
@@ -461,7 +462,7 @@ namespace PokiClash
         {
             if (S.balls >= price) return false;
             App.Audio.Play("error");
-            App.Toasts.Show(Loc.F("Cần {0} bi, bạn có {1}", price, S.balls), Icon("ball"));
+            App.Toasts.Show(Loc.F("Cần {0}, bạn có {1}", Ico.N(price, Ico.Ball), Ico.N(S.balls, Ico.Ball)), Icon("ball"));
             if (u.rig) u.rig.Play("che");
             return true;
         }
@@ -527,7 +528,7 @@ namespace PokiClash
             if (s.balls < cost)
             {
                 App.Audio.Play("error");
-                App.Toasts.Show(Loc.F("Cần {0} bi, bạn có {1}", cost, s.balls), Icon("ball"));
+                App.Toasts.Show(Loc.F("Cần {0}, bạn có {1}", Ico.N(cost, Ico.Ball), Ico.N(s.balls, Ico.Ball)), Icon("ball"));
                 if (u.rig) u.rig.Play("che");
                 return;
             }
@@ -563,7 +564,7 @@ namespace PokiClash
             var d = D;
             double band = Casino.Band(S, d);
             var sb = new System.Text.StringBuilder();
-            sb.AppendLine(Loc.F("Giá túi: {0} bi. Mỗi túi ra một món:", BlackMarket.MysteryPrice(S, d)));
+            sb.AppendLine(Loc.F("Giá túi: {0}. Mỗi túi ra một món:", Ico.N(BlackMarket.MysteryPrice(S, d), Ico.Ball)));
             sb.AppendLine();
             foreach (var (roll, p) in BlackMarket.MysteryOdds(d))
                 sb.AppendLine($"{RollText(roll, band)}: {p * 100:0.#}%");
@@ -575,10 +576,10 @@ namespace PokiClash
             string Range(int a, int b) => a == b ? a.ToString() : $"{a}–{b}";
             switch (r.k)
             {
-                case "balls": return Loc.F("{0} bi", Range(Shop.RoundBalls(r.min * band), Shop.RoundBalls(r.max * band)));
-                case "stones": return Loc.F("{0} đá tiềm năng", Range(r.min, r.max));
-                case "evo": return Loc.F("{0} đá tiến hóa", Range(r.min, r.max));
-                case "shards": return Loc.F("{0} mảnh tướng", Range(r.min, r.max));
+                case "balls": return Ico.N(Range(Shop.RoundBalls(r.min * band), Shop.RoundBalls(r.max * band)), Ico.Ball);
+                case "stones": return Ico.N(Range(r.min, r.max), Ico.Stone);
+                case "evo": return Ico.N(Range(r.min, r.max), Ico.Evo);
+                case "shards": return Ico.N(Range(r.min, r.max), Ico.Shard);
                 case "egg": return Range(r.min, r.max) + " " + ShopUi.EggName(r.tier);
                 default: return r.k;
             }
@@ -590,7 +591,7 @@ namespace PokiClash
             if (v <= 0) return;
             App.Save.Save();
             App.Audio.Play("coin");
-            App.Toasts.Show(Loc.F("Bán cá được {0} bi", v), Icon("ball"));
+            App.Toasts.Show(Loc.F("Bán cá được {0}", Ico.N(v, Ico.Ball)), Icon("ball"));
             RewardFly.Balls(v, u.sellFish.transform.position);
             Render();
         }
@@ -601,14 +602,14 @@ namespace PokiClash
             int v = BlackMarket.SpareValue(s, D, Now), n = v * D.Cfg.casino.market.copyPerStone;
             if (v <= 0) return;
             App.Modals.Confirm(Loc.T("Đổi thẻ thừa"),
-                Loc.F("Đổi {0} bản sao thẻ thừa (thẻ đã tối đa cấp, không dùng được nữa) lấy {1} đá tiềm năng? Mỗi ngày đổi tối đa {2} đá.", n, v, D.Cfg.casino.market.stoneDaily),
+                Loc.F("Đổi {0} thẻ thừa (thẻ đã tối đa cấp, không dùng được nữa) lấy {1}? Mỗi ngày đổi tối đa {2}.", Ico.N(n, Ico.Card), Ico.N(v, Ico.Stone), Ico.N(D.Cfg.casino.market.stoneDaily, Ico.Stone)),
                 Loc.T("Đổi"), () =>
                 {
                     int got = BlackMarket.SellSpare(S, D, Now);
                     if (got <= 0) return;
                     App.Save.Save();
                     App.Audio.Play("coin");
-                    App.Toasts.Show(Loc.F("Đổi thẻ thừa được {0} đá tiềm năng", got), Icon("rock"));
+                    App.Toasts.Show(Loc.F("Đổi thẻ thừa được {0}", Ico.N(got, Ico.Stone)), Icon("rock"));
                     RewardFly.Send(RewardFly.To.Cave, App.Art.Icon("rock"), u.sellSpare.transform.position, got);
                     Render();
                 }, null, BtnColor.Green);

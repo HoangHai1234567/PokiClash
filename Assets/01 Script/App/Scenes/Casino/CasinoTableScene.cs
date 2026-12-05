@@ -185,19 +185,19 @@ namespace PokiClash
                 RenderHud(st);
                 return;
             }
-            if (infoToggle) infoToggle.SetText(Loc.F("Cược {0} bi", NumFmt.Short(BetNow)));
+            if (infoToggle) infoToggle.SetText(Loc.F("Cược {0}", Ico.N(NumFmt.Short(BetNow), Ico.Ball)));
             for (int i = 0; i < tiers.Length; i++)
             {
                 bool has = i < Table.bets.Length;
                 tiers[i].gameObject.SetActive(has);
                 if (!has) continue;
                 bool open = Casino.BetOpen(s, Table, i);
-                tiers[i].SetText(open ? Loc.F("{0} bi", NumFmt.Short(Casino.Bet(s, d, Table, i))) : Loc.F("Cấp {0}", Casino.BetLevel(Table, i)));
+                tiers[i].SetText(open ? Ico.N(NumFmt.Short(Casino.Bet(s, d, Table, i)), Ico.Ball) : Loc.F("Cấp {0}", Casino.BetLevel(Table, i)));
                 tiers[i].SetRole(i == PlayTier ? BtnColor.Yellow : BtnColor.Paper); // ván miễn phí luôn ở bậc 1
                 tiers[i].Locked = !open;
             }
             int left = Casino.PlaysLeft(s, d, Game, now);
-            today.text = Loc.F("Hôm nay đã cược {0} bi · đã thắng {1} bi · còn {2} ván có thưởng", st.betToday, st.wonToday, left);
+            today.text = Loc.F("Hôm nay đã cược {0} · đã thắng {1} · còn {2} ván có thưởng", Ico.N(st.betToday, Ico.Ball), Ico.N(st.wonToday, Ico.Ball), left);
             var mode = Mode;
             modeText.gameObject.SetActive(mode != TableMode.Paid);
             modeText.text = mode == TableMode.Free ? Loc.T("Ván đầu miễn phí: không mất bi, thắng thì nhận phần lời")
@@ -258,7 +258,7 @@ namespace PokiClash
             var c = Table;
             string bets = string.Join(" / ", Enumerable.Range(0, c.bets.Length).Select(i => Casino.Bet(S, D, c, i).ToString()));
             App.Modals.Alert(Title, HelpText + "\n\n" +
-                                    Loc.F("Bậc cược: {0} bi (bậc cao mở theo cấp). Mỗi ngày {1} ván có thưởng; hết thì chơi ván tập.", bets, c.daily) + "\n" +
+                                    Loc.F("Bậc cược: {0} (bậc cao mở theo cấp). Mỗi ngày {1} ván có thưởng; hết thì chơi ván tập.", Ico.N(bets, Ico.Ball), c.daily) + "\n" +
                                     Loc.T("Hũ bàn: mọi bi đã cược (thắng hay thua) đổ vào hũ; hũ đầy cho rương theo bậc cao nhất đã cược, bậc cao có mảnh tướng khách mời."),
                 Loc.T("Đã hiểu"));
         }

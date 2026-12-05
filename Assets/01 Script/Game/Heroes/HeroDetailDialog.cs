@@ -754,7 +754,7 @@ namespace PokiClash
             p.shardBox.SetActive(!hp.owned);
             if (!hp.owned)
             {
-                p.shardTitle.text = Loc.F("Chưa có: cần {0} mảnh", hero.shards);
+                p.shardTitle.text = Loc.F("Chưa có: cần {0}", Ico.N(hero.shards, Ico.Shard));
                 p.shardBar.Set(hp.shards, hero.shards, 0, $"{hp.shards}/{hero.shards}", true);
                 p.drops.text = HeroDetail.DropSources(d, hero);
             }
@@ -878,7 +878,7 @@ namespace PokiClash
                     if (p.evoCaption)
                     {
                         p.evoCaption.gameObject.SetActive(true);
-                        p.evoCaption.text = Loc.F("{0}/{1} đá", s.evoStones, evoCost.stones) +
+                        p.evoCaption.text = Ico.N(s.evoStones + "/" + evoCost.stones, Ico.Evo) +
                                             (s.level < evoCost.level ? Loc.F(" · cấp {0}", evoCost.level) : "");
                     }
                 }
@@ -893,7 +893,7 @@ namespace PokiClash
                     bool atGate = step == Progress.StarStep.Evolve;
                     bool can = atGate && Progress.CanEvolve(s, d, id);
                     string caption = atGate
-                        ? Loc.F("{0}/{1} đá", s.evoStones, evoCost.stones) + (s.level < evoCost.level ? Loc.F(" · cấp {0}", evoCost.level) : "")
+                        ? Ico.N(s.evoStones + "/" + evoCost.stones, Ico.Evo) + (s.level < evoCost.level ? Loc.F(" · cấp {0}", evoCost.level) : "")
                         : Loc.F("cần {0} 5 sao", StarTier.Name(tier));
                     // đủ cấp mà thiếu đá (2026-12-01): nút vẫn bấm được (không nhịp phồng) để chào Gói Tiến Hóa đúng số đá còn thiếu
                     bool shortStones = atGate && !can && Offers.EvoShort(s, d, id) > 0;
@@ -918,8 +918,8 @@ namespace PokiClash
                 var c = Progress.StarUpCost(cfg, hero, hp.star);
                 ok = Progress.CanStarUp(s, d, id);
                 p.evolveNeed.text = NoStars
-                    ? Loc.F("Nâng cấp (+{0}% chỉ số): {1}/{2} mảnh {3}{4}", Gain(hp.star, next), hp.shards, c.shards, hero.name, LvNeed(c.level))
-                    : Loc.F("Lên {0} (+{1}% chỉ số): {2}/{3} mảnh {4}{5}", StarTier.Label(cfg, hero, next), Gain(hp.star, next), hp.shards, c.shards, hero.name, LvNeed(c.level));
+                    ? Loc.F("Nâng cấp (+{0}% chỉ số): {1} {2}{3}", Gain(hp.star, next), Ico.N(hp.shards + "/" + c.shards, Ico.Shard), hero.name, LvNeed(c.level))
+                    : Loc.F("Lên {0} (+{1}% chỉ số): {2} {3}{4}", StarTier.Label(cfg, hero, next), Gain(hp.star, next), Ico.N(hp.shards + "/" + c.shards, Ico.Shard), hero.name, LvNeed(c.level));
                 EvolveBar(Icon("shard"), Color.white, hp.shards, c.shards, Loc.F("{0}/{1} mảnh", hp.shards, c.shards));
             }
             else
@@ -931,7 +931,7 @@ namespace PokiClash
                 p.evolveNeed.text = (NoStars
                                         ? Loc.F("Đủ điều kiện tiến hóa: chạm Tiến hóa cạnh tướng để thành {0} (+{1}% chỉ số; ", form, Gain(hp.star, next))
                                         : Loc.F("Đủ {0}: bấm Tiến hóa trên thanh để thành {1} (+{2}% chỉ số; ", tierText, form, Gain(hp.star, next))) +
-                                    Loc.F("{0} đá{1})", gate.stones, (gate.level > 0 ? Loc.F(", cấp {0}", gate.level) : ""));
+                                    Ico.N(gate.stones, Ico.Evo) + (gate.level > 0 ? Loc.F(", cấp {0}", gate.level) : "") + ")";
                 EvolveBar(Icon("shard"), Color.white, hp.shards, after.shards, Loc.F("{0}/{1} mảnh", hp.shards, after.shards));
             }
             p.evolveButton.gameObject.SetActive(true);
@@ -1002,7 +1002,7 @@ namespace PokiClash
                     Render(null);
                 }))
                 return;
-            App.Modals.Confirm(Loc.T("Thiếu đá tiến hóa"), Loc.F("Còn thiếu {0} đá tiến hóa. Xem gói đá ở Cửa hàng?", need), Loc.T("Cửa hàng"),
+            App.Modals.Confirm(Loc.T("Thiếu đá tiến hóa"), Loc.F("Còn thiếu {0}. Xem gói đá ở Cửa hàng?", Ico.N(need, Ico.Evo)), Loc.T("Cửa hàng"),
                 () => ShopPage.Open("eggs"), null, BtnColor.Green);
         }
 

@@ -302,7 +302,7 @@ namespace PokiClash
             App.Save.Save();
             App.Audio.Play("buff");
             bool match = d.Hero(pet.Hero).elem == def.elem;
-            App.Toasts.Show(Loc.F("{0} vào {1}: {2} bi/giờ{3}", d.Hero(pet.Hero).name, def.Name, Dec(Farm.Rate(s, d, pet.Hero, i)), (match ? Loc.T(" (đúng hệ)") : "")), Icon(KindIcon(def.kind)));
+            App.Toasts.Show(Loc.F("{0} vào {1}: {2}/giờ{3}", d.Hero(pet.Hero).name, def.Name, Ico.N(Dec(Farm.Rate(s, d, pet.Hero, i)), Ico.Ball), (match ? Loc.T(" (đúng hệ)") : "")), Icon(KindIcon(def.kind)));
             pet.Place(FarmPet.Mode.Work, SlotPos(i), i, def.kind);
             Build();
             return true;
@@ -379,7 +379,7 @@ namespace PokiClash
             if (n <= 0)
             {
                 if (Farm.Stock(S, D, Now) > 0 && BallBag.Full(S, D.Cfg, Now))
-                    App.Toasts.Show(Loc.F("Túi bi đầy ({0}/{1}). Thả bi ở máy bi rồi quay lại thu.", S.balls, BallBag.Cap(S, D.Cfg, Now)), Icon("ball"));
+                    App.Toasts.Show(Loc.F("Túi bi đầy ({0}). Thả bi ở máy bi rồi quay lại thu.", Ico.N(S.balls + "/" + BallBag.Cap(S, D.Cfg, Now), Ico.Ball)), Icon("ball"));
                 return;
             }
             App.Save.Save();
@@ -389,7 +389,7 @@ namespace PokiClash
             foreach (var (at, k) in from)
                 for (int j = 0; j < Mathf.Min(k, 6); j++)
                     Fx(ball, Color.white, at, new Vector2(Random.Range(-140f, 140f), Random.Range(280f, 480f)), 900, 0.9f, 44, 36, 0, true);
-            App.Toasts.Show(Loc.F("Thu hoạch {0} bi", n), Icon("ball"));
+            App.Toasts.Show(Loc.F("Thu hoạch {0}", Ico.N(n, Ico.Ball)), Icon("ball"));
             Build();
         }
 

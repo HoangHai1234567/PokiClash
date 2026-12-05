@@ -95,7 +95,7 @@ namespace PokiClash
             for (int i = 0; i <= (int)Egg.Turtle; i++)
                 if (i != (int)Egg.Bottle && (bits & (1 << i)) != 0) n++;
             App.Audio?.Play("coin");
-            App.Toasts.Show(Loc.F("Bí mật bản đồ {0}/{1}: {2} +{3} bi", n, EggCount, EggName(e), gift), App.Art ? App.Art.Icon("chest") : null);
+            App.Toasts.Show(Loc.F("Bí mật bản đồ {0}/{1}: {2} {3}", n, EggCount, EggName(e), Ico.Plus(gift, Ico.Ball)), App.Art ? App.Art.Icon("chest") : null);
             App.Save.Save();
         }
 

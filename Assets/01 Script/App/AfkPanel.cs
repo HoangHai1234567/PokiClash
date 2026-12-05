@@ -317,7 +317,7 @@ namespace PokiClash
             foreach (var x in r.shards) shards += x.n;
             App.Audio.Play(shards > 0 ? "coin" : "click");
             Haptics.Play(shards > 0 ? Haptic.Reward : Haptic.UiTap);
-            App.Toasts.Show(shards > 0 ? Loc.F("Nhặt {0} mảnh tướng", shards) : Loc.T("Lần này chưa nhặt được mảnh tướng"), App.Art.Icon("shard"));
+            App.Toasts.Show(shards > 0 ? Loc.F("Nhặt {0}", Ico.N(shards, Ico.Shard)) : Loc.T("Lần này chưa nhặt được mảnh tướng"), App.Art.Icon("shard"));
             foreach (var x in r.shards)
                 if (x.unlocked) App.Toasts.Show(Loc.F("Mở khóa {0}!", D.Hero(x.hero).name), App.Art.Icon("star"));
             // mảnh tướng toả ra từ nút Nhận rồi chui vào ô Tướng (RewardFly)

@@ -56,7 +56,7 @@ namespace PokiClash
             p.idx.text = st.idx.ToString();
             p.tag.text = TagText(st);
             p.tag.color = st.kind != StageKind.Normal || st.tag == StageTag.Gate || st.tag == StageTag.Elite ? Theme.Red : Theme.Text;
-            p.balls.text = Loc.F("+{0} bi", balls);
+            p.balls.text = Ico.Plus(balls, Ico.Ball);
             for (int i = 0; i < p.foes.Length; i++)
             {
                 var f = p.foes[i];

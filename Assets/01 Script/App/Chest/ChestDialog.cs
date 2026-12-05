@@ -88,7 +88,7 @@ namespace PokiClash
                 var res = r.res;
                 var t = Tile(RewardFly.To.Heroes, res.n).Hero(d.Hero(res.hero), $"×{res.n}");
                 if (res.unlocked) t.Tag(Loc.T("MỞ KHÓA!"), Theme.Red);
-                else if (res.converted > 0) t.Tag(Loc.F("→ {0} thẻ", res.converted), Theme.Paper2);
+                else if (res.converted > 0) t.Tag("→ " + Ico.N(res.converted, Ico.Card), Theme.Paper2);
                 else
                 {
                     // tiến độ mảnh: mở khoá (chưa có) hoặc lên sao kế (đã có; 2026-11-17 mảnh dồn để lên sao)

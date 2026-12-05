@@ -80,7 +80,7 @@ namespace PokiClash.Core
             foreach (var e in c.eggs.OrderBy(x => x.tier))
             {
                 sb.Append("<b>").Append(e.Name).Append("</b>: ")
-                    .Append(Loc.F("{0}–{1} mảnh một tướng {2}", e.min, e.max, Elements.RarityName((Rarity)e.tier)));
+                    .Append(Loc.F("{0} một tướng {1}", Ico.N(e.min + "–" + e.max, Ico.Shard), Elements.RarityName((Rarity)e.tier)));
                 if (e.up > 0 && e.tier < Tiers - 1)
                     sb.Append(Loc.F(" · {0}% nở lên {1}", (e.up * 100).ToString("0.#"), Elements.RarityName((Rarity)(e.tier + 1))));
                 sb.Append('\n');

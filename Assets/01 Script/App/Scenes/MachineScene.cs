@@ -389,7 +389,7 @@ namespace PokiClash
             var nx = idle ? NextLockedStep(allowed) : null;
             bool on = nx != null;
             if (on)
-                betNoteText.text = Loc.F("Mốc sau ×{0}", nx.x) + "\n<color=#ffd44f>" + Loc.F("cần {0} bi", nx.balls) + "</color>";
+                betNoteText.text = Loc.F("Mốc sau ×{0}", nx.x) + "\n<color=#ffd44f>" + Loc.F("cần {0}", Ico.N(nx.balls, Ico.Ball)) + "</color>";
             if (on && !betNote.gameObject.activeSelf) betNoteT = 0; // mới hiện: nhún vào
             if (betNote.gameObject.activeSelf != on) betNote.gameObject.SetActive(on);
         }
@@ -512,7 +512,7 @@ namespace PokiClash
                 b.name = "cuoc_x" + bx;
                 b.SetText("×" + bx);
                 b.SetOnClick(() => PickX(bx, need));
-                p.betLocks[i].text = Loc.F("{0} bi", need);
+                p.betLocks[i].text = Ico.N(need, Ico.Ball);
                 xBtns.Add((b, p.betLocks[i], bx));
             }
         }
@@ -534,7 +534,7 @@ namespace PokiClash
             if (!allowed.Contains(x) && idle)
             {
                 int nx = Progress.XBest(s, D.Cfg, x);
-                App.Toasts.Show(Loc.F("Còn {0} bi, cược về ×{1} (×{2} cần có {3} bi)", s.balls, nx, x, Need(x)), App.Art.Icon("ball"));
+                App.Toasts.Show(Loc.F("Còn {0}, cược về ×{1} (×{2} cần có {3})", Ico.N(s.balls, Ico.Ball), nx, x, Ico.N(Need(x), Ico.Ball)), App.Art.Icon("ball"));
                 x = lastX = nx;
             }
             // có đủ bi mở thêm mức: báo và nhún nút mới (như bảng "mốc tiếp theo" của máy tham khảo)
@@ -543,7 +543,7 @@ namespace PokiClash
                 int top = Progress.XBest(s, D.Cfg, int.MaxValue);
                 if (top > maxX)
                 {
-                    App.Toasts.Show(Loc.F("Có {0} bi: mở cược ×{1}, thả nhanh hơn", s.balls, top), App.Art.Icon("ball"));
+                    App.Toasts.Show(Loc.F("Có {0}: mở cược ×{1}, thả nhanh hơn", Ico.N(s.balls, Ico.Ball), top), App.Art.Icon("ball"));
                     App.Audio.Play("pick", 0.7f, 1.2f);
                     var nb = p.betCycle ? p.betCycle : xBtns.Find(q => q.x == top).b;
                     if (nb) StartCoroutine(PopRect(nb.Rect, !p.betCycle && top == x ? 1.08f : 1f));
@@ -597,7 +597,7 @@ namespace PokiClash
             // thanh đếm bản 2 có icon bi ở đầu: chỉ số; bản cũ: câu đủ
             // thanh túi bi: bi đang có / trần túi (BallBag); vượt trần (quà, gói nạp) thì thanh đầy, đổi màu cam
             int cap = BallBag.Cap(s, D.Cfg, Game.SaveService.Now());
-            p.counter.text = V2 ? $"{s.balls}/{cap}" : session > 0 ? Loc.F("Đợt này: {0}/{1}", session, max) : Loc.F("{0} bi · tốn {1}/lần", s.balls, x);
+            p.counter.text = V2 ? $"{s.balls}/{cap}" : session > 0 ? Loc.F("Đợt này: {0}/{1}", session, max) : Loc.F("{0} · tốn {1}/lần", Ico.N(s.balls, Ico.Ball), Ico.N(x, Ico.Ball));
             if (p.bagFill)
             {
                 float f = Mathf.Clamp01(s.balls / (float)Mathf.Max(1, cap));
@@ -918,7 +918,7 @@ namespace PokiClash
             if (legend)
             {
                 int need = cfg.legendMilestone;
-                p.legendBar.Set(Mathf.Min(s.ballsSpent, need), need, 0, V2 ? Loc.F("{0}/{1} bi", Mathf.Min(s.ballsSpent, need), need) : Loc.F("Huyền thoại: {0}/{1} bi", Mathf.Min(s.ballsSpent, need), need));
+                p.legendBar.Set(Mathf.Min(s.ballsSpent, need), need, 0, V2 ? Ico.N(Mathf.Min(s.ballsSpent, need) + "/" + need, Ico.Ball) : Loc.F("Huyền thoại: {0}", Ico.N(Mathf.Min(s.ballsSpent, need) + "/" + need, Ico.Ball)));
                 ShowGift("legend", null);
             }
             else if (gifts)
@@ -926,7 +926,7 @@ namespace PokiClash
                 if (giftBusy > 0) p.legendBar.Set(1, 1, 0, Loc.T("Nhận quà!"));
                 else
                 {
-                    p.legendBar.Set(s.gift, g.n, 0, V2 ? Loc.F("{0}/{1} bi", s.gift, g.n) : Loc.F("{0}: {1}/{2} bi", Pachinko.GiftName(g), s.gift, g.n)); // bản 2: thanh hẹp, quà đã vẽ ở ô quà
+                    p.legendBar.Set(s.gift, g.n, 0, V2 ? Ico.N(s.gift + "/" + g.n, Ico.Ball) : Loc.F("{0}: {1}", Pachinko.GiftLabel(g), Ico.N(s.gift + "/" + g.n, Ico.Ball))); // bản 2: thanh hẹp, quà đã vẽ ở ô quà
                     ShowGift(g.k + s.giftTier, g);
                 }
             }
@@ -968,7 +968,7 @@ namespace PokiClash
             var cfg = D.Cfg;
             if (!s.legendDone)
             {
-                App.Toasts.Show(Loc.F("Thả thêm {0} bi: chắc chắn ra tướng Huyền thoại. Sau đó là các mốc quà.", Mathf.Max(0, cfg.legendMilestone - s.ballsSpent)), App.Art.Icon("star"));
+                App.Toasts.Show(Loc.F("Thả thêm {0}: chắc chắn ra tướng Huyền thoại. Sau đó là các mốc quà.", Ico.N(Mathf.Max(0, cfg.legendMilestone - s.ballsSpent), Ico.Ball)), App.Art.Icon("star"));
                 return;
             }
             if (cfg.gifts.Count == 0) return;
@@ -979,7 +979,7 @@ namespace PokiClash
             {
                 var g = Pachinko.GiftAt(s, cfg, i);
                 left += i == 0 ? g.n - s.gift : g.n;
-                parts.Add(Loc.F("{0} sau {1} bi", Pachinko.GiftName(g), left));
+                parts.Add(Loc.F("{0} sau {1}", Pachinko.GiftLabel(g), Ico.N(left, Ico.Ball)));
                 bannerNear |= g is BannerGiftStep;
             }
             // banner mốc kế (còn xa): báo mốc thứ mấy
@@ -1022,7 +1022,7 @@ namespace PokiClash
             if (next < 0)
             {
                 var locked = steps.Find(q => !allowed.Contains(q.x));
-                if (locked != null) App.Toasts.Show(Loc.F("Có {0} bi để mở ×{1} (đang có {2})", locked.balls, locked.x, S.balls), App.Art.Icon("ball"));
+                if (locked != null) App.Toasts.Show(Loc.F("Có {0} để mở ×{1} (đang có {2})", Ico.N(locked.balls, Ico.Ball), locked.x, Ico.N(S.balls, Ico.Ball)), App.Art.Icon("ball"));
                 next = 0;
             }
             PickX(steps[next].x, steps[next].balls);
@@ -1059,7 +1059,7 @@ namespace PokiClash
             if (!Progress.XAllowed(S, D.Cfg).Contains(bx))
             {
                 App.Audio.Play("machineDeny");
-                App.Toasts.Show(Loc.F("Cần có {0} bi để mở ×{1} (đang có {2})", need, bx, S.balls), App.Art.Icon("ball"));
+                App.Toasts.Show(Loc.F("Cần có {0} để mở ×{1} (đang có {2})", Ico.N(need, Ico.Ball), bx, Ico.N(S.balls, Ico.Ball)), App.Art.Icon("ball"));
                 return;
             }
             bool changed = bx != x;
@@ -1348,8 +1348,8 @@ namespace PokiClash
                     if (OfferHost.Pending > before) return;
                 }
             }
-            string msg = session >= max ? Loc.F("Tối đa {0} bi một đợt, chờ bi rơi hết", max)
-                : S.balls <= 0 ? Loc.T("Hết bi rồi! Thắng ải để có thêm bi") : Loc.F("Cần {0} bi cho mỗi lần thả ×{1}", x, x);
+            string msg = session >= max ? Loc.F("Tối đa {0} một đợt, chờ bi rơi hết", Ico.N(max, Ico.Ball))
+                : S.balls <= 0 ? Loc.T("Hết bi rồi! Thắng ải để có thêm bi") : Loc.F("Cần {0} cho mỗi lần thả ×{1}", Ico.N(x, Ico.Ball), x);
             App.Toasts.Show(msg, App.Art.Icon("ball"));
         }
 
@@ -1500,13 +1500,13 @@ namespace PokiClash
                         SaveNow();
                         break;
                     case RewardKind.Balls:
-                        view.Float(pg.x, pg.y - pg.r - 8, Loc.F("+{0} bi", g.n), MachineBoard.BallPink, 28);
+                        view.Float(pg.x, pg.y - pg.r - 8, Ico.Plus(g.n, Ico.Ball), MachineBoard.BallPink, 28);
                         App.Audio.Play("balls", 0.9f, 1.05f);
                         Haptics.Play(Haptic.LandSmall);
                         FlyBalls(from, g.n);
                         break;
                     case RewardKind.Exp:
-                        view.Float(pg.x, pg.y - pg.r - 8, $"+{g.n} XP", MachineBoard.XpColor, 28);
+                        view.Float(pg.x, pg.y - pg.r - 8, Ico.Plus(g.n, Ico.Exp), MachineBoard.XpColor, 28);
                         GainExp(from, g.n);
                         App.Audio.Play("xp");
                         break;
@@ -1536,14 +1536,14 @@ namespace PokiClash
                     // ô EXP: cột sáng dâng, cụm "kẹo + số" bật ở miệng ô; chùm kẹo phụt ra từ ô ngay sau (0,1 giây, trước 0,3) rồi bay
                     // về bảng số (2026-11-21)
                     if (slot >= 0) view.ExpPop(slot, bx, by, r.n);
-                    else view.Float(bx, by - 20, $"+{r.n} XP", MachineBoard.XpColor);
+                    else view.Float(bx, by - 20, Ico.Plus(r.n, Ico.Exp), MachineBoard.XpColor);
                     GainExp(view.World(bx, by - 24), r.n, slot >= 0 ? 0.1f : 0);
                     App.Audio.Play("xp");
                     Haptics.Play(Haptic.LandSmall);
                     dirty = true;
                     break;
                 case RewardKind.Balls:
-                    view.Float(bx, by - 20, Loc.F("+{0} bi", r.n), MachineBoard.BallPink);
+                    view.Float(bx, by - 20, Ico.Plus(r.n, Ico.Ball), MachineBoard.BallPink);
                     App.Audio.Play("balls");
                     Haptics.Play(Haptic.LandSmall);
                     dirty = true;
@@ -1879,7 +1879,7 @@ namespace PokiClash
             var h = D.Hero(r.hero);
             if (r.k == RewardKind.LegendCopies)
             {
-                App.Toasts.Show(Loc.F("Mốc {0} bi: +{1} bản sao thẻ Huyền thoại của {2}", D.Cfg.legendMilestone, r.n, h.name), App.Art.Icon("star"));
+                App.Toasts.Show(Loc.F("Mốc {0}: {1} thẻ Huyền thoại của {2}", Ico.N(D.Cfg.legendMilestone, Ico.Ball), Ico.Plus(r.n, Ico.Card), h.name), App.Art.Icon("star"));
                 yield break;
             }
             bool closed = false;
@@ -1962,7 +1962,7 @@ namespace PokiClash
             if (bigReward != null)
             {
                 var h = D.Hero(bigReward.hero);
-                App.Toasts.Show(bigReward.k == RewardKind.Hero ? Loc.F("Mốc {0} bi: nhận {1}!", D.Cfg.legendMilestone, h.name) : Loc.F("+{0} bản sao thẻ Huyền thoại của {1}", bigReward.n, h.name), App.Art.Icon("star"));
+                App.Toasts.Show(bigReward.k == RewardKind.Hero ? Loc.F("Mốc {0}: nhận {1}!", Ico.N(D.Cfg.legendMilestone, Ico.Ball), h.name) : Loc.F("{0} thẻ Huyền thoại của {1}", Ico.Plus(bigReward.n, Ico.Card), h.name), App.Art.Icon("star"));
                 bigReward = null;
             }
             if (lvFrom >= 0 && s.level > lvFrom) App.Toasts.Show(Loc.F("Lên cấp {0}!", s.level), App.Art.Icon("exp"));

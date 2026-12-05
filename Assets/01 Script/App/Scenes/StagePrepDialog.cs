@@ -273,7 +273,7 @@ namespace PokiClash
             var pool = Afk.Pool(st);
             App.Toasts.Show(pool.Count > 0 ? Loc.F("Đội AFK ải {0}: rơi mảnh {1}", st.idx, string.Join(", ", pool.Select(x => d.Hero(x.hero).name))) : Loc.F("Đội AFK ải {0}: ải này chỉ ra rương AFK", st.idx), Icon("clock"));
             int n = r.shards.Sum(x => x.n);
-            if (n > 0) App.Toasts.Show(Loc.F("Ải cũ: nhặt {0} mảnh tướng", n), Icon("shard"));
+            if (n > 0) App.Toasts.Show(Loc.F("Ải cũ: nhặt {0}", Ico.N(n, Ico.Shard)), Icon("shard"));
             foreach (var x in r.shards)
                 if (x.unlocked) App.Toasts.Show(Loc.F("Mở khóa {0}!", d.Hero(x.hero).name), Icon("star"));
             ShowAfk();

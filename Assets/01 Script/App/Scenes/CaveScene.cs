@@ -339,9 +339,9 @@ namespace PokiClash
         static string FirstText(CaveTier ct)
         {
             var parts = new List<string>();
-            if (ct.firstStones > 0) parts.Add(Loc.F("{0} đá tiềm năng", ct.firstStones));
-            if (ct.firstCrystals > 0) parts.Add(Loc.F("{0} đá tinh", ct.firstCrystals));
-            if (ct.firstEvo > 0) parts.Add(Loc.F("{0} đá tiến hóa", ct.firstEvo));
+            if (ct.firstStones > 0) parts.Add(Ico.N(ct.firstStones, Ico.Stone));
+            if (ct.firstCrystals > 0) parts.Add(Ico.N(ct.firstCrystals, Ico.Crystal));
+            if (ct.firstEvo > 0) parts.Add(Ico.N(ct.firstEvo, Ico.Evo));
             return string.Join(", ", parts);
         }
 
@@ -717,9 +717,9 @@ namespace PokiClash
             sb.AppendLine(Loc.F("Cấp đề nghị {0} (bạn cấp {1})", ct.level, s.level));
             sb.AppendLine();
             sb.AppendLine(Potential.CaveFirst(s, cur) ? Loc.F("Lần đầu qua: {0} (không cần lượt)", FirstText(ct)) : Loc.T("Đã qua lần đầu."));
-            string win = Loc.F("Mỗi trận thắng: +{0} đá tiềm năng", ct.stones);
+            string win = Loc.F("Mỗi trận thắng: {0}", Ico.Plus(ct.stones, Ico.Stone));
             if (cur + 1 >= cfg.cave.crystalFloor && cfg.cave.crystalDaily > 0)
-                win += Loc.F(", trận thắng đầu ngày thêm {0} đá tinh", cfg.cave.crystalDaily);
+                win += Loc.F(", trận thắng đầu ngày thêm {0}", Ico.N(cfg.cave.crystalDaily, Ico.Crystal));
             sb.AppendLine(win);
             sb.AppendLine(Loc.F("Mỗi ngày {0} lượt thắng, thua không mất lượt.", cfg.cave.winsPerDay));
             sb.Append(Loc.F("Hệ boss theo ngày: {0}.", Schedule(cfg)));

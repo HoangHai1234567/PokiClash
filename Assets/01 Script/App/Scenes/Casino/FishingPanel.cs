@@ -517,9 +517,9 @@ namespace PokiClash
             }
             else
             {
-                sellBtn.SetText(v > 0 ? Loc.F("Bán cá · {0} bi", NumFmt.Short(v)) : Loc.T("Bán cá"));
+                sellBtn.SetText(v > 0 ? Loc.F("Bán cá · {0}", Ico.N(NumFmt.Short(v), Ico.Ball)) : Loc.T("Bán cá"));
                 sellBtn.Locked = v <= 0;
-                baitBtn.SetText(Loc.F("Mua {0} mồi · {1} bi", C.baitPack, Fishing.BaitCost(s, d)));
+                baitBtn.SetText(Loc.F("Mua {0} · {1}", Ico.N(C.baitPack, Ico.Bait), Ico.N(Fishing.BaitCost(s, d), Ico.Ball)));
                 dexBtn.SetText(Loc.F("Sổ Cá {0}/{1}", caught, C.fish.Count));
             }
             SideUi();
@@ -541,7 +541,7 @@ namespace PokiClash
             if (v <= 0) return;
             App.Save.Save();
             App.Audio.Play("coin");
-            App.Toasts.Show(Loc.F("Bán cá được {0} bi", v), Icon("ball"));
+            App.Toasts.Show(Loc.F("Bán cá được {0}", Ico.N(v, Ico.Ball)), Icon("ball"));
             RewardFly.Balls(v, sellBtn.transform.position);
             Render();
             onRefresh?.Invoke();
@@ -914,7 +914,7 @@ namespace PokiClash
             if (banner != null) res.bannerText.text = banner.ToUpperInvariant();
             string rw = CasinoUi.Rewards(c.rewards);
             if (c.setDone is Elem e) rw = Loc.F("Đủ 6 loài hệ {0}!", Elements.Name(e)) + (rw.Length > 0 ? "\n" + rw : "");
-            if (!c.king) rw = (rw.Length > 0 ? rw + "\n" : "") + Loc.F("Vào giỏ, bán ở đây được {0} bi", Fishing.Price(d, new CaughtFish { id = c.fish.id, size = c.size }));
+            if (!c.king) rw = (rw.Length > 0 ? rw + "\n" : "") + Loc.F("Vào giỏ, bán ở đây được {0}", Ico.N(Fishing.Price(d, new CaughtFish { id = c.fish.id, size = c.size }), Ico.Ball));
             res.rewards.text = rw;
             StepResult(0);
             Render();
@@ -1399,7 +1399,7 @@ namespace PokiClash
         }
     }
 
-    // chữ thưởng của đảo (ô thưởng đẹp dùng chung để C8)
+    // chữ thưởng của đảo (ô thưởng đẹp dùng chung để C8); số + icon trong chữ (Core/Ico.cs, người dùng 2026-12-05)
     public static class CasinoUi
     {
         public static string Rewards(List<Reward> rs)
@@ -1410,19 +1410,17 @@ namespace PokiClash
             foreach (var r in rs)
                 switch (r.k)
                 {
-                    case RewardKind.Balls: parts.Add(Loc.F("+{0} bi", r.n)); break;
-                    case RewardKind.Bait: parts.Add(Loc.F("+{0} mồi", r.n)); break;
+                    case RewardKind.Balls: parts.Add(Ico.Plus(r.n, Ico.Ball)); break;
+                    case RewardKind.Bait: parts.Add(Ico.Plus(r.n, Ico.Bait)); break;
                     case RewardKind.Deco: parts.Add(Loc.F("+{0} {1} (vào túi Nhà)", r.n, d.Cfg.home.Def(r.id)?.Name ?? r.id)); break;
                     case RewardKind.Shards:
                         string h = r.res?.hero ?? r.hero;
-                        parts.Add(Loc.F("+{0} mảnh {1}", r.res?.n ?? r.n, h != null ? d.Hero(h)?.name : "")); break;
-                    case RewardKind.EvoStones: parts.Add(Loc.F("+{0} đá tiến hóa", r.n)); break;
-                    case RewardKind.Stones: parts.Add(Loc.F("+{0} đá tiềm năng", r.n)); break;
-                    case RewardKind.Crystal: parts.Add(Loc.F("+{0} đá tinh", r.n)); break;
-                    case RewardKind.Card: parts.Add(Loc.T("+1 bản sao thẻ")); break;
-                    case RewardKind.Egg: parts.Add(Loc.F("+{0} trứng", r.n)); break;
-                    case RewardKind.Exp: parts.Add(Loc.F("+{0} EXP", r.n)); break;
-                    default: parts.Add("+" + r.n); break;
+                        parts.Add((Ico.Plus(r.res?.n ?? r.n, Ico.Shard) + " " + (h != null ? d.Hero(h)?.name : "")).TrimEnd()); break;
+                    case RewardKind.Card: parts.Add(Ico.Plus(1, Ico.Card)); break;
+                    default:
+                        string ic = Ico.Of(r.k);
+                        parts.Add(ic != null ? Ico.Plus(r.n, ic) : "+" + r.n);
+                        break;
                 }
             return string.Join(" · ", parts);
         }
@@ -1438,14 +1436,11 @@ namespace PokiClash
                 if (it == null) continue;
                 switch (it.k)
                 {
-                    case "balls": parts.Add(Loc.F("+{0} bi", Shop.RoundBalls(it.n * Casino.Band(s, d)))); break;
-                    case Casino.Bait: parts.Add(Loc.F("+{0} mồi", it.n)); break;
-                    case "stones": parts.Add(Loc.F("+{0} đá tiềm năng", it.n)); break;
-                    case "evo": parts.Add(Loc.F("+{0} đá tiến hóa", it.n)); break;
-                    case "crystal": parts.Add(Loc.F("+{0} đá tinh", it.n)); break;
-                    case "shards": parts.Add(Loc.F("+{0} mảnh tướng", it.n)); break;
-                    case "copies": parts.Add(Loc.F("+{0} bản sao thẻ", it.n)); break;
-                    default: parts.Add("+" + it.n + " " + it.k); break;
+                    case "balls": parts.Add(Ico.Plus(Shop.RoundBalls(it.n * Casino.Band(s, d)), Ico.Ball)); break;
+                    default:
+                        string ic = Ico.OfItem(it.k);
+                        parts.Add(ic != null ? Ico.Plus(it.n, ic) : "+" + it.n + " " + it.k);
+                        break;
                 }
             }
             return string.Join(" · ", parts);

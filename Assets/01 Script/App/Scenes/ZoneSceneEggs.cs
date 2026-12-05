@@ -449,7 +449,7 @@ namespace PokiClash
             App.Audio?.Play("chest");
             s.balls += ch.gift;
             LandBits.Add(s, GiftKey, zone, ch.sec);
-            App.Toasts.Show(Loc.F("Rương bí ẩn: +{0} bi", ch.gift), Icon("chest"));
+            App.Toasts.Show(Loc.F("Rương bí ẩn: {0}", Ico.Plus(ch.gift, Ico.Ball)), Icon("chest"));
             App.Save.Save(); // màn dựng lại, rương biến mất
         }
 
@@ -558,7 +558,7 @@ namespace PokiClash
                 s.balls += PokeGift;
                 LandBits.Add(s, PokeKey, zone, k);
                 App.Audio?.Play("coin");
-                App.Toasts.Show(Loc.F("Boss hắt xì rơi ra +{0} bi", PokeGift), Icon("chest"));
+                App.Toasts.Show(Loc.F("Boss hắt xì rơi ra {0}", Ico.Plus(PokeGift, Ico.Ball)), Icon("chest"));
                 App.Save.Save();
             }
         }

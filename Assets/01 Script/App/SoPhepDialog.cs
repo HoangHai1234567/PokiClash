@@ -170,7 +170,7 @@ namespace PokiClash
             string why = SoPhep.Block(s, cfg, n.id);
             int cost = SoPhep.CostOf(s, cfg, n);
             p.selCost.text = maxed ? Loc.T("Đã vẽ đủ") : why == "" ?
-                (n.stones > 0 && lv == 0 ? Loc.F("Giá: {0} nét và {1} đá tiến hóa", cost, n.stones) : Loc.F("Giá: {0} nét", cost)) : why;
+                (n.stones > 0 && lv == 0 ? Loc.F("Giá: {0} nét và {1}", cost, Ico.N(n.stones, Ico.Evo)) : Loc.F("Giá: {0} nét", cost)) : why;
             p.selCost.color = maxed ? SoPhepColors.Chapter(n.ch) : why == "" ? SoPhepColors.Gold : SoPhepColors.Coral;
             if (p.panelRim) p.panelRim.color = SoPhepColors.Chapter(n.ch);
             p.draw.gameObject.SetActive(!maxed);

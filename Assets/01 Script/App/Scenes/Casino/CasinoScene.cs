@@ -255,13 +255,13 @@ namespace PokiClash
                 switch (id)
                 {
                     case "tower":
-                        sp.Bind(Loc.T("Tháp Máy Bi"), Loc.F("{0} bi", NumFmt.Short(s.balls)), false, false,
+                        sp.Bind(Loc.T("Tháp Máy Bi"), Ico.N(NumFmt.Short(s.balls), Ico.Ball), false, false,
                             () => App.Router.Go(SceneIds.Machine, SceneIds.Casino));
                         break;
                     case "fishing":
                     {
                         bool open = Casino.Unlocked(s, d, Casino.Fishing);
-                        sp.Bind(NameOf(id), open ? Loc.F("{0} mồi", Fishing.BaitLeft(s, d, now)) : Casino.Need(s, d, Casino.Fishing), !open,
+                        sp.Bind(NameOf(id), open ? Ico.N(Fishing.BaitLeft(s, d, now), Ico.Bait) : Casino.Need(s, d, Casino.Fishing), !open,
                             open && Fishing.FreeLeft(s, d, now) > 0, () => Open(Casino.Fishing));
                         break;
                     }
@@ -425,8 +425,8 @@ namespace PokiClash
             else if (!Casino.TablesAllowed(d)) sb.AppendLine().Append(Loc.T("Lều lữ khách không mở ở khu vực của bạn."));
             var st = Casino.Of(s);
             if (st.betAll > 0)
-                sb.AppendLine().AppendLine().Append(Loc.F("Ở lều lữ khách từ trước tới nay: đã cược {0} bi · đã thắng {1} bi",
-                    NumFmt.Short((long)st.betAll), NumFmt.Short((long)st.wonAll)));
+                sb.AppendLine().AppendLine().Append(Loc.F("Ở lều lữ khách từ trước tới nay: đã cược {0} · đã thắng {1}",
+                    Ico.N(NumFmt.Short((long)st.betAll), Ico.Ball), Ico.N(NumFmt.Short((long)st.wonAll), Ico.Ball)));
             App.Save.Save();
             App.Modals.Alert(Loc.T("Lịch lữ khách"), sb.ToString().TrimEnd(), Loc.T("Đóng"));
             Render();

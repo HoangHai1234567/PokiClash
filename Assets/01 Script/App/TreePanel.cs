@@ -96,7 +96,7 @@ namespace PokiClash
             App.Save.Save();
             App.Audio.Play("coin");
             Haptics.Play(Haptic.Reward);
-            App.Toasts.Show(Loc.F("Hái {0} bi", n) + (mult > 1 ? " (×2)" : ""), App.Art.Icon("ball"));
+            App.Toasts.Show(Loc.F("Hái {0}", Ico.N(n, Ico.Ball)) + (mult > 1 ? " (×2)" : ""), App.Art.Icon("ball"));
             App.Bars.Refresh();
             if (App.Router.CurrentRoot) App.Router.CurrentRoot.Refresh();
             Refresh();

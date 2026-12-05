@@ -376,7 +376,7 @@ namespace PokiClash
                         art.SetOpen((open & HubIslands.Bit(z.id)) != 0);
                     }
             }
-            if (villageBalls) villageBalls.text = Loc.F("{0} bi đang có", s.balls);
+            if (villageBalls) villageBalls.text = Loc.F("{0} đang có", Ico.N(s.balls, Ico.Ball));
             if (village)
                 village.OnClick = () =>
                 {

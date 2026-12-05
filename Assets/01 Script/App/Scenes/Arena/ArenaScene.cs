@@ -165,7 +165,7 @@ namespace PokiClash
                     case "dau_truong":
                     {
                         int left = Arena.Tickets(s, d, now);
-                        sp.Bind(Loc.T("Đấu trường"), Loc.F("Còn {0} vé", left), false, left > 0,
+                        sp.Bind(Loc.T("Đấu trường"), Loc.F("Còn {0}", Ico.N(left, Ico.ArenaTicket)), false, left > 0,
                             () => App.Router.Go(SceneIds.ArenaFight));
                         break;
                     }
@@ -173,11 +173,11 @@ namespace PokiClash
                         sp.Bind(Loc.T("Bảng vàng"), Loc.F("Hạng {0}", Arena.Place(s, d, now)), false, false, () => ArenaBoardDialog.Open());
                         break;
                     case "buc_vinh_quang":
-                        sp.Bind(Loc.T("Bục vinh quang"), Loc.F("{0} · {1} cúp", Arena.Tier(d, st.pts).Name, st.pts), false, st.prevSeason >= 0,
+                        sp.Bind(Loc.T("Bục vinh quang"), Loc.F("{0} · {1}", Arena.Tier(d, st.pts).Name, Ico.N(st.pts, Ico.Trophy)), false, st.prevSeason >= 0,
                             () => ArenaSeasonDialog.Open(Render));
                         break;
                     case "quay_xu":
-                        sp.Bind(Loc.T("Quầy đổi xu"), Loc.F("{0} xu", NumFmt.Short(st.coins)), false, false, () => ArenaShopDialog.Open(Render));
+                        sp.Bind(Loc.T("Quầy đổi xu"), Ico.N(NumFmt.Short(st.coins), Ico.Coin), false, false, () => ArenaShopDialog.Open(Render));
                         break;
                     case "san_tap":
                         sp.Bind(Loc.T("Sân tập"), Loc.T("Đấu tập, không mất vé"), false, false,

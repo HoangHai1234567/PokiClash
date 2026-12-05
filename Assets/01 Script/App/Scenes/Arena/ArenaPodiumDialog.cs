@@ -180,7 +180,7 @@ namespace PokiClash
             {
                 App.Audio.Play("coin");
                 RewardFly.Rewards(r.rewards, from);
-                App.Toasts.Show(Loc.F("Nhận quà mùa: {0} xu", r.coins), Icon("arena_coin"));
+                App.Toasts.Show(Loc.F("Nhận quà mùa: {0}", Ico.N(r.coins, Ico.Coin)), Icon("arena_coin"));
             }
             changed?.Invoke();
             Fill();

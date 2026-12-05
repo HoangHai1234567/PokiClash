@@ -507,7 +507,7 @@ namespace PokiClash
             Race.Run(C, game);
             var res = Race.Finish(S, D, game, Now);
             App.Save.Save();
-            App.Toasts.Show(Loc.F("Trường đua: về thứ {0}/{1}, nhận {2} bi", res.place + 1, res.runners, res.balls), Icon("ball"));
+            App.Toasts.Show(Loc.F("Trường đua: về thứ {0}/{1}, nhận {2}", res.place + 1, res.runners, Ico.N(res.balls, Ico.Ball)), Icon("ball"));
             game = null;
         }
 
@@ -584,7 +584,7 @@ namespace PokiClash
             // nút Đặt cược luôn ở đáy quầy: chưa chọn con nào thì mờ, ghi "Chọn 1 tướng"
             go.gameObject.SetActive(game == null);
             if (hero) hero.transform.parent.gameObject.SetActive(false);
-            go.SetText(pick < 0 ? Loc.T("Chọn 1 tướng") : left > 0 ? Loc.F("Đặt cược · {0} bi", bet) : Loc.T("Đua thử"));
+            go.SetText(pick < 0 ? Loc.T("Chọn 1 tướng") : left > 0 ? Loc.F("Đặt cược · {0}", Ico.N(bet, Ico.Ball)) : Loc.T("Đua thử"));
             go.Locked = pick < 0 || left > 0 && (!chosen || bet > s.balls);
             if (game == null) Preview();
         }
@@ -1267,9 +1267,9 @@ namespace PokiClash
             stadium.Mood = res.place < 3 ? 1f : 0.6f;
             resTitle.text = res.place == 0 ? Loc.T("Về nhất!") : Loc.F("Về thứ {0}/{1}", res.place + 1, res.runners);
             string money = game.bet <= 0 ? Loc.T("Đua thử: không cược, không thưởng.")
-                : res.balls > game.bet ? Loc.F("Thắng cược! Đặt {0} bi, nhận về {1} bi", game.bet, res.balls)
-                : res.balls == game.bet ? Loc.F("Hoà tiền: nhận lại {0} bi", res.balls)
-                : res.balls > 0 ? Loc.F("Đặt {0} bi, nhận về {1} bi", game.bet, res.balls) : Loc.F("Thua cược: mất {0} bi", game.bet);
+                : res.balls > game.bet ? Loc.F("Thắng cược! Đặt {0}, nhận về {1}", Ico.N(game.bet, Ico.Ball), Ico.N(res.balls, Ico.Ball))
+                : res.balls == game.bet ? Loc.F("Hoà tiền: nhận lại {0}", Ico.N(res.balls, Ico.Ball))
+                : res.balls > 0 ? Loc.F("Đặt {0}, nhận về {1}", Ico.N(game.bet, Ico.Ball), Ico.N(res.balls, Ico.Ball)) : Loc.F("Thua cược: mất {0}", Ico.N(game.bet, Ico.Ball));
             lastPlace = game.bet > 0 ? res.place : -1;
             raceBalls = game.bet > 0 ? res.balls : 0;
             resInfo.text = money + (res.points > 0 ? "\n" + Loc.F("+{0} điểm cúp tuần", res.points) + (res.weekReady ? " · " + Loc.T("Đủ điểm: nhận quà tuần!") : "") : "");

@@ -183,7 +183,7 @@ namespace PokiClash
             var mode = Mode;
             if (Hud) // số bi cược đã hiện ở bộ cược: nút chỉ ghi việc
                 spin.SetText(mode == TableMode.Free ? Loc.T("Quay miễn phí") : mode == TableMode.Practice ? Loc.T("Quay tập") : Loc.T("Quay"));
-            else spin.SetText(mode == TableMode.Free ? Loc.T("Quay miễn phí") : mode == TableMode.Practice ? Loc.T("Quay tập") : Loc.F("Quay · {0} bi", BetNow));
+            else spin.SetText(mode == TableMode.Free ? Loc.T("Quay miễn phí") : mode == TableMode.Practice ? Loc.T("Quay tập") : Loc.F("Quay · {0}", Ico.N(BetNow, Ico.Ball)));
             spin.SetRole(mode == TableMode.Practice ? BtnColor.Blue : BtnColor.Green);
             spin.Locked = spinning;
             quick.SetText(Hud ? (fast ? Loc.T("Nhanh: bật") : Loc.T("Nhanh: tắt")) : fast ? Loc.T("Quay nhanh: bật") : Loc.T("Quay nhanh: tắt"));
@@ -234,7 +234,7 @@ namespace PokiClash
                 if (sp.freeWon > 0) parts.Add(Loc.F("3 Rương: +{0} lượt miễn phí!", sp.freeWon));
                 lastLines = parts.Count > 0 ? string.Join(Hud ? " · " : "\n", parts) : Loc.T("Không trúng đường nào");
                 bool hit = sp.payout > 0 || sp.freeWon > 0;
-                Show(hit ? (sp.payout > 0 ? Loc.F("+{0} bi", sp.payout) : Loc.F("+{0} lượt miễn phí!", sp.freeWon)) : Loc.T("Không trúng"), lastLines,
+                Show(hit ? (sp.payout > 0 ? Ico.Plus(sp.payout, Ico.Ball) : Loc.F("+{0} lượt miễn phí!", sp.freeWon)) : Loc.T("Không trúng"), lastLines,
                     hit ? CasinoTableHud.Tone.Win : CasinoTableHud.Tone.Lose);
                 if (sp.payout > 0 || sp.freeWon > 0) App.Audio.Play(sp.freeWon > 0 ? "prize" : "coin", 0.5f + Mathf.Min(0.5f, sp.payout / (float)Mathf.Max(1, round.bet) * 0.1f));
                 yield return Result(sp, round.bet, quickSpin, mode);
@@ -245,9 +245,9 @@ namespace PokiClash
             if (Hud)
             {
                 // dòng chính: kết quả cả lượt; dòng phụ: các đường thắng của lượt cuối + lời / lỗ
-                string main = mode == TableMode.Practice ? (total > 0 ? Loc.F("Trúng {0} bi", total) : Loc.T("Trượt"))
-                    : total > 0 ? Loc.F("Trúng {0} bi", total) + free
-                    : mode == TableMode.Free ? Loc.T("Trượt, không mất gì") : Loc.F("Trượt · −{0} bi", round.bet);
+                string main = mode == TableMode.Practice ? (total > 0 ? Loc.F("Trúng {0}", Ico.N(total, Ico.Ball)) : Loc.T("Trượt"))
+                    : total > 0 ? Loc.F("Trúng {0}", Ico.N(total, Ico.Ball)) + free
+                    : mode == TableMode.Free ? Loc.T("Trượt, không mất gì") : Loc.F("Trượt · {0}", Ico.Minus(round.bet, Ico.Ball));
                 string tail = mode == TableMode.Practice ? Loc.T("quay tập, không nhận")
                     : total > 0 ? (net >= 0 ? Loc.F("lời {0}", net) : Loc.F("lỗ {0}", -net)) : null;
                 string sub = total > 0 && !string.IsNullOrEmpty(lastLines) ? lastLines + (tail != null ? " · " + tail : "") : tail;
@@ -255,9 +255,9 @@ namespace PokiClash
                 Show(main, sub, total > 0 ? (big ? CasinoTableHud.Tone.Big : CasinoTableHud.Tone.Win) : CasinoTableHud.Tone.Lose);
             }
             else
-                Show(mode == TableMode.Practice ? (total > 0 ? Loc.F("Trúng {0} bi (quay tập, không nhận)", total) : Loc.T("Trượt (quay tập)"))
-                    : total > 0 ? Loc.F("Trúng {0} bi", total) + free + " · " + (net >= 0 ? Loc.F("lời {0}", net) : Loc.F("lỗ {0}", -net))
-                    : mode == TableMode.Free ? Loc.T("Trượt, không mất gì") : Loc.F("Trượt · −{0} bi", round.bet), lastLines);
+                Show(mode == TableMode.Practice ? (total > 0 ? Loc.F("Trúng {0} (quay tập, không nhận)", Ico.N(total, Ico.Ball)) : Loc.T("Trượt (quay tập)"))
+                    : total > 0 ? Loc.F("Trúng {0}", Ico.N(total, Ico.Ball)) + free + " · " + (net >= 0 ? Loc.F("lời {0}", Ico.N(net, Ico.Ball)) : Loc.F("lỗ {0}", Ico.N(-net, Ico.Ball)))
+                    : mode == TableMode.Free ? Loc.T("Trượt, không mất gì") : Loc.F("Trượt · {0}", Ico.Minus(round.bet, Ico.Ball)), lastLines);
             spinning = false;
             AfterRound(net, mode == TableMode.Paid ? jar : null, extra);
             if (mode == TableMode.Paid && Casino.PlaysLeft(S, D, Game, Now) <= 0)
@@ -600,13 +600,13 @@ namespace PokiClash
                 return;
             }
             var sb = new System.Text.StringBuilder();
-            sb.AppendLine(Loc.F("Cược {0} bi chia đều 5 đường ({1} bi mỗi đường).", BetNow, BetNow / (float)Slots.Lines));
+            sb.AppendLine(Loc.F("Cược {0} chia đều 5 đường ({1} mỗi đường).", Ico.N(BetNow, Ico.Ball), Ico.N((BetNow / (float)Slots.Lines).ToString("0.#"), Ico.Ball)));
             foreach (var p in C.pays.OrderByDescending(x => x.pays))
                 sb.AppendLine(Loc.F("3 {0}: ×{1} cược đường", SymName(p.sym), p.pays));
             sb.AppendLine(Loc.F("3 Sao: ×{0} cược đường", C.wildPays));
             sb.AppendLine(Loc.F("2 Rương ở đâu cũng được: ×{0} tổng cược. 3 Rương: {1} lượt miễn phí", C.scatter2, C.freeSpins));
             var bs = C.badgeShards;
-            if (bs.Length > 0) sb.AppendLine(Loc.F("3 huy hiệu trên một đường: +{0} mảnh khách mời (theo bậc cược)", string.Join(" / ", bs)));
+            if (bs.Length > 0) sb.AppendLine(Loc.F("3 huy hiệu trên một đường: {0} khách mời (theo bậc cược)", Ico.N("+" + string.Join(" / ", bs), Ico.Shard)));
             sb.AppendLine();
             sb.AppendLine(Loc.F("Hoàn trả {0}% · trúng {1}% số lượt · ra lượt miễn phí {2}%", (e.rtp * 100).ToString("0.0"), (e.hit * 100).ToString("0"),
                 (e.freeP * 100).ToString("0.0")));

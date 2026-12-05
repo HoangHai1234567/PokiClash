@@ -215,7 +215,7 @@ namespace PokiClash
                 var tile = Ui.Spawn(tilePrefab, p.tileHolder).Hero(hero, "×" + r.n).Caption(Theme.Paper, false); // tên to ở dưới
                 var res = r.res;
                 if (res != null && res.unlocked) tile.Tag(Loc.T("MỞ KHÓA!"), Theme.Red);
-                else if (res != null && res.converted > 0) tile.Tag(Loc.F("→ {0} thẻ", res.converted), Theme.Paper2);
+                else if (res != null && res.converted > 0) tile.Tag("→ " + Ico.N(res.converted, Ico.Card), Theme.Paper2);
                 else
                 {
                     var g = Progress.ShardGoal(App.Save.Data, App.Data, r.hero);

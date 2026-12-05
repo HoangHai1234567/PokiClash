@@ -1032,8 +1032,8 @@ namespace PokiClash
         {
             var cfg = Cfg;
             var parts = new List<string> { Pachinko.ChestName(Pachinko.FromKey(cfg.badges.chest[Mathf.Min(tr, cfg.badges.chest.Count) - 1])) };
-            if (tr <= cfg.badges.evo.Length && cfg.badges.evo[tr - 1] > 0) parts.Add(Loc.F("{0} đá tiến hóa", cfg.badges.evo[tr - 1]));
-            if (tr <= cfg.badges.crystal.Length && cfg.badges.crystal[tr - 1] > 0) parts.Add(Loc.F("{0} đá tinh", cfg.badges.crystal[tr - 1]));
+            if (tr <= cfg.badges.evo.Length && cfg.badges.evo[tr - 1] > 0) parts.Add(Ico.N(cfg.badges.evo[tr - 1], Ico.Evo));
+            if (tr <= cfg.badges.crystal.Length && cfg.badges.crystal[tr - 1] > 0) parts.Add(Ico.N(cfg.badges.crystal[tr - 1], Ico.Crystal));
             return string.Join(", ", parts);
         }
 
@@ -1056,7 +1056,7 @@ namespace PokiClash
             sb.AppendLine(Loc.F("★ Thắng trong {0} hiệp", Badges.StarRounds(cfg, st.enemies.Count)));
             if (Open && Badges.Won(s, cfg, zone, tier, fight)) sb.AppendLine(Loc.F("Đã lấy {0}/3 sao. Đánh lại để lấy thêm.", Badges.Stars(s, cfg, zone, tier, fight)));
             sb.AppendLine();
-            sb.AppendLine(Loc.F("Thắng lần đầu: +{0} bi", cfg.badges.ballsBase + cfg.badges.ballsPerTier * tier));
+            sb.AppendLine(Loc.F("Thắng lần đầu: {0}", Ico.Plus(cfg.badges.ballsBase + cfg.badges.ballsPerTier * tier, Ico.Ball)));
             sb.Append(Loc.F("Xong bậc {0}: {1}", Badges.TierName(cfg, tier), TierRewardText(tier)));
             App.Modals.Alert(Loc.F("{0} · {1} · Trận {2}/{3}", Elements.Name(zone), Badges.TierName(cfg, tier), fight, n), sb.ToString(), Loc.T("Đóng"));
         }
@@ -1091,9 +1091,9 @@ namespace PokiClash
                 var g = Badges.GiftOf(cfg, m + k);
                 var parts = new List<string>();
                 if (!string.IsNullOrEmpty(g.chest)) parts.Add(Pachinko.ChestName(Pachinko.FromKey(g.chest)));
-                if (g.evo > 0) parts.Add(Loc.F("{0} đá tiến hóa", g.evo));
-                if (g.crystal > 0) parts.Add(Loc.F("{0} đá tinh", g.crystal));
-                if (g.stones > 0) parts.Add(Loc.F("{0} đá tiềm năng", g.stones));
+                if (g.evo > 0) parts.Add(Ico.N(g.evo, Ico.Evo));
+                if (g.crystal > 0) parts.Add(Ico.N(g.crystal, Ico.Crystal));
+                if (g.stones > 0) parts.Add(Ico.N(g.stones, Ico.Stone));
                 sb.AppendLine(Loc.F("Mốc {0} sao: {1}", Badges.GiftAt(cfg, m + k), string.Join(", ", parts)));
             }
             sb.AppendLine();

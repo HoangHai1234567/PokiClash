@@ -356,11 +356,11 @@ namespace PokiClash
             int n = (int)Math.Floor(st.piggy);
             double cap = Shop.PiggyCap(S, C);
             var pk = C.Pack("piggy");
-            var c = Card(Loc.T("Lọ Bi"), Loc.F("Lọ đang có {0}/{1} bi. Mỗi bi bạn thả bỏ 1 bi vào lọ.", n, cap), ShopHue.Gold)
+            var c = Card(Loc.T("Lọ Bi"), Loc.F("Lọ đang có {0}. Mỗi bi bạn thả bỏ 1 bi vào lọ.", Ico.N(n + "/" + cap, Ico.Ball)), ShopHue.Gold)
                 .Art(ShopUi.PackArt("piggy") ?? ShopUi.Balls(2)).Value(pk.price > 0 ? n / (pk.price * C.valuePerUsd) : 0);
             if (Shop.PiggyCanBreak(S, C, Now)) c.Button(Loc.F("Đập lọ {0}", ShopService.Price(pk.price)), BtnColor.Orange, () => ShopService.BuyPack("piggy", ok => After(ok)));
             else if (Shop.PiggyWait(S, C, Now) > 0) c.Note(Loc.F("Lọ vừa đập. Đập lại được sau {0}.", ShopUi.Clock(Shop.PiggyWait(S, C, Now))));
-            else c.Note(Loc.F("Đủ {0} bi mới đập được.", Math.Ceiling(cap * C.piggy.minPct)));
+            else c.Note(Loc.F("Đủ {0} mới đập được.", Ico.N((long)Math.Ceiling(cap * C.piggy.minPct), Ico.Ball)));
         }
 
         void DrawFree()
@@ -397,7 +397,7 @@ namespace PokiClash
                 }
             // bi, trứng xem quảng cáo, mốc quảng cáo hôm nay
             var grid = Grid(3, 430);
-            Tile(grid, Loc.F("+{0} bi", ShopService.FreeBallsN), Loc.T("Bi miễn phí"), ShopHue.Sky).Art(ShopUi.Balls(1))
+            Tile(grid, Ico.Plus(ShopService.FreeBallsN, Ico.Ball), Loc.T("Bi miễn phí"), ShopHue.Sky).Art(ShopUi.Balls(1))
                 .Ribbon(Loc.T("Miễn phí"), Theme.Green).AdButton(Loc.T("Xem"), Ads.FreeBalls, () => ShopService.FreeBalls(Redraw));
             Tile(grid, ShopUi.EggName(0), Loc.T("1 lần mỗi ngày"), ShopHue.Tier(0)).Art(ShopUi.Egg(0))
                 .Ribbon(Loc.T("Miễn phí"), Theme.Green).AdButton(Loc.T("Nở"), Ads.FreeEgg, () => ShopService.FreeEgg(Redraw));
@@ -433,7 +433,7 @@ namespace PokiClash
                 foreach (int t in bag)
                 {
                     int n = Eggs.Bag(S, t), tier = t;
-                    Tile(bg, ShopUi.EggName(t), Loc.F("Nở {0}–{1} mảnh", C.Egg(t)?.min ?? 12, C.Egg(t)?.max ?? 16), ShopHue.Tier(t)).Art(ShopUi.Egg(t), "×" + n)
+                    Tile(bg, ShopUi.EggName(t), Loc.F("Nở {0}", Ico.N((C.Egg(t)?.min ?? 12) + "–" + (C.Egg(t)?.max ?? 16), Ico.Shard)), ShopHue.Tier(t)).Art(ShopUi.Egg(t), "×" + n)
                         .Ribbon(Loc.T("Trong túi"), Theme.GreenD).Dot(true)
                         .Button(n > 1 ? Loc.F("Nở {0}", Math.Min(10, n)) : Loc.T("Nở"), BtnColor.Green, () => ShopService.HatchEggs(tier, Math.Min(10, n), Redraw));
                 }
@@ -443,7 +443,7 @@ namespace PokiClash
             foreach (var pk in C.packs.Where(x => x.tab == "eggs" && x.items.Count == 1 && x.items[0].k == Shop.Egg).OrderBy(x => x.sort))
             {
                 var it = pk.items[0];
-                var t = Tile(grid, pk.Name, Loc.F("Nở {0}–{1} mảnh", C.Egg(it.r)?.min ?? 12, C.Egg(it.r)?.max ?? 16), ShopHue.Tier(it.r)).Value(ShopUi.ShownMult(pk));
+                var t = Tile(grid, pk.Name, Loc.F("Nở {0}", Ico.N((C.Egg(it.r)?.min ?? 12) + "–" + (C.Egg(it.r)?.max ?? 16), Ico.Shard)), ShopHue.Tier(it.r)).Value(ShopUi.ShownMult(pk));
                 if (it.n > 1) t.Stack(ShopUi.Egg(it.r), 3, "×" + it.n);
                 else t.Art(ShopUi.Egg(it.r));
                 if (pk.daily) t.Ribbon(Loc.T("Hôm nay"), Theme.Red);
@@ -467,10 +467,10 @@ namespace PokiClash
                 else c.Button(ShopService.Price(pk.price), BtnColor.Orange, () => ShopService.BuyPack(pk.id, ok => After(ok)));
             }
             if (st.tickets.Count > 0)
-                Card(Loc.T("Vé chọn tướng"), Loc.F("Bạn có {0} vé: chọn 1 trong 6 tướng gợi ý, nhận đủ mảnh mở khoá.", st.tickets.Count), ShopHue.Sky)
+                Card(Loc.T("Vé chọn tướng"), Loc.F("Bạn có {0}: chọn 1 trong 6 tướng gợi ý, nhận đủ mảnh mở khoá.", Ico.N(st.tickets.Count, Ico.Ticket)), ShopHue.Sky)
                     .Art(ShopUi.PackArt("ticket_rare") ?? App.Art.Icon("team")).Compact().Button(Loc.T("Dùng vé"), BtnColor.Green, () => ShopSheet.OpenTicket(false, 0));
             if (st.Item(Shop.TicketWeek) > 0)
-                Card(Loc.T("Vé tướng tuần"), Loc.F("Bạn có {0} vé: chọn 1 trong 2 tướng tuần.", st.Item(Shop.TicketWeek)), ShopHue.Sky)
+                Card(Loc.T("Vé tướng tuần"), Loc.F("Bạn có {0}: chọn 1 trong 2 tướng tuần.", Ico.N(st.Item(Shop.TicketWeek), Ico.Ticket)), ShopHue.Sky)
                     .Art(App.Art.Icon("star")).Compact().Button(Loc.T("Dùng vé"), BtnColor.Green, () => ShopSheet.OpenTicket(true, 0));
             var names = Shop.FeaturedNow(D, Now).Select(h => D.Hero(h)?.name).Where(x => x != null);
             Card(Loc.T("Tỉ lệ trứng"), Loc.F("Trứng bậc nào nở mảnh tướng bậc đó. Tướng tuần (ra nhiều hơn): {0}.", string.Join(", ", names)), ShopHue.Slate)
@@ -489,7 +489,7 @@ namespace PokiClash
                 bool first = Shop.FirstBonus(S, pk);
                 // hình theo thứ tự gói (nắm, túi, rổ, thùng, rương, xe: trùng tên gói)
                 var art = ShopUi.Balls(Math.Min(6, ++k));
-                var t = Tile(grid, Loc.F("{0} bi", NumFmt.Short(n)), pk.Name, ShopHue.Sky).Art(art).Value(ShopUi.ShownMult(pk));
+                var t = Tile(grid, Ico.N(NumFmt.Short(n), Ico.Ball), pk.Name, ShopHue.Sky).Art(art).Value(ShopUi.ShownMult(pk));
                 if (first) t.Ribbon(Loc.T("Lần đầu ×2"), Theme.Red);
                 PackButton(t, pk);
             }
