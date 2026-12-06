@@ -41,11 +41,26 @@ namespace PokiClash
         [SerializeField] Parts p;
         [Tooltip("Nút Tương khắc (menu Tương khắc: hộp và icon ô tướng); trống thì thẻ như cũ")]
         [SerializeField] SketchButton wheel;
+        // Khung thẻ nét mực DÀY ĐỀU (người dùng 2026-12-06: "line ngoài hơi mỏng, zoom to thì chỗ dày chỗ mỏng, cần đều hơn và dày đều
+        // nhau"; menu "PokiClash/Prefab/Hộp thoại và màn/Màn Tướng: khung thẻ nét đều", Editor/HeroTileFrameMenu.cs): TheKhung (khung
+        // ngoài, nét 10, bốn góc bo đều) thay sk_Panel / sk_CardFrame (nét ~6, góc phình 14–22 và gãy), TheGiay (giấy lót, nét 5 = đường
+        // mực quanh ảnh thẻ) thay sk_Panel x1,3. Ảnh màu thường (vật liệu Plain, mực sẫm Theme.Ink), không phải sprite mã hoá kênh: mực Kit
+        // hiện nâu xám nhạt nên nét trông mỏng. Vẽ bằng code: ArtGen/Heroes/the_tuong/ve_khung_the.py. Trống thì như cũ.
+        [SerializeField] Sprite frameArt, paperArt;
+        // độ lùi của giấy lót trừ dải màu độ hiếm khi dùng khung nét đều: lề 4 + nét 10 của khung − lề 2 của giấy (thay 7 của sk_Panel)
+        const float FrameEdge = 12;
 
         public SketchButton Wheel => wheel;
 
         // Dùng khi nướng prefab (Editor).
         public void Setup(Parts parts) => p = parts;
+
+        // Dùng khi nướng prefab (Editor): khung thẻ nét đều
+        public void SetFrameArt(Sprite frame, Sprite paper)
+        {
+            frameArt = frame;
+            paperArt = paper;
+        }
 
         public void SetupWheel(SketchButton button) => wheel = button;
 
@@ -376,10 +391,15 @@ namespace PokiClash
             if (p.paper)
             {
                 p.card.color = rc;
-                var frame = Theme.RarityHatch(r) ? Sketch.CardFrame : Sketch.Panel;
+                var frame = frameArt ? frameArt : Theme.RarityHatch(r) ? Sketch.CardFrame : Sketch.Panel;
                 if (frame) Theme.SetSprite(p.card, frame);
+                if (paperArt && p.paper.sprite != paperArt)
+                {
+                    Theme.SetSprite(p.paper, paperArt);
+                    p.paper.pixelsPerUnitMultiplier = 1; // sprite 2 px / đơn vị (PPU 200) đã đúng cỡ góc, nét
+                }
                 p.paper.color = fill;
-                float w = Theme.RarityInset(r, 1, 7);
+                float w = Theme.RarityInset(r, 1, frameArt ? FrameEdge : 7);
                 var pr = p.paper.rectTransform;
                 pr.offsetMin = new Vector2(w, w);
                 pr.offsetMax = new Vector2(-w, -w);

@@ -39,6 +39,7 @@ namespace PokiClash.Core
         public bool lowFlash; // giảm nhấp nháy (máy bi: jackpot không chớp mạnh, không phóng to, đèn dịu; GD_Claude/23)
         public float music = 1, sfx = 1; // âm lượng nhạc nền / tiếng (0..1), thanh trượt sakuga ở Sổ tay (2026-11-28); "Âm thanh" tắt thì im hết
         public bool skipShip; // "Bỏ qua đi tàu" (Sổ tay, 2026-11-29): sảnh / Nhà / đảo Casino chuyển bằng mây khép thường, không đi tàu (ShipVoyage.Takes)
+        public bool frameStraight; // "Khung UI nét thẳng" (Sổ tay, 2026-12-06, để người dùng so sánh): mọi khung UI dùng bản nét thẳng thay viền vẽ tay (UI/Kit/FrameSkin)
     }
 
     public sealed class SaveStats
@@ -587,6 +588,7 @@ namespace PokiClash.Core
                 s.settings.music = (float)Math.Max(0, Math.Min(1, J.Num(st, "music", 1)));
                 s.settings.sfx = (float)Math.Max(0, Math.Min(1, J.Num(st, "sfx", 1)));
                 s.settings.skipShip = J.Bool(st, "skipShip", false);
+                s.settings.frameStraight = J.Bool(st, "frameStraight", false);
             }
             var stats = J.Obj(o, "stats");
             s.stats.battles = J.Int(stats, "battles");
@@ -816,6 +818,7 @@ namespace PokiClash.Core
                     ["boil"] = s.settings.boil, ["sound"] = s.settings.sound, ["hints"] = s.settings.hints,
                     ["haptics"] = s.settings.haptics, ["lowFlash"] = s.settings.lowFlash,
                     ["music"] = (double)s.settings.music, ["sfx"] = (double)s.settings.sfx, ["skipShip"] = s.settings.skipShip,
+                    ["frameStraight"] = s.settings.frameStraight,
                 },
                 ["stats"] = new Dictionary<string, object>
                 {

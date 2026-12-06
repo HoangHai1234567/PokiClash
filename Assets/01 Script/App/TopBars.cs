@@ -36,6 +36,11 @@ namespace PokiClash
         // sảnh bản 4 (HubHudMenu): thanh EXP ngang, ô banner người chơi, nhóm ưu đãi cột trái lùi khi có ô AFK; trống thì như cũ
         [SerializeField] RectTransform expFill; // vạch đầy trong lòng thanh EXP (neo trái, rộng theo phần EXP)
         [SerializeField] TextMeshProUGUI expText;
+        // thanh EXP nét v2 (người dùng 2026-12-06 "to hơn, đẹp hơn, rõ ràng hơn"; menu "PokiClash/Prefab/Sảnh và đảo/Sảnh: thanh EXP nét v2"):
+        // ruột vàng khi cấp tối đa thay ruột xanh; trống thì như cũ
+        [SerializeField] Sprite expFillMax;
+        Image expFillImg;
+        Sprite expFillBase;
         [SerializeField] RectTransform banner;
         [SerializeField] Image bannerArt;
         [SerializeField] TextMeshProUGUI bannerName;
@@ -88,6 +93,14 @@ namespace PokiClash
             bannerClick = click;
             afkShift = shift;
             afkStep = step;
+        }
+
+        // Dùng khi dựng prefab (Editor): thanh EXP nét v2
+        public void SetExpBar(RectTransform fill, TextMeshProUGUI text, Sprite fillMax)
+        {
+            expFill = fill;
+            expText = text;
+            expFillMax = fillMax;
         }
 
         public RectTransform Banner => banner;
@@ -296,7 +309,23 @@ namespace PokiClash
             var lo = (RectTransform)expFill.parent;
             float w = lo.rect.width, h = lo.rect.height;
             expFill.gameObject.SetActive(p > 0.001f);
-            expFill.sizeDelta = new Vector2(Mathf.Max(h, w * p), expFill.sizeDelta.y);
+            // sao cấp đè đầu thanh: ruột tính từ mép sao (ngang tâm thanh mép sao ở ~0,75 bán kính) nên EXP ít vẫn thấy đầu ruột (người dùng
+            // 2026-12-06: dưới ~5% ruột khuất hết sau sao); 100% vẫn kín lòng
+            float hidden = 0;
+            if (levelStar && levelStar.gameObject.activeInHierarchy)
+            {
+                var edge = lo.InverseTransformPoint(levelStar.TransformPoint(new Vector3(levelStar.rect.center.x + levelStar.rect.width * 0.5f * 0.75f, 0, 0)));
+                hidden = Mathf.Clamp(edge.x - lo.rect.xMin, 0, w * 0.4f);
+            }
+            float fw = hidden + (w - hidden) * p;
+            if (hidden > 0) fw = Mathf.Max(fw, hidden + h * 0.6f);
+            expFill.sizeDelta = new Vector2(Mathf.Max(h * 1.1f, fw), expFill.sizeDelta.y); // ≥ hai đầu tròn của ruột 9-slice
+            if (expFillMax)
+            {
+                if (!expFillImg && expFill.TryGetComponent(out expFillImg)) expFillBase = expFillImg.sprite;
+                var want = s.level >= cfg.maxLevel ? expFillMax : expFillBase;
+                if (expFillImg && want && expFillImg.sprite != want) expFillImg.sprite = want;
+            }
             if (expText)
                 expText.text = s.level >= cfg.maxLevel ? Loc.T("Cấp tối đa") : s.exp + " / " + Progress.ExpToNext(s.level, cfg);
         }

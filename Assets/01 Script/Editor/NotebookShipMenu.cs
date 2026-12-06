@@ -43,61 +43,7 @@ namespace PokiClash.EditorTools
                 // chèn sau dòng "Gợi ý trong trận" nếu cùng thẻ, không thì ngay sau dòng nguồn
                 var hints = so.FindProperty("p.hintsT").objectReferenceValue as Component;
                 var after = hints && hints.transform.parent.parent == card ? hints.transform.parent : row;
-
-                var copy = Object.Instantiate(row.gameObject, card, false);
-                copy.name = RowName;
-                // con là prefab kit: thay bản sao (đã mất liên kết) bằng bản dựng từ prefab nguồn với cùng chỉnh sửa; nút Bật/Tắt cũ (ẩn) bỏ hẳn
-                for (int i = row.childCount - 1; i >= 0; i--)
-                {
-                    var orig = row.GetChild(i).gameObject;
-                    var cloned = copy.transform.GetChild(i).gameObject;
-                    if (orig.GetComponentInChildren<SketchButton>(true))
-                    {
-                        Object.DestroyImmediate(cloned);
-                        continue;
-                    }
-                    if (!PrefabUtility.IsAnyPrefabInstanceRoot(orig)) continue;
-                    var source = PrefabUtility.GetCorrespondingObjectFromSource(orig);
-                    var fresh = (GameObject)PrefabUtility.InstantiatePrefab(source, copy.transform);
-                    PrefabUtility.SetPropertyModifications(fresh, PrefabUtility.GetPropertyModifications(orig));
-                    fresh.transform.SetSiblingIndex(i);
-                    fresh.name = cloned.name;
-                    Object.DestroyImmediate(cloned);
-                }
-
-                // gạch chì ngăn dòng: nhân bản một gạch có sẵn của thẻ (thẻ chưa xếp thì không có, menu Sakuga sẽ vẽ)
-                int at = after.GetSiblingIndex() + 1;
-                Transform sep = null;
-                foreach (Transform c in card)
-                    if (c.name.StartsWith("gach_"))
-                    {
-                        sep = c;
-                        break;
-                    }
-                if (sep)
-                {
-                    int n = 0;
-                    foreach (Transform c in card)
-                        if (c.name.StartsWith("gach_"))
-                            n++;
-                    var line = Object.Instantiate(sep.gameObject, card, false);
-                    line.name = "gach_" + n;
-                    line.transform.SetSiblingIndex(at++);
-                }
-                copy.transform.SetSiblingIndex(at);
-                var tape = card.Find("bang_keo");
-                if (tape) tape.SetAsLastSibling();
-
-                foreach (var t in copy.GetComponentsInChildren<TextMeshProUGUI>(true))
-                    if (!t.GetComponentInParent<SakugaToggle>() && !t.GetComponentInParent<SketchButton>())
-                        t.text = Label;
-                var icon = copy.transform.Find("icon");
-                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(IconPath);
-                if (icon && icon.GetComponent<Image>()) icon.GetComponent<Image>().sprite = sprite;
-                if (!sprite) Debug.LogWarning("[Sổ tay] Chưa nhập được " + IconPath + " (icon dòng để trống)");
-
-                var toggle = copy.GetComponentInChildren<SakugaToggle>(true);
-                toggle.name = "cong_tac";
+                var toggle = CloneRow(row, after, RowName, Label, IconPath);
                 ship.objectReferenceValue = toggle;
                 so.ApplyModifiedPropertiesWithoutUndo();
                 PrefabUtility.SaveAsPrefabAsset(contents, NotebookPath);
@@ -107,6 +53,68 @@ namespace PokiClash.EditorTools
             {
                 PrefabUtility.UnloadPrefabContents(contents);
             }
+        }
+
+        // nhân bản một dòng có công tắc sakuga (row) vào cùng thẻ, đặt ngay sau dòng after, kèm gạch chì ngăn dòng; đổi chữ, icon; trả công
+        // tắc của dòng mới (tên "cong_tac"). Dùng chung cho dòng Bỏ qua đi tàu và dòng Viền ô nét thẳng (FrameSkinMenu, 2026-12-06).
+        public static SakugaToggle CloneRow(Transform row, Transform after, string rowName, string label, string iconPath)
+        {
+            var card = row.parent;
+            var copy = Object.Instantiate(row.gameObject, card, false);
+            copy.name = rowName;
+            // con là prefab kit: thay bản sao (đã mất liên kết) bằng bản dựng từ prefab nguồn với cùng chỉnh sửa; nút Bật/Tắt cũ (ẩn) bỏ hẳn
+            for (int i = row.childCount - 1; i >= 0; i--)
+            {
+                var orig = row.GetChild(i).gameObject;
+                var cloned = copy.transform.GetChild(i).gameObject;
+                if (orig.GetComponentInChildren<SketchButton>(true))
+                {
+                    Object.DestroyImmediate(cloned);
+                    continue;
+                }
+                if (!PrefabUtility.IsAnyPrefabInstanceRoot(orig)) continue;
+                var source = PrefabUtility.GetCorrespondingObjectFromSource(orig);
+                var fresh = (GameObject)PrefabUtility.InstantiatePrefab(source, copy.transform);
+                PrefabUtility.SetPropertyModifications(fresh, PrefabUtility.GetPropertyModifications(orig));
+                fresh.transform.SetSiblingIndex(i);
+                fresh.name = cloned.name;
+                Object.DestroyImmediate(cloned);
+            }
+
+            // gạch chì ngăn dòng: nhân bản một gạch có sẵn của thẻ (thẻ chưa xếp thì không có, menu Sakuga sẽ vẽ)
+            int at = after.GetSiblingIndex() + 1;
+            Transform sep = null;
+            foreach (Transform c in card)
+                if (c.name.StartsWith("gach_"))
+                {
+                    sep = c;
+                    break;
+                }
+            if (sep)
+            {
+                int n = 0;
+                foreach (Transform c in card)
+                    if (c.name.StartsWith("gach_"))
+                        n++;
+                var line = Object.Instantiate(sep.gameObject, card, false);
+                line.name = "gach_" + n;
+                line.transform.SetSiblingIndex(at++);
+            }
+            copy.transform.SetSiblingIndex(at);
+            var tape = card.Find("bang_keo");
+            if (tape) tape.SetAsLastSibling();
+
+            foreach (var t in copy.GetComponentsInChildren<TextMeshProUGUI>(true))
+                if (!t.GetComponentInParent<SakugaToggle>() && !t.GetComponentInParent<SketchButton>())
+                    t.text = label;
+            var icon = copy.transform.Find("icon");
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(iconPath);
+            if (icon && icon.GetComponent<Image>()) icon.GetComponent<Image>().sprite = sprite;
+            if (!sprite) Debug.LogWarning("[Sổ tay] Chưa nhập được " + iconPath + " (icon dòng để trống)");
+
+            var toggle = copy.GetComponentInChildren<SakugaToggle>(true);
+            toggle.name = "cong_tac";
+            return toggle;
         }
     }
 }

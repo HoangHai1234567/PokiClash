@@ -40,6 +40,8 @@ namespace PokiClash
             public SakugaToggle soundT, hintsT, hapticsT, flashT;
             // dòng "Bỏ qua đi tàu" (menu PokiClash/Prefab/Hộp thoại và màn/Sổ tay: thêm dòng Bỏ qua đi tàu), 2026-11-29; không có nút Bật/Tắt cũ
             public SakugaToggle shipT;
+            // dòng "Khung UI nét thẳng" (menu PokiClash/Prefab/Sảnh và đảo/Khung UI: nét thẳng (so sánh)), 2026-12-06; tạm để so hai bản khung UI
+            public SakugaToggle frameT;
             public SakugaSlider music, sfx; // âm lượng nhạc nền / tiếng (settings.music, settings.sfx)
             public SakugaRadio languageR; // Ngôn ngữ: Tiếng Việt | English
             public TextMeshProUGUI version;
@@ -84,6 +86,8 @@ namespace PokiClash
             Switch(p.flashT, p.lowFlash, st.lowFlash, x => st.lowFlash = x);
             // bật thì sảnh / Nhà / đảo Casino chuyển bằng mây khép thường (ShipVoyage.Takes đọc thẳng bản lưu, không cần áp gì thêm)
             Switch(p.shipT, null, st.skipShip, x => st.skipShip = x);
+            // ô sảnh (nút ≡, hai cột ô, hồ sơ) đổi viền ngay: App.ApplySettings đặt FrameSkin.Straight khi bản lưu đổi
+            Switch(p.frameT, null, st.frameStraight, x => st.frameStraight = x);
             // kéo thì nghe ngay (đổi thẳng AudioService), thả mới lưu; thanh tiếng kêu tách mỗi nấc 10 % để thử độ to
             Volume(p.music, st.music, v => App.Audio.MusicLevel = v, v => st.music = v, false);
             Volume(p.sfx, st.sfx, v => App.Audio.SfxLevel = v, v => st.sfx = v, true);

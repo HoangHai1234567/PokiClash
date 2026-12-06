@@ -1551,8 +1551,12 @@ namespace PokiClash
                 default:
                     S.chests.Add(new PendingChest { kind = Pachinko.Key(kind), x = mult });
                     var col = MachineBoard.ChestColor(kind);
-                    view.Burst(bx, by - 10, col);
-                    view.ChestFx(bx, by - 10, gold ? 3 : 2);
+                    // rương trong cốc quà: chỉ vòng toả của CupFx (người dùng 2026-12-06), không vòng răng cưa + bảng loé
+                    if (slot >= 0 || gold)
+                    {
+                        view.Burst(bx, by - 10, col);
+                        view.ChestFx(bx, by - 10, gold ? 3 : 2);
+                    }
                     view.Float(bx, by - 30, Pachinko.ChestName(kind) + "!", col, gold ? 36 : 30);
                     App.Audio.Play(gold ? "jackpot" : "prize"); // jackpot đã có chuông + xu đổ, không cần ba tiếng xu cũ
                     if (gold)

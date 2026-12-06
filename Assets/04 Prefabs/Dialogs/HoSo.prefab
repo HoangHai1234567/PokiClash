@@ -270,7 +270,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a00c62d16a5393948a5509193321206f, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -319,6 +319,7 @@ GameObject:
   - component: {fileID: 4854916460821171143}
   - component: {fileID: 5652279527297804036}
   - component: {fileID: 3596212202420835704}
+  - component: {fileID: 2344755070741425699}
   m_Layer: 5
   m_Name: nen_o
   m_TagString: Untagged
@@ -383,6 +384,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2344755070741425699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 267702151894866307}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e58e8295dab1e8c48b76b568bb2179e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hand: {fileID: 21300000, guid: e2a6adc2f3d64cb41a494471543e5a64, type: 3}
+  straight: {fileID: 21300000, guid: e64526dc0e623d04db1aa97fc25b4112, type: 3}
 --- !u!1 &336056495596458602
 GameObject:
   m_ObjectHideFlags: 0
@@ -773,6 +788,7 @@ GameObject:
   - component: {fileID: 7274229499333315331}
   - component: {fileID: 8072033276537223848}
   - component: {fileID: 2388608462369733513}
+  - component: {fileID: 2117517421915236080}
   m_Layer: 5
   m_Name: vien_o
   m_TagString: Untagged
@@ -837,6 +853,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &2117517421915236080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572977882106106852}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e58e8295dab1e8c48b76b568bb2179e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hand: {fileID: 21300000, guid: ec43f390e3d7fcd4e987d5ff1c0f1863, type: 3}
+  straight: {fileID: 21300000, guid: 2cd967d33eecba74ebf5261ea582cea6, type: 3}
 --- !u!1 &603595196910008911
 GameObject:
   m_ObjectHideFlags: 0
@@ -3250,6 +3280,7 @@ GameObject:
   - component: {fileID: 211906806156047300}
   - component: {fileID: 100863577718684705}
   - component: {fileID: 4325270942276686422}
+  - component: {fileID: 8882865852947096423}
   m_Layer: 5
   m_Name: vien_o
   m_TagString: Untagged
@@ -3314,6 +3345,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8882865852947096423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2600513307531022249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e58e8295dab1e8c48b76b568bb2179e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hand: {fileID: 21300000, guid: ec43f390e3d7fcd4e987d5ff1c0f1863, type: 3}
+  straight: {fileID: 21300000, guid: 2cd967d33eecba74ebf5261ea582cea6, type: 3}
 --- !u!1 &2624138718138921558
 GameObject:
   m_ObjectHideFlags: 0
@@ -3494,6 +3539,7 @@ GameObject:
   - component: {fileID: 1409884309259069116}
   - component: {fileID: 6923944974624074073}
   - component: {fileID: 290477358933885156}
+  - component: {fileID: 222204263312022606}
   m_Layer: 5
   m_Name: nen_o
   m_TagString: Untagged
@@ -3558,6 +3604,20 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &222204263312022606
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2683818164751032775}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e58e8295dab1e8c48b76b568bb2179e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hand: {fileID: 21300000, guid: e2a6adc2f3d64cb41a494471543e5a64, type: 3}
+  straight: {fileID: 21300000, guid: e64526dc0e623d04db1aa97fc25b4112, type: 3}
 --- !u!1 &2710849982651998757
 GameObject:
   m_ObjectHideFlags: 0
@@ -8736,7 +8796,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a00c62d16a5393948a5509193321206f, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -9240,7 +9300,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a00c62d16a5393948a5509193321206f, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}

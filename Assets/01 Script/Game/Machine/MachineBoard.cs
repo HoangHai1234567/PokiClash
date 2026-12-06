@@ -656,6 +656,12 @@ namespace PokiClash
                 bumpT[peg] = 0;
                 var lit = pg.kind == PegKind.Top ? topLit : bumperLit;
                 if (lit) bumpers[peg].sprite = lit;
+                // u lồi đỉnh máy: chỉ một vòng toả ra quanh tâm (người dùng 2026-12-06), không quầng, không lấp lánh
+                if (pg.kind == PegKind.Top)
+                {
+                    fx.Emit(MachineFx.RingPulse, Local(pg.x, pg.y), (float)pg.r * 2 * K);
+                    return;
+                }
                 fx.Emit(MachineFx.BumperHit, Local(pg.x, pg.y), (float)pg.r * 2 * K / 1.1f);
                 fx.Emit(MachineFx.BumperSpark, Local(pg.x, pg.y), (float)pg.r * 2 * K / 1.1f);
                 return;
@@ -808,10 +814,10 @@ namespace PokiClash
 
         public void JackpotFx(double x, double y) => fx.Emit(MachineFx.Jackpot, Local(x, y), MachineFx.UnitBall);
 
-        // bi lọt cốc dưới mái: bộ vòng, chấm, sao; cốc (cái gần chỗ bi nhất) sáng lên
+        // bi lọt cốc dưới mái: cốc (cái gần chỗ bi nhất) sáng lên và một vòng toả ra quanh tâm cốc rồi mờ đi (người dùng 2026-12-06,
+        // thay bộ vòng, chấm, sao cũ; MachineScene.OnLand cũng bỏ vòng răng cưa + bảng loé rương khi rơi vào cốc)
         public void CupFx(double x, double y)
         {
-            fx.Emit(MachineFx.RingHit, Local(x, y), MachineFx.UnitBall);
             int best = -1;
             double bd = double.MaxValue;
             for (int i = 0; i < Board.cups.Count; i++)
@@ -823,11 +829,17 @@ namespace PokiClash
                     best = i;
                 }
             }
-            if (best < 0) return;
+            if (best < 0)
+            {
+                fx.Emit(MachineFx.RingPulse, Local(x, y), MachineFx.UnitBall);
+                return;
+            }
             var c = Board.cups[best];
             // cỡ như lúc ghép mặt máy tĩnh (ArtGen/Pachinko/ghep_ban.py): cốc rộng 86 % cảm biến, tâm ở 60 % chiều cao cảm biến
             float cw = (float)c.w * 0.86f;
-            Lit("pk_coc_sang", Local(c.x, c.y - c.h / 2 + c.h * 0.6), new Vector2(cw, cw * 56f / 96f) * K, 0.8f);
+            var at = Local(c.x, c.y - c.h / 2 + c.h * 0.6);
+            Lit("pk_coc_sang", at, new Vector2(cw, cw * 56f / 96f) * K, 0.8f);
+            fx.Emit(MachineFx.RingPulse, at, cw * K);
         }
 
         // ---------- đèn làn, loé miệng ống, đèn chạy qua ô, chữ JACKPOT, vòi xu (GD_Claude/23 giai đoạn 2, 3) ----------

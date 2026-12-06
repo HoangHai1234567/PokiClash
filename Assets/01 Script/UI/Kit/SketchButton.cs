@@ -234,7 +234,7 @@ namespace PokiClash.UI
         {
             if (!interactable || locked) return;
             down = true;
-            bg.sprite = pressed;
+            bg.sprite = FrameSkin.Pick(pressed); // bản khung đang chọn (vẽ tay / nét thẳng, FrameSkin)
             if (!noMotion) Motion.Press(true);
             if (label) label.rectTransform.anchoredPosition += Shift;
             if (kieuMoi && primary && !noMotion) PressFx();
@@ -244,7 +244,7 @@ namespace PokiClash.UI
         {
             if (!down) return;
             down = false;
-            bg.sprite = normal;
+            bg.sprite = FrameSkin.Pick(normal);
             if (!noMotion) Motion.Press(false);
             if (label) label.rectTransform.anchoredPosition -= Shift;
         }

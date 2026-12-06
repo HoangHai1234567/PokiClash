@@ -116,7 +116,7 @@ namespace PokiClash.UI
         // Đổi ảnh của một Image kèm material hợp với ảnh: sprite giấy và mực mã hoá kênh (Kit), ảnh thường (Plain).
         public static void SetSprite(UnityEngine.UI.Image img, Sprite s)
         {
-            img.sprite = s;
+            img.sprite = FrameSkin.Pick(s); // khung vẽ tay / nét thẳng theo công tắc so sánh (FrameSkin, 2026-12-06)
             img.material = Sketch.IsEncoded(s) ? Kit : Plain;
         }
 

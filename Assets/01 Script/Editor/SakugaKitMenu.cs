@@ -772,7 +772,7 @@ namespace PokiClash.EditorTools
             new Group { name = "the_am_thanh", tint = new Color(0.87f, 0.94f, 0.98f), tape = new Color(0.67f, 0.84f, 1f, 0.85f),
                 rows = new[] { ("p.soundT", "loa"), ("p.music", "nhac"), ("p.sfx", "chuong") } },
             new Group { name = "the_choi", tint = new Color(0.9f, 0.96f, 0.86f), tape = new Color(0.75f, 0.93f, 0.67f, 0.85f),
-                rows = new[] { ("p.hapticsT", "rung"), ("p.flashT", "mat"), ("p.hintsT", "den"), ("p.shipT", "tau") } }, // tau: NotebookShipMenu
+                rows = new[] { ("p.hapticsT", "rung"), ("p.flashT", "mat"), ("p.hintsT", "den"), ("p.shipT", "tau"), ("p.frameT", "banh_rang") } }, // tau: NotebookShipMenu; banh_rang: FrameSkinMenu
             new Group { name = "the_ngon_ngu", tint = new Color(1f, 0.96f, 0.84f), tape = new Color(1f, 0.92f, 0.62f, 0.85f),
                 rows = new[] { ("p.languageR", "ngon_ngu") } },
             new Group { name = "the_huong_dan", tint = new Color(1f, 0.92f, 0.93f), tape = new Color(1f, 0.75f, 0.84f, 0.85f),

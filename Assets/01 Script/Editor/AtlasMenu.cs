@@ -112,12 +112,132 @@ namespace PokiClash.EditorTools
             return path;
         }
 
+        // ---------- Atlas UI chung (đo batch 2026-12-06, Editor/BatchAudit, Temp/PokiShots/batch) ----------
+        // Ảnh lẻ xen kẽ nhau, mỗi ảnh một texture, nên mỗi chỗ đổi ảnh là một lệnh vẽ: ô lát Nhà mỗi ô một batch (màn Nhà 178 batch), khung
+        // nét vẽ sk_ trên bảng tên / thanh máu / ô đội, thanh trên (EXP, khung ô công trình, băng keo tên). Gom theo nhóm CÙNG cách nhập để
+        // điểm ảnh không đổi (atlas một kiểu sRGB / tuyến tính, một mức nén):
+        // - nha_o_lat: Home/tiles (ASTC 6x6), trừ fill_water (shader nước UIHomeTileWater); nha_o_lat_noel: bản tuyết cùng tên ở
+        //   Resources/Seasons/noel/map (SeasonSkin dùng thẳng sprite đã gói khi cùng khung, tâm, viền) để mùa Noel vẫn gộp được;
+        // - ui_khung: HUD, Kit nhỏ (ASTC 6x6, không mipmap): Hud, Hud/v4, Kit (gốc), Kit/OThuong; trừ ảnh rộng (khung / mặt nạ xiên 1360,
+        //   nền hồ sơ 1024 x 1536, mây chuyển cảnh 1133 x 2688) và ảnh có luật nén riêng (ui_cuon_ 4x4);
+        // - ui_net_ve: sprite mã hoá kênh Baked/Sketch, Sketch2 (sk_*: tuyến tính, không nén) → atlas tuyến tính, không nén; trừ sk_Cloud
+        //   512 x 1024 (một mình nửa trang);
+        // - ui_net_ve_thuong: sprite màu thường Baked/Sketch (sRGB, không nén): Tape, TheKhung, TheGiay, Ring, DashRing; ô lặp (LinedPaper,
+        //   PaperGrid, White: Repeat, vẽ Tiled) để ngoài (trong atlas, Tiled phải sinh từng ô thành lưới).
+        // Nguồn ASTC (Home, Hud, Kit, bản Noel) nhập không nén qua InAtlas, atlas nén một lần cùng mức; nguồn Baked vốn không nén nên giữ.
+        // Code nhận sprite mã hoá theo tên sprite (Sketch.IsEncoded), SeasonSkin tra bản mùa theo tên sprite khi sprite đã gói.
+        const string HomeTiles = "Assets/03 Art/Home/tiles";
+        const string NoelMap = "Assets/03 Art/Seasons/Resources/Seasons/noel/map";
+        public const string NhaOLatPath = "Assets/03 Art/Home/nha_o_lat.spriteatlasv2";
+        public const string NhaOLatNoelPath = "Assets/03 Art/Seasons/nha_o_lat_noel.spriteatlasv2";
+        public const string UiKhungPath = "Assets/03 Art/Hud/ui_khung.spriteatlasv2";
+        public const string NetVePath = "Assets/03 Art/Baked/ui_net_ve.spriteatlasv2";
+        public const string NetVeThuongPath = "Assets/03 Art/Baked/ui_net_ve_thuong.spriteatlasv2";
+        static readonly string[] UiKhungDirs = { "Assets/03 Art/Hud", "Assets/03 Art/Hud/v4", "Assets/03 Art/Kit", "Assets/03 Art/Kit/OThuong" };
+        static readonly string[] UiKhungSkip = { "ho_so_nen.png", "duoi_xien.png", "khung_xien.png", "khung_xien_vanh.png", "mat_xien.png" };
+        static readonly string[] NetVeDirs = { "Assets/03 Art/Baked/Sketch", "Assets/03 Art/Baked/Sketch2" };
+        static readonly string[] NetVeThuongFiles = { "Tape.png", "TheKhung.png", "TheGiay.png", "Ring.png", "DashRing.png" };
+
+        static bool Top(string path, string dir) => path.StartsWith(dir + "/") && path.EndsWith(".png") && path.IndexOf('/', dir.Length + 1) < 0;
+
+        public static bool InNhaOLat(string path)
+        {
+            path = path.Replace('\\', '/');
+            return Top(path, HomeTiles) && Path.GetFileName(path) != "fill_water.png";
+        }
+
+        public static bool InNhaOLatNoel(string path)
+        {
+            path = path.Replace('\\', '/');
+            return Top(path, NoelMap) && Path.GetFileName(path) != "fill_water.png" && File.Exists(HomeTiles + "/" + Path.GetFileName(path));
+        }
+
+        public static bool InUiKhung(string path)
+        {
+            path = path.Replace('\\', '/');
+            if (!UiKhungDirs.Any(d => Top(path, d))) return false;
+            var f = Path.GetFileName(path);
+            return !UiKhungSkip.Contains(f) && !f.StartsWith("may_chuyen_") && !f.StartsWith("ui_cuon_");
+        }
+
+        // nguồn Baked: không qua ArtImporter (ảnh nướng giữ cách nhập lúc nướng), chỉ chọn sprite đơn
+        static bool IsSingleSprite(string path) =>
+            AssetImporter.GetAtPath(path) is TextureImporter t && t.textureType == TextureImporterType.Sprite && t.spriteImportMode == SpriteImportMode.Single;
+
+        public static bool InNetVe(string path)
+        {
+            path = path.Replace('\\', '/');
+            var f = Path.GetFileName(path);
+            return NetVeDirs.Any(d => Top(path, d)) && f.StartsWith("sk_") && f != "sk_Cloud.png";
+        }
+
+        public static bool InNetVeThuong(string path)
+        {
+            path = path.Replace('\\', '/');
+            return Top(path, NetVeDirs[0]) && NetVeThuongFiles.Contains(Path.GetFileName(path));
+        }
+
+        static bool IsFullRect(TextureImporter t)
+        {
+            var s = new TextureImporterSettings();
+            t.ReadTextureSettings(s);
+            return s.spriteMeshType == SpriteMeshType.FullRect;
+        }
+
+        // fullRect: nguồn phải giữ cả khung (ArtImporter đặt cho ui_khung); ô lát Nhà vẽ Simple nên để Tight, atlas cắt viền trong suốt,
+        // Image tự bù phần cắt
+        static List<Object> Sources(IEnumerable<string> dirs, System.Func<string, bool> pick, bool reimport, bool fullRect = false)
+        {
+            var files = dirs.Where(Directory.Exists).SelectMany(d => Directory.GetFiles(d, "*.png")).Select(f => f.Replace('\\', '/'))
+                .Where(pick).Where(IsSingleSprite).Distinct().ToList();
+            // nguồn ASTC chưa nhập theo luật atlas (còn nén / còn ghi đè điện thoại / chưa giữ cả khung) thì nhập lại trước khi gói
+            if (reimport)
+            {
+                var stale = files.Where(f => AssetImporter.GetAtPath(f) is TextureImporter t
+                                             && (t.textureCompression != TextureImporterCompression.Uncompressed || t.GetPlatformTextureSettings("Android").overridden
+                                                 || fullRect && !IsFullRect(t))).ToList();
+                AssetDatabase.StartAssetEditing();
+                try
+                {
+                    foreach (var f in stale) AssetDatabase.ImportAsset(f, ImportAssetOptions.ForceUpdate);
+                }
+                finally
+                {
+                    AssetDatabase.StopAssetEditing();
+                }
+                if (stale.Count > 0) Debug.Log($"[Atlas] Nhập lại {stale.Count} ảnh nguồn không nén");
+            }
+            return files.Select(f => (Object)AssetDatabase.LoadAssetAtPath<Texture2D>(f)).Where(o => o).ToList();
+        }
+
+        [MenuItem("PokiClash/Build/Sprite Atlas UI chung: ô lát Nhà, khung nét vẽ, HUD (dựng lại)", priority = 42)]
+        public static void BuildUi()
+        {
+            if (EditorSettings.spritePackerMode != SpritePackerMode.SpriteAtlasV2) EditorSettings.spritePackerMode = SpritePackerMode.SpriteAtlasV2;
+            var made = new List<string>();
+            var tiles = Sources(new[] { HomeTiles }, InNhaOLat, true);
+            if (tiles.Count > 0) made.Add(Pack(NhaOLatPath, tiles, 8, true));
+            var noel = Sources(new[] { NoelMap }, InNhaOLatNoel, true);
+            if (noel.Count > 0) made.Add(Pack(NhaOLatNoelPath, noel, 8, true));
+            var khung = Sources(UiKhungDirs, InUiKhung, true, true);
+            if (khung.Count > 0) made.Add(Pack(UiKhungPath, khung, 8, true));
+            // không nén: lề 4 đủ cho lọc song tuyến; tô lấn màu mép như ảnh lẻ (ảnh lẻ Clamp: mép kéo dài)
+            var netVe = Sources(NetVeDirs, InNetVe, false);
+            if (netVe.Count > 0) made.Add(Pack(NetVePath, netVe, 4, true, srgb: false, uncompressed: true));
+            var netVeThuong = Sources(NetVeDirs.Take(1), InNetVeThuong, false);
+            if (netVeThuong.Count > 0) made.Add(Pack(NetVeThuongPath, netVeThuong, 4, true, uncompressed: true));
+            var atlases = made.Where(p => p != null).Select(p => AssetDatabase.LoadAssetAtPath<SpriteAtlas>(p)).Where(a => a).ToArray();
+            SpriteAtlasUtility.PackAtlases(atlases, EditorUserBuildSettings.activeBuildTarget);
+            foreach (var a in atlases) Debug.Log($"[Atlas] Đã dựng {AssetDatabase.GetAssetPath(a)}: {a.spriteCount} hình");
+        }
+
         // hình thuộc atlas đảo: trong thư mục Co, Anim; danh sách Files; mây, chim, thuyền cắt từ ảnh nền đảo vùng đất; ảnh hạt hiệu ứng;
-        // ảnh có mipmap (cửa hàng, icon); mây mềm
+        // ảnh có mipmap (cửa hàng, icon); mây mềm; ô lát Nhà (cả bản Noel), HUD / Kit nhỏ (atlas UI chung, nguồn ASTC)
         public static bool InAtlas(string path)
         {
             path = path.Replace('\\', '/');
             if (InHatAtlas(path) || InMipAtlas(path) || InMayMemAtlas(path)) return true;
+            if (InNhaOLat(path) || InNhaOLatNoel(path) || InUiKhung(path)) return true;
             if (Folders.Any(f => path.StartsWith(f + "/")) || Files.Contains(path)) return true;
             if (!path.StartsWith(IslandDir + "/land_") || !path.EndsWith(".png") || path.IndexOf('/', IslandDir.Length + 1) >= 0) return false;
             var n = Path.GetFileNameWithoutExtension(path);
@@ -286,9 +406,11 @@ namespace PokiClash.EditorTools
         // dựng lại một atlas (xoá bản cũ), trả đường dẫn; gói sau
         // includeInBuild = false: atlas nằm trong gói tải sau (GD_Claude/27, ContentPackSetup.ApplyHat), Addressables giữ
         // mip: atlas có mipmap, lọc ba tuyến (độ lệch mip -0,5 như ảnh nguồn đặt lúc chạy ở ArtLibrary: atlas không có ô cài đặt này)
+        // srgb = false: atlas tuyến tính (sprite mã hoá kênh sk_*); uncompressed: RGBA32 như nguồn không nén (nguồn Baked)
         internal static string Pack(string path, List<Object> objs, int padding = 4, bool dilate = false, bool includeInBuild = true,
-            bool mip = false, TextureImporterFormat format = TextureImporterFormat.ASTC_6x6)
+            bool mip = false, TextureImporterFormat format = TextureImporterFormat.ASTC_6x6, bool srgb = true, bool uncompressed = false)
         {
+            if (uncompressed) format = TextureImporterFormat.RGBA32;
             if (AssetDatabase.LoadMainAssetAtPath(path)) AssetDatabase.DeleteAsset(path);
             var atlas = new SpriteAtlasAsset();
             atlas.Add(objs.ToArray());
@@ -310,11 +432,11 @@ namespace PokiClash.EditorTools
             };
             imp.textureSettings = new SpriteAtlasTextureSettings
             {
-                readable = false, generateMipMaps = mip, sRGB = true, filterMode = mip ? FilterMode.Trilinear : FilterMode.Bilinear,
+                readable = false, generateMipMaps = mip, sRGB = srgb, filterMode = mip ? FilterMode.Trilinear : FilterMode.Bilinear,
             };
             var def = imp.GetPlatformSettings("DefaultTexturePlatform");
             def.maxTextureSize = 2048;
-            def.textureCompression = TextureImporterCompression.Compressed;
+            def.textureCompression = uncompressed ? TextureImporterCompression.Uncompressed : TextureImporterCompression.Compressed;
             imp.SetPlatformSettings(def);
             foreach (var pf in new[] { "Android", "iPhone" })
             {

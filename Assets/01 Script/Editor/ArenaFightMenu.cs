@@ -936,12 +936,17 @@ namespace PokiClash.EditorTools
                 HomeSceneMenu.Fill(dim.rectTransform);
                 var coin = N(coinRoot, "xu");
                 At(coin, Mid, new Vector2(0, 40), new Vector2(280, 280), Mid);
-                var face = Img(coin, "mat", Sketch.Round, Theme.Hex("#3d7be0"));
+                var (xuBan, xuDoi) = CoinArt();
+                var face = Img(coin, "mat", xuBan ? xuBan : Sketch.Round, xuBan ? Color.white : Theme.Hex("#3d7be0"));
                 HomeSceneMenu.Fill(face.rectTransform);
-                var rim = Img(coin, "vien", ring, Theme.Hex("#f2c230"));
-                HomeSceneMenu.Fill(rim.rectTransform);
+                if (!xuBan)
+                {
+                    var rim = Img(coin, "vien", ring, Theme.Hex("#f2c230"));
+                    HomeSceneMenu.Fill(rim.rectTransform);
+                }
                 var label = Light(coin, "chu", 46, Color.white, Theme.Title);
                 HomeSceneMenu.Fill(label.rectTransform);
+                if (xuBan) CoinLabel(label);
                 label.text = Loc.T("BẠN");
                 var title = Light(coinRoot, "tieu_de", 62, Color.white, Theme.Title);
                 At(title.rectTransform, Mid, new Vector2(0, 300), new Vector2(940, 96), Mid);
@@ -953,6 +958,7 @@ namespace PokiClash.EditorTools
 
                 var hud = root.AddComponent<ArenaBattleHud>();
                 hud.Setup(timer, fill, disk, sec, cg, coin, face, label, title, sub);
+                hud.SetCoinArt(xuBan, xuDoi);
                 var saved = PrefabUtility.SaveAsPrefabAsset(root, HudPath).GetComponent<ArenaBattleHud>();
                 kit.dialogs.RemoveAll(x => !x || (x is ArenaBattleHud && x != saved));
                 if (!kit.dialogs.Contains(saved)) kit.dialogs.Add(saved);
@@ -963,6 +969,71 @@ namespace PokiClash.EditorTools
             finally
             {
                 Object.DestroyImmediate(root);
+            }
+        }
+
+        // ---------- đồng xu nét v2 ----------
+
+        // mặt xu vẽ tay (người dùng 2026-12-06 "gen lại coin mới cho đẹp"; py -3 -I ArtGen/Hud/xu_exp/cat_xu_exp.py --game): vành vàng có
+        // đinh, mặt xanh Bạn / đỏ Đối thủ, giữa trống cho chữ; chữ co trong lòng mặt xu ("ĐỐI THỦ" dài hơn "RIVAL")
+        const string XuDir = "Assets/03 Art/Arena/xu/";
+
+        static (Sprite ban, Sprite doi) CoinArt() =>
+            (AssetDatabase.LoadAssetAtPath<Sprite>(XuDir + "xu_ban.png"), AssetDatabase.LoadAssetAtPath<Sprite>(XuDir + "xu_doi.png"));
+
+        static void CoinLabel(TextMeshProUGUI label)
+        {
+            var rt = label.rectTransform;
+            rt.offsetMin = new Vector2(46, 70); // lòng mặt xu ~72% đường kính, chừa hai ngôi sao trên / dưới
+            rt.offsetMax = new Vector2(-46, -70);
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 26;
+            label.fontSizeMax = 56;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
+        }
+
+        // sửa đồng xu trong prefab TranDauTruong có sẵn (không dựng lại cả prefab như menu "Trận: đồng hồ, đồng xu")
+        [MenuItem("PokiClash/Prefab/Đảo Đấu Trường/Trận: đồng xu nét v2", priority = 82)]
+        public static void PatchCoin()
+        {
+            var assets = Load<UiAssets>();
+            if (!assets) return;
+            Theme.Init(assets);
+            var (ban, doi) = CoinArt();
+            if (!ban || !doi)
+            {
+                Debug.LogError("[Đảo Đấu Trường] Thiếu " + XuDir + "xu_ban.png / xu_doi.png (py -3 -I ArtGen/Hud/xu_exp/cat_xu_exp.py --game).");
+                return;
+            }
+            var root = PrefabUtility.LoadPrefabContents(HudPath);
+            try
+            {
+                var hud = root.GetComponent<ArenaBattleHud>();
+                if (!hud)
+                {
+                    Debug.LogError("[Đảo Đấu Trường] " + HudPath + " không có ArenaBattleHud.");
+                    return;
+                }
+                var so = new SerializedObject(hud);
+                var face = so.FindProperty("coinFace").objectReferenceValue as Image;
+                var label = so.FindProperty("coinLabel").objectReferenceValue as TextMeshProUGUI;
+                if (face)
+                {
+                    Theme.SetSprite(face, ban);
+                    face.color = Color.white;
+                    face.preserveAspect = true;
+                    var rim = face.transform.parent ? face.transform.parent.Find("vien") : null;
+                    if (rim) Object.DestroyImmediate(rim.gameObject);
+                }
+                if (label) CoinLabel(label);
+                hud.SetCoinArt(ban, doi);
+                EditorUtility.SetDirty(hud);
+                PrefabUtility.SaveAsPrefabAsset(root, HudPath);
+                Debug.Log("[Đảo Đấu Trường] Đã gắn mặt xu vẽ tay vào " + HudPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
             }
         }
 

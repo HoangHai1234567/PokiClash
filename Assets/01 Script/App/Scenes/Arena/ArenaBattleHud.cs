@@ -24,6 +24,10 @@ namespace PokiClash
         [SerializeField] RectTransform coin;
         [SerializeField] Image coinFace;
         [SerializeField] TextMeshProUGUI coinLabel, coinTitle, coinSub;
+        // mặt xu vẽ tay nét v2 (người dùng 2026-12-06 "gen lại coin mới cho đẹp"; ArtGen/Hud/xu_exp, Assets/03 Art/Arena/xu; menu "PokiClash/
+        // Prefab/Đảo Đấu Trường/Trận: đồng xu nét v2"): vành vàng có đinh, mặt xanh (Bạn) / đỏ (Đối thủ), giữa trống cho chữ. Lật xu thì đổi
+        // ảnh mặt thay đổi màu đĩa; trống thì đĩa màu như cũ
+        [SerializeField] Sprite coinMine, coinFoe;
 
         static readonly Color Mine = Theme.Hex("#4fae4a"), Foe = Theme.Hex("#e0533d"), Warn = Theme.Hex("#ff3b2f");
         static readonly Color MineFace = Theme.Hex("#3d7be0"), FoeFace = Theme.Hex("#d9483a");
@@ -42,6 +46,13 @@ namespace PokiClash
         {
             timer = timerRt; timerFill = fill; timerDisk = disk; timerText = text; coinGroup = cg; coin = coinRt; coinFace = face; coinLabel = label;
             coinTitle = title; coinSub = sub;
+        }
+
+        // Dùng khi nướng prefab (Editor): mặt xu vẽ tay
+        public void SetCoinArt(Sprite mine, Sprite foe)
+        {
+            coinMine = mine;
+            coinFoe = foe;
         }
 
         // đặt lên lớp phủ của trận (kéo kín)
@@ -164,8 +175,12 @@ namespace PokiClash
                 float c = Mathf.Cos(ang);
                 bool mine = Mathf.FloorToInt(ang / Mathf.PI + 0.5f) % 2 == 0;
                 Face(mine);
-                coin.localScale = new Vector3(Mathf.Max(0.06f, Mathf.Abs(c)), 1, 1);
-                coin.anchoredPosition = home + new Vector2(0, Mathf.Sin(a * Mathf.PI) * 260);
+                // tung "về phía người xem": phóng to + nảy thấp thay nảy cao 260 (xu trùm dòng "Tung đồng xu…" ở trên, người dùng
+                // 2026-12-06 "chỉnh luôn"); đỉnh xu ≤ 40 + 20 + 140 x 1,28 ≈ 239, mép dưới tiêu đề ~252
+                float lift = Mathf.Sin(a * Mathf.PI);
+                float k = 1 + 0.28f * lift;
+                coin.localScale = new Vector3(Mathf.Max(0.06f, Mathf.Abs(c)) * k, k, 1);
+                coin.anchoredPosition = home + new Vector2(0, lift * 20);
                 yield return null;
             }
             coin.anchoredPosition = home;
@@ -190,7 +205,13 @@ namespace PokiClash
 
         void Face(bool mine)
         {
-            coinFace.color = mine ? MineFace : FoeFace;
+            if (coinMine && coinFoe)
+            {
+                var s = mine ? coinMine : coinFoe;
+                if (coinFace.sprite != s) coinFace.sprite = s;
+                coinFace.color = Color.white;
+            }
+            else coinFace.color = mine ? MineFace : FoeFace;
             coinLabel.text = mine ? Loc.T("BẠN") : Loc.T("ĐỐI THỦ");
         }
 

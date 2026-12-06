@@ -757,6 +757,8 @@ namespace PokiClash.EditorTools
                 if (duoi != null) MachineBottomRowMenu.Apply(contents);
                 // bản 5: tấm cược, khay rương lên mặt bàn (rương lơ lửng, bóng elip), chữ nằm phẳng (2026-12-04)
                 if (duoi != null && V5) MachineV5Menu.Apply(contents);
+                // lớp tối mờ phủ nền sau máy (người dùng 2026-12-06: máy chưa tách hẳn khỏi nền)
+                MachineBgDimMenu.Apply(contents);
                 PrefabUtility.SaveAsPrefabAsset(contents, MachinePath);
                 Debug.Log($"[Máy bi v2] Đã dựng bố cục bản 2: {bulbs.Count} bóng thân máy, bàn ×{lay.board_scale}"
                     + (dayBg ? ", bản hải trình: nền theo giờ + đèn lồng" : ""));

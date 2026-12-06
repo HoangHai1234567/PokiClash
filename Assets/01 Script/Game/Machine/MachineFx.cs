@@ -370,6 +370,16 @@ namespace PokiClash
         };
 
         // thả bi: khói lao xuống 0,15 giây (thu 1 → 0,26), loé nhỏ, một chấm lửa nhỏ. unit = UnitBall
+        // một vòng mảnh viền mực toả ra quanh tâm vật bị chạm rồi mờ đi, thay bộ quầng + lấp lánh (người dùng 2026-12-06: bi chạm cốc
+        // quà, u lồi đỉnh máy "nên làm thành kiểu fx 1 vòng tròn tỏa ra quanh tâm rồi mờ đi"). unit = px cỡ vật (đường kính u lồi,
+        // bề rộng cốc): vòng bật ra nhanh từ 0,6 rồi chậm dần tới 1,9 lần cỡ vật, giữ rõ 25 % đời đầu rồi mờ hẳn. Ảnh
+        // pk_fx_vong_manh vẽ bằng ArtGen/Pachinko/ve_vong_manh.py
+        public static readonly Burst[] RingPulse =
+        {
+            new Burst { sprite = "pk_fx_vong_manh", life = 0.45f, size = 1f, curve = new[] { 0, 0.6f, 0.15f, 1.05f, 0.4f, 1.5f, 1, 1.9f },
+                from = Color.white, to = C("#fff0c4"), fadeAt = 0.25f },
+        };
+
         public static readonly Burst[] Launch =
         {
             new Burst { sprite = "pk_g_quang", life = 0.15f, size = 0.9f, speed = 5, dir = -90, curve = new[] { 0, 1f, 1, 0.3f }, from = C("#fff78c", 0.9f), to = C("#ffb000", 0f) },

@@ -194,7 +194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a00c62d16a5393948a5509193321206f, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -379,6 +379,15 @@ MonoBehaviour:
   portrait: {fileID: 7895805586390329004}
   heroName: {fileID: 5712202373380204187}
   click: {fileID: 454219158796804035}
+  portraitH: 128
+  band: {fileID: 0}
+  stars: {fileID: 0}
+  power: {fileID: 0}
+  orderBadge: {fileID: 0}
+  orderText: {fileID: 0}
+  paper: {fileID: 0}
+  crown: {fileID: 0}
+  wheel: {fileID: 0}
 --- !u!114 &7881462192784414654 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8388820830792058589, guid: aa9d05538f5dea348b136bca07188630, type: 3}

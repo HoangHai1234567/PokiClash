@@ -53,13 +53,27 @@ namespace PokiClash
             var dir = Folder(season);
             if (dir == null || !s || !s.texture || origOf.ContainsKey(s)) return null;
             if (skinOf.TryGetValue((season, s), out var r)) return r;
-            string key = dir + s.texture.name;
-            if (!texOf.TryGetValue(key, out var tex)) texOf[key] = tex = Resources.Load<Texture2D>(key);
+            // sprite gốc đã gói vào atlas (ô lát Nhà, 2026-12-06): texture là trang atlas, nên tra bản mùa theo tên sprite (sprite đơn trùng tên
+            // ảnh) và so cỡ theo khung sprite (khung trên ảnh gốc)
+            string key = dir + (s.packed ? s.name : s.texture.name);
             r = null;
+            if (s.packed)
+            {
+                // bản mùa cũng đã gói (AtlasMenu: ô lát Noel) và cùng khung, tâm, viền: dùng thẳng sprite đó để ô mùa vẫn chung trang, gộp batch
+                var sp = Resources.Load<Sprite>(key);
+                if (sp && sp.packed && sp.rect.size == s.rect.size && sp.pivot == s.pivot && sp.border == s.border)
+                {
+                    origOf[sp] = s;
+                    skinOf[(season, s)] = sp;
+                    return sp;
+                }
+            }
+            if (!texOf.TryGetValue(key, out var tex)) texOf[key] = tex = Resources.Load<Texture2D>(key);
+            int ow = s.packed ? Mathf.RoundToInt(s.rect.width) : s.texture.width, oh = s.packed ? Mathf.RoundToInt(s.rect.height) : s.texture.height;
             if (tex)
             {
-                if (tex.width != s.texture.width || tex.height != s.texture.height)
-                    Debug.LogWarning($"[Mùa] Bản mùa {key} cỡ {tex.width}x{tex.height} khác ảnh gốc {s.texture.width}x{s.texture.height}: bỏ qua");
+                if (tex.width != ow || tex.height != oh)
+                    Debug.LogWarning($"[Mùa] Bản mùa {key} cỡ {tex.width}x{tex.height} khác ảnh gốc {ow}x{oh}: bỏ qua");
                 else
                 {
                     var rc = s.rect;

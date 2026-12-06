@@ -57,7 +57,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: a00c62d16a5393948a5509193321206f, type: 2}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -446,6 +446,9 @@ MonoBehaviour:
   dot: {fileID: 3305826905264201424}
   label: {fileID: 8832705624269545914}
   click: {fileID: 5524096643524749527}
+  badge: 0
+  tile: 0
+  tint: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &9097709282559950876 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8388820830792058589, guid: aa9d05538f5dea348b136bca07188630, type: 3}

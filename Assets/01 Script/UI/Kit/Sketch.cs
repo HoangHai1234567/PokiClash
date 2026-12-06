@@ -36,8 +36,10 @@ namespace PokiClash.UI
         public static Sprite White => Get(nameof(White));
 
         // sprite nào dùng material mã hoá kênh (còn lại dùng Theme.Plain)
-        public static bool IsEncoded(Sprite s) => s != null && s.texture != null && s.texture.name.StartsWith("sk_");
+        // Sprite đã gói vào atlas (AtlasMenu: ui_net_ve, 2026-12-06) có texture là trang atlas, nên nhận theo tên sprite (sprite đơn trùng tên ảnh).
+        public static bool IsEncoded(Sprite s) => s != null && (s.name.StartsWith("sk_") || s.texture != null && s.texture.name.StartsWith("sk_"));
 
-        static Sprite Get(string name) => BakedArt.Current ? BakedArt.Current.Sketch(name) : null;
+        // FrameSkin.Pick: lúc Play bật "Khung UI nét thẳng" thì trả bản nét thẳng (so sánh, 2026-12-06); Editor luôn nhận bản vẽ tay
+        static Sprite Get(string name) => FrameSkin.Pick(BakedArt.Current ? BakedArt.Current.Sketch(name) : null);
     }
 }

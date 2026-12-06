@@ -37,7 +37,8 @@ namespace PokiClash.EditorTools
         const string BadgeArt = "Assets/03 Art/Hud/huy_hieu_cap.png";
 
         // hàng trên, toạ độ trong Hud (1040 rộng neo giữa màn 1080: mép trái Hud ở x 20 của màn)
-        const float RowY = -62, BadgeScale = 0.62f, BadgeX = 62, BarX = 58, BarW = 580, BarH = 46, MenuSize = 104, StarSize = 104;
+        // thanh EXP nét v2 (2026-12-06): 580 x 46 -> 600 x 68, sao cấp 104 -> 112
+        const float RowY = -62, BadgeScale = 0.62f, BadgeX = 62, BarX = 58, BarW = 600, BarH = 68, MenuSize = 104, StarSize = 112;
         // banner: ảnh trên (ArtH), dải tên dưới: mảng đen mờ nối liền mép dưới khung, mép phải nối tiếp đường chéo (người dùng 2026-12-02 tô đỏ),
         // tên trái, khiên bậc Đấu Trường phải
         // bản 2 (người dùng 2026-12-02: "thiết kế lại banner thành hình như tôi tô đỏ, vót tròn góc nhưng cho dày hơn, dài hơn", "banner họ lúc
@@ -269,47 +270,8 @@ namespace PokiClash.EditorTools
                     ring.anchoredPosition = new Vector2(BadgeX, RowY + 30 * BadgeScale);
                 }
 
-                // thanh EXP: dưới huy hiệu (huy hiệu đè đầu thanh)
-                var oldBar = hud.Find("thanh_exp");
-                if (oldBar) Object.DestroyImmediate(oldBar.gameObject);
-                var bar = HomeSceneMenu.Node(hud, "thanh_exp");
-                Ignore(bar);
-                bar.Place(new Vector2(0, 1), new Vector2(BarX, RowY), new Vector2(BarW, BarH), new Vector2(0, 0.5f));
-                var nen = HomeSceneMenu.Img(bar, "nen", Sketch.Pill, BarBg, false, true);
-                nen.rectTransform.Stretch();
-                var lo = HomeSceneMenu.Node(bar, "lo", typeof(RectMask2D));
-                lo.Stretch(6, 6, 6, 6);
-                var fill = HomeSceneMenu.Img(lo, "day", Sketch.Pill, BarFill, false, true);
-                var frt = fill.rectTransform;
-                frt.anchorMin = new Vector2(0, 0);
-                frt.anchorMax = new Vector2(0, 1);
-                frt.pivot = new Vector2(0, 0.5f);
-                frt.anchoredPosition = Vector2.zero;
-                frt.sizeDelta = new Vector2(BarW * 0.4f, 0);
-                var expText = HomeSceneMenu.Text(bar, "chu", 28, Color.white);
-                expText.rectTransform.Stretch(StarSize * 0.5f + 8, 0, 12, 2); // chừa chỗ sao cấp đè đầu thanh
-                expText.enableAutoSizing = true;
-                expText.fontSizeMin = 16;
-                expText.fontSizeMax = 28;
-                expText.textWrappingMode = TextWrappingModes.NoWrap;
-                ShopPageMenu.Ink(expText, 0.3f);
-                if (ring) bar.SetSiblingIndex(ring.GetSiblingIndex());
-
-                // sao cấp tím đè đầu thanh EXP, số cấp ở giữa (huy hiệu tròn vong_cap ẩn lúc chạy, TopBars)
-                var oldStar = hud.Find("sao_cap");
-                if (oldStar) Object.DestroyImmediate(oldStar.gameObject);
-                var star = HomeSceneMenu.Img(hud, "sao_cap", IconV4("sao_cap"), Color.white);
-                Ignore(star.rectTransform);
-                star.preserveAspect = true;
-                star.rectTransform.Place(new Vector2(0, 1), new Vector2(BarX + 4, RowY + 2), new Vector2(StarSize, StarSize), new Vector2(0.5f, 0.5f));
-                star.transform.SetSiblingIndex(bar.GetSiblingIndex() + 1);
-                var starNum = HomeSceneMenu.Text(star.transform, "so", 40, Color.white);
-                starNum.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0, -5), new Vector2(StarSize * 0.56f, StarSize * 0.4f), new Vector2(0.5f, 0.5f));
-                starNum.enableAutoSizing = true;
-                starNum.fontSizeMin = 18;
-                starNum.fontSizeMax = 40;
-                starNum.textWrappingMode = TextWrappingModes.NoWrap;
-                ShopPageMenu.Ink(starNum, 0.32f);
+                // thanh EXP + sao cấp (dưới huy hiệu, sao đè đầu thanh)
+                var (frt, expText, star, starNum, fillMax) = BuildExpBar(hud, ring);
 
                 // nút ≡ (Sổ tay): ô vuông góc phải
                 var oldNb = so.FindProperty("notebookBtn").objectReferenceValue as SketchButton;
@@ -359,6 +321,7 @@ namespace PokiClash.EditorTools
                 so.ApplyModifiedPropertiesWithoutUndo();
                 bars.SetupV4(frt, expText, bannerRt, art, name, click, shift, Step);
                 bars.SetLevelStar(star.rectTransform, starNum);
+                bars.SetExpBar(frt, expText, fillMax);
                 bars.SetBannerRank(rank);
                 bars.SetBannerView(view);
                 EditorUtility.SetDirty(bars);
@@ -366,6 +329,104 @@ namespace PokiClash.EditorTools
                 RightColumn(contents);
                 PrefabUtility.SaveAsPrefabAsset(contents, AppPath);
                 Debug.Log("[Sảnh bản 4] Đã dựng thanh EXP, banner, nút ≡, ô AFK, hai cột ô gọn ở " + AppPath);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(contents);
+            }
+        }
+
+        // ---------- thanh EXP + sao cấp ----------
+
+        // Bản nét v2 (người dùng 2026-12-06: "thanh kinh nghiệm bạn gen lại 1 thanh mới cho to hơn đẹp hơn, rõ ràng hơn"; gen Magnific GPT 2.6,
+        // ArtGen/Hud/xu_exp/cat_xu_exp.py --game): khung viên thuốc viền mực dày + vành kem + rãnh tím sẫm (exp_khung), ruột xanh (exp_day),
+        // cấp tối đa ruột vàng (exp_day_vang, TopBars đổi lúc chạy); cả ba 9-slice ngang, đầu 70 px trên ảnh cao 128. Lòng chứa ruột ("lo")
+        // phủ cả nét mực trong của rãnh để nét ruột trùng nét rãnh (không thành hai lớp). Thiếu ảnh thì như bản cũ (viên thuốc Sketch.Pill tô màu).
+        const string ExpDir = "Assets/03 Art/Hud/";
+        const float ExpPx = 128, ExpCap = 70;
+        static readonly Vector4 ExpLo = new Vector4(24, 25, 25, 23); // lề lòng chứa ruột trong ảnh khung (px): trái, trên, phải, dưới
+
+        static (RectTransform fill, TextMeshProUGUI text, Image star, TextMeshProUGUI num, Sprite fillMax) BuildExpBar(RectTransform hud, Transform ring)
+        {
+            var border = new Vector4(ExpCap, 0, ExpCap, 0);
+            var khung = Spr(ExpDir + "exp_khung.png", border);
+            var day = Spr(ExpDir + "exp_day.png", border);
+            var vang = Spr(ExpDir + "exp_day_vang.png", border);
+            bool v2 = khung && day;
+            float k = BarH / ExpPx; // đơn vị UI trên một px ảnh thanh
+
+            var oldBar = hud.Find("thanh_exp");
+            if (oldBar) Object.DestroyImmediate(oldBar.gameObject);
+            var bar = HomeSceneMenu.Node(hud, "thanh_exp");
+            Ignore(bar);
+            bar.Place(new Vector2(0, 1), new Vector2(BarX, RowY), new Vector2(BarW, BarH), new Vector2(0, 0.5f));
+            var nen = HomeSceneMenu.Img(bar, "nen", v2 ? khung : Sketch.Pill, v2 ? Color.white : BarBg, false, true);
+            nen.rectTransform.Stretch();
+            if (v2) nen.pixelsPerUnitMultiplier = 1 / k;
+            var lo = HomeSceneMenu.Node(bar, "lo", typeof(RectMask2D));
+            if (v2) lo.Stretch(ExpLo.x * k, ExpLo.y * k, ExpLo.z * k, ExpLo.w * k);
+            else lo.Stretch(6, 6, 6, 6);
+            var fill = HomeSceneMenu.Img(lo, "day", v2 ? day : Sketch.Pill, v2 ? Color.white : BarFill, false, true);
+            if (v2) fill.pixelsPerUnitMultiplier = ExpPx / (BarH - (ExpLo.y + ExpLo.w) * k); // đầu ruột tròn theo bề cao lòng
+            var frt = fill.rectTransform;
+            frt.anchorMin = new Vector2(0, 0);
+            frt.anchorMax = new Vector2(0, 1);
+            frt.pivot = new Vector2(0, 0.5f);
+            frt.anchoredPosition = Vector2.zero;
+            frt.sizeDelta = new Vector2(BarW * 0.4f, 0);
+            var expText = HomeSceneMenu.Text(bar, "chu", v2 ? 34 : 28, Color.white);
+            expText.rectTransform.Stretch(StarSize * 0.5f + 8, 0, v2 ? 18 : 12, 2); // chừa chỗ sao cấp đè đầu thanh
+            expText.enableAutoSizing = true;
+            expText.fontSizeMin = 16;
+            expText.fontSizeMax = v2 ? 34 : 28;
+            expText.textWrappingMode = TextWrappingModes.NoWrap;
+            ShopPageMenu.Ink(expText, v2 ? 0.34f : 0.3f);
+            if (ring) bar.SetSiblingIndex(ring.GetSiblingIndex());
+
+            // sao cấp tím đè đầu thanh EXP, số cấp ở giữa (huy hiệu tròn vong_cap ẩn lúc chạy, TopBars)
+            var oldStar = hud.Find("sao_cap");
+            if (oldStar) Object.DestroyImmediate(oldStar.gameObject);
+            var star = HomeSceneMenu.Img(hud, "sao_cap", IconV4("sao_cap"), Color.white);
+            Ignore(star.rectTransform);
+            star.preserveAspect = true;
+            star.rectTransform.Place(new Vector2(0, 1), new Vector2(BarX + 4, RowY + 2), new Vector2(StarSize, StarSize), new Vector2(0.5f, 0.5f));
+            star.transform.SetSiblingIndex(bar.GetSiblingIndex() + 1);
+            var starNum = HomeSceneMenu.Text(star.transform, "so", 42, Color.white);
+            starNum.rectTransform.Place(new Vector2(0.5f, 0.5f), new Vector2(0, -5), new Vector2(StarSize * 0.56f, StarSize * 0.4f), new Vector2(0.5f, 0.5f));
+            starNum.enableAutoSizing = true;
+            starNum.fontSizeMin = 18;
+            starNum.fontSizeMax = 42;
+            starNum.textWrappingMode = TextWrappingModes.NoWrap;
+            ShopPageMenu.Ink(starNum, 0.32f);
+            return (frt, expText, star, starNum, v2 ? vang : null);
+        }
+
+        // chỉ dựng lại thanh EXP + sao cấp trong App.prefab (không đụng banner, cột ô, nút như menu "Sảnh bản 4")
+        [MenuItem("PokiClash/Prefab/Sảnh và đảo/Sảnh: thanh EXP nét v2")]
+        public static void PatchExpBar()
+        {
+            if (!Init()) return;
+            var contents = PrefabUtility.LoadPrefabContents(AppPath);
+            try
+            {
+                var bars = contents.GetComponentInChildren<TopBars>(true);
+                if (!bars)
+                {
+                    Debug.LogError("[Sảnh] App.prefab không có TopBars");
+                    return;
+                }
+                var hud = new SerializedObject(bars).FindProperty("hud").objectReferenceValue as RectTransform;
+                if (!hud)
+                {
+                    Debug.LogError("[Sảnh] TopBars chưa có hud");
+                    return;
+                }
+                var (fill, text, star, num, fillMax) = BuildExpBar(hud, hud.Find("vong_cap"));
+                bars.SetExpBar(fill, text, fillMax);
+                bars.SetLevelStar(star.rectTransform, num);
+                EditorUtility.SetDirty(bars);
+                PrefabUtility.SaveAsPrefabAsset(contents, AppPath);
+                Debug.Log("[Sảnh] Đã dựng thanh EXP nét v2 + sao cấp ở " + AppPath);
             }
             finally
             {

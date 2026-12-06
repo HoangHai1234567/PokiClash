@@ -135,8 +135,9 @@ namespace PokiClash.EditorTools
                     st.spriteMeshType = AtlasMenu.HatFullRect(assetPath) ? SpriteMeshType.FullRect : SpriteMeshType.Tight;
                     ti.SetTextureSettings(st);
                 }
-                // atlas ảnh có mipmap (cửa hàng, icon): giữ cả khung, vì có ảnh 9-slice, Tiled, Filled
-                if (AtlasMenu.InMipAtlas(assetPath))
+                // atlas ảnh có mipmap (cửa hàng, icon) và atlas HUD / Kit nhỏ (ui_khung: thanh EXP 9-slice, cung EXP Filled, chỉ khâu Tiled):
+                // giữ cả khung, vì có ảnh 9-slice, Tiled, Filled
+                if (AtlasMenu.InMipAtlas(assetPath) || AtlasMenu.InUiKhung(assetPath))
                 {
                     var st = new TextureImporterSettings();
                     ti.ReadTextureSettings(st);

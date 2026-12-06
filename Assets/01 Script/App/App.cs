@@ -24,6 +24,7 @@ namespace PokiClash
         [Header("Giao diện")]
         public UiAssets uiAssets;
         public ArtLibrary artLibrary;
+        public FrameSkinMap frameSkins; // khung vẽ tay ↔ nét thẳng cho công tắc so sánh ở Sổ tay (FrameSkin, 2026-12-06)
 
         [Header("Màn mở game (menu PokiClash/Prefab/Màn mở game: sa bàn)")]
         public BootTitle bootTitle;
@@ -150,6 +151,7 @@ namespace PokiClash
             // tên bot nhiều nước trên bảng Đấu Trường: Pangolin (Kirin) + phông CJK của máy làm dự phòng chung (NameFonts)
             if (uiAssets) NameFonts.Install(new[] { uiAssets.bold, uiAssets.title, uiAssets.body }, uiAssets.body);
             ArtLibrary.Current = artLibrary;
+            FrameSkin.Map = frameSkins;
             LocService.Tree(gameObject);
 
             // camera vẽ mọi canvas: gắn lại các canvas của App (Awake của chúng có thể chạy trước)
@@ -287,6 +289,7 @@ namespace PokiClash
             Audio.MusicLevel = st.music;
             Audio.SfxLevel = st.sfx;
             Haptics.Enabled = st.haptics;
+            FrameSkin.Straight = st.frameStraight; // khung UI nét thẳng / vẽ tay (Sổ tay, 2026-12-06)
         }
 
         // khép mây, làm việc giữa chừng (lúc đã che kín), rồi mở mây (màn mở game tắt dưới mây)
